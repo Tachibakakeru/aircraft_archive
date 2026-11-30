@@ -337,6 +337,37 @@
       "images": [{"src": "assets/knowledge/v-speeds-nasa-takeoff.png", "caption": {"zh": "NASA 起飛速度與距離示意圖。方框標出 V1、VR 與 V2，沿著跑道滑跑、抬輪到初始爬升排列（原圖裁切並轉正）。", "en": "NASA takeoff speed and distance diagram. The boxes mark V1, VR and V2 from the runway roll through rotation and initial climb (cropped and rotated).", "ja": "NASA の離陸速度と距離の模式図。滑走から機首上げ、初期上昇までの V1・VR・V2 を枠で示す（原図を切り出し、向きを調整）。"}, "source": "https://ntrs.nasa.gov/api/citations/19730009304/downloads/19730009304.pdf#page=73", "credit": "NASA / FAA · NASA TN D-7106 (1973), Fig. 33", "license": "https://ntrs.nasa.gov/citations/19730009304", "licenseName": "Public domain (U.S. government work)", "replaces": "https://commons.wikimedia.org/wiki/Special:FilePath/Airspeed_indicator_DC-10.jpg?width=960"}]
     },
     {
+      "id": "stol",
+      "category": "operations",
+      "hotspot": null,
+      "name": {
+        "zh": "短距起降（STOL）",
+        "en": "Short Takeoff and Landing (STOL)",
+        "ja": "短距離離着陸（STOL）"
+      },
+      "summary": {
+        "zh": "STOL 是 Short Takeoff and Landing 的縮寫，指飛機使用較短跑道起飛與降落的能力。較大的機翼或襟翼、前緣縫翼能提高低速升力，使飛機在較低速度離地與進場。良好的推重比有助於縮短起飛滑跑，較低的接地速度也能減少落地後須消散的動能。DHC-6 雙水獺是典型例子。",
+        "en": "STOL stands for Short Takeoff and Landing, the ability to operate from relatively short runways. Larger wings or high-lift devices such as flaps and slats can improve low-speed lift, allowing lower liftoff and approach speeds. A favorable thrust-to-weight ratio aids acceleration, and a lower touchdown speed reduces the energy to be dissipated after landing. The DHC-6 Twin Otter is a classic example.",
+        "ja": "STOL は Short Takeoff and Landing の略で、比較的短い滑走路で離着陸できる能力を指す。大きな主翼やフラップ、スラットなどの高揚力装置は低速時の揚力を高め、離陸や進入に必要な速度を下げられる。高い推力重量比は離陸時の加速を助け、接地速度が低いほど着陸後に消散させる運動エネルギーも少ない。DHC-6 ツインオッターが代表例。"
+      },
+      "fact": {
+        "zh": "STOL 描述短場性能，靜止起飛描述起飛前建立推力的方式，VTOL 則指垂直起降。比較公開數據時，留意數字是地面滑跑距離，還是包含越過指定高度障礙物的總距離。實際所需距離會隨重量、風、密度高度、跑道坡度和道面狀況而變。",
+        "en": "STOL describes short-field capability, static takeoff describes how thrust is established before the roll, and VTOL means vertical takeoff and landing. When comparing figures, check whether they refer to ground roll or total distance including clearance over an obstacle of a specified height. Actual distances vary with weight, wind, density altitude, runway slope and surface condition.",
+        "ja": "STOL は短距離性能、静止離陸は滑走開始前の推力設定方式、VTOL は垂直離着陸を指す。公表値を比較する際は、地上滑走距離か、所定の高さの障害物を越えるまでの総距離かを確認する。実際の必要距離は重量、風、密度高度、滑走路の勾配や路面状態で変わる。"
+      },
+      "sources": [
+        {
+          "url": "https://dehavilland.com/twin-otter-classic-300-g/",
+          "label": {
+            "zh": "De Havilland Canada 雙水獺機型資料",
+            "en": "De Havilland Canada Twin Otter specifications",
+            "ja": "De Havilland Canada ツインオッター機種情報"
+          }
+        }
+      ],
+      "images": []
+    },
+    {
       "id": "static-takeoff",
       "category": "operations",
       "hotspot": null,

@@ -33,6 +33,7 @@ const INSTRUMENT_TOPICS = [
 const RUNWAY_TOPICS = [
   { id: "runway-numbering", label: "RWY 23R" },
   { id: "v-speeds",         label: "V1 VR V2" },
+  { id: "stol", label: "STOL" },
   { id: "static-takeoff",   label: "STATIC T/O" },
   { id: "wake",              label: "WAKE" },
   { id: "windshear",         label: "SHEAR" },
@@ -872,7 +873,7 @@ function downscaleImg(file, maxW, quality){
 async function boot(){
   let data;
   try {
-    const res = await fetch("data/knowledge.json?v=195");
+    const res = await fetch("data/knowledge.json?v=196");
     if (!res.ok) throw new Error();
     data = await res.json();
   } catch {
