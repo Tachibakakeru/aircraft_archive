@@ -4,7 +4,7 @@
 
 「天空檔案 / SKY ARCHIVE」是部署在 Cloudflare Pages 的純靜態航空資料網站與 PWA。它有四個可獨立瀏覽、可經驗證後編輯並發布的資料庫：
 
-1. **飛行器圖鑑**：210 個機型的資料、規格、家族、比較與可互動的 Three.js 3D 檢視器；其中 50 型已有 3D，160 型待補。
+1. **飛行器圖鑑**：210 個機型的資料、規格、家族、比較與可互動的 Three.js 3D 檢視器；其中 51 型已有 3D，159 型待補。
 2. **機場與跑道**：85,587 座機場的搜尋、跑道、衛星圖、比較、收藏與資料編輯。
 3. **全球航空公司**：目前 594 家航空公司的公司資料、呼號、機隊、樞紐、航線、收藏與航線地圖。
 4. **航空小知識**：84 個三語航空知識條目，以座艙／飛航場景的可滑動互動 UI 呈現。
@@ -169,3 +169,7 @@
 - 每次回答都要即時更新 `Progress.md`，條目標題或內容附日期與時間（YYYY-MM-DD HH:MM）；回答結尾條列本輪改動。`AGENTS.md` 與 `CLAUDE.md` 的新增段落保持同步。
 
 - An-225 可動版的來源、授權、重建與限制見 models/blender/README.md。tools/build_an225.py 轉換指定版本的 FlightGear 機模，tools/build_an225_blender.py 同步產生可編輯 Blender 與 GLB。改動後執行 check_an225_model.py 與 check_an225_clearance_blender.py 檢查機體尺寸、裝載接地與輪胎對艙門的淨空。
+
+## C-5M Super Galaxy 可動模型（2026-12-01）
+
+- C-5M 已有站內 v2 模型、可編輯 Blender 與含動畫的 GLB。圖鑑目前 210 型、51 型有 3D、159 型待補。重建使用 `tools/build_c5m_blender.py`，驗證使用 `tools/check_c5m_blender.py`。規格依據、裝卸時序與近似項目見 `models/blender/README.md`。

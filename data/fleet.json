@@ -4649,9 +4649,8 @@
         "en": "The Super Galaxy modernized existing airframes with new avionics and engines and improved reliability. The high wing and T-tail remain, with new nacelles below.",
         "ja": "既存機のアビオニクス、エンジン、信頼性を近代化したスーパーギャラクシー。高翼とT尾翼を維持し、翼下ナセルを換装した。"
       },
-      "thumb": "assets/reference/c5m/overview.jpg?v=3dd47680a653",
+      "thumb": "assets/thumb_c5m.png",
       "icao": "C5M",
-      "has3d": false,
       "aliases": [
         "洛克希德",
         "C-5",

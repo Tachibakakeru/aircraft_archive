@@ -244,7 +244,7 @@ def build_wing(side):
     return w
 
 
-def fan_cowl(centre, tag):
+def fan_cowl(centre, tag, engine_name='PW4062'):
     x,y,z = centre
     profile = [(1.01,1.474),(1.4,1.49),(1.82,1.485),(2.16,1.477)]
     rows, arcs = len(profile), 29
@@ -261,7 +261,7 @@ def fan_cowl(centre, tag):
         rim = list(range(arcs)) + [(i+1)*arcs-1 for i in range(1,rows)]
         rim += list(range(size-2,size-arcs-1,-1)) + [i*arcs for i in range(rows-2,0,-1)]
         faces.extend((i,j,j+size,i+size) for i,j in zip(rim,rim[1:]+rim[:1]))
-        mesh(f'PW4062 fan cowl door {hinge}',verts,faces,'blue','engine',hinge)
+        mesh(f'{engine_name} fan cowl door {hinge}',verts,faces,'blue','engine',hinge)
 
     crown = [rad(77.75+24.5*i/12) for i in range(13)]
     verts = [(x-depth,y+radius*math.cos(a),z+radius*math.sin(a))

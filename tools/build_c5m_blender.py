@@ -1,0 +1,503 @@
+"""Build the original SKY ARCHIVE C-5M in metres. See models/blender/README.md."""
+import json
+import math
+import sys
+from pathlib import Path
+
+import bpy
+from mathutils import Matrix, Vector
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_dreamlifter_blender as d
+from export_blender_glb import export as export_glb
+
+c = d.c
+LENGTH, SPAN, HEIGHT = 75.3, 67.89, 19.84
+DROP = 1.45
+d.LENGTH = LENGTH
+c.SCALE = 12 / LENGTH
+X, rad, mesh, joint = d.X, d.rad, d.mesh, d.joint
+UP, DOWN = d.UP, d.DOWN
+
+# Station aft of nose, half breadth, bottom, crown. The tailplane overhangs the tailcone.
+STATIONS = [(0,.04,5.22,5.30),(.5,.92,4.38,6.10),(1.6,1.83,3.55,6.78),
+            (3.4,2.65,2.83,7.62),(5.5,3.12,2.38,8.60),(8.8,3.52,2.16,9.72),
+            (13,3.61,2.1,10.03),(28,3.65,2.1,10.03),(46,3.65,2.10,9.95),
+            (51,3.60,2.16,9.86),(56,3.40,2.80,9.73),(61,2.83,4.35,9.46),
+            (65,1.90,5.75,9.05),(68.5,.86,6.87,8.38),(70.28,.045,7.55,7.67)]
+
+
+def skin(s, a, offset=0):
+    width, bottom, top = c.profile(STATIONS, s)
+    def power(x):
+        return math.copysign(abs(x)**.86, x)
+    return Vector((X(s), (width+offset)*power(math.cos(a)),
+                   (bottom+top)/2 + ((top-bottom)/2+offset)*power(math.sin(a))))
+
+
+def shell(name, start, end, a0, a1, mat, part, hinge=None, rings=36, arcs=40):
+    verts = []
+    for j in range(rings+1):
+        for i in range(arcs+1):
+            a = rad(a0+(a1-a0)*i/arcs)
+            s0 = start(a) if callable(start) else start
+            s1 = end(a) if callable(end) else end
+            verts.append(skin(s0+(s1-s0)*j/rings, a))
+    faces=d.grid_faces(rings+1,arcs+1,False,False)
+    return mesh(name, verts, faces,mat,part,hinge)
+
+
+def cargo_floor(name, s0, s1, width, z0, z1, hinge=None):
+    pts = [(X(s),y,z) for s,z,sign in [(s0,z0,-1),(s1,z1,-1),(s1,z1,1),(s0,z0,1)]
+           for y in [sign*width]]
+    d.extrude(name,pts,(0,0,.12),'deck','fuselage',hinge)
+    for y in (-.78*width,-.31*width,.31*width,.78*width):
+        c.rod(name+' roller track',(X(s0),y,z0+.08),(X(s1),y,z1+.08),.032,
+              d.M['steel'],'fuselage',hinge,8)
+
+
+def fuselage():
+    # The visor joint follows a slanted seam under the fixed flight deck.
+    def seam(a):
+        return 8.25-4.25*math.sin(a)
+    # Virtual centre approximates the guided rise of the visor over the fixed flight deck.
+    joint('visor',(X(20.1),0,5.8),(0,1,0),rad(-38),'loading','fuselage',
+          motion=[(0,0),(.08,0),(.62,1),(1,1)])
+    shell('Radome',0,1.52,-90,270,'radome','fuselage','visor',12,64)
+    shell('Hinged nose visor',1.52,seam,-90,270,'skin','fuselage','visor',22,64)
+    visor_guides()
+    shell('Forward fuselage',seam,12.65,0,360,'skin','fuselage',rings=32,arcs=96)
+    shell('Centre fuselage',17.65,51,0,360,'skin','fuselage',rings=110,arcs=96)
+    bay_band('nose',12.65,17.65,skin,96,(66,69,72,75,78))
+    shell('Aft crown',51,70.28,8,172,'skin','fuselage')
+    for tag,side,a0,a1 in [('L',1,-90,8),('R',-1,172,270)]:
+        p = skin(51,rad(8 if side==1 else 172))
+        q = skin(66,rad(8 if side==1 else 172))
+        h = 'aft_petal_'+tag
+        joint(h,p,q-p,rad(95),'loading','fuselage',probe=skin(57,rad(-65 if side==1 else 245)),
+              want=(0,side,0),motion=[(0,0),(.12,0),(.59,1),(1,1)])
+        shell('Aft clamshell '+tag,51.015,70.28,a0,a1,'skin','fuselage',h)
+    cargo_floor('Main cargo deck',8.8,51.1,2.35,2.9,2.9)
+    for s in range(12,51,3):
+        for side in (-1,1):
+            c.rod('Hold frame',(X(s),side*2.80,2.91),(X(s),side*3.17,6.85),.055,
+                  d.M['steel'],'fuselage',sides=8)
+    cargo_floor('Upper deck floor',6.4,54,2.12,7.60,7.60)
+    for h,s,end,top,angle in [('forward_ramp',8.8,7.9,7.12,98),('aft_ramp',51,57,4.37,-24)]:
+        joint(h,(X(s),0,2.9),(0,1,0),rad(angle),'loading','fuselage',
+              motion=[(0,0),(.60,0),(1,1)])
+        cargo_floor(h,s,end,2.47,2.90,top,h)
+    pivot=Vector((X(57),0,4.37))
+    tip=pivot+Matrix.Rotation(rad(63),3,'Y')@Vector((-2,0,.49))
+    joint('aft_pressure_door',pivot,(0,1,0),rad(-63),'loading','fuselage','aft_ramp',
+          motion=[(0,0),(.74,0),(1,1)])
+    cargo_floor('Pressure door ramp extension',57,LENGTH/2-tip.x,2.47,pivot.z,tip.z,'aft_pressure_door')
+    # Individual flush panes fan out from the centre-post onto the flight deck sides.
+    for side in (-1,1):
+        for i,(a,b) in enumerate([(65,89),(45,64),(30,44),(22,29)]):
+            verts=[]
+            for j in range(6):
+                for k in range(6):
+                    f=k/5
+                    theta=a+(b-a)*f
+                    station=5.05+3.35*(1-math.sin(rad(theta)))+1.45*(1-math.sin(rad(theta)))**2
+                    s=station+(1.10+.36*math.cos(rad(theta)))*j/5
+                    p=skin(s,rad(theta),.040)
+                    verts.append((p.x,side*p.y,p.z))
+            mesh('Cockpit pane '+str(i),verts,d.grid_faces(6,6,False,False),'glass','windshield')
+        # Outline the hinged visor along its actual model seam.
+        last=None
+        for deg in range(-80,90,4):
+            a=rad(deg)
+            p=skin(seam(a),a,.01)
+            p.y*=side
+            if last is not None:
+                c.rod('Visor seal',last,p,.024,d.M['radome'],'fuselage','visor',6)
+            last=p
+        for s in (12,14.1,42,44.2,46.4,48.6,50.8):
+            verts=[skin(s+ds,rad(a),.018) for ds,a in [(-.18,34),(.18,34),(.18,39),(-.18,39)]]
+            mesh('Upper deck port',[(p.x,p.y*side,p.z) for p in verts],[(0,1,2,3)],'glass','cockpit')
+
+
+def visor_guides():
+    # Telescoping side stays keep a visible connection throughout the guided lift.
+    r=d.RIG['visor']
+    pv=Vector(r['pivot'])
+    for side in (-1,1):
+        pin=skin(6.5,rad(35),-.10)
+        pin.y*=side
+        base=Vector((X(15),pin.y,6.25))
+        direction=(pin-base).normalized()
+        neutral=math.atan2(direction.z,direction.x)
+        for inner in (False,True):
+            name=f'visor_guide_{side}_'+('piston' if inner else 'barrel')
+            samples=[]
+            for i in range(21):
+                t=i/20
+                v=min(1,max(0,(t-.08)/(.62-.08)))
+                angle=r['angle']*v
+                at=pv+Matrix.Rotation(angle,3,'Y')@(pin-pv)
+                delta=at-base
+                correction=neutral-math.atan2(delta.z,delta.x)
+                samples.append((t,correction-angle if inner else correction))
+            total=samples[-1][1]
+            joint(name,pin if inner else base,(0,1,0),total,'loading','fuselage',
+                  parent='visor' if inner else None,motion=[(t,v/total) for t,v in samples])
+            a,b=(pin-4.9*direction,pin) if inner else (base,base+6.3*direction)
+            c.rod(name,a,b,.085 if inner else .14,d.M['steel' if inner else 'dark'],'fuselage',name)
+
+
+def markings(side):
+    # Wrap lettering from Blender's built-in font onto both sides of the airframe.
+    font=bpy.data.curves.new('Fuselage stencil','FONT')
+    font.body='U.S. AIR FORCE'
+    font.size=.51
+    font.align_x='CENTER'
+    ob=bpy.data.objects.new('Stencil layout',font)
+    bpy.context.collection.objects.link(ob)
+    bpy.context.view_layer.update()
+    layout=bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    verts=[]
+    for v in layout.vertices:
+        station=15.35+v.co.x*side
+        _,bottom,top=c.profile(STATIONS,station)
+        level=(6.94+v.co.y-(top+bottom)/2)/((top-bottom)/2)
+        p=skin(station,math.asin(math.copysign(abs(level)**(1/.86),level)),.024)
+        verts.append((p.x,p.y*side,p.z))
+    layout.calc_loop_triangles()
+    mesh('Low visibility USAF titles',verts,[tuple(t.vertices) for t in layout.loop_triangles],
+         'dark','fuselage',smooth=False)
+    bpy.data.objects.remove(ob,do_unlink=True)
+    bpy.data.meshes.remove(layout)
+    bpy.data.curves.remove(font)
+
+
+def wing(side):
+    tag='L' if side==1 else 'R'
+    # Swept high wing, with anhedral towards the tip.
+    w=d.Surface(lambda u:24.8+.574*u,lambda u:40.5+.23*u,
+                lambda u:9.28-.066*u,lambda u:.128-.05*u/(SPAN/2),(0,1,0),UP,side)
+    w.solid('Centre box '+tag,[0,3.35],0,1,'skin','wing')
+    w.solid('Main box '+tag,[3.35,10,20,30,32.9],.13,.70,'skin','wing')
+    w.solid('Rounded tip '+tag,[32.9,SPAN/2],0,1,'skin','wingtip')
+    # Fixed leading-edge cuffs carry the two pylons. Leave clearance for the
+    # swept slat hinge as well as the static width of each pylon.
+    for centre in (10.35,20.95):
+        w.solid('Pylon cuff '+tag,[centre-.64,centre+.64],0,.13,'skin','wing')
+    for i,(u,v) in enumerate([(3.37,6.60),(6.63,9.64),(11.20,15.50),(15.53,20.24),
+                              (21.80,25.45),(25.48,29.30),(29.33,32.88)]):
+        h=f'slat_{tag}{i+1}'
+        p,q=w.point(u,.13),w.point(v,.13)
+        joint(h,p,q-p,rad(16),'slats','wing',probe=w.point(u,0),want=DOWN)
+        ob=w.solid(h,[u,v],0,.13,'slat','wing',h)
+        ob['slide']=(.40,0,-.16)
+    for i,(u,v,channel) in enumerate([(3.35,10,'flaps'),(10.025,13,'ailerons'),
+                                       (13.025,20,'flaps'),(20.025,25.8,'flaps'),
+                                       (25.825,32.9,'ailerons')]):
+        want=DOWN if channel=='flaps' or side==1 else UP
+        w.hinged(f'{channel}_{tag}{i}',u,v,.70,rad(40 if channel=='flaps' else 21),
+                 channel,'wing','control',want,(-.82,0,-.18) if channel=='flaps' else None)
+    for i in range(6):
+        u=4+i*3.6
+        v=u+3.50
+        h=f'spoiler_{tag}{i}'
+        p,q=w.point(u,.53,1),w.point(v,.53,1)
+        joint(h,p,q-p,rad(48),'spoilers','wing',probe=w.point(u,.69,1),want=UP)
+        w.skin_panel(h,u,v,.53,.69,1,'control','wing',h)
+    for u,flap in [(6.3,0),(15,2),(21.8,3),(25.1,3)]:
+        hinge=f'flaps_{tag}{flap}'
+        chord=w.te(u)-w.le(u)
+        split=w.point(u,.70,-1)-Vector((0,0,.31))
+        nose=split+Vector((.18*chord,0,.12))
+        fore=.18*chord
+        d.revolve('Flap track fixed '+tag,nose,
+                  [(0,.018),(.29*fore,.14),(.7*fore,.205),(fore-.08,.195)],
+                  'skin','wing',sides=24,caps=True)
+        # Identical rotation AND translation to its flap, with the tail skin
+        # below the lower airfoil throughout the Fowler travel.
+        tail=d.revolve('Flap track aft '+tag,split,
+                       [(0,.19),(.11*chord,.21),(.28*chord,.13),(.37*chord,.018)],
+                       'skin','wing',hinge,sides=24,caps=True)
+        tail['slide']=d.BY_NAME[hinge]['slide'][:]
+        attach=w.point(u,.76,-1)
+        link=c.rod('Track carriage '+tag,attach,split-Vector((.06*chord,0,0)),.08,
+                   d.M['steel'],'wing',hinge)
+        link['slide']=tail['slide'][:]
+        track_guide(tag,u,hinge,split)
+    tail=d.Surface(lambda u:59.3+.65*u,lambda u:68.65+.497*u,
+                   lambda u:19.44-.024*u,lambda u:.082,(0,1,0),UP,side)
+    trim='stabilizer_trim_'+tag
+    joint(trim,tail.point(0,.52),(0,1,0),rad(5),'trim','hstab')
+    tail.solid('T-tail stabilizer '+tag,[0,6,13.38],0,.69,'skin','hstab',trim)
+    for i,(u,v) in enumerate([(0,6),(6.025,13.38)]):
+        tail.hinged(f'elevator_{tag}{i}',u,v,.69,rad(22),'elevators','hstab','control',UP,parent=trim)
+
+
+def track_guide(tag,u,hinge,split):
+    """Guide exposed in the slot between the fixed nose and travelling housing."""
+    rig=d.RIG[hinge]
+    pivot=Vector(rig['pivot'])
+    slide=Vector(d.BY_NAME[hinge]['slide'])
+    mount=split+Vector((.52,0,.04))
+    pickup=split-Vector((.36,0,0))
+    directions=[]
+    for i in range(21):
+        t=i/20
+        rot=Matrix.Rotation(t*rig['angle'],3,rig['axis'])
+        directions.append(pivot+rot@(pickup-pivot+t*slide)-mount)
+    neutral=directions[0].normalized()
+    axis=neutral.cross(directions[-1]).normalized()
+    turns=[math.atan2(axis.dot(neutral.cross(v)),neutral.dot(v)) for v in directions]
+    name=f'track_guide_{tag}{u:g}'
+    joint(name,mount,axis,turns[-1],'flaps','wing',
+          motion=[(i/20,a/turns[-1]) for i,a in enumerate(turns)])
+    reach=max(v.length for v in directions)+.04
+    c.rod('Flap guide rail '+tag,mount,mount+neutral*reach,.063,d.M['steel'],'wing',name)
+
+
+def fin():
+    f=d.Surface(lambda z:53.3+.62*(z-8),lambda z:67.75+.12*(z-8),
+                lambda z:0,lambda z:.075,(0,0,1),(0,1,0))
+    f.solid('Swept vertical stabilizer',[8,10,15,19.84],0,.72,'skin','vstab')
+    for i,(lo,hi) in enumerate([(8,14.3),(14.32,19.84)]):
+        f.hinged('rudder_'+str(i),lo,hi,.72,rad(24),'rudder','vstab','control',(0,1,0))
+
+
+def engine(side,u,tag):
+    le=24.8+.574*u
+    z=9.28-.066*u-2.43
+    x,y=X(le-4.05),side*u
+    ctr=(x,y,z)
+    def ring(name,profile,mat,hinge=None):
+        return d.revolve(name+' '+tag,ctr,profile,mat,'engine',hinge,sides=48)
+    ring('Rounded inlet',[(.02,1.22),(0,1.28),(.09,1.39),(.40,1.46),(1.01,1.474)],'skin')
+    ring('Inlet liner',[(.02,1.22),(.2,1.19),(.91,1.18)],'edge')
+    d.fan_cowl(ctr,tag,'CF6-80C2')
+    ring('Cascade vanes',[(2.16,1.37),(3.32,1.34)],'dark')
+    for i in range(9):
+        t=2.22+i*.11
+        ring('Cascade ring',[(t,1.36),(t+.035,1.378)],'steel')
+    h='reverser_'+tag
+    joint(h,ctr,(1,0,0),0,'reverse','engine')
+    sleeve=ring('Translating reverser sleeve',[(2.165,1.477),(3.2,1.45),(4.45,1.24),(4.48,1.18)],'skin',h)
+    sleeve['slide']=(-.93,0,0)
+    ring('Core exhaust',[(3.5,.92),(4.8,.84),(5.6,.67),(5.65,.59)],'steel')
+    ring('Tail cone',[(5.05,.60),(5.7,.52),(6.55,.055)],'dark')
+    ring('Fan backing',[(.94,1.18),(.95,.23)],'dark')
+    h=c.rotor('CF6_fan_'+tag,ctr,37)
+    ring('Conical spinner',[(.92,.32),(.64,.27),(.43,.13),(.39,.018)],'edge',h)
+    c.rotor_blades('CF6 swept fan blades '+tag,ctr,
+                   [(.79,.29,-.10),(.63,1.15,.08),(.77,1.15,.18),(.91,.29,.06)],
+                   38,.032,d.M['steel'],h)
+    d.extrude('Streamlined pylon '+tag,[(x-dx,y,z+dz) for dx,dz in
+              [(1.2,1.38),(3.6,2.41),(7.6,2.60),(7.1,1.88),(4.6,1.05),(2.9,1.41)]],
+              (0,.43,0),'skin','engine')
+
+
+def wheelset(tag, x, y, parent, nose):
+    r=.63
+    steer=parent
+    if nose or tag.endswith('rear'):
+        steer='steer_'+tag
+        joint(steer,(x,y,r),(0,0,1),rad(42 if nose else -14),'steer','gear',parent)
+    truck=steer
+    if not nose:
+        truck='turn_truck_'+tag
+        joint(truck,(x,y,r),(0,0,1),rad(90 if y>0 else -90),'gear','gear',steer,
+              motion=[(0,0),(.10,0),(.40,1),(1,1)])
+        c.rod(tag+' steering knuckle',(x,y,r),(x,y,r+.29),.19,d.M['steel'],'gear',steer)
+    # The six-wheel truck has TWO axles; the aft axle carries two duals.
+    axles = [(0,(-.78,-.30,.30,.78))] if nose else [
+        (.81,(-.56,.56)),(-.81,(-.91,-.41,.41,.91))]
+    for i,(dx,stations) in enumerate(axles):
+        c.rod(tag+' axle',(x+dx,y+min(stations),r),(x+dx,y+max(stations),r),
+              .135,d.M['steel'],'gear',truck)
+        h=f'wheel_axle_{tag}{i}'
+        joint(h,(x+dx,y,r),(0,1,0),math.tau,'wheels','gear',truck)
+        for dy in stations:
+            d.wheel(tag,(x+dx,y+dy,r),h,r,.40)
+            # Hub holes make rotation visible without tyre markings.
+            for k in range(5):
+                a=k*math.tau/5
+                xx,zz=x+dx+.19*math.cos(a),r+.19*math.sin(a)
+                c.rod('Hub recess',(xx,y+dy-.210,zz),(xx,y+dy+.210,zz),
+                      .044,d.M['dark'],'gear',h,8)
+    if not nose:
+        c.rod('Truck beam '+tag,(x-.82,y,r),(x+.82,y,r),.17,d.M['steel'],'gear',truck)
+
+
+def gear(s,y,tag,nose=False):
+    x=X(s)
+    h='retract_'+tag
+    axis=(0,1,0) if nose else (1,0,0)
+    ang=88 if nose else (-91 if y>0 else 91)
+    mount=3.29 if nose else 4.10
+    joint(h,(x,y,mount),axis,rad(ang),'gear','gear',
+          motion=[(0,0),(.39 if not nose else .18,0),(.84,1),(1,1)])
+    c.rod(tag+' oleo piston',(x,y,.68),(x,y,mount),.145,d.M['steel'],'gear',h)
+    c.rod(tag+' torque link',(x+.28,y,.83),(x,y,1.67),.065,d.M['edge'],'gear',h)
+    wheelset(tag,x,y,h,nose)
+    # The outer cylinder moves with the airframe as the lower piston telescopes.
+    c.rod(tag+' fixed trunnion sleeve',(x,y,2.16),(x,y,3.34),.215,d.M['dark'],'fuselage')
+
+
+
+def bay_band(tag,start,end,point,count,cuts):
+    """Tile one section of skin in its closed pose. Four tiles become folding doors."""
+    stations=[start+(end-start)*i/10 for i in range(11)]
+    def patch(name,first,last,transform=None,hinge=None):
+        indices=range(first,last+1)
+        verts=[point(s,i*math.tau/count) for s in stations for i in indices]
+        if transform:
+            verts=[transform(p) for p in verts]
+        return mesh(name,verts,d.grid_faces(len(stations),len(indices),False,False),
+                    'control' if hinge else 'skin','fuselage',hinge)
+
+    left,fold_l,centre,fold_r,right=cuts
+    patch('Bay surround '+tag,0,left)
+    patch('Bay surround '+tag,right,count)
+    mid=(start+end)/2
+    timing=[(0,0),(.85,0),(1,1)]
+    for outer,fold,inner in [(left,fold_l,centre),(right,fold_r,centre)]:
+        edge=point(mid,math.tau*outer/count)
+        crease=point(mid,math.tau*fold/count)
+        side=1 if edge.y>crease.y else -1
+        door=f'bay_door_{tag}_{outer}'
+        open_angle=side*rad(110 if tag=='nose' else 82)
+        fold_angle=-side*rad(153)
+        outer_rot=Matrix.Rotation(open_angle,3,'X')
+        fold_rot=Matrix.Rotation(fold_angle,3,'X')
+
+        def opened(p):
+            return edge+outer_rot@(p-edge)
+
+        joint(door,edge,(1,0,0),-open_angle,'gear','fuselage',motion=timing)
+        patch(door,min(outer,fold),max(outer,fold),opened,door)
+        leaf='fold_'+door
+        joint(leaf,opened(crease),(1,0,0),-fold_angle,'gear','fuselage',door,motion=timing)
+        patch(leaf,min(fold,inner),max(fold,inner),
+              lambda p: opened(crease+fold_rot@(p-crease)),leaf)
+
+
+def sponson(side):
+    rows=[(23,.04,3.55,.04),(25,.83,3.48,.64),(28,1.37,3.53,1.33),
+          (31,1.63,3.57,1.55),(40.5,1.63,3.57,1.55),(44,1.34,3.64,1.2),
+          (47.5,.74,3.89,.60),(50,.04,4.2,.04)]
+    def point(s,a):
+        r,z,h=c.profile(rows,s)
+        return Vector((X(s),side*(3.83+r*math.cos(a)),z+h*math.sin(a)))
+    count=80
+    tag='L' if side==1 else 'R'
+    bays=[(32.19,'front'),(38.08,'rear')]
+    bounds=[23]
+    for station,pos in bays:
+        a,b=station-1.96,station+1.96
+        bay_band(tag+pos,a,b,point,count,(54,58,63,67,72))
+        bounds.extend((a,b))
+    bounds.append(50)
+    for start,end in zip(bounds[::2],bounds[1::2]):
+        n=math.ceil((end-start)/.4)
+        verts=[point(start+(end-start)*j/n,i*math.tau/count)
+               for j in range(n+1) for i in range(count)]
+        faces=d.grid_faces(n+1,count,caps=False)
+        if start==23:
+            faces.append(tuple(reversed(range(count))))
+        if end==50:
+            faces.append(tuple(range(n*count,(n+1)*count)))
+        mesh('Main gear sponson '+tag,verts,faces,'skin','fuselage')
+
+
+CONTROLS = [
+    ('flaps',c.tr('後緣襟翼','Trailing-edge flaps','後縁フラップ'),0),
+    ('slats',c.tr('前緣縫翼','Leading-edge slats','前縁スラット'),0),
+    ('spoilers',c.tr('擾流板','Spoilers','スポイラー'),0),
+    ('ailerons',c.tr('內、外側副翼','Inboard and outboard ailerons','内外エルロン'),-1),
+    ('elevators',c.tr('升降舵','Elevators','エレベーター'),-1),
+    ('trim',c.tr('水平安定面配平','Stabilizer pitch trim','水平安定板トリム'),-1),
+    ('rudder',c.tr('分段方向舵','Split rudder','分割ラダー'),-1),
+    ('gear',c.tr('起落架收放','Landing gear retraction','降着装置の格納'),0),
+    ('steer',c.tr('地面轉向','Ground steering','地上操向'),-1),
+    ('wheels',c.tr('機輪滾動','Wheel rotation','車輪の回転'),0),
+    ('reverse',c.tr('反推套筒','Thrust reverser sleeves','逆推力スリーブ'),0),
+    ('fan_cowl',c.tr('風扇整流罩','Fan cowl doors','ファンカウル'),0),
+    ('loading',c.tr('跪姿裝卸、前後貨艙門與坡道','Kneeling, cargo doors and ramps','ニーリング・前後貨物扉・ランプ'),0)]
+
+
+def demo_timeline():
+    """Separate airborne and ground-loading phases in the reusable files."""
+    scene=bpy.context.scene
+    scene.frame_end=181
+    scene.render.fps=30
+    body=bpy.data.objects.new('Kneeling airframe',None)
+    scene.collection.objects.link(body)
+    for ob in list(d.OBJECTS)+[r['object'] for r in d.RIG.values() if r['part']!='gear']:
+        if ob.parent is None and ob.get('partId')!='gear':
+            ob.parent=body
+    for frame,down in [(1,0),(91,0),(151,1),(181,0)]:
+        body.location.z=-DROP*down
+        body.keyframe_insert('location',frame=frame)
+    for rig in d.RIG.values():
+        ob=rig['object']
+        ob.animation_data_clear()
+        if 'rpm' in rig:
+            # Continuous low-speed rotation for inspection in the exported clip.
+            for frame in (1,81,181):
+                ob.rotation_axis_angle=(math.tau*rig['rpm']/60*(min(frame,81)-1)/30,*rig['axis'])
+                ob.keyframe_insert('rotation_axis_angle',frame=frame)
+            continue
+        a,b,end=(91,151,181) if rig['channel']=='loading' else (1,46,81)
+        if rig['channel'] in ('fan_cowl','reverse','steer','wheels'):
+            a,b,end=81,86,91
+        for t,amount in rig.get('motion',[(0,0),(1,1)]):
+            ob.rotation_axis_angle=(rig['angle']*amount,*rig['axis'])
+            for f in (a+(b-a)*t,end-(end-b)*t):
+                ob.keyframe_insert('rotation_axis_angle',frame=f)
+    for ob in d.OBJECTS:
+        if 'slide' not in ob:
+            continue
+        ob.animation_data_clear()
+        a,b,end=(81,86,91) if d.RIG[ob['joint']]['channel']=='reverse' else (1,46,81)
+        for frame,amount in [(a,0),(b,1),(end,0)]:
+            ob.location=Vector(ob['slide'])*amount
+            ob.keyframe_insert('location',frame=frame)
+    scene.frame_set(1)
+
+
+def build():
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    for key,color,metal in [('skin',(.29,.315,.34),.15),('control',(.255,.28,.30),.15),
+                            ('radome',(.18,.205,.22),.10),('slat',(.34,.365,.38),.25),
+                            ('deck',(.25,.27,.26),.25),('edge',(.47,.51,.53),.60),
+                            ('steel',(.40,.44,.46),.70),('rubber',(.023,.027,.031),0),
+                            ('glass',(.033,.091,.12),.35),('dark',(.05,.055,.06),.20)]:
+        d.M[key]=c.material(key,color,metal)
+    d.M.update(blue=d.M['skin'],metal=d.M['edge'])
+    fuselage()
+    fin()
+    gear(13.8,0,'nose',True)
+    for side,tag in [(1,'L'),(-1,'R')]:
+        markings(side)
+        wing(side)
+        sponson(side)
+        for u,number in [(10.35,'1'),(20.95,'2')]:
+            engine(side,u,tag+number)
+        for s,pos in [(32.19,'front'),(38.08,'rear')]:
+            gear(s,4.23*side,tag+pos)
+    d.recalc_normals()
+    anchors=dict(fuselage=(X(27),0,10),cockpit=(X(8),0,9.2),windshield=(X(6),1.2,8.5),
+                 wing=(X(38),15,8.5),wingtip=(X(45),33.1,7.1),engine=(X(28),10.35,6.2),
+                 hstab=(X(68),6.2,19.3),vstab=(X(64),0,16),gear=(X(32.19),4.23,.85))
+    lo,hi=d.export_model('c5m','c5m','SKY ARCHIVE original C-5M / USAF dimensional reference',CONTROLS,anchors)
+    assert abs(hi[0]-lo[0]-LENGTH)<.05 and abs(hi[1]-lo[1]-SPAN)<.02
+    assert abs(hi[2]-HEIGHT)<.12 and abs(lo[2])<.01
+    path=d.ROOT/'models/c5m.json'
+    model=json.loads(path.read_text())
+    model['meta'].update(wheelRadius=.63*c.SCALE,kneelDrop=DROP*c.SCALE)
+    path.write_text(json.dumps(model,separators=(',',':')),encoding='utf8')
+    demo_timeline()
+    bpy.ops.wm.save_as_mainfile(filepath=str(d.ROOT/'models/blender/c5m.blend'),compress=True)
+    export_glb()
+
+
+if __name__=='__main__':
+    build()

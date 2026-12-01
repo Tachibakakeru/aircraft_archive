@@ -7,7 +7,8 @@
   },
   "sources": [
     "https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104492/c-5m-super-galaxy/",
-    "https://www.af.mil/News/Article-Display/Article/130656/c-5-still-going-strong-after-38-years/"
+    "https://www.af.mil/News/Article-Display/Article/130656/c-5-still-going-strong-after-38-years/",
+    "https://www.dvidshub.net/image/6664821/60amxs-maintainers-service-c-5m-super-galaxy"
   ],
   "specifications": {
     "機組員與載客": [
@@ -99,7 +100,9 @@
     "wing",
     "vstab",
     "gear",
-    "cockpit"
+    "cockpit",
+    "hstab",
+    "wingtip"
   ],
   "parts": {
     "overview": {
@@ -330,6 +333,40 @@
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
         }
       ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "HORIZONTAL STABILIZER",
+      "summary": {
+        "zh": "T 尾頂部的左右水平尾翼各帶分段升降舵。",
+        "en": "Each side of the high-mounted tailplane carries segmented elevators.",
+        "ja": "T尾翼の左右の水平安定板に分割式の昇降舵があります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "WINGTIP",
+      "summary": {
+        "zh": "高置後掠翼向外下反，末端為傳統翼尖。",
+        "en": "The high swept wing slopes down outboard and ends in a conventional tip.",
+        "ja": "高翼の後退翼は外側に下反角を持ち、通常型の翼端で終わります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
     }
   }
 }

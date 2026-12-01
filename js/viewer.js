@@ -22,7 +22,7 @@ function loadData(){
   if (local){
     try { return Promise.resolve(JSON.parse(local)); } catch {}
   }
-  return fetch(`data/${MODEL_ID}.json?v=210`).then(r => { if(!r.ok) throw 0; return r.json(); });
+  return fetch(`data/${MODEL_ID}.json?v=${MODEL_ID === "c5m" ? 236 : 210}`).then(r => { if(!r.ok) throw 0; return r.json(); });
 }
 
 // 3D 模型是可選的（如 DC-9、707 家族等尚未建過幾何的機型只有規格文案，
@@ -31,7 +31,7 @@ function loadData(){
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetch(`models/${MODEL_ID}.json?v=${MODEL_ID === "an225" ? 234 : 224}`).then(r => r.ok ? r.json() : null).catch(() => null)
+  fetch(`models/${MODEL_ID}.json?v=${MODEL_ID === "c5m" ? 239 : MODEL_ID === "an225" ? 234 : 224}`).then(r => r.ok ? r.json() : null).catch(() => null)
 ]).then(([DATA, MODEL]) => init(DATA, MODEL || { parts: {}, anchors: {}, meta: {} }))
   .catch(() => fail(I18N.t("viewer.loaderror").replace("{id}", MODEL_ID)));
 
@@ -275,6 +275,12 @@ function init(DATA, MODEL){
     return start ? Math.max(0, Math.min(1, (amount - start) / (1 - start))) : amount;
   }
   function applyDeploy(){
+    if (MODEL?.meta?.kneelDrop && articulation.loading){
+      const drop = MODEL.meta.kneelDrop * articulation.loading.now;
+      for (const group of airplane.children){
+        if (group.userData.partId && group.userData.partId !== "gear") group.position.y = -drop;
+      }
+    }
     for (const pv of surfaces){
       if (pv.userData.channel){
         const state = articulation[pv.userData.channel];
@@ -357,7 +363,7 @@ function init(DATA, MODEL){
       sprite.scale.set(size, size, 1);
       sprite.position.copy(p);
       sprite.visible = false;
-      airplane.add(sprite);
+      (MODEL.meta?.kneelDrop && fus ? fus : airplane).add(sprite);
       navLights.push({ sprite, kind });
     }
     add(0xff2a2a, minZ, "steady");                       // 左翼尖紅燈
@@ -709,7 +715,7 @@ function init(DATA, MODEL){
   const anchorWorld = new THREE.Vector3();
   function updateCallout(){
     if (!selected) return;
-    anchorWorld.copy(selected.userData.anchor).applyMatrix4(airplane.matrixWorld);
+    anchorWorld.copy(selected.userData.anchor).applyMatrix4(selected.matrixWorld);
     const v = anchorWorld.clone().project(camera);
     const x = ( v.x + 1) / 2 * innerWidth;
     const y = (-v.y + 1) / 2 * innerHeight;
@@ -818,7 +824,7 @@ function init(DATA, MODEL){
     if (!showHotspots) return;
     for (const [id, el] of Object.entries(hotspots)){
       const g = partGroups[id];
-      _hsVec.copy(g.userData.anchor).applyMatrix4(airplane.matrixWorld);
+      _hsVec.copy(g.userData.anchor).applyMatrix4(g.matrixWorld);
       const v = _hsVec.clone().project(camera);
       const behind = v.z > 1;                                // 在相機後方
       if (el.hidden !== behind) el.hidden = behind;           // 狀態改變時才動 DOM

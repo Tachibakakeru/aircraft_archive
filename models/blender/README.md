@@ -158,3 +158,21 @@ python tools/check_an225_model.py
 最後一個指令產生含貼圖與分件鉸鏈的 an225.blend 和 an225.glb。時間軸先展示飛行操縱面與起落架，再展示地面裝載。網頁可分別操作各通道。
 
 An-225 六具 D-18T 各建 33 片扭轉風扇葉片，幾何配合既有進氣道口徑。金屬前緣與中心整流錐隨轉子轉動，後方暗面固定。[實機特寫](https://commons.wikimedia.org/wiki/File:D-18T_-_Antonov_An-225.JPG)；[葉片數參考](https://nzdr.ru/data/media/biblio/voentech/ychebnikiav597.pdf)。葉型、厚度與間隙為展示近似。
+
+## Lockheed C-5M Super Galaxy（2026-12-01）
+
+原創幾何採公尺建模，三軸包圍盒為長 75.30、寬 67.89、高 19.84 公尺。高翼具下反角，T 尾可調配平，升降舵掛於安定面。M 型四具 CF6-80C2-L1F 的進氣道內建獨立風扇與整流錐，另有風扇罩與滑動反推套筒。[美國空軍規格](https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104492/c-5m-super-galaxy/) · [原廠機型圖冊](https://www.lockheedmartin.com/content/dam/lockheed-martin/aero/documents/c5/c5_brochure_m11-1132343b.pdf) · [美方配平致動器說明](https://sam.gov/opp/665992b20c574c08afefa6a095325359/view)
+
+四輪鼻架加上四組六輪主架。每組主架前軸兩輪、後軸四輪，收放時先轉輪架、再向內折收，輪艙門最後合攏。裝卸滑桿連動機身水平下降、機鼻上掀、尾部雙瓣門、兩端坡道與後坡道延伸段。保留貫通貨艙與頂層駕駛艙。[主輪照片與機構說明](https://www.dvidshub.net/image/6664821/60amxs-maintainers-service-c-5m-super-galaxy) · [機鼻導引機構實拍](https://www.amc.af.mil/News/Photos/igphoto/2002067909/)
+
+截面站位、門鉸鏈、風扇葉型與轉速、舵面行程及跪姿下降量為視覺展示近似；裝卸展示採水平跪姿。可分別控制升力裝置、操縱面、起落架及引擎。Blender 與 GLB 時間軸先示範飛行操縱、再示範地面裝卸。
+
+```powershell
+& 'D:/blender.exe' -b --python-exit-code 1 -P tools/build_c5m_blender.py
+& 'D:/blender.exe' -b models/blender/c5m.blend --python-exit-code 1 -P tools/check_c5m_blender.py
+python tools/make_thumb.py models/c5m.json assets/thumb_c5m.png
+python tools/check_model_inventory.py
+python tools/build_silhouettes.py
+```
+
+C-5M 的五座輪艙採同一截面網格分出艙口與四片折門，門片以完全閉合的曲面反算張開姿態。襟翼滑軌整流罩分固定前段與可動後段，兩段由導軌連接。前緣縫翼在引擎吊架處以固定前緣銜接。回歸檢查包含 20 片門的每條外邊與鄰接曲面吻合（容差 1 mm），以及襟／縫翼每 1% 行程的幾何干涉。

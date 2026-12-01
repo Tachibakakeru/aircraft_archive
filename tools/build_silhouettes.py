@@ -74,7 +74,7 @@ FAMILY = [
     (r"767-2", "b762"), (r"767-4", "b764"), (r"767", "b763"),
     (r"777-2|777F|777-8", "b772"), (r"777", "b773"), (r"787-8", "b788"), (r"787", "b789"),
     (r"707|720", "b707"), (r"717|MD-95", "b717"), (r"727", "b727"), (r"DC-9", "dc9"), (r"MD-8|MD-9", "md80"),
-    (r"DC-10|KC-10", "dc10"), (r"MD-11", "md11"), (r"An-225", "an225"), (r"An-124|C-5|Il-76|C-17|A400M", "an225"),
+    (r"DC-10|KC-10", "dc10"), (r"MD-11", "md11"), (r"An-225", "an225"), (r"C-5", "c5m"), (r"An-124|Il-76|C-17|A400M", "an225"),
     (r"CRJ ?900|CRJ ?1000", "crj900"), (r"CRJ", "crj700"), (r"E17|E-17|ERJ-17", "e170"), (r"E19|E-19|E2", "e190"),
     (r"ERJ|BAe 146|Avro RJ|C909|ARJ21", "bae146"), (r"Concorde|Tu-144", "concorde"),
     (r"Q400|Dash 8|DHC-8", "q400"), (r"ATR|Saab|Dornier 328|Twin Otter|Caravan|C-130|Hercules|Y-12|Beech 1900|King Air", "atr42"),

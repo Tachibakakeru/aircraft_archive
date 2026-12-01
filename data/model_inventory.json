@@ -1,8 +1,8 @@
 {
-  "updated": "2026-11-27",
+  "updated": "2026-12-01",
   "fleetCount": 210,
-  "modelCount": 50,
-  "missingCount": 160,
+  "modelCount": 51,
+  "missingCount": 159,
   "missing": [
     {
       "id": "c909",
@@ -798,11 +798,6 @@
       "id": "c5c",
       "name": "Lockheed C-5C Galaxy",
       "manufacturer": "Lockheed"
-    },
-    {
-      "id": "c5m",
-      "name": "Lockheed C-5M Super Galaxy",
-      "manufacturer": "Lockheed Martin"
     }
   ]
 }
