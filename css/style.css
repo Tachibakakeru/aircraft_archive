@@ -738,10 +738,40 @@ body{background:radial-gradient(1100px 600px at 80% 0%, var(--bg-glow) 0%, trans
 .site-brand svg{width:30px;height:30px}
 .site-brand b{display:block;font-family:var(--display);font-size:19px;font-weight:700;letter-spacing:.06em;line-height:1}
 .site-brand small{display:block;font-size:10.5px;letter-spacing:.2em;color:var(--sky-muted);margin-top:2px}
-.site-nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto}
-.site-nav a{color:var(--sky-ink);text-decoration:none;font-size:13.5px;font-weight:500;padding:7px 12px;border-radius:99px;white-space:nowrap;opacity:.88}
-@media (hover:hover){.site-nav a:hover{background:var(--glass);opacity:1}}
-.site-nav a[aria-current="page"]{background:var(--sky-ink);color:var(--sky-1);opacity:1;font-weight:700}
+.site-nav{display:flex;gap:4px;margin-left:auto;min-width:0;flex-wrap:wrap}
+.site-nav a{
+  position:relative;
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:7px;
+  min-width:0;min-height:44px;padding:5px 8px;
+  color:var(--sky-ink);text-decoration:none;font-size:13.5px;font-weight:500;
+  border:1px solid var(--glass-line);border-radius:10px;background:var(--glass);
+  overflow-wrap:anywhere;
+  transition:transform 180ms ease-out,border-color 180ms ease-out,box-shadow 180ms ease-out;
+}
+.site-nav-icon{display:grid;place-items:center;width:28px;height:28px;border-radius:7px;background:var(--glass);transition:transform 180ms ease-out}
+.site-nav .site-nav-icon::before{margin:0}
+.site-nav-arrow{font:12px var(--mono);opacity:.65;transition:transform 150ms ease-out,opacity 150ms ease-out}
+.site-nav-label{animation:site-nav-text-in 240ms cubic-bezier(.2,.75,.3,1) both;transition:translate 180ms ease-out}
+.site-nav a:nth-child(2) .site-nav-label{animation-delay:35ms}
+.site-nav a:nth-child(3) .site-nav-label{animation-delay:70ms}
+.site-nav a:nth-child(4) .site-nav-label{animation-delay:105ms}
+@keyframes site-nav-text-in{
+  from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:none}
+}
+@media (hover:hover){
+  .site-nav a:hover{
+    border-color:var(--sky-ink);transform:translateY(-2px);
+    box-shadow:0 5px 12px color-mix(in srgb,var(--sky-ink) 16%,transparent);
+  }
+  .site-nav a:hover::after{content:"";position:absolute;inset:100% 0 -3px}
+  .site-nav a:hover .site-nav-icon{transform:translateY(-1px) scale(1.08)}
+  .site-nav a:hover .site-nav-label{translate:2px 0}
+  .site-nav a:hover .site-nav-arrow{opacity:1;transform:translate(2px,-2px)}
+}
+.site-nav a:active .site-nav-arrow{transform:translate(1px,-1px)}
+.site-nav a[aria-current="page"]{background:var(--sky-ink);color:var(--sky-1);font-weight:700}
+.site-nav a[aria-current="page"] .site-nav-icon{background:color-mix(in srgb,currentColor 14%,transparent)}
 .site-tools{display:flex;gap:6px;align-items:center;flex:none}
 .site-bar .site-tools .site-tool{
   font-family:var(--sans);font-size:12.5px;letter-spacing:0;line-height:1;
@@ -749,11 +779,15 @@ body{background:radial-gradient(1100px 600px at 80% 0%, var(--bg-glow) 0%, trans
   border-radius:99px;padding:8px 12px;min-height:34px;backdrop-filter:none;cursor:pointer;white-space:nowrap}
 @media (hover:hover){.site-bar .site-tools .site-tool:hover{background:var(--sky-ink);color:var(--sky-1);border-color:var(--sky-ink)}}
 .site-bar :focus-visible{outline-color:var(--sky-ink)}
-@media (max-width:760px){
+@media (max-width:960px){
   .site-bar-in{flex-wrap:wrap;row-gap:8px}
-  .site-nav{order:3;width:100%;margin-left:0}
-  .site-tools{margin-left:auto}
+  .site-nav{order:3;flex:0 0 100%;margin-left:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .site-nav a[aria-current="page"]{border-color:var(--sky-ink)}
+  .site-tools{margin-left:auto;max-width:100%;flex-wrap:wrap}
   .site-brand small{display:none}
+}
+@media (max-width:480px){
+  .site-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
 /* ── 天空頁首：.fleet-head 變成滿版天空帶，下方工具列像首頁的訂票框一樣浮在交界 ── */
