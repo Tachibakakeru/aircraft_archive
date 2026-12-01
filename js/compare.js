@@ -38,9 +38,52 @@ const $ = id => document.getElementById(id);
   btnUnit.addEventListener("click", () => I18N.cycleUnit());
   document.addEventListener("unitchange", () => { syncUnit(); renderTable(); });
 
-  $("cmp-diff").addEventListener("change", e => { diffOnly = e.target.checked; renderTable(); });
+  $("cmp-diff").addEventListener("change", e => {
+    const wrap = $("cmp-table-wrap");
+    const left = wrap.scrollLeft;
+    const toolbarBottom = document.querySelector(".cmp-topbar").getBoundingClientRect().bottom;
+    const rows = [...$("cmp-table").querySelectorAll("[data-spec-row]:not([hidden])")];
+    const anchor = rows.find(row => row.getBoundingClientRect().bottom > toolbarBottom);
+    const top = anchor?.getBoundingClientRect().top;
+    const preserveRow = anchor && rows[0].getBoundingClientRect().top <= toolbarBottom;
+    diffOnly = e.target.checked;
+    applyDifferenceFilter();
+    wrap.scrollLeft = left;
+    syncCompareOverflow();
+    if (!preserveRow) return;
+    const index = Number(anchor.dataset.specRow);
+    const remaining = [...$("cmp-table").querySelectorAll("[data-spec-row]:not([hidden])")];
+    const replacement = remaining.find(row => Number(row.dataset.specRow) >= index) || remaining.at(-1);
+    if (replacement) window.scrollBy({top:replacement.getBoundingClientRect().top - top, behavior:"instant"});
+  });
+  $("cmp-table-wrap").addEventListener("scroll", syncCompareOverflow, {passive:true});
+  const observer = new ResizeObserver(syncCompareOverflow);
+  observer.observe($("cmp-table-wrap"));
+  observer.observe($("cmp-table"));
 })();
 
+function syncCompareOverflow(){
+  const wrap = $("cmp-table-wrap");
+  const max = wrap.scrollWidth - wrap.clientWidth;
+  const hint = $("cmp-scroll-hint");
+  hint.hidden = max <= 1;
+  hint.querySelector(".cmp-scroll-directions").textContent =
+    wrap.scrollLeft <= 1 ? "→" : wrap.scrollLeft >= max - 1 ? "←" : "← →";
+  wrap.tabIndex = hint.hidden ? -1 : 0;
+}
+function applyDifferenceFilter(){
+  const rows = [...$("cmp-table").tBodies[0]?.rows || []];
+  let hasVisibleRow = false;
+  for (const row of rows.reverse()){
+    if (row.classList.contains("cat-row")){
+      row.hidden = !hasVisibleRow;
+      hasVisibleRow = false;
+    } else {
+      row.hidden = diffOnly && row.hasAttribute("data-same");
+      hasVisibleRow ||= !row.hidden;
+    }
+  }
+}
 let diffOnly = false;
 
 async function loadData(id){
@@ -143,6 +186,7 @@ function syncUrl(){
 // ── 比較表 ──
 function renderTable(){
   const table = $("cmp-table");
+  table.style.setProperty("--aircraft-count", selected.length);
   const empty = $("cmp-empty");
   renderSizeCompare();
   if (!selected.length){ table.innerHTML = ""; empty.style.display = "block"; return; }
@@ -173,10 +217,11 @@ function renderTable(){
   });
 
   // 表頭
-  let html = "<thead><tr><th></th>";
+  let html = '<colgroup><col class="cmp-label-column">' +
+    '<col class="cmp-aircraft-column">'.repeat(selected.length) + '</colgroup><thead><tr><th></th>';
   selected.forEach(id => {
     const m = craftMeta(id);
-    html += `<th><div class="craft-head">
+    html += `<th scope="col"><div class="craft-head">
       <img class="thumb" src="${m.thumb}" alt="${m.name}">
       <h2>${m.name}</h2>
       <div class="mfr">${m.manufacturer.toUpperCase()}</div>
@@ -194,17 +239,18 @@ function renderTable(){
     [I18N.t("compare.category"), id => I18N.field(craftMeta(id).category)],
     [I18N.t("compare.firstflight"), id => craftMeta(id).firstFlight],
     [I18N.t("compare.seats"), id => craftMeta(id).seats],
-  ], true);
+  ]);
 
   // 詳細規格各分類
+  let specRow = 4;
   catOrder.forEach(cat => {
     let rowsHtml = "";
     catRows[cat].forEach(label => {
+      const rowIndex = specRow++;
       const vals = selected.map(id => (lookup[id][cat] && lookup[id][cat][label]) || null);
       const strVals = vals.map(v => v == null ? null : I18N.specValue(I18N.field(v)));
       const allSame = strVals.every(v => v === strVals[0]);
-      if (diffOnly && allSame) return;   // 只顯示差異
-      rowsHtml += `<tr><td class="label-cell">${I18N.spec(I18N.field(label))}</td>`;
+      rowsHtml += `<tr data-spec-row="${rowIndex}"${allSame ? " data-same" : ""}><th scope="row" class="label-cell">${I18N.spec(I18N.field(label))}</th>`;
       strVals.forEach(v => {
         if (v == null) rowsHtml += `<td class="val na">—</td>`;
         else rowsHtml += `<td class="val${!allSame ? " diff" : ""}">${v}</td>`;
@@ -217,6 +263,8 @@ function renderTable(){
 
   html += "</tbody>";
   table.innerHTML = html;
+  applyDifferenceFilter();
+  syncCompareOverflow();
 
   // 綁定移除
   table.querySelectorAll(".remove").forEach(btn => {
@@ -229,13 +277,12 @@ function renderTable(){
 }
 
 // 產生一組來自 fleet 的資訊列（getter 版）
-function catBlock(catName, rows, alwaysShow){
+function catBlock(catName, rows){
   let rowsHtml = "";
-  rows.forEach(([label, getter]) => {
+  rows.forEach(([label, getter], index) => {
     const vals = selected.map(getter);
     const allSame = vals.every(v => v === vals[0]);
-    if (diffOnly && allSame) return;
-    rowsHtml += `<tr><td class="label-cell">${label}</td>`;
+    rowsHtml += `<tr data-spec-row="${index}"${allSame ? " data-same" : ""}><th scope="row" class="label-cell">${label}</th>`;
     vals.forEach(v => {
       if (v == null || v === "—") rowsHtml += `<td class="val na">—</td>`;
       else rowsHtml += `<td class="val${!allSame ? " diff" : ""}">${v}</td>`;

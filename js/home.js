@@ -217,9 +217,16 @@ function score(q, codes, names){
   }
   return best;
 }
-async function ensureCodes(){
-  if (D.codes) return D.codes;
-  const raw = await getJSON("data/airport_codes.json", 138) || {};
+let codesRequest;
+function ensureCodes(){
+  return codesRequest ||= loadSearchAirportCodes().then(codes => {
+    if (!codes) codesRequest = undefined;
+    return codes;
+  });
+}
+async function loadSearchAirportCodes(){
+  const raw = await getJSON("data/airport_codes.json", 138);
+  if (!raw) return null;
   const byId = new Map();
   for (const [code, a] of Object.entries(raw)) {
     const e = byId.get(a.id) || {id:a.id, name:a.name, city:a.city, codes:new Set([a.id])};
@@ -251,41 +258,68 @@ function searchAll(q){
 }
 let searchToken = 0;
 async function runSearch(){
-  const qRaw = $("#q").value.trim(), q = norm(qRaw), box = $("#results"), my = ++searchToken;
+  const qRaw = $("#q").value.trim(), q = norm(qRaw), my = ++searchToken;
   if (!q) return closeResults();
-  if (!D.codes && (scope === "all" || scope === "airports")) {
-    if (scope === "airports") { box.innerHTML = `<div class="rmsg">${esc(t("search.loading"))}</div>`; openResults(); }
-    await ensureCodes(); if (my !== searchToken) return;
-  }
-  hits = searchAll(q); active = hits.length ? 0 : -1;
-  if (!hits.length) { box.innerHTML = `<div class="rmsg">${esc(t("search.empty", {q:qRaw}))}</div>`; openResults(); return; }
+  const pending = !D.codes && (scope === "all" || scope === "airports");
+  renderSearch(qRaw, pending ? "search.loading" : null);
+  if (!pending) return;
+  const codes = await ensureCodes();
+  if (my !== searchToken) return;
+  renderSearch(qRaw, codes ? null : "search.airportsUnavailable", hits[active]?.href);
+}
+function renderSearch(qRaw, status, selectedHref){
+  const box = $("#results");
+  hits = searchAll(norm(qRaw));
+  active = hits.findIndex(h => h.href === selectedHref);
+  if (active < 0 && hits.length) active = 0;
   let html = "", last = "";
   hits.forEach((h, i) => {
     if (h.k !== last) { html += `<div class="rg">${esc(t("kind." + h.k))}</div>`; last = h.k; }
     html += `<a class="ri" role="option" id="opt${i}" data-i="${i}" href="${h.href}" aria-selected="${i === active}"><span class="code">${esc(h.code)}</span><span style="min-width:0"><span class="n">${esc(h.n)}</span><span class="s">${esc(h.sub)}</span></span><span class="k">${esc(t("kind." + h.k))}</span></a>`;
   });
-  box.innerHTML = html + `<div class="rhint">${esc(t("search.hint"))}</div>`;
+  if (status) html += `<div class="rmsg">${esc(t(status))}</div>`;
+  else if (!hits.length) html = `<div class="rmsg">${esc(t("search.empty", {q:qRaw}))}</div>`;
+  if (hits.length) html += `<div class="rhint">${esc(t("search.hint"))}</div>`;
+  box.innerHTML = html;
   openResults(); markActive();
 }
 function openResults(){ $("#results").hidden = false; $("#q").setAttribute("aria-expanded","true"); }
-function closeResults(){ $("#results").hidden = true; $("#q").setAttribute("aria-expanded","false"); active = -1; }
+function closeResults(){
+  clearTimeout(debounce);
+  debounce = undefined;
+  searchToken++;
+  $("#results").hidden = true;
+  $("#q").setAttribute("aria-expanded","false");
+  $("#q").removeAttribute("aria-activedescendant");
+  active = -1;
+}
 function markActive(){
   document.querySelectorAll("#results .ri").forEach(el => el.setAttribute("aria-selected", String(+el.dataset.i === active)));
   const el = document.getElementById("opt" + active);
   if (el) { el.scrollIntoView({block:"nearest"}); $("#q").setAttribute("aria-activedescendant", el.id); }
+  else $("#q").removeAttribute("aria-activedescendant");
 }
 let debounce;
-$("#q").addEventListener("input", () => { clearTimeout(debounce); debounce = setTimeout(runSearch, 90); });
+$("#q").addEventListener("input", () => {
+  searchToken++;
+  clearTimeout(debounce);
+  if (!norm($("#q").value)) closeResults();
+  else debounce = setTimeout(() => { debounce = undefined; runSearch(); }, 90);
+});
 $("#q").addEventListener("focus", () => { if ($("#q").value.trim()) runSearch(); if (scope === "all" || scope === "airports") ensureCodes(); });
 $("#q").addEventListener("keydown", e => {
-  if (e.key === "ArrowDown" && hits.length) { e.preventDefault(); active = (active + 1) % hits.length; markActive(); }
-  else if (e.key === "ArrowUp" && hits.length) { e.preventDefault(); active = (active - 1 + hits.length) % hits.length; markActive(); }
+  if (e.key === "ArrowDown" && !$("#results").hidden && hits.length) { e.preventDefault(); active = (active + 1) % hits.length; markActive(); }
+  else if (e.key === "ArrowUp" && !$("#results").hidden && hits.length) { e.preventDefault(); active = (active - 1 + hits.length) % hits.length; markActive(); }
   else if (e.key === "Escape") { closeResults(); }
 });
 $("#results").addEventListener("mousemove", e => { const r = e.target.closest(".ri"); if (r && +r.dataset.i !== active) { active = +r.dataset.i; markActive(); } });
-$("#booker").addEventListener("submit", async e => {
+$("#booker").addEventListener("submit", e => {
   e.preventDefault();
-  if ($("#results").hidden) await runSearch();
+  if (debounce || $("#results").hidden) {
+    clearTimeout(debounce);
+    debounce = undefined;
+    runSearch();
+  }
   const h = hits[active] || hits[0]; if (h) go(h.href);
 });
 document.addEventListener("click", e => { if (!e.target.closest("#booker") && !e.target.closest(".chip")) closeResults(); });

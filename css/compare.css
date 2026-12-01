@@ -50,7 +50,16 @@ body{min-height:100vh}
 }
 @media (hover:hover){.cmp-add:hover{border-color:var(--amber);color:var(--amber)}}
 
-.cmp-table-wrap{padding:24px;overflow-x:auto}
+.cmp-table-wrap{padding:24px;overflow-x:auto;scrollbar-width:none}
+.cmp-table-wrap:focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
+.cmp-scroll-hint{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin:0 24px;padding:7px 12px;border:1px solid var(--stroke);
+  border-radius:8px;color:var(--muted);background:var(--bg-1);font-size:12px;
+}
+.cmp-scroll-hint[hidden]{display:none}
+.cmp-scroll-hint:not([hidden]) + .cmp-table-wrap{padding-top:8px}
+.cmp-scroll-directions{color:var(--amber);font-family:var(--mono)}
 .cmp-empty{color:var(--muted);font-size:15px;padding:40px 0;text-align:center}
 
 .cmp-table{border-collapse:collapse;width:100%;min-width:max-content}
@@ -103,13 +112,39 @@ body{min-height:100vh}
   color:var(--muted);white-space:nowrap;
   font-weight:500;
   position:sticky;left:0;background:var(--bg-0);
+  z-index:1;
+}
+.cmp-table thead th:first-child{
+  left:0;z-index:2;min-width:0;
 }
 .cmp-table td.val{font-family:var(--mono);letter-spacing:.02em;color:var(--text)}
 .cmp-table td.val.diff{color:var(--amber)}
 .cmp-table td.na{color:var(--muted);opacity:.5}
 
 @media (max-width:640px){
-  .cmp-table thead th{min-width:150px}
+  .cmp-table-wrap{
+    --cmp-label-width:clamp(88px, 28cqw, 120px);
+    container-type:inline-size;
+    margin-inline:12px;
+    padding-inline:0;
+    scroll-snap-type:x mandatory;
+  }
+  .cmp-table{
+    --cmp-aircraft-width:calc(100cqw - var(--cmp-label-width));
+    table-layout:fixed;
+    min-width:0;
+    width:calc(var(--cmp-label-width) + var(--aircraft-count) * var(--cmp-aircraft-width));
+  }
+  .cmp-label-column{width:var(--cmp-label-width)}
+  .cmp-aircraft-column{width:var(--cmp-aircraft-width)}
+  .cmp-table thead th{min-width:0}
+  .cmp-table thead th[scope="col"]{
+    scroll-snap-align:start;
+    scroll-margin-inline-start:var(--cmp-label-width);
+  }
+  .cmp-scroll-hint{margin-inline:12px}
+  .cmp-table th,.cmp-table td{padding-inline:10px;overflow-wrap:anywhere}
+  .cmp-table .label-cell{white-space:normal}
 }
 
 /* 2026-11 改版：頁首工具列改為天空帶（設計紀錄 docs/site-redesign.md） */
