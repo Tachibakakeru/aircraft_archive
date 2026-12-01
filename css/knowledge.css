@@ -84,11 +84,12 @@ body{min-height:100vh}
 .kn-item{
   flex:0 0 25%;min-width:0;scroll-snap-align:center;
   display:flex;flex-direction:column;align-items:center;
+  padding-bottom:10px;
   transform-origin:center;
 }
 .kn-track-gauges .kn-item{flex-basis:33.3334%}
 .kn-item svg{width:100%;height:auto;display:block}
-.kn-item:focus-visible{outline:2px solid var(--amber);outline-offset:-2px;border-radius:12px}
+.kn-item:focus-visible{outline:2px solid var(--amber);outline-offset:-1px;border-radius:12px}
 .kn-item-name{
   margin-top:2px;padding:0 6px;max-width:100%;
   font-family:var(--sans);font-size:11px;line-height:1.3;text-align:center;
@@ -187,6 +188,23 @@ body{min-height:100vh}
   padding:20px;
 }
 .kn-overlay[hidden]{display:none}
+.kn-overlay:not([hidden]) .kn-modal{
+  animation:kn-detail-enter 240ms cubic-bezier(.22,.75,.25,1) both;
+}
+.kn-overlay:not([hidden]) .kn-view:not([hidden]) > h3{
+  animation:kn-detail-text 180ms ease-out 45ms both;
+}
+.kn-overlay:not([hidden]) .kn-view:not([hidden]) > .kn-view-summary{
+  animation:kn-detail-text 190ms ease-out 85ms both;
+}
+@keyframes kn-detail-enter{
+  from{opacity:0;transform:translate(var(--kn-enter-x,0px),var(--kn-enter-y,12px)) scale(.97)}
+  to{opacity:1;transform:none}
+}
+@keyframes kn-detail-text{
+  from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:none}
+}
 .kn-modal{
   position:relative;width:100%;max-width:560px;max-height:86vh;overflow-y:auto;
   background:var(--bg-1);border:1px solid var(--stroke);border-radius:16px;

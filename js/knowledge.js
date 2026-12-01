@@ -685,6 +685,21 @@ function wireMouseDrag(key){
 }
 
 /* ── 詳情彈窗 ── */
+let detailReturnFocus;
+function showKnowledgeOverlay(origin){
+  const overlay = $("kn-overlay");
+  if (!overlay.hidden) return;
+  detailReturnFocus = origin || document.activeElement;
+  overlay.hidden = false;
+  const modal = overlay.querySelector(".kn-modal");
+  const card = origin?.getBoundingClientRect();
+  const box = modal.getBoundingClientRect();
+  const shift = (a, b) => Math.max(-26, Math.min(26, (a - b) * .22));
+  modal.style.setProperty("--kn-enter-x", card ? shift(card.x + card.width / 2, box.x + box.width / 2) + "px" : "0px");
+  modal.style.setProperty("--kn-enter-y", card ? shift(card.y + card.height / 2, box.y + box.height / 2) + "px" : "12px");
+  modal.scrollTop = 0;
+  $("kn-modal-close").focus({preventScroll:true});
+}
 function openDetail(id){
   const t = mergedTopic(id);
   if (!t) return;
@@ -715,11 +730,20 @@ function openDetail(id){
   $("kn-view-gallery").innerHTML = imgs.filter(im => !sections.some(section => section.imageSrc === im.src)).map(renderFigure).join("");
   $("kn-edit").hidden = true;
   $("kn-view").hidden = false;
-  $("kn-overlay").hidden = false;
+  const key = topicScene(id);
+  const item = key && centeredItemEl(key);
+  showKnowledgeOverlay(item?.dataset.topic === id ? item : null);
 }
 function closeDetail(){
   $("kn-overlay").hidden = true;
   currentTopicId = null;
+  const origin = detailReturnFocus;
+  detailReturnFocus = null;
+  const id = origin?.dataset.topic;
+  const key = id && topicScene(id);
+  const centred = key && centeredItemEl(key);
+  const target = centred?.dataset.topic === id && centred ? centred : origin;
+  (target?.isConnected ? target : $("kn-search"))?.focus({preventScroll:true});
 }
 
 function escText(v){ return String(v || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c]); }
@@ -793,7 +817,7 @@ function openNewTopic(sceneKey){
   $("kn-new-fields").hidden = false;
   $("kn-view").hidden = true;
   $("kn-edit").hidden = false;
-  $("kn-overlay").hidden = false;
+  showKnowledgeOverlay();
 }
 
 function addNewTopic(){
@@ -924,11 +948,20 @@ async function boot(){
 
   $("kn-modal-close").addEventListener("click", closeDetail);
   $("kn-overlay").addEventListener("click", e => { if (e.target === $("kn-overlay")) closeDetail(); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("kn-overlay").hidden) closeDetail(); });
+  $("kn-overlay").addEventListener("keydown", e => {
+    if (e.key === "Escape"){ closeDetail(); return; }
+    if (e.key !== "Tab") return;
+    const order = [...e.currentTarget.querySelectorAll("button, a[href], input, select, textarea")]
+      .filter(el => !el.disabled && el.tabIndex >= 0 && el.getClientRects().length);
+    const first = order[0], last = order.at(-1);
+    if (e.target !== (e.shiftKey ? first : last)) return;
+    e.preventDefault();
+    (e.shiftKey ? last : first)?.focus();
+  });
 
   $("kn-view-edit").addEventListener("click", openEditor);
   $("kn-edit-cancel").addEventListener("click", () => {
-    if (isNewTopic){ closeEditor(); $("kn-overlay").hidden = true; }
+    if (isNewTopic){ closeEditor(); closeDetail(); }
     else closeEditor();
   });
 
