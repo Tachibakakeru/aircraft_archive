@@ -156,5 +156,24 @@ body{min-height:100vh}
 @media (hover:hover){.cmp-topbar .tool-btn:hover,.cmp-topbar button.ghost:hover{background:var(--sky-ink);color:var(--sky-1);border-color:var(--sky-ink)}}
 .cmp-topbar button.primary{background:var(--sky-ink);color:var(--sky-1);border-color:var(--sky-ink)}
 @media (hover:hover){.cmp-topbar button.primary:hover{background:var(--bg-1);color:var(--amber)}}
-.cmp-topbar .cmp-difftoggle{color:var(--sky-ink)}
+.cmp-topbar .cmp-difftoggle{
+  position:relative;display:inline-flex;align-items:center;gap:7px;
+  min-height:44px;padding:0 10px;border:1px solid var(--glass-line);
+  border-radius:999px;background:var(--glass);color:var(--sky-ink);
+  white-space:nowrap;cursor:pointer;
+}
+.cmp-difftoggle input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.cmp-difftoggle:has(input:focus-visible){outline:2px solid var(--sky-ink);outline-offset:3px}
+.cmp-diff-indicator{
+  display:inline-flex;align-items:center;width:28px;height:16px;padding:2px;
+  border:1px solid currentColor;border-radius:999px;
+}
+.cmp-diff-indicator::before{
+  content:"";width:10px;height:10px;border-radius:50%;
+  background:currentColor;transition:transform 150ms ease-out;
+}
+.cmp-difftoggle input:checked + .cmp-diff-indicator{
+  background:var(--sky-ink);color:var(--sky-2);border-color:var(--sky-ink);
+}
+.cmp-difftoggle input:checked + .cmp-diff-indicator::before{transform:translateX(12px)}
 .cmp-topbar :focus-visible{outline-color:var(--sky-ink)}
