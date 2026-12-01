@@ -6,6 +6,7 @@
    ═══════════════════════════════════════════════ */
 
 const MODEL_ID = new URLSearchParams(location.search).get("model") || "a320";
+const GROUPED_CONTROLS = new URLSearchParams(location.search).get("controls") !== "classic";
 const overlay = document.getElementById("overlay");
 const overlayMsg = document.getElementById("overlay-msg");
 const overlayTag = document.querySelector("#overlay .tag");
@@ -1030,6 +1031,7 @@ function init(DATA, MODEL){
   }
   function updateURL(){
     const p = new URLSearchParams();
+    if (!GROUPED_CONTROLS) p.set("controls", "classic");
     p.set("model", MODEL_ID);
     if (selectedPartId) p.set("part", selectedPartId);
     if (camDirty) p.set("cam", camStr());
@@ -1079,12 +1081,19 @@ function init(DATA, MODEL){
   const legacyDeploy = surfaces.some(({userData: s}) => !s.channel && Object.hasOwn(DEPLOY, s.type));
   const deployChannels = [...new Set(surfaces.map(s => s.userData.channel))]
     .filter(id => Object.hasOwn(deployPreset, id) && Object.hasOwn(articulation, id));
+  const channelInputs = new Map();
   function setChannel(id, value, animateDeploy = false){
     const state = articulation[id];
     state.target = value;
     state.animateDeploy = animateDeploy;
-    const slider = document.querySelector(`input[data-control="${id}"]`);
-    if (slider) slider.value = value;
+    const control = channelInputs.get(id);
+    if (!control) return;
+    control.slider.value = value;
+    if (control.readout){
+      const display = `${Math.round(control.slider.valueAsNumber * 100)}%`;
+      control.readout.textContent = display;
+      control.slider.setAttribute("aria-valuetext", display);
+    }
   }
   function isDeployed(){
     return !takeoff && (deployTarget > .5 || deployChannels.some(id => articulation[id].target !== 0));
@@ -1112,6 +1121,36 @@ function init(DATA, MODEL){
     const summary = document.createElement("summary");
     const heading = {zh: "可動部位", en: "Moving parts", ja: "可動部位"};
     details.append(summary);
+    const labels = [];
+    const groups = new Map();
+    const categories = [
+      [{zh:"操縱面", en:"Flight controls", ja:"操縦翼面"}, []],
+      [{zh:"起落架", en:"Landing gear", ja:"降着装置"}, ["gear", "steer", "wheels"]],
+      [{zh:"引擎", en:"Engines", ja:"エンジン"}, ["engine-speed", "reverse", "fan_cowl"]],
+      [{zh:"貨艙", en:"Cargo", ja:"貨物室"}, ["loading", "swingtail"]]
+    ];
+    const content = document.createElement("div");
+    if (GROUPED_CONTROLS){
+      details.classList.add("model-controls-grouped");
+      content.className = "model-controls-content";
+      details.append(content);
+      const ids = (MODEL.controls || []).map(c => c.id);
+      if (engineRotors.length) ids.push("engine-speed");
+      for (const [index, [name, members]] of categories.entries()){
+        const matches = ids.filter(id => index ? members.includes(id)
+          : !categories.slice(1).some(([, known]) => known.includes(id)));
+        if (!matches.length) continue;
+        const group = document.createElement("details");
+        group.name = "aircraft-control-group";
+        group.className = "model-controls-group";
+        group.open = !groups.size;
+        const title = document.createElement("summary");
+        group.append(title);
+        content.append(group);
+        labels.push([title, name]);
+        for (const id of matches) groups.set(id, group);
+      }
+    }
     function pauseViewForControls(){
       stopTour();
       autoRotate = false;
@@ -1155,9 +1194,8 @@ function init(DATA, MODEL){
         setEngineSpeed(value);
       });
       label.append(heading, engineSpeedInput);
-      details.append(label);
+      (groups.get("engine-speed") || details).append(label);
     }
-    const labels = [];
     for (const c of MODEL.controls || []){
       const label = document.createElement("label");
       const title = document.createElement("span");
@@ -1181,7 +1219,21 @@ function init(DATA, MODEL){
         setChannel(c.id, value);
         if (deployChannels.includes(c.id)) syncDeploy();
       });
-      label.append(title, slider); details.append(label);
+      let readout;
+      if (GROUPED_CONTROLS){
+        const field = document.createElement("span");
+        field.className = "model-speed-field";
+        readout = document.createElement("span");
+        readout.className = "model-speed-value";
+        readout.setAttribute("aria-hidden", "true");
+        field.append(title, readout);
+        label.append(field, slider);
+      } else {
+        label.append(title, slider);
+      }
+      (groups.get(c.id) || details).append(label);
+      channelInputs.set(c.id, {slider, readout});
+      setChannel(c.id, 0);
       labels.push([title, c.label]);
     }
     const reset = document.createElement("button");
@@ -1195,6 +1247,12 @@ function init(DATA, MODEL){
       syncDeploy();
     });
     details.append(reset);
+    details.addEventListener("keydown", event => {
+      if (!GROUPED_CONTROLS || event.key !== "Escape" || !details.open) return;
+      event.stopPropagation();
+      details.open = false;
+      summary.focus();
+    });
     function syncControls(){
       summary.textContent = F(heading);
       for (const [el, text] of labels) el.textContent = F(text);
@@ -1203,6 +1261,54 @@ function init(DATA, MODEL){
     syncControls();
     document.addEventListener("langchange", syncControls);
     document.querySelector(".controls").prepend(details);
+  }
+
+  if (GROUPED_CONTROLS){
+    const controls = document.querySelector(".controls");
+    const movingParts = controls.querySelector(".model-controls");
+    const dock = document.createElement("div");
+    dock.className = "viewer-dock";
+    function addDockPanel(title, content, className){
+      const panel = document.createElement("details");
+      panel.name = "viewer-dock-panel";
+      panel.className = "viewer-dock-panel";
+      const trigger = document.createElement("summary");
+      const sync = () => { trigger.textContent = F(title); };
+      sync();
+      document.addEventListener("langchange", sync);
+      content.classList.add("viewer-dock-content", className);
+      panel.append(trigger, content);
+      dock.append(panel);
+      panel.addEventListener("toggle", () => {
+        if (panel.open && movingParts) movingParts.open = false;
+      });
+      const close = () => {
+        if (content.contains(document.activeElement)) trigger.focus();
+        panel.open = false;
+      };
+      panel.addEventListener("keydown", event => {
+        if (event.key !== "Escape" || !panel.open) return;
+        event.stopPropagation();
+        close();
+      });
+      return close;
+    }
+
+    const tools = document.createElement("div");
+    for (const item of [...controls.children]){
+      if (!item.classList.contains("model-controls")) tools.append(item);
+    }
+    addDockPanel({zh:"檢視工具", en:"View tools", ja:"表示ツール"}, tools, "viewer-dock-tools");
+    const closeParts = addDockPanel({zh:"部位解說", en:"Aircraft parts", ja:"部位解説"},
+      chipsEl, "viewer-dock-parts");
+    chipsEl.addEventListener("click", event => {
+      if (event.target.closest(".chip")) closeParts();
+    });
+    controls.classList.add("controls-compact");
+    controls.append(dock);
+    movingParts?.addEventListener("toggle", () => {
+      if (movingParts.open) dock.querySelector(".viewer-dock-panel[open]")?.removeAttribute("open");
+    });
   }
 
   /* ── 起飛示範：跑道滑跑 → 抬頭 → 爬升；有 gear 鉸鏈才收輪 ── */
@@ -1265,9 +1371,7 @@ function init(DATA, MODEL){
       deployTarget=s.deployTarget; deployNow=s.deployNow; applyDeploy();
       for (const id of Object.keys(s.channels)) setChannel(id, s.channels[id]);
       syncDeploy();
-      if (articulation.gear) articulation.gear.target=s.gear;
-      const gearSlider = document.querySelector('input[data-control="gear"]');
-      if (gearSlider) gearSlider.value=s.gear;
+      if (articulation.gear) setChannel("gear", s.gear);
       grid.visible=s.gridVisible; runway.visible=false; hotspotLayer.hidden=false;
       takeoffHud.hidden=true; btnTakeoff.setAttribute("aria-pressed", "false");
       btnTakeoff.textContent=I18N.t("viewer.takeoff");
@@ -1292,7 +1396,7 @@ function init(DATA, MODEL){
       shadow.position.set(0, .015, 0);
       shadow.rotation.z=0;
       shadow.scale.set(1.05,.58,1);
-      if (articulation.gear){ articulation.gear.target=0; document.querySelector('input[data-control="gear"]').value=0; }
+      if (articulation.gear) setChannel("gear", 0);
       for (const id of Object.keys(articulation)) if (id !== "gear") setChannel(id, 0);   // 擺尾、舵面等先歸零
       takeoff={saved,started:performance.now(),stage:hasTakeoffFlaps ? "flaps" : "roll",manualCamera:false,flaps:0};
       syncDeploy();
@@ -1333,8 +1437,7 @@ function init(DATA, MODEL){
       }
       if (articulation.gear){
         const gear=smooth((flightT-7)/1.7);
-        articulation.gear.target=gear;
-        document.querySelector('input[data-control="gear"]').value=gear;
+        setChannel("gear", gear);
       }
       // Use runway displacement and tyre radius for wheel rotation during the ground roll.
       if (articulation.wheels && MODEL.meta.wheelRadius){
