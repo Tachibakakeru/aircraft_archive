@@ -178,3 +178,8 @@
 
 - 外部以 Flightradar24 原模型分件、保留貼圖，再補三組起落架、輪艙、雙發與飛控。以 `python tools/build_a359.py` 重建站內模型，Blender 背景執行 `tools/build_an225_blender.py -- a359` 重建外部 Blender 與 GLB；以 `tools/check_an225_clearance_blender.py -- a359` 驗證收輪淨空。
 - `cockpit-a359.html` 的雙桿可同步或分推，`js/a359-instruments.js` 將推力、側桿與外部部件位置畫在座艙螢幕上。座艙與外部頁透過連結的 URL fragment 保留部件狀態。網頁上的 N1 與側桿提示供地面操作展示。
+
+### 每次建模驗收：襟翼與滑軌整流罩
+
+- 每次新增或修改有襟翼的機型，先確認左右翼各滑軌的固定前段、活動後段與相鄰襟翼。轉換外部模型時依幾何位置辨識，尤其留意翼根整流罩可能被來源檔命名為艙門。
+- 檢查收起、放下、收回及中途位置，逐一比對左右翼的襟翼與前後罩、前罩與後罩。有縫翼或其他相鄰可動件時也檢查獨立與聯動操作。檢查實際匯出的網格，在本機預覽從翼後與翼下核對。A350-900 可執行 `blender -b --python-exit-code 1 -P tools/check_a359_flap_clearance.py`，每 1% 抽樣一次。

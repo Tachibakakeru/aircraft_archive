@@ -137,7 +137,76 @@ def open_bays(prim,bake):
     return dict(prim,pos=flat[:,3:6],uv=flat[:,6:] if uv is not None else None,idx=np.arange(len(flat)))
 
 
-def rig(groups,bake,encode):
+def separate_track_fairings(groups,bake,encode):
+    """Split the stock fairings at the six track stations, retaining both textured halves."""
+    tails = []
+    noses = []
+    for part, prims in groups.items():
+        keep = []
+        for prim in prims:
+            node = prim["node"]
+            vertices = bake(prim["pos"])
+            if node in {"right_main_door_001", "right_main_door_004"}:
+                # These two source nodes contain only the inner track noses.
+                noses.append(prim)
+            elif node in {"wing_left_2", "wing_right_2"}:
+                triangles = prim["idx"].reshape(-1,3)
+                span = abs(vertices[triangles,2])
+                rest = np.ones(len(triangles),dtype=bool)
+                for station in (2.291,3.113):
+                    mask = (abs(span-station)<.062).all(axis=1)
+                    assert mask.sum()==224
+                    used,local=np.unique(triangles[mask].ravel(),return_inverse=True)
+                    noses.append(dict(prim,pos=prim["pos"][used],idx=local.ravel(),
+                                      uv=prim["uv"][used] if prim["uv"] is not None else None))
+                    rest &= ~mask
+                keep.append(dict(prim,idx=triangles[rest].ravel()))
+            elif re.fullmatch(r"flap(?:[5-9]|10)",node):
+                tails.append(prim)
+            else:
+                keep.append(prim)
+        groups[part] = keep
+
+    def span_center(prim):
+        return bake(prim["pos"][prim["idx"]])[:,2].mean()
+
+    fixed = []
+    hinges = []
+    assert len(noses)==len(tails)==6
+    for i,(nose,tail) in enumerate(zip(sorted(noses,key=span_center),sorted(tails,key=span_center))):
+        assert abs(span_center(nose)-span_center(tail))<.015
+        front = bake(nose["pos"][nose["idx"]])
+        aft = bake(tail["pos"][tail["idx"]])
+        # The original rounded lips overlap. Shorten them to leave a hinge seam.
+        split = (front[:,0].min()+aft[:,0].max())/2
+        # Fit the roof to the underside at each span station. Preserve the nose's
+        # forward attachment and the original lower silhouette of both halves.
+        roof_drop = (.018,.003,.034,.034,.003,.018)[i]
+        for prim,points,is_aft in ((nose,front,False),(tail,aft,True)):
+            lo,hi = points.min(0),points.max(0)
+            source = prim["pos"].copy()
+            v = bake(source)
+            taper = 1 if is_aft else np.clip((hi[0]-v[:,0])/.15,0,1)
+            roof = (v[:,1]-lo[1])/(hi[1]-lo[1])
+            # bake() uses one uniform scale and retains the original vertical axis.
+            source[:,1] -= roof_drop*taper*roof*(np.ptp(source[:,1])/(hi[1]-lo[1]))
+            entries = encode([dict(prim,pos=source)])[0]
+            start,end = (lo[0],split-.001) if is_aft else (split+.001,hi[0])
+            for entry in entries:
+                entry["qo"][0] = float(start)
+                entry["qs"][0] *= float((end-start)/(hi[0]-lo[0]))
+                entry["name"] = f"Track {'aft' if is_aft else 'fixed'} {i+1}"
+            if is_aft:
+                hinges.append(joint(f"track-aft-{i+1}","wing","flaps",
+                                    [split,lo[1],span_center(tail)],[0,0,1],36,entries))
+            else:
+                fixed.extend(entries)
+    return fixed,hinges
+
+
+def rig(groups,bake,encode,fixed_tracks):
+    noses,surfaces = separate_track_fairings(groups,bake,encode)
+    fixed_tracks.extend(noses)
     moving=defaultdict(list)
     reassigned=defaultdict(list)
     for part in list(groups):
@@ -148,8 +217,6 @@ def rig(groups,bake,encode):
                 fixed.append(open_bays(p,bake))
             elif node=="Fuselage_002":
                 reassigned["vstab"].append(p)
-            elif re.fullmatch(r"flap(?:[5-9]|10)",node):
-                reassigned["wing"].append(p)  # Narrow track fairings.
             elif re.fullmatch(r"aileron\d+|flap\d+|slat.*|sb\d+|elevator_\d|rudder|hstab.*|"
                               r"(?:fan2?|cone)_eng\d|eng_reverser|.*main_door.*|lgdoor.*|Nacelle",node):
                 moving[node].append(p)
@@ -159,7 +226,6 @@ def rig(groups,bake,encode):
         else: del groups[part]
     for part,prims in reassigned.items():
         groups.setdefault(part,[]).extend(prims)
-    surfaces=[]
     for node,prims in sorted(moving.items(),key=lambda pair: not pair[0].startswith("hstab")):
         p=np.vstack([bake(item["pos"]) for item in prims])
         lo,hi=p.min(0),p.max(0)
@@ -244,7 +310,9 @@ def rig(groups,bake,encode):
             elif node.startswith("aileron"):
                 s=joint(node,"wing","ailerons",pv,ax,-sign*22,entries)
             else:
-                for e in entries: e["slide"]=[.069,-.027,0] if slat else [-.095,-.025,0]
+                if not slat:
+                    pv=pv+np.array([-.135,-.12,0])  # Underwing track pivot.
+                for e in entries: e["slide"]=[.069,-.027,0] if slat else [-.075,0,0]
                 s=joint(node,"wing","slats" if slat else "flaps",pv,ax,-19 if slat else 30,entries)
         surfaces.append(s)
     surfaces.extend(undercarriage())
@@ -264,8 +332,11 @@ def rig(groups,bake,encode):
 if __name__=="__main__":
     path=ROOT/"models/a359.json"
     staging=path.with_suffix(".json.tmp")
-    convert((ROOT/"models_src/a359.glb").as_posix(),str(staging),rig=rig,clearance=CLEARANCE)
+    from functools import partial
+    fixed_tracks=[]
+    convert((ROOT/"models_src/a359.glb").as_posix(),str(staging),rig=partial(rig,fixed_tracks=fixed_tracks),clearance=CLEARANCE)
     model=json.loads(staging.read_bytes())
+    model["parts"]["wing"].extend(fixed_tracks)
     model["parts"]["gear"].extend(bay_liners())
     model["meta"].update(wheelRadius=MAIN_RADIUS,wheelCycleTurns=3,source=model["meta"]["source"]+" + SKY ARCHIVE rig and landing gear")
     model["anchors"].update(gear=[.055,.2,.95],hstab=[-5.1,1.36,.87],vstab=[-5.31,2.29,0])

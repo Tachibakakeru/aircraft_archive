@@ -205,3 +205,5 @@ C-5M 的五座輪艙採同一截面網格分出艙口與四片折門，門片以
 2. 執行 `D:/blender.exe -b -P tools/build_an225_blender.py -- a359` 輸出 `models/blender/a359.blend` 與 `models/glb/a359.glb`。
 3. 執行 `D:/blender.exe -b -P tools/check_an225_clearance_blender.py -- a359`，抽樣 101 個姿態，檢查輪胎對艙門、固定外殼與輪艙襯板。
 4. 網站座艙提供同步及獨立推力、兩支側桿的俯仰／橫滾、雙發示意 N1 和機輪、襟翼、縫翼狀態。推力桿行程與 N1 分別顯示。動態儀表由網頁產生，可攜座艙 GLB 保留基礎儀表貼圖與手柄動畫。
+
+A350-900 的六處襟翼滑軌各有固定前罩與獨立後罩鉸鏈。重建後以 `blender -b --python-exit-code 1 -P tools/check_a359_flap_clearance.py` 檢查翼面與整流罩、前後罩交界。外部模型的鉸點與行程依網格淨空校準，屬展示用近似。
