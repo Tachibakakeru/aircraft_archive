@@ -50,3 +50,8 @@
 ## C-5M Super Galaxy 可動模型（2026-12-01）
 
 - C-5M 已有站內 v2 模型、可編輯 Blender 與含動畫的 GLB。圖鑑目前 210 型、51 型有 3D、159 型待補。重建使用 `tools/build_c5m_blender.py`，驗證使用 `tools/check_c5m_blender.py`。規格依據、裝卸時序與近似項目見 `models/blender/README.md`。
+
+### A350-900 外部與座艙連動
+
+- 外部以 Flightradar24 原模型分件、保留貼圖，再補三組起落架、輪艙、雙發與飛控。以 `python tools/build_a359.py` 重建站內模型，Blender 背景執行 `tools/build_an225_blender.py -- a359` 重建外部 Blender 與 GLB；以 `tools/check_an225_clearance_blender.py -- a359` 驗證收輪淨空。
+- `cockpit-a359.html` 的雙桿可同步或分推，`js/a359-instruments.js` 將推力、側桿與外部部件位置畫在座艙螢幕上。座艙與外部頁透過連結的 URL fragment 保留部件狀態。網頁上的 N1 與側桿提示供地面操作展示。

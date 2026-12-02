@@ -215,7 +215,7 @@ def recompress_texture(raw, mime, max_dim=1024, quality=80):
         return f"data:{mime};base64," + base64.b64encode(raw).decode()
 
 # ── 主流程 ────────────────────────────────────────────────
-def convert(src, dst):
+def convert(src, dst, rig=None, clearance=0):
     j, body = load_gltf1(src)
 
     texture_uri = None
@@ -284,7 +284,9 @@ def convert(src, dst):
         p[:,0] -= cx; p[:,1] -= mn[1]; p[:,2] -= cz
         x, z = -p[:,2].copy(), p[:,0].copy()   # 繞 Y 軸 -90°：機鼻 -Z → +X
         p[:,0], p[:,2] = x, z
-        return (p * scale).astype(np.float32)
+        p *= scale
+        p[:,1] += clearance
+        return p.astype(np.float32)
 
     # ── 壓縮寫出 ──
     # 格式 v2：每部位所有 primitive 依材質合併 → 頂點去重 → 位置量化為 uint16
@@ -364,6 +366,9 @@ def convert(src, dst):
         return entries, bmn, bmx, vtot, before, after
 
     out_parts, anchors, stats, surfaces = {}, {}, {}, []
+    controls = []
+    if rig:
+        surfaces, controls = rig(part_prims, bake, encode_plist)
     tot_before = tot_after = 0
     for pid, plist in part_prims.items():
         if pid in ANIMATABLE:
@@ -403,6 +408,10 @@ def convert(src, dst):
               "texture": texture_uri, "parts": out_parts, "anchors": anchors}
     if surfaces:
         result["surfaces"] = surfaces
+    if controls:
+        result["controls"] = controls
+        for s in surfaces:
+            out_parts.setdefault(s["part"], [])
     with open(dst, "w") as f:
         json.dump(result, f, separators=(",",":"))
     kb = len(json.dumps(result, separators=(',',':')))//1024

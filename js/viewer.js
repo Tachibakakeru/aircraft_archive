@@ -32,11 +32,18 @@ function loadData(){
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetch(`models/${MODEL_ID}.json?v=${MODEL_ID === "c5m" ? 239 : MODEL_ID === "an225" ? 234 : 224}`).then(r => r.ok ? r.json() : null).catch(() => null)
+  fetch(`models/${MODEL_ID}.json?v=${MODEL_ID === "a359" ? 257 : MODEL_ID === "c5m" ? 239 : MODEL_ID === "an225" ? 234 : 224}`).then(r => r.ok ? r.json() : null).catch(() => null)
 ]).then(([DATA, MODEL]) => init(DATA, MODEL || { parts: {}, anchors: {}, meta: {} }))
   .catch(() => fail(I18N.t("viewer.loaderror").replace("{id}", MODEL_ID)));
 
 function init(DATA, MODEL){
+  if (MODEL_ID === "a359") {
+    const interior = document.getElementById("deck-interior");
+    const label = () => interior.textContent = I18N.field({zh:"駕駛艙 3D", en:"3D flight deck", ja:"3D コックピット"});
+    label();
+    interior.hidden = false;
+    document.addEventListener("langchange", label);
+  }
   const has3D = !!(MODEL.parts && Object.keys(MODEL.parts).length);
   const PARTS = DATA.parts || {};
   const PART_ORDER = DATA.partOrder || Object.keys(PARTS);
@@ -739,8 +746,10 @@ function init(DATA, MODEL){
   const dragHint = document.getElementById("view-drag-hint");
   let stopTakeoff = () => {};
   let engineSpeed = 0, resumeEngineSpeed = 100, shownEngineSpeed = 0;
+  let splitThrust = null;
   let engineSpeedInput, engineSpeedValue;
   function setEngineSpeed(value){
+    splitThrust = null;
     engineSpeed = engineRotors.length ? THREE.MathUtils.clamp(value, 0, 100) : 0;
     const percent = Math.round(engineSpeed);
     if (percent === shownEngineSpeed) return;
@@ -1207,6 +1216,10 @@ function init(DATA, MODEL){
         const value = slider.valueAsNumber;
         stopTakeoff();
         pauseViewForControls();
+        if (MODEL_ID === "a359" && value !== 0){
+          if (c.id === "gear") setChannel("steer", 0);
+          if (c.id === "steer") setChannel("gear", 0);
+        }
         if (articulation.loading && value !== 0){
           if (c.id === "loading"){
             for (const id of ["gear", "steer", "reverse"]) if (articulation[id]) setChannel(id, 0);
@@ -1368,6 +1381,7 @@ function init(DATA, MODEL){
       radiusMax=RAD_MAX;
       autoRotate=s.autoRotate; btnRotate.setAttribute("aria-pressed", String(autoRotate));
       setEngineSpeed(s.engineSpeed);
+      splitThrust = s.splitThrust;
       deployTarget=s.deployTarget; deployNow=s.deployNow; applyDeploy();
       for (const id of Object.keys(s.channels)) setChannel(id, s.channels[id]);
       syncDeploy();
@@ -1381,7 +1395,7 @@ function init(DATA, MODEL){
       if (takeoff) stopTakeoff();
       const saved={
         position:airplane.position.clone(),rotation:airplane.rotation.clone(),
-        target:target.clone(),panOffset:panOffset.clone(),theta,phi,radius,autoRotate,engineSpeed,
+        target:target.clone(),panOffset:panOffset.clone(),theta,phi,radius,autoRotate,engineSpeed,splitThrust,
         gear:articulation.gear?.target ?? 0,deployTarget,deployNow,
         channels:Object.fromEntries(Object.entries(articulation).map(([id, st]) => [id, st.target])),
         gridVisible:grid.visible,part:selectedPartId
@@ -1442,7 +1456,7 @@ function init(DATA, MODEL){
       // Use runway displacement and tyre radius for wheel rotation during the ground roll.
       if (articulation.wheels && MODEL.meta.wheelRadius){
         const travel = 68*smooth(Math.min(flightT,6)/11);
-        const phase = (travel/(2*Math.PI*MODEL.meta.wheelRadius))%1;
+        const phase = (travel/(2*Math.PI*MODEL.meta.wheelRadius*(MODEL.meta.wheelCycleTurns || 1)))%1;
         setChannel("wheels",phase);
         articulation.wheels.now = phase;
         applyDeploy();
@@ -1463,6 +1477,43 @@ function init(DATA, MODEL){
 
   /* ── 深連結：載入時自動選取部位、還原相機 ── */
   const params = new URLSearchParams(location.search);
+  if (MODEL_ID === "a359" && engineRotors.length) {
+    const pose = new URLSearchParams(location.hash.slice(1));
+    for (const [id,st] of Object.entries(articulation)) {
+      const val = Number(pose.get(id));
+      if (pose.has(id) && Number.isFinite(val)) {
+        st.now = THREE.MathUtils.clamp(val,st.min,st.max);
+        setChannel(id,st.now);
+      }
+    }
+    if (pose.has("n1-left") && pose.has("n1-right")) {
+      const pair = ["n1-left","n1-right"].map(k=>Number(pose.get(k)));
+      if (pair.every(n=>Number.isFinite(n) && n>=0 && n<=100)) {
+        setEngineSpeed((pair[0]+pair[1])/2);
+        if (pair[0]!==pair[1]) splitThrust=pair;
+      }
+    }
+    syncDeploy();
+    const link=document.getElementById("deck-interior");
+    function prepareInteriorLink() {
+      const next = new URLSearchParams();
+      for (const [id,st] of Object.entries(articulation)) next.set(id,st.target.toFixed(3));
+      const rpm = splitThrust || [engineSpeed,engineSpeed];
+      for (const [i,side] of ["left","right"].entries()) {
+        next.set("n1-"+side,rpm[i].toFixed(2));
+        next.set("thrust-"+side,Math.round(THREE.MathUtils.clamp((rpm[i]-22)/.76,0,100)));
+      }
+      for (const [axis,channel] of [["pitch","elevators"],["roll","ailerons"]]) {
+        const input=Math.round(articulation[channel].target*100);
+        const left=Number(pose.get("captain-"+axis)),right=Number(pose.get("officer-"+axis));
+        const retain=Number.isFinite(left+right) && THREE.MathUtils.clamp(left+right,-100,100)===input;
+        next.set("captain-"+axis,retain?left:input);
+        next.set("officer-"+axis,retain?right:0);
+      }
+      link.hash=next.toString();
+    }
+    for (const event of ["focus","pointerdown","click"]) link.addEventListener(event,prepareInteriorLink);
+  }
   const camParam = params.get("cam");
   if (camParam){
     const [t, p, r, y] = camParam.split(",").map(Number);
@@ -1503,7 +1554,8 @@ function init(DATA, MODEL){
     airplane.userData.updateTakeoff?.(now);
     if (engineSpeed > 0 && !document.hidden){
       for (const rotor of engineRotors){
-        rotor.phase = (rotor.phase + elapsed * rotor.rate * engineSpeed/100) % (2 * Math.PI);
+        const speed = splitThrust ? splitThrust[rotor.pivot.userData.base.z < 0 ? 0 : 1] : engineSpeed;
+        rotor.phase = (rotor.phase + elapsed * rotor.rate * speed/100) % (2 * Math.PI);
         rotor.pivot.quaternion.setFromAxisAngle(rotor.pivot.userData.axis, rotor.phase);
       }
     }

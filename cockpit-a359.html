@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A350-900 · Flight deck | SKY ARCHIVE</title>
+  <link rel="stylesheet" href="css/style.css?v=253">
+  <style>
+    body { margin:0; background:var(--bg-0); color:var(--text); }
+    main { min-height:100dvh; display:grid; grid-template-rows:auto minmax(45vh,1fr) auto auto; }
+    header, footer { padding:12px clamp(14px,4vw,54px); display:flex; align-items:center; flex-wrap:wrap; gap:10px 18px; background:var(--panel); }
+    h1 { font:600 clamp(20px,3vw,32px)/1.1 var(--display); margin:0; }
+    header a, footer a { color:var(--amber); }
+    header a { margin-inline-end:auto; }
+    model-viewer { width:100%; height:100%; min-height:0; background:#adc4d3 url('assets/a359-cockpit-preview.jpg?v=7') center / contain no-repeat; }
+    model-viewer.ready { background:#adc4d3; }
+    button[aria-pressed="true"] { color:var(--amber); border-color:currentColor; }
+    footer { font-size:13px; }
+    #deck-status { margin-inline-start:auto; }
+    details { background:var(--panel); border-top:1px solid var(--stroke); padding:8px clamp(14px,4vw,54px); }
+    summary { cursor:pointer; width:fit-content; color:var(--amber); }
+    .axes { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:10px 24px; margin:12px 0; }
+    .axes label { display:grid; grid-template-columns:1fr auto; font-size:13px; gap:3px 8px; }
+    .axes input { grid-column:1/-1; width:100%; margin:0; accent-color:var(--amber); }
+    .axes output { color:var(--muted); font-variant-numeric:tabular-nums; }
+  </style>
+  <script src="js/theme.js?v=134"></script>
+  <script src="js/i18n.js?v=232"></script>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.2.0/dist/model-viewer.min.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <a href="viewer.html?model=a359" id="exterior">← A350-900 機型頁</a>
+    <h1 id="deck-title">A350-900 駕駛艙</h1>
+  </header>
+  <model-viewer id="deck" src="models/glb/a359-cockpit.glb?v=7" alt="A350-900 駕駛艙"
+    poster="assets/a359-cockpit-preview.jpg?v=7" loading="eager" camera-controls
+    camera-target="0m 1.03m -0.79m" camera-orbit="-2deg 78deg 3.14m" field-of-view="43deg"
+    min-camera-orbit="auto 0deg 0.12m" max-camera-orbit="auto 180deg 8m" max-field-of-view="100deg"
+    skybox-image="assets/a359-airfield.jpg?v=3" environment-image="neutral" exposure="0.88" interaction-prompt="none"></model-viewer>
+  <footer>
+    <button class="ed-entry" id="observer" aria-pressed="true">全座艙</button>
+    <button class="ed-entry" id="captain" aria-pressed="false">機長座位</button>
+    <button class="ed-entry" id="runway" aria-pressed="false">前方跑道</button>
+    <button class="ed-entry" id="console" aria-pressed="false">中央操縱台</button>
+    <button class="ed-entry" id="overhead" aria-pressed="false">頂板</button>
+    <button class="ed-entry" id="lateral" aria-pressed="false">機長側台</button>
+    <button class="ed-entry" id="right-side" aria-pressed="false">副駕駛側台</button>
+    <a href="models/glb/a359-cockpit.glb?v=7" download>GLB ↓</a>
+    <span id="deck-status" role="status"></span>
+  </footer>
+  <details id="control-panel" hidden>
+    <summary id="controls-title">可動部件</summary>
+    <div class="axes"></div>
+    <p id="display-reading"></p>
+    <button class="ed-entry" id="reset-controls">推力慢車、側桿置中</button>
+  </details>
+</main>
+<script src="js/a359-instruments.js?v=4"></script>
+<script>
+  const deck = document.getElementById("deck");
+  const phrase = (zh,en,ja) => I18N.field({zh,en,ja});
+  const labels = {
+    exterior: phrase("← A350-900 機型頁","← A350-900 exterior","← A350-900 機体"),
+    "deck-title": phrase("A350-900 駕駛艙","A350-900 flight deck","A350-900 コックピット"),
+    observer: phrase("全座艙","Overview","全体"),
+    captain: phrase("機長座位","Captain’s seat","機長席"),
+    runway: phrase("前方跑道","Runway ahead","前方滑走路"),
+    "right-side": phrase("副駕駛側台","First officer’s side console","副操縦士席サイドコンソール"),
+    "controls-title": phrase("可動部件","Movable controls","可動部品"),
+    "reset-controls": phrase("推力慢車、側桿置中","Idle thrust and centre sticks","推力をアイドル、スティックを中立に戻す"),
+    console: phrase("中央操縱台","Centre pedestal","センターペデスタル"),
+    overhead: phrase("頂板","Overhead panel","オーバーヘッドパネル"),
+    lateral: phrase("機長側台","Captain’s side console","機長席サイドコンソール")
+  };
+  for (const [id,label] of Object.entries(labels)) document.getElementById(id).textContent = label;
+  deck.alt = labels["deck-title"];
+  const status = document.getElementById("deck-status");
+  const hint = phrase("拖曳旋轉 · 滾輪或雙指縮放","Drag to orbit · Scroll or pinch to zoom","ドラッグで回転 · スクロールまたはピンチで拡大");
+  const views = {
+    observer: [deck.getAttribute("camera-target"),deck.getAttribute("camera-orbit"),"43deg"],
+    captain: ["-0.58m 0.97m -0.91m","-8deg 69deg 1.31m","51deg"],
+    runway: ["-0.69m 1.51m -1.35m","0deg 85deg 1.46m","60deg"],
+    console: ["0m 0.62m -0.03m","-15deg 43deg 1.31m","45deg"],
+    overhead: ["0m 1.93m -0.19m","0deg 157deg 0.86m","73deg"],
+    lateral: ["-1.32m 0.92m -0.08m","49deg 47deg 1.00m","54deg"],
+    "right-side": ["1.32m 0.92m -0.08m","-49deg 47deg 1.00m","54deg"]
+  };
+  let selectedView = "observer";
+  function fitView() {
+    const aspect = deck.clientWidth / Math.max(1,deck.clientHeight);
+    const fit = 2*Math.atan(1.77/(3.14*aspect))*180/Math.PI;
+    deck.fieldOfView = selectedView === "observer" ? Math.min(100,Math.max(43,fit))+"deg" : views[selectedView][2];
+  }
+  new ResizeObserver(fitView).observe(deck);
+  for (const [id, [target,orbit]] of Object.entries(views)) {
+    document.getElementById(id).addEventListener("click", () => {
+      deck.cameraTarget = target;
+      deck.cameraOrbit = orbit;
+      selectedView = id;
+      fitView();
+      for (const key of Object.keys(views)) document.getElementById(key).setAttribute("aria-pressed",String(key === id));
+    });
+  }
+  function fallback() {
+    document.getElementById("control-panel").hidden = true;
+    status.textContent = phrase("顯示模型預渲染圖，可下載 GLB。","Showing model render. GLB available below.","レンダリング画像を表示中。GLB をダウンロードできます。");
+    for (const id of Object.keys(views)) document.getElementById(id).disabled = true;
+  }
+  fallback();
+  const panel = document.getElementById("control-panel");
+  const exteriorPose = new URLSearchParams(location.hash.slice(1));
+  let instruments;
+  const axes = [
+    ["thrust-left",phrase("左推力桿","Left thrust lever","左スラストレバー"),0,100],
+    ["thrust-right",phrase("右推力桿","Right thrust lever","右スラストレバー"),0,100],
+    ["captain-pitch",phrase("機長側桿 · 前推／後拉","Captain · forward / aft","機長席 · 前／後"),-100,100],
+    ["captain-roll",phrase("機長側桿 · 左／右","Captain · left / right","機長席 · 左／右"),-100,100],
+    ["officer-pitch",phrase("副駕駛側桿 · 前推／後拉","First officer · forward / aft","副操縦士席 · 前／後"),-100,100],
+    ["officer-roll",phrase("副駕駛側桿 · 左／右","First officer · left / right","副操縦士席 · 左／右"),-100,100]
+  ];
+  // Evaluate the frozen clips on the next render, then let the idle viewer sleep.
+  let pauseFrame;
+  function setPose(clip, time) {
+    deck.appendAnimation(clip, {time, timeScale:0, fade:false, repetitions:"1"});
+    cancelAnimationFrame(pauseFrame);
+    pauseFrame = requestAnimationFrame(() => {
+      pauseFrame = requestAnimationFrame(() => deck.pause());
+    });
+  }
+  const master = "thrust-both";
+  const controls = new Map();
+  const controlRows = [[master,phrase("雙推力桿同步","Both thrust levers","左右スラストレバー連動"),0,100], ...axes];
+  for (const [clip,title,min,max] of controlRows) {
+    const label = document.createElement("label");
+    const slider = document.createElement("input");
+    const value = document.createElement("output");
+    slider.type = "range";
+    slider.min = min;
+    slider.max = max;
+    slider.id = clip;
+    slider.setAttribute("aria-label",title);
+    value.htmlFor = clip;
+    label.append(title,value,slider);
+    panel.querySelector(".axes").append(label);
+    controls.set(clip,{slider,value,min,max});
+    slider.addEventListener("input",() => {
+      if (clip === master) {
+        for (const side of ["left","right"]) {
+          exteriorPose.delete("n1-"+side);
+          moveAxis("thrust-"+side,slider.valueAsNumber);
+        }
+      } else {
+        if (clip.startsWith("thrust-")) exteriorPose.delete(clip.replace("thrust-","n1-"));
+        moveAxis(clip,slider.valueAsNumber);
+      }
+      refreshReadings();
+    });
+  }
+  function moveAxis(id,v) {
+    const {slider,value,min,max} = controls.get(id);
+    slider.value = v;
+    value.value = min === 0 && v === 0 ? "IDLE" : min === 0 && v === 100 ? "TOGA" : v+"%";
+    setPose(id,(v-min)/(max-min));
+  }
+  function refreshReadings() {
+    const current = Object.fromEntries(axes.map(([id]) => [id,controls.get(id).slider.valueAsNumber]));
+    const left = current["thrust-left"], right = current["thrust-right"];
+    const {slider,value} = controls.get(master);
+    slider.value = (left+right)/2;
+    value.value = left === right ? controls.get("thrust-left").value.value : left+"% / "+right+"%";
+    slider.setAttribute("aria-valuetext",value.value);
+    const pose = new URLSearchParams(exteriorPose);
+    for (const side of ["left","right"]) {
+      const id="n1-"+side;
+      const incoming=exteriorPose.has(id)?Number(exteriorPose.get(id)):NaN;
+      current[id]=Number.isFinite(incoming)?Math.max(0,Math.min(100,incoming)):22+.76*current["thrust-"+side];
+    }
+    for (const [id,v] of Object.entries(current)) pose.set(id,v);
+    for (const [axis,channel] of [["pitch","elevators"],["roll","ailerons"]]) {
+      const combined=current["captain-"+axis]+current["officer-"+axis];
+      pose.set(channel,Math.max(-1,Math.min(1,combined/100)));
+    }
+    document.getElementById("exterior").hash=pose.toString();
+    instruments?.update(current);
+  }
+  function resetControls() {
+    exteriorPose.delete("n1-left");
+    exteriorPose.delete("n1-right");
+    for (const [id] of axes) moveAxis(id,0);
+    refreshReadings();
+  }
+  document.getElementById("reset-controls").addEventListener("click",resetControls);
+  deck.addEventListener("load", () => {
+    deck.classList.add("ready");
+    for (const id of Object.keys(views)) document.getElementById(id).disabled = false;
+    status.textContent = hint;
+    if (axes.every(([clip]) => deck.availableAnimations.includes(clip))) {
+      instruments?.dispose();
+      instruments = createA359Instruments(deck,document.getElementById("display-reading"),phrase,exteriorPose);
+      panel.hidden = false;
+      for (const [id,,min,max] of axes) {
+        const v=Number(exteriorPose.get(id));
+        moveAxis(id,Number.isFinite(v) ? Math.min(max,Math.max(min,v)) : 0);
+      }
+      refreshReadings();
+    }
+  });
+  deck.addEventListener("error", fallback);
+</script>
+</body>
+</html>

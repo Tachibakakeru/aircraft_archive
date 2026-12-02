@@ -1,17 +1,22 @@
 """Check clearance of all door skins against every tyre. Run with Blender in background."""
 import json
+import sys
 from array import array
 from base64 import b64decode
 from pathlib import Path
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
-model = json.loads(Path("models/an225.json").read_text(encoding="utf8"))
+model_id = sys.argv[sys.argv.index("--")+1] if "--" in sys.argv else "an225"
+model = json.loads(Path(f"models/{model_id}.json").read_text(encoding="utf8"))
 rig = model["surfaces"]
 meshes = []
 for s in rig:
-    for e in s["e"]:
-        name = e["name"]
+    for index,e in enumerate(s["e"]):
+        name = e.get("name","")
+        if model_id=="a359":
+            if name=="Wheel tyre": name=s["id"]+"-Tyre"
+            elif "door" in s["id"]: name=f'{s["id"]}-{index}-Door'
         if not name.endswith(("Door","Tyre")): continue
         q,idx = array("H"),array("H")
         q.frombytes(b64decode(e["q"]))
@@ -21,7 +26,17 @@ for s in rig:
         meshes.append((name,s["id"],verts,faces))
 doors = [n for n,*_ in meshes if n.endswith("Door")]
 tyres = [n for n,*_ in meshes if n.endswith("Tyre")]
+assert doors and tyres and len(set(doors+tyres))==len(meshes)
+if model_id=="a359": assert len(tyres)==10
 hits = {}
+fixed = {}
+if model_id=="a359":
+    for part in ("fuselage","gear","wing"):
+        for i,e in enumerate(model["parts"][part]):
+            q,idx=array("H"),array("H" if e["iw"]==2 else "I")
+            q.frombytes(b64decode(e["q"])); idx.frombytes(b64decode(e["i"]))
+            verts=[tuple(q[n+j]*e["qs"][j]+e["qo"][j] for j in range(3)) for n in range(0,len(q),3)]
+            fixed[f"{part}-{i}"]=BVHTree.FromPolygons(verts,[idx[n:n+3] for n in range(0,len(idx),3)],all_triangles=True)
 for step in range(101):
     transforms = {}
     for s in rig:
@@ -34,11 +49,12 @@ for step in range(101):
         local = Matrix.Translation(p)@Matrix.Rotation(s["angle"]*t,4,Vector(s["ax"]))@Matrix.Translation(-p)
         transforms[s["id"]] = transforms[s["parent"]]@local if "parent" in s else local
     trees = {n:BVHTree.FromPolygons([transforms[k]@v for v in vs],fs,all_triangles=True) for n,k,vs,fs in meshes}
-    for d in doors:
+    trees.update(fixed)
+    for d in [*doors,*fixed]:
         for w in tyres:
             if trees[d].overlap(trees[w]):
                 hits.setdefault((d,w),[]).append(step)
 for k,v in hits.items():
-    if '-1-' in k[0] or '-NG-' in k[0]:print(k,min(v),max(v))
+    print(k,min(v),max(v))
 print("Overlapping pairs:",len(hits))
 assert not hits

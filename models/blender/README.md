@@ -176,3 +176,32 @@ python tools/build_silhouettes.py
 ```
 
 C-5M 的五座輪艙採同一截面網格分出艙口與四片折門，門片以完全閉合的曲面反算張開姿態。襟翼滑軌整流罩分固定前段與可動後段，兩段由導軌連接。前緣縫翼在引擎吊架處以固定前緣銜接。回歸檢查包含 20 片門的每條外邊與鄰接曲面吻合（容差 1 mm），以及襟／縫翼每 1% 行程的幾何干涉。
+
+## Airbus A350-900 駕駛艙第一版
+
+獨立的艙內模型。Blender 原檔為 `a359-cockpit.blend`，網頁使用 `../glb/a359-cockpit.glb`。從機型頁的「駕駛艙 3D」進入，可查看全座艙、前方跑道、中央台、頂板及兩側操縱台。
+
+六面大型顯示器的數量與外側、中央下方位置依 [Airbus 座艙介紹](https://www.airbus.com/en/products-services/commercial-aircraft/cockpits)及[原廠 A350 顯示器說明](https://www.airbus.com/en/newsroom/press-releases/2019-12-airbus-begins-deliveries-of-first-a350-xwbs-with-touchscreen)。前面板、雙鍵盤、側桿與操縱台的相對位置另比對[圖鑑既有座艙實拍](../../assets/reference/a359/cockpit.jpg)。以公尺估算內裝比例，重繪螢幕及頂板圖例；開關布置與螢幕數值屬展示近似。
+
+從專案根目錄執行 `& D:/blender.exe -b --factory-startup --python-exit-code 1 -P tools/build_a359_cockpit_blender.py`。腳本用 PATH 的 Python 及 Pillow 產生貼圖，封裝進 Blender 與 GLB，並輸出座艙預覽圖。兩支側桿、兩支推力桿、襟翼與減速板手柄、四個踏板各自獨立，可在下一階段校正轉軸與行程。
+
+### A350-900 座艙第二版
+
+遮光罩的中央隆起、飛控面板與兩側 EFIS、座椅背殼、中央台的鍵盤與無線電面板依 [Airbus／ICAO 簡報第 60 頁](https://www.icao.int/sites/default/files/sp-files/ESAF/Documents/meetings/2017/AFI%20FOSAS%202017/Day%201%20Docs/Day_1_2_Airbuspihlo.pdf#page=60) 及 [F-WWYB 實機照片（Joao Carlos Medau）](https://commons.wikimedia.org/wiki/File:Airbus_A-350_XWB_F-WWYB_cockpit_view.jpg) 調整。[Airbus 顯示器說明](https://www.airbus.com/en/newsroom/press-releases/2019-12-airbus-begins-deliveries-of-first-a350-xwbs-with-touchscreen) 用於核對 KCCU 鍵盤與軌跡球，[iniBuilds 的 A350 公開展示](https://www.youtube.com/watch?v=3cjLdfEfTow&t=171s) 作模擬器次要對照。模型、航電示意圖及座布紋理均自行製作。面板分區、文字密度和比例用於展示，具體開關和顯示組態會因設備而異。模型保持靜態分件。
+
+頂板細修依 [Airbus A350-900 ARFC，第二頁圖 A–D](https://www.airbus.com/sites/g/files/jlcbta136/files/2021-11/Airbus-Commercial-Aircraft-ARFC-350_900.pdf#page=2)，自製分區面板、三個防護蓋、電源按鍵及燈光撥桿。此版為選取部件的視覺重建。機長側台包含凹槽、側桿、轉向手柄與穿孔面板，預覽提供頂板及側台近景。
+
+### A350-900 窗外全景與操縱件
+
+以 Blender 背景模式執行 `tools/build_a359_airfield.py` 可重建 `assets/a359-airfield.jpg`，接著執行座艙腳本即可更新模型與預渲染圖。虛構機場以離地 5.4 公尺的固定視點渲染成全景，座艙內旋轉時有完整環景；移動鏡頭時遠景沒有視差。可攜 GLB 包含座艙及六段獨立動畫，網站另外載入窗外全景。
+
+前推推力桿從 IDLE 到 TOGA 的展示總行程為 66°。每支側桿分為俯仰 ±16° 和橫滾 ±20° 兩層局部轉軸。這些角度用於模型限位，尚無型號維修資料驗證。第 0 至 24 格對應滑桿全行程，第 25 格保持端點。百分比表示手柄行程。左右操縱件可同時設定，航電讀數維持靜態。
+
+### A350-900 外部可動模型與座艙儀表
+
+外部沿用 [Flightradar24 A350 原始模型](https://github.com/Flightradar24/fr24-3d-models) 與材質，衍生模型沿用 GPL-2.0。座艙內裝另行建模。十個輪胎的配置與尺寸依 [Airbus A350 機場規劃手冊 §2-14](https://www.aircraft.airbus.com/sites/g/files/jlcbta126/files/2023-02/Airbus-Commercial-Aircraft-AC-A350-900-1000.pdf#page=194)。輪組、襟縫翼、配平、反推與整流罩的鉸鏈及行程為展示近似。
+
+1. 將 FR24 來源放在 `models_src/a359.glb`，執行 `python tools/build_a359.py` 重建站內 JSON。
+2. 執行 `D:/blender.exe -b -P tools/build_an225_blender.py -- a359` 輸出 `models/blender/a359.blend` 與 `models/glb/a359.glb`。
+3. 執行 `D:/blender.exe -b -P tools/check_an225_clearance_blender.py -- a359`，抽樣 101 個姿態，檢查輪胎對艙門、固定外殼與輪艙襯板。
+4. 網站座艙提供同步及獨立推力、兩支側桿的俯仰／橫滾、雙發示意 N1 和機輪、襟翼、縫翼狀態。推力桿行程與 N1 分別顯示。動態儀表由網頁產生，可攜座艙 GLB 保留基礎儀表貼圖與手柄動畫。

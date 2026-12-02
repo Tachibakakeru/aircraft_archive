@@ -1,10 +1,11 @@
-"""Build the portable, textured An-225 from its archive rig (run in Blender background mode)."""
+"""Build the portable archive rig in Blender. Defaults to An-225; pass -- a359 for the Airbus."""
 import json
 import math
 from array import array
 from base64 import b64decode
 from pathlib import Path
 import sys
+import tempfile
 
 import bpy
 from mathutils import Vector
@@ -13,14 +14,23 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/"tools"))
 from export_blender_glb import export
 
-model = json.loads((ROOT/"models/an225.json").read_text(encoding="utf8"))
+model_id = sys.argv[sys.argv.index("--")+1] if "--" in sys.argv else "an225"
+model_length = {"an225":84, "a359":66.8}[model_id]
+model = json.loads((ROOT/f"models/{model_id}.json").read_text(encoding="utf8"))
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 scene.unit_settings.system = "METRIC"
 scene.frame_end = 181
 scene.render.fps = 30
-image = bpy.data.images.load(str(ROOT/model["texture"]))
-image.pack()
+if model["texture"].startswith("data:"):
+    with tempfile.TemporaryDirectory() as temp:
+        path = Path(temp)/"Airframe livery.jpg"
+        path.write_bytes(b64decode(model["texture"].split(",",1)[1]))
+        image = bpy.data.images.load(str(path))
+        image.pack()
+else:
+    image = bpy.data.images.load(str(ROOT/model["texture"]))
+    image.pack()
 materials = {}
 pivots = {}
 centers = {}
@@ -31,7 +41,7 @@ def vector(v):
 
 
 def metres(v):
-    return 7*vector(v)
+    return (model_length/12)*vector(v)
 
 
 def unpack(entry, key, code):
@@ -71,13 +81,14 @@ def travel(s,t):
 
 def amount(channel, frame):
     # First deploy/retract flying controls, then illustrate loading on the ground.
+    if model_id=="a359" and channel=="wheels": return max(0,min(1,(frame-91)/60))
     if channel in ("steer","reverse","wheels"): return max(0,min(1,(frame-81)/4,(91-frame)/5))
     if channel=="loading": return max(0,min(1,(frame-91)/55,(181-frame)/25))
     return max(0,min(1,(frame-1)/40,(81-frame)/30))
 
 
 def mesh(entry, pid, hinge=None, spec=None):
-    name = entry["name"]
+    name = entry.get("name",pid)
     q = unpack(entry,"q","H")
     verts = [metres([q[i+j]*entry["qs"][j]+entry["qo"][j] for j in range(3)])
              for i in range(0,len(q),3)]
@@ -132,5 +143,5 @@ for s in model["surfaces"]:
 
 scene.frame_set(1)
 bpy.context.preferences.filepaths.save_version = 0
-bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/"models/blender/an225.blend"),compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/f"models/blender/{model_id}.blend"),compress=True)
 export()
