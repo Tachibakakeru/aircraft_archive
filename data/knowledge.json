@@ -1515,6 +1515,383 @@
       "summary": {"zh": "管制通話使用的呼號通常由航空公司無線電呼號加航班識別碼組成；它不一定與旅客看到的 IATA 航班號或飛機註冊號完全相同。", "en": "An ATC call sign commonly combines an airline's radiotelephony designator with a flight identifier; it need not match the passenger-facing IATA flight number or aircraft registration exactly.", "ja": "管制通信のコールサインは通常、航空会社の無線電話呼称と便識別番号を組み合わせる。旅客向け IATA 便名や機体登録記号と必ずしも同一ではない。"},
       "fact": {"zh": "ICAO 三字代碼供飛航計畫等識別航空公司，無線電呼號則在語音中讀出，兩者功能不同。共掛班號可能使同一航班在訂位系統有多個號碼，但空中通話仍需用實際營運航班的識別。", "en": "The ICAO three-letter designator identifies an operator in flight plans, while the telephony designator is spoken on the radio. Codesharing can create several booking flight numbers, but ATC uses the operating flight's identification.", "ja": "ICAO の３字コードは飛行計画などで運航者を識別し、無線電話呼称は音声で用いる。コードシェアでは予約上の便名が複数でも、管制では実際の運航便の識別を使う。"},
       "images": [{"src": "https://commons.wikimedia.org/wiki/Special:FilePath/Air_traffic_controller_schiphol_tower.jpg?width=960", "caption": {"zh": "史基浦機場航管員以無線電識別並呼叫航班", "en": "Schiphol tower controller using radio callsigns to address flights", "ja": "スキポール空港の管制官。無線交信では航空機のコールサインを用いる"}, "source": "https://commons.wikimedia.org/wiki/File:Air_traffic_controller_schiphol_tower.jpg", "credit": "Mark Brouwer · CC BY-SA 2.5"}]
+    },
+    {
+      "id": "wing-parts",
+      "category": "systems",
+      "hotspot": "wing-parts",
+      "name": {
+        "zh": "機翼零件圖解",
+        "en": "Aircraft wing parts",
+        "ja": "主翼の部位図解"
+      },
+      "summary": {
+        "zh": "從翼尖小翼、低速副翼、高速副翼、襟翼滑軌整流罩、克魯格襟翼、前緣縫翼、內側襟翼、外側襟翼，到擾流板與減速板，依圖中編號對照實機。",
+        "en": "Match the winglet, low-speed aileron, high-speed aileron, flap track fairing, Krueger flap, leading-edge slat, inboard flap, outboard flap, spoiler and speed brake to real aircraft photos.",
+        "ja": "ウィングレット、低速・高速エルロン、フラップトラック・フェアリング、クルーガーフラップ、前縁スラット、内側・外側フラップ、スポイラー、スピードブレーキを番号順に実機写真で確認できる。"
+      },
+      "fact": {
+        "zh": "分辨三個常混淆的地方：襟翼在後緣往下放、縫翼在前緣往前伸、擾流板在翼面上方掀起。",
+        "en": "Three easy landmarks: flaps go down at the trailing edge, slats extend at the leading edge and spoilers rise from the upper wing.",
+        "ja": "後縁のフラップは下へ、前縁のスラットは前へ、翼上面のスポイラーは上へ動く。"
+      },
+      "sections": [
+        {
+          "title": {
+            "zh": "編號示意圖",
+            "en": "Numbered wing diagram",
+            "ja": "番号付き主翼図"
+          },
+          "body": {
+            "zh": "比對下方實拍時，先找翼尖、前緣與後緣。圖示是通用配置，實機的部件位置與功能依機型而異。",
+            "en": "Locate the tip, leading edge and trailing edge before comparing the photos. The diagram is representative; part locations and functions vary by type.",
+            "ja": "実機写真と比べる前に翼端、前縁、後縁を確認しよう。図は一例で、位置や機能は機種によって異なる。"
+          },
+          "imageSrc": "assets/knowledge/wing/diagram.png"
+        },
+        {
+          "title": {
+            "zh": "1. 翼尖小翼",
+            "en": "1. Winglet",
+            "ja": "1. ウィングレット"
+          },
+          "body": {
+            "zh": "翼尖的固定裝置改變翼尖附近的氣流，可降低巡航時的誘導阻力。",
+            "en": "A fixed tip device changes the flow near the wingtip and can reduce induced drag in cruise.",
+            "ja": "翼端の流れを整え、巡航時の誘導抵抗を減らす固定装置。"
+          },
+          "imageSrc": "assets/knowledge/wing/winglet.jpg"
+        },
+        {
+          "title": {
+            "zh": "2. 低速副翼",
+            "en": "2. Low-speed aileron",
+            "ja": "2. 低速エルロン"
+          },
+          "body": {
+            "zh": "圖中位在外側後緣，離機身較遠，能以較長的力臂控制滾轉。某些具有兩組副翼的客機在高速時會限制外側副翼的使用。",
+            "en": "The diagram shows an outboard trailing-edge surface. Its long lever arm helps control roll, and some dual-aileron aircraft restrict its use at high speed.",
+            "ja": "図では外側後縁にある。胴体から遠く、長いモーメントアームを生かしてロールを制御する。高速時に外側エルロンの使用を制限する機種もある。"
+          },
+          "imageSrc": "assets/knowledge/wing/low-speed-aileron.jpg"
+        },
+        {
+          "title": {
+            "zh": "3. 高速副翼",
+            "en": "3. High-speed aileron",
+            "ja": "3. 高速エルロン"
+          },
+          "body": {
+            "zh": "圖中位於翼展較內側。高速時靠內側的副翼仍可提供滾轉控制，並有助於減少翼尖區的扭轉效應。",
+            "en": "The diagram places it farther inboard. An inboard aileron can provide roll control at high speed with less twisting of the outer wing.",
+            "ja": "図では主翼の内側にある。高速時にもロールを制御でき、外翼のねじれを抑えやすい。"
+          },
+          "imageSrc": "assets/knowledge/wing/high-speed-aileron.jpg"
+        },
+        {
+          "title": {
+            "zh": "4. 襟翼滑軌整流罩",
+            "en": "4. Flap track fairing",
+            "ja": "4. フラップトラック・フェアリング"
+          },
+          "body": {
+            "zh": "機翼後半部下方的流線形外罩，包覆後緣襟翼的滑軌、支承或驅動機構，減少機構裸露造成的阻力。有些機型採固定前罩與連動後罩。",
+            "en": "A streamlined cover under the rear of the wing shields parts of the trailing-edge flap mechanism and reduces drag from exposed hardware. Some designs pair a fixed front cover with a moving aft cover.",
+            "ja": "主翼後半の下面にある流線形の覆い。後縁フラップのレールや支持・駆動機構を覆い、露出による抵抗を抑える。固定前部と可動後部に分かれる方式もある。"
+          },
+          "imageSrc": "assets/knowledge/wing/fairing.jpg"
+        },
+        {
+          "title": {
+            "zh": "5. 前緣襟翼（克魯格襟翼）",
+            "en": "5. Krueger flap",
+            "ja": "5. クルーガーフラップ"
+          },
+          "body": {
+            "zh": "由機翼前緣下方翻到前面，改變翼型前緣的形狀，幫助低速起降增升。",
+            "en": "A panel rotates forward from beneath the leading edge, reshaping the nose of the airfoil to help increase low-speed lift.",
+            "ja": "前縁下面から前方へ展開する板で、翼型の前縁形状を変え、離着陸時の低速揚力を増やす。"
+          },
+          "imageSrc": "assets/knowledge/wing/krueger.jpg"
+        },
+        {
+          "title": {
+            "zh": "6. 前緣縫翼",
+            "en": "6. Leading-edge slat",
+            "ja": "6. 前縁スラット"
+          },
+          "body": {
+            "zh": "前緣活動翼段向前伸出。形成的縫隙可讓氣流流向翼面上方，延後高迎角時的氣流分離。",
+            "en": "The movable leading-edge section extends forward. The slot directs flow over the upper surface and delays separation at high angles of attack.",
+            "ja": "前縁の可動部が前に出る。開いた隙間を通る流れが翼上面の高迎角での剥離を遅らせる。"
+          },
+          "imageSrc": "assets/knowledge/wing/slat.jpg"
+        },
+        {
+          "title": {
+            "zh": "7. 內側襟翼",
+            "en": "7. Inboard flap",
+            "ja": "7. 内側フラップ"
+          },
+          "body": {
+            "zh": "靠近機身的後緣襟翼。放下能增加翼型彎度，某些設計也會向後伸出增加翼面積。",
+            "en": "The trailing-edge flap closest to the fuselage increases camber when deployed. Some designs also extend aft to increase wing area.",
+            "ja": "胴体寄りの後縁フラップ。展開すると翼型の反りが増え、後方へ張り出して翼面積を増やす方式もある。"
+          },
+          "imageSrc": "assets/knowledge/wing/inboard-flap.jpg"
+        },
+        {
+          "title": {
+            "zh": "8. 外側襟翼",
+            "en": "8. Outboard flap",
+            "ja": "8. 外側フラップ"
+          },
+          "body": {
+            "zh": "位於內側襟翼外側，仍在翼尖附近的副翼內側（如圖）。圖中重疊的輪廓用來對照襟翼位置；多縫襟翼的縫數仍須看實機設計。",
+            "en": "This trailing-edge flap is farther from the fuselage than the inboard flap. In the diagram it sits inboard of the tip aileron. The overlapping outlines compare flap positions; slot counts depend on aircraft design.",
+            "ja": "内側フラップより翼端寄りの後縁フラップ。図では翼端側エルロンより内側にある。重なった輪郭はフラップ位置の比較で、スロット数は実機の設計による。"
+          },
+          "imageSrc": "assets/knowledge/wing/outboard-flap.jpg"
+        },
+        {
+          "title": {
+            "zh": "9. 擾流板",
+            "en": "9. Spoiler",
+            "ja": "9. スポイラー"
+          },
+          "body": {
+            "zh": "翼上方可掀起的板，升起會減少該處升力並增加阻力。左右不對稱升起時可輔助滾轉；落地後升起也能讓更多重量由機輪承擔。",
+            "en": "A hinged panel rises from the upper wing, reducing local lift and adding drag. Asymmetric deployment can assist roll; deployment after touchdown can put more weight on the wheels.",
+            "ja": "主翼上面から立ち上がり、局所的な揚力を減らして抵抗を増やす。左右差でロールを補助でき、接地後は車輪にかかる荷重を増やせる。"
+          },
+          "imageSrc": "assets/knowledge/wing/spoiler.jpg"
+        },
+        {
+          "title": {
+            "zh": "10. 擾流板作為減速板",
+            "en": "10. Spoilers as speed brakes",
+            "ja": "10. スピードブレーキとして使うスポイラー"
+          },
+          "body": {
+            "zh": "圖中的減速板是擾流板的一種用途。飛行中左右翼的指定板片可對稱升起，增加阻力以控制速度或下降剖面；使用哪些板片因機型而異。",
+            "en": "This label shows a function of wing spoilers. Selected panels can rise symmetrically in flight to add drag and manage speed or descent. The panels used differ by type.",
+            "ja": "図の減速板はスポイラーの用途の一つ。飛行中に指定された板を左右対称に立てて抵抗を増やし、速度や降下経路を調整する。使う板は機種ごとに異なる。"
+          },
+          "imageSrc": "assets/knowledge/wing/speed-brake.jpg"
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/knowledge/wing/diagram.png",
+          "caption": {
+            "zh": "通用機翼的 1–10 號示意圖。",
+            "en": "Numbered diagram of a representative wing.",
+            "ja": "一般的な主翼の部位を示す番号付き模式図。"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:PlaneWing.png",
+          "credit": "Piotr Jaworski (PioM)",
+          "licenseName": "CC BY-SA 2.5",
+          "license": "https://creativecommons.org/licenses/by-sa/2.5/"
+        },
+        {
+          "src": "assets/knowledge/wing/winglet.jpg",
+          "caption": {
+            "zh": "737-800 實機翼尖小翼",
+            "en": "Winglet on a Boeing 737-800",
+            "ja": "737-800 のウィングレット"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Winglet_of_Boeing_737-800.jpg",
+          "credit": "МаратД · resized",
+          "licenseName": "CC BY-SA 4.0",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "src": "assets/knowledge/wing/low-speed-aileron.jpg",
+          "caption": {
+            "zh": "波音 787 左翼外側的低速副翼。",
+            "en": "The outboard low-speed aileron on the left wing of a Boeing 787.",
+            "ja": "ボーイング787の左主翼外側にある低速エルロン。"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Low-speed_aileron_of_Boeing_787.jpg",
+          "credit": "Olivier Cleynen · resized",
+          "licenseName": "CC BY-SA 3.0",
+          "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+        },
+        {
+          "src": "assets/knowledge/wing/high-speed-aileron.jpg",
+          "caption": {
+            "zh": "波音 747-100 的內側高速副翼。",
+            "en": "The inboard high-speed aileron on a Boeing 747-100.",
+            "ja": "ボーイング747-100の内側高速エルロン。"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:High-speed_aileron_on_AF_747-100.jpg",
+          "credit": "Olivier Cleynen · resized",
+          "licenseName": "CC BY-SA 3.0",
+          "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+        },
+        {
+          "src": "assets/knowledge/wing/fairing.jpg",
+          "caption": {
+            "zh": "Embraer E190 左翼下方的流線形襟翼滑軌整流罩。",
+            "en": "Streamlined flap track fairing under the left wing of an Embraer E190.",
+            "ja": "エンブラエルE190の左主翼下面にある流線形のフラップトラック・フェアリング。"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Embraer_E190_flap_track_fairing.jpg",
+          "credit": "Michael (Bacon Noodles) · resized",
+          "licenseName": "CC0 1.0",
+          "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+        },
+        {
+          "src": "assets/knowledge/wing/krueger.jpg",
+          "caption": {
+            "zh": "747F 起降構型；可觀察機翼前緣與後緣裝置",
+            "en": "747F in landing configuration, showing wing-edge devices",
+            "ja": "着陸形態の 747F。主翼前縁・後縁装置が見える"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:B-HUK_Boeing_744F_Cathay_Pacific_Cargo_%287628201648%29.jpg",
+          "credit": "Aeroprints.com · resized",
+          "licenseName": "CC BY-SA 3.0",
+          "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+        },
+        {
+          "src": "assets/knowledge/wing/slat.jpg",
+          "caption": {
+            "zh": "BMI 的 Airbus A319 降落時，機翼前緣伸出的是縫翼，後緣下放的是襟翼。",
+            "en": "On this BMI Airbus A319, the slats extend at the leading edge and the flaps deploy at the trailing edge.",
+            "ja": "BMIのAirbus A319が着陸する際、主翼前縁にスラット、後縁にフラップを展開。"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Bmi.a319-100.g-dbca.2.arp.jpg",
+          "credit": "Adrian Pingstone · resized",
+          "licenseName": "Public domain",
+          "license": ""
+        },
+        {
+          "src": "assets/knowledge/wing/inboard-flap.jpg",
+          "caption": {
+            "zh": "波音 747-400 放下後緣襟翼。靠機身端的是內側襟翼。",
+            "en": "Boeing 747-400 with trailing-edge flaps deployed. The inboard flap is nearest the fuselage.",
+            "ja": "後縁フラップを展開したボーイング747-400。胴体に近い方が内側フラップ。"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Massive_747-400_wing_with_flaps_deployed_%287747239584%29_%282%29.jpg",
+          "credit": "Angelo DeSantis · resized",
+          "licenseName": "CC BY 2.0",
+          "license": "https://creativecommons.org/licenses/by/2.0/"
+        },
+        {
+          "src": "assets/knowledge/wing/outboard-flap.jpg",
+          "caption": {
+            "zh": "從下方看波音 747-400 的後緣。沿著襟翼往翼尖方向看可辨識外側襟翼。",
+            "en": "View from below a Boeing 747-400. Follow the deployed flaps toward the wingtip for the outboard flap.",
+            "ja": "ボーイング747-400を下方から撮影。展開した後縁フラップの翼端寄りが外側フラップ。"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:B747_overhead_on_short_finals.jpg",
+          "credit": "David J Morgan (tz1_1zt) · resized",
+          "licenseName": "CC BY-SA 2.0",
+          "license": "https://creativecommons.org/licenses/by-sa/2.0/"
+        },
+        {
+          "src": "assets/knowledge/wing/spoiler.jpg",
+          "caption": {
+            "zh": "飛機落地後升起的擾流板",
+            "en": "Spoilers raised after touchdown",
+            "ja": "接地後に展開したスポイラー"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Spoilers_Activated_on_Landing%2C_William_P._Hobby_Airport%2C_Houston%2C_Texas_%2816074232970%29.jpg",
+          "credit": "Ken Lund from Reno, Nevada, USA · resized",
+          "licenseName": "CC BY-SA 2.0",
+          "license": "https://creativecommons.org/licenses/by-sa/2.0/"
+        },
+        {
+          "src": "assets/knowledge/wing/speed-brake.jpg",
+          "caption": {
+            "zh": "澳洲航空 737-800 在空中升起翼上擾流板作為減速板。",
+            "en": "Raised spoilers acting as speed brakes in flight on a Qantas 737-800.",
+            "ja": "カンタス航空737-800が飛行中にスポイラーを立て、スピードブレーキとして使用。"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Qantas_Boeing_737-800_spoiler_deployed_for_descent.jpg",
+          "credit": "Jg4817 · resized",
+          "licenseName": "CC BY-SA 3.0",
+          "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://zh.wikipedia.org/zh-tw/%E6%9C%BA%E7%BF%BC",
+          "label": {
+            "zh": "維基百科機翼編號對照",
+            "en": "Wikipedia numbered wing legend",
+            "ja": "Wikipediaの主翼番号対応"
+          }
+        },
+        {
+          "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
+          "label": {
+            "zh": "FAA 飛行員手冊：飛行操縱",
+            "en": "FAA Pilot’s Handbook: Flight Controls",
+            "ja": "FAA 操縦士ハンドブック：飛行操縦"
+          }
+        },
+        {
+          "url": "https://patents.google.com/patent/US20220306283A1/en",
+          "label": {
+            "zh": "襟翼機構與前後整流罩（專利圖 5–7）",
+            "en": "Flap mechanism and fairings (patent figs. 5–7)",
+            "ja": "フラップ機構と前後のフェアリング（特許図5–7）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "flap-track-fairing",
+      "category": "systems",
+      "hotspot": "flap-track-fairing",
+      "name": {
+        "zh": "襟翼滑軌整流罩",
+        "en": "Flap track fairing",
+        "ja": "フラップトラック・フェアリング"
+      },
+      "summary": {
+        "zh": "機翼後半部下方的流線形外罩，包覆後緣襟翼的滑軌、支承或驅動機構，減少機構裸露造成的阻力。有些機型採固定前罩與連動後罩。",
+        "en": "A streamlined cover under the rear of the wing shields parts of the trailing-edge flap mechanism and reduces drag from exposed hardware. Some designs pair a fixed front cover with a moving aft cover.",
+        "ja": "主翼後半の下面にある流線形の覆い。後縁フラップのレールや支持・駆動機構を覆い、露出による抵抗を抑える。固定前部と可動後部に分かれる方式もある。"
+      },
+      "fact": {
+        "zh": "從舷窗往翼後下方看：數個沿飛行方向排列的突起是辨識線索。放襟翼時，分段式後罩可跟著移動並持續覆蓋機構。",
+        "en": "Look below the wing’s trailing edge for streamlined pods aligned with the airflow. On split designs the aft cover can move to keep the mechanism shielded during deployment.",
+        "ja": "後縁の下に、気流方向に並んだ流線形の突起を探そう。分割式では展開中も後部が動いて機構を覆う。"
+      },
+      "images": [
+        {
+          "src": "assets/knowledge/wing/fairing.jpg",
+          "caption": {
+            "zh": "Embraer E190 左翼下方的流線形襟翼滑軌整流罩。",
+            "en": "Streamlined flap track fairing under the left wing of an Embraer E190.",
+            "ja": "エンブラエルE190の左主翼下面にある流線形のフラップトラック・フェアリング。"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Embraer_E190_flap_track_fairing.jpg",
+          "credit": "Michael (Bacon Noodles) · resized",
+          "licenseName": "CC0 1.0",
+          "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://patents.google.com/patent/US20220306283A1/en",
+          "label": {
+            "zh": "襟翼機構與前後整流罩（專利圖 5–7）",
+            "en": "Flap mechanism and fairings (patent figs. 5–7)",
+            "ja": "フラップ機構と前後のフェアリング（特許図5–7）"
+          }
+        },
+        {
+          "url": "https://patents.google.com/patent/US20160340023A1/en",
+          "label": {
+            "zh": "分段式整流罩的功能",
+            "en": "Purpose of split track fairings",
+            "ja": "分割式フェアリングの役割"
+          }
+        }
+      ]
     }
   ]
 }

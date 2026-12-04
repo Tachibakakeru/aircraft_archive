@@ -104,6 +104,8 @@ const SYSTEMS_TOPICS = [
   { id: "egpws",           label: "EGPWS" },
   { id: "spoilers",        label: "SPOILER" },
   { id: "winglets",        label: "WINGLET" },
+  { id: "wing-parts",      label: "WING" },
+  { id: "flap-track-fairing", label: "TRACK" },
   { id: "mel",             label: "MEL" },
   { id: "ground-effect",   label: "GE" },
   { id: "fly-by-wire",     label: "FBW" },
@@ -513,6 +515,17 @@ const SYSTEMS_DECOR = {
     <path d="M ${cx - 28} ${cy + 12} L ${cx + 28} ${cy + 12} M ${cx - 10} ${cy + 11} L ${cx - 1} ${cy - 15} L ${cx + 9} ${cy + 11}" class="kn-stall-wing"/>`,
   winglets: (cx, cy) => `
     <path d="M ${cx - 25} ${cy + 10} Q ${cx + 7} ${cy + 12} ${cx + 22} ${cy - 3} L ${cx + 25} ${cy - 25}" class="kn-stall-wing"/>`,
+  "wing-parts": (cx, cy) => `
+    <g transform="translate(${cx} ${cy})" aria-hidden="true">
+      <path d="M -25 20 L -25 -2 Q 0 -9 24 -23 L 27 -12 L 12 3 Z" class="kn-stall-wing"/>
+      <path d="M -24 4 L 24 -16 M -21 14 L 12 -1 M -5 7 L -5 13 M 8 1 L 8 5" class="kn-jet-ribbon"/>
+    </g>`,
+  "flap-track-fairing": (cx, cy) => `
+    <g transform="translate(${cx} ${cy})" aria-hidden="true">
+      <path d="M -28 -8 Q -16 -20 10 -12 L 28 -7 Q 4 -3 -23 -4 Q -29 -4 -28 -8 Z
+               M 13 -4 L 27 3 L 24 6 L 10 -1" class="kn-stall-wing"/>
+      <path d="M -15 -4 Q -14 7 -3 9 Q 7 11 22 10 Q 14 5 8 -4 M -1 -4 Q 1 3 5 10" class="kn-jet-ribbon"/>
+    </g>`,
   mel: (cx, cy) => `
     <rect x="${cx - 19}" y="${cy - 23}" width="38" height="46" rx="3" class="kn-squawk-box"/><path d="M ${cx - 10} ${cy - 11} L ${cx - 5} ${cy - 6} L ${cx + 5} ${cy - 16} M ${cx - 10} ${cy + 4} H ${cx + 9} M ${cx - 10} ${cy + 13} H ${cx + 9}" class="kn-fl-line major"/>`,
   "ground-effect": (cx, cy) => `
@@ -897,7 +910,7 @@ function downscaleImg(file, maxW, quality){
 async function boot(){
   let data;
   try {
-    const res = await fetch("data/knowledge.json?v=196");
+    const res = await fetch("data/knowledge.json?v=197");
     if (!res.ok) throw new Error();
     data = await res.json();
   } catch {
