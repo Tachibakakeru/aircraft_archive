@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT/"tools"))
 from export_blender_glb import export
 
 model_id = sys.argv[sys.argv.index("--")+1] if "--" in sys.argv else "an225"
-model_length = {"an225":84, "a359":66.8}[model_id]
+model_length = {"an225":84, "a359":66.8, "atr72":27.166}[model_id]
 model = json.loads((ROOT/f"models/{model_id}.json").read_text(encoding="utf8"))
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
@@ -80,10 +80,11 @@ def travel(s,t):
 
 
 def amount(channel, frame):
+    if channel=="propbrake": return float(20 <= frame <= 40)
     # First deploy/retract flying controls, then illustrate loading on the ground.
     if model_id=="a359" and channel=="wheels": return max(0,min(1,(frame-91)/60))
     if channel in ("steer","reverse","wheels"): return max(0,min(1,(frame-81)/4,(91-frame)/5))
-    if channel=="loading": return max(0,min(1,(frame-91)/55,(181-frame)/25))
+    if channel in ("loading","cargo","stairs","tailprop"): return max(0,min(1,(frame-91)/55,(181-frame)/25))
     return max(0,min(1,(frame-1)/40,(81-frame)/30))
 
 
@@ -133,10 +134,17 @@ for s in model["surfaces"]:
     centers[s["id"]] = center
     axis = vector(s["ax"]).normalized()
     pivot.rotation_mode = "AXIS_ANGLE"
+    phase = 0.0
     for frame in range(1,182):
+        if "visibleFrom" in s:
+            installed = float(amount(s["channel"],frame)>=s["visibleFrom"])
+            pivot.scale = (installed,)*3
+            pivot.keyframe_insert(data_path="scale",frame=frame)
         angle = s["angle"]*travel(s,amount(s["channel"],frame))
         if s.get("rpm"):
-            angle = math.tau*s["rpm"]/60*min(frame-1,80)/scene.render.fps
+            if 1 < frame <= 81 and not (s.get("brakeChannel") and amount(s["brakeChannel"],frame)):
+                phase += math.tau*s["rpm"]/60/scene.render.fps
+            angle = phase
         pivot.rotation_axis_angle = (angle,*axis)
         pivot.keyframe_insert(data_path="rotation_axis_angle",frame=frame)
     for entry in s["e"]: mesh(entry,s["part"],pivot,s)

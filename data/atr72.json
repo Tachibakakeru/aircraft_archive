@@ -6,7 +6,9 @@
     "ja": "ATRファミリーの大容量ターボプロップ・リージョナル機です。"
   },
   "sources": [
-    "https://www.atr-aircraft.com/our-aircraft/atr-72-600/"
+    "https://www.atr-aircraft.com/our-aircraft/atr-72-600/",
+    "https://www.atr-aircraft.com/wp-content/uploads/2020/07/Factsheets_-_ATR_72-600.pdf",
+    "https://www.atr-aircraft.com/presspost/atr-delivers-first-atr-72-600-to-air-corsica-with-brand-new-pw127xt-engine/"
   ],
   "specifications": {
     "機組員與載客": [
@@ -21,8 +23,16 @@
     ],
     "尺寸": [
       [
+        "全長",
+        "27.166 m"
+      ],
+      [
         "翼展",
-        "27.1 m"
+        "27.05 m"
+      ],
+      [
+        "機高",
+        "7.65 m"
       ]
     ],
     "性能": [

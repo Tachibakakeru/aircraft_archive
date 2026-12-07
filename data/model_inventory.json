@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-05",
   "fleetCount": 210,
-  "modelCount": 51,
-  "missingCount": 159,
+  "modelCount": 52,
+  "missingCount": 158,
   "missing": [
     {
       "id": "c909",
@@ -113,11 +113,6 @@
       "id": "e195e2",
       "name": "Embraer E195-E2",
       "manufacturer": "Embraer"
-    },
-    {
-      "id": "atr72",
-      "name": "ATR 72-600",
-      "manufacturer": "ATR"
     },
     {
       "id": "atr72f",

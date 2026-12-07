@@ -23,7 +23,7 @@ function loadData(){
   if (local){
     try { return Promise.resolve(JSON.parse(local)); } catch {}
   }
-  return fetch(`data/${MODEL_ID}.json?v=${MODEL_ID === "c5m" ? 236 : 210}`).then(r => { if(!r.ok) throw 0; return r.json(); });
+  return fetch(`data/${MODEL_ID}.json?v=${MODEL_ID === "atr72" ? 260 : MODEL_ID === "c5m" ? 236 : 210}`).then(r => { if(!r.ok) throw 0; return r.json(); });
 }
 
 // 3D 模型是可選的（如 DC-9、707 家族等尚未建過幾何的機型只有規格文案，
@@ -32,7 +32,7 @@ function loadData(){
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetch(`models/${MODEL_ID}.json?v=${MODEL_ID === "a359" ? 258 : MODEL_ID === "c5m" ? 239 : MODEL_ID === "an225" ? 234 : 224}`).then(r => r.ok ? r.json() : null).catch(() => null)
+  fetch(`models/${MODEL_ID}.json?v=${MODEL_ID === "atr72" ? 262 : MODEL_ID === "a359" ? 258 : MODEL_ID === "c5m" ? 239 : MODEL_ID === "an225" ? 234 : 224}`).then(r => r.ok ? r.json() : null).catch(() => null)
 ]).then(([DATA, MODEL]) => init(DATA, MODEL || { parts: {}, anchors: {}, meta: {} }))
   .catch(() => fail(I18N.t("viewer.loaderror").replace("{id}", MODEL_ID)));
 
@@ -237,7 +237,7 @@ function init(DATA, MODEL){
       if (!parent) continue;
       const pivot = new THREE.Group();
       pivot.position.set(s.pv[0], s.pv[1], s.pv[2]);
-      pivot.userData = { type: s.t, side: s.sd, channel: s.channel, angle: s.angle, start: s.start || 0, motion: s.motion,
+      pivot.userData = { type: s.t, side: s.sd, channel: s.channel, angle: s.angle, start: s.start || 0, motion: s.motion, visibleFrom: s.visibleFrom,
         axis: new THREE.Vector3(s.ax[0], s.ax[1], s.ax[2]).normalize(),
         base: new THREE.Vector3(s.pv[0], s.pv[1], s.pv[2]) };
       for (const e of s.e){
@@ -252,7 +252,7 @@ function init(DATA, MODEL){
       (host || parent).add(pivot);
       if (s.id) pivotById[s.id] = pivot;
       if (Number.isFinite(s.rpm) && s.rpm !== 0){
-        engineRotors.push({pivot, phase: 0, rate: s.rpm * Math.PI / 30});
+        engineRotors.push({pivot, phase: 0, brakeChannel: s.brakeChannel, rate: s.rpm * Math.PI / 30});
       } else {
         surfaces.push(pivot);
       }
@@ -293,6 +293,7 @@ function init(DATA, MODEL){
       if (pv.userData.channel){
         const state = articulation[pv.userData.channel];
         if (state){
+          if (pv.userData.visibleFrom != null) pv.visible = state.now >= pv.userData.visibleFrom;
           const turn = hingeTravel(pv.userData, state.now);
           pv.quaternion.setFromAxisAngle(pv.userData.axis, pv.userData.angle * turn);
           for (const mesh of pv.children){
@@ -1135,8 +1136,8 @@ function init(DATA, MODEL){
     const categories = [
       [{zh:"操縱面", en:"Flight controls", ja:"操縦翼面"}, []],
       [{zh:"起落架", en:"Landing gear", ja:"降着装置"}, ["gear", "steer", "wheels"]],
-      [{zh:"引擎", en:"Engines", ja:"エンジン"}, ["engine-speed", "reverse", "fan_cowl"]],
-      [{zh:"貨艙", en:"Cargo", ja:"貨物室"}, ["loading", "swingtail"]]
+      [{zh:"引擎", en:"Engines", ja:"エンジン"}, ["engine-speed", "reverse", "fan_cowl", "pitch", "propbrake"]],
+      [{zh:"貨艙", en:"Cargo", ja:"貨物室"}, ["loading", "swingtail", "stairs", "cargo", "tailprop"]]
     ];
     const content = document.createElement("div");
     if (GROUPED_CONTROLS){
@@ -1216,9 +1217,17 @@ function init(DATA, MODEL){
         const value = slider.valueAsNumber;
         stopTakeoff();
         pauseViewForControls();
-        if (MODEL_ID === "a359" && value !== 0){
+        if ((MODEL_ID === "a359" || MODEL_ID === "atr72") && value !== 0){
           if (c.id === "gear") setChannel("steer", 0);
           if (c.id === "steer") setChannel("gear", 0);
+        }
+        if (MODEL_ID === "atr72" && value !== 0){
+          const groundEquipment = ["tailprop", "cargo", "stairs", "propbrake"];
+          if (c.id === "gear"){
+            for (const id of groundEquipment) setChannel(id, 0);
+          } else if (groundEquipment.includes(c.id)){
+            setChannel("gear", 0);
+          }
         }
         if (articulation.loading && value !== 0){
           if (c.id === "loading"){
@@ -1447,7 +1456,7 @@ function init(DATA, MODEL){
       if (hasTakeoffFlaps){
         const flaps=.42*smooth(t/1.7)*(1-smooth((flightT-8.8)/1.9));
         if (Math.abs(flaps-takeoff.flaps)>.0001){ takeoff.flaps=flaps; applyDeploy(); }
-        for (const id of flapChannels) setChannel(id, id === "slats" ? Math.min(1, flaps/.42) : flaps/.42*.67);   // 起飛襟翼約 20°／30°
+        for (const id of flapChannels) setChannel(id, id === "slats" ? Math.min(1, flaps/.42) : flaps/.42*(MODEL.meta?.takeoffFlaps ?? .67));
       }
       if (articulation.gear){
         const gear=smooth((flightT-7)/1.7);
@@ -1555,7 +1564,8 @@ function init(DATA, MODEL){
     if (engineSpeed > 0 && !document.hidden){
       for (const rotor of engineRotors){
         const speed = splitThrust ? splitThrust[rotor.pivot.userData.base.z < 0 ? 0 : 1] : engineSpeed;
-        rotor.phase = (rotor.phase + elapsed * rotor.rate * speed/100) % (2 * Math.PI);
+        const brake = articulation[rotor.brakeChannel]?.now ?? 0;
+        rotor.phase = (rotor.phase + elapsed * rotor.rate * speed/100 * (1-brake)) % (2 * Math.PI);
         rotor.pivot.quaternion.setFromAxisAngle(rotor.pivot.userData.axis, rotor.phase);
       }
     }

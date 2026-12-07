@@ -1458,17 +1458,16 @@
         "ja": "ターボプロップ"
       },
       "firstFlight": "2009",
-      "span": "27.1 m",
+      "span": "27.05 m",
       "seats": "68–78",
       "tagline": {
         "zh": "ATR 家族的高容量渦輪螺旋槳支線客機。",
         "en": "The higher-capacity turboprop regional airliner in the ATR family.",
         "ja": "ATRファミリーの大容量ターボプロップ・リージョナル機です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_atr72.png",
       "icao": "AT76",
-      "iata": "ATR",
-      "has3d": false
+      "iata": "ATR"
     },
     {
       "id": "atr72f",

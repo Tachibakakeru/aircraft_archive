@@ -789,7 +789,7 @@ function go(href){ location.href = href; }
 renderAll();
 (async () => {
   const [fleet, airlines, count, knowledge] = await Promise.all([
-    getJSON("data/fleet.json", 236), getJSON("data/airlines.json", 139),
+    getJSON("data/fleet.json", 259), getJSON("data/airlines.json", 139),
 getJSON("data/airport_count.json", 138), getJSON("data/knowledge.json", 197)
   ]);
   if (fleet) D.fleet = fleet.aircraft || [];

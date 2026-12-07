@@ -207,3 +207,24 @@ C-5M 的五座輪艙採同一截面網格分出艙口與四片折門，門片以
 4. 網站座艙提供同步及獨立推力、兩支側桿的俯仰／橫滾、雙發示意 N1 和機輪、襟翼、縫翼狀態。推力桿行程與 N1 分別顯示。動態儀表由網頁產生，可攜座艙 GLB 保留基礎儀表貼圖與手柄動畫。
 
 A350-900 的六處襟翼滑軌各有固定前罩與獨立後罩鉸鏈。重建後以 `blender -b --python-exit-code 1 -P tools/check_a359_flap_clearance.py` 檢查翼面與整流罩、前後罩交界。外部模型的鉸點與行程依網格淨空校準，屬展示用近似。
+
+## ATR 72-600 客機外部模型
+
+機身、材質和部分舵面取自 FlightGear ATR 72-500 客機。本站依 ATR 72-600 的外部比例重設槳盤、輪距及控制面，重作機腹輪艙、艙門、襟翼滑軌前後罩、翼面開口與配平片。原作者為 Narendran Muraleedharan、Donald Belcham、Dwayne Gable、Oliver (ot-666) 與 camelon。本模型、貼圖及其匯出檔沿用 GPL v3，授權全文在同目錄的 COPYING-ATR72.txt。[上游版本及授權](https://github.com/FGMEMBERS/ATR72/tree/8ad22e6490293b90660bc442cfd110860d18d61a)
+
+- 外形依長 27.166 m、翼展 27.05 m、高 7.65 m 建立。兩具六葉槳直徑 3.93 m，兩軸相距 8.10 m。比對 Air Corsica 的 PW127XT-M 實機照片、高翼與短艙的相對位置及 T 尾輪廓。[ATR 規格表](https://www.atr-aircraft.com/wp-content/uploads/2020/07/Factsheets_-_ATR_72-600.pdf)、[原廠型錄](https://www.atr-aircraft.com/wp-content/uploads/2020/07/2018_06_atr_72_marketing_booklet_153.pdf)、[交機實拍](https://www.atr-aircraft.com/presspost/atr-delivers-first-atr-72-600-to-air-corsica-with-brand-new-pw127xt-engine/)
+- 飛控採 ATR 72-212A 型別資料表第 10 頁所列機械行程。副翼 ±14°，同側上偏超過 2.5° 時帶動擾流板，最大 57°。升降舵上偏 23°、下偏 13°，方向舵 ±27°。起飛示範使用 15°，襟翼網格最大偏轉取資料表的 33°。操縱桿百分比表示展示行程。配平可分別操作左副翼、兩側升降舵及方向舵。[日本民航局型別資料表](https://asims.cab.mlit.go.jp/fsdb/a_katashikisyoumei.nsf/6b3e09b1290c32b7492574fd0029b17c/34d28828b5d6793249257c0f0033a32a/%24FILE/JCAB%20TCDS-ATR42%2672%20Revision%203.pdf#page=10)
+- 地面操作包括後登機梯、前貨艙門、可拆尾撐與前輪 ±60° 轉向。右發可單獨煞停螺旋槳。轉速採適合螢幕辨識的展示速度。安裝尾撐以顯示／移除設備呈現。短艙內部、液壓連桿、門鎖及飛行載荷下的彈性變形未經原廠機構圖校準，五面 LCD 為外部模型內的簡化造型。[飛機系統說明](https://crewserver1.piac.com.pk/Documents/Manual/ATR72/PK1.AC.75.L.SI.full.Rev1.0.pdf#page=85)、[地勤手冊](https://crewserver1.piac.com.pk/Documents/Manual/ATR72/PK1.GHM.75.L.SI.full.Rev2.0.pdf#page=68)
+
+從專案根目錄重建，將最後的來源路徑換成上游指定版本的本機 checkout（需保留 Models 目錄）。Python 需要 NumPy 及 Pillow。
+
+```powershell
+python tools/build_atr72.py D:/sources/ATR72
+blender -b --python-exit-code 1 -P tools/check_atr72_blender.py
+blender -b --python-exit-code 1 -P tools/build_an225_blender.py -- atr72
+python tools/make_thumb.py models/atr72.json assets/thumb_atr72.png
+python tools/build_silhouettes.py
+python tools/check_model_inventory.py
+```
+
+網站使用 models/atr72.json 和 assets/atr72-airframe.jpg。可編輯的 atr72.blend 以及 models/glb/atr72.glb 均內嵌貼圖、物件階層與示範動畫。測試以匯出的站內網格抽樣，涵蓋輪胎與艙門、輪艙、襟翼與八組整流罩、飛控與固定翼面、配平片與母舵面、槳葉變距與地面淨空。

@@ -60,3 +60,7 @@
 
 - 每次新增或修改有襟翼的機型，先確認左右翼各滑軌的固定前段、活動後段與相鄰襟翼。轉換外部模型時依幾何位置辨識，尤其留意翼根整流罩可能被來源檔命名為艙門。
 - 檢查收起、放下、收回及中途位置，逐一比對左右翼的襟翼與前後罩、前罩與後罩。有縫翼或其他相鄰可動件時也檢查獨立與聯動操作。檢查實際匯出的網格，在本機預覽從翼後與翼下核對。A350-900 可執行 `blender -b --python-exit-code 1 -P tools/check_a359_flap_clearance.py`，每 1% 抽樣一次。
+
+### ATR 72-600 外部模型
+
+以 tools/build_atr72.py 從指定版本的 FlightGear ATR72 建立站內模型和貼圖，以 tools/build_an225_blender.py -- atr72 匯出 Blender 與 GLB。規格、地面操作、來源與授權見 models/blender/README.md。修改飛控時執行 tools/check_atr72_blender.py，同時檢查獨立的配平片、左右滾轉擾流板與副翼的方向、螺旋槳變距、起落架、艙門，以及襟翼對滑軌整流罩的淨空。
