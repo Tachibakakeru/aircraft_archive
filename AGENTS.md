@@ -190,6 +190,6 @@
 
 ## 全站動效 motion.js（2026-12-10）
 
-- `js/motion.js`＋`css/motion.css` 載入於首頁、機隊、機場、航空公司、知識、比較、家族、對比、距離、3D 檢視器。內容：捲動連動淡入淡出（支援 `animation-timeline: view()` 的瀏覽器往回捲時反向淡出，其他瀏覽器一次性進場）、頁首航程進度條（FL 高度）、頁尾降落跑道與 GO AROUND、子頁翻牌標題、首頁登機證數字跳動、搜尋框 ICAO 音標、機型卡縮圖飛進 3D 檢視器、列表篩選／排序重排、雷達空狀態（NO TRAFFIC／RADAR STANDBY）、機場與航空公司加入比較的飛行票根。深淺色切換的舷窗遮光板寫在 `js/theme.js` 的 `toggle()`（3D 檢視器不用）。
+- `js/motion.js`＋`css/motion.css` 載入於首頁、機隊、機場、航空公司、知識、比較、家族、對比、距離、3D 檢視器。內容：捲動連動淡入淡出（支援 `animation-timeline: view()` 的瀏覽器往回捲時反向淡出，其他瀏覽器一次性進場）、頁首航程進度條（FL 高度）、頁尾降落跑道與 GO AROUND、子頁翻牌標題、首頁登機證數字跳動、搜尋框 ICAO 音標、機型卡縮圖飛進 3D 檢視器、列表篩選／排序重排、雷達空狀態（NO TRAFFIC／RADAR STANDBY）、機場與航空公司加入比較的飛行票根、機場詳情跑道羅盤的彩色跑道燈（有燈光的跑道：白色邊燈、黃色警示段、綠色入口燈、紅色末端燈、白色進近橫排與順序閃光燈；平常微亮，滑鼠移上或點一下全亮並依序閃，羅盤由 `js/airports.js` 的 `compassSVG()` 畫）。品牌字標由 `js/extras.js` 的 `renderBrand()` 套到首頁 `.brand` 與子頁 `.site-brand`：SKY ARCHIVE 的 K 為起飛、A 為三角翼、I 為俯視跑道；副標文字含「空」時（中文、日文）框進舷窗，樣式在 `css/sky.css`。首頁手機版（≤760px）的登機證與熱門航點為橫滑對齊卡片列，寫在 `css/home.css`。深淺色切換的舷窗遮光板寫在 `js/theme.js` 的 `toggle()`（3D 檢視器不用）。
 - 系統開啟「減少動態效果」時，這批新效果關閉或改成單純淡入；既有的換頁過場、翻頁時鐘、翻牌看板照常播放。網址加 `?motion=full` 可在這類裝置上預覽完整動效（記在 localStorage `hangar_motion`），`?motion=auto` 恢復跟隨系統。
 - 新增會重新渲染的列表時，若要有重排動畫，把容器 id 加進 motion.js 的 `LISTS`；項目以 `[data-cmp-id]`、`data-id` 或第一個連結的 href 對應。

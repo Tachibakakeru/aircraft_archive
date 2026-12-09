@@ -90,6 +90,14 @@
 .tz-name small{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tz-empty{padding:12px;color:var(--muted);font-size:13px}
 
+/* ── 品牌字標（js/extras.js renderBrand）：K 起飛、A 三角翼、I 跑道；中文「空」在舷窗裡 ── */
+.sa-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sa-word{display:inline-flex;align-items:baseline;white-space:pre}
+.sa-word .sa-g{height:.72em;width:auto;fill:currentColor;flex:none;align-self:baseline;margin:0 .015em}
+.sa-word .sa-acc{color:var(--brand-acc, #8fd0ff);display:inline-flex}
+.sa-port{display:inline-grid;place-items:center;width:1.3em;height:1.5em;margin:0 .14em;line-height:1;vertical-align:-.28em;
+  border:1.5px solid var(--brand-acc, #8fd0ff);border-radius:44% / 46%;letter-spacing:0;text-indent:0}
+
 /* 按壓回饋（全站）：按下瞬間微縮。用獨立的 scale 屬性，不覆蓋元素原本的 transform */
 :where(button:not(:disabled), [role="button"], .btn){ -webkit-tap-highlight-color:transparent; }
 :where(button:not(:disabled), [role="button"], .btn):active{ scale:.97; }

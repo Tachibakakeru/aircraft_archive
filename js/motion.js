@@ -497,6 +497,17 @@
     }, true);
   }
 
+  /* ─────────── D4 跑道進近燈（觸控裝置沒有 hover：點跑道卡片播 3 秒）─────────── */
+  function rabbitTap(){
+    document.addEventListener("click", e => {
+      const card = e.target.closest && e.target.closest(".rw-card");
+      if (!card || !card.querySelector(".rw-als")) return;
+      card.classList.add("mo-rabbit");
+      clearTimeout(card._moRabbit);
+      card._moRabbit = setTimeout(() => card.classList.remove("mo-rabbit"), 3000);
+    });
+  }
+
   /* ─────────── 啟動 ─────────── */
   const FULL = !["viewer", "cockpit-a359", "editor", "404"].includes(page);
   if (page === "viewer") arriveZoom();
@@ -506,6 +517,7 @@
       runway();
       phonetic();
       radar();
+      rabbitTap();
       if (!RM){ reorder(); departZoom(); flyToTray(); }
       if (page !== "index") document.querySelectorAll("h1[data-i18n]").forEach(h => setTimeout(() => flapTitle(h), 80));
     }

@@ -309,6 +309,14 @@ footer{padding-block:64px 40px}
 }
 @media (max-width:760px){
   .passes{grid-template-columns:1fr}
+  /* E2（2026-12）：手機上登機證與熱門航點改成可橫滑、停下時自動對齊的卡片列，露出下一張提示還有內容 */
+  .passes,.chips{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px}
+  .passes::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
+  .passes{display:flex;gap:14px;scroll-snap-type:x mandatory;padding-bottom:10px}
+  .passes>.pass{flex:0 0 min(88%, 460px);scroll-snap-align:start}
+  .chips{flex-wrap:nowrap;scroll-snap-type:x proximity}
+  .chips>*{flex:none;scroll-snap-align:start}
   .brow{grid-template-columns:128px minmax(0,1fr) 92px}
   .btime,.bgate{display:none}
 }

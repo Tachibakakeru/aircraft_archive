@@ -105,6 +105,28 @@
 @keyframes mo-sweep{to{--mo-sweep:360deg}}
 .mo-empty{padding:48px 16px;color:var(--mo-muted);font-size:14px}
 
+/* ── D4 跑道燈光：機場詳情的跑道羅盤（js/airports.js compassSVG）。平常微亮；滑鼠移上（觸控點一下）時全部點亮並發光，
+   延長線上的順序閃光燈由遠到近依序閃（俗稱 rabbit）。顏色依實際機場燈光：邊燈白、警示段黃、入口綠、末端紅、進近白。 ── */
+.rw-als{--lt-on:0;transition:opacity .3s}
+.rw-als circle{opacity:calc(.45 + var(--lt-on) * .55);transition:opacity .3s, filter .3s}
+.rw-als .lt-edge{fill:#fff4d6}
+.rw-als .lt-yel{fill:#ffc93d}
+.rw-als .lt-thr{fill:#35e07a}
+.rw-als .lt-end{fill:#ff4a4a}
+.rw-als .lt-bar{fill:#fffaf0}
+.rw-als .lt-sfl{fill:#dcefff}
+.rw-card.mo-rabbit .rw-als{--lt-on:1}
+.rw-card.mo-rabbit .rw-als circle{filter:drop-shadow(0 0 1.2px currentColor)}
+.rw-als .lt-edge,.rw-als .lt-bar{color:#fff4d6}.rw-als .lt-yel{color:#ffc93d}.rw-als .lt-thr{color:#35e07a}.rw-als .lt-end{color:#ff4a4a}.rw-als .lt-sfl{color:#bfe3ff}
+.rw-card.mo-rabbit .rw-als .lt-sfl{animation:mo-rabbit .9s linear infinite;animation-delay:calc(var(--i) * .11s)}
+@media (hover:hover){
+  .rw-card:hover .rw-als{--lt-on:1}
+  .rw-card:hover .rw-als circle{filter:drop-shadow(0 0 1.2px currentColor)}
+  .rw-card:hover .rw-als .lt-sfl{animation:mo-rabbit .9s linear infinite;animation-delay:calc(var(--i) * .11s)}
+}
+@keyframes mo-rabbit{0%,100%{opacity:.35}5%{opacity:1;fill:#fff;filter:drop-shadow(0 0 2.4px #bfe3ff)}15%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){ html:not(.mo-force) .rw-card .rw-als .lt-sfl{animation:none!important} }
+
 /* ── D3 飛進比較匣的登機證票根 ── */
 .mo-fly{position:fixed;left:0;top:0;z-index:150;pointer-events:none;display:inline-flex;align-items:center;gap:6px;
   font:700 12px/1 var(--mo-mono);letter-spacing:.06em;color:var(--on-amber, #04152b);background:var(--mo-accent);

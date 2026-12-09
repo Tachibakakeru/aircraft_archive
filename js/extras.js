@@ -141,6 +141,27 @@
     setTimeout(() => st.remove(), 1250);
   }, true);
 
+  /* ── 品牌字標（2026-12）：SKY ARCHIVE 的 K 是起飛（跑道＋虛線爬升＋小飛機）、A 是三角翼俯視、I 是俯視跑道；
+     中文（與日文）副標的「空」框在圓角舷窗裡。頁首 .brand（首頁）與 .site-brand（子頁）共用，樣式在 css/sky.css。 ── */
+  const G_K = '<svg class="sa-g" viewBox="0 0 22 32"><rect width="4.8" height="32"/><path d="M4.8 17.5 21.5 32" stroke="currentColor" stroke-width="4.8" fill="none"/><path d="M5.5 16.5 15 8.5" stroke="currentColor" stroke-width="2.4" stroke-dasharray="2.6 2.2" fill="none"/><path d="M21.6 2.4 13.4 5.6 16.6 6.9 17.9 10.1Z"/></svg>';
+  const G_A = '<svg class="sa-g" viewBox="0 0 22 32"><path d="M11 0 21.6 32 11 26.2 0.4 32Z"/></svg>';
+  const G_I = '<svg class="sa-g sa-rwy" viewBox="0 0 8 32"><path fill-rule="evenodd" d="M0 0h8v32H0Z M3.4 9h1.2v4H3.4Z M3.4 15h1.2v3.6H3.4Z M3.4 20.6h1.2v3.8H3.4Z M1.2 1.4h.9v3h-.9Z M2.8 1.4h.9v3h-.9Z M4.3 1.4h.9v3h-.9Z M5.9 1.4h.9v3h-.9Z M1.2 27.6h.9v3h-.9Z M2.8 27.6h.9v3h-.9Z M4.3 27.6h.9v3h-.9Z M5.9 27.6h.9v3h-.9Z"/></svg>';
+  const WORD = `<span class="sa-sr">SKY ARCHIVE</span><span class="sa-word" aria-hidden="true">S${G_K}Y <span class="sa-acc">${G_A}</span>RCH<span class="sa-acc">${G_I}</span>VE</span>`;
+  function renderBrand(){
+    document.querySelectorAll(".brand > span > b, .site-brand b").forEach(b => { if (!b.querySelector(".sa-word")) b.innerHTML = WORD; });
+    document.querySelectorAll(".brand > span > small, .site-brand small").forEach(s => {
+      const text = t("home.brand", "天空檔案"), i = text.indexOf("空");
+      s.textContent = "";
+      if (i < 0){ s.textContent = text; return; }
+      const port = document.createElement("span");
+      port.className = "sa-port";
+      port.textContent = "空";
+      s.append(text.slice(0, i), port, text.slice(i + 1));
+    });
+  }
+  renderBrand();
+  document.addEventListener("langchange", renderBrand);
+
   /* ── Logo 飛越（只在首頁） ── */
   const brand = document.querySelector(".top .brand");
   if (brand){

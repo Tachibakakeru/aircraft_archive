@@ -837,17 +837,37 @@ function surfName(code){
   return SURF_NAMES[key] ? I18N.field(SURF_NAMES[key]) : code;
 }
 
-function compassSVG(le, he){
+function compassSVG(le, he, lit){
   const hdg = (le && le.hdg != null) ? le.hdg : (he && he.hdg != null ? (he.hdg + 180) % 360 : null);
   if (hdg == null) return "";
   const cx = 40, cy = 40, r = 30;
-  const rad = (hdg - 90) * Math.PI / 180;
-  const x1 = cx - Math.cos(rad) * r, y1 = cy - Math.sin(rad) * r;
-  const x2 = cx + Math.cos(rad) * r, y2 = cy + Math.sin(rad) * r;
+  const rad = (hdg - 90) * Math.PI / 180, ux = Math.cos(rad), uy = Math.sin(rad);
+  // 有燈光的跑道：跑道縮短一些，畫出示意的機場燈光（css/motion.css 的 D4）——
+  // 兩側跑道邊燈（白，近端最後三分之一為黃色警示段）、跑道頭綠色入口燈、內側紅色末端燈，
+  // 延長線上的進近燈橫排（白）與順序閃光燈（滑鼠移上、觸控點一下時由遠到近依序閃）。
+  const len = lit ? r * .72 : r;
+  const x1 = cx - ux * len, y1 = cy - uy * len, x2 = cx + ux * len, y2 = cy + uy * len;
+  let als = "";
+  if (lit){
+    const px = -uy, py = ux;   // 跑道的垂直方向
+    const dot = (along, side, cls, rr = .9, extra = "") =>
+      `<circle class="${cls}" cx="${(cx + ux * along + px * side).toFixed(1)}" cy="${(cy + uy * along + py * side).toFixed(1)}" r="${rr}"${extra}/>`;
+    let g = "";
+    for (let k = -3; k <= 3; k++) for (const side of [-4.4, 4.4])
+      g += dot(len * k / 3.4, side, Math.abs(k) === 3 ? "lt-yel" : "lt-edge", .75);
+    for (const s of [-1, 1]){
+      for (const side of [-3, -1, 1, 3]) g += dot(s * (len + 1.4), side, "lt-thr", .85);
+      for (const side of [-2, 0, 2]) g += dot(s * (len - 1.3), side, "lt-end", .75);
+      for (const side of [-4.5, -2.25, 2.25, 4.5]) g += dot(s * r * 1.02, side, "lt-bar", .75);
+      [1.3, 1.18, 1.06, .94].forEach((d, i) => { g += dot(s * r * d, 0, "lt-sfl", 1.05, ` style="--i:${i}"`); });
+    }
+    als = `<g class="rw-als">${g}</g>`;
+  }
   return `<svg class="rw-compass" viewBox="0 0 80 80">
     <circle class="ring" cx="${cx}" cy="${cy}" r="${r}"/>
     <text class="n-label" x="${cx}" y="8" text-anchor="middle">N</text>
     <line class="strip" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>
+    ${als}
   </svg>`;
 }
 
@@ -859,7 +879,7 @@ function runwayCardHTML(rw){
     ? `${rw.len} × ${rw.wid || "—"} ft　(${lenM} × ${widM || "—"} m)`
     : I18N.t("airports.detail.nodims");
   return `<div class="rw-card${rw.closed ? " closed" : ""}">
-    ${compassSVG(rw.le, rw.he)}
+    ${compassSVG(rw.le, rw.he, rw.lit && !rw.closed)}
     <div class="rw-head"><span class="rw-idents">${idents}</span><span class="rw-surf">${surfName(rw.surf)}</span></div>
     <div class="rw-dims">${dims}</div>
     <div class="rw-flags">
