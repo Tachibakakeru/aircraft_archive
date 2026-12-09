@@ -341,6 +341,19 @@ footer{padding-block:64px 40px}
   .tools{grid-template-columns:1fr}
   .seg button{padding:5px 8px}
 }
+/* 2026-12：375px 等窄手機時頁首右側按鈕會超出畫面約 12px，縮小間距與按鈕 */
+@media (max-width:420px){
+  .top .wrap{gap:10px}
+  .brand{gap:8px;min-width:0}
+  .brand svg{width:28px;height:28px}
+  .brand b{font-size:18px}
+  .switches{gap:5px;flex:none}
+  .seg button{padding:5px 5px;font-size:12px}
+  .icon-btn{width:32px;height:32px}
+}
+@media (max-width:360px){
+  .brand > span{display:none}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
