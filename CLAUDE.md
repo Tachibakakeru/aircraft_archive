@@ -64,3 +64,9 @@
 ### ATR 72-600 外部模型
 
 以 tools/build_atr72.py 從指定版本的 FlightGear ATR72 建立站內模型和貼圖，以 tools/build_an225_blender.py -- atr72 匯出 Blender 與 GLB。規格、地面操作、來源與授權見 models/blender/README.md。修改飛控時執行 tools/check_atr72_blender.py，同時檢查獨立的配平片、左右滾轉擾流板與副翼的方向、螺旋槳變距、起落架、艙門，以及襟翼對滑軌整流罩的淨空。
+
+## 全站動效 motion.js（2026-12-10）
+
+- `js/motion.js`＋`css/motion.css` 載入於首頁、機隊、機場、航空公司、知識、比較、家族、對比、距離、3D 檢視器。內容：捲動連動淡入淡出（支援 `animation-timeline: view()` 的瀏覽器往回捲時反向淡出，其他瀏覽器一次性進場）、頁首航程進度條（FL 高度）、頁尾降落跑道與 GO AROUND、子頁翻牌標題、首頁登機證數字跳動、搜尋框 ICAO 音標、機型卡縮圖飛進 3D 檢視器、列表篩選／排序重排、雷達空狀態（NO TRAFFIC／RADAR STANDBY）、機場與航空公司加入比較的飛行票根。深淺色切換的舷窗遮光板寫在 `js/theme.js` 的 `toggle()`（3D 檢視器不用）。
+- 系統開啟「減少動態效果」時，這批新效果關閉或改成單純淡入；既有的換頁過場、翻頁時鐘、翻牌看板照常播放。網址加 `?motion=full` 可在這類裝置上預覽完整動效（記在 localStorage `hangar_motion`），`?motion=auto` 恢復跟隨系統。
+- 新增會重新渲染的列表時，若要有重排動畫，把容器 id 加進 motion.js 的 `LISTS`；項目以 `[data-cmp-id]`、`data-id` 或第一個連結的 href 對應。

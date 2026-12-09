@@ -17,9 +17,20 @@
       document.documentElement.setAttribute("data-theme", t);
       localStorage.setItem(KEY, t);
     },
+    // 舷窗遮光板（2026-12，樣式在 css/motion.css）：變暗時新畫面由上往下拉下，變亮時舊畫面往上收起。
+    // 3D 檢視器切換後要立刻讀新顏色，View Transition 會延後套用，所以不用；減少動態效果時也直接切換。
     toggle(){
-      this.set(this.get() === "light" ? "dark" : "light");
-      return this.get();
+      const next = this.get() === "light" ? "dark" : "light";
+      const html = document.documentElement;
+      const plain = !document.startViewTransition || document.body.classList.contains("viewer") ||
+        (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches && localStorage.getItem("hangar_motion") !== "full");
+      if (plain){ this.set(next); return next; }
+      const cls = next === "dark" ? "mo-shade-down" : "mo-shade-up";
+      html.classList.add(cls);
+      const vt = document.startViewTransition(() => this.set(next));
+      vt.ready.catch(() => {});   // 分頁在背景時瀏覽器會略過動畫（仍會切換主題），不要留下未處理的錯誤
+      vt.finished.catch(() => {}).then(() => html.classList.remove(cls));
+      return next;
     }
   };
 

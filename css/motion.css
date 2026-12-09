@@ -1,0 +1,132 @@
+/* ═══════════════════════════════════════════
+   全站動效（2026-12，搭配 js/motion.js）
+   A1 捲動進場、A2 航程進度條、A4 頁尾降落跑道、B1 翻牌標題、B2 儀表跳數、B3 航空音標、
+   C1 縮圖飛進 3D 檢視器、C2 列表重排、C3 舷窗遮光板換主題、D2 雷達空狀態、D3 飛進比較匣。
+   動畫多由 motion.js 以 Web Animations API 播放；本檔只放外觀與少數 CSS 動畫。
+   「減少動態效果」開啟時：裝飾與捲動效果關閉或改成單純淡入（見 motion.js 的 RM）。
+   ═══════════════════════════════════════════ */
+:root{
+  --mo-accent:var(--amber, var(--azure, #4ea4ff));
+  --mo-ink:var(--text, var(--ink, #e4f0ff));
+  --mo-muted:var(--muted, #93b3db);
+  --mo-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --mo-ease:cubic-bezier(.22,.61,.36,1);
+}
+
+/* ── A1 捲動連動淡入／淡出（js/motion.js 加 .mo-sv）──
+   進入畫面下緣的前 180px 從透明、下移 24px 變成完整顯示；往回捲時同一段反向播放＝淡出。
+   從畫面上方離開時維持顯示。位移用獨立的 translate 屬性，不蓋掉卡片 hover 用的 transform。 */
+@supports (animation-timeline: view()){
+  .mo-sv{animation:mo-sv linear both;animation-timeline:view();animation-range:entry 0% entry 180px}
+  html.mo-rm .mo-sv{animation-name:mo-sv-fade}
+  /* 首頁 home.css 在減少動態時用 !important 關掉所有動畫；?motion=full 時加回來 */
+  html.mo-force .mo-sv{animation:mo-sv linear both!important;animation-timeline:view()!important;animation-range:entry 0% entry 180px!important}
+}
+@keyframes mo-sv{from{opacity:0;translate:0 24px}to{opacity:1;translate:none}}
+@keyframes mo-sv-fade{from{opacity:0}to{opacity:1}}
+
+/* ── A2 航程進度條：頁面最上緣一條細線，小飛機跟著捲動往右飛；捲動時顯示飛行高度 ── */
+.mo-alt{position:fixed;inset:0 0 auto 0;height:3px;z-index:90;pointer-events:none}
+.mo-alt[hidden]{display:none}
+.mo-alt-track{position:absolute;inset:0;background:color-mix(in srgb, var(--mo-accent) 14%, transparent)}
+.mo-alt-fill{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(var(--mo-p,0));
+  background:linear-gradient(90deg, color-mix(in srgb, var(--mo-accent) 30%, transparent), var(--mo-accent))}
+.mo-alt-plane{position:absolute;top:-6px;left:0;width:16px;height:16px;color:var(--mo-accent);
+  transform:translateX(calc(var(--mo-p,0) * (100vw - 18px)));filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+.mo-alt-plane svg{display:block;width:100%;height:100%;fill:currentColor;transform:rotate(90deg)}
+.mo-alt-fl{position:absolute;top:12px;left:0;font:600 10.5px/1 var(--mo-mono);letter-spacing:.06em;white-space:nowrap;
+  color:var(--mo-ink);background:var(--panel-solid, var(--card, #0d284d));border:1px solid var(--stroke, var(--line, rgba(140,190,255,.2)));
+  border-radius:99px;padding:4px 8px;opacity:0;transition:opacity .25s;
+  transform:translateX(clamp(4px, calc(var(--mo-p,0) * (100vw - 18px) - 28px), calc(100vw - 84px)))}
+.mo-alt.mo-scrolling .mo-alt-fl{opacity:1}
+
+/* ── A4 頁尾降落跑道 ── */
+.mo-rwy{max-width:1180px;margin:56px auto 28px;padding:0 16px}
+.mo-rwy-strip{position:relative;height:96px;border-radius:14px;overflow:hidden;
+  background:linear-gradient(180deg,#2b3440,#1d242d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06), 0 18px 34px -24px rgba(0,0,0,.7)}
+.mo-rwy-strip::before{content:"";position:absolute;left:104px;right:104px;top:50%;height:3px;margin-top:-1.5px;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.85) 0 34px,transparent 34px 60px)}
+.mo-rwy-keys{position:absolute;top:14px;bottom:14px;width:34px;
+  background:repeating-linear-gradient(180deg,rgba(255,255,255,.85) 0 5px,transparent 5px 10px)}
+.mo-rwy-keys.l{left:14px}.mo-rwy-keys.r{right:14px}
+/* 寫實跑道編號：順著跑道方向、面向進場的飛機；數字在遠側，L／R 字母靠近跑道頭（左端 05L 順時針轉、右端 23R 逆時針轉） */
+.mo-rwy-num{position:absolute;top:50%;display:flex;flex-direction:column;align-items:center;gap:3px;
+  font:700 18px/1 var(--mo-mono);color:rgba(255,255,255,.85);letter-spacing:.04em}
+.mo-rwy-num b{font-weight:inherit}
+.mo-rwy-num.l{left:63px;transform:translateY(-50%) rotate(90deg)}
+.mo-rwy-num.r{right:63px;transform:translateY(-50%) rotate(-90deg)}
+.mo-rwy-edge{position:absolute;left:10px;right:10px;height:4px;
+  background:radial-gradient(circle,#ffe7a3 0 1.6px,transparent 2.2px) 0 50%/26px 4px repeat-x}
+.mo-rwy-edge.t{top:4px}.mo-rwy-edge.b{bottom:4px}
+.mo-rwy-plane,.mo-rwy-shadow{position:absolute;top:50%;left:0;width:54px;height:54px;margin-top:-27px}
+.mo-rwy-plane{color:#f4f9ff;z-index:2}
+.mo-rwy-plane svg,.mo-rwy-shadow svg{display:block;width:100%;height:100%;fill:currentColor;transform:rotate(90deg)}
+.mo-rwy-shadow{color:rgba(0,0,0,.45);filter:blur(1.5px)}
+.mo-rwy-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;flex-wrap:wrap}
+.mo-rwy-status{font:600 12px/1.3 var(--mo-mono);letter-spacing:.08em;color:var(--mo-muted)}
+.mo-rwy-status b{color:var(--mo-accent);font-weight:700}
+.mo-ga{display:inline-flex;align-items:center;gap:10px;font:inherit;cursor:pointer;color:var(--mo-ink);
+  background:var(--glass, rgba(120,170,255,.1));border:1px solid var(--glass-line, rgba(150,195,255,.28));border-radius:99px;padding:9px 16px}
+.mo-ga b{font:700 13px/1 var(--mo-mono);letter-spacing:.1em;color:var(--mo-accent)}
+.mo-ga span{font-size:13px;color:var(--mo-muted)}
+@media (hover:hover){.mo-ga:hover{border-color:var(--mo-accent)}}
+.mo-ga:focus-visible{outline:2px solid var(--mo-accent);outline-offset:2px}
+@media (max-width:520px){
+  .mo-rwy-strip{height:76px}
+  .mo-rwy-strip::before{left:88px;right:88px}
+  .mo-rwy-num{font-size:15px;gap:2px}.mo-rwy-num.l{left:56px}.mo-rwy-num.r{right:56px}
+  .mo-rwy-plane,.mo-rwy-shadow{width:42px;height:42px;margin-top:-21px}
+}
+
+/* ── B1 翻牌標題：字元暫時拆成小牌，翻完就還原成純文字 ── */
+.mo-flap{display:inline-block;text-align:center;transform-origin:50% 0;backface-visibility:hidden}
+.mo-flap.mo-sp{width:.3em}
+.mo-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ── B3 航空音標：輸入代碼時，在輸入的文字後面以淡色顯示 ICAO 念法 ── */
+.mo-phon{position:fixed;left:0;top:0;z-index:95;pointer-events:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font:600 10.5px/1.2 var(--mo-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--mo-accent);opacity:.85}
+.mo-phon[hidden]{display:none}
+
+/* ── D2 雷達空狀態：無結果時顯示 NO TRAFFIC，機場頁待命時顯示 RADAR STANDBY ── */
+.mo-radar-host{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.mo-radar-host::before{content:"";width:92px;height:92px;flex:none;border-radius:50%;
+  border:1px solid color-mix(in srgb, var(--mo-accent) 45%, transparent);
+  background:
+    conic-gradient(from var(--mo-sweep,0deg), color-mix(in srgb, var(--mo-accent) 55%, transparent), transparent 70deg) ,
+    radial-gradient(circle, transparent 0 29%, color-mix(in srgb, var(--mo-accent) 30%, transparent) 30% 31%, transparent 32% 61%,
+      color-mix(in srgb, var(--mo-accent) 30%, transparent) 62% 63%, transparent 64%),
+    linear-gradient(transparent calc(50% - .5px), color-mix(in srgb, var(--mo-accent) 22%, transparent) 0 calc(50% + .5px), transparent 0),
+    linear-gradient(90deg, transparent calc(50% - .5px), color-mix(in srgb, var(--mo-accent) 22%, transparent) 0 calc(50% + .5px), transparent 0);
+  animation:mo-sweep 3.2s linear infinite}
+.mo-radar-host::after{content:attr(data-mo-radar);font:700 12px/1 var(--mo-mono);letter-spacing:.16em;color:var(--mo-accent)}
+.mo-radar-host[hidden]{display:none}
+@property --mo-sweep{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes mo-sweep{to{--mo-sweep:360deg}}
+.mo-empty{padding:48px 16px;color:var(--mo-muted);font-size:14px}
+
+/* ── D3 飛進比較匣的登機證票根 ── */
+.mo-fly{position:fixed;left:0;top:0;z-index:150;pointer-events:none;display:inline-flex;align-items:center;gap:6px;
+  font:700 12px/1 var(--mo-mono);letter-spacing:.06em;color:var(--on-amber, #04152b);background:var(--mo-accent);
+  border-radius:8px;padding:6px 9px;box-shadow:0 12px 24px -10px rgba(0,0,0,.6)}
+.mo-fly svg{width:13px;height:13px;fill:currentColor;transform:rotate(90deg)}
+
+/* ── C1 縮圖飛進 3D 檢視器 ── */
+.mo-zoom{position:fixed;inset:0;z-index:200;pointer-events:none}
+.mo-zoom-sky{position:absolute;inset:0;opacity:0;background:linear-gradient(180deg,var(--sky-1,#020b1d),var(--sky-2,#0b3470) 70%,var(--sky-3,#0a2550))}
+.mo-zoom img{position:fixed;left:0;top:0;transform-origin:0 0;object-fit:contain;will-change:transform}
+.mo-zoom-label{position:absolute;left:0;right:0;bottom:18vh;text-align:center;font:600 13px/1.4 var(--mo-mono);letter-spacing:.14em;color:var(--sky-ink,#eef6ff);opacity:0}
+
+/* ── C3 舷窗遮光板：切換深淺色時，新主題像遮光板拉下（變暗）或拉起（變亮） ── */
+html.mo-shade-down::view-transition-old(root){animation:none}
+html.mo-shade-down::view-transition-new(root){animation:mo-shade-down .62s cubic-bezier(.65,0,.35,1) both}
+html.mo-shade-up::view-transition-new(root){animation:none}
+html.mo-shade-up::view-transition-old(root){z-index:2;animation:mo-shade-up .62s cubic-bezier(.65,0,.35,1) both}
+@keyframes mo-shade-down{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@keyframes mo-shade-up{from{clip-path:inset(0)}to{clip-path:inset(0 0 100% 0)}}
+
+/* 減少動態效果：雷達不轉、捲動中的高度標籤不淡入淡出 */
+@media (prefers-reduced-motion:reduce){
+  html:not(.mo-force) .mo-radar-host::before{animation:none!important}
+  html:not(.mo-force) .mo-alt-fl{transition:none!important}
+}
