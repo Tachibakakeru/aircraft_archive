@@ -93,6 +93,8 @@ button{font:inherit;color:inherit}
 .cloud.c1{width:520px;height:150px;top:62%;left:-8%}
 .cloud.c2{width:380px;height:110px;top:30%;left:58%;animation-duration:110s;animation-delay:-40s}
 .cloud.c3{width:640px;height:170px;top:78%;left:40%;animation-duration:140s;animation-delay:-70s}
+.cloud.c4{width:460px;height:120px;top:9%;left:18%;animation-duration:95s;animation-delay:-20s}
+.cloud.c5{width:560px;height:140px;top:42%;left:-12%;animation-duration:125s;animation-delay:-55s}
 @keyframes drift{from{transform:translateX(-6vw)}50%{transform:translateX(6vw)}to{transform:translateX(-6vw)}}
 .hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:40px;align-items:center;padding-block:28px 96px}
 .hero-copy{min-width:0;color:var(--hero-ink)}

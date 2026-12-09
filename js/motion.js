@@ -38,6 +38,8 @@
     top: { zh: "回到頂端", en: "Back to top", ja: "トップへ" },
     approach: { zh: "進場中", en: "ON FINAL", ja: "最終進入" },
     landed: { zh: "已降落", en: "LANDED", ja: "着陸" },
+    prev: { zh: "上一架", en: "Previous", ja: "前の機種" },
+    next: { zh: "下一架", en: "Next", ja: "次の機種" },
     noFleet: { zh: "沒有符合條件的機型，試試放寬篩選。", en: "No aircraft match these filters. Try widening them.", ja: "条件に合う機種がありません。条件を広げてみてください。" }
   };
   const tx = k => TXT[k][lang()] || TXT[k].zh;
@@ -508,9 +510,64 @@
     });
   }
 
+  /* ─────────── D1 撥桿開關的「喀」聲（座艙音效開啟時）─────────── */
+  let tickCtx = null;
+  function toggleTick(){
+    document.addEventListener("change", e => {
+      if (!e.target.matches || !e.target.matches(".cmp-difftoggle input")) return;
+      try {
+        if (localStorage.getItem("hangar_sound") !== "on") return;
+        tickCtx = tickCtx || new AudioContext();
+        const o = tickCtx.createOscillator(), g = tickCtx.createGain(), now = tickCtx.currentTime;
+        o.type = "square";
+        o.frequency.value = e.target.checked ? 1900 : 1300;
+        g.gain.setValueAtTime(.06, now);
+        g.gain.exponentialRampToValueAtTime(.0001, now + .04);
+        o.connect(g).connect(tickCtx.destination);
+        o.start(now); o.stop(now + .05);
+      } catch (err) {}
+    });
+  }
+
+  /* ─────────── E1 3D 檢視頁切換機型：標題下方的上一架／下一架，在標題區左右滑也能切換 ───────────
+     順序與機隊頁預設相同（依名稱），只含有 3D 模型的機型。畫面其他地方的拖曳仍是旋轉模型。 */
+  function viewerNav(){
+    const id = new URLSearchParams(location.search).get("model"), brand = $(".v-header .brand");
+    if (!id || !brand) return;
+    fetch("data/fleet.json?v=259").then(r => r.json()).then(f => {
+      const list = f.aircraft.filter(a => a.has3d !== false).sort((a, b) => a.name.localeCompare(b.name));
+      const i = list.findIndex(a => a.id === id);
+      if (i < 0 || list.length < 2) return;
+      const prev = list[(i - 1 + list.length) % list.length], next = list[(i + 1) % list.length];
+      const nav = document.createElement("nav");
+      nav.className = "mo-mnav";
+      nav.innerHTML = `<a class="mo-mprev" rel="prev"><span aria-hidden="true">‹</span><b></b></a><a class="mo-mnext"><b></b><span aria-hidden="true">›</span></a>`;
+      const [pa, na] = nav.querySelectorAll("a");
+      pa.href = "viewer.html?model=" + encodeURIComponent(prev.id);
+      na.href = "viewer.html?model=" + encodeURIComponent(next.id);
+      pa.querySelector("b").textContent = prev.name;
+      na.querySelector("b").textContent = next.name;
+      const label = () => {
+        nav.setAttribute("aria-label", `${tx("prev")} / ${tx("next")}`);
+        pa.title = `${tx("prev")}：${prev.name}`;
+        na.title = `${tx("next")}：${next.name}`;
+      };
+      label();
+      document.addEventListener("langchange", label);
+      brand.appendChild(nav);
+      // 在標題區（含這一列）左右滑：往左滑下一架、往右滑上一架；點連結會走 js/transition.js 的換頁過場
+      let sx = 0, sy = 0, st = 0;
+      brand.addEventListener("touchstart", e => { const p = e.touches[0]; sx = p.clientX; sy = p.clientY; st = Date.now(); }, { passive: true });
+      brand.addEventListener("touchend", e => {
+        const p = e.changedTouches[0], dx = p.clientX - sx, dy = p.clientY - sy;
+        if (Math.abs(dx) > 50 && Math.abs(dy) < 40 && Date.now() - st < 700) (dx < 0 ? na : pa).click();
+      });
+    }).catch(() => {});
+  }
+
   /* ─────────── 啟動 ─────────── */
   const FULL = !["viewer", "cockpit-a359", "editor", "404"].includes(page);
-  if (page === "viewer") arriveZoom();
+  if (page === "viewer"){ arriveZoom(); ready(viewerNav); }
   ready(() => {
     if (FULL){
       altimeter();
@@ -518,6 +575,7 @@
       phonetic();
       radar();
       rabbitTap();
+      toggleTick();
       if (!RM){ reorder(); departZoom(); flyToTray(); }
       if (page !== "index") document.querySelectorAll("h1[data-i18n]").forEach(h => setTimeout(() => flapTitle(h), 80));
     }

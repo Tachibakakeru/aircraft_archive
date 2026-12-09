@@ -25,6 +25,45 @@
 @keyframes mo-sv{from{opacity:0;translate:0 24px}to{opacity:1;translate:none}}
 @keyframes mo-sv-fade{from{opacity:0}to{opacity:1}}
 
+/* ── A3 穿雲爬升（首頁主視覺）：往下捲時三朵雲以不同速度往下掉（像穿過雲層往上爬），
+   天色漸暗成高空深藍、星星變亮。與雲原本的左右漂移（transform）分開，用獨立的 translate。 ── */
+/* 深色主題與夜間的雲原本只有 8～10% 不透明，幾乎看不見；調成月光下的淡藍白雲 */
+:root[data-theme="dark"],:root[data-sky="night"]{--mo-cloud:rgba(180,208,250,.26)}
+.sky-bg .cloud{background:radial-gradient(closest-side,var(--mo-cloud,var(--cloud)),transparent)}
+@supports (animation-timeline: scroll()){
+  .sky-bg .cloud{animation-name:drift,mo-climb;animation-duration:80s,auto;animation-timing-function:linear;
+    animation-iteration-count:infinite,1;animation-fill-mode:none,both;animation-timeline:auto,scroll(root);animation-range:normal,0 90vh}
+  .sky-bg .cloud.c2{animation-duration:110s,auto;animation-delay:-40s,0s}
+  .sky-bg .cloud.c3{animation-duration:140s,auto;animation-delay:-70s,0s}
+  .sky-bg .cloud.c4{animation-duration:95s,auto;animation-delay:-20s,0s}
+  .sky-bg .cloud.c5{animation-duration:125s,auto;animation-delay:-55s,0s}
+  .sky-bg::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;
+    background:linear-gradient(180deg,#010a1f,#041a45);animation:mo-high linear both;animation-timeline:scroll(root);animation-range:0 70vh}
+  .sky-bg::before{animation:mo-stars linear both;animation-timeline:scroll(root);animation-range:0 70vh}
+  html.mo-rm .sky-bg .cloud{animation-name:drift}
+  html.mo-rm .sky-bg::after,html.mo-rm .sky-bg::before{animation:none}
+  html.mo-force .sky-bg .cloud{animation:mo-climb linear both!important;animation-timeline:scroll(root)!important;animation-range:0 90vh!important}
+  html.mo-force .sky-bg::after{animation:mo-high linear both!important;animation-timeline:scroll(root)!important;animation-range:0 70vh!important}
+  html.mo-force .sky-bg::before{animation:mo-stars linear both!important;animation-timeline:scroll(root)!important;animation-range:0 70vh!important}
+}
+/* 捲到 90% 視窗高（約 770px）時的位移：大於捲動距離的雲在畫面上往下掠過（近），小於的則慢慢往上（遠） */
+.cloud.c1{--climb:1050px}.cloud.c2{--climb:320px}.cloud.c3{--climb:820px}.cloud.c4{--climb:1150px}.cloud.c5{--climb:520px}
+@keyframes mo-climb{to{translate:0 var(--climb,200px);opacity:.35}}
+@keyframes mo-high{to{opacity:.62}}
+@keyframes mo-stars{to{opacity:1}}
+
+/* ── B4 登機證出票：捲入時像從票口印出來（由上往下露出並往下推），往回捲時收回；
+   滑鼠移上時票根沿虛線微微撕開。clip-path 用負值內距，保留卡片陰影。 ── */
+@supports (animation-timeline: view()){
+  .pass.mo-sv{animation-name:mo-print}
+  html.mo-force .pass.mo-sv{animation-name:mo-print!important}
+}
+@keyframes mo-print{from{clip-path:inset(-40px -40px 100% -40px);translate:0 -28px;opacity:.4}to{clip-path:inset(-40px -40px -60px -40px);translate:none;opacity:1}}
+@media (hover:hover){
+  .pass .ps{transform-origin:0 100%;transition:rotate .35s var(--mo-ease),translate .35s var(--mo-ease),box-shadow .35s}
+  .pass:hover .ps{rotate:1.8deg;translate:3px -1px;box-shadow:-10px 0 14px -12px rgba(0,0,0,.65)}
+}
+
 /* ── A2 航程進度條：頁面最上緣一條細線，小飛機跟著捲動往右飛；捲動時顯示飛行高度 ── */
 .mo-alt{position:fixed;inset:0 0 auto 0;height:3px;z-index:90;pointer-events:none}
 .mo-alt[hidden]{display:none}
@@ -126,6 +165,17 @@
 }
 @keyframes mo-rabbit{0%,100%{opacity:.35}5%{opacity:1;fill:#fff;filter:drop-shadow(0 0 2.4px #bfe3ff)}15%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){ html:not(.mo-force) .rw-card .rw-als .lt-sfl{animation:none!important} }
+
+/* ── E1 3D 檢視頁的上一架／下一架（標題區也可左右滑）── */
+.v-header .brand h1,.v-header .brand .sub{pointer-events:auto;touch-action:pan-y}
+.mo-mnav{pointer-events:auto;touch-action:pan-y;display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.mo-mnav a{display:inline-flex;align-items:center;gap:6px;max-width:min(42vw,220px);padding:6px 11px;border-radius:99px;text-decoration:none;
+  font:600 11.5px/1.2 var(--mo-mono);letter-spacing:.04em;color:inherit;background:var(--glass, rgba(120,170,255,.1));
+  border:1px solid var(--glass-line, rgba(150,195,255,.28));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.mo-mnav a b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mo-mnav a span{font-size:15px;line-height:1;color:var(--mo-accent)}
+@media (hover:hover){.mo-mnav a:hover{border-color:var(--mo-accent)}}
+.mo-mnav a:focus-visible{outline:2px solid var(--mo-accent);outline-offset:2px}
 
 /* ── D3 飛進比較匣的登機證票根 ── */
 .mo-fly{position:fixed;left:0;top:0;z-index:150;pointer-events:none;display:inline-flex;align-items:center;gap:6px;
