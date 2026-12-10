@@ -1443,10 +1443,9 @@
         "en": "The largest E2-family aircraft, approaching small mainline narrow-body capacity.",
         "ja": "小型幹線ナローボディに近い容量を持つE2ファミリー最大型です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_e195e2.png",
       "icao": "E295",
-      "iata": "295",
-      "has3d": false
+      "iata": "295"
     },
     {
       "id": "atr72",

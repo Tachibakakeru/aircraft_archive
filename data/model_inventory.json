@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-10",
   "fleetCount": 210,
-  "modelCount": 52,
-  "missingCount": 158,
+  "modelCount": 53,
+  "missingCount": 157,
   "missing": [
     {
       "id": "c909",
@@ -107,11 +107,6 @@
     {
       "id": "e190e2",
       "name": "Embraer E190-E2",
-      "manufacturer": "Embraer"
-    },
-    {
-      "id": "e195e2",
-      "name": "Embraer E195-E2",
       "manufacturer": "Embraer"
     },
     {
