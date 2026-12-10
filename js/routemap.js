@@ -19,6 +19,10 @@
    機場物件需有 { lat, lon, code, label }。
    ═══════════════════════════════════════════════ */
 const RouteMap = (() => {
+  // 航行燈（2026-12）：機頭朝 +x，左翼（port，畫面上方）紅燈、右翼（starboard）綠燈、兩翼尖白色頻閃、機身上方紅色防撞燈。
+  // 預設圖示的翼尖在 (-3.8, ±12)；換成機型剪影時由 setPlane 依圖示大小重新擺放。樣式在 css/routemap.css。
+  const NAV_LIGHTS = `<g class="rm-nav"><circle class="rm-nl rm-nl-port" r="1.7" cx="-3.8" cy="-12.5"/><circle class="rm-nl rm-nl-stbd" r="1.7" cx="-3.8" cy="11.3"/>` +
+    `<circle class="rm-nl rm-strobe" r="1.3" cx="-3.8" cy="-12.5"/><circle class="rm-nl rm-strobe" r="1.3" cx="-3.8" cy="11.3"/><circle class="rm-nl rm-beacon" r="1.4" cx="1" cy="-.6"/></g>`;
   const PLANE = "M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z";
   let maskPromise = null;
   let uid = 0;
@@ -105,7 +109,7 @@ const RouteMap = (() => {
           <path class="rm-flown" fill="none"/>
           <g class="rm-apt rm-from"><circle class="rm-ring" r="8"/><circle class="rm-dot" r="6.5"/><text class="rm-code"/><text class="rm-sub"/></g>
           <g class="rm-apt rm-to"><circle class="rm-ring" r="8"/><circle class="rm-dot" r="6.5"/><text class="rm-code"/><text class="rm-sub"/></g>
-          <g class="rm-plane"><path class="rm-plane-icon" d="${PLANE}" transform="translate(-15 -15) scale(1.25) rotate(90 12 12)"/><image class="rm-plane-img" href="" width="0" height="0" display="none"/></g>
+          <g class="rm-plane"><path class="rm-plane-icon" d="${PLANE}" transform="translate(-15 -15) scale(1.25) rotate(90 12 12)"/><image class="rm-plane-img" href="" width="0" height="0" display="none"/>${NAV_LIGHTS}</g>
         </g>
       </svg>`;
     const canvas = container.querySelector("canvas"), svg = container.querySelector("svg");
@@ -255,7 +259,7 @@ const RouteMap = (() => {
       }
     }
 
-    async function play(a, b, onShow, { flyMs, holdMs = 2000 } = {}){
+    async function play(a, b, onShow, { flyMs, holdMs = 2000, onFly } = {}){
       const my = ++token;
       current = { a, b };
       const mask = await loadMask();
@@ -274,7 +278,7 @@ const RouteMap = (() => {
       // 長時間飛行用「幾乎等速」（前後各 8% 緩入緩出），看起來像巡航，不會在中段衝很快
       const A = .08, V = 1 / (1 - A);
       const cruise = p => p < A ? V * p * p / (2 * A) : p > 1 - A ? 1 - V * (1 - p) * (1 - p) / (2 * A) : V * A / 2 + V * (p - A);
-      if (!await tween(dur, p => setProgress(1, cruise(p)), my)) return false;
+      if (!await tween(dur, p => { const f = cruise(p); setProgress(1, f); if (onFly) onFly(f); }, my)) return false;
       route.classList.add("rm-arrived");
       await wait(holdMs);
       return my === token;
@@ -298,9 +302,14 @@ const RouteMap = (() => {
 
     // 換成指定機型的俯視剪影（assets/silhouettes/*.png，機頭朝上）；src 為空時恢復預設飛機圖示。
     // size 為圖示邊長（px），呼叫端可依翼展決定，讓 A380 看起來比 A320 大。
+    function placeLights(tipX, tipY){
+      const [port, stbd, s1, s2] = plane.querySelectorAll(".rm-nav circle");
+      for (const [c, y] of [[port, -tipY], [s1, -tipY], [stbd, tipY], [s2, tipY]]){ c.setAttribute("cx", tipX); c.setAttribute("cy", y); }
+    }
     function setPlane(src, size = 40){
       const img = plane.querySelector(".rm-plane-img"), icon = plane.querySelector(".rm-plane-icon");
-      if (!src){ img.setAttribute("display", "none"); icon.removeAttribute("display"); return; }
+      if (!src){ img.setAttribute("display", "none"); icon.removeAttribute("display"); placeLights(-3.8, 12); return; }
+      placeLights(-size * .06, size * .44);   // 剪影的翼尖約在圖示寬度的 ±44%、略偏機身中段後方
       img.setAttribute("href", src);
       img.setAttribute("width", size); img.setAttribute("height", size);
       img.setAttribute("x", -size / 2); img.setAttribute("y", -size / 2);

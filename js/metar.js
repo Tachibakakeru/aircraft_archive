@@ -91,11 +91,47 @@ const AptWeather = (() => {
     const fill = Math.max(0, Math.min(5, Math.round(spd / 3)));   // 每 3 kt 撐起一段，15 kt 以上全滿
     // 袋子畫在 +x（東，方位 90°）。風向是「風吹來的方向」，袋尾指向下風處（風向 + 180°），所以轉 dir + 90°
     const rot = dir == null ? 135 : dir + 90;
+    // 2026-12：袋子依風速擺動（以桿頂為軸）——風越大擺得越快、幅度越大，有陣風時改用不規則的擺動；無風時不動
+    const amp = spd < 3 ? 0 : Math.min(10, 2 + spd * .35).toFixed(1), fd = Math.max(.28, 1.2 - spd * .04).toFixed(2);
     const stripes = [0,1,2,3,4].map(i => `<path d="M${14 + i * 11} ${-9 + i * 1.3} L${25 + i * 11} ${-7.7 + i * 1.3} L${25 + i * 11} ${7.7 - i * 1.3} L${14 + i * 11} ${9 - i * 1.3} Z" class="${i % 2 ? "wx-s1" : "wx-s0"}" opacity="${i < fill ? 1 : .3}"/>`).join("");
     return `<svg class="wx-sock" viewBox="-80 -80 160 160" aria-hidden="true">
       <circle r="70" class="wx-ring"/><text y="-56" class="wx-n">N</text><text x="60" y="4" class="wx-n">E</text><text y="66" class="wx-n">S</text><text x="-60" y="4" class="wx-n">W</text>
-      <g transform="rotate(${rot})"><line x1="0" y1="0" x2="14" y2="0" class="wx-pole"/>${stripes}</g>
+      <g transform="rotate(${rot})"><line x1="0" y1="0" x2="14" y2="0" class="wx-pole"/><g class="wx-flap${w && w.gust ? " gust" : ""}" style="--amp:${amp}deg;--fd:${fd}s">${stripes}</g></g>
       <circle r="4" class="wx-hub"/></svg>`;
+  }
+
+  /* ── 天氣小畫面（2026-12）：依 METAR 畫晴天、雲量、雨、雪、冰雹、雷雨、霧靄，雲會飄、雨雪會落（樣式在 css/airports.css） ── */
+  function sceneSVG(r){
+    const codes = r.wx.flatMap(w => w.parts), has = (...c) => codes.some(p => c.includes(p));
+    const heavy = r.wx.some(w => w.int === "+"), light = r.wx.some(w => w.int === "-");
+    const covers = r.clouds.map(c => c.cover);
+    const storm = has("TS") || r.clouds.some(c => c.type === "CB");
+    const fog = has("FG", "BR", "HZ", "FU", "DU", "SA", "VA");
+    const rain = has("RA", "DZ"), snow = has("SN", "SG", "IC"), hail = has("GR", "GS", "PL");
+    let clouds = r.cavok ? 0 : /OVC|VV/.test(covers.join()) ? 3 : covers.includes("BKN") ? 3 : covers.includes("SCT") ? 2 : covers.includes("FEW") ? 1 : 0;
+    if ((rain || snow || hail || storm) && clouds < 2) clouds = 2;
+    const dark = storm || /OVC|VV/.test(covers.join()) || heavy;
+    let s = "";
+    if (clouds <= 1 && !rain && !snow && !hail && !fog && !storm){
+      const rays = Array.from({ length: 8 }, (_, i) => { const a = i * Math.PI / 4; return `<line x1="${(Math.cos(a) * 12).toFixed(1)}" y1="${(Math.sin(a) * 12).toFixed(1)}" x2="${(Math.cos(a) * 16).toFixed(1)}" y2="${(Math.sin(a) * 16).toFixed(1)}"/>`; }).join("");
+      s += `<g class="wx-sun" transform="translate(66 22)"><g class="wx-rays">${rays}</g><circle r="8.5"/></g>`;
+    }
+    const CL = [[12, 20, 1, 7.5], [46, 12, .85, 9], [30, 26, 1.1, 6.5]];
+    CL.slice(0, clouds).forEach(([x, y, k, d], i) => {
+      s += `<g transform="translate(${x} ${y}) scale(${k})"><g class="wx-cloud${dark ? " dark" : ""}" style="--d:${d}s;--dl:${-i * 2.1}s">` +
+        `<circle cx="7" cy="7" r="6.5"/><circle cx="16" cy="3.5" r="8.5"/><circle cx="26" cy="7.5" r="6"/><rect x="4" y="6" width="24" height="7.5" rx="3.75"/></g></g>`;
+    });
+    if (storm) s += `<path class="wx-bolt" d="M44 34 L38 46 L44 46 L40 58 L52 42 L46 42 L50 34 Z"/>`;
+    const fall = (cls, n, len, dur) => Array.from({ length: n }, (_, i) => {
+      const x = 14 + (i * 67 % 64), y = 34 + (i * 13 % 8), dl = -((i * .37) % dur).toFixed(2);
+      return cls === "wx-drop" ? `<line class="wx-drop" x1="${x}" y1="${y}" x2="${x - 2}" y2="${y + len}" style="--fd:${dur}s;--dl:${dl}s"/>`
+        : `<circle class="${cls}" cx="${x}" cy="${y}" r="${cls === "wx-flake" ? 1.5 : 1.2}" style="--fd:${dur}s;--dl:${dl}s"/>`;
+    }).join("");
+    if (rain) s += fall("wx-drop", heavy ? 16 : light ? 6 : 10, has("DZ") && !has("RA") ? 3 : 6, heavy ? .55 : .8);
+    if (snow) s += fall("wx-flake", heavy ? 14 : light ? 6 : 10, 0, 2.4);
+    if (hail) s += fall("wx-hail", 8, 0, .5);
+    if (fog) s += [44, 51, 58].map((y, i) => `<path class="wx-mist" d="M4 ${y} q8 -3 16 0 t16 0 t16 0 t16 0 t16 0" style="--dl:${-i * 1.3}s"/>`).join("");
+    return `<svg class="wx-scene" viewBox="0 0 96 64" aria-hidden="true">${s}</svg>`;
   }
 
   async function fetchMetar(icao){
@@ -147,6 +183,7 @@ const AptWeather = (() => {
           <span class="wx-time">${esc(d.time ? ago(d.time) : r.time ? t("obs", { d: r.time.d, h: String(r.time.h).padStart(2, "0"), m: String(r.time.mi).padStart(2, "0") }) : "")}</span>
           ${rwText ? `<span class="wx-rwy">${esc(rwText)}</span>` : ""}
         </div>
+        ${sceneSVG(r)}
       </div>
       <dl class="wx-grid">${rows.map(([k, v]) => `<div><dt>${esc(t("f." + k))}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
       <div class="wx-raw"><span>METAR</span><code>${esc(d.raw)}</code></div>

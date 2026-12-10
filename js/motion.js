@@ -39,6 +39,8 @@
     approach: { zh: "進場中", en: "ON FINAL", ja: "最終進入" },
     landed: { zh: "已降落", en: "LANDED", ja: "着陸" },
     prev: { zh: "上一架", en: "Previous", ja: "前の機種" },
+    cmpAdded: { zh: "已加入比較", en: "Added to compare", ja: "比較に追加しました" },
+    cmpRemoved: { zh: "已移出比較", en: "Removed from compare", ja: "比較から外しました" },
     next: { zh: "下一架", en: "Next", ja: "次の機種" },
     noFleet: { zh: "沒有符合條件的機型，試試放寬篩選。", en: "No aircraft match these filters. Try widening them.", ja: "条件に合う機種がありません。条件を広げてみてください。" }
   };
@@ -318,10 +320,11 @@
   };
   let snap = null;
   function snapshot(){
-    snap = { t: performance.now(), m: new Map() };
+    snap = { t: performance.now(), m: new Map(), cls: {} };
     for (const sel of LISTS){
       const list = $(sel);
       if (!list) continue;
+      snap.cls[sel] = list.className;
       let n = 0;
       for (const el of list.children){
         if (++n > 400) break;
@@ -341,6 +344,7 @@
         if (!snap || performance.now() - snap.t > 900) return;
         const used = snap;
         snap = null;
+        if (used.cls[sel] !== list.className) return;   // 換了顯示模式（列表 ↔ 機尾牆），位置不可比
         let n = 0;
         for (const el of list.children){
           const r = el.getBoundingClientRect();
@@ -499,6 +503,324 @@
     }, true);
   }
 
+  /* ─────────── G1 塔台廣播：從頂端滑入的提示（window.SkyTower.say），取代各頁零散的提示框 ─────────── */
+  let towerEl = null, towerTimer = 0;
+  function towerSay(msg){
+    if (!towerEl){
+      towerEl = document.createElement("div");
+      towerEl.className = "mo-tower";
+      towerEl.setAttribute("role", "status");
+      towerEl.setAttribute("aria-live", "polite");
+      towerEl.innerHTML = `<b>TOWER</b><span></span>`;
+      document.body.appendChild(towerEl);
+    }
+    towerEl.lastChild.textContent = msg;
+    towerEl.classList.remove("show");
+    void towerEl.offsetWidth;
+    towerEl.classList.add("show");
+    clearTimeout(towerTimer);
+    towerTimer = setTimeout(() => towerEl.classList.remove("show"), 2600);
+  }
+  window.SkyTower = { say: towerSay };
+  // 機場／航空公司「加入比較」：真的加入或移出後才廣播，並附目前件數
+  function towerCompare(){
+    document.addEventListener("click", e => {
+      const b = e.target.closest && e.target.closest(".apt-row-cmp");
+      if (!b) return;
+      const id = b.dataset.cmpId, was = b.getAttribute("aria-pressed") === "true";
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        const now = document.querySelector(`.apt-row-cmp[data-cmp-id="${CSS.escape(id || "")}"]`);
+        const on = now ? now.getAttribute("aria-pressed") === "true" : !was;
+        if (on === was) return;
+        const n = document.querySelectorAll("#apt-cmp-chips .apt-cmp-chip, #al-cmp-chips .apt-cmp-chip").length;
+        towerSay(on ? `${tx("cmpAdded")} · ${n}` : tx("cmpRemoved"));
+      }));
+    }, true);
+  }
+
+  /* ─────────── H2 首頁 METAR 電傳打字：頁尾捲進畫面時逐字打出，帶閃爍游標 ─────────── */
+  function metarType(){
+    const box = $("footer .metar"), code = $("#metar"), dec = $("#metarDecode");
+    if (!box || !code || !dec || !("IntersectionObserver" in window)) return;
+    if (box.getBoundingClientRect().top < innerHeight) return;    // 一進頁面就看得到（很短的視窗）就不打字
+    box.classList.add("mo-metar-wait");
+    const io = new IntersectionObserver(es => {
+      if (!es.some(en => en.isIntersecting)) return;
+      io.disconnect();
+      const full = code.textContent;
+      let i = 0, shown = "";
+      code.textContent = "";
+      box.classList.remove("mo-metar-wait");
+      code.classList.add("mo-typing");
+      dec.style.opacity = "0";
+      const finish = () => {
+        code.classList.remove("mo-typing");
+        if (code.textContent === shown && shown !== full) code.textContent = full;
+        dec.style.opacity = "";
+        dec.animate([{ opacity: 0, translate: "0 6px" }, { opacity: 1, translate: "none" }], { duration: 500, easing: EASE });
+      };
+      const tick = () => {
+        if (code.textContent !== shown) return finish();          // home.js 重畫了（例如換語言），直接顯示新內容
+        i += Math.random() < .3 ? 2 : 1;
+        shown = full.slice(0, i);
+        code.textContent = shown;
+        if (i < full.length) setTimeout(tick, full[i - 1] === " " ? 75 : 26);
+        else finish();
+      };
+      setTimeout(tick, 240);
+    }, { threshold: .6 });
+    io.observe(box);
+  }
+
+  /* ─────────── H3 首頁航線數字滾動：換一組航線時，代碼逐字翻牌、距離／航時／高度從舊數字滾到新數字 ─────────── */
+  function rollHud(){
+    const AZ = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    const roll = (el, st, from, to) => {
+      const nTo = to.match(/\d[\d,]*/g) || [], nFrom = from.match(/\d[\d,]*/g) || [];
+      const letters = !nTo.length, t0 = performance.now(), DUR = 820;
+      const step = now => {
+        const p = Math.min(1, (now - t0) / DUR), e = 1 - Math.pow(1 - p, 3);
+        let out = to;
+        if (p < 1 && letters){
+          const settle = Math.floor(p * (to.length + 5)) - 5;    // 由左到右逐字定格
+          out = [...to].map((ch, i) => (i <= settle || !/[A-Z0-9]/.test(ch) ? ch : AZ[Math.random() * 26 | 0])).join("");
+        } else if (p < 1 && nFrom.length === nTo.length){
+          let k = 0;
+          out = to.replace(/\d[\d,]*/g, tok => {
+            const a = +nFrom[k++].replace(/,/g, ""), b = +tok.replace(/,/g, ""), v = Math.round(a + (b - a) * e);
+            const s = tok.includes(",") ? v.toLocaleString("en-US") : String(v);
+            return /^0\d/.test(tok) ? s.padStart(tok.length, "0") : s;
+          });
+        }
+        st.shown = out;
+        el.textContent = out;
+        if (p < 1) st.raf = requestAnimationFrame(step);
+      };
+      st.raf = requestAnimationFrame(step);
+    };
+    for (const id of ["hudRoute", "hudDist", "hudTime", "hudFl"]){
+      const el = document.getElementById(id);
+      if (!el) continue;
+      el.style.fontVariantNumeric = "tabular-nums";
+      const st = { final: el.textContent, shown: el.textContent, raf: 0 };
+      new MutationObserver(() => {
+        const now = el.textContent;
+        if (now === st.shown) return;                                // 自己寫的中間值
+        const from = st.final;
+        st.final = st.shown = now;
+        cancelAnimationFrame(st.raf);
+        if (from && from !== now && from !== "—") roll(el, st, from, now);
+      }).observe(el, { childList: true, characterData: true, subtree: true });
+    }
+  }
+
+  /* ─────────── L1 機尾牆翻出：切到機尾牆（或一進頁面就是機尾牆）時，畫面內的尾翼依序翻出來 ─────────── */
+  function tailFlip(){
+    const list = document.getElementById("al-list");
+    if (!list) return;
+    let wasTails = false;
+    new MutationObserver(() => {
+      const tails = list.classList.contains("al-tails"), enter = tails && !wasTails;
+      wasTails = tails;
+      if (!enter) return;
+      let n = 0;
+      for (const row of list.children){
+        const fin = row.querySelector(".al-fin"), r = row.getBoundingClientRect();
+        if (!fin || r.top > innerHeight || r.bottom < 0) continue;
+        fin.animate([{ rotate: "y -100deg", opacity: 0 }, { rotate: "y 14deg", opacity: 1, offset: .7 }, { rotate: "y 0deg", opacity: 1 }],
+          { duration: 640, delay: Math.min(n++, 28) * 35, easing: "cubic-bezier(.3,.7,.2,1)", fill: "backwards" });
+      }
+    }).observe(list, { childList: true });
+  }
+
+  /* ─────────── F3 比較頁規格比例條：同單位的數值列，在數值下方畫比例長條，捲進畫面時長出來 ─────────── */
+  function specBars(){
+    const table = document.getElementById("cmp-table");
+    if (!table) return;
+    const NUM = /^\D{0,3}?(\d[\d,]*(?:\.\d+)?)\s*([^\d\s（(,，、／/~–\-][^\s（(,，、／/]*)?/;
+    const apply = () => {
+      for (const tr of table.querySelectorAll("tr[data-spec-row]")){
+        if (tr.hasAttribute("data-same") || tr.dataset.moBars) continue;
+        const cells = [...tr.querySelectorAll("td.val")];
+        const vals = cells.map(td => { const m = td.textContent.match(NUM); return m ? { v: parseFloat(m[1].replace(/,/g, "")), u: m[2] || "" } : null; });
+        const ok = vals.filter(Boolean);
+        if (ok.length < 2) continue;
+        const unit = ok[0].u;
+        if ((!unit && tr.dataset.specRow !== "3") || ok.some(x => x.u !== unit)) continue;   // 沒單位（如年份）不畫，座位數例外
+        const max = Math.max(...ok.map(x => x.v));
+        if (!(max > 0)) continue;
+        tr.dataset.moBars = "1";
+        cells.forEach((td, i) => {
+          if (!vals[i]) return;
+          const bar = document.createElement("span");
+          bar.className = "mo-bar" + (vals[i].v === max ? " max" : "");
+          bar.setAttribute("aria-hidden", "true");
+          bar.style.setProperty("--w", (vals[i].v / max).toFixed(4));
+          td.appendChild(bar);
+        });
+      }
+    };
+    apply();
+    new MutationObserver(apply).observe(table, { childList: true });
+  }
+
+  /* ─────────── V1 3D 檢視器載入的 N1 轉速錶：載入中指針像引擎起動一樣爬升，模型就緒時到 100% ─────────── */
+  function n1Gauge(){
+    const ov = document.getElementById("overlay"), msg = document.getElementById("overlay-msg"), tag = ov && ov.querySelector(".tag");
+    if (!ov || !msg || ov.classList.contains("hidden")) return;
+    const R = 44, pt = a => { const r = a * Math.PI / 180; return `${(60 + R * Math.sin(r)).toFixed(2)} ${(60 - R * Math.cos(r)).toFixed(2)}`; };
+    const ticks = Array.from({ length: 11 }, (_, i) => {
+      const a = (-135 + 27 * i) * Math.PI / 180, r1 = i % 5 ? 36 : 33;
+      return `<line x1="${(60 + r1 * Math.sin(a)).toFixed(1)}" y1="${(60 - r1 * Math.cos(a)).toFixed(1)}" x2="${(60 + 40 * Math.sin(a)).toFixed(1)}" y2="${(60 - 40 * Math.cos(a)).toFixed(1)}"/>`;
+    }).join("");
+    const g = document.createElement("div");
+    g.className = "mo-n1";
+    g.setAttribute("aria-hidden", "true");
+    g.innerHTML = `<svg viewBox="0 0 120 120"><path class="mo-n1-track" d="M${pt(-135)} A${R} ${R} 0 1 1 ${pt(135)}" pathLength="100"/>` +
+      `<path class="mo-n1-fill" d="M${pt(-135)} A${R} ${R} 0 1 1 ${pt(135)}" pathLength="100"/><g class="mo-n1-ticks">${ticks}</g>` +
+      `<line class="mo-n1-red" x1="${pt(135).split(" ")[0]}" y1="${pt(135).split(" ")[1]}" x2="${(60 + 36 * Math.sin(135 * Math.PI / 180)).toFixed(1)}" y2="${(60 - 36 * Math.cos(135 * Math.PI / 180)).toFixed(1)}"/>` +
+      `<line class="mo-n1-needle" x1="60" y1="64" x2="60" y2="22"/><circle class="mo-n1-hub" cx="60" cy="60" r="4.5"/></svg>` +
+      `<div class="mo-n1-read"><span>N1</span><b>0.0</b><small>%</small></div><div class="mo-n1-phase">STARTER</div>`;
+    ov.insertBefore(g, msg);
+    const fill = g.querySelector(".mo-n1-fill"), needle = g.querySelector(".mo-n1-needle"), read = g.querySelector("b"), phase = g.querySelector(".mo-n1-phase");
+    const show = pct => {
+      fill.style.strokeDasharray = `${pct.toFixed(2)} 100`;
+      needle.setAttribute("transform", `rotate(${(-135 + 2.7 * pct).toFixed(2)} 60 60)`);
+      read.textContent = pct.toFixed(1);
+      phase.textContent = pct >= 99.5 ? "STABLE" : pct < 15 ? "STARTER" : pct < 45 ? "IGNITION" : "SPOOL UP";
+    };
+    const t0 = performance.now();
+    let state = "load", endFrom = 0, endT = 0, cur = 0;
+    const step = now => {
+      if (state === "error") return;
+      if (tag && tag.textContent.trim() === "LOAD ERROR"){ state = "error"; show(0); phase.textContent = "START ABORTED"; return; }
+      if (state === "load" && ov.classList.contains("hidden")){ state = "done"; endFrom = cur; endT = now; }
+      if (state === "load") cur = 92 * (1 - Math.exp(-(now - t0) / 1600)) + (RM ? 0 : Math.sin(now / 90) * .25);
+      else cur = Math.min(100, endFrom + (100 - endFrom) * Math.min(1, (now - endT) / 380));
+      show(Math.max(0, cur));
+      if (state === "load" || cur < 100) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  /* ─────────── F5 機型家族航路：家族捲進畫面時，一條航跡依序連過每個次型號，小飛機沿線飛到最後一型 ───────────
+     航路畫在膠囊上方（弧線），換行處像出界再從下一行左側進場；經過的膠囊依序亮起。減少動態時只畫靜態航路。 */
+  function variantsRoute(){
+    const NS = "http://www.w3.org/2000/svg";
+    const rows = [...document.querySelectorAll(".fam .var-chips")].filter(r => r.querySelectorAll(".v-chip").length >= 2);
+    if (!rows.length) return;
+    const geom = row => {
+      const chips = [...row.querySelectorAll(".v-chip")];
+      const pts = chips.map(c => ({ x: c.offsetLeft + c.offsetWidth / 2, y: c.offsetTop - 7 }));
+      let d = `M${pts[0].x} ${pts[0].y}`;
+      const marks = [0];
+      for (let i = 1; i < pts.length; i++){
+        const a = pts[i - 1], b = pts[i];
+        d += Math.abs(a.y - b.y) < 4 ? ` Q${(a.x + b.x) / 2} ${a.y - 13} ${b.x} ${b.y}` : ` L${a.x + 22} ${a.y} M${b.x - 22} ${b.y} L${b.x} ${b.y}`;
+        marks.push(d);
+      }
+      return { chips, d, marks };
+    };
+    const setup = row => {
+      row.classList.add("mo-route");
+      const svg = document.createElementNS(NS, "svg");
+      svg.setAttribute("class", "mo-route-svg");
+      svg.setAttribute("aria-hidden", "true");
+      svg.innerHTML = `<path class="mo-route-plan" pathLength="1"/><path class="mo-route-flown" pathLength="1"/><path class="mo-route-probe"/>`;
+      row.prepend(svg);
+      const plane = document.createElement("span");
+      plane.className = "mo-route-plane";
+      plane.setAttribute("aria-hidden", "true");
+      plane.innerHTML = PLANE;
+      row.appendChild(plane);
+      const [plan, flown, probe] = svg.querySelectorAll("path");
+      let g = null;
+      const layout = () => {
+        g = geom(row);
+        svg.setAttribute("width", row.scrollWidth);
+        svg.setAttribute("height", row.scrollHeight);
+        plan.setAttribute("d", g.d);
+        flown.setAttribute("d", g.d);
+        plane.style.offsetPath = `path("${g.d}")`;
+      };
+      layout();
+      if ("ResizeObserver" in window) new ResizeObserver(layout).observe(row);
+      if (RM){ flown.style.strokeDashoffset = "0"; return; }
+      const fly = () => {
+        // 每個次型號在整條航路上的位置（用量測路徑長度換算），飛機經過時讓膠囊亮一下
+        const total = flown.getTotalLength();
+        const at = g.marks.map((m, i) => { if (!i) return 0; probe.setAttribute("d", m); return probe.getTotalLength() / total; });
+        const DUR = Math.min(3200, 500 + 330 * (g.chips.length - 1));
+        flown.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: DUR, easing: "cubic-bezier(.45,.05,.55,.95)", fill: "forwards" });
+        plane.animate([{ offsetDistance: "0%", opacity: 0 }, { opacity: 1, offset: .08 }, { opacity: 1, offset: .9 }, { offsetDistance: "100%", opacity: 0 }],
+          { duration: DUR + 250, easing: "cubic-bezier(.45,.05,.55,.95)", fill: "forwards" });
+        g.chips.forEach((c, i) => c.animate([{ scale: 1 }, { scale: 1.07, offset: .4 }, { scale: 1 }],
+          { duration: 420, delay: at[i] * DUR, easing: EASE }));
+      };
+      if (!("IntersectionObserver" in window)){ flown.style.strokeDashoffset = "0"; return; }
+      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)){ io.disconnect(); fly(); } }, { threshold: .7 });
+      io.observe(row);
+    };
+    rows.forEach(setup);
+  }
+
+  /* ─────────── K1 小知識的 FMC 畫面：詳情裡的「小知識」補充改成駕駛艙 FMC 螢幕的綠字，打開時逐字打出 ─────────── */
+  function fmcType(){
+    const el = document.getElementById("kn-view-fact");
+    if (!el) return;
+    el.classList.add("mo-fmc");
+    if (RM) return;
+    let shown = null, timer = 0;
+    new MutationObserver(() => {
+      const full = el.textContent;
+      if (full === shown) return;                       // 自己打的中間值
+      clearTimeout(timer);
+      if (!full){ shown = null; return; }
+      el.style.minHeight = el.offsetHeight + "px";      // 先保留完整內容的高度，打字時對話框不會一直變高
+      let i = 0;
+      shown = "";
+      el.textContent = "";
+      el.classList.add("mo-typing");
+      const done = () => { el.classList.remove("mo-typing"); el.style.minHeight = ""; };
+      const tick = () => {
+        if (el.textContent !== shown) return done();
+        i += /[\x00-\x7f]/.test(full[i] || "") ? 2 : 1;   // 英數兩個一組，中日文一個字一格
+        shown = full.slice(0, i);
+        el.textContent = shown;
+        if (i < full.length) timer = setTimeout(tick, 20); else done();
+      };
+      timer = setTimeout(tick, 300);
+    }).observe(el, { childList: true, characterData: true, subtree: true });
+  }
+
+  /* ─────────── P1 衛星圖從高空下降（機場詳情）─────────── */
+  function satDescent(){
+    const host = document.getElementById("apt-p-sat");
+    if (!host) return;
+    const done = new WeakSet();
+    new MutationObserver(() => {
+      const box = host.querySelector(".apt-sat"), img = box && box.querySelector("canvas, img");
+      if (!img || done.has(box)) return;
+      done.add(box);
+      const DUR = 1600, ease = "cubic-bezier(.2,.7,.2,1)";
+      img.animate([{ transform: "scale(1.5)", filter: "blur(10px)", opacity: .35 }, { transform: "none", filter: "blur(0)", opacity: 1 }],
+        { duration: DUR, easing: ease });
+      const tag = document.createElement("span");
+      tag.className = "mo-sat-alt";
+      tag.setAttribute("aria-hidden", "true");
+      box.appendChild(tag);
+      const t0 = performance.now();
+      const step = now => {
+        if (!tag.isConnected) return;
+        const p = Math.min(1, (now - t0) / DUR), ft = Math.round(10000 * Math.pow(1 - p, 2) / 50) * 50;
+        tag.textContent = ft > 0 ? `ALT ${ft.toLocaleString("en-US")} FT` : "GND";
+        if (p < 1) requestAnimationFrame(step);
+        else tag.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, delay: 500, fill: "forwards" }).finished.then(() => tag.remove(), () => {});
+      };
+      requestAnimationFrame(step);
+    }).observe(host, { childList: true, subtree: true });
+  }
+
   /* ─────────── D4 跑道進近燈（觸控裝置沒有 hover：點跑道卡片播 3 秒）─────────── */
   function rabbitTap(){
     document.addEventListener("click", e => {
@@ -567,7 +889,7 @@
 
   /* ─────────── 啟動 ─────────── */
   const FULL = !["viewer", "cockpit-a359", "editor", "404"].includes(page);
-  if (page === "viewer"){ arriveZoom(); ready(viewerNav); }
+  if (page === "viewer"){ arriveZoom(); ready(viewerNav); ready(n1Gauge); }
   ready(() => {
     if (FULL){
       altimeter();
@@ -576,7 +898,14 @@
       radar();
       rabbitTap();
       toggleTick();
-      if (!RM){ reorder(); departZoom(); flyToTray(); }
+      towerCompare();
+      specBars();
+      if (!RM){
+        reorder(); departZoom(); flyToTray(); satDescent(); tailFlip();
+        if (page === "index"){ metarType(); rollHud(); }
+      }
+      if (page === "variants") variantsRoute();
+      if (page === "knowledge") fmcType();
       if (page !== "index") document.querySelectorAll("h1[data-i18n]").forEach(h => setTimeout(() => flapTitle(h), 80));
     }
     scan();

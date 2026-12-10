@@ -17,3 +17,13 @@
 .rm-plane{fill:var(--rm-line);transition:opacity .35s}
 .rm-arrived .rm-plane{opacity:0 !important}   /* 抵達後飛機「降落」消失，露出終點 */
 .rm-plane-img{filter:drop-shadow(0 3px 4px rgba(0,20,60,.45))}
+/* 航行燈（2026-12）：左紅右綠常亮、翼尖白色頻閃（雙閃）、機身紅色防撞燈慢閃 */
+.rm-nl-port{fill:#ff3b3b}.rm-nl-stbd{fill:#2ee06f}
+.rm-nl-port,.rm-nl-stbd{filter:drop-shadow(0 0 2px currentColor)}.rm-nl-port{color:#ff3b3b}.rm-nl-stbd{color:#2ee06f}
+.rm-strobe{fill:#fff;opacity:0;animation:rm-strobe 1.4s linear infinite;filter:drop-shadow(0 0 3px #fff)}
+.rm-beacon{fill:#ff4d4d;opacity:.25;animation:rm-beacon 1.2s ease-in-out infinite;filter:drop-shadow(0 0 2px #ff4d4d)}
+@keyframes rm-strobe{0%,6%,14%,100%{opacity:0}3%,10%{opacity:1}}
+@keyframes rm-beacon{0%,60%,100%{opacity:.2}30%{opacity:1}}
+@media (prefers-reduced-motion:reduce){ html:not(.mo-force) .rm-strobe{animation:none;opacity:0} html:not(.mo-force) .rm-beacon{animation:none;opacity:.8} }
+html.mo-force .rm-strobe{animation:rm-strobe 1.4s linear infinite!important}
+html.mo-force .rm-beacon{animation:rm-beacon 1.2s ease-in-out infinite!important}

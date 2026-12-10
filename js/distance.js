@@ -223,7 +223,24 @@ function playMap(){
   $("dist-map-info").textContent = I18N.t("distance.map.info")
     .replace("{name}", name).replace("{kmh}", Math.round(kmh).toLocaleString()).replace("{h}", fmtHours(hours)).replace("{s}", String(Math.round(ms / 1000)));
   const apt = p => ({ lat: p.lat, lon: p.lon, code: p.meta.iata || p.meta.icao || p.meta.id, label: p.meta.city || p.meta.name });
-  routeMap.play(apt(from), apt(to), null, { flyMs: ms, holdMs: 600 }).then(done => { if (done) routeMap.show(apt(from), apt(to)); });
+  // 飛行中的航時倒數（2026-12）：地圖左上角顯示剩餘航時（ETE）與剩餘距離，依實際巡航時間換算，抵達後顯示 ON BLOCK
+  let hud = $("dist-map").querySelector(".dist-hud");
+  if (!hud){
+    hud = document.createElement("div");
+    hud.className = "dist-hud";
+    hud.setAttribute("aria-hidden", "true");
+    hud.innerHTML = `<span>ETE</span><b class="dist-hud-t"></b><span>TO GO</span><b class="dist-hud-d"></b>`;
+    $("dist-map").appendChild(hud);
+  }
+  const hudT = hud.querySelector(".dist-hud-t"), hudD = hud.querySelector(".dist-hud-d");
+  const ete = h => { const m = Math.max(0, Math.round(h * 60)); return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`; };
+  const onFly = f => {
+    hud.classList.toggle("on-block", f >= 1);
+    hudT.textContent = f >= 1 ? "ON BLOCK" : ete(hours * (1 - f));
+    hudD.textContent = `${Math.round(km * (1 - f)).toLocaleString()} km`;
+  };
+  onFly(0);
+  routeMap.play(apt(from), apt(to), null, { flyMs: ms, holdMs: 600, onFly }).then(done => { if (done) routeMap.show(apt(from), apt(to)); });
 }
 async function updateMap(){
   const wrap = $("dist-map-wrap");

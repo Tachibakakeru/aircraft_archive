@@ -863,11 +863,15 @@ function compassSVG(le, he, lit){
     }
     als = `<g class="rw-als">${g}</g>`;
   }
+  // 跑道與燈光包在 .rw-needle 裡：打開時像羅盤指針從正北擺到跑道方向，晃幾下才定住（css/motion.css 的 P2）。
+  // 跑道兩端對稱，起擺角取 0–180° 之間，擺動幅度不會超過半圈。
   return `<svg class="rw-compass" viewBox="0 0 80 80">
     <circle class="ring" cx="${cx}" cy="${cy}" r="${r}"/>
     <text class="n-label" x="${cx}" y="8" text-anchor="middle">N</text>
+    <g class="rw-needle" style="--from:${-(((hdg % 180) + 180) % 180).toFixed(1)}deg">
     <line class="strip" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>
     ${als}
+    </g>
   </svg>`;
 }
 

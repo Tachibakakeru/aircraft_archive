@@ -532,12 +532,10 @@ function makeLogoEl(a, big){
   const tailBtn = $("al-tail-toggle");
   tailBtn.classList.toggle("active", tailView);
   tailBtn.setAttribute("aria-pressed", String(tailView));
+  // 2026-12：航線地圖與機尾牆一次只開一個，開其中一個時把另一個關掉（toggleGlobeMode 同理）
   tailBtn.addEventListener("click", () => {
-    tailView = !tailView;
-    try { localStorage.setItem("hangar_al_view", tailView ? "tails" : "list"); } catch {}
-    tailBtn.classList.toggle("active", tailView);
-    tailBtn.setAttribute("aria-pressed", String(tailView));
-    applyAll();
+    if (!tailView && globeMode) toggleGlobeMode();
+    setTailView(!tailView);
   });
   $("al-globe-reset").addEventListener("click", () => AptGlobe.resetView());
   $("al-globe-rotate").addEventListener("click", () => {
@@ -548,7 +546,9 @@ function makeLogoEl(a, big){
 
 async function toggleGlobeMode(){
   globeMode = !globeMode;
+  if (globeMode && tailView) setTailView(false);
   $("al-view-toggle").classList.toggle("active", globeMode);
+  $("al-view-toggle").setAttribute("aria-pressed", String(globeMode));
   $("al-globe-wrap").hidden = !globeMode;
   if (!globeMode) return;
   if (!AptGlobe.isReady()){
@@ -655,6 +655,13 @@ function applyAll(){
 /* 機尾塗裝牆（2026-11）：同一份篩選結果改用「垂直尾翼」卡片排成牆；滑過或聚焦時尾翼翻面，
    背面顯示呼號與主要樞紐。點擊同樣開啟詳情。選擇存在 localStorage.hangar_al_view。 */
 let tailView = (() => { try { return localStorage.getItem("hangar_al_view") === "tails"; } catch { return false; } })();
+function setTailView(on){
+  tailView = on;
+  try { localStorage.setItem("hangar_al_view", on ? "tails" : "list"); } catch {}
+  $("al-tail-toggle").classList.toggle("active", on);
+  $("al-tail-toggle").setAttribute("aria-pressed", String(on));
+  applyAll();
+}
 const escAttr = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 function tailHTML(a){
   const name = localAirlineName(a) || a.name;
@@ -1086,6 +1093,7 @@ function downscale(file, maxW, quality, mime = "image/jpeg"){
 
 let toastTimer = null;
 function toast(msg){
+  if (window.SkyTower) return window.SkyTower.say(msg);   // 2026-12：改用全站塔台廣播（js/motion.js）
   let t = document.querySelector(".toast");
   if (!t){ t = document.createElement("div"); t.className = "toast"; document.body.appendChild(t); }
   t.textContent = msg;

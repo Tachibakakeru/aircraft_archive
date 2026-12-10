@@ -6,6 +6,20 @@ body{min-height:100vh}
 /* ── 尺寸比例對照 ── */
 .cmp-size{margin:0 24px 8px}
 .cmp-size:empty{display:none}
+/* 俯視比例疊圖（js/compare.js renderTopCompare） */
+.cmp-top{margin:0 24px 14px}
+.cmp-top[hidden]{display:none}
+.ct-stage{position:relative;height:300px;border-radius:14px;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--amber) 8%,transparent),transparent 70%),var(--panel);border:1px solid var(--stroke)}
+.ct-sil{position:absolute;background:var(--c);opacity:.6;mask-size:100% 100%;-webkit-mask-size:100% 100%;mask-repeat:no-repeat;-webkit-mask-repeat:no-repeat;
+  transition:width .6s cubic-bezier(.22,.61,.36,1),height .6s cubic-bezier(.22,.61,.36,1),left .6s cubic-bezier(.22,.61,.36,1),top .6s cubic-bezier(.22,.61,.36,1)}
+.ct-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13px;color:var(--text)}
+.ct-legend span{display:inline-flex;align-items:center;gap:7px}
+.ct-legend i{width:11px;height:11px;border-radius:3px;flex:none}
+.ct-legend small{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.ct-note{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.6}
+@media (max-width:640px){ .cmp-top{margin:0 16px 12px} .ct-stage{height:240px} }
+@media (prefers-reduced-motion:reduce){ .ct-sil{transition:none} }
 .cs-head{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--muted);margin:6px 0 8px}
 .cs-svg{width:100%;height:auto;max-height:60vh;
   background:var(--panel);border:1px solid var(--stroke);border-radius:10px;padding:8px}

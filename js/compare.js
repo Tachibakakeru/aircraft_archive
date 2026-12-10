@@ -151,6 +151,85 @@ function renderSizeCompare(){
     <svg viewBox="0 0 ${vbW} ${y + 48}" class="cs-svg" preserveAspectRatio="xMidYMid meet">${body}</svg>`;
 }
 
+// ── 俯視比例疊圖（2026-12）：assets/silhouettes 的俯視剪影（機頭朝上、透明背景）換算成同一比例，機頭對齊疊放。
+//   剪影 PNG 的縮放各自不同，所以載入後用 alpha 量出翼展實際佔幾個像素，再用 data/silhouettes.json 的翼展（公尺）換算。
+//   每架剪影的元素會保留，換機型時既有剪影以 CSS transition 平滑縮放，新加入的淡入。顏色與上方側影相同。
+let silData = null, topObserved = false;
+const silBoxes = {};
+function silMeasure(file){
+  return silBoxes[file] || (silBoxes[file] = new Promise(resolve => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement("canvas"); c.width = img.width; c.height = img.height;
+      const g = c.getContext("2d"); g.drawImage(img, 0, 0);
+      const d = g.getImageData(0, 0, c.width, c.height).data;
+      let x0 = c.width, x1 = -1, y0 = c.height, y1 = -1;
+      for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++)
+        if (d[(y * c.width + x) * 4 + 3] > 40){ if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      resolve(x1 > x0 ? { size: img.width, x0, x1, y0, y1 } : null);
+    };
+    img.onerror = () => resolve(null);
+    img.src = file;
+  }));
+}
+async function renderTopCompare(){
+  const host = $("cmp-top");
+  if (!host) return;
+  if (!silData){ try { silData = await (await fetch("data/silhouettes.json?v=259")).json(); } catch { silData = {}; } }
+  const COLORS = ["#3d95ff", "#ffb547", "#3fcf9a", "#a98bff"];
+  const want = selected.slice();
+  const items = (await Promise.all(want.map(async (id, i) => {
+    const s = silData[id];
+    if (!s || !s.span) return null;
+    const file = `assets/silhouettes/${s.s}.png?v=1`, b = await silMeasure(file);
+    if (!b) return null;
+    const mpp = s.span / (b.x1 - b.x0 + 1);   // 每個 PNG 像素代表幾公尺
+    return { id, name: craftMeta(id).name, color: COLORS[i % COLORS.length], file, b, mpp, span: s.span, len: (b.y1 - b.y0 + 1) * mpp };
+  }))).filter(Boolean);
+  if (want.join() !== selected.join()) return;   // 等圖片時又換了機型，交給下一次重畫
+  if (items.length < 2){ host.hidden = true; host.querySelectorAll(".ct-sil").forEach(el => el.remove()); return; }
+  host.hidden = false;
+  if (!host.querySelector(".ct-stage"))
+    host.innerHTML = `<div class="cs-head"></div><div class="ct-stage" aria-hidden="true"></div><div class="ct-legend"></div><p class="ct-note"></p>`;
+  host.querySelector(".cs-head").textContent = I18N.t("compare.top");
+  host.querySelector(".ct-note").textContent = I18N.t("compare.top.note");
+  const stage = host.querySelector(".ct-stage");
+  const W = stage.clientWidth || 600, H = stage.clientHeight || 300, PAD = 14;
+  const maxSpan = Math.max(...items.map(a => a.span)), maxLen = Math.max(...items.map(a => a.len));
+  const ppm = Math.min((W - PAD * 2) / maxSpan, (H - PAD * 2) / maxLen);   // 每公尺幾個 CSS 像素
+  const keep = new Set();
+  // 面積大的先畫（在下層），小的疊在上面看得到
+  items.slice().sort((a, b) => b.span * b.len - a.span * a.len).forEach((a, z) => {
+    keep.add(a.id);
+    let el = stage.querySelector(`.ct-sil[data-id="${CSS.escape(a.id)}"]`);
+    const fresh = !el;
+    if (fresh){ el = document.createElement("div"); el.className = "ct-sil"; el.dataset.id = a.id; stage.appendChild(el); }
+    const px = a.b.size * a.mpp * ppm;   // 整張 PNG 在這個比例下的邊長
+    el.style.width = el.style.height = px + "px";
+    el.style.left = (W - px) / 2 + "px";
+    el.style.top = (PAD - a.b.y0 * a.mpp * ppm) + "px";   // 機頭（剪影最上緣）對齊
+    el.style.zIndex = z;
+    el.style.setProperty("--c", a.color);
+    el.style.webkitMaskImage = el.style.maskImage = `url("${a.file}")`;
+    if (fresh) el.animate([{ opacity: 0, scale: .7 }, { opacity: 1, scale: 1 }], { duration: 520, easing: "cubic-bezier(.22,.61,.36,1)" });
+  });
+  stage.querySelectorAll(".ct-sil").forEach(el => { if (!keep.has(el.dataset.id)) el.remove(); });
+  const legend = host.querySelector(".ct-legend");
+  legend.textContent = "";
+  items.forEach(a => {
+    const row = document.createElement("span"), sw = document.createElement("i"), small = document.createElement("small");
+    sw.style.background = a.color;
+    small.textContent = `${a.span} m`;
+    row.append(sw, a.name + " ", small);
+    legend.appendChild(row);
+  });
+  if (!topObserved && "ResizeObserver" in window){
+    topObserved = true;
+    let lastW = W;
+    new ResizeObserver(() => { const w = stage.clientWidth; if (Math.abs(w - lastW) > 2){ lastW = w; renderTopCompare(); } }).observe(stage);
+  }
+}
+
 // ── 選擇器 ──
 function renderPickers(){
   const wrap = $("cmp-pickers");
@@ -190,6 +269,7 @@ function renderTable(){
   table.style.setProperty("--aircraft-count", selected.length);
   const empty = $("cmp-empty");
   renderSizeCompare();
+  renderTopCompare();
   if (!selected.length){ table.innerHTML = ""; empty.style.display = "block"; return; }
   empty.style.display = "none";
 

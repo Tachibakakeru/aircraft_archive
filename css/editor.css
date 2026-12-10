@@ -157,14 +157,18 @@ button.tiny{font-size:10px;padding:5px 10px;letter-spacing:.1em;
 .img-add{display:flex;gap:10px}
 .img-hint{margin-top:8px;font-size:11px;line-height:1.7;color:var(--muted)}
 
+/* 2026-12：與全站塔台廣播（css/motion.css .mo-tower）同一樣式：從頂端滑入，前面帶 TOWER 標籤 */
 .toast{
-  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
-  background:var(--amber);color:var(--on-amber);
-  font-family:var(--mono);font-size:12px;letter-spacing:.08em;font-weight:700;
-  padding:12px 24px;border-radius:8px;
-  opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;
+  position:fixed;top:14px;left:50%;transform:translateX(-50%) translateY(-140%);
+  display:flex;align-items:center;gap:10px;max-width:calc(100vw - 32px);
+  background:rgba(4,16,38,.92);color:#eef6ff;border:1px solid rgba(150,195,255,.3);
+  font-size:13.5px;line-height:1.35;
+  padding:10px 16px 10px 12px;border-radius:12px;box-shadow:0 18px 36px -18px rgba(0,0,0,.7);
+  opacity:0;pointer-events:none;transition:opacity .3s,transform .45s cubic-bezier(.22,.61,.36,1);
   z-index:100;
 }
+.toast::before{content:"TOWER ·";flex:none;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.16em;
+  color:#04152b;background:#ffc93d;border-radius:5px;padding:4px 6px}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* ── GitHub 設定對話框 ── */

@@ -177,6 +177,97 @@
 @media (hover:hover){.mo-mnav a:hover{border-color:var(--mo-accent)}}
 .mo-mnav a:focus-visible{outline:2px solid var(--mo-accent);outline-offset:2px}
 
+/* ── P2 跑道羅盤指針：從正北擺到跑道方向，越過一點再晃回來定住 ── */
+.rw-needle{transform-box:view-box;transform-origin:50% 50%;animation:mo-needle 1.3s .15s both}
+@keyframes mo-needle{
+  0%{rotate:var(--from,0deg);animation-timing-function:cubic-bezier(.3,0,.4,1)}
+  55%{rotate:9deg;animation-timing-function:ease-in-out}
+  72%{rotate:-4.5deg;animation-timing-function:ease-in-out}
+  86%{rotate:1.8deg;animation-timing-function:ease-in-out}
+  100%{rotate:0deg}}
+html.mo-rm .rw-needle{animation:none}
+
+/* ── P1 衛星圖從高空下降：打開機場詳情時，影像從模糊放大慢慢變清楚，左下角高度讀數從 10,000 ft 降到 GND ── */
+.mo-sat-alt{position:absolute;left:8px;bottom:8px;z-index:2;pointer-events:none;padding:4px 8px;border-radius:6px;
+  font:600 11px/1 var(--mo-mono);letter-spacing:.08em;color:#eef6ff;background:rgba(3,14,34,.6)}
+
+/* ── G1 塔台廣播（js/motion.js towerSay）：從頂端滑入、停 2.6 秒 ── */
+.mo-tower{position:fixed;left:50%;top:14px;z-index:160;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 32px);
+  padding:10px 16px 10px 12px;border-radius:12px;background:rgba(4,16,38,.92);color:#eef6ff;border:1px solid rgba(150,195,255,.3);
+  box-shadow:0 18px 36px -18px rgba(0,0,0,.7);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  font-size:13.5px;line-height:1.35;pointer-events:none;opacity:0;translate:-50% -140%;transition:translate .45s var(--mo-ease),opacity .3s}
+.mo-tower.show{opacity:1;translate:-50% 0}
+.mo-tower b{flex:none;font:700 10.5px/1 var(--mo-mono);letter-spacing:.16em;color:#04152b;background:#ffc93d;border-radius:5px;padding:4px 6px}
+.mo-tower b::after{content:" ·";color:#04152b}
+.mo-tower span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){ html:not(.mo-force) .mo-tower{transition:opacity .2s} }
+
+/* ── H2 首頁 METAR 電傳打字的游標 ── */
+.mo-metar-wait #metar,.mo-metar-wait #metarDecode{visibility:hidden}
+.mo-typing::after{content:"▌";margin-left:2px;animation:mo-caret .9s steps(2) infinite}
+@keyframes mo-caret{50%{opacity:0}}
+
+/* ── F3 比較頁規格比例條：同單位數值下方的長條，最大值為實色；捲進畫面時從 0 長出 ── */
+.mo-bar{display:block;height:4px;margin-top:7px;border-radius:2px;transform-origin:0 50%;scale:var(--w,1) 1;
+  background:color-mix(in srgb,var(--mo-accent) 32%,transparent)}
+.mo-bar.max{background:var(--mo-accent)}
+@supports (animation-timeline: view()){
+  .mo-bar{animation:mo-bar linear both;animation-timeline:view();animation-range:entry 0% entry 140px}
+}
+@supports not (animation-timeline: view()){
+  .mo-bar{animation:mo-bar .8s var(--mo-ease) both}
+}
+@keyframes mo-bar{from{scale:0 1}to{scale:var(--w,1) 1}}
+html.mo-rm .mo-bar{animation:none}
+
+/* ── V1 3D 檢視器載入的 N1 轉速錶 ── */
+.mo-n1{position:relative;width:156px;margin:6px auto 4px;text-align:center}
+.mo-n1 svg{display:block;width:156px;height:156px}
+.mo-n1-track,.mo-n1-fill{fill:none;stroke-width:7;stroke-linecap:round}
+.mo-n1-track{stroke:rgba(150,195,255,.16)}
+.mo-n1-fill{stroke:var(--mo-accent);stroke-dasharray:0 100}
+.mo-n1-ticks line{stroke:rgba(226,240,255,.55);stroke-width:1.4}
+.mo-n1-red{stroke:#ff4a4a;stroke-width:3}
+.mo-n1-needle{stroke:#f4f9ff;stroke-width:2.6;stroke-linecap:round}
+.mo-n1-hub{fill:#f4f9ff}
+.mo-n1-read{position:absolute;left:0;right:0;top:108px;display:flex;justify-content:center;align-items:baseline;gap:5px;font-family:var(--mo-mono);color:var(--mo-ink)}
+.mo-n1-read span{font-size:10px;letter-spacing:.16em;color:var(--mo-muted)}
+.mo-n1-read b{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+.mo-n1-read small{font-size:11px;color:var(--mo-muted)}
+.mo-n1-phase{margin-top:2px;font:600 10.5px/1 var(--mo-mono);letter-spacing:.18em;color:var(--mo-accent)}
+
+/* ── F2 機隊時間軸航跡：原本的實線改成虛線（計畫航路），捲動時實線（已飛航跡）跟著畫下來，年份節點依序點亮 ── */
+@supports (animation-timeline: view()){
+  .fleet-timeline .tl-row{view-timeline:--mo-tl block}
+  .fleet-timeline .tl-line::before{background:repeating-linear-gradient(180deg,var(--stroke) 0 6px,transparent 6px 11px)}
+  .fleet-timeline .tl-line::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:var(--mo-accent);
+    transform-origin:50% 0;animation:mo-tl-path linear both;animation-timeline:--mo-tl;animation-range:entry 30% cover 55%}
+  .fleet-timeline .tl-dot{animation:mo-tl-dot linear both;animation-timeline:--mo-tl;animation-range:entry 40% entry 100%}
+  .fleet-timeline .tl-year{animation:mo-tl-year linear both;animation-timeline:--mo-tl;animation-range:entry 30% entry 100%}
+  html.mo-rm .fleet-timeline .tl-line::after{animation:none}
+  html.mo-rm .fleet-timeline .tl-dot,html.mo-rm .fleet-timeline .tl-year{animation:none}
+}
+@keyframes mo-tl-path{from{scale:1 0}to{scale:1 1}}
+@keyframes mo-tl-dot{from{scale:.45;opacity:.35;box-shadow:0 0 0 0 transparent}to{scale:1;opacity:1;box-shadow:0 0 0 4px color-mix(in srgb,var(--mo-accent) 30%,transparent)}}
+@keyframes mo-tl-year{from{opacity:.3;translate:-8px 0}to{opacity:1;translate:none}}
+
+/* ── F5 機型家族航路（js/motion.js variantsRoute）── */
+.var-chips.mo-route{position:relative;padding-top:18px;row-gap:26px}   /* 換行時下一行的弧線不碰到上一行 */
+.mo-route-svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.mo-route-plan,.mo-route-flown,.mo-route-probe{fill:none;stroke-linecap:round}
+.mo-route-plan{stroke:var(--stroke, rgba(140,190,255,.3));stroke-width:1.5;stroke-dasharray:.008 .01}
+.mo-route-flown{stroke:var(--mo-accent);stroke-width:2;stroke-dasharray:1 1;stroke-dashoffset:1}
+.mo-route-probe{stroke:none}
+.mo-route-plane{position:absolute;left:0;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;color:var(--mo-accent);opacity:0;
+  offset-rotate:auto;offset-anchor:50% 50%;pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+.mo-route-plane svg{display:block;width:100%;height:100%;fill:currentColor;transform:rotate(90deg)}
+
+/* ── K1 小知識的 FMC 綠字畫面（js/motion.js fmcType）── */
+.kn-view-fact.mo-fmc{background:#04130b repeating-linear-gradient(180deg,transparent 0 2px,rgba(77,255,154,.045) 2px 3px);
+  color:#4dff9a;font-family:var(--mo-mono);font-size:12.5px;letter-spacing:.02em;border:1px solid #1c3a29;border-radius:8px;
+  box-shadow:inset 0 0 18px rgba(0,0,0,.65);text-shadow:0 0 6px rgba(77,255,154,.45)}
+.kn-view-fact.mo-fmc.mo-typing{display:block}
+
 /* ── D3 飛進比較匣的登機證票根 ── */
 .mo-fly{position:fixed;left:0;top:0;z-index:150;pointer-events:none;display:inline-flex;align-items:center;gap:6px;
   font:700 12px/1 var(--mo-mono);letter-spacing:.06em;color:var(--on-amber, #04152b);background:var(--mo-accent);
