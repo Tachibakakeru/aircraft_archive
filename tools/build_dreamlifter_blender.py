@@ -485,7 +485,7 @@ CONTROLS = [
     ('swingtail', tr('擺尾式貨艙門', 'Swing-tail cargo door', 'スイングテール貨物扉'), 0)]
 
 
-def export_model(model_id, blend_name, source, control_specs, anchor_points):
+def export_model(model_id, blend_name, source, control_specs, anchor_points, configure_demo=None):
     bpy.context.view_layer.update()
     world = c.world
     parts = {p: [] for p in ('cockpit', 'windshield', 'fuselage', 'engine', 'wingtip', 'wing', 'vstab', 'hstab', 'gear')}
@@ -529,7 +529,8 @@ def export_model(model_id, blend_name, source, control_specs, anchor_points):
             ob.location = Vector(ob.location)+Vector(ob['slide'])
             ob.keyframe_insert('location', frame=1+60*ob.get('slideEnd', 1))
     scene = bpy.context.scene
-    scene.frame_end = 61; scene.frame_set(1)
+    scene.frame_end = configure_demo() if configure_demo else 61
+    scene.frame_set(1)
     scene.unit_settings.system = 'METRIC'
     bpy.context.preferences.filepaths.save_version = 0
     bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/f'models/blender/{blend_name}.blend'))

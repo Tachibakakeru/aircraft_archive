@@ -23,7 +23,7 @@ function loadData(){
   if (local){
     try { return Promise.resolve(JSON.parse(local)); } catch {}
   }
-  return fetch(`data/${MODEL_ID}.json?v=${MODEL_ID === "e195e2" ? 263 : MODEL_ID === "atr72" ? 260 : MODEL_ID === "c5m" ? 236 : 210}`).then(r => { if(!r.ok) throw 0; return r.json(); });
+  return fetch(`data/${MODEL_ID}.json?v=${MODEL_ID === "e195e2" ? 264 : MODEL_ID === "atr72" ? 260 : MODEL_ID === "c5m" ? 236 : 210}`).then(r => { if(!r.ok) throw 0; return r.json(); });
 }
 
 // 3D 模型是可選的（如 DC-9、707 家族等尚未建過幾何的機型只有規格文案，
@@ -32,7 +32,7 @@ function loadData(){
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetch(`models/${MODEL_ID}.json?v=${MODEL_ID === "e195e2" ? 263 : MODEL_ID === "atr72" ? 262 : MODEL_ID === "a359" ? 258 : MODEL_ID === "c5m" ? 239 : MODEL_ID === "an225" ? 234 : 224}`).then(r => r.ok ? r.json() : null).catch(() => null)
+  fetch(`models/${MODEL_ID}.json?v=${MODEL_ID === "e195e2" ? 264 : MODEL_ID === "atr72" ? 262 : MODEL_ID === "a359" ? 258 : MODEL_ID === "c5m" ? 239 : MODEL_ID === "an225" ? 234 : 224}`).then(r => r.ok ? r.json() : null).catch(() => null)
 ]).then(([DATA, MODEL]) => init(DATA, MODEL || { parts: {}, anchors: {}, meta: {} }))
   .catch(() => fail(I18N.t("viewer.loaderror").replace("{id}", MODEL_ID)));
 
@@ -294,7 +294,12 @@ function init(DATA, MODEL){
         const state = articulation[pv.userData.channel];
         if (state){
           if (pv.userData.visibleFrom != null) pv.visible = state.now >= pv.userData.visibleFrom;
-          const turn = hingeTravel(pv.userData, state.now);
+          let amount = state.now;
+          if (MODEL_ID === "e195e2" && pv.userData.channel === "steer") {
+            // The nose leg begins folding at 15% travel. Centre the wheels first.
+            amount *= Math.max(0, 1 - articulation.gear.now / .15);
+          }
+          const turn = hingeTravel(pv.userData, amount);
           pv.quaternion.setFromAxisAngle(pv.userData.axis, pv.userData.angle * turn);
           for (const mesh of pv.children){
             const slide = mesh.userData.slide;
@@ -752,6 +757,7 @@ function init(DATA, MODEL){
   function setEngineSpeed(value){
     splitThrust = null;
     engineSpeed = engineRotors.length ? THREE.MathUtils.clamp(value, 0, 100) : 0;
+    if (MODEL_ID === "e195e2" && engineSpeed > 0 && articulation.fan_cowl?.target) setChannel("fan_cowl", 0);
     const percent = Math.round(engineSpeed);
     if (percent === shownEngineSpeed) return;
     if (!percent || !shownEngineSpeed) btnEngines.setAttribute("aria-pressed", String(percent > 0));
@@ -1137,7 +1143,8 @@ function init(DATA, MODEL){
       [{zh:"操縱面", en:"Flight controls", ja:"操縦翼面"}, []],
       [{zh:"起落架", en:"Landing gear", ja:"降着装置"}, ["gear", "steer", "wheels"]],
       [{zh:"引擎", en:"Engines", ja:"エンジン"}, ["engine-speed", "reverse", "fan_cowl", "pitch", "propbrake"]],
-      [{zh:"貨艙", en:"Cargo", ja:"貨物室"}, ["loading", "swingtail", "stairs", "cargo", "tailprop"]]
+      [{zh:"貨艙", en:"Cargo", ja:"貨物室"}, ["loading", "swingtail", "stairs", "cargo", "tailprop", "cargo_fwd", "cargo_aft"]],
+      [{zh:"客艙", en:"Cabin", ja:"客室"}, ["cabin_doors"]]
     ];
     const content = document.createElement("div");
     if (GROUPED_CONTROLS){
@@ -1217,12 +1224,14 @@ function init(DATA, MODEL){
         const value = slider.valueAsNumber;
         stopTakeoff();
         pauseViewForControls();
-        if ((MODEL_ID === "a359" || MODEL_ID === "atr72") && value !== 0){
+        if ((articulation.steer && articulation.gear) && value !== 0){
           if (c.id === "gear") setChannel("steer", 0);
           if (c.id === "steer") setChannel("gear", 0);
         }
-        if (MODEL_ID === "atr72" && value !== 0){
-          const groundEquipment = ["tailprop", "cargo", "stairs", "propbrake"];
+        if ((MODEL_ID === "atr72" || MODEL_ID === "e195e2") && value !== 0){
+          const groundEquipment = MODEL_ID === "atr72" ? ["tailprop", "cargo", "stairs", "propbrake"]
+            : ["cargo_fwd", "cargo_aft", "cabin_doors", "fan_cowl"];
+          if (MODEL_ID === "e195e2" && c.id === "fan_cowl") setEngineSpeed(0);
           if (c.id === "gear"){
             for (const id of groundEquipment) setChannel(id, 0);
           } else if (groundEquipment.includes(c.id)){

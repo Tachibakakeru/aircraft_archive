@@ -228,3 +228,19 @@ python tools/check_model_inventory.py
 ```
 
 網站使用 models/atr72.json 和 assets/atr72-airframe.jpg。可編輯的 atr72.blend 以及 models/glb/atr72.glb 均內嵌貼圖、物件階層與示範動畫。測試以匯出的站內網格抽樣，涵蓋輪胎與艙門、輪艙、襟翼與八組整流罩、飛控與固定翼面、配平片與母舵面、槳葉變距與地面淨空。
+## Embraer E195-E2
+
+原創外部展示模型，機長 41.60 m，翼展 35.12 m。機鼻至前輪 4.55 m，軸距 15.71 m，主輪輪距 6.73 m。轉向滑桿全行程對應左右各 76°。輪組、吊架和翼尖站位由三視圖定位，貨艙門開口分前、後兩種尺寸。[Embraer 機場規劃手冊，圖 2.2、表 2.8 及第 4.2 節](https://www.embraer.com/media/vmsjxvk5/e-jets-e2_apm_e-jetse2.pdf) · [IATA 貨艙門淨尺寸，附錄一](https://www.iata.org/contentassets/7b3762815ac44a10b83ccf5560c1b308/iata-guidance-on-the-transport-of-mobility-aids-final-feb2023.pdf#page=35)
+
+PW1900G 的風扇外徑依 73 英吋建立。引擎維修罩與反推套筒分開，吊架上方的結構固定。主輪收入機腹，內側輪艙門在收輪前打開、收妥後關閉。客艙與勤務門共用一組控制，前後貨艙門各自可操作。翼上緊急出口以固定外觀表示。門臂、飛控鉸鏈與襟翼滑軌行程是展示近似值，引擎轉速採便於辨認扇葉的展示速度。[Pratt & Whitney 引擎規格](https://prd-sc102-cdn.rtx.com/-/media/pw/newsroom/collateral/documents/commercial-engines/pw_gtf_pc_pw1900g.pdf) · [E195-E2 實機外觀及貨艙照片](https://www.16right.com/news/Embraer-E195-E2-AsiaPac-Sales-Demonstration-Tour-2019)
+
+從專案根目錄重建及驗證：
+
+```sh
+blender -b --python-exit-code 1 -P tools/build_e195e2_blender.py
+blender -b models/blender/e195e2.blend --python-exit-code 1 -P tools/check_e195e2_blender.py
+blender -b models/blender/e195e2.blend --python-exit-code 1 -P tools/export_blender_glb.py
+python tools/make_thumb.py models/e195e2.json assets/thumb_e195e2.png
+```
+
+Blender／GLB 的第 1–61 格展示收輪與飛控，第 61–121 格復位，第 121–181 格展示地面開艙和前輪轉向。網站可自由調整各滑桿。驗證涵蓋示範動畫、獨立的正負舵面行程、相鄰部件組合，以及收輪後六個方向的遮蔽。

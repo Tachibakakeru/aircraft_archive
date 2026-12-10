@@ -242,9 +242,9 @@ def build_sharklet(wing, tag):
     d.mesh('Blended Sharklet '+tag, verts, d.grid_faces(len(sections),30), 'white', 'wingtip')
 
 
-def flap_fairing(wing, y, flap):
-    s = wing.le(y)+(wing.te(y)-wing.le(y))*.69
-    z = wing.point(y,.69,-1).z
+def flap_fairing(wing, y, flap, hinge=.69):
+    s = wing.le(y)+(wing.te(y)-wing.le(y))*hinge
+    z = wing.point(y,hinge,-1).z
     centre = (station_x(s),wing.side*y,z-.24)
     d.revolve('Fixed flap track fairing',centre,
               [(-1.33,.025),(-.96,.16),(-.48,.205),(-.23,.175)],'white','wing',sides=20,caps=True)

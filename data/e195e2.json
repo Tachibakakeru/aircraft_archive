@@ -6,7 +6,10 @@
     "ja": "小型幹線ナローボディに近い容量を持つE2ファミリー最大型です。"
   },
   "sources": [
-    "https://www.embraercommercialaviation.com/commercial-jets/e195-e2/"
+    "https://www.embraercommercialaviation.com/commercial-jets/e195-e2/",
+    "https://www.embraer.com/media/vmsjxvk5/e-jets-e2_apm_e-jetse2.pdf",
+    "https://prd-sc102-cdn.rtx.com/-/media/pw/newsroom/collateral/documents/commercial-engines/pw_gtf_pc_pw1900g.pdf",
+    "https://www.iata.org/contentassets/7b3762815ac44a10b83ccf5560c1b308/iata-guidance-on-the-transport-of-mobility-aids-final-feb2023.pdf#page=35"
   ],
   "specifications": {
     "機組員與載客": [
@@ -22,7 +25,11 @@
     "尺寸": [
       [
         "翼展",
-        "35.1 m"
+        "35.12 m"
+      ],
+      [
+        "機長",
+        "41.60 m"
       ]
     ],
     "性能": [
@@ -206,9 +213,9 @@
       },
       "specs": [],
       "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
+        "zh": "前輪可向左、右各轉 76°。在檢視器中先轉動前輪再收輪，可以看到輪組回正，以及主輪艙內側艙門先打開、收輪後再關閉。",
+        "en": "The nose wheels can steer 76° either side. Steer and then retract the gear in the viewer to see the wheels centre and the inner main doors open before retraction, then close.",
+        "ja": "前輪の最大操向角は左右各76度です。ビューアーで操向してから脚を格納すると、前輪が正面に戻り、主脚の内側扉が開いて格納後に閉じる様子を確認できます。"
       },
       "bullets": [],
       "images": []
@@ -266,9 +273,9 @@
       },
       "bullets": [],
       "name": {
-        "zh": "翼尖小翼",
-        "en": "Wingtip device",
-        "ja": "翼端装置"
+        "zh": "後掠翼尖",
+        "en": "Raked wingtip",
+        "ja": "後退翼端"
       },
       "specs": [],
       "images": []
