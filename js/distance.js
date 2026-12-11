@@ -133,6 +133,12 @@ function fmtHours(h){
   $("btn-theme").addEventListener("click", () => window.HangarTheme.toggle());
   document.addEventListener("langchange", () => { I18N.apply(); recalc(); });
   $("dist-replay").addEventListener("click", playMap);
+  // D2 大圓／等角航線對照：打開後地圖照投影實際畫出大圓航線，再畫一條等角航線（設定存在 localStorage.hangar_rhumb）
+  try { $("dist-rhumb").checked = localStorage.getItem("hangar_rhumb") === "1"; } catch {}
+  $("dist-rhumb").addEventListener("change", e => {
+    try { localStorage.setItem("hangar_rhumb", e.target.checked ? "1" : "0"); } catch {}
+    mapKey = ""; updateMap();
+  });
   $("dist-anim-speed").addEventListener("click", e => {
     const b = e.target.closest("[data-speed]"); if (!b) return;
     try { localStorage.setItem("hangar_route_speed", b.dataset.speed); } catch {}
@@ -257,6 +263,8 @@ async function updateMap(){
     name: speed && ac ? ac.name : I18N.t("distance.map.avg") };
   wrap.hidden = false;
   if (!routeMap) routeMap = RouteMap.create($("dist-map"), { minSpan: 30 });
+  routeMap.setRhumb($("dist-rhumb").checked);
+  $("dist-rhumb-legend").hidden = !$("dist-rhumb").checked;
   const sv = aircraftId && sil[aircraftId];
   routeMap.setPlane(sv ? `assets/silhouettes/${sv.s}.png?v=1` : null, sv ? planeSize(sv.span) : 40);
   renderSpeedButtons();
@@ -296,6 +304,8 @@ async function recalc(){
   $("dist-route").textContent =
     `${from.meta.name} (${from.meta.icao || from.meta.iata || ""}) → ${to.meta.name} (${to.meta.icao || to.meta.iata || ""})`;
   $("dist-km").textContent = `${Math.round(km).toLocaleString()} km ／ ${Math.round(nmi).toLocaleString()} nmi`;
+  const rkm = RouteMap.rhumbKm(from, to), extra = rkm - km;
+  $("dist-rhumb-km").innerHTML = `${Math.round(rkm).toLocaleString()} km <small>${extra < 1 ? I18N.t("distance.rhumb.same") : `+${Math.round(extra).toLocaleString()} km（+${(extra / km * 100).toFixed(1)}%）`}</small>`;
 
   if (kmh){
     const outboundKmh = effectiveSpeedKmh(kmh, from.lat, from.lon, to.lat, to.lon);

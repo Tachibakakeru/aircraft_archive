@@ -29,6 +29,7 @@ let pickerA = null, pickerB = null;
   I18N.apply();
   renderPickers();
   render();
+  entrance();
 
   $("btn-theme").addEventListener("click", () => window.HangarTheme.toggle());
   I18N.mountSelector($("btn-lang"));
@@ -50,10 +51,10 @@ function syncUrl(){
 
 function renderPickers(){
   if (!pickerA) pickerA = AircraftPicker.mount($("vs-pick-a"), fleet.aircraft, idA, async id => {
-    idA = id; await loadData(id); syncUrl(); render();
+    idA = id; await loadData(id); syncUrl(); render(); entrance("a");
   });
   if (!pickerB) pickerB = AircraftPicker.mount($("vs-pick-b"), fleet.aircraft, idB, async id => {
-    idB = id; await loadData(id); syncUrl(); render();
+    idB = id; await loadData(id); syncUrl(); render(); entrance("b");
   });
   pickerA.set(idA);
   pickerB.set(idB);
@@ -105,7 +106,7 @@ function partNameFor(pid){
 }
 
 function render(){
-  $("vs-heads").innerHTML = `<div class="vs-head-spacer"></div>${craftHeadHtml(idA)}${craftHeadHtml(idB)}`;
+  $("vs-heads").innerHTML = `<div class="vs-head-spacer"></div>${craftHeadHtml(idA)}${craftHeadHtml(idB)}<div class="vs-clash" aria-hidden="true">VS</div>`;
 
   let html = "";
   PART_ORDER.forEach(pid => {
@@ -118,4 +119,26 @@ function render(){
     </div>`;
   });
   $("vs-rows").innerHTML = html;
+}
+
+/* F6 VS 進場：兩架機型從左右兩側滑進來對峙，中間的「VS」隨後重重蓋下；換其中一架時只有那一側重新進場。
+   減少動態效果（html.mo-rm，由 js/motion.js 設定）時不播。 */
+function entrance(side){
+  if (document.documentElement.classList.contains("mo-rm")) return;
+  const heads = $("vs-heads").querySelectorAll(".vs-head");
+  const lag = document.querySelector(".tx") ? 700 : 0;   // 換頁過場的布幕還蓋著時，等它滑開一大半再進場（js/transition.js）
+  [[heads[0], -1, "a"], [heads[1], 1, "b"]].forEach(([el, dir, s]) => {
+    if (!el || (side && side !== s)) return;
+    el.animate([
+      { translate: `${dir * 70}px 0`, opacity: 0 },
+      { translate: `${dir * -6}px 0`, opacity: 1, offset: .72 },
+      { translate: "0 0" }
+    ], { duration: 640, delay: lag + (!side && dir > 0 ? 90 : 0), easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" });
+  });
+  const vs = $("vs-heads").querySelector(".vs-clash");   // 兩張機型卡交界上的 VS 徽章
+  if (vs) vs.animate([
+    { scale: 2.8, opacity: 0, rotate: "-12deg" },
+    { scale: .88, opacity: 1, rotate: "0deg", offset: .7 },
+    { scale: 1 }
+  ], { duration: 460, delay: lag + (side ? 280 : 480), easing: "cubic-bezier(.4,0,.7,1)", fill: "backwards" });
 }

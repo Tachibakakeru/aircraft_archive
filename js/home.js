@@ -320,8 +320,9 @@ $("#booker").addEventListener("submit", e => {
     debounce = undefined;
     runSearch();
   }
-  const h = hits[active] || hits[0]; if (h) go(h.href);
+  const h = hits[active] || hits[0]; if (h) go(h.href, $("#opt" + hits.indexOf(h)));
 });
+$("#results").addEventListener("click", e => { if (e.target.closest(".ri") && !e.button) takeoff(); });
 document.addEventListener("click", e => { if (!e.target.closest("#booker") && !e.target.closest(".chip")) closeResults(); });
 
 /* ═══════════════ 首屏隨機航線＋航線規劃 ═══════════════
@@ -783,7 +784,28 @@ function renderMetar(){
 $("#lang").addEventListener("click", e => { const b = e.target.closest("button"); if (b) I18N.set(b.dataset.lang); });
 document.addEventListener("langchange", () => { flights = []; renderAll(); });
 $("#theme").addEventListener("click", () => window.HangarTheme.toggle());
-function go(href){ location.href = href; }
+/* H1 搜尋起飛：按 Enter／搜尋時，「出發」與「目的地」之間的小飛機滑行後拉起飛出，再交給換頁過場。
+   用合成的連結點擊換頁，讓 js/transition.js 照常攔截播放過場（關閉過場時就是一般換頁）。
+   減少動態效果（html.mo-rm）或窄螢幕隱藏小飛機時不播，直接換頁。 */
+function takeoff(){
+  const sw = $(".swap"), p = sw && sw.querySelector("svg");
+  if (!p || !p.getClientRects().length || document.documentElement.classList.contains("mo-rm") || sw.classList.contains("tko")) return 0;
+  sw.classList.add("tko");
+  p.animate([
+    { transform: "rotate(90deg)", opacity: 1, easing: "cubic-bezier(.5,0,1,1)" },                 // 滑行加速
+    { transform: "translateX(16px) rotate(90deg)", opacity: 1, offset: .5, easing: "cubic-bezier(.3,0,.8,.6)" },
+    { transform: "translate(64px,-34px) rotate(62deg) scale(.5)", opacity: 0 }                    // 拉起爬升、飛遠變小
+  ], { duration: 600 }).finished.then(() => sw.classList.remove("tko"), () => {});
+  return 420;
+}
+function go(href, link){
+  const wait = takeoff();
+  setTimeout(() => {
+    let a = link;
+    if (!a || !a.isConnected) { a = Object.assign(document.createElement("a"), { href, hidden: true }); document.body.append(a); }
+    a.click();
+  }, wait);
+}
 
 /* ═══════════════ 啟動 ═══════════════ */
 renderAll();

@@ -193,3 +193,25 @@ body{min-height:100vh}
 .cmp-difftoggle input:checked + .cmp-diff-indicator::before{rotate:0deg}
 @media (prefers-reduced-motion:reduce){.cmp-diff-indicator::before{transition:none}}
 .cmp-topbar :focus-visible{outline-color:var(--sky-ink)}
+
+/* ── F7 航程圈（js/compare.js renderRangeMap） ── */
+.cmp-range{margin:0 24px 14px}
+.cmp-range[hidden]{display:none}
+.cr-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cr-from{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+.cr-from select{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--stroke);border-radius:8px;padding:4px 8px}
+.cr-stage{position:relative;height:340px;border-radius:14px;overflow:hidden;background:var(--panel);border:1px solid var(--stroke)}
+.cr-land{position:absolute;inset:0;background:var(--muted);opacity:.38;mask-size:100% 100%;-webkit-mask-size:100% 100%}
+.cr-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cr-ring{fill:color-mix(in srgb,var(--c) 9%,transparent);stroke:var(--c);stroke-width:1.8}
+.cr-hub circle{fill:var(--muted);opacity:.55}
+.cr-hub text{font:600 10.5px var(--mono);fill:var(--muted);opacity:.7}
+.cr-hub.in circle{fill:#35e07a;opacity:1;animation:cr-hub .5s ease-out backwards;animation-delay:var(--d)}
+.cr-hub.in text{fill:var(--text);opacity:1}
+.cr-svg.cr-still .cr-hub circle{animation:none}
+@keyframes cr-hub{0%{fill:var(--muted);opacity:.55}50%{r:6}}
+.cr-origin circle{fill:var(--amber);stroke:var(--panel-solid,#fff);stroke-width:2}
+.cr-origin text{font:700 12px var(--mono);fill:var(--amber)}
+.cr-hub text,.cr-origin text{paint-order:stroke;stroke:var(--panel-solid,#0d284d);stroke-width:3px;stroke-linejoin:round}
+@media (max-width:640px){ .cmp-range{margin:0 16px 12px} .cr-stage{height:280px} }
+html.mo-rm .cr-hub circle{animation:none}

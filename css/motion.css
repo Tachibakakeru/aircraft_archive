@@ -336,3 +336,41 @@ html.mo-rm .rw-wind,html.mo-rm .rw-land{animation:none}
 .mo-walk-x:focus-visible{outline:2px solid #ffc93d;outline-offset:2px}
 @media (hover:hover){.mo-walk-x:hover{background:rgba(255,255,255,.16)}}
 @media (pointer:coarse){.mo-walk-x{width:40px;height:40px}}
+
+/* ── H1 首頁搜尋起飛（js/home.js takeoff()）：小飛機拉起時身後畫出一段虛線航跡 ── */
+.swap{position:relative}
+.swap.tko::after{content:"";position:absolute;left:calc(50% + 12px);top:50%;width:56px;height:2px;pointer-events:none;transform-origin:0 50%;rotate:-28deg;
+  background:repeating-linear-gradient(90deg,var(--azure) 0 4px,transparent 4px 8px);animation:h1-trail .6s cubic-bezier(.3,0,.8,.6) both}
+@keyframes h1-trail{0%,50%{scale:0 1;opacity:1}100%{scale:1 1;opacity:0}}
+
+/* ── H4 首頁「機上工具」卡：滑鼠移上或鍵盤聚焦時，圖示各自動一下 ──
+   比較：長條依序長高；對照：兩架飛機向中線靠近再退回；家族：系譜線畫出、節點依序亮起；距離：虛線航線往前流動、兩端機場閃一下 */
+.tool svg *{transform-box:fill-box}
+@media (hover:hover){
+  .tool[href="compare.html"]:hover rect{animation:h4-bar .6s cubic-bezier(.2,.8,.2,1) both}
+  .tool[href="versus.html"]:hover path:nth-of-type(-n+2){animation:h4-vs .8s ease-in-out}
+  .tool[href="versus.html"]:hover path:nth-of-type(3){animation:h4-flow5 .8s linear}
+  .tool[href="variants.html"]:hover path{animation:h4-draw .6s ease-out both}
+  .tool[href="variants.html"]:hover circle{animation:h4-pop .45s cubic-bezier(.3,1.6,.5,1) both}
+  .tool[href="distance.html"]:hover path:nth-of-type(1){animation:h4-flow .9s linear 2}
+  .tool[href="distance.html"]:hover circle{animation:h4-pop .45s cubic-bezier(.3,1.6,.5,1) both}
+}
+.tool[href="compare.html"]:focus-visible rect{animation:h4-bar .6s cubic-bezier(.2,.8,.2,1) both}
+.tool[href="distance.html"]:focus-visible path:nth-of-type(1){animation:h4-flow .9s linear 2}
+.tool[href="compare.html"] rect{transform-origin:50% 100%}
+.tool[href="compare.html"] rect:nth-of-type(2){animation-delay:.08s!important}
+.tool[href="compare.html"] rect:nth-of-type(3){animation-delay:.16s!important}
+.tool[href="versus.html"] path:nth-of-type(1){--vx:4px}
+.tool[href="versus.html"] path:nth-of-type(2){--vx:-4px}
+.tool[href="variants.html"] path{stroke-dasharray:60;stroke-dashoffset:0}
+.tool[href="variants.html"] circle{transform-origin:50% 50%}
+.tool[href="variants.html"] circle:nth-of-type(n+2){animation-delay:.25s!important}
+.tool[href="distance.html"] circle{transform-origin:50% 50%}
+.tool[href="distance.html"] circle:nth-of-type(2){animation-delay:.5s!important}
+@keyframes h4-bar{from{scale:1 .25}}
+@keyframes h4-vs{50%{translate:var(--vx) 0}}
+@keyframes h4-flow{to{stroke-dashoffset:-12}}
+@keyframes h4-flow5{to{stroke-dashoffset:-10}}
+@keyframes h4-draw{from{stroke-dashoffset:60}}
+@keyframes h4-pop{0%{scale:.4}60%{scale:1.25}}
+html.mo-rm .tool svg *,html.mo-rm .swap.tko::after{animation:none!important}

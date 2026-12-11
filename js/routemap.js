@@ -105,6 +105,7 @@ const RouteMap = (() => {
       <svg class="rm-svg" aria-hidden="true">
         <defs><mask id="rm-mask-${id}" maskUnits="userSpaceOnUse"><path class="rm-maskpath" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/></mask></defs>
         <g class="rm-route">
+          <path class="rm-rhumb" fill="none" display="none"/>
           <path class="rm-track" fill="none" mask="url(#rm-mask-${id})"/>
           <path class="rm-flown" fill="none"/>
           <g class="rm-apt rm-from"><circle class="rm-ring" r="8"/><circle class="rm-dot" r="6.5"/><text class="rm-code"/><text class="rm-sub"/></g>
@@ -114,8 +115,11 @@ const RouteMap = (() => {
       </svg>`;
     const canvas = container.querySelector("canvas"), svg = container.querySelector("svg");
     const q = s => svg.querySelector(s);
-    const track = q(".rm-track"), flown = q(".rm-flown"), maskPath = q(".rm-maskpath"), plane = q(".rm-plane"), route = q(".rm-route");
-    let W = 0, H = 0, len = 0, token = 0, current = null, last = [1, 1];
+    const rhumb = q(".rm-rhumb"), track = q(".rm-track"), flown = q(".rm-flown"), maskPath = q(".rm-maskpath"), plane = q(".rm-plane"), route = q(".rm-route");
+    // Q1 動效稽核（2026-12）：地圖捲出畫面時，飛行照樣依時間前進，只是不更新畫面（最後一幀一定會畫）
+    let onScreen = true;
+    if ("IntersectionObserver" in window) new IntersectionObserver(es => { onScreen = es[es.length - 1].isIntersecting; }).observe(container);
+    let rhumbWest = false, W = 0, H = 0, len = 0, token = 0, current = null, last = [1, 1];
 
     function measure(){
       const r = container.getBoundingClientRect();
@@ -167,18 +171,18 @@ const RouteMap = (() => {
       const dx = p1.x - p0.x, dy = p1.y - p0.y, L = Math.hypot(dx, dy) || 1;
       let nx = -dy / L, ny = dx / L;
       if (ny > 0){ nx = -nx; ny = -ny; }
-      const k = o.bulge * L * (1 - .7 * Math.min(1, km / 12000));   // 長程航線本身就有大圓弧度，少推一點
+      const k = (o.rhumb ? 0 : o.bulge) * L * (1 - .7 * Math.min(1, km / 12000));   // 長程航線本身就有大圓弧度，少推一點
       xy.forEach((p, i) => { const t = i / (xy.length - 1), h = Math.sin(Math.PI * t) * k; p.x += nx * h; p.y += ny * h; });
       return xy;
     }
     function layout(a, b){
-      const pts = gcPoints(a, b, 96), km = gcKm(a, b);
-      let f = frameFor(pts);
+      const pts = gcPoints(a, b, 96), km = gcKm(a, b), rh = o.rhumb ? rhumbPoints(a, b, 96) : [];
+      let f = frameFor(pts.concat(rh));
       let xy = bulged(f, pts, km);
       // 第二次取景：把加上弧度後的航線整條放進畫面（上下左右留邊給機場標籤）
       const mx = 56, my = 52;
       let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
-      xy.forEach(p => { x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); });
+      xy.concat(rh.map(p => proj(f, p))).forEach(p => { x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); });
       const k = Math.min(1, (W - 2 * mx) / Math.max(1, x1 - x0), (H - 2 * my) / Math.max(1, y1 - y0));
       const bx = (x0 + x1) / 2, by = (y0 + y1) / 2;
       if (k < 1 || x0 < mx || x1 > W - mx || y0 < my || y1 > H - my){
@@ -190,9 +194,9 @@ const RouteMap = (() => {
       if (over > 0){
         const shifted = { ...f, cLat: f.cLat - over };
         const xy2 = bulged(shifted, pts, km);
-        if (Math.min(...xy2.map(p => p.y)) >= 14) { f = shifted; xy = xy2; }
+        if (Math.min(...xy2.concat(rh.map(p => proj(shifted, p))).map(p => p.y)) >= 14) { f = shifted; xy = xy2; }
       }
-      return { f, xy };
+      return { f, xy, rh: rh.map(p => proj(f, p)) };
     }
 
     // 標籤放在「航線進出方向的另一側」：航線從上方進來就把文字放下方，反之放上方，避免壓到航線
@@ -212,9 +216,11 @@ const RouteMap = (() => {
 
     function render(a, b, mask){
       measure();
-      const { f, xy } = layout(a, b);
+      const { f, xy, rh } = layout(a, b);
       drawDots(f, mask);
-      const d = "M" + xy.map(p => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" L");
+      const path = pts => "M" + pts.map(p => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" L"), d = path(xy);
+      if (rh.length){ rhumb.setAttribute("d", path(rh)); rhumb.removeAttribute("display"); rhumbWest = rh[rh.length - 1].x < rh[0].x; }
+      else rhumb.setAttribute("display", "none");
       [track, flown, maskPath].forEach(p => p.setAttribute("d", d));
       len = flown.getTotalLength();
       const set = (sel, pt, apt, other) => {
@@ -239,6 +245,7 @@ const RouteMap = (() => {
       last = [drawP, flyP];
       maskPath.style.strokeDasharray = `${len} ${len}`;
       maskPath.style.strokeDashoffset = String(len * (1 - drawP));
+      if (o.rhumb){ const c = `${(1 - drawP) * 100}%`; rhumb.style.clipPath = rhumbWest ? `inset(0 0 0 ${c})` : `inset(0 ${c} 0 0)`; }
       flown.style.strokeDasharray = `${len} ${len}`;
       flown.style.strokeDashoffset = String(len * (1 - flyP));
       const L = Math.max(0, Math.min(len, len * flyP));
@@ -254,7 +261,7 @@ const RouteMap = (() => {
         await frame();
         if (my !== token) return false;
         const p = Math.min(1, (performance.now() - t0) / ms);
-        fn(p);
+        if (onScreen || p >= 1) fn(p);
         if (p >= 1) return true;
       }
     }
@@ -318,8 +325,30 @@ const RouteMap = (() => {
       icon.setAttribute("display", "none");
     }
 
-    return { play, show, stop, setPlane };
+    // D2 等角航線（2026-12，距離頁）：打開時大圓航線不再加美化弧度，照投影實際畫出，另畫一條琥珀色虛線的等角航線對照
+    function setRhumb(on){ o.rhumb = !!on; }
+
+    return { play, show, stop, setPlane, setRhumb };
   }
 
-  return { create, gcKm, bearing, gcPoints, loadMask };
+  // 等角航線（恆向線）：一路維持同一個真航向，在麥卡托圖上是直線；經度差取較短的一側
+  const mercY = lat => Math.log(Math.tan(Math.PI / 4 + lat * D2R / 2));
+  function rhumbParts(a, b){
+    const dPhi = (b.lat - a.lat) * D2R, dPsi = mercY(b.lat) - mercY(a.lat);
+    let dLon = (b.lon - a.lon) * D2R;
+    if (Math.abs(dLon) > Math.PI) dLon -= Math.sign(dLon) * 2 * Math.PI;
+    return { dPhi, dPsi, dLon, q: Math.abs(dPsi) > 1e-12 ? dPhi / dPsi : Math.cos(a.lat * D2R) };
+  }
+  function rhumbKm(a, b){ const r = rhumbParts(a, b); return R * Math.hypot(r.dPhi, r.q * r.dLon); }
+  function rhumbPoints(a, b, n){
+    const r = rhumbParts(a, b), out = [];
+    for (let k = 0; k <= n; k++){
+      const t = k / n, lat = a.lat + t * (b.lat - a.lat);
+      const f = Math.abs(r.dPsi) > 1e-12 ? (mercY(lat) - mercY(a.lat)) / r.dPsi : t;
+      out.push({ lat, lon: a.lon + f * r.dLon / D2R });
+    }
+    return out;
+  }
+
+  return { create, gcKm, bearing, gcPoints, loadMask, rhumbKm };
 })();

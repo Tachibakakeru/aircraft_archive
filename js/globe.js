@@ -263,6 +263,8 @@ const AptGlobe = (() => {
     resize();
     window.addEventListener("resize", resize);
     wireControls();
+    // Q1 動效稽核（2026-12）：地球不在畫面上（捲走或地圖收起）時不重畫 WebGL，省下每幀的 GPU 工作
+    if ("IntersectionObserver" in window) new IntersectionObserver(es => { onScreen = es[es.length - 1].isIntersecting; }).observe(canvas);
     tick();
   }
 
@@ -461,8 +463,10 @@ const AptGlobe = (() => {
     }).join("");
   }
 
+  let onScreen = true;
   function tick(){
     raf = requestAnimationFrame(tick);
+    if (!onScreen && !flying) return;
     if (flying) advanceFlight();
     else if (autoRotate) theta += 0.0015;
     applyCamera();

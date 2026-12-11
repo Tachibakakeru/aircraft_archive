@@ -27,3 +27,5 @@
 @media (prefers-reduced-motion:reduce){ html:not(.mo-force) .rm-strobe{animation:none;opacity:0} html:not(.mo-force) .rm-beacon{animation:none;opacity:.8} }
 html.mo-force .rm-strobe{animation:rm-strobe 1.4s linear infinite!important}
 html.mo-force .rm-beacon{animation:rm-beacon 1.2s ease-in-out infinite!important}
+/* D2 等角航線（距離頁對照用，js/routemap.js setRhumb） */
+.rm-rhumb{stroke:#ffb547;stroke-width:2.2;stroke-dasharray:2 5;stroke-linecap:round}

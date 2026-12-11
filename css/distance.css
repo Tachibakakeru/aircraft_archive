@@ -60,3 +60,12 @@
 .dist-anim-speed button{border:0;background:transparent;border-radius:99px;padding:6px 11px;font:inherit;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
 .dist-anim-speed button[aria-checked="true"]{background:var(--amber);color:var(--on-amber)}
 @media (max-width:640px){ .dist-map{aspect-ratio:4/3} .dist-anim-speed{width:100%;justify-content:space-between} }
+
+/* ── D2 大圓／等角航線對照 ── */
+.dist-rhumb-toggle{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--text);cursor:pointer}
+.dist-rhumb-toggle input{accent-color:#ffb547;width:16px;height:16px}
+.dist-rhumb-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0 0;font-size:12.5px;color:var(--muted)}
+.dist-rhumb-legend[hidden]{display:none}
+.dist-rhumb-legend i{width:22px;height:0;border-top:3px solid var(--sky-ink,#fff)}
+.dist-rhumb-legend i.rl{border-top:3px dotted #ffb547;margin-left:8px}
+.dist-stat-value small{font-size:13px;font-weight:600;color:#ffb547;margin-left:4px}

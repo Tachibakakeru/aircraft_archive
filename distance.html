@@ -4,19 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>天空檔案 — 距離與飛行時間計算器</title>
-<link rel="manifest" href="manifest.json?v=3">
-<link rel="icon" href="assets/icon.svg?v=3" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/icon-180.png?v=3">
+<link rel="manifest" href="manifest.json?v=4">
+<link rel="icon" href="assets/icon.svg?v=4" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png?v=4">
 <meta name="theme-color" content="#1565d8">
 <link rel="stylesheet" href="css/style.css?v=253">
 <link rel="stylesheet" href="css/airports.css?v=210">
-<link rel="stylesheet" href="css/distance.css?v=204">
-<link rel="stylesheet" href="css/routemap.css?v=3">
+<link rel="stylesheet" href="css/distance.css?v=205">
+<link rel="stylesheet" href="css/routemap.css?v=4">
 <link rel="stylesheet" href="css/sky.css?v=9">
 <link rel="stylesheet" href="css/transition.css?v=9">
-<link rel="stylesheet" href="css/motion.css?v=15">
+<link rel="stylesheet" href="css/motion.css?v=17">
 <script src="js/theme.js?v=137"></script>
-<script src="js/i18n.js?v=232"></script>
+<script src="js/i18n.js?v=249"></script>
 <script src="js/skytime.js?v=6"></script>
 <script src="js/transition.js?v=6"></script>
 <script src="js/sitebar.js?v=252" defer></script>
@@ -67,7 +67,9 @@
       <p class="dist-map-info" id="dist-map-info"></p>
       <div class="dist-anim-speed" role="radiogroup" id="dist-anim-speed" aria-label="飛行速度" data-i18n-aria="home.rp.speed"></div>
       <button type="button" class="ed-entry" id="dist-replay" data-i18n="home.rp.replay">重播飛行</button>
+      <label class="dist-rhumb-toggle"><input type="checkbox" id="dist-rhumb"><span data-i18n="distance.rhumb.toggle">對照等角航線</span></label>
     </div>
+    <p class="dist-rhumb-legend" id="dist-rhumb-legend" hidden><i class="gc"></i><span data-i18n="distance.rhumb.gc">大圓航線（最短）</span><i class="rl"></i><span data-i18n="distance.rhumb.rl">等角航線（航向固定）</span></p>
   </div>
 
   <div class="dist-result" id="dist-result" hidden>
@@ -76,6 +78,10 @@
       <div class="dist-stat">
         <div class="dist-stat-label" data-i18n="distance.greatCircle">大圓距離</div>
         <div class="dist-stat-value" id="dist-km">—</div>
+      </div>
+      <div class="dist-stat">
+        <div class="dist-stat-label" data-i18n="distance.rhumb.stat">等角航線距離</div>
+        <div class="dist-stat-value" id="dist-rhumb-km">—</div>
       </div>
       <div class="dist-stat">
         <div class="dist-stat-label" data-i18n="distance.flightTime">預估飛行時間（去程）</div>
@@ -95,8 +101,8 @@
   <div class="dist-empty" id="dist-empty" data-i18n="distance.empty">選擇出發機場、抵達機場與機型後即可計算。</div>
 </div>
 
-<script src="js/routemap.js?v=8"></script>
-<script src="js/distance.js?v=260"></script>
+<script src="js/routemap.js?v=10"></script>
+<script src="js/distance.js?v=261"></script>
 <script src="js/ui.js?v=232"></script>
 </body>
 </html>

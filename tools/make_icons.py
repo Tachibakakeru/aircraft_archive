@@ -1,4 +1,4 @@
-"""產生網站圖示：assets/icon.svg 與 assets/icon-180/192/512.png（2026-12 品牌字標版）。
+"""產生備用網站圖示：assets/icon-window/icon.svg 與 icon-180/192/512.png（2026-12 舷窗版，備用；現用圖示為 2026-11 圓框版）。
 
 造型取自頁首字標：圓角舷窗（中文「空」的舷窗）、窗外天空裡沿虛線爬升的三角翼飛機（A 的三角翼、K 的爬升航跡）。
 不含文字，16px 分頁圖示也不會因系統字型不同而變形。主要圖形都在中央 80% 安全區內，可當 maskable 圖示。
@@ -89,9 +89,9 @@ def png(px):
 
 
 if __name__ == "__main__":
-    (ROOT / "assets/icon.svg").write_text(svg(), encoding="utf-8")
+    (ROOT / "assets/icon-window/icon.svg").write_text(svg(), encoding="utf-8")
     for px in (180, 192, 512):
-        png(px).save(ROOT / f"assets/icon-{px}.png", optimize=True)
+        png(px).save(ROOT / f"assets/icon-window/icon-{px}.png", optimize=True)
     # 自檢：飛機與舷窗都在 maskable 安全區（中心 80% 圓）內
     far = max(math.dist((96, 96), p) for p in delta() + [(PORT[0], 96), (96, PORT[1])])
     assert far < U * .4, far
