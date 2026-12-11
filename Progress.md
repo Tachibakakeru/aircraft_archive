@@ -1448,4 +1448,4 @@
 ### 2026-12-11 16:40 使用者回覆「PUSH」：圖示換回、第五輪、天氣與 VS／航程圈修正推上 main
 
 - 推送內容：13:40、15:08、16:05、16:31 四筆紀錄的改動（圓框圖示與舷窗備份、H1 搜尋起飛、H4 工具卡、F6 VS 進場、F7 航程圈、D2 等角航線、Q1 畫面外暫停重畫、Q2 本機天氣轉接）。Service Worker `hangar-v103`。
-- 只提交本工作的檔案。同一資料夾另一個工作的 3D 模型、`.blend`／`.glb`、`js/viewer.js`、`tools/add_ground_access.py`、`tools/check_ground_access.py` 不在這次 commit；`viewer.html` 只提交圖示與 `motion.css` 版本，`viewer.js?v=268` 留給那邊一起提交。
+- 已推送 `main`（`7b21cf9..2b043b6`），Cloudflare Pages 自動部署。只提交本工作的檔案。同一資料夾另一個工作的 3D 模型、`.blend`／`.glb`、`js/viewer.js`、`tools/add_ground_access.py`、`tools/check_ground_access.py` 不在這次 commit；`viewer.html` 只提交圖示與 `motion.css` 版本，`viewer.js?v=268` 留給那邊一起提交。
