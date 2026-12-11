@@ -54,6 +54,66 @@
     document.addEventListener("langchange", () => { label(bar); clk.title = t("sky.tz.change"); });
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);
-  else build();
+  /* ── 工具列整合（2026-12）：機隊、機場、航空公司頁的「篩選」「工具」按鈕各展開一個抽屜（.tb-drawer），一次只開一個；
+     再按一次、Esc 或點工具列外面就收起。收起時抽屜設為 inert，Tab 不會跑進看不見的控制項。
+     篩選按鈕上的數字＝篩選抽屜裡目前生效的設定數（data-tb-count 的隱藏欄位也算、data-tb-skip 不算，例如機場國家篩選）；各頁程式改了值（例如從網址還原）後呼叫 SkyToolbar.sync()。
+     動畫與版面在 css/style.css 的「工具列整合」。 ── */
+  function toolbar(){
+    const bar = document.querySelector(".fleet-toolbar.tb");
+    if (!bar) return;
+    const toggles = [...bar.querySelectorAll(".tb-toggle")];
+    const drawerOf = b => document.getElementById(b.getAttribute("aria-controls"));
+    const isOpen = b => b.getAttribute("aria-expanded") === "true";
+    const set = (b, open) => {
+      const d = drawerOf(b);
+      b.setAttribute("aria-expanded", String(open));
+      d.classList.toggle("open", open);
+      d.inert = !open;
+      clearTimeout(d.settleTimer);
+      d.classList.remove("settled");     // 展開動畫結束後才讓內容可以超出抽屜（例如國家建議清單）
+      if (open) d.settleTimer = setTimeout(() => d.classList.add("settled"), 380);
+    };
+    toggles.forEach(b => {
+      const d = drawerOf(b);
+      d.inert = true;
+      d.querySelectorAll(".tb-panel > *").forEach((el, i) => el.style.setProperty("--i", i));
+      b.addEventListener("click", () => {
+        const open = !isOpen(b);
+        toggles.forEach(o => { if (o !== b && isOpen(o)) set(o, false); });
+        set(b, open);
+      });
+    });
+    // 工具抽屜裡按了開視窗的按鈕（比較、新增）就收起抽屜；連結會換頁，不用處理
+    bar.addEventListener("click", e => {
+      if (e.target.closest("button.tb-strip")) toggles.forEach(b => { if (isOpen(b)) set(b, false); });
+    });
+    document.addEventListener("keydown", e => {
+      const b = e.key === "Escape" && toggles.find(isOpen);
+      if (!b || !bar.contains(document.activeElement)) return;
+      set(b, false);
+      b.focus();
+    });
+    document.addEventListener("pointerdown", e => {
+      if (!bar.contains(e.target)) toggles.forEach(b => { if (isOpen(b)) set(b, false); });
+    });
+    const badge = bar.querySelector(".tb-badge"), filt = badge && drawerOf(badge.closest(".tb-toggle"));
+    const sync = () => {
+      if (!filt) return;
+      const n = [...filt.querySelectorAll("select, input")].filter(el => (el.type !== "hidden" || el.hasAttribute("data-tb-count")) && !el.hasAttribute("data-tb-skip") && !el.closest("[hidden]") &&
+        (el.tagName === "SELECT" ? el.selectedIndex > 0 : el.type === "checkbox" ? el.checked : el.value.trim() !== "")).length;
+      if (badge.textContent === String(n || "")) return;
+      badge.textContent = n || "";
+      badge.hidden = !n;
+      if (n && !document.documentElement.classList.contains("mo-rm"))
+        badge.animate([{ rotate: "x 90deg", opacity: .2 }, { rotate: "x 0deg", opacity: 1 }], { duration: 320, easing: "cubic-bezier(.3,.7,.3,1.3)" });
+    };
+    bar.addEventListener("input", sync);
+    bar.addEventListener("change", sync);
+    window.SkyToolbar = { sync };
+    sync();
+  }
+
+  function init(){ build(); toolbar(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
 })();

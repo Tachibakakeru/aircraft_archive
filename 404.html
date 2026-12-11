@@ -50,6 +50,34 @@
   .nf-row .nf-gate,.nf-row.hdr{display:none}
 }
 @media (prefers-reduced-motion:reduce){ .nf-stat.cancel::before{animation:none} }
+/* 2026-12 等待航線：飛機在雲裡繞跑道形的等待航線（標準右轉）盤旋，等待點就是 404。
+   SVG 固定 240×130，飛機用同一條路徑的 offset-path 繞行，雲層前後各一層讓飛機像穿過雲。 */
+.nf-hold{position:relative;width:240px;height:158px;margin:14px auto 0;color:var(--sky-ink,#eef6ff)}
+.nf-hold svg{position:absolute;left:0;top:0;overflow:visible}
+.nf-hold-track{fill:none;stroke:currentColor;stroke-opacity:.42;stroke-width:1.4;stroke-dasharray:5 5;animation:nf-dash 1.6s linear infinite}
+@keyframes nf-dash{to{stroke-dashoffset:-10}}
+.nf-hold-fix{fill:none;stroke:#ffb547;stroke-width:1.6;stroke-linejoin:round}
+.nf-hold-fixlbl{font:600 10px/1 var(--mono);fill:#ffb547;letter-spacing:.1em;text-anchor:middle}
+.nf-cloud{fill:currentColor;animation:nf-drift 11s ease-in-out infinite alternate}
+.nf-back .nf-cloud{fill-opacity:.1}
+.nf-front .nf-cloud{fill-opacity:.2;animation-duration:8s;animation-direction:alternate-reverse}
+@keyframes nf-drift{from{translate:-12px 0}to{translate:12px 0}}
+.nf-hold-plane{position:absolute;left:0;top:0;width:18px;height:18px;color:#fff;
+  offset-path:path("M70 36H170A30 30 0 0 1 170 96H70A30 30 0 0 1 70 36Z");offset-rotate:auto;
+  animation:nf-hold 10s linear infinite;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
+.nf-hold-plane svg{position:static;display:block;width:100%;height:100%;fill:currentColor;transform:rotate(90deg)}
+@keyframes nf-hold{from{offset-distance:0%}to{offset-distance:100%}}
+.nf-hold-tag{position:absolute;left:0;right:0;top:128px;text-align:center;font-family:var(--mono);line-height:1.3}
+.nf-hold-tag b{display:block;font-size:13px;letter-spacing:.3em;color:#ffb547}
+.nf-hold-tag span{font-size:10.5px;letter-spacing:.12em;opacity:.72}
+@media (min-width:760px){
+  .nf-wrap .fleet-head > h1,.nf-wrap .fleet-head > p{max-width:calc(100% - 270px)}
+  .nf-hold{position:absolute;right:0;top:20px;margin:0}
+}
+@media (prefers-reduced-motion:reduce){
+  html:not(.mo-force) .nf-hold-plane{animation:none;offset-distance:24%}
+  html:not(.mo-force) .nf-cloud,html:not(.mo-force) .nf-hold-track{animation:none}
+}
 </style>
 </head>
 <body>
@@ -58,6 +86,22 @@
     <a class="eyebrow home-link" href="index.html">SKY ARCHIVE / 天空檔案 · ERROR 404</a>
     <h1 data-i18n="nf.title">這個航班找不到了</h1>
     <p data-i18n="nf.sub">你要找的頁面不存在，可能已經取消、改了班次，或網址打錯了。可以從下面的登機門改搭其他航班。</p>
+    <div class="nf-hold" aria-hidden="true">
+      <svg viewBox="0 0 240 130" width="240" height="130">
+        <g class="nf-back">
+          <g class="nf-cloud"><ellipse cx="44" cy="62" rx="30" ry="11"/><ellipse cx="34" cy="55" rx="14" ry="10"/><ellipse cx="52" cy="52" rx="16" ry="12"/></g>
+          <g class="nf-cloud" style="animation-delay:-4s"><ellipse cx="196" cy="34" rx="34" ry="10"/><ellipse cx="186" cy="27" rx="15" ry="10"/><ellipse cx="206" cy="25" rx="13" ry="9"/></g>
+        </g>
+        <path class="nf-hold-track" d="M70 36H170A30 30 0 0 1 170 96H70A30 30 0 0 1 70 36Z"/>
+        <path class="nf-hold-fix" d="M70 89l6 10h-12z"/>
+        <text class="nf-hold-fixlbl" x="70" y="114">404</text>
+      </svg>
+      <span class="nf-hold-plane"><svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span>
+      <svg viewBox="0 0 240 130" width="240" height="130" class="nf-front">
+        <g class="nf-cloud"><ellipse cx="166" cy="98" rx="28" ry="9"/><ellipse cx="156" cy="91" rx="13" ry="9"/><ellipse cx="174" cy="90" rx="14" ry="10"/></g>
+      </svg>
+      <div class="nf-hold-tag"><b>HOLDING</b><span>FIX 404 · EFC ----Z</span></div>
+    </div>
   </div>
 
   <div class="nf-board">
@@ -81,6 +125,8 @@
 
 <script>
 (function(){
+  // 本頁沒有載入 js/motion.js：自己讀 ?motion=full 的預覽設定，讓等待航線在「減少動態效果」的裝置上也能預覽
+  try { if (localStorage.getItem("hangar_motion") === "full") document.documentElement.classList.add("mo-force"); } catch (e) {}
   const t = k => I18N.t(k);
   const GATES = [
     ["SKY", "index.html", "home.pass.from", "nf.dest.home", "A0"],

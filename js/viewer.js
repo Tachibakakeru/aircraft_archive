@@ -1082,6 +1082,71 @@ function init(DATA, MODEL){
   canvas.addEventListener("pointerdown", stopTour);
   document.getElementById("chips").addEventListener("click", stopTour);
 
+  /* ── 繞機檢查（2026-12 V2）：鏡頭降到低角度，像機師起飛前的繞機檢查，從機鼻沿左側、機尾、右側繞一圈回到機鼻，
+     每一站停一下並在畫面上標出位置（樣式在 css/motion.css .mo-walk-tag）。拖曳、滾輪、點部位或按其他控制鈕時停止；
+     「減少動態效果」（js/motion.js 在 <html> 加 mo-rm）時不繞行，直接切到各站。模型機鼻為 +X、左翼為 -Z。 ── */
+  const btnWalk = document.getElementById("btn-walk");
+  const walkTag = document.createElement("div");
+  walkTag.className = "mo-walk-tag";
+  walkTag.hidden = true;
+  walkTag.innerHTML = `<span class="mo-walk-txt" aria-live="polite"></span><button type="button" class="mo-walk-x">×</button>`;
+  document.body.appendChild(walkTag);
+  const walkTxt = walkTag.querySelector(".mo-walk-txt"), walkX = walkTag.querySelector(".mo-walk-x");
+  const WALK_STOPS = ["nose", "left", "tail", "right"], WALK_MOVE = 1700, WALK_DWELL = 1300;
+  let walk = null;
+  function stopWalk(){
+    if (!walk) return;
+    walk = null;
+    walkTag.hidden = true;
+    btnWalk.setAttribute("aria-pressed", "false");
+    btnWalk.textContent = I18N.t("viewer.walk");
+  }
+  function startWalk(){
+    stopTour(); stopTakeoff();
+    autoRotate = false; btnRotate.setAttribute("aria-pressed", "false");
+    panOffset.set(0, 0, 0);
+    let nose = -airplane.rotation.y;                                       // 機鼻（模型 +X）目前在世界座標的方位角
+    nose += Math.round((theta - nose) / (2 * Math.PI)) * 2 * Math.PI;      // 從目前位置走最近的路到機鼻
+    walk = { t0: performance.now(), from: { theta, phi, radius }, nose, phi: 1.36, r: Math.min(radiusMax, Math.max(radius, 12)),
+      still: document.documentElement.classList.contains("mo-rm"), stop: -1 };
+    btnWalk.setAttribute("aria-pressed", "true");
+    btnWalk.textContent = I18N.t("viewer.walk.stop");
+    // 收起擋住模型的面板（檢視工具、部位解說、可動部位）；繞機中要停止，可按標籤上的 × 或直接拖曳模型
+    const panel = btnWalk.closest("details");
+    document.querySelectorAll(".viewer-dock-panel[open], .model-controls[open]").forEach(d => { d.open = false; });
+    if (panel && document.activeElement === btnWalk) panel.querySelector("summary")?.focus();
+    walkX.setAttribute("aria-label", I18N.t("viewer.walk.stop"));
+    walkX.title = I18N.t("viewer.walk.stop");
+    walkTag.hidden = false;
+  }
+  // 第 j 站（0–4，第 4 站回到機鼻）：先花 WALK_MOVE 移過去，再停 WALK_DWELL。標籤顯示要去（或已到）的那一站，移動中變暗
+  function stepWalk(now){
+    const w = walk, per = WALK_MOVE + WALK_DWELL, t = now - w.t0;
+    if (t >= 4 * per + WALK_MOVE){ theta = w.nose - 2 * Math.PI; phi = w.phi; radius = w.r; stopWalk(); return; }
+    const j = Math.floor(t / per), local = t - j * per, to = w.nose - j * Math.PI / 2;
+    const from = j ? { theta: to + Math.PI / 2, phi: w.phi, radius: w.r } : w.from;
+    const p = w.still ? 1 : Math.min(1, local / WALK_MOVE), e = p * p * (3 - 2 * p);
+    theta = from.theta + (to - from.theta) * e;
+    phi = from.phi + (w.phi - from.phi) * e;
+    radius = from.radius + (w.r - from.radius) * e;
+    walkTag.classList.toggle("moving", p < 1 || j > 3);
+    const at = Math.min(j, 3);
+    if (at === w.stop) return;
+    w.stop = at;
+    walkTxt.innerHTML = `<b>WALKAROUND ${at + 1}/4</b>${I18N.t("viewer.walk." + WALK_STOPS[at])}`;
+    if (!w.still) walkTxt.animate([{ opacity: 0, translate: "0 6px" }, { opacity: 1, translate: "0 0" }], { duration: 260, easing: "ease-out" });
+  }
+  btnWalk.addEventListener("click", () => (walk ? stopWalk() : startWalk()));
+  walkX.addEventListener("click", stopWalk);
+  canvas.addEventListener("pointerdown", stopWalk);
+  canvas.addEventListener("wheel", stopWalk, { passive: true });
+  // 只有會搶鏡頭的控制鈕才停止繞機；收合或打開面板、引擎、截圖、標註點、可動部位、點部位都不影響
+  const WALK_STOPPERS = ["btn-rotate", "btn-reset", "btn-pan", "btn-tour", "btn-takeoff"];
+  document.querySelector(".controls").addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (b && WALK_STOPPERS.includes(b.id)) stopWalk();
+  });
+
   /* ── 截圖匯出 ── */
   document.getElementById("btn-shot").addEventListener("click", () => {
     renderer.render(scene, camera);
@@ -1599,6 +1664,7 @@ function init(DATA, MODEL){
       poseChanged = true;
     }
     if (poseChanged) applyDeploy();
+    if (walk) stepWalk(now);
     applyCamera();
     updateCallout();
     updateHotspots();

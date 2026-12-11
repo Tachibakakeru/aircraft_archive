@@ -190,6 +190,7 @@ const AptWeather = (() => {
       ${d.taf ? `<details class="wx-taf"><summary>${esc(t("taf"))}</summary><code>${esc(d.taf)}</code></details>` : ""}
       <p class="wx-src">${esc(t("src"))}</p>
     </div>`;
+    return { wind: r.wind, best };    // 2026-12：給機場頁把風向與較適合的跑道畫到跑道羅盤上（js/airports.js markWind）
   }
 
   return { render, parse, fltCat, bestRunway };

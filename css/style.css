@@ -902,3 +902,58 @@ select.ed-entry{padding-right:30px}
 @media (max-width:640px) and (pointer:coarse){#btn-scene{min-height:44px}}
 body.viewer[data-vscene] .v-header h1,body.viewer[data-vscene] .v-header .sub,body.viewer[data-vscene] .v-header .back,body.viewer[data-vscene] .hint,body.viewer[data-vscene] #credit{color:#fff;text-shadow:0 1px 4px #17253a}
 body.viewer[data-vscene] .v-header .sub,body.viewer[data-vscene] .hint,body.viewer[data-vscene] #credit{opacity:.85}
+/* ══ 工具列整合（2026-12）：機隊、機場、航空公司三頁的工具列收成一列——搜尋、檢視切換、「篩選」「工具」兩個抽屜。
+   抽屜在工具列卡片裡往下展開（js/sitebar.js 的 toolbar() 控制開合與篩選數字）：
+   篩選抽屜的項目像座艙頂板的開關依序翻下來；工具抽屜是航管的飛行進程條（flight strip），一條條插進條架。
+   檢視切換鈕右側的小燈像駕駛艙警示燈，打開時閃一下後亮綠燈。減少動態效果時只保留開合，不播項目動畫。 ══ */
+[data-ico="sliders"]{--ico:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 stroke=%22black%22 stroke-width=%222%22 stroke-linecap=%22round%22 fill=%22none%22%3E%3Cpath d=%22M4 7h9M17 7h3M4 17h3M11 17h9%22/%3E%3Ccircle cx=%2215%22 cy=%227%22 r=%222%22/%3E%3Ccircle cx=%229%22 cy=%2217%22 r=%222%22/%3E%3C/svg%3E")}
+.fleet-toolbar.tb{display:block;padding:10px}
+.tb-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tb-row > #fleet-search,.tb-row > .search-input{flex:1 1 240px;max-width:none;min-width:0}
+.tb-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}   /* 按鈕一組換行，不會只剩一顆掉到下一行 */
+.tb-chip,.tb-toggle{gap:2px}
+.tb-chip::after{content:"";flex:none;width:7px;height:7px;margin-left:8px;border-radius:50%;background:currentColor;opacity:.25;transition:opacity .2s,background-color .2s,box-shadow .2s}
+.tb-chip[aria-pressed="true"]{background:var(--amber);color:var(--on-amber);border-color:var(--amber);font-weight:700}
+.tb-chip[aria-pressed="true"]::after{opacity:1;background:#3dff8f;box-shadow:0 0 0 1.5px rgba(4,21,43,.55),0 0 8px #3dff8f;animation:tb-led .55s linear}
+@keyframes tb-led{0%,18%{opacity:.25}22%,40%{opacity:1}44%,58%{opacity:.3}62%,100%{opacity:1}}
+.tb-toggle::after{content:"";flex:none;width:6px;height:6px;margin-left:9px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;
+  rotate:45deg;translate:0 -2px;transition:rotate .3s cubic-bezier(.3,.7,.3,1.3),translate .3s}
+.tb-toggle[aria-expanded="true"]{border-color:var(--amber);background:var(--amber-soft)}
+.tb-toggle[aria-expanded="true"]::after{rotate:225deg;translate:0 2px}
+.tb-badge{min-width:19px;height:19px;margin-left:7px;padding:0 5px;border-radius:10px;background:var(--amber);color:var(--on-amber);
+  font:700 11px/19px var(--mono);letter-spacing:0;text-align:center;transform-origin:50% 50%}
+.tb-badge[hidden]{display:none}
+.tb-drawer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .36s cubic-bezier(.22,.61,.36,1)}
+.tb-drawer.open{grid-template-rows:1fr}
+.tb-drawer-in{min-height:0;overflow:hidden}
+.tb-drawer.settled .tb-drawer-in{overflow:visible}
+.tb-panel{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--stroke);perspective:700px}
+.tb-filter.open .tb-panel > *{animation:tb-switch .42s cubic-bezier(.3,.7,.3,1.15) both;animation-delay:calc(var(--i, 0) * 45ms + 60ms)}
+@keyframes tb-switch{from{opacity:0;rotate:x -80deg;translate:0 -8px}}
+/* 工具抽屜：飛行進程條 */
+.tb-strips .tb-panel{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.tb-strip{position:relative;display:flex;align-items:center;gap:12px;min-block-size:44px;padding:9px 14px 9px 18px;border-radius:7px;overflow:hidden;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--strip,#3d95ff) 12%,transparent),transparent 62%),var(--bg-1);
+  border:1px solid var(--stroke);color:var(--text);font:500 13.5px/1.25 var(--sans);text-align:left;text-decoration:none;cursor:pointer;
+  transition:border-color .15s,translate .2s cubic-bezier(.3,.7,.3,1.2)}
+.tb-strip::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--strip,#3d95ff)}
+.tb-strip::after{content:"";position:absolute;right:12px;top:50%;width:6px;height:6px;margin-top:-3px;border-top:1.6px solid var(--muted);border-right:1.6px solid var(--muted);rotate:45deg}
+.tb-strip > b{min-width:3.6em;font:700 11px/1 var(--mono);letter-spacing:.14em;color:var(--strip,#3d95ff)}
+.tb-strip > span{flex:1;min-width:0;padding-right:14px}
+@media (hover:hover){.tb-strip:hover{border-color:var(--strip,#3d95ff);translate:4px 0}}
+.tb-strip:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.tb-drawer.open .tb-strip{animation:tb-strip .5s cubic-bezier(.2,.8,.3,1.2) both;animation-delay:calc(var(--i, 0) * 60ms + 40ms)}
+.tb-drawer.open .tb-strip::before{animation:tb-band .35s ease-out both;animation-delay:calc(var(--i, 0) * 60ms + 260ms)}
+@keyframes tb-strip{from{opacity:0;translate:34px 0}}
+@keyframes tb-band{from{scale:1 0}}
+@media (max-width:640px){
+  .tb-row > #fleet-search,.tb-row > .search-input{flex-basis:100%}
+  .tb-row .ed-entry{padding:8px 13px}
+  .tb-strips .tb-panel{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+  .tb-strip{gap:8px;padding:9px 10px 9px 15px}
+  .tb-strip > b{min-width:0}
+  .tb-strip > span{padding-right:0;white-space:nowrap}
+  .tb-strip::after{display:none}
+}
+html.mo-rm .tb-drawer,html.mo-rm .tb-toggle::after{transition:none}
+html.mo-rm .tb-drawer.open .tb-panel > *,html.mo-rm .tb-drawer.open .tb-strip,html.mo-rm .tb-drawer.open .tb-strip::before,html.mo-rm .tb-chip::after{animation:none}

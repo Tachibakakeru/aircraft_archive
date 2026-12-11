@@ -650,6 +650,7 @@ function applyAll(){
   });
 
   render(list);
+  if (window.SkyToolbar) SkyToolbar.sync();   // 2026-12：工具列「篩選」按鈕上的生效數字
 }
 
 /* 機尾塗裝牆（2026-11）：同一份篩選結果改用「垂直尾翼」卡片排成牆；滑過或聚焦時尾翼翻面，
@@ -838,8 +839,11 @@ function openAirline(id){
     row.append(dt, dd); info.appendChild(row);
   });
 
-  $("al-p-fleet").innerHTML = (a.fleet || []).map(f => `
+  // 2026-12：每列底下的比例長條（以機隊最多的機型為滿格），打開詳情時依序長出（css/airlines.css .al-fleet-bar）
+  const fleetMax = Math.max(1, ...(a.fleet || []).map(f => f.count || 0));
+  $("al-p-fleet").innerHTML = (a.fleet || []).map((f, i) => `
     <div class="al-fleet-row">
+      <i class="al-fleet-bar" style="--w:${((f.count || 0) / fleetMax).toFixed(3)};--i:${i}" aria-hidden="true"></i>
       <span class="al-fleet-type">${f.type}</span>
       <span class="al-fleet-count">×${f.count.toLocaleString()}</span>
       ${f.fleetId ? `<a class="al-fleet-3d" href="viewer.html?model=${encodeURIComponent(f.fleetId)}" data-ico="cube">3D</a>` : ""}

@@ -293,3 +293,46 @@ html.mo-shade-up::view-transition-old(root){z-index:2;animation:mo-shade-up .62s
   html:not(.mo-force) .mo-radar-host::before{animation:none!important}
   html:not(.mo-force) .mo-alt-fl{transition:none!important}
 }
+
+/* ── F1 機型卡抬頭離地：滑鼠移上時，縮圖裡的飛機以主輪為軸抬頭，接著離地，地面陰影留在原處。
+   縮圖都是機頭朝右的側視圖（640×360，主輪約在寬 50%、高 71%）。觸控裝置與減少動態時不套用。 ── */
+@media (hover:hover){
+  html:not(.mo-rm) .craft-card .thumb img{transform-origin:50% 69%;transition:rotate .35s cubic-bezier(.4,0,.2,1) .12s,translate .35s cubic-bezier(.4,0,.2,1)}
+  html:not(.mo-rm) .craft-card:hover .thumb img{rotate:-4deg;translate:0 -7px;
+    transition:rotate .45s cubic-bezier(.3,.6,.3,1),translate .6s cubic-bezier(.3,.6,.3,1) .22s}
+  html:not(.mo-rm) .craft-card .thumb::after{content:"";position:absolute;left:24%;right:24%;top:69%;height:8px;border-radius:50%;pointer-events:none;
+    background:radial-gradient(closest-side,rgba(0,0,0,.4),transparent);opacity:0;scale:1 1;transition:opacity .3s,scale .5s}
+  html:not(.mo-rm) .craft-card:hover .thumb::after{opacity:.75;scale:.82 1;transition:opacity .4s .18s,scale .6s .22s}
+}
+
+/* ── P4 跑道羅盤的風向與較適合跑道（js/airports.js markWind，天氣資料回來後才畫）──
+   藍色箭頭從風吹來的方向指向羅盤中心、風越大越長，陣風時再擺幾下；逆風最大的那一端：有燈光的進近燈全亮並依序閃 4 次，
+   沒有燈光的在跑道頭外畫綠色落地方向箭頭；該跑道卡加綠色外框。 */
+.rw-wind{color:#7cc8ff;animation:rw-wind-in .7s cubic-bezier(.2,.7,.2,1) both}
+.rw-wind line{stroke:currentColor;stroke-linecap:round}
+.rw-wind path{fill:currentColor}
+.rw-wind.gust{animation:rw-wind-in .7s cubic-bezier(.2,.7,.2,1) both,rw-gust 1.5s ease-in-out .7s 3}
+@keyframes rw-wind-in{from{translate:var(--dx) var(--dy);opacity:0}}
+@keyframes rw-gust{50%{translate:calc(var(--dx) * -.3) calc(var(--dy) * -.3)}}
+.rw-als .rw-end.rw-fav{--lt-on:1}
+.rw-als .rw-end.rw-fav circle{filter:drop-shadow(0 0 1.2px currentColor)}
+.rw-end.rw-fav .lt-sfl{animation:mo-rabbit .9s linear 4;animation-delay:calc(var(--i) * .11s)}
+.rw-land{fill:none;stroke:#35e07a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;animation:rw-land 1.1s ease-in-out 3}
+@keyframes rw-land{50%{translate:var(--lx) var(--ly)}}
+.rw-card.rw-fav-card{border-color:rgba(53,224,122,.75);box-shadow:inset 0 0 0 1px rgba(53,224,122,.18)}
+html.mo-rm .rw-wind,html.mo-rm .rw-land{animation:none}
+
+/* ── V2 3D 檢視器繞機檢查的位置標籤（js/viewer.js stepWalk）── */
+.mo-walk-tag{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom, 0px));translate:-50% 0;z-index:30;pointer-events:none;
+  display:flex;align-items:center;gap:10px;white-space:nowrap;font:600 13px/1 var(--mo-mono);color:#eef6ff;
+  background:rgba(4,16,38,.8);border:1px solid rgba(150,195,255,.3);border-radius:999px;padding:5px 5px 5px 16px;
+  box-shadow:0 10px 24px -12px rgba(0,0,0,.7);backdrop-filter:blur(6px)}
+.mo-walk-tag[hidden]{display:none}
+.mo-walk-txt{display:flex;align-items:center;gap:10px;transition:opacity .3s}
+.mo-walk-tag.moving .mo-walk-txt{opacity:.55}
+.mo-walk-tag b{font-size:10.5px;letter-spacing:.16em;color:#ffc93d}
+.mo-walk-x{pointer-events:auto;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid rgba(150,195,255,.3);
+  background:rgba(255,255,255,.06);color:#eef6ff;font:400 18px/1 var(--mo-mono);cursor:pointer}
+.mo-walk-x:focus-visible{outline:2px solid #ffc93d;outline-offset:2px}
+@media (hover:hover){.mo-walk-x:hover{background:rgba(255,255,255,.16)}}
+@media (pointer:coarse){.mo-walk-x{width:40px;height:40px}}

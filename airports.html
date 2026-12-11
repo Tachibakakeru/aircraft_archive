@@ -10,19 +10,19 @@
 <meta name="theme-color" content="#1565d8">
 <link rel="preconnect" href="https://server.arcgisonline.com" crossorigin>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-<link rel="stylesheet" href="css/style.css?v=253">
+<link rel="stylesheet" href="css/style.css?v=255">
 <link rel="stylesheet" href="css/compare.css?v=201">
 <link rel="stylesheet" href="css/airports.css?v=210">
 <link rel="stylesheet" href="css/sky.css?v=9">
 <link rel="stylesheet" href="css/transition.css?v=9">
-<link rel="stylesheet" href="css/motion.css?v=13">
+<link rel="stylesheet" href="css/motion.css?v=15">
 <script src="js/theme.js?v=137"></script>
-<script src="js/i18n.js?v=232"></script>
+<script src="js/i18n.js?v=248"></script>
 <script src="js/skytime.js?v=6"></script>
 <script src="js/transition.js?v=6"></script>
-<script src="js/sitebar.js?v=252" defer></script>
+<script src="js/sitebar.js?v=254" defer></script>
 <script src="js/extras.js?v=6" defer></script>
-<script src="js/motion.js?v=10" defer></script>
+<script src="js/motion.js?v=11" defer></script>
 </head>
 <body>
 
@@ -33,21 +33,36 @@
     <div class="sub" data-i18n="airports.lede">AIRPORT INDEX — 搜尋全球機場，查看跑道明細與 ICAO／IATA 代號</div>
   </div>
 
-  <div class="fleet-toolbar">
-    <input type="search" id="apt-search" class="search-input" data-i18n-ph="airports.search" placeholder="搜尋機場名稱 / 城市 / 代號…">
-    <div class="apt-cmp-picker apt-country-picker" id="apt-country-picker">
-      <input type="hidden" id="apt-country" value="">
-      <input type="text" class="apt-cmp-search" id="apt-country-input" data-i18n-ph="airports.filter.allCountries" placeholder="所有國家" autocomplete="off">
-      <div class="apt-cmp-suggest" id="apt-country-suggest" hidden></div>
+  <!-- 2026-12 工具列整合：搜尋＋檢視切換＋「篩選」「工具」抽屜（css/style.css「工具列整合」、js/sitebar.js toolbar()） -->
+  <div class="fleet-toolbar tb">
+    <div class="tb-row">
+      <input type="search" id="apt-search" class="search-input" data-i18n-ph="airports.search" placeholder="搜尋機場名稱 / 城市 / 代號…">
+      <div class="tb-actions">
+        <button class="ed-entry tb-chip" id="apt-view-toggle" type="button" aria-pressed="false" data-ico="globe" data-i18n="airports.view.globe">地圖</button>
+        <button class="ed-entry tb-toggle" type="button" aria-expanded="false" aria-controls="apt-tb-filter"><span data-ico="sliders" data-i18n="tb.filter">篩選</span><b class="tb-badge" hidden></b></button>
+        <button class="ed-entry tb-toggle" type="button" aria-expanded="false" aria-controls="apt-tb-tools"><span data-ico="grid" data-i18n="tb.tools">工具</span></button>
+      </div>
+      <button class="ed-entry" id="btn-lang" title="Language">繁中</button>
+      <button class="ed-entry" id="btn-theme" data-i18n-title="viewer.theme" title="切換主題" aria-label="切換主題" data-ico="sun"></button>
     </div>
-    <select class="ed-entry" id="apt-type"></select>
-    <label class="ed-entry apt-fav-toggle"><input type="checkbox" id="apt-fav-only"><span data-ico="star" data-i18n="airports.favonly">只看收藏</span></label>
-    <button class="ed-entry" id="apt-view-toggle" data-ico="globe" data-i18n="airports.view.globe">地圖</button>
-    <button class="ed-entry" id="apt-cmp-open" data-ico="compare" data-i18n="fleet.compare">比較</button>
-    <button class="ed-entry" id="apt-add-new">＋ 新增</button>
-    <a class="ed-entry" href="distance.html" data-ico="route" data-i18n="nav.distance">距離計算</a>
-    <button class="ed-entry" id="btn-lang" title="Language">繁中</button>
-    <button class="ed-entry" id="btn-theme" data-i18n-title="viewer.theme" title="切換主題" aria-label="切換主題" data-ico="sun"></button>
+    <div class="tb-drawer tb-filter" id="apt-tb-filter">
+      <div class="tb-drawer-in"><div class="tb-panel">
+        <div class="apt-cmp-picker apt-country-picker" id="apt-country-picker">
+          <input type="hidden" id="apt-country" value="" data-tb-count>
+          <input type="text" class="apt-cmp-search" id="apt-country-input" data-tb-skip data-i18n-ph="airports.filter.allCountries" placeholder="所有國家" autocomplete="off">
+          <div class="apt-cmp-suggest" id="apt-country-suggest" hidden></div>
+        </div>
+        <select class="ed-entry" id="apt-type"></select>
+        <label class="ed-entry apt-fav-toggle"><input type="checkbox" id="apt-fav-only"><span data-ico="star" data-i18n="airports.favonly">只看收藏</span></label>
+      </div></div>
+    </div>
+    <div class="tb-drawer tb-strips" id="apt-tb-tools">
+      <div class="tb-drawer-in"><div class="tb-panel">
+        <button class="tb-strip" id="apt-cmp-open" type="button" style="--strip:#3d95ff"><b>CMP</b><span data-ico="compare" data-i18n="fleet.compare">比較</span></button>
+        <a class="tb-strip" href="distance.html" style="--strip:#ffb547"><b>DIST</b><span data-ico="route" data-i18n="nav.distance">距離計算</span></a>
+        <button class="tb-strip" id="apt-add-new" type="button" style="--strip:#3fcf9a"><b>NEW</b><span>＋ 新增</span></button>
+      </div></div>
+    </div>
   </div>
 
   <div class="apt-globe-wrap" id="apt-globe-wrap" hidden>
@@ -238,10 +253,10 @@
 
 <script src="js/auth.js?v=202"></script>
 <script src="js/storage.js?v=134"></script>
-<script src="js/globe.js?v=201"></script>
+<script src="js/globe.js?v=202"></script>
 <script src="js/runway.js?v=3"></script>
-<script src="js/metar.js?v=2"></script>
-<script src="js/airports.js?v=209"></script>
+<script src="js/metar.js?v=3"></script>
+<script src="js/airports.js?v=211"></script>
 <script src="js/ui.js?v=232"></script>
 </body>
 </html>

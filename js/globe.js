@@ -18,6 +18,7 @@ const AptGlobe = (() => {
   let markers = [];        // { mesh, id, lat, lon, code, fav }
   let markerGroup;
   let routeGroup;          // 航線弧線（供航空公司頁「航線地圖」使用）
+  let routeAnim = [];      // 2026-12 L2：正在畫出來的弧線 { line, plane, pts, t0, dur }
   let onPick = null;       // (id) => void
   let onRotateChange = null;   // (isAutoRotating) => void
 
@@ -474,6 +475,7 @@ const AptGlobe = (() => {
     // 牽引線另一端、真正該醒目的大頭針還大，主從順序整個顛倒。
     markers.forEach(m => m.mesh.scale.setScalar((labelPositions.has(m.id) ? 0.05 : s) * SPRITE_BASE));
     if (++labelFrame % 3 === 0) updateLabels();
+    if (routeAnim.length) stepRoutes(performance.now());
     renderer.render(scene, camera);
   }
 
@@ -528,27 +530,73 @@ const AptGlobe = (() => {
   }
 
   function clearRoutes(){
+    routeAnim = [];
     if (!routeGroup) return;
-    routeGroup.children.slice().forEach(line => {
-      routeGroup.remove(line);
-      line.geometry.dispose();
-      line.material.dispose();
+    routeGroup.children.slice().forEach(obj => {
+      routeGroup.remove(obj);
+      if (!obj.isSprite) obj.geometry.dispose();   // Sprite 的幾何是 Three.js 共用的，不釋放
+      obj.material.dispose();
     });
   }
 
+  // 白色、機頭朝上的小飛機貼圖（SpriteMaterial.color 再染成航線顏色）
+  let routePlaneTex = null;
+  function routePlaneTexture(){
+    if (routePlaneTex) return routePlaneTex;
+    const c = document.createElement("canvas");
+    c.width = c.height = 64;
+    const ctx = c.getContext("2d");
+    ctx.scale(64 / 24, 64 / 24);
+    ctx.fillStyle = "#fff";
+    ctx.fill(new Path2D(PLANE_PATH));
+    routePlaneTex = new THREE.CanvasTexture(c);
+    routePlaneTex.encoding = THREE.sRGBEncoding;
+    return routePlaneTex;
+  }
+
   // arcs: [{ fromLat, fromLon, toLat, toLon, color }]
+  // 2026-12 L2：弧線從起點一條條畫出去（每條間隔 140 ms），前端有一架小飛機沿線飛、到終點淡出；
+  // 頁面是「減少動態效果」（js/motion.js 在 <html> 加 mo-rm）時直接畫完。
   function setRoutes(arcs){
     clearRoutes();
     if (!routeGroup) return;
-    arcs.forEach(a => {
+    const still = document.documentElement.classList.contains("mo-rm"), t0 = performance.now();
+    arcs.forEach((a, i) => {
       if (a.fromLat == null || a.toLat == null) return;
       const pts = greatCircleArcPoints(a.fromLat, a.fromLon, a.toLat, a.toLon, 48);
       const geo = new THREE.BufferGeometry().setFromPoints(pts);
-      const mat = new THREE.LineBasicMaterial({
-        color: new THREE.Color(a.color || themeColor("--amber", "#ffb547")),
-        transparent: true, opacity: 0.85,
-      });
-      routeGroup.add(new THREE.Line(geo, mat));
+      const color = new THREE.Color(a.color || themeColor("--amber", "#ffb547"));
+      const line = new THREE.Line(geo, new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.85 }));
+      routeGroup.add(line);
+      if (still) return;
+      geo.setDrawRange(0, 0);
+      const plane = new THREE.Sprite(new THREE.SpriteMaterial({ map: routePlaneTexture(), color, transparent: true, depthWrite: false }));
+      plane.visible = false;
+      routeGroup.add(plane);
+      routeAnim.push({ line, plane, pts, t0: t0 + i * 140, dur: 1100 + Math.min(900, pts[0].distanceTo(pts[pts.length - 1]) * 500) });
+    });
+  }
+  let _ra = null, _rb = null;     // THREE 是第一次開地圖時才載入，向量用到時才建立
+  function stepRoutes(now){
+    if (!_ra){ _ra = new THREE.Vector3(); _rb = new THREE.Vector3(); }
+    const size = SPRITE_BASE * .6 * Math.max(0.5, Math.min(1, radius / DEF_RADIUS));   // 跟標記點一樣，拉近時縮小
+    routeAnim = routeAnim.filter(r => {
+      r.plane.scale.setScalar(size);
+      const p = Math.min(1, Math.max(0, (now - r.t0) / r.dur));
+      const e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      const last = r.pts.length - 1, k = e * last, i = Math.min(last - 1, Math.floor(k));
+      r.line.geometry.setDrawRange(0, p > 0 ? Math.ceil(k) + 1 : 0);
+      _ra.copy(r.pts[i]).lerp(r.pts[i + 1], k - i);
+      r.plane.position.copy(_ra);
+      // 機頭方向：把目前位置與下一個點投影到螢幕上算角度（NDC 的 x 要乘上長寬比才是真實比例）
+      const sa = _rb.copy(_ra).project(camera), sx = sa.x, sy = sa.y, sb = _rb.copy(r.pts[i + 1]).project(camera);
+      r.plane.material.rotation = Math.atan2(sb.y - sy, (sb.x - sx) * camera.aspect) - Math.PI / 2;
+      r.plane.material.opacity = p < .85 ? 1 : (1 - p) / .15;
+      r.plane.visible = p > 0;
+      if (p < 1) return true;
+      routeGroup.remove(r.plane);
+      r.plane.material.dispose();
+      return false;
     });
   }
 

@@ -42,6 +42,8 @@
     cmpAdded: { zh: "已加入比較", en: "Added to compare", ja: "比較に追加しました" },
     cmpRemoved: { zh: "已移出比較", en: "Removed from compare", ja: "比較から外しました" },
     next: { zh: "下一架", en: "Next", ja: "次の機種" },
+    nordo: { zh: "NORDO · 網路中斷，先顯示已存在裝置上的內容", en: "NORDO · You're offline. Showing what's saved on this device.", ja: "NORDO · オフラインです。端末に保存済みの内容を表示しています" },
+    contact: { zh: "RADIO CONTACT · 已恢復連線", en: "RADIO CONTACT · Back online", ja: "RADIO CONTACT · 接続が回復しました" },
     noFleet: { zh: "沒有符合條件的機型，試試放寬篩選。", en: "No aircraft match these filters. Try widening them.", ja: "条件に合う機種がありません。条件を広げてみてください。" }
   };
   const tx = k => TXT[k][lang()] || TXT[k].zh;
@@ -122,6 +124,7 @@
   function scan(){
     document.querySelectorAll(REVEAL).forEach(registerReveal);
     document.querySelectorAll(COUNT).forEach(registerCount);
+    if (gaugeIO) document.querySelectorAll(".kn-gauge").forEach(registerGauge);
   }
   let scanRaf = 0;
   const queueScan = () => { if (!scanRaf) scanRaf = requestAnimationFrame(() => { scanRaf = 0; scan(); }); };
@@ -505,7 +508,7 @@
 
   /* ─────────── G1 塔台廣播：從頂端滑入的提示（window.SkyTower.say），取代各頁零散的提示框 ─────────── */
   let towerEl = null, towerTimer = 0;
-  function towerSay(msg){
+  function towerSay(msg, ms = 2600){
     if (!towerEl){
       towerEl = document.createElement("div");
       towerEl.className = "mo-tower";
@@ -519,9 +522,15 @@
     void towerEl.offsetWidth;
     towerEl.classList.add("show");
     clearTimeout(towerTimer);
-    towerTimer = setTimeout(() => towerEl.classList.remove("show"), 2600);
+    towerTimer = setTimeout(() => towerEl.classList.remove("show"), ms);
   }
   window.SkyTower = { say: towerSay };
+  /* G3 斷線廣播：網路中斷時塔台廣播 NORDO（無線電失聯），恢復時廣播 RADIO CONTACT */
+  function radioWatch(){
+    addEventListener("offline", () => towerSay(tx("nordo"), 5000));
+    addEventListener("online", () => towerSay(tx("contact")));
+    if (navigator.onLine === false) towerSay(tx("nordo"), 5000);
+  }
   // 機場／航空公司「加入比較」：真的加入或移出後才廣播，並附目前件數
   function towerCompare(){
     document.addEventListener("click", e => {
@@ -793,6 +802,56 @@
     }).observe(el, { childList: true, characterData: true, subtree: true });
   }
 
+  /* ─────────── K2 小知識儀表通電自檢：儀表捲進畫面時，指針先掃到底再回到示範值；滑鼠移上或聚焦時再檢查一次 ───────────
+     [選擇器, 動作, 相對示範位置的關鍵影格]：rotate 單位為度，x 為水平位移（px）。指針以 line 的起點為軸，其餘以錶面中心為軸。 */
+  const SELFTEST = {
+    asi: [[".kn-needle", "rotate", [-115, 95, 0]]],                                     // 零點 40° → 極速 250° → 示範值
+    alt: [[".kn-needle-long", "rotate", [-660, 0]], [".kn-needle-short", "rotate", [-60, 0]]],
+    vsi: [[".kn-needle", "rotate", [-65, 105, 0]]],                                     // 9 點鐘 0 fpm → 爬升滿刻度
+    adf: [[".kn-needle", "rotate", [-470, 0]]],                                         // 繞一圈找電台
+    standby: [[".kn-needle", "rotate", [-200, 25, 0]]],
+    radalt: [[".kn-needle", "rotate", [-90, 18, 0]]],
+    ai: [["g[clip-path]", "rotate", [-28, 9, 0]]],                                      // 陀螺儀豎立、地平線回正
+    efis: [[".kn-ai-horizon", "rotate", [-25, 8, 0]]],
+    hdg: [[".kn-hdg-letter", "rotate", [-120, 14, 0]]],
+    tc: [[".kn-tc-wing", "rotate", [-18, 6, 0]], [".kn-tc-ball", "x", [14, -5, 0]]],
+    dme: []
+  };
+  const DIGITS = { dme: 0, radalt: 2500 };      // 數字窗從這個值跑到示範值（無線電高度像進場時往下數）
+  const gaugeIO = !RM && "IntersectionObserver" in window ? new IntersectionObserver(es => {
+    for (const en of es) if (en.isIntersecting){ gaugeIO.unobserve(en.target); selfTest(en.target); }
+  }, { threshold: .6 }) : null;
+  function registerGauge(svg){
+    const item = svg.closest(".kn-item");
+    if (seen.has(svg) || !item || !SELFTEST[item.dataset.topic]) return;
+    seen.add(svg);
+    gaugeIO.observe(svg);
+    item.addEventListener("pointerenter", () => selfTest(svg));
+    item.addEventListener("focus", () => selfTest(svg));
+  }
+  function selfTest(svg){
+    if (svg._moTest) return;
+    const id = svg.closest(".kn-item").dataset.topic, DUR = 1300;
+    svg._moTest = true;
+    setTimeout(() => { svg._moTest = false; }, DUR);
+    SELFTEST[id].forEach(([sel, kind, vals]) => svg.querySelectorAll(sel).forEach(el => {
+      const line = el.matches("line");
+      el.style.transformOrigin = `${line ? el.getAttribute("x1") : 95}px ${line ? el.getAttribute("y1") : 95}px`;
+      const frames = vals.map(v => ({ [kind === "x" ? "translate" : "rotate"]: kind === "x" ? `${v}px 0` : `${v}deg`, easing: "cubic-bezier(.45,0,.25,1)" }));
+      if (frames.length === 3) frames[1].offset = .48;
+      el.animate(frames, { duration: DUR });
+    }));
+    const txt = id in DIGITS && svg.querySelector(".kn-kollsman-txt");
+    if (!txt) return;
+    const fin = txt.textContent, to = parseFloat(fin), from = DIGITS[id], dec = (fin.split(".")[1] || "").length, t0 = performance.now();
+    const step = now => {
+      const p = Math.min(1, (now - t0) / DUR);
+      txt.textContent = p < 1 ? (from + (to - from) * (1 - Math.pow(1 - p, 3))).toFixed(dec) : fin;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
   /* ─────────── P1 衛星圖從高空下降（機場詳情）─────────── */
   function satDescent(){
     const host = document.getElementById("apt-p-sat");
@@ -891,6 +950,7 @@
   const FULL = !["viewer", "cockpit-a359", "editor", "404"].includes(page);
   if (page === "viewer"){ arriveZoom(); ready(viewerNav); ready(n1Gauge); }
   ready(() => {
+    radioWatch();
     if (FULL){
       altimeter();
       runway();

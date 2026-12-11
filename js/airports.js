@@ -705,6 +705,7 @@ function applyAll(){
     });
   }
   render(list);
+  if (window.SkyToolbar) SkyToolbar.sync();   // 2026-12：工具列「篩選」按鈕上的生效數字
 }
 
 /* ── 3D 地球檢視：切換時惰性初始化，標示目前篩選結果的機場點位 ── */
@@ -713,6 +714,7 @@ let globeReqId = 0;   // 篩選變動很快時，避免舊一批座標請求晚�
 async function toggleGlobeMode(){
   globeMode = !globeMode;
   $("apt-view-toggle").classList.toggle("active", globeMode);
+  $("apt-view-toggle").setAttribute("aria-pressed", String(globeMode));
   $("apt-globe-wrap").hidden = !globeMode;
   $("apt-list").hidden = globeMode;
   if (globeMode && !AptGlobe.isReady())
@@ -856,16 +858,20 @@ function compassSVG(le, he, lit){
     for (let k = -3; k <= 3; k++) for (const side of [-4.4, 4.4])
       g += dot(len * k / 3.4, side, Math.abs(k) === 3 ? "lt-yel" : "lt-edge", .75);
     for (const s of [-1, 1]){
+      // 每一端的入口燈、末端燈與進近燈各包一組，METAR 推算出較適合的那一端可以單獨點亮（markWind）
+      g += `<g class="rw-end" data-end="${s < 0 ? "le" : "he"}">`;
       for (const side of [-3, -1, 1, 3]) g += dot(s * (len + 1.4), side, "lt-thr", .85);
       for (const side of [-2, 0, 2]) g += dot(s * (len - 1.3), side, "lt-end", .75);
       for (const side of [-4.5, -2.25, 2.25, 4.5]) g += dot(s * r * 1.02, side, "lt-bar", .75);
       [1.3, 1.18, 1.06, .94].forEach((d, i) => { g += dot(s * r * d, 0, "lt-sfl", 1.05, ` style="--i:${i}"`); });
+      g += "</g>";
     }
     als = `<g class="rw-als">${g}</g>`;
   }
   // 跑道與燈光包在 .rw-needle 裡：打開時像羅盤指針從正北擺到跑道方向，晃幾下才定住（css/motion.css 的 P2）。
   // 跑道兩端對稱，起擺角取 0–180° 之間，擺動幅度不會超過半圈。
-  return `<svg class="rw-compass" viewBox="0 0 80 80">
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, "");
+  return `<svg class="rw-compass" viewBox="0 0 80 80" data-hdg="${hdg}" data-len="${len}" data-le="${esc(le && le.id)}" data-he="${esc(he && he.id)}">
     <circle class="ring" cx="${cx}" cy="${cy}" r="${r}"/>
     <text class="n-label" x="${cx}" y="8" text-anchor="middle">N</text>
     <g class="rw-needle" style="--from:${-(((hdg % 180) + 180) % 180).toFixed(1)}deg">
@@ -873,6 +879,45 @@ function compassSVG(le, he, lit){
     ${als}
     </g>
   </svg>`;
+}
+
+/* 2026-12 P4：即時天氣回來後，在每張跑道卡的羅盤外圈畫風向箭頭（從風吹來的方向指向羅盤中心，風越大越長），
+   逆風最大的那一端（與天氣卡「目前較適合 ○○ 跑道」相同）加上綠色落地方向箭頭，有燈光的跑道那一端進近燈全亮並依序閃幾次。
+   這是依風向推算的較適合跑道，不一定是機場實際使用中的跑道。無風、風向不定時不畫。樣式在 css/motion.css。 */
+function markWind(host, { wind, best }){
+  if (!host || !wind || wind.dir == null || wind.spd < 3) return;
+  const NS = "http://www.w3.org/2000/svg";
+  const pt = (deg, r) => { const a = (deg - 90) * Math.PI / 180; return [40 + r * Math.cos(a), 40 + r * Math.sin(a)]; };
+  const f = v => v.toFixed(1);
+  host.querySelectorAll(".rw-compass").forEach(svg => {
+    svg.querySelectorAll(".rw-wind, .rw-land").forEach(el => el.remove());
+    // 箭頭只畫在羅盤外圈（半徑 31–39.5），不蓋住跑道；風越大越長、越粗
+    const k = Math.min(wind.spd, 35), L = 5 + k * .1, w = 1.3 + k * .03, hw = 2.2 + k * .03;
+    const [tx, ty] = pt(wind.dir, 39.5), [hx, hy] = pt(wind.dir, 39.5 - L);
+    const ux = (hx - tx) / L, uy = (hy - ty) / L, bx = hx - ux * 3.6, by = hy - uy * 3.6;
+    const arrow = document.createElementNS(NS, "g");
+    arrow.setAttribute("class", "rw-wind" + (wind.gust ? " gust" : ""));
+    arrow.style.cssText = `--dx:${f(-ux * 6)}px;--dy:${f(-uy * 6)}px`;
+    arrow.innerHTML = `<line x1="${f(tx)}" y1="${f(ty)}" x2="${f(bx)}" y2="${f(by)}" stroke-width="${f(w)}"/>` +
+      `<path d="M${f(hx)} ${f(hy)}L${f(bx - uy * hw)} ${f(by + ux * hw)}L${f(bx + uy * hw)} ${f(by - ux * hw)}Z"/>`;
+    svg.appendChild(arrow);
+    if (!best) return;
+    const end = svg.dataset.le === best.id ? "le" : svg.dataset.he === best.id ? "he" : "";
+    if (!end) return;
+    svg.closest(".rw-card")?.classList.add("rw-fav-card");
+    const lights = svg.querySelector(`.rw-end[data-end="${end}"]`);
+    if (lights){ lights.classList.add("rw-fav"); return; }
+    // 沒有燈光的跑道：在進場那一側、跑道頭外面畫綠色落地方向箭頭，指向落地方向（跟著 .rw-needle 一起擺動）
+    const hdg = +svg.dataset.hdg, len = +svg.dataset.len;
+    const land = end === "le" ? hdg : (hdg + 180) % 360;
+    const a = (land - 90) * Math.PI / 180, lx = Math.cos(a), ly = Math.sin(a);
+    const ax = 40 - lx * (len + 5.5), ay = 40 - ly * (len + 5.5);    // 從跑道頭往進場方向退 5.5
+    const chev = document.createElementNS(NS, "path");
+    chev.setAttribute("class", "rw-land");
+    chev.setAttribute("d", `M${f(ax - lx * 3 - ly * 3.2)} ${f(ay - ly * 3 + lx * 3.2)}L${f(ax)} ${f(ay)}L${f(ax - lx * 3 + ly * 3.2)} ${f(ay - ly * 3 - lx * 3.2)}`);
+    chev.style.cssText = `--lx:${f(-lx * 3)}px;--ly:${f(-ly * 3)}px`;
+    (svg.querySelector(".rw-needle") || svg).appendChild(chev);
+  });
 }
 
 function runwayCardHTML(rw){
@@ -1356,7 +1401,8 @@ async function openAirport(id){
 
   // 即時天氣（js/metar.js）：用 ICAO 代碼查 METAR；切到別的機場時不再更新
   if (typeof AptWeather !== "undefined")
-    AptWeather.render($("apt-p-wx"), (a.icao || (/^[A-Z]{4}$/.test(a.id) ? a.id : "")).toUpperCase(), rws, () => panel.dataset.id === id);
+    AptWeather.render($("apt-p-wx"), (a.icao || (/^[A-Z]{4}$/.test(a.id) ? a.id : "")).toUpperCase(), rws, () => panel.dataset.id === id)
+      .then(res => { if (res && panel.dataset.id === id) markWind(rwEl, res); }, () => {});
   history.replaceState(null, "", `?icao=${encodeURIComponent(id)}`);
   renderHubAirlines(id);
 }
