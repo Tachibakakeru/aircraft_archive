@@ -51,6 +51,54 @@ def glazing(name,quad,side,part,material='glass'):
     d.mesh(name,points,d.grid_faces(9,7,False,False),material,part)
 
 
+def flight_deck_window(side, front):
+    # The front and sliding panes meet at a raked post. Set their sill and
+    # header in elevation: interpolating polar angles makes the side glass taper away.
+    def point(u,v):
+        z=3.62+.60*v
+        post=2.38+.45*v
+        if front:
+            _,centre,h=c.profile(HULL,post-.065)
+            outer=math.degrees(math.asin((z-centre)/h))
+            angle=88.6+(outer-88.6)*u
+            lo,hi=1.4,post
+            for _ in range(20):
+                s=(lo+hi)/2
+                _,centre,h=c.profile(HULL,s)
+                if centre+h*math.sin(rad(angle))<z: lo=s
+                else: hi=s
+            s=(lo+hi)/2
+        else:
+            s=post+(3.76-.16*v-post)*u
+            z-=.07*u*(1-v)
+            _,centre,h=c.profile(HULL,s)
+            angle=math.degrees(math.asin((z-centre)/h))
+        return shell(s,angle,side,.014)
+
+    # Rounded corners and sampled straight edges keep the seal on the nose skin.
+    rim=[]
+    rx,ry=(.045,.083) if front else (.072,.13)
+    for cx,cy,a in [(1-rx,ry,-90),(1-rx,1-ry,0),(rx,1-ry,90),(rx,ry,180)]:
+        arc=[(cx+rx*math.cos(rad(a+18*k)),cy+ry*math.sin(rad(a+18*k))) for k in range(6)]
+        if rim:
+            x,y=rim[-1]
+            rim.extend((x+(arc[0][0]-x)*k/8,y+(arc[0][1]-y)*k/8) for k in range(1,8))
+        rim.extend(arc)
+    x,y=rim[-1]
+    rim.extend((x+(rim[0][0]-x)*k/8,y+(rim[0][1]-y)*k/8) for k in range(1,8))
+    def ring(scale):
+        return [point(.5+(u-.5)*scale,.5+(v-.5)*scale) for u,v in rim]
+
+    name='Front windshield' if front else 'Sliding side window'
+    part='windshield' if front else 'cockpit'
+    n=len(rim)
+    faces=d.grid_faces(6,n,caps=False)
+    faces.extend((5*n+j,5*n+(j+1)%n,6*n) for j in range(n))
+    glass=[p for k in (.94,.80,.64,.48,.32,.16) for p in ring(k)]+[point(.5,.5)]
+    d.mesh(name,glass,faces,'glass',part)
+    d.mesh(name+' seal',ring(1)+ring(.94),d.grid_faces(2,n,caps=False),'trim',part)
+
+
 def opening_door(hull, key, station, width, sill, height, side, cargo=False):
     # Cut a recessed opening with jambs and an inner wall so the open door reveals a hold.
     top = sill + height
@@ -107,9 +155,8 @@ def body():
     for obj in (fuselage,belly):
         panels.open_wheel_bay(obj,*MAIN,3.23)
     for side in (-1,1):
-        glazing('Front windshield',[(1.40,87.8),(1.83,36),(2.55,35),(2.20,88)],
-                side,'windshield')
-        glazing('Sliding side window',[(1.91,33),(3.22,13),(3.20,34),(2.58,34)],side,'cockpit')
+        flight_deck_window(side,front=True)
+        flight_deck_window(side,front=False)
         for i in range(36):
             s=6.54+i*.735
             if 16.1<s<18.15: continue

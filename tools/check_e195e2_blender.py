@@ -12,6 +12,23 @@ def tree(o):
     return BVHTree.FromPolygons([o.matrix_world@v.co for v in o.data.vertices],
                                 [p.vertices[:] for p in o.data.polygons])
 
+# Check the actual glass, including left/right parity and clearance from the solid nose.
+skin=tree(scene.objects['Pressure shell'])
+for pane in ('Front windshield','Sliding side window'):
+    left,right=[o for o in named(pane) if 'seal' not in o.name]
+    def reflected_points(obj):
+        return sorted((round(v.co.x,5),round(abs(v.co.y),5),round(v.co.z,5)) for v in obj.data.vertices)
+    assert reflected_points(left)==reflected_points(right), pane
+    for obj in (left,right):
+        assert not skin.overlap(tree(obj)), obj.name
+        for v in obj.data.vertices:
+            hit,normal,_,distance=skin.find_nearest(v.co)
+            assert (v.co-hit).dot(normal)>0 and distance<.025, obj.name
+        if pane=='Sliding side window':
+            points=[v.co for v in obj.data.vertices]
+            assert max(p.z for p in points)-min(p.z for p in points)>.55
+            assert max(p.x for p in points)-min(p.x for p in points)>1.2
+
 gear=named(('nose tyre','R tyre','L tyre','nose hub','L hub','R hub','Upper oleo','Piston','Axle','Drag brace','Trailing link'))
 doors=named(('main_door','nose_door'))
 hull=named(('Pressure shell','Wing body','Wing torsion','Root trailing','Wheel bay shoulder'))
