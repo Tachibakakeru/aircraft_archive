@@ -32,7 +32,7 @@ function loadData(){
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetch(`models/${MODEL_ID}.json?v=${MODEL_ID === "e195e2" ? 267 : MODEL_ID === "atr72" ? 262 : MODEL_ID === "a359" ? 258 : MODEL_ID === "c5m" ? 239 : MODEL_ID === "an225" ? 234 : 224}`).then(r => r.ok ? r.json() : null).catch(() => null)
+  fetch(`models/${MODEL_ID}.json?v=${["a321","a321n","a359","dreamlifter","an225","concorde","c5m","atr72"].includes(MODEL_ID) ? 270 : MODEL_ID === "e195e2" ? 267 : 224}`).then(r => r.ok ? r.json() : null).catch(() => null)
 ]).then(([DATA, MODEL]) => init(DATA, MODEL || { parts: {}, anchors: {}, meta: {} }))
   .catch(() => fail(I18N.t("viewer.loaderror").replace("{id}", MODEL_ID)));
 
@@ -249,6 +249,11 @@ function init(DATA, MODEL){
       }
       const host = s.parent && pivotById[s.parent];
       if (host) pivot.position.sub(host.userData.base);   // 母鉸鏈座標原點在它自己的樞紐
+      if (s.travel) pivot.userData.travel = {base: pivot.position.clone(), delta: new THREE.Vector3(...s.travel)};
+      if (s.slide && host) {
+        pivot.userData.slide = {delta: new THREE.Vector3(...s.slide), base: pivot.position.clone(),
+          start: s.slideStart || 0, end: s.slideEnd || 1};
+      }
       (host || parent).add(pivot);
       if (s.id) pivotById[s.id] = pivot;
       if (Number.isFinite(s.rpm) && s.rpm !== 0){
@@ -295,11 +300,13 @@ function init(DATA, MODEL){
         if (state){
           if (pv.userData.visibleFrom != null) pv.visible = state.now >= pv.userData.visibleFrom;
           let amount = state.now;
-          if (MODEL_ID === "e195e2" && pv.userData.channel === "steer") {
-            // The nose leg begins folding at 15% travel. Centre the wheels first.
+          if (pv.userData.channel === "steer" && articulation.gear) {
+            // Keep the axle centred while the leg is folding into the well.
             amount *= Math.max(0, 1 - articulation.gear.now / .15);
           }
           const turn = hingeTravel(pv.userData, amount);
+          const travel = pv.userData.travel;
+          if (travel) pv.position.copy(travel.base).addScaledVector(travel.delta, turn);
           pv.quaternion.setFromAxisAngle(pv.userData.axis, pv.userData.angle * turn);
           for (const mesh of pv.children){
             const slide = mesh.userData.slide;
@@ -757,7 +764,9 @@ function init(DATA, MODEL){
   function setEngineSpeed(value){
     splitThrust = null;
     engineSpeed = engineRotors.length ? THREE.MathUtils.clamp(value, 0, 100) : 0;
-    if (MODEL_ID === "e195e2" && engineSpeed > 0 && articulation.fan_cowl?.target) setChannel("fan_cowl", 0);
+    if (engineSpeed > 0) {
+      for (const id of ["fan_cowl","engine_access"]) if (articulation[id]?.target) setChannel(id, 0);
+    }
     const percent = Math.round(engineSpeed);
     if (percent === shownEngineSpeed) return;
     if (!percent || !shownEngineSpeed) btnEngines.setAttribute("aria-pressed", String(percent > 0));
@@ -1207,9 +1216,9 @@ function init(DATA, MODEL){
     const categories = [
       [{zh:"操縱面", en:"Flight controls", ja:"操縦翼面"}, []],
       [{zh:"起落架", en:"Landing gear", ja:"降着装置"}, ["gear", "steer", "wheels"]],
-      [{zh:"引擎", en:"Engines", ja:"エンジン"}, ["engine-speed", "reverse", "fan_cowl", "pitch", "propbrake"]],
-      [{zh:"貨艙", en:"Cargo", ja:"貨物室"}, ["loading", "swingtail", "stairs", "cargo", "tailprop", "cargo_fwd", "cargo_aft"]],
-      [{zh:"客艙", en:"Cabin", ja:"客室"}, ["cabin_doors"]]
+      [{zh:"引擎", en:"Engines", ja:"エンジン"}, ["engine-speed", "reverse", "fan_cowl", "engine_access", "pitch", "propbrake"]],
+      [{zh:"貨艙", en:"Cargo", ja:"貨物室"}, ["loading", "swingtail", "cargo", "tailprop", "cargo_fwd", "cargo_aft", "bulk_door", "lower_hold"]],
+      [{zh:"客艙", en:"Cabin", ja:"客室"}, ["cabin_doors","crew_door","service_door","stairs"]]
     ];
     const content = document.createElement("div");
     if (GROUPED_CONTROLS){
@@ -1293,13 +1302,13 @@ function init(DATA, MODEL){
           if (c.id === "gear") setChannel("steer", 0);
           if (c.id === "steer") setChannel("gear", 0);
         }
-        if ((MODEL_ID === "atr72" || MODEL_ID === "e195e2") && value !== 0){
-          const groundEquipment = MODEL_ID === "atr72" ? ["tailprop", "cargo", "stairs", "propbrake"]
-            : ["cargo_fwd", "cargo_aft", "cabin_doors", "fan_cowl"];
-          if (MODEL_ID === "e195e2" && c.id === "fan_cowl") setEngineSpeed(0);
+        if (value !== 0){
+          const groundEquipment = ["tailprop","cargo","stairs","propbrake","cargo_fwd","cargo_aft",
+                                   "bulk_door","lower_hold","cabin_doors","crew_door","service_door","fan_cowl","engine_access","swingtail"];
+          if (c.id === "fan_cowl" || c.id === "engine_access") setEngineSpeed(0);
           if (c.id === "gear"){
-            for (const id of groundEquipment) setChannel(id, 0);
-          } else if (groundEquipment.includes(c.id)){
+            for (const id of groundEquipment) if (articulation[id]) setChannel(id, 0);
+          } else if (groundEquipment.includes(c.id) && articulation.gear){
             setChannel("gear", 0);
           }
         }

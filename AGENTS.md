@@ -198,3 +198,7 @@
 ### Embraer E195-E2 外部模型
 
 以 Blender 執行 `tools/build_e195e2_blender.py` 重建原始模型與站內 JSON。使用該 .blend 執行 `tools/check_e195e2_blender.py` 驗證輪艙、滑軌與飛控，再執行 `tools/export_blender_glb.py` 更新可攜動畫檔。尺寸來源、行程與抽樣範圍見 `models/blender/README.md`。
+
+### 舊機型地勤部件後處理
+
+修改 A321、A321neo、A350-900、協和號、Dreamlifter、ATR 72-600、An-225 或 C-5M 的基礎模型後，執行 tools/add_ground_access.py 與 tools/check_ground_access.py，同步站內模型、Blender 與 GLB。指令、各機型適用的門板，以及比對範圍見 models/blender/README.md。

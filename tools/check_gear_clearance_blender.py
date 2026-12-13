@@ -40,8 +40,10 @@ def check():
     objects = {ob for pair in pairs for ob in pair}
     fixed = {ob: tree(ob) for ob in objects if not ob.get('joint')}
     collisions = {}
+    end=scene.timeline_markers.get('Original demonstration end')
+    flight_end=end.frame if end else scene.frame_end
     for step in range(401):
-        frame = scene.frame_start + (scene.frame_end - scene.frame_start) * step / 400
+        frame = scene.frame_start + (flight_end - scene.frame_start) * step / 400
         scene.frame_set(int(frame), subframe=frame - int(frame))
         trees = fixed | {ob: tree(ob) for ob in objects - fixed.keys()}
         for a, b in pairs:

@@ -25,13 +25,14 @@ def rotate(p, s, amount):
 
 
 def check():
-    model = json.loads((ROOT/'models/dreamlifter.json').read_text())
+    model = json.loads((ROOT/'models/dreamlifter.json').read_text(encoding='utf8'))
     by_id = {s['id']: s for s in model['surfaces']}
     assert sum('rpm' in s for s in model['surfaces']) == 4
     channels = {c['id'] for c in model['controls']}
     rest = [p for es in model['parts'].values() for e in es for p in vertices(e)]
     for s in model['surfaces']:
-        assert s['part'] in model['parts'] and s['e'], s['id']
+        assert s['part'] in model['parts'], s['id']
+        assert s['e'] or any(child.get('parent')==s['id'] for child in model['surfaces']), s['id']
         assert s['channel'] in channels or (s['part'] == 'engine' and s['rpm'] > 0), s['id']
         assert abs(sum(v*v for v in s['ax'])-1) < 1e-6, s['id']
         assert 'parent' not in s or s['parent'] in by_id, s['id']
@@ -49,7 +50,7 @@ def check():
     assert counts['ailerons'] == 4 and counts['elevators'] == 4 and counts['rudder'] == 2, counts
     tyres = 0
     for s in model['surfaces']:
-        if s['channel'] != 'gear':
+        if s['channel'] not in ('gear','steer','wheels'):
             continue
         for e in s['e']:
             pts = list(vertices(e))
@@ -57,14 +58,14 @@ def check():
             tyres += tyre
             for amount in (.25, .5, .75, 1):
                 for p in pts:
-                    q, node = rotate(p, s, amount), s
+                    q, node = rotate(p, s, amount) if s['channel']=='gear' else p, s
                     while 'parent' in node:
                         node = by_id[node['parent']]
-                        q = rotate(q, node, amount)
+                        if node['channel']=='gear': q = rotate(q, node, amount)
                     x, y, z = (v*M for v in q)
                     assert amount < 1 or y < 4.7, (s['id'], x, y, z)   # nothing pokes through the wing / fairing top
                     if amount == 1 and tyre:                      # tyres stow inside nose / wing-to-body fairing
-                        nose = s['id'] == 'nose_gear'
+                        nose = node['id'] == 'nose_gear'
                         assert y > (2.2 if nose else 1.75) and abs(z) < (2.9 if nose else 4.35), (s['id'], x, y, z)
     assert tyres == 18, tyres
     print(f"Dreamlifter OK: {len(model['surfaces'])} hinges, {sum(counts.values())} channel bindings, 18 tyres, "

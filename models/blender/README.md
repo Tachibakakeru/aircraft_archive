@@ -246,3 +246,31 @@ python tools/make_thumb.py models/e195e2.json assets/thumb_e195e2.png
 Blender／GLB 的第 1–61 格展示收輪與飛控，第 61–121 格復位，第 121–181 格展示地面開艙和前輪轉向。網站可自由調整各滑桿。驗證涵蓋示範動畫、獨立的正負舵面行程、相鄰部件組合，以及收輪後六個方向的遮蔽。
 
 駕駛艙前風擋與兩側滑窗依 [E195-E2 實機側面近照](https://asds-media.com/photos/embraer-e195-e2-m2836) 重建。窗角、斜窗柱與密封邊依照片估形。檢查腳本也驗證左右鏡像、側窗寬高與玻璃對機鼻外殼的淨空。
+
+### 舊機型地勤門、引擎罩與滑行
+
+八型依 E195-E2 的分件方式沿用原本機體的蒙皮、座標與部位分類。艙門打開後可見門框和局部內襯，客艙座椅與整套裝載設備未建模。展示支點、開度與滑行轉速依模型淨空和可辨識度設定。
+
+| 機型 | 新增控制與幾何 |
+|---|---|
+| A321 | 八扇客艙／勤務門、前後貨艙、風扇罩、兩具轉子、反推套筒、獨立翼面與尾翼配平。六組滑軌後罩跟隨襟翼。 |
+| A321neo | 六扇客艙／勤務門、前後貨艙、內開散裝行李艙、風扇罩。保留固定翼上出口。 |
+| A350-900 | 八扇客艙／勤務門、前後貨艙及左側散裝行李艙。 |
+| ATR 72-600 | 右後勤務門也通往後行李區，兩具渦槳引擎各有兩片維修罩。[ATR 後貨艙裝載輔助系統](https://www.atr-aircraft.com/wp-content/uploads/2023/07/External-Change-Catalogue-Issue04June2023.pdf#page=39) |
+| An-225 | 左側機組入口、十二片風扇罩連同塗裝條紋一起移動，跟隨機身跪姿。 |
+| Dreamlifter | 機組門、前後下貨艙、四具反推套筒、隨擺尾移動的水平尾翼配平，調整八組滑軌前後罩。[波音下貨艙資料](https://downloads.regulations.gov/FAA-2012-0455-0004/attachment_1.pdf) |
+| C-5M | 增加機組入口，原有前後貨艙、跪姿與坡道由裝載控制操作。 |
+| 協和號 | 客艙與勤務門、後貨艙、機腹行李艙、檢修門、四具引擎各一對反推斗。 |
+
+A321、A321neo、Dreamlifter、協和號的前輪可轉向，機輪依輪軸獨立旋轉。站內 `surfaces[].travel` 表示鉸鏈依自身控制量在母座標系的平移。`surfaces[].slide` 則隨母鉸鏈的行程平移，例如協和號主輪收起時先縮短支柱，同時移動旋轉中心。舊版 `e[].slide` 仍在旋轉後的局部座標系運作。
+
+協和號兩個客艙入口與四個勤務入口共用滑桿，機腹行李門向內上方開啟。兩座 Olympus 短艙底部各有四片檢修門。門片數量與啟閉方向取自機型資料，鉸鏈支點、展示角度及艙口內襯依站內網格近似。艙內呈現開口與內襯深度。 [客艙與勤務門](https://www.heritageconcorde.com/concorde-fuselage-doors) · [機腹行李艙](https://www.heritageconcorde.com/concorde-lower-baggage-compartment) · [Olympus 短艙](https://www.heritageconcorde.com/concorde-olympus-593-mk610-engines) · [Airbus A321 地勤圖](https://www.aircraft.airbus.com/sites/g/files/jlcbta126/files/2025-07/AC_A321_20250715.pdf)
+
+先用各機型原有工具產生相符的基礎 JSON 與 Blender 場景，再執行後處理。若基礎檔放在另一份目錄，可將 SKY_GROUND_BASE 指向其根目錄，保留 models/ 與 models/blender/ 的相對位置。輸出一律在目前專案。A321 可攜來源與 GLB 的檔名為 a321_gear，A321neo 為 a321neo。
+
+```sh
+blender -b --python-exit-code 1 -P tools/add_ground_access.py -- a321 a321n a359 concorde dreamlifter atr72 an225 c5m
+blender -b --python-exit-code 1 -P tools/check_ground_access.py -- a321 a321n a359 concorde dreamlifter atr72 an225 c5m
+```
+
+檢查器讀取實際匯出的 JSON，以 101 個位置檢查新增門板、鉸臂與反推件對固定結構和相鄰部件的交疊。再分別開啟 Blender 和 GLB，將門件關閉、半開、全開、半關和復位時的外接框與站內網格比對，並核對新增反推件的兩端位置、輪軸收放、轉向及旋轉。原動畫停在收輪姿態的機型，先沿原有關鍵影格回到停機狀態才開始地勤展示。

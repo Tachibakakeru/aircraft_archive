@@ -27,15 +27,17 @@ def posed(surface, entry, amount):
         yield tuple(pivot[k]+v[k]*c+cross[k]*s+ax[k]*dot*(1-c) for k in range(3))
 
 def check():
-    model=json.loads((ROOT/'models/concorde.json').read_text())
+    model=json.loads((ROOT/'models/concorde.json').read_text(encoding='utf8'))
     assert model['meta']['format']==2
-    assert sum('rpm' not in s for s in model['surfaces'])==12
+    original=[s for s in model['surfaces'] if not s['id'].startswith(('access-','taxi-','bucket-'))]
+    assert sum('rpm' not in s for s in original)==12
     assert sum('rpm' in s for s in model['surfaces'])==4
     channels={c['id'] for c in model['controls']}
     points=[]
     entries=[e for entries in model['parts'].values() for e in entries]
     for s in model['surfaces']:
-        assert s['part'] in model['parts'] and s['e']
+        assert s['part'] in model['parts']
+        assert s['e'] or any(child.get('parent')==s['id'] for child in model['surfaces'])
         assert s['channel'] in channels or (s['part']=='engine' and s['rpm']>0)
         assert abs(sum(v*v for v in s['ax'])-1)<1e-6
         assert len(s['pv'])==3 and all(math.isfinite(v) for v in s['pv'])
@@ -65,10 +67,14 @@ def check():
             for amount in (-1,-.5,0,.5,1):
                 lateral=[abs(p[2])/scale for e in s['e'] for p in posed(s,e,amount)]
                 assert max(lateral)<nacelle_min or min(lateral)>nacelle_max, s['id']
-        if s['channel']=='gear':
+        if s['channel'] in ('gear','steer','wheels'):
+            leg=s
+            while leg.get('parent'):
+                leg=next(item for item in model['surfaces'] if item['id']==leg['parent'])
             for amount in (0,.15,.3,.5,.75,1):
                 for e in s['e']:
-                    for x,height,lateral in posed(s,e,amount):
+                    if 'slide' in s: e=dict(e,slide=s['slide'],slideEnd=s['slideEnd'])
+                    for x,height,lateral in posed(leg,e,amount):
                         x,height,lateral=x/scale,height/scale,abs(lateral)/scale
                         # Upper skin envelopes: catches the old rigid brace above the wing.
                         roof=4.65
