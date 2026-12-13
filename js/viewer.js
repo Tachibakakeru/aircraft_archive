@@ -23,7 +23,7 @@ function loadData(){
   if (local){
     try { return Promise.resolve(JSON.parse(local)); } catch {}
   }
-  return fetch(`data/${MODEL_ID}.json?v=${MODEL_ID === "e195e2" ? 264 : MODEL_ID === "atr72" ? 260 : MODEL_ID === "c5m" ? 236 : 210}`).then(r => { if(!r.ok) throw 0; return r.json(); });
+  return fetch(`data/${MODEL_ID}.json?v=${MODEL_ID === "a320n" ? 272 : MODEL_ID === "e195e2" ? 264 : MODEL_ID === "atr72" ? 260 : MODEL_ID === "c5m" ? 236 : 210}`).then(r => { if(!r.ok) throw 0; return r.json(); });
 }
 
 // 3D 模型是可選的（如 DC-9、707 家族等尚未建過幾何的機型只有規格文案，
@@ -32,7 +32,7 @@ function loadData(){
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetch(`models/${MODEL_ID}.json?v=${["a321","a321n","a359","dreamlifter","an225","concorde","c5m","atr72"].includes(MODEL_ID) ? 270 : MODEL_ID === "e195e2" ? 267 : 224}`).then(r => r.ok ? r.json() : null).catch(() => null)
+  fetch(`models/${MODEL_ID}.json?v=${MODEL_ID === "a320n" ? 272 : ["a321","a321n","a359","dreamlifter","an225","concorde","c5m","atr72"].includes(MODEL_ID) ? 270 : MODEL_ID === "e195e2" ? 267 : 224}`).then(r => r.ok ? r.json() : null).catch(() => null)
 ]).then(([DATA, MODEL]) => init(DATA, MODEL || { parts: {}, anchors: {}, meta: {} }))
   .catch(() => fail(I18N.t("viewer.loaderror").replace("{id}", MODEL_ID)));
 
@@ -456,7 +456,15 @@ function init(DATA, MODEL){
   const viewCenter = new THREE.Vector3();
   const panAxis = new THREE.Vector3();
   const PAN_LIMIT = 24;
-  let theta = 0.9, phi = 1.15, radius = 13;
+  // The A320neo's nose and wing tips sweep a radius of about six scene units.
+  // Match resize()'s portrait FOV, reserving a small margin during rotation.
+  function initialRadius(){
+    if (MODEL_ID !== "a320n") return 13;
+    const aspect = innerWidth / innerHeight;
+    const slope = Math.min(aspect, Math.tan(Math.PI / 8) * Math.max(FRAMING_ASPECT, aspect));
+    return Math.max(13, 6.65 * Math.hypot(1, 1 / slope));
+  }
+  let theta = 0.9, phi = 1.15, radius = initialRadius();
   const RAD_MIN = 5, RAD_MAX = 26;
   let radiusMax = RAD_MAX;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -815,7 +823,7 @@ function init(DATA, MODEL){
   });
   document.getElementById("btn-reset").addEventListener("click", () => {
     stopTakeoff();
-    theta = 0.9; phi = 1.15; radius = 13;
+    theta = 0.9; phi = 1.15; radius = initialRadius();
     airplane.rotation.y = 0;
     panOffset.set(0,0,0);
     setPan(false);

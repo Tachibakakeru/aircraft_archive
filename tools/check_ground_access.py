@@ -25,7 +25,7 @@ def pose(rig, s, amount, scale):
 def check_running_gear(scene,rig,start,scale,stem,fmt):
     wheels=[s for s in rig.values() if s["id"].startswith("taxi-") and s["channel"]=="wheels"]
     if not wheels: return
-    assert len(wheels)==dict(a321_gear=3,a321neo=3,dreamlifter=9,concorde=5)[stem]
+    assert len(wheels)==dict(a321_gear=3,a321neo=3,a320neo=3,dreamlifter=9,concorde=5)[stem]
     for frame,turn in ((1,0),(61,0),(start+12,-1),(start+36,1),(start+54,0)):
         scene.frame_set(frame)
         for wheel in wheels:
@@ -151,7 +151,7 @@ def check(name):
                     if tree.overlap(t): failures[leaf["id"],label].append(i)
                 if tree is None: tree=bv(p,f)
                 moving.setdefault(i,[]).append((leaf["id"],lo,hi,tree))
-    stem={"a321":"a321_gear","a321n":"a321neo"}.get(name,name)
+    stem={"a321":"a321_gear","a321n":"a321neo","a320n":"a320neo"}.get(name,name)
     blob=(ROOT/f"models/glb/{stem}.glb").read_bytes()
     manifest=json.loads(blob[20:20+struct.unpack_from("<I",blob,12)[0]])
     nodes=manifest["nodes"]

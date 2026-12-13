@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-13",
   "fleetCount": 210,
-  "modelCount": 53,
-  "missingCount": 157,
+  "modelCount": 54,
+  "missingCount": 156,
   "missing": [
     {
       "id": "c909",
@@ -27,11 +27,6 @@
     {
       "id": "a319n",
       "name": "Airbus A319neo",
-      "manufacturer": "Airbus"
-    },
-    {
-      "id": "a320n",
-      "name": "Airbus A320neo",
       "manufacturer": "Airbus"
     },
     {

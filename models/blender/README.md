@@ -274,3 +274,23 @@ blender -b --python-exit-code 1 -P tools/check_ground_access.py -- a321 a321n a3
 ```
 
 檢查器讀取實際匯出的 JSON，以 101 個位置檢查新增門板、鉸臂與反推件對固定結構和相鄰部件的交疊。再分別開啟 Blender 和 GLB，將門件關閉、半開、全開、半關和復位時的外接框與站內網格比對，並核對新增反推件的兩端位置、輪軸收放、轉向及旋轉。原動畫停在收輪姿態的機型，先沿原有關鍵影格回到停機狀態才開始地勤展示。
+
+## A320neo LEAP-1A（a320n）
+
+依 [Airbus A320 機場規劃手冊 2026-07 第 48–49 頁](https://mediaassets.airbus.com/pm_38_916_916266-iujedqawwy.pdf?fileName=aca32001-jul-2026-2.pdf#page=48) 及 [第 80 頁門位圖](https://mediaassets.airbus.com/pm_38_916_916266-iujedqawwy.pdf?fileName=aca32001-jul-2026-2.pdf#page=80) 調整機身、鯊鰭翼尖、主輪與門位。長 37.57 m，翼展 35.80 m，高 11.76 m，軸距 12.64 m，主輪距 7.59 m。引擎參考 [CFM LEAP](https://www.cfmaeroengines.com/leap) 與圖鑑的實機外觀照，採用 LEAP-1A。部位頁的 PW1100G-JM 與 A320ceo 座艙照片僅供家族比較。
+
+從專案根目錄在 PowerShell 依序執行，每一步成功後再往下做。前兩步都要保留機型參數，第二步完成後才有含地勤部件的網站、Blender、GLB 三份成品。
+
+```powershell
+& D:\blender.exe -b --factory-startup --python-exit-code 1 -P tools/build_a321neo_blender.py -- a320n
+& D:\blender.exe -b --factory-startup --python-exit-code 1 -P tools/add_ground_access.py -- a320n
+& D:\blender.exe -b models/blender/a320neo.blend --python-exit-code 1 -P tools/check_gear_clearance_blender.py
+& D:\blender.exe -b --factory-startup --python-exit-code 1 -P tools/check_ground_access.py -- a320n
+python -X utf8 tools/make_thumb.py models/a320n.json assets/thumb_a320n.png
+python tools/build_silhouettes.py
+python tools/check_model_inventory.py
+```
+
+- 成品為 models/a320n.json、models/blender/a320neo.blend、models/glb/a320neo.glb。以 16 個控制通道與兩具獨立風扇呈現，網站另提供共用引擎轉速。
+- 以 401 個姿態檢查起落架與飛控周圍的淨空，另以 101 個姿態驗證地勤部件。更動吊架時須重查縫翼和反推套筒。修改襟翼時須重查固定前罩、活動後罩及滑軌。
+- 四扇客艙門、前後貨艙門、散裝行李艙門與四片風扇整流罩可開啟。翼上逃生口固定。機內僅局部表現門框、艙口和內襯，未建完整內裝。機構、開啟角度、轉速與時序是展示用近似值。

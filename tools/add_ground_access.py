@@ -19,7 +19,7 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
 ROOT = Path(__file__).resolve().parents[1]
-LENGTH = dict(a321=44.51, a321n=44.51, a359=66.8, concorde=61.66,
+LENGTH = dict(a321=44.51, a321n=44.51, a320n=37.57, a359=66.8, concorde=61.66,
               dreamlifter=71.68, atr72=27.166, an225=84., c5m=75.3)
 LABELS = {
     "reverse": ("反推裝置", "Thrust reversers", "逆推力装置"),
@@ -106,7 +106,7 @@ class Retrofit:
         self.path=ROOT/f"models/{name}.json"
         self.source=Path(os.environ.get("SKY_GROUND_BASE",ROOT))
         self.model=json.loads((self.source/self.path.relative_to(ROOT)).read_text(encoding="utf8"))
-        self.blend=ROOT/"models/blender"/(dict(a321="a321_gear",a321n="a321neo").get(name,name)+".blend")
+        self.blend=ROOT/"models/blender"/(dict(a321="a321_gear",a321n="a321neo",a320n="a320neo").get(name,name)+".blend")
         self.new_ids=set()
 
     def load(self):
@@ -503,7 +503,7 @@ class Retrofit:
                     mat.diffuse_color=color
                     self.piece("Wheel valve",pts[[[0,1,2],[0,2,3]]],dict(c=color,t=0),
                                mat,"gear",roll["e"],wheel)
-        assert count==dict(a321=6,a321n=6,dreamlifter=18,concorde=10)[self.name],count
+        assert count==dict(a321=6,a321n=6,a320n=6,dreamlifter=18,concorde=10)[self.name],count
 
     def a321_tracks(self):
         """The legacy single wing mesh includes six disconnected fairings."""
@@ -722,7 +722,7 @@ class Retrofit:
 
     def configure(self):
         door=self.door
-        if self.name in ("a321","a321n","concorde","dreamlifter"):
+        if self.name in ("a321","a321n","a320n","concorde","dreamlifter"):
             self.wheel_rig()
         if self.name=="a321": self.a321_controls()
         if self.name=="dreamlifter":
@@ -737,12 +737,18 @@ class Retrofit:
                     rec["tri"]=rec["tri"][:0]
                 else:
                     del rec["ob"]
-        if self.name in ("a321","a321n","a359"):
+        if self.name in ("a321","a321n","a320n","a359"):
             if self.name=="a359":
                 stations=[6.82,18.86,37.93,52.55]
                 silo=5.12
                 holds=[("cargo_fwd",11.68,2.70,3.08,1.68),("cargo_aft",47.30,2.70,3.35,1.68),
                        ("bulk_door",49.99,.98,3.73,.96)]
+            elif self.name=="a320n":
+                # AC A320 2-7-0. Door() takes the forward edge of the cut.
+                stations=[5.04-.41,29.53-.41]
+                silo=2.86
+                holds=[("cargo_fwd",7.25,1.82,2.25,1.24),("cargo_aft",21.78,1.82,2.25,1.24),
+                       ("bulk_door",26.29-.475,.95,2.49,.89)]
             else:
                 neo=self.name=="a321n"
                 stations=[4.64,27.95,36.02] if neo else [4.64,13.65,27.95,37.35]
@@ -751,13 +757,16 @@ class Retrofit:
                 if neo: holds.append(("bulk_door",34.85,.85,2.54,.80))
             for i,s in enumerate(stations):
                 for side in (-1,1):
-                    door(f"access-cabin-{i+1}-{side}","cabin_doors",s,.95,silo,1.82,side)
+                    door(f"access-cabin-{i+1}-{side}","cabin_doors",s,.82 if self.name=="a320n" else .95,silo,1.82,side)
             for channel,s,w,z,h in holds:
                 bulk=channel=="bulk_door"
                 door("access-"+channel,channel,s,w,z,h,-1 if bulk and self.name=="a359" else 1,"bulk" if bulk else "cargo")
-            if self.name=="a321n":
-                for center in (-5.23,5.23):
-                    self.cowls(lambda r: abs(r["bounds"][0,0]-6.89)<.03,center,7.04,8.47,2.96,1.4,axis_height=1.87)
+            if self.name in ("a320n","a321n"):
+                inlet,span=(11.14,5.75) if self.name=="a320n" else (13.30,5.23)
+                x=self.length/2-inlet
+                for center in (-span,span):
+                    self.cowls(lambda r: abs(r["bounds"][0,0]-(x-2.06))<.03,
+                               center,x-1.915,x-.485,2.96,1.4,axis_height=1.87)
             if self.name=="a321":
                 for center in (-6.28,6.28):
                     self.cowls(lambda r:r["index"]==0,center,4.39,5.01,3.52,1.58,axis_height=2.85)

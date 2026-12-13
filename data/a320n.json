@@ -6,7 +6,10 @@
     "ja": "新世代エンジンとシャークレットを備えるA320の主力型です。"
   },
   "sources": [
-    "https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a320-family"
+    "https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a320-family",
+    "https://mediaassets.airbus.com/pm_38_914_914157-tlwvtuuhjj.pdf?fileName=airbus-a320-family-facts-and-figures-june-2026.pdf#page=5",
+    "https://mediaassets.airbus.com/pm_38_916_916266-iujedqawwy.pdf?fileName=aca32001-jul-2026-2.pdf#page=48",
+    "https://www.cfmaeroengines.com/leap"
   ],
   "specifications": {
     "機組員與載客": [
@@ -21,8 +24,16 @@
     ],
     "尺寸": [
       [
+        "全長",
+        "37.57 m"
+      ],
+      [
         "翼展",
-        "35.8 m"
+        "35.80 m"
+      ],
+      [
+        "機高",
+        "11.76 m"
       ]
     ],
     "性能": [
@@ -225,9 +236,9 @@
         ]
       ],
       "fact": {
-        "zh": "A320neo 可選 CFM LEAP-1A 或 Pratt & Whitney PW1100G-JM；兩者大直徑風扇是與 A320ceo 最醒目的差異之一。",
-        "en": "The A320neo offers CFM LEAP-1A or Pratt & Whitney PW1100G-JM engines; their large fans are among the clearest differences from an A320ceo.",
-        "ja": "A320neoはCFM LEAP-1AまたはPratt & Whitney PW1100G-JMを選択でき、大径ファンはA320ceoとの最も明瞭な差の一つです。"
+        "zh": "3D 模型採用 CFM LEAP-1A。下方照片展示另一種引擎 PW1100G-JM，可對照短艙外形。",
+        "en": "The 3D model depicts the CFM LEAP-1A. Compare its nacelle with the alternative PW1100G-JM in the photograph below.",
+        "ja": "3DモデルはCFM LEAP-1A搭載型です。下の写真で、もう一つの選択肢であるPW1100G-JMのナセル形状と見比べてください。"
       },
       "bullets": [
         {

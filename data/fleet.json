@@ -1069,10 +1069,9 @@
         "en": "The core new-generation A320 variant with new engines and Sharklets.",
         "ja": "新世代エンジンとシャークレットを備えるA320の主力型です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_a320n.png",
       "icao": "A20N",
-      "iata": "32N",
-      "has3d": false
+      "iata": "32N"
     },
     {
       "id": "a321n",
