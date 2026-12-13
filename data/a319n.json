@@ -6,7 +6,11 @@
     "ja": "A320neoファミリーの短胴型で、低需要路線と長距離性能を両立します。"
   },
   "sources": [
-    "https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a320-family"
+    "https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a320-family",
+    "https://www.airbus.com/sites/g/files/jlcbta136/files/2022-02/Airbus-family-figures-booklet.pdf#page=12",
+    "https://mediaassets.airbus.com/pm_38_916_916263-0hxcf0237y.pdf#page=46",
+    "https://mediaassets.airbus.com/pm_38_916_916263-0hxcf0237y.pdf#page=74",
+    "https://www.airbus.com/en/newsroom/press-releases/2018-12-a319neo-with-cfm-leap-1a-engines-wins-joint-type-certification-from"
   ],
   "specifications": {
     "機組員與載客": [
@@ -21,8 +25,16 @@
     ],
     "尺寸": [
       [
+        "全長",
+        "33.84 m"
+      ],
+      [
         "翼展",
-        "35.8 m"
+        "35.80 m"
+      ],
+      [
+        "機高",
+        "11.76 m"
       ]
     ],
     "性能": [
@@ -59,9 +71,9 @@
       },
       "en": "FUSELAGE",
       "summary": {
-        "zh": "A319neo 的窄體機身比 A320neo 短，通常每側配置三個主要客艙門與翼上逃生出口。短胴比例是與 A320／A321neo 最直接的辨識方式。",
-        "en": "The A319neo narrow body is shorter than the A320neo and normally has three principal cabin doors per side plus overwing exits. Its short proportions are the quickest cue against the A320 and A321neo.",
-        "ja": "A319neoの単通路胴体はA320neoより短く、通常は片側3か所の主要客室扉と主翼上非常口を備えます。短い胴体比率がA320／A321neoとの最も直接的な識別点です。"
+        "zh": "A319neo 比 A320neo 短 3.73 公尺，翼展相同。從側面看，每側前、後各有一扇客艙門。這架實機和模型都採每側一個翼上逃生出口的配置，另可選配第二個。",
+        "en": "The A319neo is 3.73 m shorter than the A320neo with the same wingspan. Each side has a forward and an aft cabin door. The model and the aircraft pictured have one overwing exit per side. A second exit is optional.",
+        "ja": "A319neoはA320neoと翼幅が同じで、全長は3.73 m短くなっています。左右の前後に客室ドアが1か所ずつあります。模型と写真の機体は片側1か所の主翼上非常口を備え、仕様によってはもう1か所追加できます。"
       },
       "specs": [
         [
@@ -85,9 +97,9 @@
           "ja": "各側前後に主ドア1枚ずつです。"
         },
         {
-          "zh": "典型配置每側一個翼上逃生窗。",
-          "en": "A typical layout has one overwing exit per side.",
-          "ja": "標準配置は各側翼上出口1か所です。"
+          "zh": "右側機腹有前、後兩扇貨艙門，兩者分別位在主翼前後。",
+          "en": "On the right side, one lower cargo door sits ahead of the wing and the other behind it.",
+          "ja": "胴体右側の下部には、主翼の前後に貨物扉が1か所ずつあります。"
         },
         {
           "zh": "機身比 737-700 約寬 19 cm。",
@@ -360,9 +372,9 @@
       },
       "en": "LANDING GEAR",
       "summary": {
-        "zh": "標準前三點式起落架由雙輪前架與左右雙輪主架構成，向機身內收。A321XLR 等較高重量衍生型會強化結構，但基本輪組仍維持家族共通外觀。",
-        "en": "The standard tricycle gear has twin nose wheels and twin-wheel main units that retract inward. Higher-weight derivatives such as the A321XLR receive structural changes, while the basic wheel arrangement remains familiar.",
-        "ja": "標準前輪式降着装置は前脚2輪と左右各2輪の主脚で、機体内側へ格納されます。A321XLRなど高重量派生型は強化されますが、基本輪構成は共通です。"
+        "zh": "前起落架與左右主起落架各有兩個機輪。前輪向前收入機鼻下方，主輪向內收入翼根與機腹。前後輪軸距為 11.04 公尺，左右主起落架中心相距 7.59 公尺。",
+        "en": "Each landing gear leg carries two wheels. The nose gear folds forward and the main gear retracts inward into the wing roots and belly. The wheelbase is 11.04 m and the main gear track is 7.59 m.",
+        "ja": "前脚と左右の主脚はそれぞれ複輪です。前脚は前方へ、主脚は内側の翼根部と胴体下部へ格納されます。前脚と主脚の軸距は11.04 m、左右の主脚の中心間距離は7.59 mです。"
       },
       "specs": [],
       "fact": {

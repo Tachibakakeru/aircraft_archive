@@ -1,5 +1,7 @@
-"""Build A321neo Cabin Flex or A320neo (-- a320n) / LEAP-1A in Blender and export archive v2.
+"""Build A321neo Cabin Flex, A320neo (-- a320n) or A319neo (-- a319n) / LEAP-1A in Blender and export archive v2.
 
+A319neo: Airbus AC A319 July 2026 pp. 46–47, 64, 74–80 and the single-exit
+configuration in assets/reference/a319n/overview.jpg.
 A320neo: Airbus AC A320 July 2026 pp. 48–49, 60–61 and 80, plus the
 side, frontal and underside views in data/a320n.json. Run add_ground_access.py
 after this generator to finish the doors, fan cowls and rolling gear.
@@ -21,14 +23,24 @@ import build_dreamlifter_blender as d
 
 c = d.c
 # Keep the original A321 input as default, including when imported by E195-E2.
-A320 = __name__ == '__main__' and '--' in sys.argv and sys.argv[sys.argv.index('--')+1:] == ['a320n']
-LENGTH, HALF_SPAN, HEIGHT = (37.57 if A320 else 44.51), 17.90, 11.76
-# Airbus AC A320 2-2-0: wheelbase changes from 16.90 to 12.64 m.
-# Remove two fuselage sections, preserving the nose, lifting surfaces and tail.
-WING_SHIFT = 4.26 if A320 else 0
-TAIL_SHIFT = 6.94 if A320 else 0
-ENGINE_S, ENGINE_Y = (11.14, 5.75) if A320 else (13.30, 5.23)
-TYPE = 'A320neo' if A320 else 'A321neo'
+ARGS = sys.argv[sys.argv.index('--')+1:] if __name__ == '__main__' and '--' in sys.argv else []
+if ARGS not in ([], ['a319n'], ['a320n'], ['a321n']):
+    raise ValueError('Expected -- a319n, a320n or a321n')
+MODEL_ID = ARGS[0] if ARGS else 'a321n'
+TYPE = MODEL_ID[:4].upper() + 'neo'
+SHORT = MODEL_ID in ('a319n', 'a320n')
+A319 = MODEL_ID == 'a319n'
+# AC 2-2-0: leave nose, wing and tail geometries intact. Shift the wing by
+# the change in wheelbase, and the tail by the total change in barrel length.
+LENGTH, WHEELBASE, ENGINE_S, ENGINE_Y = {
+    'a319n': (33.84, 11.04, 9.54, 5.75),
+    'a320n': (37.57, 12.64, 11.14, 5.75),
+    'a321n': (44.51, 16.90, 13.30, 5.23),
+}[MODEL_ID]
+HALF_SPAN, HEIGHT = 17.90, 11.76
+WING_SHIFT = round(16.90 - WHEELBASE, 2)
+TAIL_SHIFT = round(44.51 - LENGTH, 2)
+AFT_DOOR = 25.81 if A319 else 29.53
 UP, DOWN = d.UP, d.DOWN
 rad = math.radians
 
@@ -48,11 +60,15 @@ HULL = [(0,.018,2.92,.018), (.06,.31,2.94,.24), (.20,.57,2.99,.44),
 FAIRING = [(13.3, 1.72, 2.56, .10), (16.1, 2.00, 2.68, .53), (20.5, 2.22, 2.63, .89),
            (24.4, 2.20, 2.63, .88), (27.6, 2.00, 2.67, .44), (30.5, 1.65, 2.53, .10)]
 
-if A320:
+if SHORT:
     HULL = [(s-TAIL_SHIFT if s>30 else s, w, z, h) for s,w,z,h in HULL]
     # Fairing fades into the barrel between the two cargo doors.
     FAIRING = [(9.66,1.43,2.66,.10), (11.84,2.,2.68,.53), (16.24,2.22,2.60,.92),
                (20.14,2.20,2.67,.44), (21.56,1.42,2.73,.09)]
+    if A319:
+        # Shorter fairing run-outs clear the hold openings at 8.16 and 20.56 m.
+        FAIRING = [(9.23,1.43,2.66,.10), (10.52,2.,2.68,.53), (14.64,2.22,2.60,.92),
+                   (18.34,2.20,2.67,.44), (19.44,1.42,2.73,.09)]
 NOSE_BAY = (1.88, 5.62, .59)
 MAIN_BAY = (21.25-WING_SHIFT, 22.69-WING_SHIFT, 2.88)
 
@@ -177,12 +193,12 @@ def build_body():
     for ob in (shell, fairing):
         open_main_bay(ob)
     radome_seam()
-    if A320:
-        for s in (8.15,24.9):
+    if SHORT:
+        for s in (8.15,LENGTH-12.67):
             x = station_x(s)
             d.extrude('VHF antenna',[(x,0,5.70),(x-.16,0,6.09),(x-.21,0,6.09),(x-.27,0,5.70)],
                       (0,.038,0),'control','fuselage')
-        d.revolve('APU exhaust',(station_x(37.29),0,4.62),
+        d.revolve('APU exhaust',(station_x(LENGTH-.28),0,4.62),
                   [(0,.17),(.26,.115),(.265,.088),(.15,.082)],'dark','fuselage')
     for side in (-1, 1):
         cockpit_pane('Front windscreen',WINDSCREEN,side,front_glass_point)
@@ -193,8 +209,8 @@ def build_body():
         c.rod('Windscreen wiper arm',arm,blade,.010,d.M['seal'],'windshield',sides=8)
         c.rod('Windscreen wiper blade',front_glass_point(.22,4.25,side,.052),
               front_glass_point(.64,4.27,side,.052),.009,d.M['seal'],'windshield',sides=8)
-        if A320:
-            build_a320_windows(side)
+        if SHORT:
+            build_short_body_windows(side)
             continue
         exits = [(4.64,5.63,-28,29), (19.52,20.15,-5,19), (20.72,21.35,-5,19),
                  (27.95,28.8,-26,26), (37.35,38.29,-30,29)]
@@ -210,14 +226,19 @@ def build_body():
                 outline('Starboard cargo hatch',s0,s1,-49,-10,side)
 
 
-def build_a320_windows(side):
-    # Two pairs of fixed overwing hatches, with a window in each hatch.
-    for s in (14.43, 15.28):
+def build_short_body_windows(side):
+    # The A319neo two-class layout omits the optional forward overwing exit.
+    exits = [13.68] if A319 else [14.43, 15.28]
+    if A319:
+        windows = [6.20+.533*i for i in range(12)] + [12.83] + exits + [14.35+.533*i for i in range(20)]
+    else:
+        windows = [5.98+.533*i for i in range(15)] + exits + [15.95+.533*i for i in range(24)]
+    for s in exits:
         outline('Overwing escape hatch',s-.275,s+.275,-6.5,20.5,side)
         glazing('Exit handle',s-.10,s+.10,17,18,side,'fuselage','seal')
-    for s in [5.98+.533*i for i in range(15)] + [14.43,15.28] + [15.95+.533*i for i in range(24)]:
+    for s in windows:
         cabin_window(s,side)
-    for s in (5.04,29.53):
+    for s in (5.04,AFT_DOOR):
         # The ground-access pass carries these small fittings with the plug.
         glazing('Door handle',s-.12,s+.12,-1.8,-.55,side,'fuselage','trim')
         glazing('Viewing port',s-.053,s+.053,8,11,side,'fuselage','glass')
@@ -248,7 +269,7 @@ def move_panel(ob, joint_id, offset):
 
 def flaps(wing, tag, u0, u1):
     first = f'flap_{tag}_main'
-    if A320:
+    if SHORT:
         hinge_for(wing, first, u0, u1, .69, 35, 'flaps', DOWN)
         main = wing.solid('Flap single slot', [u0,u1], .69, 1, 'control', 'wing', first, nf=14)
         move_panel(main, first, (-.68,0,-.12))
@@ -276,9 +297,9 @@ def build_sharklet(wing, tag):
     fractions = [(.5-.5*math.cos(math.pi*i/14)) for i in range(15)]
     verts = []
     for i, (span, rise, sweep, scale) in enumerate(sections):
-        if A320:
+        if SHORT:
             # Sweep the upper part aft to the tip station on AC A320 fig. 2-2-0.
-            sweep += (23.45-wing.le(root)-1.16-.15*chord)*(rise/2.4)**1.45
+            sweep += ((21.85 if A319 else 23.45)-wing.le(root)-1.16-.15*chord)*(rise/2.4)**1.45
         prev, nxt = sections[max(0,i-1)], sections[min(i+1,len(sections)-1)]
         tangent = Vector((0, wing.side*(nxt[0]-prev[0]), nxt[1]-prev[1])).normalized()
         normal = Vector((0, -wing.side*tangent.z, wing.side*tangent.y))
@@ -298,7 +319,7 @@ def flap_fairing(wing, y, flap, hinge=.69):
     centre = (station_x(s),wing.side*y,z-.24)
     d.revolve('Fixed flap track fairing',centre,
               [(-1.33,.025),(-.96,.16),(-.48,.205),(-.23,.175)],'white','wing',sides=20,caps=True)
-    if A320:
+    if SHORT:
         # Fixed rail visible between the two halves when the carriage travels aft.
         x0, y0, z0 = centre
         c.rod('Flap carriage rail',(x0+.30,y0,z0),(x0-.49,y0,z0-.065),
@@ -345,15 +366,27 @@ def build_wing(side):
     open_main_bay(box)
     wing.solid('Wing root leading edge '+tag, [0,2.12], 0, .165, 'white', 'wing')
     slats = [(2.12,4.84),(4.9,7.45),(7.52,10.33),(10.4,13.38),(13.45,16.9)]
-    if A320:
+    if SHORT:
         slats = [(2.12,5.38),(6.12,8.58),(8.64,11.43),(11.49,14.21),(14.27,16.9)]
         wing.solid('Pylon leading edge', [5.4,6.1], 0,.165,'white','wing')
+    if A319:
+        # A separate carriage translates into the wing box, without rotating
+        # through the upper skin as it would under the slat's own pivot.
+        guide = f'leading_edge_tracks_{tag}'
+        d.joint(guide,wing.point(3,.165),(0,1,0),0,'slats','wing')
     for i, (u0,u1) in enumerate(slats,1):
         joint = f'slat_{tag}_{i}'
         a,b = wing.point(u0,.12), wing.point(u1,.12)
         d.joint(joint,a,b-a,rad(22),'slats','wing',probe=wing.point((u0+u1)/2,0),want=DOWN)
         ob = wing.solid('Leading-edge slat', [u0,u1], 0,.165,'control','wing',joint,nf=7)
         move_panel(ob,joint,(.40,0,-.08))
+        if A319:
+            for fraction in (.22,.78):
+                y = u0 + fraction*(u1-u0)
+                a = wing.point(y,.138)
+                b = wing.point(y,.165) - Vector((.49,0,0))
+                track = c.rod(f'Slat guide {tag} {i}',a,b,.026,d.M['steel'],'wing',guide,sides=10)
+                track['slide'] = (.40,0,-.025)
     root = wing.solid('Fixed inboard trailing edge', [0,2.12], .685,1,'white','wing')
     open_main_bay(root)
     main_bay_shoulders(wing)
@@ -367,7 +400,7 @@ def build_wing(side):
         a,b = wing.point(u0,.54,1), wing.point(u1,.54,1)
         d.joint(joint,a,b-a,rad(48),'spoilers','wing',probe=wing.point((u0+u1)/2,.68,1),want=UP)
         wing.skin_panel('Upper wing spoiler',u0,u1,.54,.675,1,'control','wing',joint,.025)
-    rails = (4.87,8.30,11.91) if A320 else (4.1,7.7,10.9)
+    rails = (4.87,8.30,11.91) if SHORT else (4.1,7.7,10.9)
     for y, flap in zip(rails,(inboard,outboard,outboard)):
         flap_fairing(wing,y,flap)
     build_sharklet(wing,tag)
@@ -390,8 +423,8 @@ def build_tail():
     fillet.solid('Dorsal fin root fillet',[5.40,5.45,5.56,5.74,5.94,6.15],0,1,'blue','vstab')
     for side in (-1,1):
         tag = 'L' if side>0 else 'R'
-        leading = (lambda y: 31.55+.657*y) if A320 else (lambda y: 36.3+.65*y)
-        trailing = (lambda y: 35.52+.239*y) if A320 else (lambda y: 43.85+.054*y)
+        leading = (lambda y: LENGTH-6.02+.657*y) if SHORT else (lambda y: 36.3+.65*y)
+        trailing = (lambda y: LENGTH-2.05+.239*y) if SHORT else (lambda y: 43.85+.054*y)
         h = d.Surface(leading,trailing,
                       lambda y: 4.35+.10*y,lambda _:.096,(0,1,0),UP,side)
         parent = f'trim_{tag}'
@@ -410,7 +443,7 @@ def build_engine(side):
     d.revolve('Inlet lip',centre,[(.002,1.04),(.001,1.15),(.08,1.24),(.14,1.25)],'steel','engine')
     d.revolve('Fan duct',centre,[(.08,1.035),(.56,1.00),(.72,.98)],'dark','engine')
     c.rod('Fan disk',(x-.72,y,z),(x-.78,y,z),.984,d.M['dark'],'engine',sides=40)
-    if A320:
+    if SHORT:
         # Simplified case and banding exposed under the maintenance cowls.
         d.revolve('Fan case',centre,[(.76,1.004),(.94,1.018),(1.84,1.025),(2.04,1.064)],
                   'trim','engine',caps=True)
@@ -435,7 +468,7 @@ def build_engine(side):
     joint = f'reverser_{tag}'
     d.joint(joint,centre,(1,0,0),0,'reverse','engine')
     profile = [(2.05,1.14),(2.05,1.27),(2.42,1.24),(2.97,1.12),(3.13,.99),(3.13,.91)]
-    if A320:
+    if SHORT:
         # Split the sleeve around the pylon. Keep the crown on the stationary structure.
         def arc(name, start, end, n, parent):
             verts = [(x-s,y+r*math.cos(a),z+r*math.sin(a)) for s,r in profile
@@ -517,7 +550,7 @@ def build_gear():
         for side in (-1,1):
             wheel_centre = wheel+Vector((0,side*track,0))
             d.wheel(tag,wheel_centre,joint,radius,width)
-            if A320:
+            if SHORT:
                 outer = wheel_centre + Vector((0,side*(width/2+.006),0))
                 c.rod(tag+' hub inset',outer,outer+Vector((0,side*.006,0)),
                       radius*.34,d.M['trim'],'gear',joint,sides=24)
@@ -570,12 +603,13 @@ def build():
         cockpit=(3.7,0,5.51),windshield=(2.2,.84,4.62),fuselage=(12,0,5.8),
         engine=(14.6,5.23,1.87),wingtip=(26.0,17.7,5.4),wing=(23,9,3.6),
         vstab=(39,0,10.4),hstab=(41.3,4.9,4.8),gear=(22.09,3.8,1)).items()}
-    if A320:
+    if SHORT:
         anchors.update({k:(station_x(s),y,z) for k,(s,y,z) in dict(
-            engine=(ENGINE_S+1.3,ENGINE_Y,1.87),wingtip=(22.1,17.7,5.4),wing=(18.1,9,3.6),
-            vstab=(33.8,0,10.4),hstab=(34.35,4.9,4.8),gear=(17.71,3.795,1)).items()})
+            engine=(ENGINE_S+1.3,ENGINE_Y,1.87),wingtip=(ENGINE_S+10.96,17.7,5.4),
+            wing=(ENGINE_S+6.96,9,3.6),
+            vstab=(LENGTH-3.77,0,10.4),hstab=(LENGTH-3.22,4.9,4.8),gear=(5.07+WHEELBASE,3.795,1)).items()})
         controls = [('flaps',c.tr('單縫襟翼','Single-slotted flaps','シングルスロッテッドフラップ'),0), *CONTROLS[1:]]
-        lo, hi = d.export_model('a320n','a320neo','SKY ARCHIVE / Blender — A320neo LEAP-1A',controls,anchors)
+        lo, hi = d.export_model(MODEL_ID,TYPE.lower(),f'SKY ARCHIVE / Blender — {TYPE} LEAP-1A',controls,anchors)
     else:
         lo, hi = d.export_model('a321n','a321neo','SKY ARCHIVE / Blender — A321neo ACF LEAP-1A v5',CONTROLS,anchors)
     assert abs(hi[0]-lo[0]-LENGTH)<.03 and abs(hi[1]-lo[1]-2*HALF_SPAN)<.025

@@ -1,13 +1,12 @@
 # 飛行圖鑑待建 3D 模型清單
 
-2026-12-13 · 本機 v272 · 共 210 款，已有 54 款（25.7%），待建 156 款。
+2026-12-13 · 本機 v274 · 共 210 款，已有 55 款（26.2%），待建 155 款。
 
 以 [圖鑑索引](../data/fleet.json) 的機型 ID 對照 models 內的站用 JSON 與 [盤點檔](../data/model_inventory.json)。已有模型但尚未補齊可動部件的機型不列入。依原圖鑑分類，區域客機與支線客機分列。
 
 ## 建議順序
 
-1. **Airbus A319neo**。延續 A320neo 的建模流程，依短機身版本重新定位門窗與翼根。
-2. **Airbus A321XLR**。可直接與現有 A321neo 對照，另核對機腹和起落架細節。
+1. **Airbus A321XLR**。可直接與現有 A321neo 對照，另核對機腹和起落架細節。
 
 若想換機系，Embraer E190-E2 有 E195-E2 的 Blender 工具可參考，ATR 72-600F 適合延伸現有客機版的裝卸展示。兩者都還要補部位參考圖。
 
@@ -150,11 +149,10 @@
 | [Piper M500](https://aircraft-archive.pages.dev/viewer?model=m500) | `m500` | 0 |
 | [Piper M700 Fury](https://aircraft-archive.pages.dev/viewer?model=m700) | `m700` | 0 |
 
-### 窄體客機（待建 7 款，共 26 款）
+### 窄體客機（待建 6 款，共 26 款）
 
 | 機型 | 圖鑑 ID | 圖數 |
 |---|---|---:|
-| [Airbus A319neo](https://aircraft-archive.pages.dev/viewer?model=a319n) | `a319n` | 11 |
 | [Airbus A321XLR](https://aircraft-archive.pages.dev/viewer?model=a321xlr) | `a321xlr` | 11 |
 | [Boeing 737 MAX 10](https://aircraft-archive.pages.dev/viewer?model=b3xm) | `b3xm` | 0 |
 | [Boeing 737 MAX 7](https://aircraft-archive.pages.dev/viewer?model=b37m) | `b37m` | 0 |

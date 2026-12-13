@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-13",
   "fleetCount": 210,
-  "modelCount": 54,
-  "missingCount": 156,
+  "modelCount": 55,
+  "missingCount": 155,
   "missing": [
     {
       "id": "c909",
@@ -23,11 +23,6 @@
       "id": "c939",
       "name": "COMAC C939",
       "manufacturer": "COMAC"
-    },
-    {
-      "id": "a319n",
-      "name": "Airbus A319neo",
-      "manufacturer": "Airbus"
     },
     {
       "id": "a321xlr",

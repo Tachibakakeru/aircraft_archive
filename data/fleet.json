@@ -1047,10 +1047,9 @@
         "en": "The short-fuselage A320neo-family member, combining lower-capacity economics with long-range capability.",
         "ja": "A320neoファミリーの短胴型で、低需要路線と長距離性能を両立します。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_a319n.png",
       "icao": "A19N",
-      "iata": "319",
-      "has3d": false
+      "iata": "319"
     },
     {
       "id": "a320n",

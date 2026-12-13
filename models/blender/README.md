@@ -294,3 +294,23 @@ python tools/check_model_inventory.py
 - 成品為 models/a320n.json、models/blender/a320neo.blend、models/glb/a320neo.glb。以 16 個控制通道與兩具獨立風扇呈現，網站另提供共用引擎轉速。
 - 以 401 個姿態檢查起落架與飛控周圍的淨空，另以 101 個姿態驗證地勤部件。更動吊架時須重查縫翼和反推套筒。修改襟翼時須重查固定前罩、活動後罩及滑軌。
 - 四扇客艙門、前後貨艙門、散裝行李艙門與四片風扇整流罩可開啟。翼上逃生口固定。機內僅局部表現門框、艙口和內襯，未建完整內裝。機構、開啟角度、轉速與時序是展示用近似值。
+
+## A319neo LEAP-1A（a319n）
+
+- 依 [Airbus 機型尺寸表](https://www.airbus.com/sites/g/files/jlcbta136/files/2022-02/Airbus-family-figures-booklet.pdf#page=12) 和 [A319 機場規劃手冊，第 46–47 頁](https://mediaassets.airbus.com/pm_38_916_916263-0hxcf0237y.pdf#page=46) 設定長 33.84 m、翼展 35.80 m、高 11.76 m、軸距 11.04 m、主輪距 7.59 m。A320neo 的機翼位置向前調整 1.60 m，尾段向前調整 3.73 m。LEAP-1A 進氣口距機鼻 9.54 m、距中線 5.75 m。
+- 依 [第 64 頁雙艙等布局](https://mediaassets.airbus.com/pm_38_916_916263-0hxcf0237y.pdf#page=64)、[第 74–80 頁門位與開口](https://mediaassets.airbus.com/pm_38_916_916263-0hxcf0237y.pdf#page=74) 和圖鑑 overview.jpg，保留每側 13.68 m 的翼上出口，省略 12.83 m 的選配出口。客艙門中心採 5.04 與 25.81 m，前後貨艙採門位總圖的 8.16 與 20.56 m，未裝獨立散裝艙門。
+- 每片縫翼有兩根隨行滑軌。以兩組獨立平移結構示意滑軌伸縮，避免直接跟隨縫翼旋轉而穿出翼面。滑軌形狀與行程、鉸鏈、扇葉轉速及外殼曲面為展示近似。翼上出口固定，艙內只建艙口周圍結構。
+
+在專案根目錄依序執行，前兩步都需指定 a319n。
+
+```powershell
+& D:\blender.exe -b --factory-startup --python-exit-code 1 -P tools/build_a321neo_blender.py -- a319n
+& D:\blender.exe -b --factory-startup --python-exit-code 1 -P tools/add_ground_access.py -- a319n
+& D:\blender.exe -b models/blender/a319neo.blend --python-exit-code 1 -P tools/check_gear_clearance_blender.py
+& D:\blender.exe -b --factory-startup --python-exit-code 1 -P tools/check_ground_access.py -- a319n
+python -X utf8 tools/make_thumb.py models/a319n.json assets/thumb_a319n.png
+python tools/build_silhouettes.py
+python tools/check_model_inventory.py
+```
+
+產物為 models/a319n.json、models/blender/a319neo.blend 與 models/glb/a319neo.glb。滑軌兩端在 401 個姿態逐一對縫翼與翼盒上下表面做射線測量，並檢查與吊架、套筒、整流罩及襟翼的干涉。地勤部件另查 101 個位置。網站以 15 個控制通道另加引擎轉速，共 16 項操作。

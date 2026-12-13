@@ -83,3 +83,7 @@
 ### Airbus A320neo LEAP-1A（2026-12-13）
 
 A320neo 與 A321neo 共用建模程式。使用 Blender 依序執行 `tools/build_a321neo_blender.py -- a320n`、`tools/add_ground_access.py -- a320n`，保留兩處機型參數。第一步省略參數會產生 A321neo。對完成的 a320neo.blend 執行 check_gear_clearance_blender.py，再執行 check_ground_access.py -- a320n。檢查輪艙、單縫襟翼與滑軌、縫翼與吊架、反推套筒及各扇艙門。重建指令及展示限制見 models/blender/README.md。此版圖鑑共 210 型，54 型已有 3D，156 型待補。
+
+### Airbus A319neo LEAP-1A（2026-12-13）
+
+以 Blender 依序執行 `tools/build_a321neo_blender.py -- a319n`、`tools/add_ground_access.py -- a319n`。採每側一扇翼上出口，右側前、後兩扇貨艙門。共用機翼以軸距定位，尾段以全長定位。修改前緣縫翼要驗證 20 根滑軌的兩端，在整段行程中都留在各自的縫翼與翼盒內。執行 check_gear_clearance_blender.py 及 check_ground_access.py，並核對 GLB 的滑軌平移動畫。指令及限制見 models/blender/README.md。
