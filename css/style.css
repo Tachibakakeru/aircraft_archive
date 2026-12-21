@@ -407,7 +407,9 @@ select.ed-entry option{background:var(--bg-1);color:var(--text)}
   position:absolute;left:0;top:0;
   transform:translate(-50%,-50%);
   pointer-events:auto;cursor:pointer;
-  display:flex;align-items:center;gap:0;
+  /* Project the dot centre, independently of the translated label width. */
+  display:grid;place-items:center;inline-size:24px;block-size:24px;
+  background:none;border:0;padding:0;
 }
 .hotspot .dot{
   width:14px;height:14px;border-radius:50%;
@@ -419,13 +421,14 @@ select.ed-entry option{background:var(--bg-1);color:var(--text)}
 }
 @media (hover:hover){.hotspot:hover .dot{transform:scale(1.3)}}
 .hotspot .tag{
+  position:absolute;inset-inline-start:100%;inline-size:max-content;
+  pointer-events:none;
   font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.04em;
   color:var(--text);
   background:var(--panel);
   border:1px solid var(--stroke);
   border-radius:12px;
   padding:3px 10px;
-  margin-left:6px;
   white-space:nowrap;
   backdrop-filter:blur(8px);
   opacity:0;transform:translateX(-6px);
@@ -433,6 +436,8 @@ select.ed-entry option{background:var(--bg-1);color:var(--text)}
 }
 .hotspot.active .tag{opacity:1;transform:translateX(0)}@media (hover:hover){.hotspot:hover .tag{opacity:1;transform:translateX(0)}}
 .hotspot.active .dot{background:var(--cyan);box-shadow:0 0 0 2px var(--cyan),0 2px 8px rgba(0,0,0,.4)}
+.hotspot.reverse-label .tag{inset-inline-start:auto;inset-inline-end:100%}
+.hotspot.internal.active .tag{opacity:0}
 .hotspot.dimmed{opacity:.35}
 .hotspot[hidden]{display:none}
 

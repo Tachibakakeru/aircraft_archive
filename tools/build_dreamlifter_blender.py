@@ -489,6 +489,9 @@ def export_model(model_id, blend_name, source, control_specs, anchor_points, con
     bpy.context.view_layer.update()
     world = c.world
     parts = {p: [] for p in ('cockpit', 'windshield', 'fuselage', 'engine', 'wingtip', 'wing', 'vstab', 'hstab', 'gear')}
+    # Generators may declare additional labelled parts, e.g. the XLR rear tank.
+    for part in anchor_points:
+        parts.setdefault(part, [])
     for ob in OBJECTS:
         if 'joint' not in ob:
             parts[ob['partId']].append(c.encode(ob))

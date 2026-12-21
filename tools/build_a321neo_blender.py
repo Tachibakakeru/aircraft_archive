@@ -1,5 +1,6 @@
-"""Build A321neo Cabin Flex, A320neo (-- a320n) or A319neo (-- a319n) / LEAP-1A in Blender and export archive v2.
+"""Build A321XLR (-- a321xlr), A321neo Cabin Flex, A320neo (-- a320n) or A319neo (-- a319n) / LEAP-1A in Blender and export archive v2.
 
+A321XLR: Airbus AC A321 July 2026 pp. 73-74, 107, 116, 137, 420.
 A319neo: Airbus AC A319 July 2026 pp. 46–47, 64, 74–80 and the single-exit
 configuration in assets/reference/a319n/overview.jpg.
 A320neo: Airbus AC A320 July 2026 pp. 48–49, 60–61 and 80, plus the
@@ -24,23 +25,26 @@ import build_dreamlifter_blender as d
 c = d.c
 # Keep the original A321 input as default, including when imported by E195-E2.
 ARGS = sys.argv[sys.argv.index('--')+1:] if __name__ == '__main__' and '--' in sys.argv else []
-if ARGS not in ([], ['a319n'], ['a320n'], ['a321n']):
-    raise ValueError('Expected -- a319n, a320n or a321n')
+if ARGS not in ([], ['a319n'], ['a320n'], ['a321n'], ['a321xlr']):
+    raise ValueError('Expected -- a319n, a320n, a321n or a321xlr')
 MODEL_ID = ARGS[0] if ARGS else 'a321n'
-TYPE = MODEL_ID[:4].upper() + 'neo'
+XLR = MODEL_ID == 'a321xlr'
+TYPE = 'A321XLR' if XLR else MODEL_ID[:4].upper() + 'neo'
 SHORT = MODEL_ID in ('a319n', 'a320n')
+UPDATED = SHORT or XLR
 A319 = MODEL_ID == 'a319n'
 # AC 2-2-0: leave nose, wing and tail geometries intact. Shift the wing by
 # the change in wheelbase, and the tail by the total change in barrel length.
 LENGTH, WHEELBASE, ENGINE_S, ENGINE_Y = {
     'a319n': (33.84, 11.04, 9.54, 5.75),
     'a320n': (37.57, 12.64, 11.14, 5.75),
+    'a321xlr': (44.51, 16.90, 15.40, 5.75),
     'a321n': (44.51, 16.90, 13.30, 5.23),
 }[MODEL_ID]
 HALF_SPAN, HEIGHT = 17.90, 11.76
 WING_SHIFT = round(16.90 - WHEELBASE, 2)
 TAIL_SHIFT = round(44.51 - LENGTH, 2)
-AFT_DOOR = 25.81 if A319 else 29.53
+AFT_DOOR = 36.47 if XLR else 25.81 if A319 else 29.53
 UP, DOWN = d.UP, d.DOWN
 rad = math.radians
 
@@ -69,6 +73,10 @@ if SHORT:
         # Shorter fairing run-outs clear the hold openings at 8.16 and 20.56 m.
         FAIRING = [(9.23,1.43,2.66,.10), (10.52,2.,2.68,.53), (14.64,2.22,2.60,.92),
                    (18.34,2.20,2.67,.44), (19.44,1.42,2.73,.09)]
+if XLR:
+    # Extend the belly fairing over the aft tank, fading out before the aft hold.
+    FAIRING = [(13.92,1.43,2.66,.10),(16.10,2.,2.68,.53),(20.50,2.22,2.60,.92),
+               (24.4,2.06,2.64,.93),(26.7,1.54,2.64,.92),(28.0,1.16,2.70,.75),(28.7,.8,2.73,.24)]
 NOSE_BAY = (1.88, 5.62, .59)
 MAIN_BAY = (21.25-WING_SHIFT, 22.69-WING_SHIFT, 2.88)
 
@@ -181,6 +189,18 @@ def radome_seam():
     d.mesh('Radome seal',verts,d.grid_faces(2,count,caps=False),'trim','cockpit')
 
 
+def build_rear_tank():
+    # AC A321 XLR 2-5-0, FR47 to FR49. Approximate lower fuselage envelope,
+    # hidden behind the shell until the visitor selects the RCT hotspot.
+    d.M['tank'] = c.material('Rear centre tank',(.018,.42,.80),.15)
+    half_arc = math.acos(.63/1.87)
+    section = [(1.87*math.sin(a),3.77-1.87*math.cos(a))
+               for a in (half_arc*(i/16-1) for i in range(33))]
+    verts = [(station_x(s),y,z) for s in (23.36,27.44) for y,z in section]
+    d.mesh('Integrated rear centre tank',verts,d.grid_faces(2,len(section)),
+           'tank','rct',smooth=False)
+
+
 def build_body():
     shell = c.loft(TYPE+' pressure shell', [(station_x(s), y, z, r) for s,y,z,r in c.sampled(HULL, .16)],
                    d.M['white'], 'fuselage', sides=72)
@@ -193,7 +213,7 @@ def build_body():
     for ob in (shell, fairing):
         open_main_bay(ob)
     radome_seam()
-    if SHORT:
+    if UPDATED:
         for s in (8.15,LENGTH-12.67):
             x = station_x(s)
             d.extrude('VHF antenna',[(x,0,5.70),(x-.16,0,6.09),(x-.21,0,6.09),(x-.27,0,5.70)],
@@ -209,8 +229,8 @@ def build_body():
         c.rod('Windscreen wiper arm',arm,blade,.010,d.M['seal'],'windshield',sides=8)
         c.rod('Windscreen wiper blade',front_glass_point(.22,4.25,side,.052),
               front_glass_point(.64,4.27,side,.052),.009,d.M['seal'],'windshield',sides=8)
-        if SHORT:
-            build_short_body_windows(side)
+        if UPDATED:
+            build_family_windows(side)
             continue
         exits = [(4.64,5.63,-28,29), (19.52,20.15,-5,19), (20.72,21.35,-5,19),
                  (27.95,28.8,-26,26), (37.35,38.29,-30,29)]
@@ -226,10 +246,14 @@ def build_body():
                 outline('Starboard cargo hatch',s0,s1,-49,-10,side)
 
 
-def build_short_body_windows(side):
+def build_family_windows(side):
     # The A319neo two-class layout omits the optional forward overwing exit.
     exits = [13.68] if A319 else [14.43, 15.28]
-    if A319:
+    if XLR:
+        exits = [18.70,19.54]
+        windows = ([6.15+.533*i for i in range(23)] + exits +
+                   [20.21+.533*i for i in range(12)] + [27.8+.533*i for i in range(14)])
+    elif A319:
         windows = [6.20+.533*i for i in range(12)] + [12.83] + exits + [14.35+.533*i for i in range(20)]
     else:
         windows = [5.98+.533*i for i in range(15)] + exits + [15.95+.533*i for i in range(24)]
@@ -238,7 +262,7 @@ def build_short_body_windows(side):
         glazing('Exit handle',s-.10,s+.10,17,18,side,'fuselage','seal')
     for s in windows:
         cabin_window(s,side)
-    for s in (5.04,AFT_DOOR):
+    for s in ((5.04,26.82,AFT_DOOR) if XLR else (5.04,AFT_DOOR)):
         # The ground-access pass carries these small fittings with the plug.
         glazing('Door handle',s-.12,s+.12,-1.8,-.55,side,'fuselage','trim')
         glazing('Viewing port',s-.053,s+.053,8,11,side,'fuselage','glass')
@@ -269,7 +293,7 @@ def move_panel(ob, joint_id, offset):
 
 def flaps(wing, tag, u0, u1):
     first = f'flap_{tag}_main'
-    if SHORT:
+    if SHORT or (XLR and tag.endswith("_inboard")):
         hinge_for(wing, first, u0, u1, .69, 35, 'flaps', DOWN)
         main = wing.solid('Flap single slot', [u0,u1], .69, 1, 'control', 'wing', first, nf=14)
         move_panel(main, first, (-.68,0,-.12))
@@ -297,9 +321,9 @@ def build_sharklet(wing, tag):
     fractions = [(.5-.5*math.cos(math.pi*i/14)) for i in range(15)]
     verts = []
     for i, (span, rise, sweep, scale) in enumerate(sections):
-        if SHORT:
+        if UPDATED:
             # Sweep the upper part aft to the tip station on AC A320 fig. 2-2-0.
-            sweep += ((21.85 if A319 else 23.45)-wing.le(root)-1.16-.15*chord)*(rise/2.4)**1.45
+            sweep += ((27.72 if XLR else 21.85 if A319 else 23.45)-wing.le(root)-1.16-.15*chord)*(rise/2.4)**1.45
         prev, nxt = sections[max(0,i-1)], sections[min(i+1,len(sections)-1)]
         tangent = Vector((0, wing.side*(nxt[0]-prev[0]), nxt[1]-prev[1])).normalized()
         normal = Vector((0, -wing.side*tangent.z, wing.side*tangent.y))
@@ -319,7 +343,7 @@ def flap_fairing(wing, y, flap, hinge=.69):
     centre = (station_x(s),wing.side*y,z-.24)
     d.revolve('Fixed flap track fairing',centre,
               [(-1.33,.025),(-.96,.16),(-.48,.205),(-.23,.175)],'white','wing',sides=20,caps=True)
-    if SHORT:
+    if UPDATED:
         # Fixed rail visible between the two halves when the carriage travels aft.
         x0, y0, z0 = centre
         c.rod('Flap carriage rail',(x0+.30,y0,z0),(x0-.49,y0,z0-.065),
@@ -366,10 +390,10 @@ def build_wing(side):
     open_main_bay(box)
     wing.solid('Wing root leading edge '+tag, [0,2.12], 0, .165, 'white', 'wing')
     slats = [(2.12,4.84),(4.9,7.45),(7.52,10.33),(10.4,13.38),(13.45,16.9)]
-    if SHORT:
+    if UPDATED:
         slats = [(2.12,5.38),(6.12,8.58),(8.64,11.43),(11.49,14.21),(14.27,16.9)]
         wing.solid('Pylon leading edge', [5.4,6.1], 0,.165,'white','wing')
-    if A319:
+    if A319 or XLR:
         # A separate carriage translates into the wing box, without rotating
         # through the upper skin as it would under the slat's own pivot.
         guide = f'leading_edge_tracks_{tag}'
@@ -380,7 +404,7 @@ def build_wing(side):
         d.joint(joint,a,b-a,rad(22),'slats','wing',probe=wing.point((u0+u1)/2,0),want=DOWN)
         ob = wing.solid('Leading-edge slat', [u0,u1], 0,.165,'control','wing',joint,nf=7)
         move_panel(ob,joint,(.40,0,-.08))
-        if A319:
+        if A319 or XLR:
             for fraction in (.22,.78):
                 y = u0 + fraction*(u1-u0)
                 a = wing.point(y,.138)
@@ -400,7 +424,7 @@ def build_wing(side):
         a,b = wing.point(u0,.54,1), wing.point(u1,.54,1)
         d.joint(joint,a,b-a,rad(48),'spoilers','wing',probe=wing.point((u0+u1)/2,.68,1),want=UP)
         wing.skin_panel('Upper wing spoiler',u0,u1,.54,.675,1,'control','wing',joint,.025)
-    rails = (4.87,8.30,11.91) if SHORT else (4.1,7.7,10.9)
+    rails = (4.87,8.30,11.91) if UPDATED else (4.1,7.7,10.9)
     for y, flap in zip(rails,(inboard,outboard,outboard)):
         flap_fairing(wing,y,flap)
     build_sharklet(wing,tag)
@@ -423,8 +447,8 @@ def build_tail():
     fillet.solid('Dorsal fin root fillet',[5.40,5.45,5.56,5.74,5.94,6.15],0,1,'blue','vstab')
     for side in (-1,1):
         tag = 'L' if side>0 else 'R'
-        leading = (lambda y: LENGTH-6.02+.657*y) if SHORT else (lambda y: 36.3+.65*y)
-        trailing = (lambda y: LENGTH-2.05+.239*y) if SHORT else (lambda y: 43.85+.054*y)
+        leading = (lambda y: LENGTH-6.02+.657*y) if UPDATED else (lambda y: 36.3+.65*y)
+        trailing = (lambda y: LENGTH-2.05+.239*y) if UPDATED else (lambda y: 43.85+.054*y)
         h = d.Surface(leading,trailing,
                       lambda y: 4.35+.10*y,lambda _:.096,(0,1,0),UP,side)
         parent = f'trim_{tag}'
@@ -443,7 +467,7 @@ def build_engine(side):
     d.revolve('Inlet lip',centre,[(.002,1.04),(.001,1.15),(.08,1.24),(.14,1.25)],'steel','engine')
     d.revolve('Fan duct',centre,[(.08,1.035),(.56,1.00),(.72,.98)],'dark','engine')
     c.rod('Fan disk',(x-.72,y,z),(x-.78,y,z),.984,d.M['dark'],'engine',sides=40)
-    if SHORT:
+    if UPDATED:
         # Simplified case and banding exposed under the maintenance cowls.
         d.revolve('Fan case',centre,[(.76,1.004),(.94,1.018),(1.84,1.025),(2.04,1.064)],
                   'trim','engine',caps=True)
@@ -468,7 +492,7 @@ def build_engine(side):
     joint = f'reverser_{tag}'
     d.joint(joint,centre,(1,0,0),0,'reverse','engine')
     profile = [(2.05,1.14),(2.05,1.27),(2.42,1.24),(2.97,1.12),(3.13,.99),(3.13,.91)]
-    if SHORT:
+    if UPDATED:
         # Split the sleeve around the pylon. Keep the crown on the stationary structure.
         def arc(name, start, end, n, parent):
             verts = [(x-s,y+r*math.cos(a),z+r*math.sin(a)) for s,r in profile
@@ -534,15 +558,17 @@ def bay_panel(name, start, end, inner, outer, side, underside, angle=0,
 
 def build_gear():
     # Keep the open bay panels outside the wheel sweep, then shut them after the wheels stow.
+    # AC A321 7-2-0, 101 t XLR. Tyre dimensions are nominal, uncompressed.
+    nr,nw,mr,mw = (.381,.22352,.635,.455) if XLR else (.315,.185,.5842,.4318)
     nose_pivot = Vector((station_x(5.07),0,2.70))
     for tag, pivot, wheel, axis, angle, radius, width, track, want in [
-            ('nose',nose_pivot,Vector((station_x(5.07),0,.315)),(0,1,0),92,.315,.185,.25,d.FWD),
-            *[(tag,Vector((station_x(21.54-WING_SHIFT),side*3.76,3.24)),
-               Vector((station_x(21.97-WING_SHIFT),side*3.795,.5842)),(1,0,0),80.5,.5842,.4318,.46355,(0,-side,0))
+            ('nose',nose_pivot,Vector((station_x(5.07),0,nr)),(0,1,0),92,nr,nw,.25,d.FWD),
+            *[(tag,Vector((station_x(21.54-WING_SHIFT),side*3.76,3.28 if XLR else 3.24)),
+               Vector((station_x(21.97-WING_SHIFT),side*3.795,mr)),(1,0,0),80.5,mr,mw,.46355,(0,-side,0))
               for side,tag in ((1,'L'),(-1,'R'))]]:
         joint = f'gear_{tag}'
         d.joint(joint,pivot,axis,rad(angle),'gear','gear',probe=wheel,want=want,motion=d.GEAR_TRAVEL)
-        c.rod('Gear outer oleo',pivot,pivot.lerp(wheel,.61),.10 if tag=='nose' else .154,d.M['steel'],'gear',joint)
+        c.rod('Gear outer oleo',pivot,pivot.lerp(wheel,.61),.10 if tag=='nose' else (.17 if XLR else .154),d.M['steel'],'gear',joint)
         c.rod('Gear inner oleo',pivot.lerp(wheel,.52),wheel,.075 if tag=='nose' else .105,d.M['steel'],'gear',joint)
         brace = pivot+Vector((.65 if tag=='nose' else .33,0,.02))
         c.rod('Gear drag brace',brace,pivot.lerp(wheel,.52),.058,d.M['steel'],'gear',joint)
@@ -550,7 +576,11 @@ def build_gear():
         for side in (-1,1):
             wheel_centre = wheel+Vector((0,side*track,0))
             d.wheel(tag,wheel_centre,joint,radius,width)
-            if SHORT:
+            if XLR and tag != 'nose':
+                inner = wheel_centre - Vector((0,side*width/2,0))
+                c.rod('Main brake pack',inner,inner-Vector((0,side*.074,0)),
+                      .244,d.M['trim'],'gear',joint,sides=24)
+            if UPDATED:
                 outer = wheel_centre + Vector((0,side*(width/2+.006),0))
                 c.rod(tag+' hub inset',outer,outer+Vector((0,side*.006,0)),
                       radius*.34,d.M['trim'],'gear',joint,sides=24)
@@ -592,6 +622,8 @@ def build():
                          trim=(.30,.41,.52),rubber=(.020,.025,.031)).items():
         d.M[key] = c.material(key,rgb,.45 if key=='steel' else 0)
     build_body()
+    if XLR:
+        build_rear_tank()
     for side in (-1,1):
         build_wing(side)
         build_engine(side)
@@ -603,12 +635,15 @@ def build():
         cockpit=(3.7,0,5.51),windshield=(2.2,.84,4.62),fuselage=(12,0,5.8),
         engine=(14.6,5.23,1.87),wingtip=(26.0,17.7,5.4),wing=(23,9,3.6),
         vstab=(39,0,10.4),hstab=(41.3,4.9,4.8),gear=(22.09,3.8,1)).items()}
-    if SHORT:
+    if UPDATED:
         anchors.update({k:(station_x(s),y,z) for k,(s,y,z) in dict(
             engine=(ENGINE_S+1.3,ENGINE_Y,1.87),wingtip=(ENGINE_S+10.96,17.7,5.4),
             wing=(ENGINE_S+6.96,9,3.6),
             vstab=(LENGTH-3.77,0,10.4),hstab=(LENGTH-3.22,4.9,4.8),gear=(5.07+WHEELBASE,3.795,1)).items()})
         controls = [('flaps',c.tr('單縫襟翼','Single-slotted flaps','シングルスロッテッドフラップ'),0), *CONTROLS[1:]]
+        if XLR:
+            anchors['rct'] = (station_x(25.4),0,2.52)
+            controls[0] = ('flaps',c.tr('襟翼（內單縫／外雙縫）','Flaps (single inboard / double outboard)','フラップ（内側単隙間・外側二重隙間）'),0)
         lo, hi = d.export_model(MODEL_ID,TYPE.lower(),f'SKY ARCHIVE / Blender — {TYPE} LEAP-1A',controls,anchors)
     else:
         lo, hi = d.export_model('a321n','a321neo','SKY ARCHIVE / Blender — A321neo ACF LEAP-1A v5',CONTROLS,anchors)

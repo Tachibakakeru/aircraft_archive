@@ -6,6 +6,7 @@
     "ja": "A320neoファミリーの長胴・大容量型で、中長距離路線に対応します。"
   },
   "sources": [
+    "https://www.airbus.com/en/newsroom/stories/2022-09-the-only-way-is-up-flight-testing-the-a321xlr-gathers-pace",
     "https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a320-family"
   ],
   "specifications": {
@@ -184,9 +185,9 @@
           "ja": "主翼面積と翼幅は757より小さいです。"
         },
         {
-          "zh": "後緣配置單縫襟翼與多片擾流板。",
-          "en": "Single-slotted flaps and multiple spoilers line the trailing edge.",
-          "ja": "後縁に単隙間フラップと複数スポイラーがあります。"
+          "zh": "一般 A321neo 的內外側襟翼均為雙縫，XLR 則將內側改為單縫。",
+          "en": "The standard A321neo has double-slotted inboard and outboard flaps. The XLR changes the inboard flap to a single slot.",
+          "ja": "標準のA321neoは内側と外側の両方がダブルスロット式です。XLRでは内側がシングルスロット式に変更されました。"
         },
         {
           "zh": "外翼相對短，讓加長機身比例更突出。",

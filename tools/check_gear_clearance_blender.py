@@ -1,7 +1,7 @@
 """Sample the full slider travel for gear/door mesh intersections in Blender.
 
 blender -b models/blender/dreamlifter.blend --python-exit-code 1 --python tools/check_gear_clearance_blender.py
-Also supports models/blender/a321neo.blend and A320neo / A319neo.
+Also supports models/blender/a321neo.blend and A320neo / A319neo / A321XLR.
 """
 import math
 from itertools import combinations
@@ -26,7 +26,7 @@ def check():
     guide_checks = []
     pairs = [(door, ob) for door in doors for ob in gear]
     neo = next((ob for ob in meshes if ob.name.startswith(('A321neo pressure shell',
-                                                            'A320neo pressure shell', 'A319neo pressure shell'))), None)
+                                                            'A320neo pressure shell', 'A319neo pressure shell', 'A321XLR pressure shell'))), None)
     if neo:
         shell = [ob for ob in meshes if ob == neo or ob.name.startswith(
             ('Wing-body and main gear fairing', 'Wing box', 'Fixed inboard trailing edge',
@@ -37,16 +37,21 @@ def check():
         assert wheels and flaps and tracks
         pairs += [(ob, wheel) for ob in shell for wheel in wheels]
         pairs += [(track, flap) for track in tracks for flap in flaps]
-        if neo.name.startswith(('A319','A320')):
+        if neo.name.startswith('A321XLR'):
+            tank, = [ob for ob in meshes if ob.name.startswith('Integrated rear centre tank')]
+            pairs += [(tank,ob) for ob in gear + doors + [neo]]
+            pairs += list(combinations(flaps,2))
+            assert sum(ob.name.startswith('Flap single slot') for ob in flaps) == 2
+        if neo.name.startswith(('A319','A320','A321XLR')):
             front = [ob for ob in tracks if ob.name.startswith('Fixed')]
             aft = [ob for ob in tracks if ob.name.startswith('Moving')]
             slats = [ob for ob in meshes if ob.name.startswith('Leading-edge slat')]
             sleeves = [ob for ob in meshes if ob.name.startswith('Translating reverser')]
             pylons = [ob for ob in meshes if ob.name.startswith('Engine pylon')]
-            assert (len(flaps),len(front),len(aft),len(slats),len(sleeves),len(pylons)) == (4,6,6,10,2,2)
+            assert (len(flaps),len(front),len(aft),len(slats),len(sleeves),len(pylons)) == (6 if neo.name.startswith('A321XLR') else 4,6,6,10,2,2)
             rails = [ob for ob in meshes if ob.name.startswith('Flap carriage rail')]
             assert len(rails) == 6
-            if neo.name.startswith('A319'):
+            if neo.name.startswith(('A319','A321XLR')):
                 guides = [ob for ob in meshes if ob.name.startswith('Slat guide ')]
                 assert len(guides)==20
                 for track in guides:

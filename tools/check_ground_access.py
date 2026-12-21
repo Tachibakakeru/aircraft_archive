@@ -25,7 +25,7 @@ def pose(rig, s, amount, scale):
 def check_running_gear(scene,rig,start,scale,stem,fmt):
     wheels=[s for s in rig.values() if s["id"].startswith("taxi-") and s["channel"]=="wheels"]
     if not wheels: return
-    assert len(wheels)==dict(a321_gear=3,a321neo=3,a320neo=3,a319neo=3,dreamlifter=9,concorde=5)[stem]
+    assert len(wheels)==dict(a321_gear=3,a321neo=3,a320neo=3,a319neo=3,a321xlr=3,dreamlifter=9,concorde=5)[stem]
     for frame,turn in ((1,0),(61,0),(start+12,-1),(start+36,1),(start+54,0)):
         scene.frame_set(frame)
         for wheel in wheels:

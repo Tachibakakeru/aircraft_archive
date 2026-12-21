@@ -19,7 +19,7 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
 ROOT = Path(__file__).resolve().parents[1]
-LENGTH = dict(a321=44.51, a321n=44.51, a320n=37.57, a319n=33.84, a359=66.8, concorde=61.66,
+LENGTH = dict(a321=44.51, a321n=44.51, a320n=37.57, a319n=33.84, a321xlr=44.51, a359=66.8, concorde=61.66,
               dreamlifter=71.68, atr72=27.166, an225=84., c5m=75.3)
 LABELS = {
     "reverse": ("反推裝置", "Thrust reversers", "逆推力装置"),
@@ -503,7 +503,7 @@ class Retrofit:
                     mat.diffuse_color=color
                     self.piece("Wheel valve",pts[[[0,1,2],[0,2,3]]],dict(c=color,t=0),
                                mat,"gear",roll["e"],wheel)
-        assert count==dict(a321=6,a321n=6,a320n=6,a319n=6,dreamlifter=18,concorde=10)[self.name],count
+        assert count==dict(a321=6,a321n=6,a320n=6,a319n=6,a321xlr=6,dreamlifter=18,concorde=10)[self.name],count
 
     def a321_tracks(self):
         """The legacy single wing mesh includes six disconnected fairings."""
@@ -722,7 +722,7 @@ class Retrofit:
 
     def configure(self):
         door=self.door
-        if self.name in ("a321","a321n","a320n","a319n","concorde","dreamlifter"):
+        if self.name in ("a321","a321n","a320n","a319n","a321xlr","concorde","dreamlifter"):
             self.wheel_rig()
         if self.name=="a321": self.a321_controls()
         if self.name=="dreamlifter":
@@ -737,12 +737,19 @@ class Retrofit:
                     rec["tri"]=rec["tri"][:0]
                 else:
                     del rec["ob"]
-        if self.name in ("a321","a321n","a320n","a319n","a359"):
+        if self.name in ("a321","a321n","a320n","a319n","a321xlr","a359"):
             if self.name=="a359":
                 stations=[6.82,18.86,37.93,52.55]
                 silo=5.12
                 holds=[("cargo_fwd",11.68,2.70,3.08,1.68),("cargo_aft",47.30,2.70,3.35,1.68),
                        ("bulk_door",49.99,.98,3.73,.96)]
+            elif self.name=="a321xlr":
+                # AC A321 2-7-0 XLR, centres converted to forward edges.
+                stations=[5.04-.405,26.82-.415,36.47-.405]
+                silo=2.86
+                holds=[("cargo_fwd",8.56-.91,1.82,2.25,1.24),
+                       ("cargo_aft",30.02-.91,1.82,2.25,1.23),
+                       ("bulk_door",33.22-.475,.95,2.49,.89)]
             elif self.name=="a319n":
                 # AC A319 2-7-0. Two starboard cargo doors, no separate bulk door.
                 stations=[5.04-.405,25.81-.405]
@@ -765,12 +772,17 @@ class Retrofit:
                 for side in (-1,1):
                     width = {"a319n":.81,"a320n":.82}.get(self.name,.95)
                     height = (1.80 if i==0 else 1.79) if self.name=="a319n" else 1.82
-                    door(f"access-cabin-{i+1}-{side}","cabin_doors",s,width,silo,height,side)
+                    sill = silo
+                    if self.name == "a321xlr":
+                        width = .83 if i == 1 else .81
+                        height = (1.80,1.52,1.79)[i]
+                        if i == 1: sill += .28
+                    door(f"access-cabin-{i+1}-{side}","cabin_doors",s,width,sill,height,side)
             for channel,s,w,z,h in holds:
                 bulk=channel=="bulk_door"
                 door("access-"+channel,channel,s,w,z,h,-1 if bulk and self.name=="a359" else 1,"bulk" if bulk else "cargo")
-            if self.name in ("a319n","a320n","a321n"):
-                inlet,span={"a319n":(9.54,5.75),"a320n":(11.14,5.75),"a321n":(13.30,5.23)}[self.name]
+            if self.name in ("a319n","a320n","a321n","a321xlr"):
+                inlet,span={"a321xlr":(15.40,5.75),"a319n":(9.54,5.75),"a320n":(11.14,5.75),"a321n":(13.30,5.23)}[self.name]
                 x=self.length/2-inlet
                 for center in (-span,span):
                     self.cowls(lambda r: abs(r["bounds"][0,0]-(x-2.06))<.03,

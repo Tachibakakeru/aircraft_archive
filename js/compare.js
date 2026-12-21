@@ -11,7 +11,7 @@ let selected = [];      // 目前比較的機型 id 陣列
 const $ = id => document.getElementById(id);
 
 (async () => {
-  fleet = await (await fetch("data/fleet.json?v=273")).json();
+  fleet = await (await fetch("data/fleet.json?v=275")).json();
   fleet.aircraft.sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true, sensitivity: "base" }));
 
   // 初始：網址帶 ?ids=a320,b738 或預設兩架
@@ -89,7 +89,7 @@ let diffOnly = false;
 
 async function loadData(id){
   if (dataCache[id]) return dataCache[id];
-  const d = await (await fetch(`data/${id}.json?v=${id === "a319n" ? 273 : id === "a320n" ? 271 : 183}`)).json();
+  const d = await (await fetch(`data/${id}.json?v=${["a321xlr", "a321n"].includes(id) ? 278 : id === "a319n" ? 273 : id === "a320n" ? 271 : 183}`)).json();
   dataCache[id] = d;
   return d;
 }
@@ -175,7 +175,7 @@ function silMeasure(file){
 async function renderTopCompare(){
   const host = $("cmp-top");
   if (!host) return;
-  if (!silData){ try { silData = await (await fetch("data/silhouettes.json?v=273")).json(); } catch { silData = {}; } }
+  if (!silData){ try { silData = await (await fetch("data/silhouettes.json?v=275")).json(); } catch { silData = {}; } }
   const COLORS = ["#3d95ff", "#ffb547", "#3fcf9a", "#a98bff"];
   const want = selected.slice();
   const items = (await Promise.all(want.map(async (id, i) => {

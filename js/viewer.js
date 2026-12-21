@@ -23,7 +23,7 @@ function loadData(){
   if (local){
     try { return Promise.resolve(JSON.parse(local)); } catch {}
   }
-  return fetch(`data/${MODEL_ID}.json?v=${MODEL_ID === "a319n" ? 274 : MODEL_ID === "a320n" ? 272 : MODEL_ID === "e195e2" ? 264 : MODEL_ID === "atr72" ? 260 : MODEL_ID === "c5m" ? 236 : 210}`).then(r => { if(!r.ok) throw 0; return r.json(); });
+  return fetch(`data/${MODEL_ID}.json?v=${["a321xlr", "a321n"].includes(MODEL_ID) ? 278 : MODEL_ID === "a319n" ? 274 : MODEL_ID === "a320n" ? 272 : MODEL_ID === "e195e2" ? 264 : MODEL_ID === "atr72" ? 260 : MODEL_ID === "c5m" ? 236 : 210}`).then(r => { if(!r.ok) throw 0; return r.json(); });
 }
 
 // 3D 模型是可選的（如 DC-9、707 家族等尚未建過幾何的機型只有規格文案，
@@ -32,7 +32,7 @@ function loadData(){
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetch(`models/${MODEL_ID}.json?v=${MODEL_ID === "a319n" ? 274 : MODEL_ID === "a320n" ? 272 : ["a321","a321n","a359","dreamlifter","an225","concorde","c5m","atr72"].includes(MODEL_ID) ? 270 : MODEL_ID === "e195e2" ? 267 : 224}`).then(r => r.ok ? r.json() : null).catch(() => null)
+  fetch(`models/${MODEL_ID}.json?v=${MODEL_ID === "a321xlr" ? 276 : MODEL_ID === "a319n" ? 274 : MODEL_ID === "a320n" ? 272 : ["a321","a321n","a359","dreamlifter","an225","concorde","c5m","atr72"].includes(MODEL_ID) ? 270 : MODEL_ID === "e195e2" ? 267 : 224}`).then(r => r.ok ? r.json() : null).catch(() => null)
 ]).then(([DATA, MODEL]) => init(DATA, MODEL || { parts: {}, anchors: {}, meta: {} }))
   .catch(() => fail(I18N.t("viewer.loaderror").replace("{id}", MODEL_ID)));
 
@@ -222,7 +222,22 @@ function init(DATA, MODEL){
     const g = new THREE.Group();
     g.userData.partId = pid;
     g.userData.anchor = new THREE.Vector3(...(MODEL.anchors[pid] || [0,1,0]));
-    for (const e of entries) g.add(makeMesh(e));
+    // Internal equipment is highlighted through the skin only on selection.
+    // Its hotspot and explanation chip stay reachable without blocking exterior picks.
+    g.userData.internal = PARTS[pid]?.internal === true;
+    g.visible = !g.userData.internal;
+    for (const e of entries) {
+      const mesh = makeMesh(e);
+      if (g.userData.internal) {
+        Object.assign(mesh.material, {
+          side: THREE.FrontSide, transparent: true, opacity: .84,
+          depthWrite: false, depthTest: false
+        });
+        mesh.renderOrder = 5;
+        mesh.raycast = () => {};
+      }
+      g.add(mesh);
+    }
     airplane.add(g);
     partGroups[pid] = g;
   }
@@ -456,11 +471,11 @@ function init(DATA, MODEL){
   const viewCenter = new THREE.Vector3();
   const panAxis = new THREE.Vector3();
   const PAN_LIMIT = 24;
-  // Both models are normalized by length. The shorter A319neo has a wider sweep.
+  // The neo family is normalized by length. The shorter A319neo has a wider sweep.
   // Match resize()'s portrait FOV, reserving a small margin during rotation.
   function initialRadius(){
-    if (MODEL_ID !== "a320n" && MODEL_ID !== "a319n") return 13;
-    const extent = MODEL_ID === "a319n" ? 7.15 : 6.65;
+    const extent = {a319n: 7.15, a320n: 6.65, a321xlr: 6.4}[MODEL_ID];
+    if (!extent) return 13;
     const aspect = innerWidth / innerHeight;
     const slope = Math.min(aspect, Math.tan(Math.PI / 8) * Math.max(FRAMING_ASPECT, aspect));
     return Math.max(13, extent * Math.hypot(1, 1 / slope));
@@ -625,12 +640,21 @@ function init(DATA, MODEL){
     chipsEl.appendChild(b);
   });
 
+  function clearHighlight(){
+    if (!selected) return;
+    if (selected.userData.internal) selected.visible = false;
+    setEmissive(selected, 0x000000, 0);
+  }
+
   function selectPart(id){
     if (!PARTS[id]) return;
-    if (selected) setEmissive(selected, 0x000000, 0);
+    clearHighlight();
     selected = partGroups[id] || null;
     selectedPartId = id;
-    if (selected) setEmissive(selected, 0xffb547, 0.4);
+    if (selected?.userData.internal) {
+      selected.visible = true;
+      setEmissive(selected, 0x00baff, 0.55);
+    } else if (selected) setEmissive(selected, 0xffb547, 0.4);
 
     const d = PARTS[id];
     document.getElementById("p-title").textContent = I18N.spec(F(d.name));
@@ -718,7 +742,7 @@ function init(DATA, MODEL){
 
     panel.classList.add("open");
     panel.setAttribute("aria-hidden", "false");
-    coLabel.textContent = d.en || I18N.spec(F(d.name));
+    coLabel.textContent = selected?.userData.internal ? I18N.spec(F(d.name)) : d.en || I18N.spec(F(d.name));
     coLabel.style.display = selected ? "block" : "none";
     coDot.style.display = coLine.style.display = selected ? "" : "none";
 
@@ -729,7 +753,7 @@ function init(DATA, MODEL){
   }
 
   function deselect(){
-    if (selected) setEmissive(selected, 0x000000, 0);
+    clearHighlight();
     selected = null;
     selectedPartId = null;
     panel.classList.remove("open");
@@ -743,6 +767,28 @@ function init(DATA, MODEL){
   document.getElementById("panel-close").addEventListener("click", deselect);
 
   const anchorWorld = new THREE.Vector3();
+  // Make room for the cutaway beside the drawer or above the mobile sheet.
+  // Preserve the user's orbit and pan so closing the panel restores the same view.
+  const bottomSheet = matchMedia("(max-width:640px)");
+  const cutawayOffset = new THREE.Vector2();
+  let cutawayWidth = 0;
+  function frameCutaway(blend){
+    const show = selected?.userData.internal && !takeoff;
+    if (!show && !cutawayOffset.lengthSq()) return;
+    const x = show && !bottomSheet.matches ? cutawayWidth / 2 : 0;
+    const y = show && bottomSheet.matches ? innerHeight * .14 : 0;
+    if (cutawayOffset.x === x && cutawayOffset.y === y &&
+        camera.view?.fullWidth === innerWidth && camera.view?.fullHeight === innerHeight) return;
+    const step = reducedMotion ? 1 : blend;
+    cutawayOffset.x += (x - cutawayOffset.x) * step;
+    cutawayOffset.y += (y - cutawayOffset.y) * step;
+    if (Math.abs(x - cutawayOffset.x) + Math.abs(y - cutawayOffset.y) < .1){
+      cutawayOffset.set(x,y);
+      if (!show) return camera.clearViewOffset();
+    }
+    camera.setViewOffset(innerWidth,innerHeight,cutawayOffset.x,cutawayOffset.y,innerWidth,innerHeight);
+  }
+
   function updateCallout(){
     if (!selected) return;
     anchorWorld.copy(selected.userData.anchor).applyMatrix4(selected.matrixWorld);
@@ -750,7 +796,9 @@ function init(DATA, MODEL){
     const x = ( v.x + 1) / 2 * innerWidth;
     const y = (-v.y + 1) / 2 * innerHeight;
     const lx = Math.min(Math.max(x + 70, 90), innerWidth - 90);
-    const ly = Math.max(y - 70, 60);
+    const ly = selected.userData.internal && bottomSheet.matches
+      ? Math.min(y + 48, innerHeight * .48 - 18)
+      : Math.max(y - 70, 60);
     coDot.setAttribute("cx", x);  coDot.setAttribute("cy", y);
     coLine.setAttribute("x1", x); coLine.setAttribute("y1", y);
     coLine.setAttribute("x2", lx);coLine.setAttribute("y2", ly);
@@ -839,9 +887,12 @@ function init(DATA, MODEL){
 
   PART_ORDER.forEach(id => {
     if (!partGroups[id] || !PARTS[id]) return;
-    const el = document.createElement("div");
+    const el = document.createElement("button");
+    el.type = "button";
     el.className = "hotspot";
-    el.innerHTML = `<span class="dot"></span><span class="tag">${I18N.spec(F(PARTS[id].name))}</span>`;
+    el.classList.toggle("internal", partGroups[id].userData.internal);
+    el.innerHTML = '<span class="dot"></span><span class="tag"></span>';
+    el.querySelector(".tag").textContent = I18N.spec(F(PARTS[id].name));
     el.addEventListener("click", () => selectPart(id));
     hotspotLayer.appendChild(el);
     hotspots[id] = el;
@@ -866,6 +917,7 @@ function init(DATA, MODEL){
       if (behind) continue;
       // 每幀更新位置：只改 translate（合成層），不改 left/top 以免每幀重排
       el.style.translate = `${((v.x + 1) / 2 * innerWidth).toFixed(1)}px ${((-v.y + 1) / 2 * innerHeight).toFixed(1)}px`;
+      el.classList.toggle("reverse-label", v.x > .2);
       el.classList.toggle("active", selectedPartId === id);
       el.classList.toggle("dimmed", selectedPartId && selectedPartId !== id);
     }
@@ -1636,6 +1688,7 @@ function init(DATA, MODEL){
 
   /* ── 渲染迴圈 ── */
   function resize(){
+    cutawayWidth = panel.offsetWidth;
     renderer.setSize(innerWidth, innerHeight, false);
     camera.aspect = innerWidth / innerHeight;
     // Keep enough horizontal field of view for the airframe in portrait layouts.
@@ -1684,6 +1737,7 @@ function init(DATA, MODEL){
     if (poseChanged) applyDeploy();
     if (walk) stepWalk(now);
     applyCamera();
+    frameCutaway(blend);
     updateCallout();
     updateHotspots();
     updateNavLights(now);

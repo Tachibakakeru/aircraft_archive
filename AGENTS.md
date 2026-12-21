@@ -4,7 +4,7 @@
 
 「天空檔案 / SKY ARCHIVE」是部署在 Cloudflare Pages 的純靜態航空資料網站與 PWA。它有四個可獨立瀏覽、可經驗證後編輯並發布的資料庫：
 
-1. **飛行器圖鑑**：210 個機型的資料、規格、家族、比較與可互動的 Three.js 3D 檢視器；其中 55 型已有 3D，155 型待補。
+1. **飛行器圖鑑**：210 個機型的資料、規格、家族、比較與可互動的 Three.js 3D 檢視器；其中 56 型已有 3D，154 型待補。
 2. **機場與跑道**：85,587 座機場的搜尋、跑道、衛星圖、比較、收藏與資料編輯。
 3. **全球航空公司**：目前 594 家航空公司的公司資料、呼號、機隊、樞紐、航線、收藏與航線地圖。
 4. **航空小知識**：84 個三語航空知識條目，以座艙／飛航場景的可滑動互動 UI 呈現。
@@ -210,3 +210,7 @@ A320neo 與 A321neo 共用建模程式。使用 Blender 依序執行 `tools/buil
 ### Airbus A319neo LEAP-1A（2026-12-13）
 
 以 Blender 依序執行 `tools/build_a321neo_blender.py -- a319n`、`tools/add_ground_access.py -- a319n`。採每側一扇翼上出口，右側前、後兩扇貨艙門。共用機翼以軸距定位，尾段以全長定位。修改前緣縫翼要驗證 20 根滑軌的兩端，在整段行程中都留在各自的縫翼與翼盒內。執行 check_gear_clearance_blender.py 及 check_ground_access.py，並核對 GLB 的滑軌平移動畫。指令及限制見 models/blender/README.md。
+
+### Airbus A321XLR LEAP-1A（2026-12-13）
+
+以 Blender 依序執行 `tools/build_a321neo_blender.py -- a321xlr`、`tools/add_ground_access.py -- a321xlr`。此型內側單縫、外側雙縫，每翼兩個固定翼上出口。主輪尺寸與 A321neo 不同，調整樞軸或翼身整流罩後應執行 check_gear_clearance_blender.py 與 check_ground_access.py。後中央油箱為獨立部位 `rct`，資料中的 `internal: true` 讓檢視器僅在選取時透視，關閉時恢復視角。檢查手機直向與桌面側欄都能看到油箱。指令、來源及近似範圍見 models/blender/README.md。

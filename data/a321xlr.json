@@ -6,7 +6,11 @@
     "ja": "中央燃料タンクと強化降着装置を備えたA321neoの超長距離型です。"
   },
   "sources": [
-    "https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a320-family"
+    "https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a320-family",
+    "https://mediaassets.airbus.com/pm_38_916_916230-7u6neg4lfg.pdf?fileName=aca32101-jul-2026.pdf",
+    "https://mediaassets.airbus.com/pm_38_914_914157-tlwvtuuhjj.pdf?fileName=airbus-a320-family-facts-and-figures-june-2026.pdf#page=5",
+    "https://www.airbus.com/en/newsroom/stories/2022-09-the-only-way-is-up-flight-testing-the-a321xlr-gathers-pace",
+    "https://www.airbus.com/en/newsroom/stories/2020-07-first-metal-cut-for-the-first-a321xlrs-rear-centre-tank-at-airbus"
   ],
   "specifications": {
     "機組員與載客": [
@@ -21,14 +25,26 @@
     ],
     "尺寸": [
       [
+        "全長",
+        "44.51 m"
+      ],
+      [
         "翼展",
-        "35.8 m"
+        "35.80 m"
+      ],
+      [
+        "機高",
+        "11.76 m"
       ]
     ],
     "性能": [
       [
-        "飛行距離（滿載）",
+        "操作航程",
         "8,700 km (4,700 nmi)"
+      ],
+      [
+        "最大起飛重量",
+        "101,000 kg"
       ]
     ],
     "發動機": [
@@ -43,6 +59,7 @@
     "cockpit",
     "windshield",
     "fuselage",
+    "rct",
     "engine",
     "wingtip",
     "wing",
@@ -173,9 +190,9 @@
         ]
       ],
       "fact": {
-        "zh": "A321XLR 主翼外形接近 A321neo，但為較高最大起飛重量與長程任務強化結構及襟翼系統；這些改良不全能由遠照看出。",
-        "en": "The A321XLR wing resembles the A321neo's but has structural and flap-system changes for higher maximum takeoff weight and long-range missions; not all are visible at a distance.",
-        "ja": "A321XLR主翼はA321neoに似ますが、高い最大離陸重量と長距離任務向けに構造・フラップ系統を変更しており、遠景では全て見分けられません。"
+        "zh": "從翼後方展開襟翼，觀察靠近機身的內側翼段。XLR 把這裡的雙縫襟翼改為單縫，外側仍保留雙縫。",
+        "en": "Look from behind with the flaps extended. The XLR replaces the inboard double-slotted flap next to the fuselage with a single-slotted one, while the outboard flap retains two slots.",
+        "ja": "フラップを展開して後ろから見ると、胴体に近い内側は従来のダブルスロットからシングルスロットに変わり、外側はダブルスロットのままです。"
       },
       "bullets": [
         {
@@ -225,9 +242,9 @@
         ]
       ],
       "fact": {
-        "zh": "F-WXLR 原型機裝 CFM LEAP-1A；量產 XLR 亦可依型號選擇 PW1100G-JM，不能把單張照片視為全系列唯一動力。",
-        "en": "Prototype F-WXLR carries CFM LEAP-1A engines; production XLR variants can also use PW1100G-JM, so one photograph does not define the whole fleet.",
-        "ja": "試作機F-WXLRはCFM LEAP-1Aを装備しますが、量産XLRにはPW1100G-JM型もあり、1枚の写真を全系列の唯一動力とはみなしません。"
+        "zh": "此模型採用 CFM LEAP-1A。打開風扇整流罩可以看見風扇機匣，反推套筒則在它後方滑動。",
+        "en": "This model shows the CFM LEAP-1A. Open the cowls to reveal the fan case and slide the reverser sleeve behind it.",
+        "ja": "このモデルはCFM LEAP-1A搭載仕様です。ファンカウルを開くとファンケースが見え、その後ろで逆推力装置のスリーブが動きます。"
       },
       "bullets": [
         {
@@ -360,9 +377,9 @@
       },
       "en": "LANDING GEAR",
       "summary": {
-        "zh": "XLR 的起落架與周邊結構針對更高最大起飛重量強化，但仍維持 A321 家族的雙輪前三點式配置。外觀差異不大，不能只靠輪組判斷。",
-        "en": "The XLR landing gear and surrounding structure are reinforced for higher maximum take-off weight while retaining the A321 family's twin-wheel tricycle arrangement. External differences are subtle, so the gear alone is not a reliable identifier.",
-        "ja": "XLRの降着装置と周辺構造は高い最大離陸重量に合わせて強化されますが、A321系の各脚2輪式前輪配置を維持します。外観差は小さく、脚だけでは確実に識別できません。"
+        "zh": "為配合最高 101 噸的起飛重量，XLR 強化了起落架、機輪和煞車。前後輪軸距為 16.90 公尺，左右主起落架中心相距 7.59 公尺。",
+        "en": "The XLR uses strengthened landing gear, wheels and brakes for a maximum takeoff weight of 101 tonnes. Wheelbase is 16.90 m and main gear track is 7.59 m.",
+        "ja": "最大離陸重量101トンに対応するため、降着装置、車輪、ブレーキを強化しました。前脚から主脚までの距離は16.90 m、左右主脚の中心間隔は7.59 mです。"
       },
       "specs": [
         [
@@ -381,9 +398,9 @@
       },
       "bullets": [
         {
-          "zh": "每側主腳只有兩個輪胎。",
-          "en": "Each main leg carries only two tyres.",
-          "ja": "各主脚は2輪だけです。"
+          "zh": "每側兩個主輪，輪胎標稱直徑 1.27 公尺、寬 455 毫米。",
+          "en": "Each main leg has two tyres, nominally 1.27 m in diameter and 455 mm wide.",
+          "ja": "各主脚にタイヤが2本あり、公称外径は1.27 m、幅は455 mmです。"
         },
         {
           "zh": "主腳柱短，收進翼身整流罩。",
@@ -552,6 +569,43 @@
             "ja": "実機翼端装置の外形"
           },
           "source": "https://commons.wikimedia.org/wiki/File:Hamburg-Finkenwerder_Airport_Airbus_Industrie_Airbus_A321-251NY_F-WXLR_(DSC05191).jpg"
+        }
+      ]
+    },
+    "rct": {
+      "name": {
+        "zh": "後中央油箱",
+        "en": "Rear Centre Tank",
+        "ja": "後部中央燃料タンク"
+      },
+      "en": "REAR CENTRE TANK · RCT",
+      "internal": true,
+      "summary": {
+        "zh": "在 3D 檢視器選取此部位，藍色區域會標出後中央油箱（RCT）的大致位置。從機身側面看，它就在主輪艙後方、後貨艙前方的客艙地板下，可容納約 12,900 公升燃油。",
+        "en": "Select this part in the 3D viewer for a blue overlay showing the approximate position of the Rear Centre Tank (RCT). Viewed from the side, it sits beneath the cabin floor between the main gear bay and the aft hold. It holds about 12,900 litres of fuel.",
+        "ja": "3Dビューアでこの部位を選択すると、後部中央燃料タンク（RCT）のおよその位置が青色で表示されます。機体の側面から見ると、客室床下の主脚格納室と後方貨物室の間にあり、約12,900リットルの燃料を搭載できます。"
+      },
+      "fact": {
+        "zh": "這具油箱與機身結構整合，能利用機腹的弧形空間。相較於在貨艙內安裝數具額外中央油箱（ACT），同樣的油量能留出更多貨艙空間。",
+        "en": "The permanent tank follows the curve of the lower fuselage. Compared with carrying the same fuel in several removable Additional Centre Tanks (ACTs), it leaves more room for cargo.",
+        "ja": "胴体と一体化したタンクは機体下部の曲面に沿っています。着脱式の追加中央タンク（ACT）を複数使って同じ量の燃料を搭載する場合よりも、貨物スペースを広く確保できます。"
+      },
+      "specs": [
+        [
+          "RCT",
+          "12,900 L"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/a321xlr/overview.jpg?v=c05a5cdbba35",
+          "caption": {
+            "zh": "實機位置對照，油箱位於主輪後方的機腹內，外部無法直接看見。",
+            "en": "Exterior reference. The tank is concealed inside the belly aft of the main gear.",
+            "ja": "実機での位置の目安。タンクは主脚後方の胴体内にあり、外からは見えません。"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Hamburg-Finkenwerder_Airport_Airbus_Industrie_Airbus_A321-251NY_F-WXLR_(DSC05146).jpg"
         }
       ]
     }

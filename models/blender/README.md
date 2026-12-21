@@ -314,3 +314,21 @@ python tools/check_model_inventory.py
 ```
 
 產物為 models/a319n.json、models/blender/a319neo.blend 與 models/glb/a319neo.glb。滑軌兩端在 401 個姿態逐一對縫翼與翼盒上下表面做射線測量，並檢查與吊架、套筒、整流罩及襟翼的干涉。地勤部件另查 101 個位置。網站以 15 個控制通道另加引擎轉速，共 16 項操作。
+
+## Airbus A321XLR · LEAP-1A
+
+本站原創展示模型，沿用 A320neo 家族的 Blender 產生器。未使用原廠 CAD、貼圖或商標。網站檔 `models/a321xlr.json`、Blender 檔 `models/blender/a321xlr.blend`、動畫檔 `models/glb/a321xlr.glb`。建模與地勤分件兩步須依序執行。從專案根目錄執行下列 PowerShell 指令。
+
+```powershell
+& D:lender.exe -b --factory-startup --python-exit-code 1 -P tools/build_a321neo_blender.py -- a321xlr
+& D:lender.exe -b --factory-startup --python-exit-code 1 -P tools/add_ground_access.py -- a321xlr
+& D:lender.exe -b models/blender/a321xlr.blend --python-exit-code 1 -P tools/check_gear_clearance_blender.py
+& D:lender.exe -b --factory-startup --python-exit-code 1 -P tools/check_ground_access.py -- a321xlr
+python tools/make_thumb.py models/a321xlr.json assets/thumb_a321xlr.png
+python tools/build_silhouettes.py
+python tools/check_model_inventory.py
+```
+
+- 依 [Airbus A320 Family Facts and Figures](https://mediaassets.airbus.com/pm_38_914_914157-tlwvtuuhjj.pdf?fileName=airbus-a320-family-facts-and-figures-june-2026.pdf#page=5) 及 [AC A321 2026 年 7 月版](https://mediaassets.airbus.com/pm_38_916_916230-7u6neg4lfg.pdf?fileName=aca32101-jul-2026.pdf#page=73) PDF 頁 73–74、107、116、137、420，機長 44.51 m、翼展 35.80 m、機高 11.76 m、軸距 16.90 m、主輪距 7.59 m。主輪採 1270 × 455 R22，前輪採 30 × 8.8 R15 的未受壓標稱尺寸。機體採本站 F-WXLR 照片所示的雙翼上出口配置，艙門中心按第 116 頁全機站位圖定位。
+- [Airbus 試飛資料](https://www.airbus.com/en/newsroom/stories/2022-09-the-only-way-is-up-flight-testing-the-a321xlr-gathers-pace) 說明內側改為單縫襟翼，本模型外側保留雙縫。含 20 根活動縫翼導軌、6 組分段襟翼滑軌整流罩、兩具可旋轉風扇、反推套筒、風扇整流罩、6 扇客艙與勤務門、3 扇貨艙門。401 姿態檢查涵蓋輪艙門、輪胎對外殼、油箱對輪組、襟翼間與整流罩等，地勤動作另抽樣 101 姿態。
+- [後中央油箱 RCT 原廠說明](https://www.airbus.com/en/newsroom/stories/2020-07-first-metal-cut-for-the-first-a321xlrs-rear-centre-tank-at-airbus)。建模以主輪艙與後貨艙間的機身下半部概略表示，12,900 L 為原廠容量。藍色透視是網站解說效果。Blender 與 GLB 保留外殼內的獨立網格。未建油箱內部、完整客艙與貨艙內裝。翼上出口固定，翼身整流罩輪廓、機輪樞軸、襟翼行程及地勤時序為展示近似。

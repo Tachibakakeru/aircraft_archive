@@ -1111,10 +1111,9 @@
         "en": "The extra-long-range A321neo derivative with an integrated centre tank and reinforced landing gear.",
         "ja": "中央燃料タンクと強化降着装置を備えたA321neoの超長距離型です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_a321xlr.png",
       "icao": "A21N",
-      "iata": "32Q",
-      "has3d": false
+      "iata": "32Q"
     },
     {
       "id": "a338",

@@ -5,7 +5,7 @@
    不另建資料結構——編輯照片/文字沿用 editor.html 既有機制。
    ═══════════════════════════════════════════════ */
 
-const PART_ORDER = ["overview", "cockpit", "windshield", "fuselage", "engine", "wingtip", "wing", "vstab", "hstab", "gear"];
+const PART_ORDER = ["overview", "cockpit", "windshield", "fuselage", "rct", "engine", "wingtip", "wing", "vstab", "hstab", "gear"];
 const $ = id => document.getElementById(id);
 const F = v => I18N.field(v);
 
@@ -15,7 +15,7 @@ let idA = "b738", idB = "a320";
 let pickerA = null, pickerB = null;
 
 (async () => {
-  fleet = await (await fetch("data/fleet.json?v=273")).json();
+  fleet = await (await fetch("data/fleet.json?v=275")).json();
   fleet.aircraft.sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true, sensitivity: "base" }));
 
   const params = new URLSearchParams(location.search);
@@ -38,7 +38,7 @@ let pickerA = null, pickerB = null;
 
 async function loadData(id){
   if (dataCache[id]) return dataCache[id];
-  const d = await (await fetch(`data/${id}.json?v=${id === "a319n" ? 273 : id === "a320n" ? 271 : 183}`)).json();
+  const d = await (await fetch(`data/${id}.json?v=${["a321xlr", "a321n"].includes(id) ? 278 : id === "a319n" ? 273 : id === "a320n" ? 271 : 183}`)).json();
   dataCache[id] = d;
   return d;
 }
