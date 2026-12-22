@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-23",
   "fleetCount": 210,
-  "modelCount": 86,
-  "missingCount": 124,
+  "modelCount": 96,
+  "missingCount": 114,
   "missing": [
     {
       "id": "c929",
@@ -130,36 +130,6 @@
       "manufacturer": "Airbus Corporate Jets"
     },
     {
-      "id": "c172",
-      "name": "Cessna 172 Skyhawk",
-      "manufacturer": "Cessna"
-    },
-    {
-      "id": "c182",
-      "name": "Cessna 182 Skylane",
-      "manufacturer": "Cessna"
-    },
-    {
-      "id": "c182t",
-      "name": "Cessna Turbo Skylane",
-      "manufacturer": "Cessna"
-    },
-    {
-      "id": "c206",
-      "name": "Cessna Turbo Stationair HD",
-      "manufacturer": "Cessna"
-    },
-    {
-      "id": "c208",
-      "name": "Cessna Caravan",
-      "manufacturer": "Cessna"
-    },
-    {
-      "id": "c208b",
-      "name": "Cessna Grand Caravan EX",
-      "manufacturer": "Cessna"
-    },
-    {
       "id": "bonanza",
       "name": "Beechcraft Bonanza G36",
       "manufacturer": "Beechcraft"
@@ -205,16 +175,6 @@
       "manufacturer": "Piper"
     },
     {
-      "id": "archerlx",
-      "name": "Piper Archer LX",
-      "manufacturer": "Piper"
-    },
-    {
-      "id": "archerdx",
-      "name": "Piper Archer DX",
-      "manufacturer": "Piper"
-    },
-    {
       "id": "pilot100i",
       "name": "Piper Pilot 100i",
       "manufacturer": "Piper"
@@ -238,16 +198,6 @@
       "id": "sr22t",
       "name": "Cirrus SR22T G7+",
       "manufacturer": "Cirrus Aircraft"
-    },
-    {
-      "id": "da20",
-      "name": "Diamond DA20 Series",
-      "manufacturer": "Diamond Aircraft"
-    },
-    {
-      "id": "da40",
-      "name": "Diamond DA40 Series",
-      "manufacturer": "Diamond Aircraft"
     },
     {
       "id": "da42",

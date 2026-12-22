@@ -141,3 +141,9 @@ A320neo 與 A321neo 共用建模程式。使用 Blender 依序執行 `tools/buil
 
 - 圖鑑共 210 型，86 型有 3D、124 型待補。用 `tools/build_business_jets.py` 重建 g400、g800、cl3500 或 global8000。G400 是 2024 年首飛的新世代機種。Global 7500 和 8000 尺寸相同，按實拍機號記錄窗列，勿用窗數單獨判定型別。
 - 每次修改後機身、發動機站位或整流罩，核對兩側吊架內端與機身、外端與固定短艙的接合。以對應 .blend 執行 `tools/check_e195e2_blender.py`，另查活動風扇罩、反推門全行程。吊架不能只接在活動罩上。來源、示意值與步驟見 [模型說明](models/blender/README.md)。
+
+### 2026-12-23｜v299 固定起落架單發機
+
+- 210 型中 96 型有 3D，114 型待補。以 Blender 背景執行 `tools/build_ga_blender.py -- <id>` 重建 c172、c182、c182t、c206、c208、c208b、archerlx、archerdx、da20、da40。以對應的 .blend 執行 `tools/check_ga_blender.py` 後再執行 `tools/export_blender_glb.py`。詳見 models/blender/README.md。
+- `fixedGear` 保留三輪接地與旋轉，不建輪艙或輪架俯仰。`takeoffFlaps: 0` 略過放襟翼階段。定距槳只有轉速，可變距槳將葉片掛在轉軸下。Caravan 以 `betaProp` 連鎖正槳距、低轉速與反推，滾轉擾流板共用副翼通道，左右分別檢查。T206H 以 `flapDoorLock` 互鎖襟翼與貨門。再次修改時測試來回操作及切換途中的指令。
+- 這批每架配十個三語部位及十張有來源的局部實拍。DA20、DA40 的模型和規格分別採 C1 與 NG，系列索引仍保留。

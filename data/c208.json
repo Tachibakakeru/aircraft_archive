@@ -6,7 +6,10 @@
     "ja": "簡易滑走路で旅客・貨物任務に使える単発ターボプロップです。"
   },
   "sources": [
-    "https://cessna.txtav.com/en/turboprop/caravan"
+    "https://cessna.txtav.com/en/turboprop/caravan",
+    "https://cessna.txtav.com/-/media/cessna/files/product-cards/turboprop/caravan_product_card.pdf",
+    "https://data.tmorris.net/aviation/poh/rsv/doc/cessna-poh/Cessna_208_C208B-G1000_Grandcaravan_POH-PIM_2008.pdf#page=391",
+    "https://c-98.vilsystem.com/INSP_C-98/operacoes/POH%20C-98%20Caravinha/section%207%20-%20Airplane%20and%20Systems%20Descriptions.pdf#page=55"
   ],
   "specifications": {
     "機組員與載客": [
@@ -21,13 +24,21 @@
     ],
     "尺寸": [
       [
+        "全長",
+        "11.45 m"
+      ],
+      [
         "翼展",
-        "15.9 m"
+        "15.88 m"
+      ],
+      [
+        "機高",
+        "4.52 m"
       ]
     ],
     "性能": [
       [
-        "飛行距離（滿載）",
+        "操作航程",
         "1,982 km (1,070 nmi)"
       ]
     ],
@@ -37,5 +48,341 @@
         "1 × Pratt & Whitney Canada PT6A-114A"
       ]
     ]
-  }
+  },
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "en": "Overall profile",
+      "summary": {
+        "zh": "208 Caravan 675 的長機鼻容納渦槳引擎。與 EX 並排時，可比對翼根前後的機身長度。",
+        "en": "A long nose houses the 208 Caravan 675 turboprop. Compare the cabin lengths ahead of and behind the wing against the EX.",
+        "ja": "208 Caravan 675は長い機首にターボプロップを搭載します。翼の前後の胴体長をEXと比べてください。"
+      },
+      "specs": [
+        [
+          "全長",
+          "11.45 m"
+        ],
+        [
+          "翼展",
+          "15.88 m"
+        ],
+        [
+          "機高",
+          "4.52 m"
+        ]
+      ],
+      "fact": {
+        "zh": "208 Caravan 675 的最大航程為 1,982 km (1,070 nmi)，適用條件見原廠規格。乘員、油量與巡航功率都會影響可飛距離。",
+        "en": "The published maximum range of the 208 Caravan 675 is 1,982 km (1,070 nmi) under manufacturer conditions. Payload, fuel and cruise power affect the distance flown.",
+        "ja": "208 Caravan 675のメーカー公表の最大航続距離は1,982 km (1,070 nmi)です。搭載量、燃料、巡航出力によって実際の距離は変わります。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/c208/overview.jpg?v=e168d915f9d9",
+          "caption": {
+            "zh": "208 Caravan 675 · 整體外型（裁切）",
+            "en": "208 Caravan 675 · Overall profile (crop)",
+            "ja": "208 Caravan 675 · 全体外観（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_208_Caravan_675_(N740TA,_cn_20800704)_(4-9-2024).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "駕駛艙左右各有一扇門，機組人員可直接上下機，與後方乘客分流。",
+        "en": "A door on each side of the cockpit gives crew access independent of the aft passenger entrance.",
+        "ja": "左右の操縦室ドアから直接乗り降りでき、後部の乗客用出入口と分かれています。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/c208/cockpit.jpg?v=ceb3e4d36bfa",
+          "caption": {
+            "zh": "208 Caravan 675 · 駕駛艙外觀（裁切）",
+            "en": "208 Caravan 675 · Cockpit exterior (crop)",
+            "ja": "208 Caravan 675 · 操縦室外観（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_208_Caravan_675_(N740TA,_cn_20800704)_(4-9-2024).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "en": "Cockpit windows",
+      "summary": {
+        "zh": "正面可見中央窗柱。向兩側看，前窗下緣接到引擎整流罩上緣。",
+        "en": "Look for the centre post and follow the lower windscreen edge to the top of the cowling.",
+        "ja": "正面中央に支柱があり、前窓の下端はエンジンカウル上部に続きます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/c208/windshield.jpg?v=a2c61b3ef074",
+          "caption": {
+            "zh": "208 Caravan 675 · 駕駛艙外窗（裁切）",
+            "en": "208 Caravan 675 · Cockpit windows (crop)",
+            "ja": "208 Caravan 675 · コックピット窓（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_208_Caravan_675_(N740TA,_cn_20800704)_(4-9-2024).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "左後方是上下分開的貨門，右後方乘客門的下半部帶有登機梯。",
+        "en": "The rear cargo door splits on the left. Steps fold down with the lower right passenger door.",
+        "ja": "左後方の貨物扉は上下に分かれ、右側の乗客用ドア下部が階段になります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/c208/fuselage.jpg?v=44630151034d",
+          "caption": {
+            "zh": "208 浮筒型 G-MDJE · 機身（裁切）",
+            "en": "208 floatplane G-MDJE · Fuselage (crop)",
+            "ja": "208 フロート装備 G-MDJE · 胴体（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:G-MDJE_(9151482169).jpg",
+          "author": "Mark Harkin",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎與螺旋槳",
+        "en": "Engine and propeller",
+        "ja": "エンジンとプロペラ"
+      },
+      "en": "Engine and propeller",
+      "summary": {
+        "zh": "PT6A-114A 配三葉可逆槳。反推時槳葉轉向負槳距，槳軸仍沿原方向旋轉。",
+        "en": "The PT6A-114A turns three reversible blades. For reverse thrust the blades change pitch while shaft rotation keeps the same direction.",
+        "ja": "PT6A-114Aは逆ピッチ対応の3枚プロペラを回します。逆推力時も軸の回転方向は変わりません。"
+      },
+      "specs": [
+        [
+          "型號",
+          "1 × Pratt & Whitney Canada PT6A-114A"
+        ]
+      ],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/c208/engine.jpg?v=8e948c8e707c",
+          "caption": {
+            "zh": "208 Caravan 675 · 引擎與螺旋槳（裁切）",
+            "en": "208 Caravan 675 · Engine and propeller (crop)",
+            "ja": "208 Caravan 675 · エンジンとプロペラ（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_208_Caravan_675_(N740TA,_cn_20800704)_(4-9-2024).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "外翼在副翼外端收尾。沿翼尖尋找左紅、右綠的位置燈。",
+        "en": "The tip caps the wing beyond the aileron. Look for red on the left and green on the right.",
+        "ja": "補助翼の外側に翼端があります。左の赤と右の緑の位置灯を探してください。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/c208/wingtip.jpg?v=17e2916ab6bc",
+          "caption": {
+            "zh": "208 Caravan 675 · 翼尖（裁切）",
+            "en": "208 Caravan 675 · Wingtip (crop)",
+            "ja": "208 Caravan 675 · 翼端（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_208_Caravan_675_(N740TA,_cn_20800704)_(4-9-2024).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "滾轉時，上偏副翼同側的擾流板會在一定行程後抬起。試著將副翼滑桿往兩邊拉。",
+        "en": "After some upward aileron travel, the spoiler on that side rises. Try moving the roll control both ways.",
+        "ja": "補助翼が一定量上がると同じ側のスポイラーが開きます。左右に操作してみてください。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/c208/wing.jpg?v=411979b3b46c",
+          "caption": {
+            "zh": "208 Caravan 675 · 主翼（裁切）",
+            "en": "208 Caravan 675 · Wing (crop)",
+            "ja": "208 Caravan 675 · 主翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_208_Caravan_675_(N740TA,_cn_20800704)_(4-9-2024).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "Vertical stabilizer",
+      "summary": {
+        "zh": "垂尾前段固定，後緣方向舵左右偏轉。從後上方可看清分界。",
+        "en": "The fin stays fixed as the rudder swings to either side. Look down from behind to see the hinge line.",
+        "ja": "垂直安定板は固定され、後縁の方向舵が左右に動きます。斜め後ろから境界が見えます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/c208/vstab.jpg?v=37a53e3d780c",
+          "caption": {
+            "zh": "208 浮筒型 G-MDJE · 垂直尾翼（裁切）",
+            "en": "208 floatplane G-MDJE · Vertical stabilizer (crop)",
+            "ja": "208 フロート装備 G-MDJE · 垂直尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:G-MDJE_(9151482169).jpg",
+          "author": "Mark Harkin",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "Horizontal stabilizer",
+      "summary": {
+        "zh": "水平安定面裝在垂尾根部附近。從側面看，改變俯仰時只有後緣升降舵偏轉。",
+        "en": "The stabilizer sits near the base of the fin. From the side, watch only its trailing-edge elevators move in pitch.",
+        "ja": "水平安定板は垂直尾翼の付け根付近にあり、ピッチ操作で後縁の昇降舵が動きます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/c208/hstab.jpg?v=4538e911a467",
+          "caption": {
+            "zh": "208 浮筒型 G-MDJE · 水平尾翼（裁切）",
+            "en": "208 floatplane G-MDJE · Horizontal stabilizer (crop)",
+            "ja": "208 フロート装備 G-MDJE · 水平尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:G-MDJE_(9151482169).jpg",
+          "author": "Mark Harkin",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        }
+      ]
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "左右各一個主輪，前輪可轉向。固定式起落架在離地後仍然外露，沒有收輪艙門。",
+        "en": "A steerable nosewheel leads two single main wheels. The fixed gear stays visible in flight and needs no bay doors.",
+        "ja": "操向式の前輪と左右各1輪の主輪を備え、固定脚のため離陸後も見え、格納扉はありません。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/c208/gear.jpg?v=e541c5229c11",
+          "caption": {
+            "zh": "208 Caravan 675 · 起落架（裁切）",
+            "en": "208 Caravan 675 · Landing gear (crop)",
+            "ja": "208 Caravan 675 · 着陸装置（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_208_Caravan_675_(N740TA,_cn_20800704)_(4-9-2024).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    }
+  },
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }

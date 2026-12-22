@@ -15,7 +15,8 @@ FAMILIES = [
     'a319n a320n a321n a321xlr', 'b37m b38m b39m b3xm',
     'a338 a339', 'a359 a35k', 'atr72 atr72f', 'e175 e190e2 e195e2',
     'b763f b77f b779 b78x', 'c909 c919 cl650', 'c5a c5b c5c c5m',
-    'g400 g500 g600 g700 g800', 'global5500 global6500 global7500 global8000', 'cl3500 cl650'
+    'g400 g500 g600 g700 g800', 'global5500 global6500 global7500 global8000', 'cl3500 cl650',
+    'c172 c182 c182t c206', 'c208 c208b', 'archerlx archerdx', 'da20 da40'
 ]
 
 

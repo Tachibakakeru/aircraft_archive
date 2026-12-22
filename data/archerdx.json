@@ -6,7 +6,8 @@
     "ja": "Jet A対応ディーゼルサイクルエンジンを搭載するArcher練習型です。"
   },
   "sources": [
-    "https://www.piper.com/model/archer-dx/"
+    "https://www.piper.com/model/archer-dx/",
+    "https://www.piper.com/wp-content/uploads/2019/01/2026_Trainer_Brochure_V2.pdf"
   ],
   "specifications": {
     "機組員與載客": [
@@ -21,14 +22,22 @@
     ],
     "尺寸": [
       [
+        "全長",
+        "7.30 m"
+      ],
+      [
         "翼展",
-        "10.7 m"
+        "10.80 m"
+      ],
+      [
+        "機高",
+        "2.20 m"
       ]
     ],
     "性能": [
       [
-        "飛行距離（滿載）",
-        "1,570 km (848 nmi)"
+        "操作航程",
+        "1,565 km (845 nmi)"
       ]
     ],
     "發動機": [
@@ -37,5 +46,341 @@
         "1 × Continental CD-155"
       ]
     ]
-  }
+  },
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "en": "Overall profile",
+      "summary": {
+        "zh": "Archer DX 沿用 PA-28 的低翼輪廓，機鼻改裝柴油循環引擎與三葉槳。",
+        "en": "The Archer DX pairs the PA-28 low wing with a compression-ignition engine and a three-blade propeller.",
+        "ja": "Archer DXはPA-28の低翼に圧縮着火エンジンと3枚プロペラを組み合わせます。"
+      },
+      "specs": [
+        [
+          "全長",
+          "7.30 m"
+        ],
+        [
+          "翼展",
+          "10.80 m"
+        ],
+        [
+          "機高",
+          "2.20 m"
+        ]
+      ],
+      "fact": {
+        "zh": "PA-28-181 Archer DX 的最大航程為 1,565 km (845 nmi)，適用條件見原廠規格。乘員、油量與巡航功率都會影響可飛距離。",
+        "en": "The published maximum range of the PA-28-181 Archer DX is 1,565 km (845 nmi) under manufacturer conditions. Payload, fuel and cruise power affect the distance flown.",
+        "ja": "PA-28-181 Archer DXのメーカー公表の最大航続距離は1,565 km (845 nmi)です。搭載量、燃料、巡航出力によって実際の距離は変わります。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/archerdx/overview.jpg?v=814149a72153",
+          "caption": {
+            "zh": "PA-28-181 Archer DX · 整體外型（裁切）",
+            "en": "PA-28-181 Archer DX · Overall profile (crop)",
+            "ja": "PA-28-181 Archer DX · 全体外観（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_Archer_DX,_EBACE_2018,_Le_Grand-Saconnex_(BL7C0509).jpg",
+          "author": "Matti Blume",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "從右側翼根踏上機翼，再經右側艙門進入前後兩排座位。",
+        "en": "Access is over the right wing root through a single cabin door serving both rows.",
+        "ja": "右主翼の付け根を通り、右側のドアから前後の座席に乗り込みます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/archerdx/cockpit.jpg?v=0fc750f97a94",
+          "caption": {
+            "zh": "PA-28-181 Archer DX · 駕駛艙外觀（裁切）",
+            "en": "PA-28-181 Archer DX · Cockpit exterior (crop)",
+            "ja": "PA-28-181 Archer DX · 操縦室外観（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:AERO_Friedrichshafen_2018,_Friedrichshafen_(1X7A4817).jpg",
+          "author": "Matti Blume",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "en": "Cockpit windows",
+      "summary": {
+        "zh": "正面可見中央窗柱。向兩側看，前窗下緣接到引擎整流罩上緣。",
+        "en": "Look for the centre post and follow the lower windscreen edge to the top of the cowling.",
+        "ja": "正面中央に支柱があり、前窓の下端はエンジンカウル上部に続きます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/archerdx/windshield.jpg?v=5371c45857e6",
+          "caption": {
+            "zh": "PA-28-181 Archer DX · 駕駛艙外窗（裁切）",
+            "en": "PA-28-181 Archer DX · Cockpit windows (crop)",
+            "ja": "PA-28-181 Archer DX · コックピット窓（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:AERO_Friedrichshafen_2018,_Friedrichshafen_(1X7A4817).jpg",
+          "author": "Matti Blume",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "右側客艙門後方另設行李艙口，後座窗下可見門縫。",
+        "en": "Look below the rear windows for the baggage hatch aft of the right cabin door.",
+        "ja": "右側の乗降口の後ろ、後席窓の下に荷物室の扉があります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/archerdx/fuselage.jpg?v=b79da67fd0e5",
+          "caption": {
+            "zh": "PA-28-181 Archer DX · 機身（裁切）",
+            "en": "PA-28-181 Archer DX · Fuselage (crop)",
+            "ja": "PA-28-181 Archer DX · 胴体（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_Archer_DX,_EBACE_2018,_Le_Grand-Saconnex_(BL7C0509).jpg",
+          "author": "Matti Blume",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎與螺旋槳",
+        "en": "Engine and propeller",
+        "ja": "エンジンとプロペラ"
+      },
+      "en": "Engine and propeller",
+      "summary": {
+        "zh": "CD-155 使用噴射燃油，以壓縮點火，驅動三葉恆速槳。",
+        "en": "The CD-155 uses compression ignition and jet fuel to drive a three-blade constant-speed propeller.",
+        "ja": "CD-155はジェット燃料を圧縮着火させ、3枚定速プロペラを駆動します。"
+      },
+      "specs": [
+        [
+          "型號",
+          "1 × Continental CD-155"
+        ]
+      ],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/archerdx/engine.jpg?v=a8526292c9a6",
+          "caption": {
+            "zh": "PA-28-181 Archer DX · 引擎與螺旋槳（裁切）",
+            "en": "PA-28-181 Archer DX · Engine and propeller (crop)",
+            "ja": "PA-28-181 Archer DX · エンジンとプロペラ（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:AERO_Friedrichshafen_2018,_Friedrichshafen_(1X7A4817).jpg",
+          "author": "Matti Blume",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "外翼在副翼外端收尾。沿翼尖尋找左紅、右綠的位置燈。",
+        "en": "The tip caps the wing beyond the aileron. Look for red on the left and green on the right.",
+        "ja": "補助翼の外側に翼端があります。左の赤と右の緑の位置灯を探してください。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/archerdx/wingtip.jpg?v=5852a5ec805f",
+          "caption": {
+            "zh": "PA-28-181 Archer DX · 翼尖（裁切）",
+            "en": "PA-28-181 Archer DX · Wingtip (crop)",
+            "ja": "PA-28-181 Archer DX · 翼端（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_Archer_DX,_EBACE_2018,_Le_Grand-Saconnex_(BL7C0509).jpg",
+          "author": "Matti Blume",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "低翼由翼根向外上反。從翼後可分辨成對下偏的內側襟翼和反向動作的外側副翼。",
+        "en": "The low wing rises toward the tips. From behind, compare paired inboard flap motion with opposing outboard ailerons.",
+        "ja": "低翼には上反角があります。後ろから内側のフラップと左右逆に動く外側の補助翼を比べてください。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/archerdx/wing.jpg?v=f912e52b386c",
+          "caption": {
+            "zh": "PA-28-181 Archer DX · 主翼（裁切）",
+            "en": "PA-28-181 Archer DX · Wing (crop)",
+            "ja": "PA-28-181 Archer DX · 主翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_Archer_DX,_EBACE_2018,_Le_Grand-Saconnex_(BL7C0509).jpg",
+          "author": "Matti Blume",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "Vertical stabilizer",
+      "summary": {
+        "zh": "垂尾前段固定，後緣方向舵左右偏轉。從後上方可看清分界。",
+        "en": "The fin stays fixed as the rudder swings to either side. Look down from behind to see the hinge line.",
+        "ja": "垂直安定板は固定され、後縁の方向舵が左右に動きます。斜め後ろから境界が見えます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/archerdx/vstab.jpg?v=3a110ae438fd",
+          "caption": {
+            "zh": "PA-28-181 Archer DX · 垂直尾翼（裁切）",
+            "en": "PA-28-181 Archer DX · Vertical stabilizer (crop)",
+            "ja": "PA-28-181 Archer DX · 垂直尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:AERO_Friedrichshafen_2018,_Friedrichshafen_(1X7A4817).jpg",
+          "author": "Matti Blume",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "全動平尾",
+        "en": "Stabilator",
+        "ja": "全遊動式水平尾翼"
+      },
+      "en": "Stabilator",
+      "summary": {
+        "zh": "水平尾翼整片轉動。後緣的反伺服片能增加操縱手感，也用於配平。模型可分別操作兩者。",
+        "en": "The entire stabilator pivots. Its anti-servo tab adds control feel and provides trim. Try both controls independently.",
+        "ja": "水平尾翼全体が回転します。後縁のアンチサーボタブは操舵力を増し、トリムも担います。模型では個別に動かせます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/archerdx/hstab.jpg?v=1ae00396c585",
+          "caption": {
+            "zh": "PA-28-181 Archer DX · 全動平尾（裁切）",
+            "en": "PA-28-181 Archer DX · Stabilator (crop)",
+            "ja": "PA-28-181 Archer DX · 全遊動式水平尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_Archer_DX,_EBACE_2018,_Le_Grand-Saconnex_(BL7C0509).jpg",
+          "author": "Matti Blume",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "左右各一個主輪，前輪可轉向。固定式起落架在離地後仍然外露，沒有收輪艙門。",
+        "en": "A steerable nosewheel leads two single main wheels. The fixed gear stays visible in flight and needs no bay doors.",
+        "ja": "操向式の前輪と左右各1輪の主輪を備え、固定脚のため離陸後も見え、格納扉はありません。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/archerdx/gear.jpg?v=aa703161860f",
+          "caption": {
+            "zh": "PA-28-181 Archer DX · 起落架（裁切）",
+            "en": "PA-28-181 Archer DX · Landing gear (crop)",
+            "ja": "PA-28-181 Archer DX · 着陸装置（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:AERO_Friedrichshafen_2018,_Friedrichshafen_(1X7A4817).jpg",
+          "author": "Matti Blume",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    }
+  },
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }

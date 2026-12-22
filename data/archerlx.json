@@ -6,7 +6,8 @@
     "ja": "PA-28ファミリーの現代的な4座個人旅行型です。"
   },
   "sources": [
-    "https://www.piper.com/model/archer-lx/"
+    "https://www.piper.com/model/archer-lx/",
+    "https://www.piper.com/wp-content/uploads/2019/01/2026_Archer_LX_Foldover.pdf"
   ],
   "specifications": {
     "機組員與載客": [
@@ -21,13 +22,21 @@
     ],
     "尺寸": [
       [
+        "全長",
+        "7.30 m"
+      ],
+      [
         "翼展",
-        "10.7 m"
+        "10.80 m"
+      ],
+      [
+        "機高",
+        "2.20 m"
       ]
     ],
     "性能": [
       [
-        "飛行距離（滿載）",
+        "操作航程",
         "967 km (522 nmi)"
       ]
     ],
@@ -37,5 +46,341 @@
         "1 × Lycoming IO-360-B4A"
       ]
     ]
-  }
+  },
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "en": "Overall profile",
+      "summary": {
+        "zh": "四座 Archer LX 採低翼，座艙位於翼根上方。雙葉槳是與 DX 比較時最容易找到的差異。",
+        "en": "Four seats sit above the low wing of the Archer LX. The two-blade propeller is an easy way to distinguish it from the DX.",
+        "ja": "4座のArcher LXは主翼付け根の上に客室があります。DXとの見分けには2枚プロペラが役立ちます。"
+      },
+      "specs": [
+        [
+          "全長",
+          "7.30 m"
+        ],
+        [
+          "翼展",
+          "10.80 m"
+        ],
+        [
+          "機高",
+          "2.20 m"
+        ]
+      ],
+      "fact": {
+        "zh": "PA-28-181 Archer LX 的最大航程為 967 km (522 nmi)，適用條件見原廠規格。乘員、油量與巡航功率都會影響可飛距離。",
+        "en": "The published maximum range of the PA-28-181 Archer LX is 967 km (522 nmi) under manufacturer conditions. Payload, fuel and cruise power affect the distance flown.",
+        "ja": "PA-28-181 Archer LXのメーカー公表の最大航続距離は967 km (522 nmi)です。搭載量、燃料、巡航出力によって実際の距離は変わります。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/archerlx/overview.jpg?v=91315cdb43a8",
+          "caption": {
+            "zh": "PA-28-181 Archer LX · 整體外型（裁切）",
+            "en": "PA-28-181 Archer LX · Overall profile (crop)",
+            "ja": "PA-28-181 Archer LX · 全体外観（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_PA-28-181_Archer_LX_(N563DF,_cn_2881563)_(10-20-2022).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "從右側翼根踏上機翼，再經右側艙門進入前後兩排座位。",
+        "en": "Access is over the right wing root through a single cabin door serving both rows.",
+        "ja": "右主翼の付け根を通り、右側のドアから前後の座席に乗り込みます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/archerlx/cockpit.jpg?v=ecda5e407e04",
+          "caption": {
+            "zh": "PA-28-181 Archer LX · 駕駛艙外觀（裁切）",
+            "en": "PA-28-181 Archer LX · Cockpit exterior (crop)",
+            "ja": "PA-28-181 Archer LX · 操縦室外観（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_PA-28-181_Archer_LX_(N563DF,_cn_2881563)_(10-20-2022).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "en": "Cockpit windows",
+      "summary": {
+        "zh": "正面可見中央窗柱。向兩側看，前窗下緣接到引擎整流罩上緣。",
+        "en": "Look for the centre post and follow the lower windscreen edge to the top of the cowling.",
+        "ja": "正面中央に支柱があり、前窓の下端はエンジンカウル上部に続きます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/archerlx/windshield.jpg?v=2b60adcc84e7",
+          "caption": {
+            "zh": "PA-28-181 Archer LX · 駕駛艙外窗（裁切）",
+            "en": "PA-28-181 Archer LX · Cockpit windows (crop)",
+            "ja": "PA-28-181 Archer LX · コックピット窓（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_PA-28-181_Archer_LX_(N563DF,_cn_2881563)_(10-20-2022).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "右側客艙門後方另設行李艙口，後座窗下可見門縫。",
+        "en": "Look below the rear windows for the baggage hatch aft of the right cabin door.",
+        "ja": "右側の乗降口の後ろ、後席窓の下に荷物室の扉があります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/archerlx/fuselage.jpg?v=90571ea88e15",
+          "caption": {
+            "zh": "PA-28-181 Archer LX · 機身（裁切）",
+            "en": "PA-28-181 Archer LX · Fuselage (crop)",
+            "ja": "PA-28-181 Archer LX · 胴体（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_PA-28-181_Archer_LX_(N563DF,_cn_2881563)_(10-20-2022).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎與螺旋槳",
+        "en": "Engine and propeller",
+        "ja": "エンジンとプロペラ"
+      },
+      "en": "Engine and propeller",
+      "summary": {
+        "zh": "IO-360-B4A 使用航空汽油，驅動雙葉固定螺距槳。",
+        "en": "The IO-360-B4A burns aviation gasoline and turns a two-blade fixed-pitch propeller.",
+        "ja": "IO-360-B4Aは航空ガソリンを使い、固定ピッチの2枚プロペラを回します。"
+      },
+      "specs": [
+        [
+          "型號",
+          "1 × Lycoming IO-360-B4A"
+        ]
+      ],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/archerlx/engine.jpg?v=b5bc7aafa952",
+          "caption": {
+            "zh": "PA-28-181 Archer LX · 引擎與螺旋槳（裁切）",
+            "en": "PA-28-181 Archer LX · Engine and propeller (crop)",
+            "ja": "PA-28-181 Archer LX · エンジンとプロペラ（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_PA-28-181_Archer_LX_(N563DF,_cn_2881563)_(10-20-2022).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "外翼在副翼外端收尾。沿翼尖尋找左紅、右綠的位置燈。",
+        "en": "The tip caps the wing beyond the aileron. Look for red on the left and green on the right.",
+        "ja": "補助翼の外側に翼端があります。左の赤と右の緑の位置灯を探してください。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/archerlx/wingtip.jpg?v=5c1e614d45a3",
+          "caption": {
+            "zh": "PA-28-181 Archer LX · 翼尖（裁切）",
+            "en": "PA-28-181 Archer LX · Wingtip (crop)",
+            "ja": "PA-28-181 Archer LX · 翼端（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_PA-28-181_Archer_LX_(N563DF,_cn_2881563)_(10-20-2022).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "低翼由翼根向外上反。從翼後可分辨成對下偏的內側襟翼和反向動作的外側副翼。",
+        "en": "The low wing rises toward the tips. From behind, compare paired inboard flap motion with opposing outboard ailerons.",
+        "ja": "低翼には上反角があります。後ろから内側のフラップと左右逆に動く外側の補助翼を比べてください。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/archerlx/wing.jpg?v=e60cde606b7d",
+          "caption": {
+            "zh": "PA-28-181 Archer LX · 主翼（裁切）",
+            "en": "PA-28-181 Archer LX · Wing (crop)",
+            "ja": "PA-28-181 Archer LX · 主翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_PA-28-181_Archer_LX_(N563DF,_cn_2881563)_(10-20-2022).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "Vertical stabilizer",
+      "summary": {
+        "zh": "垂尾前段固定，後緣方向舵左右偏轉。從後上方可看清分界。",
+        "en": "The fin stays fixed as the rudder swings to either side. Look down from behind to see the hinge line.",
+        "ja": "垂直安定板は固定され、後縁の方向舵が左右に動きます。斜め後ろから境界が見えます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/archerlx/vstab.jpg?v=eec686db7a48",
+          "caption": {
+            "zh": "PA-28-181 Archer LX · 垂直尾翼（裁切）",
+            "en": "PA-28-181 Archer LX · Vertical stabilizer (crop)",
+            "ja": "PA-28-181 Archer LX · 垂直尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_PA-28-181_Archer_LX_(N563DF,_cn_2881563)_(10-20-2022).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "全動平尾",
+        "en": "Stabilator",
+        "ja": "全遊動式水平尾翼"
+      },
+      "en": "Stabilator",
+      "summary": {
+        "zh": "水平尾翼整片轉動。後緣的反伺服片能增加操縱手感，也用於配平。模型可分別操作兩者。",
+        "en": "The entire stabilator pivots. Its anti-servo tab adds control feel and provides trim. Try both controls independently.",
+        "ja": "水平尾翼全体が回転します。後縁のアンチサーボタブは操舵力を増し、トリムも担います。模型では個別に動かせます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/archerlx/hstab.jpg?v=135c49a29de7",
+          "caption": {
+            "zh": "PA-28-181 Archer LX · 全動平尾（裁切）",
+            "en": "PA-28-181 Archer LX · Stabilator (crop)",
+            "ja": "PA-28-181 Archer LX · 全遊動式水平尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_PA-28-181_Archer_LX_(N563DF,_cn_2881563)_(10-20-2022).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "左右各一個主輪，前輪可轉向。固定式起落架在離地後仍然外露，沒有收輪艙門。",
+        "en": "A steerable nosewheel leads two single main wheels. The fixed gear stays visible in flight and needs no bay doors.",
+        "ja": "操向式の前輪と左右各1輪の主輪を備え、固定脚のため離陸後も見え、格納扉はありません。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/archerlx/gear.jpg?v=e60573533c71",
+          "caption": {
+            "zh": "PA-28-181 Archer LX · 起落架（裁切）",
+            "en": "PA-28-181 Archer LX · Landing gear (crop)",
+            "ja": "PA-28-181 Archer LX · 着陸装置（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_PA-28-181_Archer_LX_(N563DF,_cn_2881563)_(10-20-2022).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    }
+  },
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }

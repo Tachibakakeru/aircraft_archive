@@ -117,6 +117,19 @@ function reverseSequence(reverse, speed, elapsed, blocked=false){
   return {speed:Math.min(speed,next), position};
 }
 
+// Conflicting commands must return to neutral before the next part moves.
+// Use actual positions as well as targets so a quick reversal stays safe.
+function coupledControl(meta,id){
+  if (meta?.flapDoorLock){
+    if (id==="cargo_aft") return "flaps";
+    if (id==="flaps") return "cargo_aft";
+  }
+  if (meta?.betaProp){
+    if (id==="reverse") return "pitch";
+    if (id==="pitch") return "reverse";
+  }
+}
+
 function fail(html){
   overlayTag.textContent = "LOAD ERROR";
   overlayTag.style.animation = "none";
@@ -129,7 +142,7 @@ function loadData(){
   if (local){
     try { return Promise.resolve(JSON.parse(local)); } catch {}
   }
-  return fetch(`data/${MODEL_ID}.json?v=${["a321xlr", "a321n", "e190e2", "atr72f", "b37m", "b38m", "b39m", "b3xm", "e175", "e195e2", "c919", "a35k", "a338", "a339", "b78x", "b779", "b77f", "b763f", "c909", "c5a", "c5b", "c5c", "g500", "g600", "g700", "global5500", "global6500", "global7500", "cl650", "g400", "g800", "cl3500", "global8000"].includes(MODEL_ID) ? 298 : MODEL_ID === "a319n" ? 274 : MODEL_ID === "a320n" ? 272 : MODEL_ID === "atr72" ? 260 : MODEL_ID === "c5m" ? 236 : 210}`).then(r => { if(!r.ok) throw 0; return r.json(); });
+  return fetch(`data/${MODEL_ID}.json?v=${["a321xlr", "a321n", "e190e2", "atr72f", "b37m", "b38m", "b39m", "b3xm", "e175", "e195e2", "c919", "a35k", "a338", "a339", "b78x", "b779", "b77f", "b763f", "c909", "c5a", "c5b", "c5c", "g500", "g600", "g700", "global5500", "global6500", "global7500", "cl650", "g400", "g800", "cl3500", "global8000", "c172", "c182", "c182t", "c206", "c208", "c208b", "archerlx", "archerdx", "da20", "da40"].includes(MODEL_ID) ? 299 : MODEL_ID === "a319n" ? 274 : MODEL_ID === "a320n" ? 272 : MODEL_ID === "atr72" ? 260 : MODEL_ID === "c5m" ? 236 : 210}`).then(r => { if(!r.ok) throw 0; return r.json(); });
 }
 
 // 3D 模型是可選的（尚未建模的機型只有規格文案，
@@ -138,7 +151,7 @@ function loadData(){
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetch(`models/${MODEL_ID}.json?v=298`).then(r => r.ok ? r.json() : null).catch(() => null)
+  fetch(`models/${MODEL_ID}.json?v=299`).then(r => r.ok ? r.json() : null).catch(() => null)
 ]).then(([DATA, MODEL]) => init(DATA, MODEL || { parts: {}, anchors: {}, meta: {} }))
   .catch(() => fail(I18N.t("viewer.loaderror").replace("{id}", MODEL_ID)));
 
@@ -1373,6 +1386,8 @@ function init(DATA, MODEL){
   const channelInputs = new Map();
   function setChannel(id, value, animateDeploy = false){
     const state = articulation[id];
+    const other = value && coupledControl(MODEL?.meta,id);
+    if (other && articulation[other]?.target) setChannel(other,0,true);
     state.target = value;
     state.animateDeploy = animateDeploy;
     const control = channelInputs.get(id);
@@ -1640,7 +1655,7 @@ function init(DATA, MODEL){
   if (has3D && !["heli", "ask21"].includes(MODEL_ID)){
     btnTakeoff.hidden = false;
     const flapChannels = ["flaps", "slats"].filter(id => articulation[id]);
-    const hasTakeoffFlaps = flapChannels.length > 0 || surfaces.some(s => !s.userData.channel && (s.userData.type === "flap" || s.userData.type === "slat"));
+    const hasTakeoffFlaps = (flapChannels.length > 0 && MODEL.meta?.takeoffFlaps !== 0) || surfaces.some(s => !s.userData.channel && (s.userData.type === "flap" || s.userData.type === "slat"));
     const preflight = hasTakeoffFlaps ? 2 : 0;
     const duration = 12 + preflight;
     const bounds = new THREE.Box3();
@@ -1759,6 +1774,7 @@ function init(DATA, MODEL){
         const focusRadius=Math.min(30,Math.max(13,11/aspect));
         radius=chaseRadius*(1-wingFocus)+focusRadius*wingFocus;
       }
+      if (MODEL.meta?.fixedGear && articulation.pitch) setChannel("pitch",.16*smooth((flightT-6.4)/3.1));
       if (hasTakeoffFlaps){
         const flaps=.42*smooth(t/1.7)*(1-smooth((flightT-8.8)/1.9));
         if (Math.abs(flaps-takeoff.flaps)>.0001){ takeoff.flaps=flaps; applyDeploy(); }
@@ -1895,7 +1911,8 @@ function init(DATA, MODEL){
     airplane.userData.updateTakeoff?.(now);
     const {reverse,gear} = articulation;
     const speed=splitThrust ? Math.max(...splitThrust) : engineSpeed;
-    const seq=reverseSequence(reverse,speed,Math.min(seconds,.5),
+    const pitchActive=MODEL?.meta?.betaProp && articulation.pitch?.now>0;
+    const seq=reverseSequence(reverse,speed,Math.min(seconds,.5),pitchActive ||
       gear?.now>0 || articulation.fan_cowl?.now>0 || articulation.engine_access?.now>0);
     if (seq.speed!==speed){
       const pair=splitThrust?.map(n=>Math.min(n,seq.speed));
@@ -1921,6 +1938,10 @@ function init(DATA, MODEL){
       if (state.now === target) continue;
       if ((state===articulation.fan_cowl || state===articulation.engine_access) && target>0 && reverse?.now>0) continue;
       if (state===gear && target>0 && reverse?.now>0) continue;
+      if (target>0 && MODEL?.meta?.flapDoorLock &&
+          ((state===articulation.flaps && articulation.cargo_aft.now>0) ||
+           (state===articulation.cargo_aft && articulation.flaps.now>0))) continue;
+      if (target>0 && MODEL?.meta?.betaProp && state===articulation.pitch && reverse?.now>0) continue;
       const diff = target - state.now;
       const direct = reducedMotion && !takeoff && !state.animateDeploy;
       if (state===reverse){

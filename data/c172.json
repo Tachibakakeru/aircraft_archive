@@ -6,7 +6,8 @@
     "ja": "世界で最も広く使われる4座単発練習・旅行機の一つです。"
   },
   "sources": [
-    "https://cessna.txtav.com/en/piston/skyhawk"
+    "https://cessna.txtav.com/en/piston/cessna-skyhawk",
+    "https://cessna.txtav.com/-/media/cessna/files/product-cards/piston/skyhawk_product_card.pdf"
   ],
   "specifications": {
     "機組員與載客": [
@@ -21,13 +22,21 @@
     ],
     "尺寸": [
       [
+        "全長",
+        "8.28 m"
+      ],
+      [
         "翼展",
-        "11.0 m"
+        "11.00 m"
+      ],
+      [
+        "機高",
+        "2.72 m"
       ]
     ],
     "性能": [
       [
-        "飛行距離（滿載）",
+        "操作航程",
         "1,185 km (640 nmi)"
       ]
     ],
@@ -37,5 +46,341 @@
         "1 × Lycoming IO-360-L2A"
       ]
     ]
-  }
+  },
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "en": "Overall profile",
+      "summary": {
+        "zh": "172S 的高翼、斜撐桿和雙葉槳是辨識這架四座教練機的線索。",
+        "en": "A braced high wing and two blades identify this four-seat 172S trainer.",
+        "ja": "高翼の支柱と2枚プロペラが4座練習機172Sの目印です。"
+      },
+      "specs": [
+        [
+          "全長",
+          "8.28 m"
+        ],
+        [
+          "翼展",
+          "11.00 m"
+        ],
+        [
+          "機高",
+          "2.72 m"
+        ]
+      ],
+      "fact": {
+        "zh": "172S Skyhawk 的最大航程為 1,185 km (640 nmi)，適用條件見原廠規格。乘員、油量與巡航功率都會影響可飛距離。",
+        "en": "The published maximum range of the 172S Skyhawk is 1,185 km (640 nmi) under manufacturer conditions. Payload, fuel and cruise power affect the distance flown.",
+        "ja": "172S Skyhawkのメーカー公表の最大航続距離は1,185 km (640 nmi)です。搭載量、燃料、巡航出力によって実際の距離は変わります。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/c172/overview.jpg?v=fd5ae9598ed6",
+          "caption": {
+            "zh": "172S Skyhawk · 整體外型（裁切）",
+            "en": "172S Skyhawk · Overall profile (crop)",
+            "ja": "172S Skyhawk · 全体外観（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_172S_Skyhawk_SP_(N832ER,_cn_172S12669)_(9-19-2022).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "前排並坐兩人。側門上緣緊鄰翼根，開門時可看見斜撐桿與門框的相對位置。",
+        "en": "Two people sit abreast up front. Open either door to compare the upper frame with the wing root and lift strut.",
+        "ja": "前席は横並びです。ドアを開き、上枠と主翼の付け根、支柱の位置を見比べられます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/c172/cockpit.jpg?v=348c02268cba",
+          "caption": {
+            "zh": "172S Skyhawk · 駕駛艙外觀（裁切）",
+            "en": "172S Skyhawk · Cockpit exterior (crop)",
+            "ja": "172S Skyhawk · 操縦室外観（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:2001_N793SP_Cessna_172S_Skyhawk_Front_View_at_Doylestown_Airport,_Pennsylvania.jpg",
+          "author": "DYLspotter",
+          "license": "CC0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      ]
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "en": "Cockpit windows",
+      "summary": {
+        "zh": "前風擋沿機鼻向後上方傾斜，上緣抵達主翼前緣附近。斜撐桿在側窗外。",
+        "en": "The screen slopes back toward the leading edge above the cabin. Look for the lift strut outside the side window.",
+        "ja": "機首から後方へ傾く前窓の上端は主翼前縁付近に達し、側窓の外には翼支柱があります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/c172/windshield.jpg?v=8f108c6e7d61",
+          "caption": {
+            "zh": "172S Skyhawk · 駕駛艙外窗（裁切）",
+            "en": "172S Skyhawk · Cockpit windows (crop)",
+            "ja": "172S Skyhawk · コックピット窓（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:2001_N793SP_Cessna_172S_Skyhawk_Front_View_at_Doylestown_Airport,_Pennsylvania.jpg",
+          "author": "DYLspotter",
+          "license": "CC0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "從左側可見主艙門後方的行李艙口，尾段截面向後逐漸縮小。",
+        "en": "On the left a baggage hatch sits aft of the main door. Follow the taper of the fuselage toward the tail.",
+        "ja": "左の乗降口の後ろに荷物室の扉があり、胴体は尾部に向けて細くなります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/c172/fuselage.jpg?v=8c3d9145886f",
+          "caption": {
+            "zh": "172S Skyhawk · 機身（裁切）",
+            "en": "172S Skyhawk · Fuselage (crop)",
+            "ja": "172S Skyhawk · 胴体（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_172S_Skyhawk_SP_(N832ER,_cn_172S12669)_(9-19-2022).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎與螺旋槳",
+        "en": "Engine and propeller",
+        "ja": "エンジンとプロペラ"
+      },
+      "en": "Engine and propeller",
+      "summary": {
+        "zh": "雙葉固定螺距槳由四缸 IO-360-L2A 驅動。改變轉速時，槳葉安裝角保持固定。",
+        "en": "A four-cylinder IO-360-L2A drives two fixed-pitch blades. Changing RPM leaves the blade angle unchanged.",
+        "ja": "4気筒IO-360-L2Aが固定ピッチの2枚プロペラを回します。回転数を変えても取付角は一定です。"
+      },
+      "specs": [
+        [
+          "型號",
+          "1 × Lycoming IO-360-L2A"
+        ]
+      ],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/c172/engine.jpg?v=7e1576056dba",
+          "caption": {
+            "zh": "172S Skyhawk · 引擎與螺旋槳（裁切）",
+            "en": "172S Skyhawk · Engine and propeller (crop)",
+            "ja": "172S Skyhawk · エンジンとプロペラ（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:2001_N793SP_Cessna_172S_Skyhawk_Front_View_at_Doylestown_Airport,_Pennsylvania.jpg",
+          "author": "DYLspotter",
+          "license": "CC0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      ]
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "外翼在副翼外端收尾。沿翼尖尋找左紅、右綠的位置燈。",
+        "en": "The tip caps the wing beyond the aileron. Look for red on the left and green on the right.",
+        "ja": "補助翼の外側に翼端があります。左の赤と右の緑の位置灯を探してください。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/c172/wingtip.jpg?v=44e8775ab47c",
+          "caption": {
+            "zh": "172S Skyhawk · 翼尖（裁切）",
+            "en": "172S Skyhawk · Wingtip (crop)",
+            "ja": "172S Skyhawk · 翼端（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_172S_Skyhawk_SP_SP-KLP,_Gliwice_2017.06.03.jpg",
+          "author": "Wlodek k1",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "主翼由斜撐桿支承。從下方看內側襟翼與支架的動作，再比較翼尖附近的副翼。",
+        "en": "A diagonal strut braces the high wing. From below, compare the inboard flap brackets with the ailerons near the tips.",
+        "ja": "高翼を斜めの支柱が支えます。下から内側のフラップ支持部と翼端近くの補助翼を比べられます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/c172/wing.jpg?v=7c3ee2ad5ab4",
+          "caption": {
+            "zh": "172S Skyhawk · 主翼（裁切）",
+            "en": "172S Skyhawk · Wing (crop)",
+            "ja": "172S Skyhawk · 主翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:2001_N793SP_Cessna_172S_Skyhawk_Front_View_at_Doylestown_Airport,_Pennsylvania.jpg",
+          "author": "DYLspotter",
+          "license": "CC0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "Vertical stabilizer",
+      "summary": {
+        "zh": "垂尾前段固定，後緣方向舵左右偏轉。從後上方可看清分界。",
+        "en": "The fin stays fixed as the rudder swings to either side. Look down from behind to see the hinge line.",
+        "ja": "垂直安定板は固定され、後縁の方向舵が左右に動きます。斜め後ろから境界が見えます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/c172/vstab.jpg?v=e238b2869345",
+          "caption": {
+            "zh": "172S Skyhawk · 垂直尾翼（裁切）",
+            "en": "172S Skyhawk · Vertical stabilizer (crop)",
+            "ja": "172S Skyhawk · 垂直尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_172S_Skyhawk_SP_(N832ER,_cn_172S12669)_(9-19-2022).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "Horizontal stabilizer",
+      "summary": {
+        "zh": "水平安定面裝在垂尾根部附近。從側面看，改變俯仰時只有後緣升降舵偏轉。",
+        "en": "The stabilizer sits near the base of the fin. From the side, watch only its trailing-edge elevators move in pitch.",
+        "ja": "水平安定板は垂直尾翼の付け根付近にあり、ピッチ操作で後縁の昇降舵が動きます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/c172/hstab.jpg?v=b3cbd5c5d0f5",
+          "caption": {
+            "zh": "172S Skyhawk · 水平尾翼（裁切）",
+            "en": "172S Skyhawk · Horizontal stabilizer (crop)",
+            "ja": "172S Skyhawk · 水平尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_172S_Skyhawk_SP_(N832ER,_cn_172S12669)_(9-19-2022).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "左右各一個主輪，前輪可轉向。固定式起落架在離地後仍然外露，沒有收輪艙門。",
+        "en": "A steerable nosewheel leads two single main wheels. The fixed gear stays visible in flight and needs no bay doors.",
+        "ja": "操向式の前輪と左右各1輪の主輪を備え、固定脚のため離陸後も見え、格納扉はありません。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/c172/gear.jpg?v=6ff7e9702117",
+          "caption": {
+            "zh": "172S Skyhawk · 起落架（裁切）",
+            "en": "172S Skyhawk · Landing gear (crop)",
+            "ja": "172S Skyhawk · 着陸装置（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:2001_N793SP_Cessna_172S_Skyhawk_Front_View_at_Doylestown_Airport,_Pennsylvania.jpg",
+          "author": "DYLspotter",
+          "license": "CC0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      ]
+    }
+  },
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }

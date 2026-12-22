@@ -525,3 +525,38 @@ Blender 第 1–121 格收放輪組與飛控，121–181 格展示地勤及轉�
 - 四型均為單軸雙輪主架，起飛不附加多軸俯仰。模型以雙瓣反推配合低轉速連鎖，收起後恢復操控。起飛示範屬視覺化教學。
 - G400、G500、G600、G700、G800 吊架內端隨後機身截面調整。Challenger 650 修整外端以接上固定排氣段。11 架公務機均查左右吊架與固定機身和短艙的網格接合，另測 301 個姿態，包含輪組和艙門、襟翼和整流罩等相鄰網格。
 - 重建時以 `blender -b --factory-startup --python-exit-code 1 -P tools/build_business_jets.py -- g400` 為例。對 `models/blender/g400.blend` 分別在背景執行 `tools/check_e195e2_blender.py` 和 `tools/export_blender_glb.py`。再驗證擾流板凹槽、起飛連鎖，重建縮圖、剪影和模型盤點。
+
+## 2026-12-23｜v299 單發螺旋槳通用航空
+
+站內原創展示模型，公尺建模。六款 Cessna 以原廠尺寸圖、兩款 Diamond 以原廠三視圖、兩款 Piper 以產品型錄尺寸與照片校準。Piper 未取得帶標註的原廠三視圖。各部位的實拍、作者與授權在 `data/<id>.json` 的 `parts.*.images`。照片分屬不同機號、年份與選配。208 的 G-MDJE 是浮筒版，只供機身尾段對照。T206H 的 SP-MAW 補充同系列外形。照片是圖鑑參考，沒有貼到模型上。
+
+| 展示型號 | 長 × 翼展 × 高（m） | 槳葉 | 比對 |
+|---|---|---|---|
+| `c172` 172S Skyhawk | 8.28 × 11.00 × 2.72 | 2 | [原廠](https://cessna.txtav.com/en/piston/cessna-skyhawk) · [尺寸／型錄](https://cessna.txtav.com/-/media/cessna/files/product-cards/piston/skyhawk_product_card.pdf) · [實拍](https://commons.wikimedia.org/wiki/File:Cessna_172S_Skyhawk_SP_%28N832ER,_cn_172S12669%29_%289-19-2022%29.jpg) |
+| `c182` 182T Skylane | 8.84 × 10.97 × 2.84 | 3 | [原廠](https://cessna.txtav.com/en/piston/cessna-skylane) · [尺寸／型錄](https://cessna.txtav.com/-/media/cessna/files/product-cards/piston/skylane_product_card.pdf) · [實拍](https://commons.wikimedia.org/wiki/File:Cessna_182T_Skylane_%28N10HP,_cn_18281428%29_%285-27-2023%29.jpg) |
+| `c182t` T182T Turbo Skylane | 8.84 × 10.97 × 2.84 | 3 | [原廠](https://cessna.txtav.com/en/piston/cessna-turbo-skylane) · [尺寸／型錄](https://cessna.txtav.com/-/media/cessna/files/product-cards/piston/turbo_skylane_product_card.pdf) · [實拍](https://commons.wikimedia.org/wiki/File:N61907_Cessna_T182T_Turbo_Skylane_TC_s_n_T18208861_%2854625681905%29.jpg) |
+| `c206` T206H Turbo Stationair HD | 8.61 × 10.97 × 2.84 | 3 | [原廠](https://cessna.txtav.com/en/piston/cessna-turbo-stationair-hd) · [尺寸／型錄](https://cessna.txtav.com/-/media/cessna/files/product-cards/piston/turbo_stationair_hd_product_card.pdf) · [實拍](https://commons.wikimedia.org/wiki/File:Cessna_T206H_Turbo_Stationair_SP-MAW,_Gliwice_2017.06.03_%2802%29.jpg) |
+| `c208` 208 Caravan 675 | 11.45 × 15.88 × 4.52 | 3 | [原廠](https://cessna.txtav.com/en/turboprop/caravan) · [尺寸／型錄](https://cessna.txtav.com/-/media/cessna/files/product-cards/turboprop/caravan_product_card.pdf) · [實拍](https://commons.wikimedia.org/wiki/File:Cessna_208_Caravan_675_%28N740TA,_cn_20800704%29_%284-9-2024%29.jpg) |
+| `c208b` 208B Grand Caravan EX | 12.67 × 15.88 × 4.71 | 4 | [原廠](https://cessna.txtav.com/en/turboprop/grand-caravan-ex) · [尺寸／型錄](https://cessna.txtav.com/-/media/cessna/files/product-cards/turboprop/grand_caravan_ex_product_card.pdf) · [實拍](https://commons.wikimedia.org/wiki/File:TI-BKW_-_Cessna_208B_Grand_Caravan_EX_-_Sansa_LIR_260225.jpg) |
+| `archerlx` PA-28-181 Archer LX | 7.30 × 10.80 × 2.20 | 2 | [原廠](https://www.piper.com/model/archer-lx/) · [尺寸／型錄](https://www.piper.com/wp-content/uploads/2019/01/2026_Archer_LX_Foldover.pdf) · [實拍](https://commons.wikimedia.org/wiki/File:Piper_PA-28-181_Archer_LX_%28N563DF,_cn_2881563%29_%2810-20-2022%29.jpg) |
+| `archerdx` PA-28-181 Archer DX | 7.30 × 10.80 × 2.20 | 3 | [原廠](https://www.piper.com/model/archer-dx/) · [尺寸／型錄](https://www.piper.com/wp-content/uploads/2019/01/2026_Trainer_Brochure_V2.pdf) · [實拍](https://commons.wikimedia.org/wiki/File:Piper_Archer_DX,_EBACE_2018,_Le_Grand-Saconnex_%28BL7C0509%29.jpg) |
+| `da20` DA20-C1 | 7.24 × 10.89 × 2.16 | 2 | [原廠](https://www.diamondaircraft.com/en/flight-school-solution/aircraft/da20/tech-specs/) · [尺寸／型錄](https://www.diamondaircraft.com/fileadmin/_processed_/4/6/csm_DA20-C1-tech-specs-dimensions_e827d921af.png) · [實拍](https://commons.wikimedia.org/wiki/File:Diamond_DA20-C1_N146DR_%2826503545620%29.jpg) |
+| `da40` DA40 NG | 8.06 × 11.63 × 1.97 | 3 | [原廠](https://www.diamondaircraft.com/en/private-owners/aircraft/da40/tech-specs/) · [尺寸／型錄](https://www.diamondaircraft.com/fileadmin/diamondaircraft/products/da40/DA40-tech-specs-dimensions.png) · [實拍](https://commons.wikimedia.org/wiki/File:Diamond_DA40_NG_%28cn_40N321,_D-EMNG%29_2024-07-06_Andre_Gerwing_Collection_ID_021514.jpg) |
+
+- 172S、Archer LX、DA20-C1 為定距雙葉。182T 與 T182T 同翼展，分自然進氣與增壓安裝。T206H 示意左前門、右側貨門，參考 [206H 維修資料](https://www.aeroelectric.com/Reference_Docs/Cessna/cessna-maintenance-manuals/Cessna_206H_1996on_MM_206HMM.pdf#page=899)，簡化為雙向歸零後才允許另一側作動。模型不重現實機電路或緊急開門程序。
+- 208 與 208B EX 的座艙、主翼與輪位依機長定位，選用三葉與四葉。右側排氣、左側貨門、右側乘客門與折梯。參考 [208B 操作手冊](https://data.tmorris.net/aviation/poh/rsv/doc/cessna-poh/Cessna_208_C208B-G1000_Grandcaravan_POH-PIM_2008.pdf#page=391) 與 [EX 排氣系統](https://www.easymanua.ls/textron/cessna-grand-caravan-ex-208b/manual?p=529)。滾轉擾流板只在同側副翼上偏一段行程後抬起。上翼面留凹槽、下蒙皮及示意作動器。襟翼支架前段固定，後段跟隨翼面。螺旋槳反推以負槳距展示，先降至展示怠速。沒有噴射引擎反推套筒。
+- PA-28 全動平尾帶反伺服片，模型可獨立調整配平，省略實機連桿的變比。LX 與 DX 分別用航空汽油與壓燃引擎。DA20-C1 艙罩後掀，DA40 NG 前掀並有左後門。Diamond 前輪角度示意自由偏轉。
+- 十款均為輪式固定起落架，升空不收輪。轉速、變距、螺旋槳形狀、操縱面角度、襟翼支架行程、門鉸鏈與座椅配置均為展示近似。未模擬液壓負載、氣動力、輪胎變形、螺旋槳調速器或真實油門曲線。機身採截面放樣，窗框與艙內配置簡化，不能作為維修、性能計算或操作依據。
+
+在專案根目錄執行，以下以 c208b 為例。
+
+```powershell
+& D:/blender.exe -b --factory-startup --python-exit-code 1 -P tools/build_ga_blender.py -- c208b
+& D:/blender.exe -b models/blender/c208b.blend --python-exit-code 1 -P tools/check_ga_blender.py
+& D:/blender.exe -b models/blender/c208b.blend --python-exit-code 1 -P tools/export_blender_glb.py
+python tools/make_thumb.py models/c208b.json assets/thumb_c208b.png
+python tools/check_model_inventory.py
+python tools/build_silhouettes.py
+```
+
+每型取 301 個姿態檢查指定接觸對，包含槳尖對地、輪胎對輪罩、門對機翼與支柱、舵面與鄰件、襟翼與固定／活動支架。此為離散取樣，未窮舉所有控制組合。另用 `tools/check_takeoff.cjs` 檢查固定輪組、滾轉方向和互鎖映射。

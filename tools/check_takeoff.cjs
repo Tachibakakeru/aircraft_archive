@@ -62,6 +62,8 @@ function checkReverse(id,state,pivots,apply,rotors){
   }
   reversers++;
 }
+const {coupledControl}=new Function(block('function coupledControl','function fail(')+'return {coupledControl}')();
+let fixed=0;
 const expectations={b779:13,b77f:13,b78x:11,b763f:-17,a338:14,a339:14,a359:-9,a35k:4,concorde:-8,dreamlifter:45};
 for (const {id} of JSON.parse(fs.readFileSync("data/fleet.json")).aircraft){
   const path="models/"+id+".json";
@@ -70,7 +72,26 @@ for (const {id} of JSON.parse(fs.readFileSync("data/fleet.json")).aircraft){
   const {airplane,support,smooth,articulation,applyDeploy,pivotById,engineRotors}=build(THREE,id,model,JSON.parse(fs.readFileSync("data/"+id+".json")).parts);
   if(articulation.reverse) checkReverse(id,articulation.reverse,pivotById,applyDeploy,engineRotors);
   const axles=Object.values(pivotById).filter(p=>p.userData.channel==="wheels");
-  const main=axles.filter(a=>a.userData.base.x<2);
+  const main=model.meta.fixedGear ? axles.filter(a=>a!==pivotById.wheel_N) : axles.filter(a=>a.userData.base.x<2);
+  if (model.meta.fixedGear){
+    fixed++;
+    assert(!articulation.gear && axles.length===3 && main.length===2 && engineRotors.length===1,id);
+    const expected=id==="c206"?["flaps","cargo_aft"]:["c208","c208b"].includes(id)?["pitch","reverse"]:[];
+    for(const [k,v] of [expected,expected.slice().reverse()]){
+      if(k) assert.equal(coupledControl(model.meta,k),v);
+    }
+    for(const amount of [-1,0,1]){
+      articulation.ailerons.now=amount;
+      applyDeploy();
+      if (model.meta.betaProp) {
+        for(const tag of ["L","R"]){
+          const up=tag==="L"?amount<0:amount>0;
+          assert.equal(pivotById['spoiler_'+tag].quaternion.angleTo(new THREE.Quaternion())>.001,up,id);
+        }
+      }
+    }
+    articulation.ailerons.now=0;
+  }
   if (articulation.gear) { assert(main.length>0, id); wheels++; }
   if (["global5500","global6500","global7500","g500","g600","g700","cl650","g400","g800","global8000","cl3500"].includes(id)) {
     assert.equal(main.length,2,id+" one axle per main leg");
@@ -122,4 +143,4 @@ for (const {id} of JSON.parse(fs.readFileSync("data/fleet.json")).aircraft){
   assert(minGap>=-.001 && maxGap<=.001,id+" contact");
   count++;
 }
-console.log(count,"takeoffs checked,",wheels,"with articulated wheels,",reversers,"reverse systems checked");
+console.log(count,"takeoffs checked,",wheels,"retractable,",fixed,"fixed with spinning wheels,",reversers,"reverse systems checked");

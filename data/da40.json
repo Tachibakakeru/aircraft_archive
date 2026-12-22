@@ -6,7 +6,8 @@
     "ja": "Jet AまたはAVGAS動力を選べる4座複合材旅行・練習機です。"
   },
   "sources": [
-    "https://www.diamondaircraft.com/en/private-owners/aircraft/da40/overview/"
+    "https://www.diamondaircraft.com/en/private-owners/aircraft/da40/tech-specs/",
+    "https://www.diamondaircraft.com/fileadmin/diamondaircraft/products/da40/DA40-tech-specs-dimensions.png"
   ],
   "specifications": {
     "機組員與載客": [
@@ -21,21 +22,365 @@
     ],
     "尺寸": [
       [
+        "全長",
+        "8.06 m"
+      ],
+      [
         "翼展",
-        "11.9 m"
+        "11.63 m"
+      ],
+      [
+        "機高",
+        "1.97 m"
       ]
     ],
     "性能": [
       [
-        "飛行距離（滿載）",
+        "操作航程",
         "1,730 km (934 nmi)"
       ]
     ],
     "發動機": [
       [
         "型號",
-        "1 × Austro AE300 / Lycoming IO-360"
+        "1 × Austro AE300 (DA40 NG)"
       ]
     ]
-  }
+  },
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "en": "Overall profile",
+      "summary": {
+        "zh": "這裡展示四座 DA40 NG。與雙座 DA20-C1 相比，可辨認第二排側窗、獨立後門和上翹翼尖。",
+        "en": "This four-seat DA40 NG has a second row of windows, a separate rear door and raised tips. Compare it with the DA20-C1.",
+        "ja": "4座のDA40 NGを展示します。DA20-C1と比べて、後席窓、独立した後部ドア、立ち上がった翼端が目印です。"
+      },
+      "specs": [
+        [
+          "全長",
+          "8.06 m"
+        ],
+        [
+          "翼展",
+          "11.63 m"
+        ],
+        [
+          "機高",
+          "1.97 m"
+        ]
+      ],
+      "fact": {
+        "zh": "DA40 NG 的最大航程為 1,730 km (934 nmi)，適用條件見原廠規格。乘員、油量與巡航功率都會影響可飛距離。",
+        "en": "The published maximum range of the DA40 NG is 1,730 km (934 nmi) under manufacturer conditions. Payload, fuel and cruise power affect the distance flown.",
+        "ja": "DA40 NGのメーカー公表の最大航続距離は1,730 km (934 nmi)です。搭載量、燃料、巡航出力によって実際の距離は変わります。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/da40/overview.jpg?v=7c852be24ba8",
+          "caption": {
+            "zh": "DA40 NG · 整體外型（裁切）",
+            "en": "DA40 NG · Overall profile (crop)",
+            "ja": "DA40 NG · 全体外観（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Diamond_DA40_NG_(cn_40N321,_D-EMNG)_2024-07-06_Andre_Gerwing_Collection_ID_021514.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "前排兩人共用向前翻開的艙罩。試著開啟左側後門，比對兩者的軸線。",
+        "en": "The front canopy tips forward over the nose. Compare its hinge line with that of the left rear door.",
+        "ja": "前席キャノピーは前方に開きます。左後部ドアのヒンジと比べてみてください。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/da40/cockpit.jpg?v=c9a165e53373",
+          "caption": {
+            "zh": "DA40 NG · 駕駛艙外觀（裁切）",
+            "en": "DA40 NG · Cockpit exterior (crop)",
+            "ja": "DA40 NG · 操縦室外観（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Diamond_DA40_NG_Diamond_Star_(N479WP,_cn_40.NC175)_(9-10-2022).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "en": "Cockpit windows",
+      "summary": {
+        "zh": "弧形透明罩從前方延伸到座位兩側，頭頂沒有高翼遮擋。",
+        "en": "The curved canopy wraps around the seats with no wing overhead.",
+        "ja": "前から側面まで回り込むキャノピーで、頭上に主翼がありません。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/da40/windshield.jpg?v=d314e2722f81",
+          "caption": {
+            "zh": "DA40 NG · 駕駛艙外窗（裁切）",
+            "en": "DA40 NG · Cockpit windows (crop)",
+            "ja": "DA40 NG · コックピット窓（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Diamond_DA40_NG_(cn_40N321,_D-EMNG)_2024-07-06_Andre_Gerwing_Collection_ID_021514.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "座艙後的複合材料機身收窄，尾段通向高置的水平尾翼。",
+        "en": "The composite fuselage tapers behind the cabin toward a high tailplane.",
+        "ja": "複合材の胴体は客室後方から細くなり、高い位置の水平尾翼へと続きます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/da40/fuselage.jpg?v=c7c8af4b96c8",
+          "caption": {
+            "zh": "DA40 NG · 機身（裁切）",
+            "en": "DA40 NG · Fuselage (crop)",
+            "ja": "DA40 NG · 胴体（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Diamond_DA40_NG_Diamond_Star_(N479WP,_cn_40.NC175)_(9-10-2022).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎與螺旋槳",
+        "en": "Engine and propeller",
+        "ja": "エンジンとプロペラ"
+      },
+      "en": "Engine and propeller",
+      "summary": {
+        "zh": "NG 的 Austro AE300 使用噴射燃油，藉由減速齒輪帶動三葉恆速槳。",
+        "en": "The NG's Austro AE300 burns jet fuel and drives three constant-speed blades through a reduction gearbox.",
+        "ja": "NGのAustro AE300はジェット燃料を使い、減速機を介して3枚定速プロペラを回します。"
+      },
+      "specs": [
+        [
+          "型號",
+          "1 × Austro AE300 (DA40 NG)"
+        ]
+      ],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/da40/engine.jpg?v=d097e88e67ad",
+          "caption": {
+            "zh": "DA40 NG · 引擎與螺旋槳（裁切）",
+            "en": "DA40 NG · Engine and propeller (crop)",
+            "ja": "DA40 NG · エンジンとプロペラ（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Diamond_DA40_NG_Diamond_Star_(N479WP,_cn_40.NC175)_(9-10-2022).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "從機頭方向看，細長主翼的最外端向上彎折，與後緣的副翼分開。",
+        "en": "Viewed head-on, the tip turns up beyond the aileron on the slender wing.",
+        "ja": "正面から見ると、細長い主翼の補助翼より外側で翼端が上を向きます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/da40/wingtip.jpg?v=cb6c7f941f60",
+          "caption": {
+            "zh": "DA40 NG · 翼尖（裁切）",
+            "en": "DA40 NG · Wingtip (crop)",
+            "ja": "DA40 NG · 翼端（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:LN-FTO_Diamond_DA40_NG_Diamond_Star.jpg",
+          "author": "Marius Vassnes",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "低翼由翼根向外上反。從翼後可分辨成對下偏的內側襟翼和反向動作的外側副翼。",
+        "en": "The low wing rises toward the tips. From behind, compare paired inboard flap motion with opposing outboard ailerons.",
+        "ja": "低翼には上反角があります。後ろから内側のフラップと左右逆に動く外側の補助翼を比べてください。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/da40/wing.jpg?v=f65186e753d6",
+          "caption": {
+            "zh": "DA40 NG · 主翼（裁切）",
+            "en": "DA40 NG · Wing (crop)",
+            "ja": "DA40 NG · 主翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:LN-FTO_Diamond_DA40_NG_Diamond_Star.jpg",
+          "author": "Marius Vassnes",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "Vertical stabilizer",
+      "summary": {
+        "zh": "垂尾頂部支承水平尾翼，方向舵位於下方的後緣。",
+        "en": "The fin supports the tailplane at its tip. The rudder turns along the trailing edge below it.",
+        "ja": "垂直尾翼上端で水平尾翼を支え、その下の後縁で方向舵が動きます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/da40/vstab.jpg?v=68004e12f9e7",
+          "caption": {
+            "zh": "DA40 NG · 垂直尾翼（裁切）",
+            "en": "DA40 NG · Vertical stabilizer (crop)",
+            "ja": "DA40 NG · 垂直尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Diamond_DA40_NG_(cn_40N321,_D-EMNG)_2024-07-06_Andre_Gerwing_Collection_ID_021514.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "Horizontal stabilizer",
+      "summary": {
+        "zh": "T 字尾翼將水平安定面抬高，升降舵沿後緣上下偏轉。",
+        "en": "The T-tail places the stabilizer high above the fuselage. Elevators hinge along its trailing edge.",
+        "ja": "T字尾翼の高い水平安定板の後縁で昇降舵が上下に動きます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/da40/hstab.jpg?v=3519d624b259",
+          "caption": {
+            "zh": "DA40 NG · 水平尾翼（裁切）",
+            "en": "DA40 NG · Horizontal stabilizer (crop)",
+            "ja": "DA40 NG · 水平尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Diamond_DA40_NG_(cn_40N321,_D-EMNG)_2024-07-06_Andre_Gerwing_Collection_ID_021514.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "固定式前三點起落架的前輪可自由偏轉。滑桿示意輪叉角度，地面轉彎靠差動煞車輔助。",
+        "en": "The fixed tricycle gear has a free-castering nosewheel. The slider illustrates fork angle. Differential braking helps turn the aircraft.",
+        "ja": "固定三車輪式で前輪は自由に向きを変えます。スライダーは首振り角を示し、旋回は左右のブレーキ差で補助します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/da40/gear.jpg?v=5c28de1311f3",
+          "caption": {
+            "zh": "DA40 NG · 起落架（裁切）",
+            "en": "DA40 NG · Landing gear (crop)",
+            "ja": "DA40 NG · 着陸装置（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Diamond_DA40_NG_(cn_40N321,_D-EMNG)_2024-07-06_Andre_Gerwing_Collection_ID_021514.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    }
+  },
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }

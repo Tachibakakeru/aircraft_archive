@@ -6,7 +6,8 @@
     "ja": "複合材機体と広視界キャノピーを持つ2座初等練習機です。"
   },
   "sources": [
-    "https://www.diamondaircraft.com/en/private-owners/aircraft/da20/overview/"
+    "https://www.diamondaircraft.com/en/flight-school-solution/aircraft/da20/tech-specs/",
+    "https://www.diamondaircraft.com/fileadmin/_processed_/4/6/csm_DA20-C1-tech-specs-dimensions_e827d921af.png"
   ],
   "specifications": {
     "機組員與載客": [
@@ -21,21 +22,365 @@
     ],
     "尺寸": [
       [
+        "全長",
+        "7.24 m"
+      ],
+      [
         "翼展",
-        "10.9 m"
+        "10.89 m"
+      ],
+      [
+        "機高",
+        "2.16 m"
       ]
     ],
     "性能": [
       [
-        "飛行距離（滿載）",
-        "1,302 km (703 nmi)"
+        "操作航程",
+        "985 km (532 nmi)"
       ]
     ],
     "發動機": [
       [
         "型號",
-        "1 × Rotax 912 iS3c / Continental IO-240"
+        "1 × Continental IO-240-B32B (DA20-C1)"
       ]
     ]
-  }
+  },
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "en": "Overall profile",
+      "summary": {
+        "zh": "這裡展示雙座 DA20-C1。從座艙罩後方開始，機身迅速收束成細長尾段。",
+        "en": "This two-seat DA20-C1 narrows rapidly into a slender tail boom behind the canopy.",
+        "ja": "ここでは2座のDA20-C1を展示します。キャノピー後方で胴体が細いテールブームに絞られます。"
+      },
+      "specs": [
+        [
+          "全長",
+          "7.24 m"
+        ],
+        [
+          "翼展",
+          "10.89 m"
+        ],
+        [
+          "機高",
+          "2.16 m"
+        ]
+      ],
+      "fact": {
+        "zh": "DA20-C1 的最大航程為 985 km (532 nmi)，適用條件見原廠規格。乘員、油量與巡航功率都會影響可飛距離。",
+        "en": "The published maximum range of the DA20-C1 is 985 km (532 nmi) under manufacturer conditions. Payload, fuel and cruise power affect the distance flown.",
+        "ja": "DA20-C1のメーカー公表の最大航続距離は985 km (532 nmi)です。搭載量、燃料、巡航出力によって実際の距離は変わります。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/da20/overview.jpg?v=a15f78e70161",
+          "caption": {
+            "zh": "DA20-C1 · 整體外型（裁切）",
+            "en": "DA20-C1 · Overall profile (crop)",
+            "ja": "DA20-C1 · 全体外観（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Diamond_DA20-C1_N146DR_(26503545620).jpg",
+          "author": "Bob Adams from Amanzimtoti, South Africa",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "並排雙座共用一片向後掀起的透明艙罩。",
+        "en": "A single rear-hinged canopy covers both side-by-side seats.",
+        "ja": "横並びの2席を後ろヒンジのキャノピーが覆います。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/da20/cockpit.jpg?v=606ab089c430",
+          "caption": {
+            "zh": "DA20-C1 · 駕駛艙外觀（裁切）",
+            "en": "DA20-C1 · Cockpit exterior (crop)",
+            "ja": "DA20-C1 · 操縦室外観（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Diamond_DA20-C1_N146DR_(26503545620).jpg",
+          "author": "Bob Adams from Amanzimtoti, South Africa",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "en": "Cockpit windows",
+      "summary": {
+        "zh": "弧形透明罩從前方延伸到座位兩側，頭頂沒有高翼遮擋。",
+        "en": "The curved canopy wraps around the seats with no wing overhead.",
+        "ja": "前から側面まで回り込むキャノピーで、頭上に主翼がありません。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/da20/windshield.jpg?v=94c45c7be7a5",
+          "caption": {
+            "zh": "DA20-C1 · 駕駛艙外窗（裁切）",
+            "en": "DA20-C1 · Cockpit windows (crop)",
+            "ja": "DA20-C1 · コックピット窓（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:DiamondDA20C1_Ayjet_Teknofest2019.jpg",
+          "author": "CeeGee",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "座艙後的複合材料機身收窄，尾段通向高置的水平尾翼。",
+        "en": "The composite fuselage tapers behind the cabin toward a high tailplane.",
+        "ja": "複合材の胴体は客室後方から細くなり、高い位置の水平尾翼へと続きます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/da20/fuselage.jpg?v=9a32f6ca0dcb",
+          "caption": {
+            "zh": "DA20-C1 · 機身（裁切）",
+            "en": "DA20-C1 · Fuselage (crop)",
+            "ja": "DA20-C1 · 胴体（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Diamond_DA20-C1_N146DR_(26503545620).jpg",
+          "author": "Bob Adams from Amanzimtoti, South Africa",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎與螺旋槳",
+        "en": "Engine and propeller",
+        "ja": "エンジンとプロペラ"
+      },
+      "en": "Engine and propeller",
+      "summary": {
+        "zh": "C1 的 Continental IO-240 搭配雙葉固定螺距槳。DA20i Katana 的動力配置另有不同。",
+        "en": "The C1 pairs its Continental IO-240 with a two-blade fixed-pitch propeller. The DA20i Katana has a different powerplant.",
+        "ja": "C1はContinental IO-240と固定ピッチの2枚プロペラを装備します。DA20i Katanaとは動力系が異なります。"
+      },
+      "specs": [
+        [
+          "型號",
+          "1 × Continental IO-240-B32B (DA20-C1)"
+        ]
+      ],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/da20/engine.jpg?v=c11b162cc362",
+          "caption": {
+            "zh": "DA20-C1 · 引擎與螺旋槳（裁切）",
+            "en": "DA20-C1 · Engine and propeller (crop)",
+            "ja": "DA20-C1 · エンジンとプロペラ（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Diamond_DA20-C1_N146DR_(26503545620).jpg",
+          "author": "Bob Adams from Amanzimtoti, South Africa",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "從機頭方向看，細長主翼的最外端向上彎折，與後緣的副翼分開。",
+        "en": "Viewed head-on, the tip turns up beyond the aileron on the slender wing.",
+        "ja": "正面から見ると、細長い主翼の補助翼より外側で翼端が上を向きます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/da20/wingtip.jpg?v=02fb6719fd40",
+          "caption": {
+            "zh": "DA20-C1 · 翼尖（裁切）",
+            "en": "DA20-C1 · Wingtip (crop)",
+            "ja": "DA20-C1 · 翼端（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Diamond_DA20-C1-D-EKLI_2.jpg",
+          "author": "Gomera-b",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "低翼由翼根向外上反。從翼後可分辨成對下偏的內側襟翼和反向動作的外側副翼。",
+        "en": "The low wing rises toward the tips. From behind, compare paired inboard flap motion with opposing outboard ailerons.",
+        "ja": "低翼には上反角があります。後ろから内側のフラップと左右逆に動く外側の補助翼を比べてください。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/da20/wing.jpg?v=4358418a0d98",
+          "caption": {
+            "zh": "DA20-C1 · 主翼（裁切）",
+            "en": "DA20-C1 · Wing (crop)",
+            "ja": "DA20-C1 · 主翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Diamond_DA20-C1_N146DR_(26503545620).jpg",
+          "author": "Bob Adams from Amanzimtoti, South Africa",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "Vertical stabilizer",
+      "summary": {
+        "zh": "垂尾頂部支承水平尾翼，方向舵位於下方的後緣。",
+        "en": "The fin supports the tailplane at its tip. The rudder turns along the trailing edge below it.",
+        "ja": "垂直尾翼上端で水平尾翼を支え、その下の後縁で方向舵が動きます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/da20/vstab.jpg?v=b74ce7d20018",
+          "caption": {
+            "zh": "DA20-C1 · 垂直尾翼（裁切）",
+            "en": "DA20-C1 · Vertical stabilizer (crop)",
+            "ja": "DA20-C1 · 垂直尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Diamond_DA20-C1_N146DR_(26503545620).jpg",
+          "author": "Bob Adams from Amanzimtoti, South Africa",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "Horizontal stabilizer",
+      "summary": {
+        "zh": "T 字尾翼將水平安定面抬高，升降舵沿後緣上下偏轉。",
+        "en": "The T-tail places the stabilizer high above the fuselage. Elevators hinge along its trailing edge.",
+        "ja": "T字尾翼の高い水平安定板の後縁で昇降舵が上下に動きます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/da20/hstab.jpg?v=0d06ad49b146",
+          "caption": {
+            "zh": "DA20-C1 · 水平尾翼（裁切）",
+            "en": "DA20-C1 · Horizontal stabilizer (crop)",
+            "ja": "DA20-C1 · 水平尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Diamond_DA20-C1_N146DR_(26503545620).jpg",
+          "author": "Bob Adams from Amanzimtoti, South Africa",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "固定式前三點起落架的前輪可自由偏轉。滑桿示意輪叉角度，地面轉彎靠差動煞車輔助。",
+        "en": "The fixed tricycle gear has a free-castering nosewheel. The slider illustrates fork angle. Differential braking helps turn the aircraft.",
+        "ja": "固定三車輪式で前輪は自由に向きを変えます。スライダーは首振り角を示し、旋回は左右のブレーキ差で補助します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/da20/gear.jpg?v=7377162d010c",
+          "caption": {
+            "zh": "DA20-C1 · 起落架（裁切）",
+            "en": "DA20-C1 · Landing gear (crop)",
+            "ja": "DA20-C1 · 着陸装置（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Diamond_DA20-C1_N146DR_(26503545620).jpg",
+          "author": "Bob Adams from Amanzimtoti, South Africa",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
+    }
+  },
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }

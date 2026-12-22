@@ -2196,17 +2196,16 @@
         "ja": "飛行訓練機"
       },
       "firstFlight": "1955",
-      "span": "11.0 m",
+      "span": "11.00 m",
       "seats": "最多 4",
       "tagline": {
         "zh": "全球最普及的四座單發訓練與旅行機之一。",
         "en": "One of the world's most widely used four-seat single-engine trainers and touring aircraft.",
         "ja": "世界で最も広く使われる4座単発練習・旅行機の一つです。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_c172.png",
       "icao": "C172",
-      "iata": "",
-      "has3d": false
+      "iata": ""
     },
     {
       "id": "c182",
@@ -2218,17 +2217,16 @@
         "ja": "ピストン一般航空"
       },
       "firstFlight": "1956",
-      "span": "11.2 m",
+      "span": "10.97 m",
       "seats": "最多 4",
       "tagline": {
         "zh": "具固定起落架與較高酬載能力的四座高翼旅行機。",
         "en": "A four-seat high-wing touring aircraft with fixed gear and greater payload capability.",
         "ja": "固定脚と高い搭載力を持つ4座高翼旅行機です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_c182.png",
       "icao": "C182",
-      "iata": "",
-      "has3d": false
+      "iata": ""
     },
     {
       "id": "c182t",
@@ -2240,17 +2238,16 @@
         "ja": "ピストン一般航空"
       },
       "firstFlight": "—",
-      "span": "11.2 m",
+      "span": "10.97 m",
       "seats": "最多 4",
       "tagline": {
         "zh": "渦輪增壓 Skylane，提升高空與高溫機場性能。",
         "en": "The turbocharged Skylane, improving high-altitude and hot-weather performance.",
         "ja": "高高度・高温条件での性能を高めたターボ過給Skylaneです。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_c182t.png",
       "icao": "C182",
-      "iata": "",
-      "has3d": false
+      "iata": ""
     },
     {
       "id": "c206",
@@ -2262,17 +2259,16 @@
         "ja": "汎用輸送機"
       },
       "firstFlight": "—",
-      "span": "11.0 m",
+      "span": "10.97 m",
       "seats": "最多 6",
       "tagline": {
         "zh": "具大型艙門、六座與高有效載重的單發多用途機。",
         "en": "A six-seat single-engine utility aircraft with large doors and a high useful load.",
         "ja": "大型扉、6座、高い有効搭載量を持つ単発多用途機です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_c206.png",
       "icao": "C206",
-      "iata": "",
-      "has3d": false
+      "iata": ""
     },
     {
       "id": "c208",
@@ -2284,17 +2280,16 @@
         "ja": "汎用輸送機"
       },
       "firstFlight": "1982",
-      "span": "15.9 m",
+      "span": "15.88 m",
       "seats": "最多 14",
       "tagline": {
         "zh": "可在簡易跑道運作、兼顧客貨任務的單發渦槳機。",
         "en": "A single-engine turboprop for passenger and cargo work from austere airstrips.",
         "ja": "簡易滑走路で旅客・貨物任務に使える単発ターボプロップです。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_c208.png",
       "icao": "C208",
-      "iata": "",
-      "has3d": false
+      "iata": ""
     },
     {
       "id": "c208b",
@@ -2306,17 +2301,16 @@
         "ja": "汎用輸送機"
       },
       "firstFlight": "—",
-      "span": "15.9 m",
+      "span": "15.88 m",
       "seats": "最多 14",
       "tagline": {
         "zh": "Caravan 的加長高功率型，增加客艙與貨運能力。",
         "en": "The stretched, higher-powered Caravan with greater cabin and cargo capability.",
         "ja": "客室と貨物能力を高めたCaravanの長胴・高出力型です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_c208b.png",
       "icao": "C208",
-      "iata": "",
-      "has3d": false
+      "iata": ""
     },
     {
       "id": "bonanza",
@@ -2526,17 +2520,16 @@
         "ja": "ピストン一般航空"
       },
       "firstFlight": "—",
-      "span": "10.7 m",
+      "span": "10.80 m",
       "seats": "最多 4",
       "tagline": {
         "zh": "PA-28 家族的現代四座私人旅行型。",
         "en": "The modern four-seat personal touring member of the PA-28 family.",
         "ja": "PA-28ファミリーの現代的な4座個人旅行型です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_archerlx.png",
       "icao": "P28A",
-      "iata": "",
-      "has3d": false
+      "iata": ""
     },
     {
       "id": "archerdx",
@@ -2548,17 +2541,16 @@
         "ja": "飛行訓練機"
       },
       "firstFlight": "—",
-      "span": "10.7 m",
+      "span": "10.80 m",
       "seats": "最多 4",
       "tagline": {
         "zh": "使用 Jet A 柴油循環引擎的 Archer 訓練型。",
         "en": "An Archer training variant powered by a Jet-A-burning compression-ignition engine.",
         "ja": "Jet A対応ディーゼルサイクルエンジンを搭載するArcher練習型です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_archerdx.png",
       "icao": "P28A",
-      "iata": "",
-      "has3d": false
+      "iata": ""
     },
     {
       "id": "pilot100i",
@@ -2680,17 +2672,16 @@
         "ja": "飛行訓練機"
       },
       "firstFlight": "1991",
-      "span": "10.9 m",
+      "span": "10.89 m",
       "seats": "最多 2",
       "tagline": {
         "zh": "採複合材料機身與座艙罩視野的雙座初級訓練機。",
         "en": "A two-seat primary trainer with a composite airframe and panoramic canopy.",
         "ja": "複合材機体と広視界キャノピーを持つ2座初等練習機です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_da20.png",
       "icao": "DV20",
-      "iata": "",
-      "has3d": false
+      "iata": ""
     },
     {
       "id": "da40",
@@ -2702,17 +2693,16 @@
         "ja": "ピストン一般航空"
       },
       "firstFlight": "1997",
-      "span": "11.9 m",
+      "span": "11.63 m",
       "seats": "最多 4",
       "tagline": {
         "zh": "四座複合材料旅行與訓練機，可選 Jet A 或 AVGAS 動力。",
         "en": "A four-seat composite tourer and trainer offered with Jet-A or avgas power.",
         "ja": "Jet AまたはAVGAS動力を選べる4座複合材旅行・練習機です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_da40.png",
       "icao": "DA40",
-      "iata": "",
-      "has3d": false
+      "iata": ""
     },
     {
       "id": "da42",
