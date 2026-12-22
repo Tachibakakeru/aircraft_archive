@@ -1547,17 +1547,16 @@
         "ja": "ビジネス機"
       },
       "firstFlight": "2024",
-      "span": "26.3 m",
+      "span": "26.31 m",
       "seats": "最多 12",
       "tagline": {
         "zh": "新世代大型客艙公務機，採主動式側桿與 Symmetry Flight Deck。",
         "en": "A new-generation large-cabin jet with active-control sidesticks and the Symmetry Flight Deck.",
         "ja": "アクティブ・サイドスティックとSymmetry Flight Deckを備える新世代大型客室機です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
-      "icao": "GLF4",
-      "iata": "",
-      "has3d": false
+      "thumb": "assets/thumb_g400.png",
+      "icao": "GA4C",
+      "iata": ""
     },
     {
       "id": "g500",
@@ -1632,17 +1631,16 @@
         "ja": "ビジネス機"
       },
       "firstFlight": "2022",
-      "span": "31.4 m",
+      "span": "31.39 m",
       "seats": "最多 19",
       "tagline": {
         "zh": "以 8,200 海里級航程為主軸的 Gulfstream 最長程機型。",
         "en": "Gulfstream's longest-range model, centered on an 8,200-nautical-mile mission.",
         "ja": "8,200海里級の航続距離を持つガルフストリーム最長距離型です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
-      "icao": "GLF8",
-      "iata": "",
-      "has3d": false
+      "thumb": "assets/thumb_g800.png",
+      "icao": "GA8C",
+      "iata": ""
     },
     {
       "id": "cl3500",
@@ -1654,17 +1652,16 @@
         "ja": "ビジネス機"
       },
       "firstFlight": "—",
-      "span": "21.0 m",
+      "span": "21.00 m",
       "seats": "最多 10",
       "tagline": {
         "zh": "Challenger 350 平台的最新客艙與航電升級型。",
         "en": "The latest cabin and avionics evolution of the Challenger 350 platform.",
         "ja": "Challenger 350を基礎に客室とアビオニクスを刷新した型です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_cl3500.png",
       "icao": "CL35",
-      "iata": "",
-      "has3d": false
+      "iata": ""
     },
     {
       "id": "cl650",
@@ -1760,17 +1757,16 @@
         "ja": "ビジネス機"
       },
       "firstFlight": "—",
-      "span": "31.7 m",
+      "span": "31.70 m",
       "seats": "最多 19",
       "tagline": {
         "zh": "由 Global 7500 發展、提高航程與速度性能的超長程型。",
         "en": "An ultra-long-range evolution of the Global 7500 with greater range and speed.",
         "ja": "Global 7500から航続距離と速度を高めた超長距離型です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_global8000.png",
       "icao": "GL7T",
-      "iata": "",
-      "has3d": false
+      "iata": ""
     },
     {
       "id": "f2000lxs",

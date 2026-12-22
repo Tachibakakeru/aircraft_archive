@@ -6,7 +6,8 @@
     "ja": "アクティブ・サイドスティックとSymmetry Flight Deckを備える新世代大型客室機です。"
   },
   "sources": [
-    "https://www.gulfstream.com/en/aircraft/gulfstream-g400"
+    "https://www.gulfstream.com/en/aircraft/gulfstream-g400/",
+    "https://www.faa.gov/documentLibrary/media/Order/2024-04-29_FAA_Order_JO_7360.1J_Aircraft_Type_Designators--post.pdf#page=338"
   ],
   "specifications": {
     "機組員與載客": [
@@ -21,13 +22,21 @@
     ],
     "尺寸": [
       [
+        "全長",
+        "26.29 m"
+      ],
+      [
         "翼展",
-        "26.3 m"
+        "26.31 m"
+      ],
+      [
+        "機高",
+        "7.72 m"
       ]
     ],
     "性能": [
       [
-        "飛行距離（滿載）",
+        "操作航程",
         "7,778 km (4,200 nmi)"
       ]
     ],
@@ -37,5 +46,341 @@
         "2 × Pratt & Whitney PW812GA"
       ]
     ]
-  }
+  },
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "en": "OVERALL PROFILE",
+      "summary": {
+        "zh": "這是 2024 年首飛的新世代 G400。與 G500 翼展相同，機身短了 1.50 公尺，從側面數客艙窗最容易區分。",
+        "en": "This G400 first flew in 2024. It spans as much as the G500 but is 1.50 m shorter. Count the cabin windows to tell them apart.",
+        "ja": "2024年に初飛行した新世代のG400。G500と同じ翼幅で全長は1.50 m短く、客室窓の数が識別の手掛かりです。"
+      },
+      "specs": [
+        [
+          "全長",
+          "26.29 m"
+        ],
+        [
+          "翼展",
+          "26.31 m"
+        ],
+        [
+          "機高",
+          "7.72 m"
+        ]
+      ],
+      "fact": {
+        "zh": "原廠公布的航程為 7,778 km (4,200 nmi)。實際航程隨載重、風向和巡航速度而變。",
+        "en": "The published range is 7,778 km (4,200 nmi). Payload, wind and cruise speed affect the range achieved.",
+        "ja": "メーカー公表の航続距離は7,778 km (4,200 nmi)です。実際の距離は搭載量、風、巡航速度で変わります。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/g400/overview.jpg?v=31055989b884",
+          "caption": {
+            "zh": "Gulfstream G400 整體外型（裁切）",
+            "en": "Gulfstream G400 Overall profile (crop)",
+            "ja": "Gulfstream G400 全体外観（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N400G_Gulfstream_G400_prototype,_Toluca_03-05-26_(55169048416).jpg",
+          "author": "DUNCAN KIRK from Coeur d'Alene, United States",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "COCKPIT",
+      "summary": {
+        "zh": "Symmetry 駕駛艙採主動式側桿。實拍機鼻前伸的長桿是試飛量測設備。",
+        "en": "The Symmetry flight deck uses active sidesticks. The long nose boom in the photo carries flight-test instruments.",
+        "ja": "Symmetry操縦室はアクティブ・サイドスティックを採用。写真で機首から突き出す棒は試験飛行用の計測ブームです。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/g400/cockpit.jpg?v=154aaa683221",
+          "caption": {
+            "zh": "Gulfstream G400 駕駛艙外觀（裁切）",
+            "en": "Gulfstream G400 Flight deck exterior (crop)",
+            "ja": "Gulfstream G400 操縦室外観（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N400G_Gulfstream_G400_prototype,_Toluca_03-05-26_(55169048416).jpg",
+          "author": "DUNCAN KIRK from Coeur d'Alene, United States",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+        }
+      ]
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "en": "COCKPIT WINDOWS",
+      "summary": {
+        "zh": "從側面看，風擋順著機鼻向上延伸，側窗後緣向後傾斜。照片中窗框周圍留有試飛標記。",
+        "en": "In profile, the windshield rises from the nose and the rear edge of the side window angles aft. Look for the test markings around the frame.",
+        "ja": "横から見ると風防は機首から立ち上がり、側窓の後縁は後方に傾きます。写真では窓枠周囲に試験用の印が見えます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/g400/windshield.jpg?v=4def9154016c",
+          "caption": {
+            "zh": "Gulfstream G400 駕駛艙外窗（裁切）",
+            "en": "Gulfstream G400 Cockpit windows (crop)",
+            "ja": "Gulfstream G400 コックピット窓（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N400G_Gulfstream_G400_prototype,_Toluca_03-05-26_(55169048416).jpg",
+          "author": "DUNCAN KIRK from Coeur d'Alene, United States",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "FUSELAGE",
+      "summary": {
+        "zh": "左右各五扇橢圓客艙窗。試飛機 N400G 右側最前方的紅色圓窗也算在內。",
+        "en": "Five oval windows line each side. On test aircraft N400G, include the red forward window on the right.",
+        "ja": "客室の楕円窓は片側5枚。試験機N400Gの右舷最前部にある赤い窓も含みます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/g400/fuselage.jpg?v=dd1474822179",
+          "caption": {
+            "zh": "Gulfstream G400 機身（裁切）",
+            "en": "Gulfstream G400 Fuselage (crop)",
+            "ja": "Gulfstream G400 胴体（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N400G_Gulfstream_G400_prototype,_Toluca_03-05-26_(55169048416).jpg",
+          "author": "DUNCAN KIRK from Coeur d'Alene, United States",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎",
+        "en": "Engine",
+        "ja": "エンジン"
+      },
+      "en": "ENGINE",
+      "summary": {
+        "zh": "兩具 PW812GA 由後機身兩側的短吊架支撐。這個側視角下，近側翼尖剛好遮住部分短艙。",
+        "en": "Two PW812GA engines sit on short aft fuselage pylons. The near wingtip obscures part of the nacelle in this view.",
+        "ja": "後部胴体の短いパイロンにPW812GAを2基搭載。写真では手前の翼端がナセルの一部と重なります。"
+      },
+      "specs": [
+        [
+          "型號",
+          "2 × Pratt & Whitney PW812GA"
+        ]
+      ],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/g400/engine.jpg?v=3c1bcdbd9802",
+          "caption": {
+            "zh": "Gulfstream G400 引擎（裁切）",
+            "en": "Gulfstream G400 Engine (crop)",
+            "ja": "Gulfstream G400 エンジン（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N400G_Gulfstream_G400_prototype,_Toluca_03-05-26_(55169048416).jpg",
+          "author": "DUNCAN KIRK from Coeur d'Alene, United States",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+        }
+      ]
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖小翼",
+        "en": "Wingtip device",
+        "ja": "翼端装置"
+      },
+      "en": "WINGTIP DEVICE",
+      "summary": {
+        "zh": "從機翼下緣往外追，可看到向上、向後收尖的小翼。圖中它與引擎上的註冊號相疊。",
+        "en": "Trace the wing out to the swept, upswept tip. In the photo it crosses the registration on the engine.",
+        "ja": "翼を外側へたどると後上方に伸びる翼端が見えます。写真ではエンジン上の登録記号と重なります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/g400/wingtip.jpg?v=c3c884d66722",
+          "caption": {
+            "zh": "Gulfstream G400 翼尖小翼（裁切）",
+            "en": "Gulfstream G400 Wingtip device (crop)",
+            "ja": "Gulfstream G400 翼端装置（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N400G_Gulfstream_G400_prototype,_Toluca_03-05-26_(55169048416).jpg",
+          "author": "DUNCAN KIRK from Coeur d'Alene, United States",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "WING",
+      "summary": {
+        "zh": "後掠翼橫跨 26.31 公尺。從翼下看，襟翼滑軌整流罩沿著氣流方向向後延伸。",
+        "en": "The swept wing spans 26.31 m. From below, look for the flap-track fairings running aft along the airflow.",
+        "ja": "翼幅26.31 mの後退翼。下から見るとフラップのレールを覆うフェアリングが後方へ伸びています。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/g400/wing.jpg?v=df08425e3717",
+          "caption": {
+            "zh": "Gulfstream G400 主翼（裁切）",
+            "en": "Gulfstream G400 Wing (crop)",
+            "ja": "Gulfstream G400 主翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N400G_Gulfstream_G400_prototype,_Toluca_03-05-26_(55169048416).jpg",
+          "author": "DUNCAN KIRK from Coeur d'Alene, United States",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "VERTICAL STABILIZER",
+      "summary": {
+        "zh": "垂尾前緣從引擎上方一路斜向尾頂，後緣的方向舵控制偏航。",
+        "en": "The fin rises diagonally above the engines. Its trailing-edge rudder controls yaw.",
+        "ja": "垂直尾翼はエンジン上方から後ろへ傾き、後縁の方向舵で機首の向きを変えます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/g400/vstab.jpg?v=6b24dac4984f",
+          "caption": {
+            "zh": "Gulfstream G400 垂直尾翼（裁切）",
+            "en": "Gulfstream G400 Vertical stabilizer (crop)",
+            "ja": "Gulfstream G400 垂直尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N400G_Gulfstream_G400_prototype,_Toluca_03-05-26_(55169048416).jpg",
+          "author": "DUNCAN KIRK from Coeur d'Alene, United States",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "HORIZONTAL STABILIZER",
+      "summary": {
+        "zh": "水平尾翼架在垂尾頂端。從斜下方看可分辨固定的前段與後緣升降舵。",
+        "en": "The tailplane sits at the fin tip. Look up from behind to distinguish the stabilizer from its trailing-edge elevators.",
+        "ja": "水平尾翼は垂直尾翼の頂部にあり、斜め下から見ると後縁の昇降舵と区別できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/g400/hstab.jpg?v=470c6ae41b06",
+          "caption": {
+            "zh": "Gulfstream G400 水平尾翼（裁切）",
+            "en": "Gulfstream G400 Horizontal stabilizer (crop)",
+            "ja": "Gulfstream G400 水平尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N400G_Gulfstream_G400_prototype,_Toluca_03-05-26_(55169048416).jpg",
+          "author": "DUNCAN KIRK from Coeur d'Alene, United States",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+        }
+      ]
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "LANDING GEAR",
+      "summary": {
+        "zh": "主輪在翼根下方成對並列。兩輪共用一根輪軸，離地時不會像多軸輪架那樣前後俯仰。",
+        "en": "The paired wheels below each wing root share a single axle. There is no multi-axle truck to pitch at liftoff.",
+        "ja": "翼根下の左右の主脚はそれぞれ1本の車軸に2輪を並べ、離陸時に多軸台車のようには傾きません。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/g400/gear.jpg?v=8a53aad1768b",
+          "caption": {
+            "zh": "Gulfstream G400 起落架（裁切）",
+            "en": "Gulfstream G400 Landing gear (crop)",
+            "ja": "Gulfstream G400 着陸装置（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N400G_Gulfstream_G400_prototype,_Toluca_03-05-26_(55169048416).jpg",
+          "author": "DUNCAN KIRK from Coeur d'Alene, United States",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+        }
+      ]
+    }
+  },
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }

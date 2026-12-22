@@ -14,6 +14,10 @@ from build_widebody_c909 import air,c,d,panels,jets,rad,UP,DOWN,SIDES
 # Overall length, span, height, fuselage scale, root station ratio, LE slope,
 # windows per side, engine, nominal fan diameter, axial scaling, display vanes.
 SPECS={
+    'g400':(26.29,26.31,7.72,.77,.51,.69,5,'PW812GA',1.17,.705,20),
+    'g800':(30.40,31.39,7.78,.79,.52,.73,8,'Pearl 700',1.30,.79,24),
+    'cl3500':(20.90,21.00,6.10,.660,.47,.59,6,'HTF7350',.998,.613,22),
+    'global8000':(33.80,31.70,8.20,.804,.522,.68,14,'Passport',1.32,.815,18),
     'g500':(27.79,26.31,7.77,.77,.526,.69,7,'PW814GA',1.27,.75,20),
     'g600':(29.29,28.70,7.70,.77,.527,.69,7,'PW815GA',1.32,.78,20),
     'g700':(33.48,31.39,7.75,.79,.517,.73,10,'Pearl 700',1.30,.79,24),
@@ -23,7 +27,10 @@ SPECS={
     'cl650':(20.86,19.61,5.84,.773,.514,.50,6,'CF34-3B',1.12,.72,28),
 }
 ID=sys.argv[-1]
-GULF=ID in ('g500','g600','g700')
+GULF=ID in ('g400','g500','g600','g700','g800')
+CH350=ID=='cl3500'
+LARGE_BD=ID in ('global7500','global8000')
+NEW=ID in ('g400','g800','cl3500','global8000')
 GLOBAL=ID.startswith('global')
 CL=ID=='cl650'
 length,span,height,S,base,sweep,windows,engine_type,diameter,axial,blades=SPECS[ID]
@@ -39,7 +46,7 @@ NOSE=(NLG-1.92,NLG+.41,.47)
 class Truck(rig.Gear):
     # One transverse twin-wheel axle on each leg. The offset upright
     # on the Global meets a trailing link, not a tandem bogie.
-    trailing=GLOBAL
+    trailing=GLOBAL or CH350
 kit=Truck()
 MAIN=(MID-kit.depth,MID+kit.depth,kit.outer)
 nose=5.65 if GULF else 4.92 if GLOBAL else 4.11
@@ -56,6 +63,12 @@ BELLY=[(MID+s-17.1775,y,z,h) for s,y,z,h in rig.BELLY]
 # airstair x/width, first/last cabin lights, baggage access x, tailcone setback.
 # FAA ACD publishes wheelbase for GA5C, GA6C and GL7T. GL5T/GLEX are proxies.
 STATIONS={
+ # G400 and G800: wheelbase and longitudinal locations estimated from
+ # N400G and N824GA. Challenger 3500 and Global 8000: Bombardier public side elevations.
+ 'g400':(2.20,11.45,5.243,15.17,2.35,3.23,4.34,.87,6.48,11.81,12.56,1.81),
+ 'g800':(2.44,13.05,5.34,20.04,2.58,3.58,4.88,.95,6.52,15.80,18.68,1.61),
+ 'cl3500':(2.04,7.56,3.902,12.38,1.95,2.76,3.82,.79,5.58,9.71,11.36,2.36),
+ 'global8000':(2.63,14.79,4.877,21.93,2.53,3.39,4.30,.96,6.10,17.98,20.48,3.94),
  'g500':(2.34,13.716,5.243,18.52,2.38,3.40,4.48,.88,6.36,16.54,17.10,1.68),
  'g600':(2.39,13.716,5.258,19.96,2.42,3.42,4.53,.88,6.61,17.94,18.55,1.76),
  'g700':(2.79,15.75,5.34,23.83,2.58,3.58,5.01,.95,6.96,21.85,22.48,1.48),
@@ -66,6 +79,10 @@ STATIONS={
 # Span carried by the canted tip, rise, swept offset, tip chord fraction,
 # root x ahead of main axle, horizontal tail semi-span, fin-root chord start from aft.
 PLAN={
+ 'g400':(.55,1.33,1.68,.18,6.14,4.61,7.58),
+ 'g800':(1.27,1.26,2.38,.15,6.43,5.31,8.41),
+ 'cl3500':(1.16,1.10,1.65,.30,1.80,3.62,6.47),
+ 'global8000':(1.39,1.25,2.04,.24,5.47,4.84,10.12),
  'g500':(.55,1.33,1.68,.18,6.34,4.61,7.51),
  'g600':(1.05,1.14,1.80,.17,6.36,5.22,7.58),
  'g700':(1.27,1.26,2.38,.15,6.78,5.31,8.41),
@@ -88,7 +105,14 @@ BD2=[(0,.012,1.754,1.71),(.14,.27,1.91,1.599),(.77,.61,2.28,1.36),
      (1.74,.99,2.785,1.116),(1.99,1.16,2.91,1.04),(2.74,1.273,3.453,.934),
      (3.50,1.349,3.627,.873),(4.42,1.35,3.65,.87)]
 # Lower and upper ends of each window mullion, plus glass belt height.
+BD100=[(0,.018,1.61,1.54),(.18,.29,1.78,1.421),(.76,.635,2.11,1.201),
+       (1.52,.914,2.487,1.064),(2.11,1.067,2.875,.993),(2.71,1.162,3.314,.967),
+       (3.39,1.187,3.43,.955),(3.72,1.191,3.443,.955)]
 GLASS={
+ 'g400':(2.91,.44,[(2.51,3.01),(3.41,3.88)]),
+ 'g800':(2.94,.49,[(2.95,3.45),(4.16,4.23)]),
+ 'cl3500':(2.563,.495,[(2.19,2.62),(3.26,3.24)]),
+ 'global8000':(2.94,.48,[(2.63,3.09),(3.85,3.79)]),
  'g500':(2.91,.44,[(2.51,3.01),(3.41,3.88)]),
  'g600':(2.91,.44,[(2.51,3.01),(3.41,3.88)]),
  'g700':(2.94,.49,[(2.95,3.45),(4.16,4.23)]),
@@ -96,14 +120,14 @@ GLASS={
  'global6500':(2.88,.46,[(2.38,2.82),(3.51,3.39)]),
  'global7500':(2.94,.48,[(2.63,3.09),(3.85,3.79)]),
 }
-LONG=ID in ('g700','global7500')
+LONG=ID in ('g700','g800') or LARGE_BD
 if not CL:
     nl,wb,outer_width,ix,out,ez,door,dw,first,final,hold,setback=STATIONS[ID]
     cant,rise,tip_sweep,taper,lead,tailspan,finroot=PLAN[ID]
     NLG,MID,inlet,out,ez,door,dw,hold=[v/S for v in (nl,nl+wb,ix,out,ez,door,dw,hold)]
     nose=door-.13
     last=L-setback/S
-    front=(GVIII if LONG else GVII) if GULF else (BD2 if LONG else BD)
+    front=(GVIII if LONG else GVII) if GULF else (BD100 if CH350 else BD2 if LONG else BD)
     HULL=[(s/S,r/S,(top+bottom)/(2*S),(top-bottom)/(2*S)) for s,r,top,bottom in front]
     radius,Z,H=HULL[-1][1:]
     HULL += [(inlet-.18,radius,Z,H),(inlet+1.53,radius*.955,Z+.10,H*.918),
@@ -123,7 +147,7 @@ if not CL:
     # The lower skin and the well perimeter under the cutout do not move.
     BELLY=[(s,r,z-.5*max(0,z+h-2.06),h-.5*max(0,z+h-2.06)) for s,r,z,h in BELLY]
     # Match the planform of the leading edge to the intake and tailplane.
-    sweep=dict(g500=.769,g600=.774,g700=.804,global5500=.694,global6500=.694,global7500=.792)[ID]
+    sweep=dict(g400=.769,g800=.804,cl3500=.592,global8000=.792,g500=.769,g600=.774,g700=.804,global5500=.694,global6500=.694,global7500=.792)[ID]
 
 def outline(label,s,mid,width,height,side,r,mat='trim',part='fuselage',joint=None,lift=.014):
     # Project a rounded rectangular seal/exit outline onto the local fuselage.
@@ -151,7 +175,7 @@ def outline(label,s,mid,width,height,side,r,mat='trim',part='fuselage',joint=Non
 
 def details(side,tag):
     # Separate the radome break and the small static ports from the actual glazing.
-    split=(1.30 if ID=='g700' else 1.06 if GULF else 1.02 if LONG else .92)/S
+    split=(1.30 if GULF and LONG else 1.06 if GULF else 1.02 if LONG else .92)/S
     pts=[jets.shell(split+ds,-90+180*j/60,side,.006) for j in range(61) for ds in (0,.014)]
     d.mesh('Radome seam '+tag,pts,d.grid_faces(61,2,False,False),'trim','fuselage')
     for i,s in enumerate((split+.48,split+.81)):
@@ -160,11 +184,13 @@ def details(side,tag):
         c.rod('Pitot',p,p+Vector((.22,side*.075,.018)),.015,d.M['steel'],'cockpit')
     # Window outlines follow constant physical stations. Include the exit surround.
     emergency=round((windows-1)*.57)
+    if NEW:
+        emergency={'g400':3,'g800':5,'cl3500':4,'global8000':6}[ID]
     for j in range(windows):
         s=(first+(final-first)*j/(windows-1))/S
-        a,b=(.357,9.55) if GULF else (.258,11.10) if LONG else (.193,9.27)
+        a,b=(.357,9.55) if GULF else (.245,12.0) if CH350 else (.258,11.10) if LONG else (.193,9.27)
         angle=12.1 if GULF else 13
-        if j==emergency or (GULF and j==emergency-1):
+        if (not CH350 or side<0) and (j==emergency or (GULF and j==emergency-1)):
             outline('Exit outline '+tag,s,Z-.062,1.049 if GULF else .86,1.78,side,.17)
         for mat,scale,offset in [('trim',1.105,.014),('glass',1,.021)]:
             pts=[jets.shell(s,angle,side,offset)]
@@ -183,17 +209,28 @@ def details(side,tag):
     air.windows(side,(sill/S,ht/S,[(a/S,b/S) for a,b in posts]))
 
 def revised_body(hull):
-    sill=1.78
-    dh=(1.91 if LONG else 1.838)/S
-    bw=(.98 if LONG else .915 if GLOBAL else .849)/S
-    bh=(1.03 if GLOBAL else .941)/S
-    for key,s,w,z,h in [('entrance',door,dw,sill,dh),('cargo_aft',hold,bw,2.22,bh)]:
+    sill=2.025 if CH350 else 1.78
+    dh=(1.82 if CH350 else 1.91 if LONG else 1.838)/S
+    bw=(.64 if CH350 else .98 if LONG else .915 if GLOBAL else .849)/S
+    bh=(.796 if CH350 else 1.03 if GLOBAL else .941)/S
+    for key,s,w,z,h in [('entrance',door,dw,sill,dh),('cargo_aft',hold,bw,2.29 if CH350 else 2.78 if ID=='g400' else 2.22,bh)]:
         jets.opening_door(hull,key,s,w,z,h,1,cargo=key=='cargo_aft',stairs=key=='entrance')
         outline(key+' seal',s+w*.5,z+h*.5,w-.096,h-.093,1,.148,joint=key)
     for side,tag in SIDES:details(side,tag)
     z=HULL[-1][2]
     d.revolve('APU lip',(X(last),0,z),[(-.12,.232),(.015,.215),(.046,.18),(.015,.159)],'steel','fuselage')
     d.revolve('APU flue',(X(last),0,z),[(.022,.161),(.021,.002)],'dark','fuselage')
+    if NEW:
+        # Low blades on the crown, not the rounded satcom installation of
+        # other aircraft. No flight-test boom on the production-style G400.
+        for st in {'g400':[8.06,12.13], 'g800':[8.95,15.20,18.61],
+                   'cl3500':[6.05,10.43,11.05], 'global8000':[9.73,14.04,20.77]}[ID]:
+            x=X(st/S)
+            _,cz,h=c.profile(HULL,st/S)
+            z=cz+h-.022
+            d.extrude('Dorsal blade',[(x+u,-.018,z+v) for u,v in
+                      [(0,0),(-.115,.203),(-.221,.203),(-.228,0)]],(0,.036,0),'white','fuselage')
+        if ID!='global8000':return
     # Dorsal communications fairing, distinct from the fin root.
     centre=hold-(1.13 if LONG else .96)
     stations=[]
@@ -210,8 +247,8 @@ def revised_tail():
     top=FIN-.39
     start=L-finroot/S
     # The leading edge blends into a dorsal fillet, the rudder stops below the T.
-    top_le=L-(3.28 if ID=='g700' else 3.06 if GULF else 3.37 if LONG else 3.49)/S
-    end=last-(1.06 if GULF else 1.27)/S
+    top_le=L-(3.46 if CH350 else 5.17 if ID=='global8000' else 3.28 if LONG and GULF else 3.06 if GULF else 3.37 if LONG else 3.49)/S
+    end=last-(.77 if CH350 else 1.06 if GULF else 1.27)/S
     def le(z):
         u=(z-root)/(top-root)
         return start+(top_le-start)*u-(.87 if GLOBAL else .38)*max(0,1-u*15)**2
@@ -240,7 +277,7 @@ def revised_tail():
         hs=top_le+.094
         plane=d.Surface(lambda y:hs+(L-(.893 if GULF else .984)-hs)*y/span,
                         lambda y:L-1.68+1.68*y/span,
-                        lambda y:top+.009*y,lambda y:.083,(0,1,0),UP,side)
+                        lambda y:top+(-.090 if CH350 else -.056 if ID=='global8000' else .009)*y,lambda y:.083,(0,1,0),UP,side)
         d.joint(key,plane.point(.52,.4),(0,1,0),rad(5),'trim','hstab')
         plane.solid('Horizontal stabilizer '+tag,[.079,1.,span],0,.676,'white','hstab',key)
         plane.hinged('elevator_'+tag,.61,span,.715,rad(22),'elevators','hstab','control',DOWN,parent=key)
@@ -283,21 +320,21 @@ class Wing(rig.Wing):
     def geometry(self):
         root=2.025
         tip=TIP-(.68 if CL else cant/S)
-        kink=4.45 if CL else 5.57
+        kink=4.49 if CH350 else 4.45 if CL else 5.57
         stop=.728*tip
         start=MID-(3.93 if CL else lead/S)
         le=lambda y:start+(y-root)*sweep
-        te0=MID+(1.59 if CL else 2.72 if GLOBAL else 2.28)
+        te0=MID+(3.14 if CH350 else 1.59 if CL else 2.72 if GLOBAL else 2.28)
         te=lambda y:te0+.018*(y-kink)+(le(tip)+1.49-te0-.018*(tip-kink))*max(0,y-kink)/(tip-kink)
         h=lambda y:2.049+(.052 if CL else .071 if GULF else .047 if LONG else .036)*y
         tc=lambda y:.132-.0027*y
         def split(a,b,n):
             return [(a+(b-a)*i/n+.047,a+(b-a)*(i+1)/n-.047) for i in range(n)]
-        self.spans=split(root+.22,kink,1 if CL else 2)+split(kink,stop,3 if ID=="global7500" else 4 if GLOBAL else 2)
-        leading=split(root+.24,tip,4 if ID=="global7500" else 5) if GLOBAL else []
+        self.spans=split(root+.22,kink,1 if CL else 2)+split(kink,stop,3 if LARGE_BD else 4 if GLOBAL else 2)
+        leading=split(root+.24,tip,4 if LARGE_BD else 5) if GLOBAL else []
         tracks=[kink+(stop-kink)*f for f in (.24,.76)]
         flaps=[(root,kink-.06,.916,[kink-.89]),(kink+.056,stop,.82,tracks)]
-        ailerons=[(stop+.11,tip-.119)] if CL else split(stop+.074,tip-.073,2 if ID=='global7500' else 1)
+        ailerons=[(stop+.11,tip-.119)] if CL else split(stop+.074,tip-.073,2 if LARGE_BD else 1)
         return le,te,h,tc,root,kink,tip,None,leading,flaps,ailerons
     def cut(self,ob):
         panels.open_wheel_bay(ob,*MAIN,kit.crown+.035)
@@ -308,8 +345,8 @@ class Wing(rig.Wing):
         verts=[]
         for i in range(29):
             f=i/28
-            u=f**.72 if CL else .32*sin(f*pi*.5)+.68*f
-            z=h(tip)+up*f**(1.22 if CL else 1.61 if GULF else 1.24 if LONG else 1.09)
+            u=f if CH350 else f**.72 if CL else .32*sin(f*pi*.5)+.68*f
+            z=h(tip)+up*f**(1.025 if CH350 else 1.22 if CL else 1.61 if GULF else 1.24 if LONG else 1.09)
             y=tip+.015+(TIP-tip-.015)*u
             chord=(te(tip)-le(tip))*(1-f*(.64 if CL else 1-taper))
             start=le(tip)+f*(1.04 if CL else tip_sweep/S)
@@ -362,7 +399,8 @@ def powerplant(side,tag):
     if not CL:
         # Reprofile fixed downstream barrel and the two leaves together.
         # Ratios shape the nozzle, not the rotor or the hinge axis.
-        mid,exit_r,lip=dict(g500=(.986,.902,1.02),g600=(.986,.902,1.02),
+        mid,exit_r,lip=dict(g400=(.965,.882,1.02),g800=(1.027,.968,1.032),
+            cl3500=(.974,.907,1.003),global8000=(1.042,.994,1.045),g500=(.986,.902,1.02),g600=(.986,.902,1.02),
             g700=(1.027,.968,1.032),global5500=(.990,.946,1.00),
             global6500=(.990,.946,1.00),global7500=(1.042,.994,1.045))[ID]
         for ob in d.OBJECTS[start_index:]:
@@ -377,11 +415,24 @@ def powerplant(side,tag):
                     v.co.x=x+(v.co.x-x)*lip
     # Stub wing joins the fixed nacelle barrel, behind the moving fan covers.
     a=axial/S
-    points=([(3.92,.74),(4.085,out-.225),(4.235,out-.16),(4.47,.62)] if CL else
+    points=([(3.92,.74),(3.966,out-.055),(4.19,out-.028),(4.47,.62)] if CL else
             [(2.16,1.075),(2.50,out-.60),(3.11,out-.60),(3.62,.94)])
-    d.extrude('Engine pylon '+tag,[(x-a*u,side*v,z-.09) for u,v in points],(0,0,.16),'white','engine')
+    if GULF:
+        # The upper sidewall recedes towards the tail. Drop the inboard
+        # attachment into the ellipse instead of ending beside the crown.
+        mount=[]
+        for j,(u,v) in enumerate(points):
+            dz=0
+            if j in (0,3):
+                width,centre,r=c.profile(HULL,inlet+a*u)
+                dz=min(0,centre+.50*r-z)
+                v=.58*width
+            mount.append((x-a*u,side*v,z+dz-.09))
+    else:
+        mount=[(x-a*u,side*v,z-.09) for u,v in points]
+    d.extrude('Engine pylon '+tag,mount,(0,0,.16),'white','engine')
     for sign in (1,-1):
-        d.RIG[f'cowl_{tag}_{sign}']['angle']=sign*rad(11 if sign==-side else 52)
+        d.RIG[f'cowl_{tag}_{sign}']['angle']=sign*rad((7 if CH350 else 11) if sign==-side else 52)
 
 def demo():
     last=rig.demo()

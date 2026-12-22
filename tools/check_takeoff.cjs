@@ -72,7 +72,7 @@ for (const {id} of JSON.parse(fs.readFileSync("data/fleet.json")).aircraft){
   const axles=Object.values(pivotById).filter(p=>p.userData.channel==="wheels");
   const main=axles.filter(a=>a.userData.base.x<2);
   if (articulation.gear) { assert(main.length>0, id); wheels++; }
-  if (["global5500","global6500","global7500","g500","g600","g700","cl650"].includes(id)) {
+  if (["global5500","global6500","global7500","g500","g600","g700","cl650","g400","g800","global8000","cl3500"].includes(id)) {
     assert.equal(main.length,2,id+" one axle per main leg");
     assert.equal(axles.length,3,id+" two main axles and one nose axle");
     assert(!model.meta.bogiePitch,id+" no tandem bogie");

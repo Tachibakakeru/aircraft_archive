@@ -507,3 +507,21 @@ Blender 第 1–121 格收放輪組與飛控，121–181 格展示地勤及轉�
 - [Embraer 175 APM](https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=pdf&FileName=DCA20IA014+Attachment+2+-+Embraer+175+Airport+Planning+Manual-Rel.pdf&ID=13691419#page=30) 與 [E2 APM §2.2.9、圖 2.1–2.2](https://www.embraer.com/media/vmsjxvk5/e-jets-e2_apm_e-jetse2.pdf#page=19) 給出第一代 E175 展長 10.00 m，E190-E2／E195-E2 展長 9.84 m。E2 圖面另標 10.0 m，這裡取與面積 23.25 m²、展弦比 4.16 一致的公制表值。以含機身內段的梯形面積反算根弦，後掠、端弦、上反角和升降舵間隙為圖面估值。實機參考 [Alaska E175](https://commons.wikimedia.org/wiki/File:AlaskaAirlinesEmbraer175.jpg)、[Widerøe E190-E2](https://commons.wikimedia.org/wiki/File:Wider%C3%B8e%2C_LN-WEA%2C_Embraer_E190-E2_%40_HEL.jpg) 與 [Embraer E195-E2](https://www.embraer.com/e-jets-e2/e195e2/en/)。
 - [777F 圖 2.2.3](https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200LR-300ER-F_Rev_G.pdf#page=19)、[777-9 初步圖 2.2.1](https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777X_Rev_G.pdf#page=17)、[漢莎貨機](https://commons.wikimedia.org/wiki/File:Lufthansa_Cargo_Boeing_777F_D-ALFI.jpg)、[777-9 正面](https://commons.wikimedia.org/wiki/File:Boeing_777-9_front_view.jpg)及[側面](https://commons.wikimedia.org/wiki/File:777X_Roll-Out_(46457914305).jpg)。依窗柱、窗臺轉折與鼻罩重建共通的六片外窗，分色框、密封條、停放雨刷及輪艙前框。框色按個體表現。窗角與玻璃曲率為展示近似，不推論兩者零件可互換。
 - E-Jet 和 777 用相應建模腳本後，以該 blend 執行 check_e195e2_blender.py 與 export_blender_glb.py。C-5 先建模與 check_c5m_blender.py，再執行 add_ground_access.py 與 check_ground_access.py。站內 JSON、blend、GLB 與縮圖、剪影一併更新。外部照片只用於校對，未作為紋理嵌入。
+
+## 公務機 v298（2026-12-23）
+
+公尺制外形以原廠全長、翼展和高度定標。Bombardier 對照原廠多視圖，Gulfstream 依原廠規格與實機照定位。原廠資料並未給出所有截面和鉸鏈。門框、輪架站位、風扇葉數與轉速、內部機械、擾流板分段和舵面角度是展示近似。塗裝為圖鑑配色。實拍圖只作校對和圖鑑部位說明，各圖原始連結、作者、授權與裁切註記見對應 data JSON。
+
+| 原廠資料 | 長 × 展 × 高（m） | 機號與識別參考 | 控制項／鉸鏈 |
+|---|---|---|---|
+| [G400](https://www.gulfstream.com/en/aircraft/gulfstream-g400/) | 26.29 × 26.31 × 7.72 | N400G，單側 5 窗、PW812GA。試飛機鼻探桿不放入量產外形。 | 13／50 |
+| [G800](https://www.gulfstream.com/en/aircraft/gulfstream-g800/) | 30.40 × 31.39 × 7.78 | N824GA、N800G，單側 8 窗，Pearl 700、長後掠翼。 | 13／50 |
+| [Challenger 3500](https://bombardier.com/en/aircraft/challenger-3500) | 20.90 × 21.00 × 6.10 | N339CM、G-RRPJ、SP-IRT，單側 6 窗，較低的機鼻、直立小翼、HTF7350。 | 13／50 |
+| [Global 8000](https://bombardier.com/en/aircraft/global-8000) | 33.80 × 31.70 × 8.20 | N100BD，按該機每側 14 窗，Passport、縫翼、雙副翼。 | 14／64 |
+
+- [FAA 型別表](https://www.faa.gov/documentLibrary/media/Order/2024-04-29_FAA_Order_JO_7360.1J_Aircraft_Type_Designators--post.pdf#page=338)對應新 G400、G800 為 GA4C、GA8C。G400 與早期同名機分開辨識。
+- Challenger 3500 的翼面與反推參考 [CL30 飛控資料](https://cl30training.com/systems/flight-controls/)及 [Safran 300／350](https://www.safran-group.com/products-services/bombardier-challenger-300350-thrust-reversers)，依同系列作機構示意。內側風扇罩的模型開啟範圍限制為 7°，避免碰到機身。每翼 4 片擾流板，前緣固定。
+- [FAA BD-700-2A12 FSB 草案](https://www.faa.gov/aircraft/draft_docs/fsb/FSBR_BD-700-2A12_Rev_6_Draft.pdf#page=51)記載 7500 升級方案。8000 沿用 7500 的整體尺度、引擎與翼面配置。每翼 5 片擾流板。8000 主輪站位依原廠側視比例估讀，7500 舊模型使用另一份參考。兩者可見的輪距、尾翼與客窗差異不能視為改型依據。
+- 四型均為單軸雙輪主架，起飛不附加多軸俯仰。模型以雙瓣反推配合低轉速連鎖，收起後恢復操控。起飛示範屬視覺化教學。
+- G400、G500、G600、G700、G800 吊架內端隨後機身截面調整。Challenger 650 修整外端以接上固定排氣段。11 架公務機均查左右吊架與固定機身和短艙的網格接合，另測 301 個姿態，包含輪組和艙門、襟翼和整流罩等相鄰網格。
+- 重建時以 `blender -b --factory-startup --python-exit-code 1 -P tools/build_business_jets.py -- g400` 為例。對 `models/blender/g400.blend` 分別在背景執行 `tools/check_e195e2_blender.py` 和 `tools/export_blender_glb.py`。再驗證擾流板凹槽、起飛連鎖，重建縮圖、剪影和模型盤點。

@@ -6,7 +6,9 @@
     "ja": "Challenger 350を基礎に客室とアビオニクスを刷新した型です。"
   },
   "sources": [
-    "https://bombardier.com/en/aircraft/challenger-3500"
+    "https://bombardier.com/en/aircraft/challenger-3500",
+    "https://www.safran-group.com/products-services/bombardier-challenger-300350-thrust-reversers",
+    "https://cl30training.com/systems/flight-controls/"
   ],
   "specifications": {
     "機組員與載客": [
@@ -21,13 +23,21 @@
     ],
     "尺寸": [
       [
+        "全長",
+        "20.90 m"
+      ],
+      [
         "翼展",
-        "21.0 m"
+        "21.00 m"
+      ],
+      [
+        "機高",
+        "6.10 m"
       ]
     ],
     "性能": [
       [
-        "飛行距離（滿載）",
+        "操作航程",
         "6,297 km (3,400 nmi)"
       ]
     ],
@@ -37,5 +47,353 @@
         "2 × Honeywell HTF7350"
       ]
     ]
-  }
+  },
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "en": "OVERALL PROFILE",
+      "summary": {
+        "zh": "Challenger 3500 延續 350 的機體，主要改良在座艙與客艙。機身比 Global 8000 短近 13 公尺，翼尖小翼明顯直立。",
+        "en": "The 3500 retains the Challenger 350 airframe with changes concentrated in the cockpit and cabin. It is nearly 13 m shorter than the Global 8000 and has upright winglets.",
+        "ja": "3500はChallenger 350の機体を引き継ぎ、操縦室と客室を改良。Global 8000より全長が約13 m短く、立ち上がった翼端が特徴です。"
+      },
+      "specs": [
+        [
+          "全長",
+          "20.90 m"
+        ],
+        [
+          "翼展",
+          "21.00 m"
+        ],
+        [
+          "機高",
+          "6.10 m"
+        ]
+      ],
+      "fact": {
+        "zh": "原廠公布的航程為 6,297 km (3,400 nmi)。實際航程隨載重、風向和巡航速度而變。",
+        "en": "The published range is 6,297 km (3,400 nmi). Payload, wind and cruise speed affect the range achieved.",
+        "ja": "メーカー公表の航続距離は6,297 km (3,400 nmi)です。実際の距離は搭載量、風、巡航速度で変わります。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/cl3500/overview.jpg?v=ccd54b79f2ea",
+          "caption": {
+            "zh": "Bombardier Challenger 3500 整體外型（裁切）",
+            "en": "Bombardier Challenger 3500 Overall profile (crop)",
+            "ja": "Bombardier Challenger 3500 全体外観（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Bombardier_BD-100-1A10_Challenger_3500_(N339CM,_cn_20940)_(3-18-2023).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "COCKPIT",
+      "summary": {
+        "zh": "機鼻下緣向前收起，風擋上緣平順接到機頂。照片中窗戶後方的白框是登機門。",
+        "en": "The lower nose curves up to meet the tip. Follow the top of the windshield into the roof and look for the white entry-door outline just behind the side window.",
+        "ja": "機首下面は先端に向かってせり上がり、風防の上縁は屋根に続きます。側窓の後ろの白い枠が乗降口です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/cl3500/cockpit.jpg?v=c354005d87b8",
+          "caption": {
+            "zh": "Bombardier Challenger 3500 駕駛艙外觀（裁切）",
+            "en": "Bombardier Challenger 3500 Flight deck exterior (crop)",
+            "ja": "Bombardier Challenger 3500 操縦室外観（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Bombardier_BD-100-1A10_Challenger_3500_(N339CM,_cn_20940)_(3-18-2023).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "en": "COCKPIT WINDOWS",
+      "summary": {
+        "zh": "側窗上緣接近水平，前風擋斜向機鼻。比較兩張實機照時，可用分隔前窗與側窗的窗柱定位。",
+        "en": "The upper edge of the side window is nearly level. Use the post between the side pane and sloping front windshield to match the two photos.",
+        "ja": "側窓の上縁はほぼ水平で、正面風防は機首へ傾斜します。2枚の写真は前面と側面の窓の間の柱を基準に見比べられます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/cl3500/windshield.jpg?v=dbfdbfb8d617",
+          "caption": {
+            "zh": "Bombardier Challenger 3500 駕駛艙外窗（裁切）",
+            "en": "Bombardier Challenger 3500 Cockpit windows (crop)",
+            "ja": "Bombardier Challenger 3500 コックピット窓（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:G-RRPJ_(53782991585).jpg",
+          "author": "Alec Wilson from Hampton-in-Arden, United Kingdom",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        },
+        {
+          "src": "assets/reference/cl3500/windshield-side.jpg?v=57e84d38472d",
+          "caption": {
+            "zh": "Bombardier Challenger 3500 駕駛艙外窗，另一視角（裁切）",
+            "en": "Bombardier Challenger 3500 Cockpit windows, alternate view (crop)",
+            "ja": "Bombardier Challenger 3500 別角度からの操縦室窓（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Bombardier_BD-100-1A10_Challenger_3500_(N339CM,_cn_20940)_(3-18-2023).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "FUSELAGE",
+      "summary": {
+        "zh": "每側六扇客艙窗，比 Gulfstream 的橢圓窗更接近直立的圓角矩形。",
+        "en": "The six cabin windows per side are closer to upright rounded rectangles than Gulfstream’s broad ovals.",
+        "ja": "客室窓は片側6枚。ガルフストリームの横長の楕円窓と比べると、縦長で角の丸い長方形に近い形です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/cl3500/fuselage.jpg?v=829a2c9de67a",
+          "caption": {
+            "zh": "Bombardier Challenger 3500 機身（裁切）",
+            "en": "Bombardier Challenger 3500 Fuselage (crop)",
+            "ja": "Bombardier Challenger 3500 胴体（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Bombardier_BD-100-1A10_Challenger_3500_(N339CM,_cn_20940)_(3-18-2023).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎",
+        "en": "Engine",
+        "ja": "エンジン"
+      },
+      "en": "ENGINE",
+      "summary": {
+        "zh": "兩具 Honeywell HTF7350 掛在機尾兩側。模型可分別操作風扇整流罩與噴口處的反推門。",
+        "en": "Two Honeywell HTF7350 engines flank the tail. In the model, move the fan cowls and the reverser doors at the exhaust separately.",
+        "ja": "尾部の両側にHTF7350を搭載。模型ではファンカウルと排気口の逆推力装置の扉を別々に動かせます。"
+      },
+      "specs": [
+        [
+          "型號",
+          "2 × Honeywell HTF7350"
+        ]
+      ],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/cl3500/engine.jpg?v=5cc3c463f8bd",
+          "caption": {
+            "zh": "Bombardier Challenger 3500 引擎（裁切）",
+            "en": "Bombardier Challenger 3500 Engine (crop)",
+            "ja": "Bombardier Challenger 3500 エンジン（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Bombardier_BD-100-1A10_Challenger_3500_(N339CM,_cn_20940)_(3-18-2023).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖小翼",
+        "en": "Wingtip device",
+        "ja": "翼端装置"
+      },
+      "en": "WINGTIP DEVICE",
+      "summary": {
+        "zh": "從翼下看，翼尖先明顯上折，再往後收窄。可與 G800 連續彎曲的外翼比較。",
+        "en": "Seen from below, the tip turns sharply upward and tapers aft. Compare the bend with the G800’s continuous curve.",
+        "ja": "下から見ると翼端は急に立ち上がり、後方へ細くなります。G800の滑らかな曲線と比べてみましょう。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/cl3500/wingtip.jpg?v=9f2384c0ab87",
+          "caption": {
+            "zh": "Bombardier Challenger 3500 翼尖小翼（裁切）",
+            "en": "Bombardier Challenger 3500 Wingtip device (crop)",
+            "ja": "Bombardier Challenger 3500 翼端装置（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Bombardier_BD-100-1A10_Challenger_3500_(cn_20975,_SP-IRT)_2024-06-10_Andre_Gerwing_Collection_ID_019629.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "WING",
+      "summary": {
+        "zh": "翼展 21 公尺。模型每側設四片擾流板，放下後緣襟翼時，可從下方觀察滑軌整流罩的動作。",
+        "en": "The wing spans 21 m. The model has four spoilers per side. Watch the track fairings from below as the trailing-edge flaps extend.",
+        "ja": "翼幅は21 m。模型は片翼にスポイラー4枚を備え、後縁フラップを下げると下からレールのフェアリングの動きが見えます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/cl3500/wing.jpg?v=b5971eb67b1f",
+          "caption": {
+            "zh": "Bombardier Challenger 3500 主翼（裁切）",
+            "en": "Bombardier Challenger 3500 Wing (crop)",
+            "ja": "Bombardier Challenger 3500 主翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Bombardier_BD-100-1A10_Challenger_3500_(cn_20975,_SP-IRT)_2024-06-10_Andre_Gerwing_Collection_ID_019629.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "VERTICAL STABILIZER",
+      "summary": {
+        "zh": "後掠的垂直尾翼支撐頂端的水平尾翼，方向舵位於垂尾後緣。",
+        "en": "The swept fin carries the tailplane at its tip. The rudder runs along the trailing edge of the fin.",
+        "ja": "後退した垂直尾翼の頂部で水平尾翼を支え、後縁には方向舵があります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/cl3500/vstab.jpg?v=40eebc923cf5",
+          "caption": {
+            "zh": "Bombardier Challenger 3500 垂直尾翼（裁切）",
+            "en": "Bombardier Challenger 3500 Vertical stabilizer (crop)",
+            "ja": "Bombardier Challenger 3500 垂直尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:G-RRPJ_(53782991585).jpg",
+          "author": "Alec Wilson from Hampton-in-Arden, United Kingdom",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "HORIZONTAL STABILIZER",
+      "summary": {
+        "zh": "從後方看，T 字尾翼的左右兩端略低於中央。拉動升降舵滑桿，注意後緣的轉動。",
+        "en": "From behind, the tips of the T-tail sit slightly below the center. Move the elevator slider and watch the trailing edge rotate.",
+        "ja": "後方から見るとT字尾翼の両端は中央よりやや低くなります。昇降舵のスライダーを動かして後縁の動きを観察できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/cl3500/hstab.jpg?v=0d1b15ac7dca",
+          "caption": {
+            "zh": "Bombardier Challenger 3500 水平尾翼（裁切）",
+            "en": "Bombardier Challenger 3500 Horizontal stabilizer (crop)",
+            "ja": "Bombardier Challenger 3500 水平尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Bombardier_BD-100-1A10_Challenger_3500_(cn_20975,_SP-IRT)_2024-06-10_Andre_Gerwing_Collection_ID_019629.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "LANDING GEAR",
+      "summary": {
+        "zh": "主起落架位於翼根附近，每支主架有兩個並排車輪。從翼下能看見機輪與襟翼滑軌的相對位置。",
+        "en": "Each main leg near the wing root carries two wheels side by side. From beneath the wing, compare the position of the wheels with the flap tracks.",
+        "ja": "翼根付近の各主脚には2輪が横に並びます。主翼下から車輪とフラップのレールの位置関係を確認できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/cl3500/gear.jpg?v=c5f2b5bc8cf2",
+          "caption": {
+            "zh": "Bombardier Challenger 3500 起落架（裁切）",
+            "en": "Bombardier Challenger 3500 Landing gear (crop)",
+            "ja": "Bombardier Challenger 3500 着陸装置（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Bombardier_BD-100-1A10_Challenger_3500_(cn_20975,_SP-IRT)_2024-06-10_Andre_Gerwing_Collection_ID_019629.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    }
+  },
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }

@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "fleetCount": 210,
-  "modelCount": 82,
-  "missingCount": 128,
+  "modelCount": 86,
+  "missingCount": 124,
   "missing": [
     {
       "id": "c929",
@@ -33,26 +33,6 @@
       "id": "l410ng",
       "name": "Aircraft Industries L 410 NG",
       "manufacturer": "Aircraft Industries"
-    },
-    {
-      "id": "g400",
-      "name": "Gulfstream G400",
-      "manufacturer": "Gulfstream"
-    },
-    {
-      "id": "g800",
-      "name": "Gulfstream G800",
-      "manufacturer": "Gulfstream"
-    },
-    {
-      "id": "cl3500",
-      "name": "Bombardier Challenger 3500",
-      "manufacturer": "Bombardier"
-    },
-    {
-      "id": "global8000",
-      "name": "Bombardier Global 8000",
-      "manufacturer": "Bombardier"
     },
     {
       "id": "f2000lxs",

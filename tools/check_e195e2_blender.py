@@ -14,7 +14,7 @@ comac='c919' in bpy.data.filepath
 twins=wide or comac
 from pathlib import Path
 fleet_id=Path(bpy.data.filepath).stem
-business=fleet_id in ("g500","g600","g700","global5500","global6500","global7500","cl650")
+business=fleet_id in ("cl3500","global8000","g400","g800","g500","g600","g700","global5500","global6500","global7500","cl650")
 new=fleet_id in ('b78x','b779','b77f','b763f','c909')
 if new:wide=fleet_id!='c909'
 meshes=[o for o in scene.objects if o.type=='MESH']
@@ -96,8 +96,15 @@ if max_series:
     pairs += [(a,b) for a in named('Swept fan') for b in named('LEAP-1B inlet')]
     pairs += [(a,b) for a in flaps if '_aft' in a.name for b in flaps if '_aft' not in b.name]
 if business:
+    # Both ends of each pylon must engage fixed geometry. Moving fan covers
+    # and sleeves cannot act as the engine support at any setting.
+    for tag in 'LR':
+        mount=tree(scene.objects['Engine pylon '+tag])
+        assert mount.overlap(skin),('detached pylon',tag)
+        host='Exhaust cone ' if fleet_id=='cl650' else 'Bypass duct '
+        assert mount.overlap(tree(scene.objects[host+tag])),('detached engine',tag)
     if fleet_id!='cl650':
-        assert len(named('Cabin window'))==4*dict(g500=7,g600=7,g700=10,global5500=11,global6500=13,global7500=15)[fleet_id]
+        assert len(named('Cabin window'))==4*dict(g400=5,g800=8,global8000=14,cl3500=6,g500=7,g600=7,g700=10,global5500=11,global6500=13,global7500=15)[fleet_id]
         assert len(named('Aft quarter window'))==0
         pairs += [(a,b) for a in named('Door skin') for b in named(('Cabin window','Exit outline','Dorsal radome','Fan cowl '))]
         pairs += [(a,b) for a in named('Fan cowl ') for b in named(('Pressure shell','Vertical fin','Dorsal radome'))]
@@ -106,8 +113,8 @@ if business:
     assert not named('Truck beam') and len(tracks)==12
     if fleet_id.startswith('global'):
         assert len(named('Trailing link'))==4
-        assert len(named('spoiler_'))==(10 if fleet_id=='global7500' else 12)
-        assert len(named('slat_'))==(8 if fleet_id=='global7500' else 10)
+        assert len(named('spoiler_'))==(10 if fleet_id in ('global7500','global8000') else 12)
+        assert len(named('slat_'))==(8 if fleet_id in ('global7500','global8000') else 10)
     else:
         assert len(named('spoiler_'))==(6 if fleet_id=='cl650' else 8)
     assert len(named('Target door'))==(0 if fleet_id=='cl650' else 4)
@@ -306,7 +313,7 @@ for frame,degrees in [(61,0),(136,-76),(166,76),(181,0)]:
 scene.frame_set(61)
 signed=[(o,tuple(o.rotation_axis_angle)) for o in scene.objects if o.type=='EMPTY'
         and o.name.startswith(('aileron_','elevator_','rudder','trim_'))]
-assert len(signed)==(9 if wide or fleet_id=='global7500' else 7)
+assert len(signed)==(9 if wide or fleet_id in ('global7500','global8000') else 7)
 for frame in (1,61):
     for joint,(angle,*axis) in signed:
         scene.frame_set(frame)

@@ -6,7 +6,8 @@
     "ja": "8,200海里級の航続距離を持つガルフストリーム最長距離型です。"
   },
   "sources": [
-    "https://www.gulfstream.com/en/aircraft/gulfstream-g800/"
+    "https://www.gulfstream.com/en/aircraft/gulfstream-g800/",
+    "https://www.faa.gov/documentLibrary/media/Order/2024-04-29_FAA_Order_JO_7360.1J_Aircraft_Type_Designators--post.pdf#page=338"
   ],
   "specifications": {
     "機組員與載客": [
@@ -21,13 +22,21 @@
     ],
     "尺寸": [
       [
+        "全長",
+        "30.40 m"
+      ],
+      [
         "翼展",
-        "31.4 m"
+        "31.39 m"
+      ],
+      [
+        "機高",
+        "7.78 m"
       ]
     ],
     "性能": [
       [
-        "飛行距離（滿載）",
+        "操作航程",
         "15,186 km (8,200 nmi)"
       ]
     ],
@@ -37,5 +46,353 @@
         "2 × Rolls-Royce Pearl 700"
       ]
     ]
-  }
+  },
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "en": "OVERALL PROFILE",
+      "summary": {
+        "zh": "與 G700 共用 31.39 公尺的翼展，G800 機身短了 3.08 公尺，每側比 G700 少兩扇客艙窗。",
+        "en": "The G800 shares the G700’s 31.39 m span but is 3.08 m shorter, with two fewer cabin windows per side.",
+        "ja": "G700と同じ翼幅31.39 mで、全長は3.08 m短く、客室窓は片側2枚ずつ少なくなります。"
+      },
+      "specs": [
+        [
+          "全長",
+          "30.40 m"
+        ],
+        [
+          "翼展",
+          "31.39 m"
+        ],
+        [
+          "機高",
+          "7.78 m"
+        ]
+      ],
+      "fact": {
+        "zh": "原廠公布的航程為 15,186 km (8,200 nmi)。實際航程隨載重、風向和巡航速度而變。",
+        "en": "The published range is 15,186 km (8,200 nmi). Payload, wind and cruise speed affect the range achieved.",
+        "ja": "メーカー公表の航続距離は15,186 km (8,200 nmi)です。実際の距離は搭載量、風、巡航速度で変わります。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/g800/overview.jpg?v=25666e572934",
+          "caption": {
+            "zh": "Gulfstream G800 整體外型（裁切）",
+            "en": "Gulfstream G800 Overall profile (crop)",
+            "ja": "Gulfstream G800 全体外観（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N824GA_(55239609556).jpg",
+          "author": "Liam Thompson",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "COCKPIT",
+      "summary": {
+        "zh": "機鼻從風擋下方向前收尖，駕駛艙緊接著左側登機門。內部採 Symmetry 駕駛艙。",
+        "en": "The nose tapers forward below the windshield. The left entry door sits just behind the Symmetry flight deck.",
+        "ja": "風防の下から機首が細くなります。Symmetry操縦室のすぐ後ろに左舷の乗降口があります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/g800/cockpit.jpg?v=875aa344bd8f",
+          "caption": {
+            "zh": "Gulfstream G800 駕駛艙外觀（裁切）",
+            "en": "Gulfstream G800 Flight deck exterior (crop)",
+            "ja": "Gulfstream G800 操縦室外観（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N824GA_(55239609556).jpg",
+          "author": "Liam Thompson",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "en": "COCKPIT WINDOWS",
+      "summary": {
+        "zh": "比對側面與斜前方，側窗上下緣朝前方收攏，風擋中央可見分隔窗柱。",
+        "en": "Compare the side and front-quarter views. The side glazing narrows forward, and a central post divides the windshields.",
+        "ja": "側面と斜め前から見比べると、側窓は前方に向かって細くなり、正面の風防は中央の柱で分かれます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/g800/windshield.jpg?v=a12c813587a1",
+          "caption": {
+            "zh": "Gulfstream G800 駕駛艙外窗（裁切）",
+            "en": "Gulfstream G800 Cockpit windows (crop)",
+            "ja": "Gulfstream G800 コックピット窓（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N824GA_(55239609556).jpg",
+          "author": "Liam Thompson",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "src": "assets/reference/g800/windshield-side.jpg?v=4815cc7ac0aa",
+          "caption": {
+            "zh": "Gulfstream G800 駕駛艙外窗，另一視角（裁切）",
+            "en": "Gulfstream G800 Cockpit windows, alternate view (crop)",
+            "ja": "Gulfstream G800 別角度からの操縦室窓（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Gulfstream_GVI-G800_G800_(N800G,_cn_88001)_(10-20-2022).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "FUSELAGE",
+      "summary": {
+        "zh": "客艙每側八扇橢圓窗。從第一扇往後數，機翼在這個角度會遮住靠後的窗戶。",
+        "en": "There are eight oval windows per side. Count from the front because the wing obscures the aft windows from this angle.",
+        "ja": "楕円形の客室窓は片側8枚。この角度では後方の窓が翼に隠れるので、前から数えてみましょう。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/g800/fuselage.jpg?v=ff159cce9b2c",
+          "caption": {
+            "zh": "Gulfstream G800 機身（裁切）",
+            "en": "Gulfstream G800 Fuselage (crop)",
+            "ja": "Gulfstream G800 胴体（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N824GA_(55239609556).jpg",
+          "author": "Liam Thompson",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎",
+        "en": "Engine",
+        "ja": "エンジン"
+      },
+      "en": "ENGINE",
+      "summary": {
+        "zh": "兩具 Rolls-Royce Pearl 700 位在後機身。從正面看，進氣唇包圍風扇，吊架從短艙內側接向機身。",
+        "en": "Two Rolls-Royce Pearl 700 engines flank the rear fuselage. From ahead, the intake lip surrounds the fan and the pylon joins the inboard nacelle to the fuselage.",
+        "ja": "後部胴体の両側にPearl 700を搭載。正面からはファンを囲むインテークリップと、ナセル内側を胴体につなぐパイロンが見えます。"
+      },
+      "specs": [
+        [
+          "型號",
+          "2 × Rolls-Royce Pearl 700"
+        ]
+      ],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/g800/engine.jpg?v=74e48f2ff453",
+          "caption": {
+            "zh": "Gulfstream G800 引擎（裁切）",
+            "en": "Gulfstream G800 Engine (crop)",
+            "ja": "Gulfstream G800 エンジン（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Gulfstream_GVI-G800_G800_(N800G,_cn_88001)_(10-20-2022).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖小翼",
+        "en": "Wingtip device",
+        "ja": "翼端装置"
+      },
+      "en": "WINGTIP DEVICE",
+      "summary": {
+        "zh": "翼尖曲線一路向上、向後延伸。側面照片裡，深色小翼位於白色垂尾前方。",
+        "en": "The wing curves up and aft at the tip. In profile the dark winglet sits ahead of the white fin.",
+        "ja": "翼端は曲線を描いて後上方へ伸びます。側面写真では白い垂直尾翼の手前に黒いウイングレットが見えます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/g800/wingtip.jpg?v=888647f2bc71",
+          "caption": {
+            "zh": "Gulfstream G800 翼尖小翼（裁切）",
+            "en": "Gulfstream G800 Wingtip device (crop)",
+            "ja": "Gulfstream G800 翼端装置（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N824GA_(55239609556).jpg",
+          "author": "Liam Thompson",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "WING",
+      "summary": {
+        "zh": "主翼外段逐漸收窄。從下方能看到後緣襟翼及滑軌整流罩，副翼則靠近翼尖。",
+        "en": "The wing tapers outboard. From below, locate the trailing-edge flaps and track fairings, then the ailerons farther out.",
+        "ja": "主翼は外側ほど細くなります。下からは後縁のフラップとレールのフェアリング、その外側の補助翼が見えます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/g800/wing.jpg?v=9df08770808f",
+          "caption": {
+            "zh": "Gulfstream G800 主翼（裁切）",
+            "en": "Gulfstream G800 Wing (crop)",
+            "ja": "Gulfstream G800 主翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N824GA_(55239609556).jpg",
+          "author": "Liam Thompson",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "VERTICAL STABILIZER",
+      "summary": {
+        "zh": "垂尾從雙發之間向後上方延伸。照片中有條紋的是垂尾，左側較小的深色尖端是翼尖。",
+        "en": "The fin sweeps up between the engines. The striped surface is the fin, while the smaller dark point to its left is the wingtip.",
+        "ja": "双発の間から後上方に伸びる縞模様の面が垂直尾翼で、左の小さな黒い部分は主翼端です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/g800/vstab.jpg?v=f92b64302d38",
+          "caption": {
+            "zh": "Gulfstream G800 垂直尾翼（裁切）",
+            "en": "Gulfstream G800 Vertical stabilizer (crop)",
+            "ja": "Gulfstream G800 垂直尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N824GA_(55239609556).jpg",
+          "author": "Liam Thompson",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "HORIZONTAL STABILIZER",
+      "summary": {
+        "zh": "水平尾翼位在兩具引擎上方，與垂尾構成 T 字。斜後方最容易辨認升降舵的分界。",
+        "en": "The tailplane sits well above the engines in a T configuration. The elevator hinge line is easiest to see from aft and above.",
+        "ja": "エンジンより高い位置に水平尾翼を載せるT字尾翼です。斜め後ろの上方から昇降舵の境目が見えます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/g800/hstab.jpg?v=aeaf74553b97",
+          "caption": {
+            "zh": "Gulfstream G800 水平尾翼（裁切）",
+            "en": "Gulfstream G800 Horizontal stabilizer (crop)",
+            "ja": "Gulfstream G800 水平尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N824GA_(55239609556).jpg",
+          "author": "Liam Thompson",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "LANDING GEAR",
+      "summary": {
+        "zh": "主起落架由機翼下方伸出，每支主架是單軸雙輪。斜側面看，兩條輪胎會部分重疊。",
+        "en": "Each main leg extends below the wing with two wheels on one axle. The tires partly overlap in an oblique side view.",
+        "ja": "主翼下の各主脚は1軸2輪です。斜め横から見ると2本のタイヤが一部重なります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/g800/gear.jpg?v=ceef05b07ac0",
+          "caption": {
+            "zh": "Gulfstream G800 起落架（裁切）",
+            "en": "Gulfstream G800 Landing gear (crop)",
+            "ja": "Gulfstream G800 着陸装置（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N824GA_(55239609556).jpg",
+          "author": "Liam Thompson",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    }
+  },
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }

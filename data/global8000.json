@@ -6,7 +6,8 @@
     "ja": "Global 7500から航続距離と速度を高めた超長距離型です。"
   },
   "sources": [
-    "https://bombardier.com/en/aircraft/global-8000"
+    "https://bombardier.com/en/aircraft/global-8000",
+    "https://www.faa.gov/aircraft/draft_docs/fsb/FSBR_BD-700-2A12_Rev_6_Draft.pdf#page=51"
   ],
   "specifications": {
     "機組員與載客": [
@@ -21,13 +22,21 @@
     ],
     "尺寸": [
       [
+        "全長",
+        "33.80 m"
+      ],
+      [
         "翼展",
-        "31.7 m"
+        "31.70 m"
+      ],
+      [
+        "機高",
+        "8.20 m"
       ]
     ],
     "性能": [
       [
-        "飛行距離（滿載）",
+        "操作航程",
         "14,816 km (8,000 nmi)"
       ]
     ],
@@ -37,5 +46,353 @@
         "2 × General Electric Passport"
       ]
     ]
-  }
+  },
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "en": "OVERALL PROFILE",
+      "summary": {
+        "zh": "Global 8000 與 7500 的外部尺寸相同，主要差異在飛行性能。單看剪影很難確認型別，請對照註冊號或營運資料。",
+        "en": "The Global 8000 and 7500 have the same external dimensions. Most differences concern performance. Check the registration or operator records to confirm the variant.",
+        "ja": "Global 8000と7500は外形寸法が同じで、主な違いは飛行性能です。識別には登録記号や運航者の情報も確認しましょう。"
+      },
+      "specs": [
+        [
+          "全長",
+          "33.80 m"
+        ],
+        [
+          "翼展",
+          "31.70 m"
+        ],
+        [
+          "機高",
+          "8.20 m"
+        ]
+      ],
+      "fact": {
+        "zh": "原廠公布的航程為 14,816 km (8,000 nmi)。實際航程隨載重、風向和巡航速度而變。",
+        "en": "The published range is 14,816 km (8,000 nmi). Payload, wind and cruise speed affect the range achieved.",
+        "ja": "メーカー公表の航続距離は14,816 km (8,000 nmi)です。実際の距離は搭載量、風、巡航速度で変わります。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/global8000/overview.jpg?v=cbbb3906ee60",
+          "caption": {
+            "zh": "Bombardier Global 8000 整體外型（裁切）",
+            "en": "Bombardier Global 8000 Overall profile (crop)",
+            "ja": "Bombardier Global 8000 全体外観（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:FRBR_240726_Bombardier_Global_8000_N100BD_03.jpg",
+          "author": "Oren Rozen",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "COCKPIT",
+      "summary": {
+        "zh": "前風擋位在長機鼻上方，側窗後方到登機門之間有一段平滑的機身。",
+        "en": "The windshield sits above a long nose. A smooth section of fuselage separates the side glazing from the entry door.",
+        "ja": "長い機首の上に風防があり、側窓から乗降口までの間に滑らかな胴体表面が続きます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/global8000/cockpit.jpg?v=65e0c6a6a5d8",
+          "caption": {
+            "zh": "Bombardier Global 8000 駕駛艙外觀（裁切）",
+            "en": "Bombardier Global 8000 Flight deck exterior (crop)",
+            "ja": "Bombardier Global 8000 操縦室外観（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:FRBR_240726_Bombardier_Global_8000_N100BD_02.jpg",
+          "author": "Oren Rozen",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "en": "COCKPIT WINDOWS",
+      "summary": {
+        "zh": "從左前方可看見風擋中央窗柱，側面照則能看清側窗後緣與登機門之間的距離。",
+        "en": "The front-quarter view shows the center windshield post. Use the side view to gauge the distance from the aft window edge to the door.",
+        "ja": "左斜め前からは中央の窓柱、真横からは側窓後縁から乗降口までの間隔を確認できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/global8000/windshield.jpg?v=fb2f2d7d284f",
+          "caption": {
+            "zh": "Bombardier Global 8000 駕駛艙外窗（裁切）",
+            "en": "Bombardier Global 8000 Cockpit windows (crop)",
+            "ja": "Bombardier Global 8000 コックピット窓（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:FRBR_240726_Bombardier_Global_8000_N100BD_03.jpg",
+          "author": "Oren Rozen",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "src": "assets/reference/global8000/windshield-side.jpg?v=0bda7adbc438",
+          "caption": {
+            "zh": "Bombardier Global 8000 駕駛艙外窗，另一視角（裁切）",
+            "en": "Bombardier Global 8000 Cockpit windows, alternate view (crop)",
+            "ja": "Bombardier Global 8000 別角度からの操縦室窓（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:FRBR_240726_Bombardier_Global_8000_N100BD_02.jpg",
+          "author": "Oren Rozen",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "FUSELAGE",
+      "summary": {
+        "zh": "客艙窗列沿著長機身延伸。本模型依 N100BD 的實拍配置每側 14 扇，窗數會受客艙布局影響。",
+        "en": "A long row of cabin windows runs down the fuselage. This model follows N100BD with 14 per side. Cabin layouts can change the window pattern.",
+        "ja": "長い胴体に客室窓が並びます。模型はN100BDの写真に合わせ片側14枚としました。窓の配置は客室仕様にも左右されます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/global8000/fuselage.jpg?v=716c7eae42d5",
+          "caption": {
+            "zh": "Bombardier Global 8000 機身（裁切）",
+            "en": "Bombardier Global 8000 Fuselage (crop)",
+            "ja": "Bombardier Global 8000 胴体（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:FRBR_240726_Bombardier_Global_8000_N100BD_03.jpg",
+          "author": "Oren Rozen",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎",
+        "en": "Engine",
+        "ja": "エンジン"
+      },
+      "en": "ENGINE",
+      "summary": {
+        "zh": "兩具 GE Passport 位於主翼後方的機身兩側。Global 7500 也採同系列引擎，無法只靠短艙識別。",
+        "en": "Two GE Passport engines are mounted aft of the wing. The 7500 also uses the Passport family, so nacelle shape alone cannot confirm the variant.",
+        "ja": "主翼後方の胴体両側にGE Passportを搭載。7500も同系列のためナセルの形だけでは判別できません。"
+      },
+      "specs": [
+        [
+          "型號",
+          "2 × General Electric Passport"
+        ]
+      ],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/global8000/engine.jpg?v=aa47d13b0730",
+          "caption": {
+            "zh": "Bombardier Global 8000 引擎（裁切）",
+            "en": "Bombardier Global 8000 Engine (crop)",
+            "ja": "Bombardier Global 8000 エンジン（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:FRBR_240726_Bombardier_Global_8000_N100BD_03.jpg",
+          "author": "Oren Rozen",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖小翼",
+        "en": "Wingtip device",
+        "ja": "翼端装置"
+      },
+      "en": "WINGTIP DEVICE",
+      "summary": {
+        "zh": "主翼外段向後伸展，末端上翹。從斜下方可看見翼尖與外翼後緣的交界。",
+        "en": "The outer wing sweeps aft into an upswept tip. An oblique view from below shows where the tip meets the outer trailing edge.",
+        "ja": "主翼外側は後方に伸び、先端が上に反ります。斜め下から翼端と外翼後縁の境目が見えます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/global8000/wingtip.jpg?v=365da6b07351",
+          "caption": {
+            "zh": "Bombardier Global 8000 翼尖小翼（裁切）",
+            "en": "Bombardier Global 8000 Wingtip device (crop)",
+            "ja": "Bombardier Global 8000 翼端装置（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:FRBR_240726_Bombardier_Global_8000_N100BD_01.jpg",
+          "author": "Oren Rozen",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "WING",
+      "summary": {
+        "zh": "翼展 31.70 公尺。展開前緣縫翼和後緣襟翼，從翼下對照兩者分別往前、往後移動的行程。",
+        "en": "The wing spans 31.70 m. Extend the leading-edge slats and trailing-edge flaps, then look from below to compare their forward and aft travel.",
+        "ja": "翼幅31.70 m。前縁スラットと後縁フラップを展開し、翼の下からそれぞれ前方と後方へ動く様子を比べてください。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/global8000/wing.jpg?v=b94202aa972b",
+          "caption": {
+            "zh": "Bombardier Global 8000 主翼（裁切）",
+            "en": "Bombardier Global 8000 Wing (crop)",
+            "ja": "Bombardier Global 8000 主翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:FRBR_240726_Bombardier_Global_8000_N100BD_01.jpg",
+          "author": "Oren Rozen",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "VERTICAL STABILIZER",
+      "summary": {
+        "zh": "垂尾從後機身斜伸至水平尾翼下方，照片中的深色條紋沿著後掠方向排列。",
+        "en": "The fin slopes back from the aft fuselage to the tailplane. The dark stripes on the photographed aircraft follow the sweep.",
+        "ja": "垂直尾翼は後部胴体から水平尾翼に向かって後傾し、写真の濃い帯がその傾きに沿っています。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/global8000/vstab.jpg?v=0525c9b24c51",
+          "caption": {
+            "zh": "Bombardier Global 8000 垂直尾翼（裁切）",
+            "en": "Bombardier Global 8000 Vertical stabilizer (crop)",
+            "ja": "Bombardier Global 8000 垂直尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:FRBR_240726_Bombardier_Global_8000_N100BD_03.jpg",
+          "author": "Oren Rozen",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "HORIZONTAL STABILIZER",
+      "summary": {
+        "zh": "高置的水平尾翼跨過垂尾頂端。照片中靠近觀者的一側可清楚看到向外逐漸收窄的翼面。",
+        "en": "The high tailplane spans the top of the fin. The nearer half in this view shows how the surface tapers toward the tip.",
+        "ja": "水平尾翼は垂直尾翼の頂部を横切ります。写真の手前側では翼端に向かって細くなる形がよく見えます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/global8000/hstab.jpg?v=84700cfa8185",
+          "caption": {
+            "zh": "Bombardier Global 8000 水平尾翼（裁切）",
+            "en": "Bombardier Global 8000 Horizontal stabilizer (crop)",
+            "ja": "Bombardier Global 8000 水平尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:FRBR_240726_Bombardier_Global_8000_N100BD_03.jpg",
+          "author": "Oren Rozen",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "LANDING GEAR",
+      "summary": {
+        "zh": "主輪以單軸成對收放。圖中的 N100BD 正在離地，可看到主輪相對於翼根的位置。",
+        "en": "The main wheels retract in single-axle pairs. The photo shows their position relative to the wing root on N100BD just after liftoff.",
+        "ja": "主脚は1軸2輪が一緒に格納されます。写真では離陸直後のN100BDの主輪と翼根の位置関係が分かります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/global8000/gear.jpg?v=148f015d7b98",
+          "caption": {
+            "zh": "Bombardier Global 8000 起落架（裁切）",
+            "en": "Bombardier Global 8000 Landing gear (crop)",
+            "ja": "Bombardier Global 8000 着陸装置（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:FRBR_240726_Bombardier_Global_8000_N100BD_03.jpg",
+          "author": "Oren Rozen",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    }
+  },
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }
