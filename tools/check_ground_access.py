@@ -110,7 +110,7 @@ def check_export_poses(stem,rig,leaves,reversers,scale):
 
 def check(name):
     m=json.loads((ROOT/f"models/{name}.json").read_text(encoding="utf8"))
-    scale=12/LENGTH[name]
+    scale=12/LENGTH["atr72" if name=="atr72f" else name]
     rig={s["id"]:s for s in m["surfaces"] if s.get("id")}
     leaves=[s for s in rig.values() if s["id"].startswith("access-") and s["e"]]
     reversers=[s for s in rig.values() if s["id"].startswith(("bucket-","sleeve-"))]

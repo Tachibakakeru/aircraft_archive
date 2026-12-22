@@ -1,10 +1,11 @@
-"""Blender clearance scan of E195-E2 wheel bays, high-lift devices and fan ducts."""
+"""Blender clearance scan of E-Jets E2 and 737 MAX wheel bays, high-lift devices and fan ducts."""
 import bpy
 import math
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
 scene=bpy.context.scene
+max_series="krueger_L_0" in scene.objects
 meshes=[o for o in scene.objects if o.type=='MESH']
 def named(prefix):
     return [o for o in meshes if o.name.startswith(prefix)]
@@ -26,8 +27,8 @@ for pane in ('Front windshield','Sliding side window'):
             assert (v.co-hit).dot(normal)>0 and distance<.025, obj.name
         if pane=='Sliding side window':
             points=[v.co for v in obj.data.vertices]
-            assert max(p.z for p in points)-min(p.z for p in points)>.55
-            assert max(p.x for p in points)-min(p.x for p in points)>1.2
+            assert max(p.z for p in points)-min(p.z for p in points)>(.5 if max_series else .55)
+            assert max(p.x for p in points)-min(p.x for p in points)>(.64 if max_series else 1.2)
 
 gear=named(('nose tyre','R tyre','L tyre','nose hub','L hub','R hub','Upper oleo','Piston','Axle','Drag brace','Trailing link'))
 doors=named(('main_door','nose_door'))
@@ -47,9 +48,19 @@ pairs += [(a,b) for a in named('aileron_') for b in named(('Wing torsion','flap_
 pairs += [(a,b) for a in named('rudder') for b in named(('Vertical fin','Horizontal stabilizer','elevator_'))]
 pairs += [(a,b) for a in named('elevator_') for b in named(('Horizontal stabilizer','Vertical fin'))]
 pairs += [(a,b) for a in named('spoiler_') for b in named(('Wing torsion','flap_','aileron_'))]
-pairs += [(a,b) for a in named('Fan cowl ') for b in named(('Nacelle spine','Fan casing','PW1900G inlet','Engine pylon','Translating sleeve','Wing torsion','slat_'))]
+pairs += [(a,b) for a in named('Fan cowl ') for b in named(('Stationary cowl ring','Nacelle spine','Fan casing','PW1900G inlet','Engine pylon','Translating sleeve','Wing torsion','slat_'))]
 pairs += [(a,b) for a in named('Fan cowl ') for b in named('Fan cowl ') if a.name<b.name]
 pairs += [(a,b) for a in named('Translating sleeve') for b in named(('Engine pylon','Reverser cascade','Core and exhaust','Fan casing'))]
+if max_series:
+    assert len(named('krueger_'))==4 and len(flaps)==8
+    assert len(named('Moving flap track'))==8
+    pairs += [(a,b) for a in gear for b in named('Wheel rim')]
+    pairs += [(a,b) for a in named('Wheel rim outer') for b in flaps+tracks]
+    pairs += [(a,b) for a in named('Wheel rim outer') for b in doors+named('Wheel rim keel')]
+    pairs += [(a,b) for a in named('krueger_') for b in named(('Root nose','Fan cowl ','Engine pylon','Wing torsion'))]
+    pairs += [(a,b) for a in named('slat_')+named('aileron_') for b in named(('Upper winglet','Lower foil'))]
+    pairs += [(a,b) for a in named('Swept fan') for b in named('LEAP-1B inlet')]
+    pairs += [(a,b) for a in flaps if '_aft' in a.name for b in flaps if '_aft' not in b.name]
 objects={o for pair in pairs for o in pair}
 fixed={o:tree(o) for o in objects if not o.get('joint')}
 fail={}
@@ -64,15 +75,64 @@ def scan_pose(frame,check_pairs=pairs,posed=objects-fixed.keys()):
             fail.setdefault((a.name,b.name),[]).append(frame)
     return trees
 
+guides=[]
+for rod in named('Slat guide '):
+    _,_,side,idx=rod.name.split('.')[0].split()
+    slat,=named(f'slat_{side}_{idx}')
+    box,=named('Wing torsion box '+side)
+    guides.append((rod,slat,box))
+if max_series or 'e190e2' in bpy.data.filepath:
+    assert len(guides)==16
 for i in range(101):
     trees=scan(1+i*.6)
+    for rod,slat,box in guides:
+        for end,host in [(0,slat),(10,box)]:
+            centre=sum((v.co for v in rod.data.vertices[end:end+10]),Vector())/10
+            pos=rod.matrix_world@centre
+            if any(trees[host].ray_cast(pos,Vector((0,0,z)))[0] is None for z in (-1,1)):
+                fail.setdefault((rod.name,host.name),[]).append(i)
+    for ob in doors+named('Wheel rim outer'):
+        if min((ob.matrix_world@v.co).z for v in ob.data.vertices)<.04:
+            fail.setdefault(('Ground',ob.name),[]).append(i)
 for wheel in named(('nose tyre','R tyre','L tyre')):
     for v in wheel.data.vertices:
         pos=wheel.matrix_world@v.co
+        if max_series and not wheel.name.startswith('nose'):
+            # 737 main tyres form part of the underside when stowed.
+            assert 1.19<pos.z<2.15 and abs(pos.y)<1.60,(wheel.name,pos)
+            continue
         for direction in ((0,0,-1),(0,0,1),(0,1,0),(0,-1,0),(1,0,0),(-1,0,0)):
-            assert any(trees[o].ray_cast(pos,Vector(direction))[0] is not None for o in hull+doors),('Visible wheel',wheel.name,pos,direction)
+            if not any(trees[o].ray_cast(pos,Vector(direction))[0] is not None for o in hull+doors):
+                fail.setdefault(('Visible wheel',wheel.name),[]).append((pos,direction))
 for i in range(1,201):
     scan(61+i*.6)
+if max_series:
+    # Physical opening, independent of the slider: the door must clear the
+    # loading path, with its upper edge anchored and the lower edge inboard.
+    for key,nominal in [('cargo_fwd',.89),('cargo_aft',.84)]:
+        leaf=scene.objects['Door skin '+key]
+        grip=scene.objects['Handle '+key]
+        def points(ob):
+            return [ob.matrix_world@v.co for v in ob.data.vertices]
+        scene.frame_set(121)
+        closed=points(leaf)
+        upper=max(closed,key=lambda p:p.z)
+        bottom=min(closed,key=lambda p:p.z)
+        sill=bottom.z-.012
+        last=bottom.y
+        for i in range(101):
+            frame=121+.21*i
+            scene.frame_set(int(frame),subframe=frame%1)
+            panel=points(leaf)
+            assert (panel[closed.index(upper)]-upper).length < .022,(key,i,'upper edge')
+            y=panel[closed.index(bottom)].y
+            assert y>=last-.0001,(key,i,'outward motion')
+            last=y
+        clearance=min(p.z for p in panel+points(grip))-sill
+        assert abs(clearance-nominal)<.004,(key,clearance)
+        assert abs(panel[closed.index(bottom)].z-panel[closed.index(upper)].z)<.004,key
+        assert last-bottom.y>.40,key
+        print(key,'usable height (m)',round(clearance,4))
 # The viewer also permits moving these controls separately, unlike the demonstration timeline.
 def sweeps(group,first,last):
     samples=[]
@@ -84,7 +144,7 @@ def sweeps(group,first,last):
 
 for group_a,group_b,travel_b in [
     (flaps,doors+gear+named('spoiler_'),(1,61)),
-    (named('slat_')+named('Translating sleeve'),named('Fan cowl '),(121,142))
+    (named('slat_')+named('krueger_')+named('Translating sleeve'),named('Fan cowl '),(121,142))
 ]:
     target=sweeps(group_b,*travel_b)
     for i,left in enumerate(sweeps(group_a,1,61)):

@@ -2,12 +2,14 @@
 from array import array
 from base64 import b64decode
 import json
+import sys
 from pathlib import Path
 
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
-model=json.loads((Path(__file__).resolve().parents[1]/"models/atr72.json").read_bytes())
+model_id="atr72f" if sys.argv[-1]=="atr72f" else "atr72"
+model=json.loads((Path(__file__).resolve().parents[1]/f"models/{model_id}.json").read_bytes())
 rig=model["surfaces"]
 assert sum("rpm" in s for s in rig)==2 and sum(s["channel"]=="pitch" for s in rig)==12
 components=[]
@@ -144,7 +146,7 @@ print("Four trim tabs clear over 101 settings. Opposed ailerons, spoiler thresho
 # Adjacent fixed skins swept at every 1% from one stop to the other.
 neighbors={"ailerons":("wing.outer","wing.middle"),"elevators":("hstab","vstab"),
            "rudder":("vstab","hstab"),"stairs":("fuselage/fuselage","Vestibule"),
-           "cargo":("fuselage/fuselage","Baggage hold")}
+           "cargo":("fuselage/fuselage","Baggage hold","Cargo ")}
 fixed_skin=[(n,tree(v,f)) for n,h,v,f in components if not h]
 for name,h,v,f in components:
     if not h: continue

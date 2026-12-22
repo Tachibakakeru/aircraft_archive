@@ -1,13 +1,13 @@
 # 飛行圖鑑待建 3D 模型清單
 
-2026-12-13 · 本機 v278 · 共 210 款，已有 56 款（26.7%），待建 154 款。
+2026-12-22 · 本機 v282 · 共 210 款，已有 61 款（29.0%），待建 149 款。
 
 以 [圖鑑索引](../data/fleet.json) 的機型 ID 對照 models 內的站用 JSON 與 [盤點檔](../data/model_inventory.json)。已有模型但尚未補齊可動部件的機型不列入。依原圖鑑分類，區域客機與支線客機分列。
 
 ## 建議順序
 
-1. **Embraer E190-E2**。沿用 E195-E2 的 Blender 工具，重新核對機身長度、機翼與起落架站位。
-2. **ATR 72-600F**。以現有客機版為基礎，重做大型貨艙門與裝卸展示。兩型仍需補部位實拍照。
+1. **Boeing 737 MAX 10**。先確認加長機身與主輪連桿的幾何差異，分別測試離地、壓縮與收輪。
+2. **Embraer E175**。此型屬於第一代 E-Jet，需重新比對翼尖、發動機和艙門位置。
 
 ## 依圖鑑分類
 
@@ -148,14 +148,11 @@
 | [Piper M500](https://aircraft-archive.pages.dev/viewer?model=m500) | `m500` | 0 |
 | [Piper M700 Fury](https://aircraft-archive.pages.dev/viewer?model=m700) | `m700` | 0 |
 
-### 窄體客機（待建 5 款，共 26 款）
+### 窄體客機（待建 2 款，共 26 款）
 
 | 機型 | 圖鑑 ID | 圖數 |
 |---|---|---:|
 | [Boeing 737 MAX 10](https://aircraft-archive.pages.dev/viewer?model=b3xm) | `b3xm` | 0 |
-| [Boeing 737 MAX 7](https://aircraft-archive.pages.dev/viewer?model=b37m) | `b37m` | 0 |
-| [Boeing 737 MAX 8](https://aircraft-archive.pages.dev/viewer?model=b38m) | `b38m` | 0 |
-| [Boeing 737 MAX 9](https://aircraft-archive.pages.dev/viewer?model=b39m) | `b39m` | 0 |
 | [COMAC C919](https://aircraft-archive.pages.dev/viewer?model=c919) | `c919` | 11 |
 
 ### 廣體客機（待建 7 款，共 24 款）
@@ -170,7 +167,7 @@
 | [COMAC C929](https://aircraft-archive.pages.dev/viewer?model=c929) | `c929` | 0 |
 | [COMAC C939](https://aircraft-archive.pages.dev/viewer?model=c939) | `c939` | 0 |
 
-### 貨機（待建 7 款，共 10 款）
+### 貨機（待建 6 款，共 10 款）
 
 | 機型 | 圖鑑 ID | 圖數 |
 |---|---|---:|
@@ -178,7 +175,6 @@
 | [Antonov An-12](https://aircraft-archive.pages.dev/viewer?model=an12) | `an12` | 0 |
 | [Antonov An-124 Ruslan](https://aircraft-archive.pages.dev/viewer?model=an124) | `an124` | 1 |
 | [Antonov An-22 Antei](https://aircraft-archive.pages.dev/viewer?model=an22) | `an22` | 0 |
-| [ATR 72-600F](https://aircraft-archive.pages.dev/viewer?model=atr72f) | `atr72f` | 0 |
 | [Boeing 767-300F](https://aircraft-archive.pages.dev/viewer?model=b763f) | `b763f` | 0 |
 | [Boeing 777 Freighter](https://aircraft-archive.pages.dev/viewer?model=b77f) | `b77f` | 0 |
 
@@ -231,12 +227,11 @@
 | [Schempp-Hirth Arcus](https://aircraft-archive.pages.dev/viewer?model=arcus) | `arcus` | 0 |
 | [Schempp-Hirth Ventus 3](https://aircraft-archive.pages.dev/viewer?model=ventus3) | `ventus3` | 0 |
 
-### 區域客機（待建 2 款，共 8 款）
+### 區域客機（待建 1 款，共 8 款）
 
 | 機型 | 圖鑑 ID | 圖數 |
 |---|---|---:|
 | [Embraer E175](https://aircraft-archive.pages.dev/viewer?model=e175) | `e175` | 0 |
-| [Embraer E190-E2](https://aircraft-archive.pages.dev/viewer?model=e190e2) | `e190e2` | 0 |
 
 ### 特種用途機（待建 2 款，共 2 款）
 

@@ -256,6 +256,16 @@ $photos = [ordered]@{
   "a321n/cockpit.jpg" = "Airbus A321 cockpit - G-EUXG British Airways.jpg"
   "a321n/engine.jpg" = "HL8534 engine NGO 2024-07-27.jpg"
   "a321n/wingtip.jpg" = "Airbus A321 LR neo TAP Air Portugal, Lisbon - Boston flight (51980371743).jpg"
+  "e190e2/overview.jpg" = "Widerøe,_LN-WEA,_Embraer_E190-E2_@_HEL.jpg"
+  "e190e2/cockpit.jpg" = "Embraer_E195-E2_cockpit.jpg"
+  "atr72f/overview.jpg" = "Hannover_Airport_Swiftair_FedEx_Feeder_ATR_72-600F_EC-OID_(DSC08919).jpg"
+  "atr72f/cockpit.jpg" = "PFD_of_ATR_72-600.jpg"
+  "b37m/overview.jpg" = "EGLF_-_Boeing_737_Max_-_N720IS_(41646299740).jpg"
+  "b37m/cockpit.jpg" = "737_Max_Cockpit.jpg"
+  "b38m/overview.jpg" = "Air_Canada_737-8_MAX_C-FFJG_@YYZ.jpg"
+  "b38m/cockpit.jpg" = "737_Max_Cockpit.jpg"
+  "b39m/overview.jpg" = "United_Boeing_737-9_MAX_N17425_BWI_MD1.jpg"
+  "b39m/cockpit.jpg" = "737_Max_Cockpit.jpg"
   "a321xlr/cockpit.jpg" = "Airbus A321 cockpit - G-EUXG British Airways.jpg"
 }
 
@@ -696,6 +706,49 @@ $windowPhotos += @(
   @{ Dest="a321xlr/vstab.jpg"; Title="Hamburg-Finkenwerder Airport Airbus Industrie Airbus A321-251NY F-WXLR (DSC05146).jpg"; Crop=@(.08,.15,.22) }
   @{ Dest="a321xlr/hstab.jpg"; Title="Hamburg-Finkenwerder Airport Airbus Industrie Airbus A321-251NY F-WXLR (DSC05146).jpg"; Crop=@(.03,.34,.27) }
   @{ Dest="a321xlr/gear.jpg"; Title="Hamburg-Finkenwerder Airport Airbus Industrie Airbus A321-251NY F-WXLR (DSC05191).jpg"; Crop=@(.34,.48,.34) }
+)
+
+$windowPhotos += @(
+  @{ Dest="e190e2/windshield.jpg"; Title="Widerøe,_LN-WEA,_Embraer_E190-E2_@_HEL.jpg"; Crop=@(0.037500,0.372654,0.144643) }
+  @{ Dest="e190e2/fuselage.jpg"; Title="Widerøe,_LN-WEA,_Embraer_E190-E2_@_HEL.jpg"; Crop=@(0.160714,0.356568,0.353571) }
+  @{ Dest="e190e2/engine.jpg"; Title="Widerøe,_LN-WEA,_Embraer_E190-E2_@_HEL.jpg"; Crop=@(0.307143,0.445040,0.228571) }
+  @{ Dest="e190e2/wingtip.jpg"; Title="Widerøe,_LN-WEA,_Embraer_E190-E2_@_HEL.jpg"; Crop=@(0.751786,0.335121,0.178571) }
+  @{ Dest="e190e2/wing.jpg"; Title="Widerøe,_LN-WEA,_Embraer_E190-E2_@_HEL.jpg"; Crop=@(0.453571,0.284182,0.458929) }
+  @{ Dest="e190e2/vstab.jpg"; Title="Widerøe,_LN-WEA,_Embraer_E190-E2_@_HEL.jpg"; Crop=@(0.701786,0.276139,0.253571) }
+  @{ Dest="e190e2/hstab.jpg"; Title="Widerøe,_LN-WEA,_Embraer_E190-E2_@_HEL.jpg"; Crop=@(0.746429,0.455764,0.250000) }
+  @{ Dest="e190e2/gear.jpg"; Title="Widerøe,_LN-WEA,_Embraer_E190-E2_@_HEL.jpg"; Crop=@(0.317857,0.579088,0.251786) }
+  @{ Dest="atr72f/windshield.jpg"; Title="Hannover_Airport_Swiftair_FedEx_Feeder_ATR_72-600F_EC-OID_(DSC08919).jpg"; Crop=@(0.669643,0.409524,0.237500) }
+  @{ Dest="atr72f/fuselage.jpg"; Title="Hannover_Airport_Swiftair_FedEx_Feeder_ATR_72-600F_EC-OID_(DSC08919).jpg"; Crop=@(0.087500,0.228571,0.521429) }
+  @{ Dest="atr72f/engine.jpg"; Title="Hannover_Airport_Swiftair_FedEx_Feeder_ATR_72-600F_EC-OID_(DSC08919).jpg"; Crop=@(0.289286,0.292063,0.342857) }
+  @{ Dest="atr72f/wingtip.jpg"; Title="Hannover_Airport_Swiftair_FedEx_Feeder_ATR_72-600F_EC-OID_(DSC08919).jpg"; Crop=@(0.000000,0.326984,0.192857) }
+  @{ Dest="atr72f/wing.jpg"; Title="Hannover_Airport_Swiftair_FedEx_Feeder_ATR_72-600F_EC-OID_(DSC08919).jpg"; Crop=@(0.000000,0.193651,0.483929) }
+  @{ Dest="atr72f/vstab.jpg"; Title="Hannover_Airport_Swiftair_FedEx_Feeder_ATR_72-600F_EC-OID_(DSC08919).jpg"; Crop=@(0.000000,0.038095,0.394643) }
+  @{ Dest="atr72f/hstab.jpg"; Title="Hannover_Airport_Swiftair_FedEx_Feeder_ATR_72-600F_EC-OID_(DSC08919).jpg"; Crop=@(0.033929,0.044444,0.289286) }
+  @{ Dest="atr72f/gear.jpg"; Title="Hannover_Airport_Swiftair_FedEx_Feeder_ATR_72-600F_EC-OID_(DSC08919).jpg"; Crop=@(0.342857,0.555556,0.239286) }
+  @{ Dest="b37m/windshield.jpg"; Title="EGLF_-_Boeing_737_Max_-_N720IS_(41646299740).jpg"; Crop=@(0.821429,0.275676,0.173214) }
+  @{ Dest="b37m/fuselage.jpg"; Title="EGLF_-_Boeing_737_Max_-_N720IS_(41646299740).jpg"; Crop=@(0.614286,0.256757,0.321429) }
+  @{ Dest="b37m/engine.jpg"; Title="EGLF_-_Boeing_737_Max_-_N720IS_(41646299740).jpg"; Crop=@(0.483929,0.383784,0.230357) }
+  @{ Dest="b37m/wingtip.jpg"; Title="EGLF_-_Boeing_737_Max_-_N720IS_(41646299740).jpg"; Crop=@(0.110714,0.270270,0.210714) }
+  @{ Dest="b37m/wing.jpg"; Title="EGLF_-_Boeing_737_Max_-_N720IS_(41646299740).jpg"; Crop=@(0.146429,0.172973,0.467857) }
+  @{ Dest="b37m/vstab.jpg"; Title="EGLF_-_Boeing_737_Max_-_N720IS_(41646299740).jpg"; Crop=@(0.014286,0.278378,0.364286) }
+  @{ Dest="b37m/hstab.jpg"; Title="EGLF_-_Boeing_737_Max_-_N720IS_(41646299740).jpg"; Crop=@(0.001786,0.489189,0.266071) }
+  @{ Dest="b37m/gear.jpg"; Title="EGLF_-_Boeing_737_Max_-_N720IS_(41646299740).jpg"; Crop=@(0.432143,0.527027,0.262500) }
+  @{ Dest="b38m/windshield.jpg"; Title="Air_Canada_737-8_MAX_C-FFJG_@YYZ.jpg"; Crop=@(0.023214,0.403175,0.153571) }
+  @{ Dest="b38m/fuselage.jpg"; Title="Air_Canada_737-8_MAX_C-FFJG_@YYZ.jpg"; Crop=@(0.125000,0.346032,0.373214) }
+  @{ Dest="b38m/engine.jpg"; Title="Air_Canada_737-8_MAX_C-FFJG_@YYZ.jpg"; Crop=@(0.319643,0.507937,0.207143) }
+  @{ Dest="b38m/wingtip.jpg"; Title="Air_Canada_737-8_MAX_C-FFJG_@YYZ.jpg"; Crop=@(0.739286,0.330159,0.189286) }
+  @{ Dest="b38m/wing.jpg"; Title="Air_Canada_737-8_MAX_C-FFJG_@YYZ.jpg"; Crop=@(0.444643,0.307937,0.444643) }
+  @{ Dest="b38m/vstab.jpg"; Title="Air_Canada_737-8_MAX_C-FFJG_@YYZ.jpg"; Crop=@(0.605357,0.146032,0.364286) }
+  @{ Dest="b38m/hstab.jpg"; Title="Air_Canada_737-8_MAX_C-FFJG_@YYZ.jpg"; Crop=@(0.725000,0.415873,0.273214) }
+  @{ Dest="b38m/gear.jpg"; Title="Air_Canada_737-8_MAX_C-FFJG_@YYZ.jpg"; Crop=@(0.289286,0.600000,0.314286) }
+  @{ Dest="b39m/windshield.jpg"; Title="United_Boeing_737-9_MAX_N17425_BWI_MD1.jpg"; Crop=@(0.046429,0.497890,0.128571) }
+  @{ Dest="b39m/fuselage.jpg"; Title="United_Boeing_737-9_MAX_N17425_BWI_MD1.jpg"; Crop=@(0.532143,0.333333,0.310714) }
+  @{ Dest="b39m/engine.jpg"; Title="United_Boeing_737-9_MAX_N17425_BWI_MD1.jpg"; Crop=@(0.316071,0.561181,0.203571) }
+  @{ Dest="b39m/wingtip.jpg"; Title="United_Boeing_737-9_MAX_N17425_BWI_MD1.jpg"; Crop=@(0.528571,0.367089,0.185714) }
+  @{ Dest="b39m/wing.jpg"; Title="United_Boeing_737-9_MAX_N17425_BWI_MD1.jpg"; Crop=@(0.407143,0.324895,0.292857) }
+  @{ Dest="b39m/vstab.jpg"; Title="United_Boeing_737-9_MAX_N17425_BWI_MD1.jpg"; Crop=@(0.717857,0.101266,0.269643) }
+  @{ Dest="b39m/hstab.jpg"; Title="United_Boeing_737-9_MAX_N17425_BWI_MD1.jpg"; Crop=@(0.773214,0.396624,0.225000) }
+  @{ Dest="b39m/gear.jpg"; Title="United_Boeing_737-9_MAX_N17425_BWI_MD1.jpg"; Crop=@(0.042857,0.578059,0.208929) }
 )
 
 $windowByTitle = Get-CommonsImageInfo ($windowPhotos | ForEach-Object Title) 0

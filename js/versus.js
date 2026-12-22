@@ -15,7 +15,7 @@ let idA = "b738", idB = "a320";
 let pickerA = null, pickerB = null;
 
 (async () => {
-  fleet = await (await fetch("data/fleet.json?v=275")).json();
+  fleet = await (await fetch("data/fleet.json?v=281")).json();
   fleet.aircraft.sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true, sensitivity: "base" }));
 
   const params = new URLSearchParams(location.search);
@@ -38,7 +38,7 @@ let pickerA = null, pickerB = null;
 
 async function loadData(id){
   if (dataCache[id]) return dataCache[id];
-  const d = await (await fetch(`data/${id}.json?v=${["a321xlr", "a321n"].includes(id) ? 278 : id === "a319n" ? 273 : id === "a320n" ? 271 : 183}`)).json();
+  const d = await (await fetch(`data/${id}.json?v=${["a321xlr", "a321n", "e190e2", "atr72f", "b37m", "b38m", "b39m"].includes(id) ? 281 : id === "a319n" ? 273 : id === "a320n" ? 271 : 183}`)).json();
   dataCache[id] = d;
   return d;
 }
@@ -140,5 +140,5 @@ function entrance(side){
     { scale: 2.8, opacity: 0, rotate: "-12deg" },
     { scale: .88, opacity: 1, rotate: "0deg", offset: .7 },
     { scale: 1 }
-  ], { duration: 460, delay: lag + (side ? 280 : 480), easing: "cubic-bezier(.4,0,.7,1)", fill: "backwards" });
+  ], { duration: 460, delay: lag + (side ? 281 : 480), easing: "cubic-bezier(.4,0,.7,1)", fill: "backwards" });
 }

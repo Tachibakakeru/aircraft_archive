@@ -91,3 +91,11 @@ A320neo 與 A321neo 共用建模程式。使用 Blender 依序執行 `tools/buil
 ### Airbus A321XLR LEAP-1A（2026-12-13）
 
 以 Blender 依序執行 `tools/build_a321neo_blender.py -- a321xlr`、`tools/add_ground_access.py -- a321xlr`。此型內側單縫、外側雙縫，每翼兩個固定翼上出口。主輪尺寸與 A321neo 不同，調整樞軸或翼身整流罩後應執行 check_gear_clearance_blender.py 與 check_ground_access.py。後中央油箱為獨立部位 `rct`，資料中的 `internal: true` 讓檢視器僅在選取時透視，關閉時恢復視角。檢查手機直向與桌面側欄都能看到油箱。指令、來源及近似範圍見 models/blender/README.md。
+
+### E190-E2、ATR 72-600F、737 MAX 7／8／9（2026-12-22）
+
+- E190-E2 使用 build_e195e2_blender.py -- e190e2。737 MAX 7／8／9 使用 build_737max_blender.py -- b37m、b38m 或 b39m。每型在新的 Blender 背景程序中重建，再開啟對應 .blend 執行 check_e195e2_blender.py、export_blender_glb.py。737 主輪外側刻意外露，前輪必須完全遮蔽。
+- ATR 72-600F 由 build_atr72f.py 讀取現有 ATR 72-600 站用模型重建。Blender 使用 build_an225_blender.py -- atr72f 匯出，跑 check_atr72_blender.py 和 check_ground_access.py，均加 -- atr72f。
+- 新增或修改可動模型時，除干涉檢查外，逐段確認艙門及其外緣不會穿過展示地面。縫翼導軌前後兩端要各自留在縫翼與翼盒內。各型參考、指令及示意限制詳見 models/blender/README.md。
+
+- 737 MAX 前後腹艙門依 Boeing D6-38A004 §2.7.7 的剖面與淨開口驗收。重建 MAX 衍生型時維持上緣鉸鏈、整片向內上收，並檢查門把下方淨高。只檢查是否穿模無法發現門板半開擋住通道的問題。

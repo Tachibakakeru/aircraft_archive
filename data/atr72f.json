@@ -6,7 +6,8 @@
     "ja": "大型貨物扉を備える新造ATR 72専用貨物機です。"
   },
   "sources": [
-    "https://www.atr-aircraft.com/our-aircraft/atr-72-600f-freighter/"
+    "https://www.atr-aircraft.com/our-aircraft/atr-72-600f-freighter/",
+    "https://www.atr-aircraft.com/regional-mobility/regional-aircraft/atr-72-600f-freighter/"
   ],
   "specifications": {
     "機組員與載客": [
@@ -22,7 +23,11 @@
     "尺寸": [
       [
         "翼展",
-        "27.1 m"
+        "27.05 m"
+      ],
+      [
+        "機長",
+        "27.166 m"
       ]
     ],
     "性能": [
@@ -66,7 +71,7 @@
       "specs": [
         [
           "全長",
-          "27.17 m"
+          "27.166 m"
         ],
         [
           "最大酬載",
@@ -79,7 +84,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/atr72f/fuselage.jpg?v=b1acb20c2132",
+          "caption": {
+            "zh": "ATR 72-600F · 機身 · 實拍裁切 © MarcelX42",
+            "en": "ATR 72-600F · Fuselage · Photo crop © MarcelX42",
+            "ja": "ATR 72-600F · 胴体 · 実機写真の切り出し © MarcelX42"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Hannover_Airport_Swiftair_FedEx_Feeder_ATR_72-600F_EC-OID_%28DSC08919%29.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "cockpit": {
       "name": {
@@ -100,7 +117,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/atr72f/cockpit.jpg?v=ab3c8ea6028a",
+          "caption": {
+            "zh": "ATR 72-600 · 客機版儀表對照 · 實拍 © Mir ridowan sayeed",
+            "en": "ATR 72-600 · Passenger variant instrument reference · Photograph © Mir ridowan sayeed",
+            "ja": "ATR 72-600 · 旅客型の計器の参考例 · 実機写真 © Mir ridowan sayeed"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:PFD_of_ATR_72-600.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "wing": {
       "name": {
@@ -126,7 +155,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/atr72f/wing.jpg?v=183ffd4c0c97",
+          "caption": {
+            "zh": "ATR 72-600F · 主翼 · 實拍裁切 © MarcelX42",
+            "en": "ATR 72-600F · Wing · Photo crop © MarcelX42",
+            "ja": "ATR 72-600F · 主翼 · 実機写真の切り出し © MarcelX42"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Hannover_Airport_Swiftair_FedEx_Feeder_ATR_72-600F_EC-OID_%28DSC08919%29.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "engine": {
       "name": {
@@ -152,7 +193,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/atr72f/engine.jpg?v=5b5db531b104",
+          "caption": {
+            "zh": "ATR 72-600F · 引擎 · 實拍裁切 © MarcelX42",
+            "en": "ATR 72-600F · Engine · Photo crop © MarcelX42",
+            "ja": "ATR 72-600F · エンジン · 実機写真の切り出し © MarcelX42"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Hannover_Airport_Swiftair_FedEx_Feeder_ATR_72-600F_EC-OID_%28DSC08919%29.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "vstab": {
       "name": {
@@ -173,7 +226,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/atr72f/vstab.jpg?v=288cac82b1c2",
+          "caption": {
+            "zh": "ATR 72-600F · 垂直尾翼 · 實拍裁切 © MarcelX42",
+            "en": "ATR 72-600F · Vertical stabilizer · Photo crop © MarcelX42",
+            "ja": "ATR 72-600F · 垂直尾翼 · 実機写真の切り出し © MarcelX42"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Hannover_Airport_Swiftair_FedEx_Feeder_ATR_72-600F_EC-OID_%28DSC08919%29.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "hstab": {
       "name": {
@@ -194,7 +259,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/atr72f/hstab.jpg?v=e6eaad5da96e",
+          "caption": {
+            "zh": "ATR 72-600F · 水平尾翼 · 實拍裁切 © MarcelX42",
+            "en": "ATR 72-600F · Horizontal stabilizer · Photo crop © MarcelX42",
+            "ja": "ATR 72-600F · 水平尾翼 · 実機写真の切り出し © MarcelX42"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Hannover_Airport_Swiftair_FedEx_Feeder_ATR_72-600F_EC-OID_%28DSC08919%29.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "gear": {
       "name": {
@@ -215,7 +292,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/atr72f/gear.jpg?v=da538d15ba8a",
+          "caption": {
+            "zh": "ATR 72-600F · 起落架 · 實拍裁切 © MarcelX42",
+            "en": "ATR 72-600F · Landing gear · Photo crop © MarcelX42",
+            "ja": "ATR 72-600F · 着陸装置 · 実機写真の切り出し © MarcelX42"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Hannover_Airport_Swiftair_FedEx_Feeder_ATR_72-600F_EC-OID_%28DSC08919%29.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "overview": {
       "summary": {
@@ -235,7 +324,19 @@
         "ja": "全体外観"
       },
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/atr72f/overview.jpg?v=5453442674f2",
+          "caption": {
+            "zh": "ATR 72-600F · 整體外型 · 實拍 © MarcelX42",
+            "en": "ATR 72-600F · Overall profile · Photograph © MarcelX42",
+            "ja": "ATR 72-600F · 全体外観 · 実機写真 © MarcelX42"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Hannover_Airport_Swiftair_FedEx_Feeder_ATR_72-600F_EC-OID_%28DSC08919%29.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "windshield": {
       "summary": {
@@ -255,7 +356,19 @@
         "ja": "コックピット窓"
       },
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/atr72f/windshield.jpg?v=2333dacedb62",
+          "caption": {
+            "zh": "ATR 72-600F · 駕駛艙外窗 · 實拍裁切 © MarcelX42",
+            "en": "ATR 72-600F · Cockpit windows · Photo crop © MarcelX42",
+            "ja": "ATR 72-600F · コックピット窓 · 実機写真の切り出し © MarcelX42"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Hannover_Airport_Swiftair_FedEx_Feeder_ATR_72-600F_EC-OID_%28DSC08919%29.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "wingtip": {
       "summary": {
@@ -275,7 +388,19 @@
         "ja": "翼端装置"
       },
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/atr72f/wingtip.jpg?v=1b0986968a0a",
+          "caption": {
+            "zh": "ATR 72-600F · 翼尖小翼 · 實拍裁切 © MarcelX42",
+            "en": "ATR 72-600F · Wingtip device · Photo crop © MarcelX42",
+            "ja": "ATR 72-600F · 翼端装置 · 実機写真の切り出し © MarcelX42"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Hannover_Airport_Swiftair_FedEx_Feeder_ATR_72-600F_EC-OID_%28DSC08919%29.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     }
   }
 }

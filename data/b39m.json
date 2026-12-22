@@ -6,7 +6,9 @@
     "ja": "737 MAX 8を延長し、座席数と貨物容量を増やした型です。"
   },
   "sources": [
-    "https://www.boeing.com/commercial/737max"
+    "https://www.boeing.com/commercial/737max",
+    "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737MAX_RevK.pdf",
+    "https://www.safran-group.com/products-services/leap-1b-new-generation-engine-single-aisle-commercial-jets"
   ],
   "specifications": {
     "機組員與載客": [
@@ -22,7 +24,11 @@
     "尺寸": [
       [
         "翼展",
-        "35.9 m"
+        "35.92 m"
+      ],
+      [
+        "機長",
+        "42.11 m"
       ]
     ],
     "性能": [
@@ -66,7 +72,7 @@
       "specs": [
         [
           "全長",
-          "42.16 m"
+          "42.11 m"
         ],
         [
           "典型載客量",
@@ -79,7 +85,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b39m/fuselage.jpg?v=8fd9995f8a3a",
+          "caption": {
+            "zh": "737 MAX 9 · 聯合航空的翼後艙門封板配置，模型採有出口版本 · 實拍裁切 © Acroterion",
+            "en": "737 MAX 9 · United with a door plug. The model depicts the exit option. · Photo crop © Acroterion",
+            "ja": "737 MAX 9 · ユナイテッドのドアプラグ仕様。モデルは後方非常口付き。 · 実機写真の切り出し © Acroterion"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:United_Boeing_737-9_MAX_N17425_BWI_MD1.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "cockpit": {
       "name": {
@@ -105,7 +123,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b39m/cockpit.jpg?v=61a361627d63",
+          "caption": {
+            "zh": "737 MAX 8 · 試飛座艙，含測試設備 · 實拍 © Funforme3",
+            "en": "737 MAX 8 · Flight-test cockpit with test equipment · Photograph © Funforme3",
+            "ja": "737 MAX 8 · 試験装置付きの試験飛行用操縦室 · 実機写真 © Funforme3"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:737_Max_Cockpit.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "wing": {
       "name": {
@@ -122,7 +152,7 @@
       "specs": [
         [
           "翼展",
-          "35.9 m"
+          "35.92 m"
         ]
       ],
       "fact": {
@@ -131,7 +161,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b39m/wing.jpg?v=8950a22c5537",
+          "caption": {
+            "zh": "737 MAX 9 · 主翼 · 實拍裁切 © Acroterion",
+            "en": "737 MAX 9 · Wing · Photo crop © Acroterion",
+            "ja": "737 MAX 9 · 主翼 · 実機写真の切り出し © Acroterion"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:United_Boeing_737-9_MAX_N17425_BWI_MD1.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "engine": {
       "name": {
@@ -157,7 +199,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b39m/engine.jpg?v=b66f459d904f",
+          "caption": {
+            "zh": "737 MAX 9 · 引擎 · 實拍裁切 © Acroterion",
+            "en": "737 MAX 9 · Engine · Photo crop © Acroterion",
+            "ja": "737 MAX 9 · エンジン · 実機写真の切り出し © Acroterion"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:United_Boeing_737-9_MAX_N17425_BWI_MD1.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "vstab": {
       "name": {
@@ -178,7 +232,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b39m/vstab.jpg?v=5d7c375434ff",
+          "caption": {
+            "zh": "737 MAX 9 · 垂直尾翼 · 實拍裁切 © Acroterion",
+            "en": "737 MAX 9 · Vertical stabilizer · Photo crop © Acroterion",
+            "ja": "737 MAX 9 · 垂直尾翼 · 実機写真の切り出し © Acroterion"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:United_Boeing_737-9_MAX_N17425_BWI_MD1.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "hstab": {
       "name": {
@@ -199,7 +265,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b39m/hstab.jpg?v=02e4e2099374",
+          "caption": {
+            "zh": "737 MAX 9 · 水平尾翼 · 實拍裁切 © Acroterion",
+            "en": "737 MAX 9 · Horizontal stabilizer · Photo crop © Acroterion",
+            "ja": "737 MAX 9 · 水平尾翼 · 実機写真の切り出し © Acroterion"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:United_Boeing_737-9_MAX_N17425_BWI_MD1.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "gear": {
       "name": {
@@ -220,7 +298,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b39m/gear.jpg?v=f4ce8c9f12f0",
+          "caption": {
+            "zh": "737 MAX 9 · 起落架 · 實拍裁切 © Acroterion",
+            "en": "737 MAX 9 · Landing gear · Photo crop © Acroterion",
+            "ja": "737 MAX 9 · 着陸装置 · 実機写真の切り出し © Acroterion"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:United_Boeing_737-9_MAX_N17425_BWI_MD1.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "overview": {
       "name": {
@@ -241,7 +331,19 @@
       },
       "bullets": [],
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b39m/overview.jpg?v=04e06a79d543",
+          "caption": {
+            "zh": "737 MAX 9 · 整體外型 · 實拍 © Acroterion",
+            "en": "737 MAX 9 · Overall profile · Photograph © Acroterion",
+            "ja": "737 MAX 9 · 全体外観 · 実機写真 © Acroterion"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:United_Boeing_737-9_MAX_N17425_BWI_MD1.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "wingtip": {
       "name": {
@@ -262,7 +364,19 @@
       },
       "bullets": [],
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b39m/wingtip.jpg?v=e271ef53bf38",
+          "caption": {
+            "zh": "737 MAX 9 · 翼尖小翼 · 實拍裁切 © Acroterion",
+            "en": "737 MAX 9 · Wingtip device · Photo crop © Acroterion",
+            "ja": "737 MAX 9 · 翼端装置 · 実機写真の切り出し © Acroterion"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:United_Boeing_737-9_MAX_N17425_BWI_MD1.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "windshield": {
       "name": {
@@ -283,7 +397,19 @@
       },
       "bullets": [],
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b39m/windshield.jpg?v=738093e070bf",
+          "caption": {
+            "zh": "737 MAX 9 · 駕駛艙外窗 · 實拍裁切 © Acroterion",
+            "en": "737 MAX 9 · Cockpit windows · Photo crop © Acroterion",
+            "ja": "737 MAX 9 · コックピット窓 · 実機写真の切り出し © Acroterion"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:United_Boeing_737-9_MAX_N17425_BWI_MD1.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     }
   }
 }

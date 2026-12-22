@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT/"tools"))
 from export_blender_glb import export
 
 model_id = sys.argv[sys.argv.index("--")+1] if "--" in sys.argv else "an225"
-model_length = {"an225":84, "a359":66.8, "atr72":27.166}[model_id]
+model_length = {"an225":84, "a359":66.8, "atr72":27.166, "atr72f":27.166}[model_id]
 model = json.loads((ROOT/f"models/{model_id}.json").read_text(encoding="utf8"))
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
@@ -79,7 +79,16 @@ def travel(s,t):
     return curve[-1][1]
 
 
+if model_id=="atr72f":
+    scene.timeline_markers.new("Ground access",frame=100)
+
+
 def amount(channel, frame):
+    # Sweep through both signs so each roll spoiler appears in the portable clip.
+    if model_id=="atr72f" and channel=="ailerons":
+        return math.sin(math.tau*(frame-1)/80) if frame<=81 else 0
+    if model_id=="atr72f" and channel in ("service_door","engine_access"):
+        return max(0,min(1,(frame-100)/24,(166-frame)/24))
     if channel=="propbrake": return float(20 <= frame <= 40)
     # First deploy/retract flying controls, then illustrate loading on the ground.
     if model_id=="a359" and channel=="wheels": return max(0,min(1,(frame-91)/60))

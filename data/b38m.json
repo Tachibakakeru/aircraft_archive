@@ -6,7 +6,9 @@
     "ja": "LEAP-1BとAdvanced Technologyウイングレットを備える737 MAXの主力型です。"
   },
   "sources": [
-    "https://www.boeing.com/commercial/737max"
+    "https://www.boeing.com/commercial/737max",
+    "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737MAX_RevK.pdf",
+    "https://www.safran-group.com/products-services/leap-1b-new-generation-engine-single-aisle-commercial-jets"
   ],
   "specifications": {
     "機組員與載客": [
@@ -22,7 +24,11 @@
     "尺寸": [
       [
         "翼展",
-        "35.9 m"
+        "35.92 m"
+      ],
+      [
+        "機長",
+        "39.47 m"
       ]
     ],
     "性能": [
@@ -66,7 +72,7 @@
       "specs": [
         [
           "全長",
-          "39.52 m"
+          "39.47 m"
         ],
         [
           "典型載客量",
@@ -79,7 +85,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b38m/fuselage.jpg?v=23342b8acaf3",
+          "caption": {
+            "zh": "737 MAX 8 · 機身 · 實拍裁切 © AVA Navigate",
+            "en": "737 MAX 8 · Fuselage · Photo crop © AVA Navigate",
+            "ja": "737 MAX 8 · 胴体 · 実機写真の切り出し © AVA Navigate"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Air_Canada_737-8_MAX_C-FFJG_%40YYZ.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "cockpit": {
       "name": {
@@ -105,7 +123,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b38m/cockpit.jpg?v=61a361627d63",
+          "caption": {
+            "zh": "737 MAX 8 · 試飛座艙，含測試設備 · 實拍 © Funforme3",
+            "en": "737 MAX 8 · Flight-test cockpit with test equipment · Photograph © Funforme3",
+            "ja": "737 MAX 8 · 試験装置付きの試験飛行用操縦室 · 実機写真 © Funforme3"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:737_Max_Cockpit.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "wing": {
       "name": {
@@ -122,7 +152,7 @@
       "specs": [
         [
           "翼展",
-          "35.9 m"
+          "35.92 m"
         ]
       ],
       "fact": {
@@ -131,7 +161,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b38m/wing.jpg?v=b7fe4a7dd815",
+          "caption": {
+            "zh": "737 MAX 8 · 主翼 · 實拍裁切 © AVA Navigate",
+            "en": "737 MAX 8 · Wing · Photo crop © AVA Navigate",
+            "ja": "737 MAX 8 · 主翼 · 実機写真の切り出し © AVA Navigate"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Air_Canada_737-8_MAX_C-FFJG_%40YYZ.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "engine": {
       "name": {
@@ -157,7 +199,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b38m/engine.jpg?v=477bfe0658df",
+          "caption": {
+            "zh": "737 MAX 8 · 引擎 · 實拍裁切 © AVA Navigate",
+            "en": "737 MAX 8 · Engine · Photo crop © AVA Navigate",
+            "ja": "737 MAX 8 · エンジン · 実機写真の切り出し © AVA Navigate"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Air_Canada_737-8_MAX_C-FFJG_%40YYZ.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "vstab": {
       "name": {
@@ -178,7 +232,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b38m/vstab.jpg?v=37d0856f0377",
+          "caption": {
+            "zh": "737 MAX 8 · 垂直尾翼 · 實拍裁切 © AVA Navigate",
+            "en": "737 MAX 8 · Vertical stabilizer · Photo crop © AVA Navigate",
+            "ja": "737 MAX 8 · 垂直尾翼 · 実機写真の切り出し © AVA Navigate"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Air_Canada_737-8_MAX_C-FFJG_%40YYZ.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "hstab": {
       "name": {
@@ -199,7 +265,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b38m/hstab.jpg?v=d38a0779ccae",
+          "caption": {
+            "zh": "737 MAX 8 · 水平尾翼 · 實拍裁切 © AVA Navigate",
+            "en": "737 MAX 8 · Horizontal stabilizer · Photo crop © AVA Navigate",
+            "ja": "737 MAX 8 · 水平尾翼 · 実機写真の切り出し © AVA Navigate"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Air_Canada_737-8_MAX_C-FFJG_%40YYZ.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "gear": {
       "name": {
@@ -220,7 +298,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b38m/gear.jpg?v=17bc5cc962ea",
+          "caption": {
+            "zh": "737 MAX 8 · 起落架 · 實拍裁切 © AVA Navigate",
+            "en": "737 MAX 8 · Landing gear · Photo crop © AVA Navigate",
+            "ja": "737 MAX 8 · 着陸装置 · 実機写真の切り出し © AVA Navigate"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Air_Canada_737-8_MAX_C-FFJG_%40YYZ.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "overview": {
       "name": {
@@ -241,7 +331,19 @@
       },
       "bullets": [],
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b38m/overview.jpg?v=d501b46eda40",
+          "caption": {
+            "zh": "737 MAX 8 · 整體外型 · 實拍 © AVA Navigate",
+            "en": "737 MAX 8 · Overall profile · Photograph © AVA Navigate",
+            "ja": "737 MAX 8 · 全体外観 · 実機写真 © AVA Navigate"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Air_Canada_737-8_MAX_C-FFJG_%40YYZ.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "wingtip": {
       "name": {
@@ -262,7 +364,19 @@
       },
       "bullets": [],
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b38m/wingtip.jpg?v=bebc3f004d77",
+          "caption": {
+            "zh": "737 MAX 8 · 翼尖小翼 · 實拍裁切 © AVA Navigate",
+            "en": "737 MAX 8 · Wingtip device · Photo crop © AVA Navigate",
+            "ja": "737 MAX 8 · 翼端装置 · 実機写真の切り出し © AVA Navigate"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Air_Canada_737-8_MAX_C-FFJG_%40YYZ.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "windshield": {
       "name": {
@@ -283,7 +397,19 @@
       },
       "bullets": [],
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b38m/windshield.jpg?v=8f5d2d972bdc",
+          "caption": {
+            "zh": "737 MAX 8 · 駕駛艙外窗 · 實拍裁切 © AVA Navigate",
+            "en": "737 MAX 8 · Cockpit windows · Photo crop © AVA Navigate",
+            "ja": "737 MAX 8 · コックピット窓 · 実機写真の切り出し © AVA Navigate"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Air_Canada_737-8_MAX_C-FFJG_%40YYZ.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     }
   }
 }

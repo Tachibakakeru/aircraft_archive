@@ -23,7 +23,7 @@ function loadData(){
   if (local){
     try { return Promise.resolve(JSON.parse(local)); } catch {}
   }
-  return fetch(`data/${MODEL_ID}.json?v=${["a321xlr", "a321n"].includes(MODEL_ID) ? 278 : MODEL_ID === "a319n" ? 274 : MODEL_ID === "a320n" ? 272 : MODEL_ID === "e195e2" ? 264 : MODEL_ID === "atr72" ? 260 : MODEL_ID === "c5m" ? 236 : 210}`).then(r => { if(!r.ok) throw 0; return r.json(); });
+  return fetch(`data/${MODEL_ID}.json?v=${["a321xlr", "a321n", "e190e2", "atr72f", "b37m", "b38m", "b39m"].includes(MODEL_ID) ? 281 : MODEL_ID === "a319n" ? 274 : MODEL_ID === "a320n" ? 272 : MODEL_ID === "e195e2" ? 264 : MODEL_ID === "atr72" ? 260 : MODEL_ID === "c5m" ? 236 : 210}`).then(r => { if(!r.ok) throw 0; return r.json(); });
 }
 
 // 3D 模型是可選的（如 DC-9、707 家族等尚未建過幾何的機型只有規格文案，
@@ -32,7 +32,7 @@ function loadData(){
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetch(`models/${MODEL_ID}.json?v=${MODEL_ID === "a321xlr" ? 276 : MODEL_ID === "a319n" ? 274 : MODEL_ID === "a320n" ? 272 : ["a321","a321n","a359","dreamlifter","an225","concorde","c5m","atr72"].includes(MODEL_ID) ? 270 : MODEL_ID === "e195e2" ? 267 : 224}`).then(r => r.ok ? r.json() : null).catch(() => null)
+  fetch(`models/${MODEL_ID}.json?v=${["b37m", "b38m", "b39m"].includes(MODEL_ID) ? 282 : ["e190e2", "e195e2", "atr72f"].includes(MODEL_ID) ? 281 : MODEL_ID === "a321xlr" ? 276 : MODEL_ID === "a319n" ? 274 : MODEL_ID === "a320n" ? 272 : ["a321","a321n","a359","dreamlifter","an225","concorde","c5m","atr72"].includes(MODEL_ID) ? 270 : 224}`).then(r => r.ok ? r.json() : null).catch(() => null)
 ]).then(([DATA, MODEL]) => init(DATA, MODEL || { parts: {}, anchors: {}, meta: {} }))
   .catch(() => fail(I18N.t("viewer.loaderror").replace("{id}", MODEL_ID)));
 
@@ -474,7 +474,7 @@ function init(DATA, MODEL){
   // The neo family is normalized by length. The shorter A319neo has a wider sweep.
   // Match resize()'s portrait FOV, reserving a small margin during rotation.
   function initialRadius(){
-    const extent = {a319n: 7.15, a320n: 6.65, a321xlr: 6.4}[MODEL_ID];
+    const extent = {a319n: 7.15, a320n: 6.65, a321xlr: 6.4, e190e2: 6.7, atr72f: 7.2, b37m: 7.1, b38m: 6.8, b39m: 6.65}[MODEL_ID];
     if (!extent) return 13;
     const aspect = innerWidth / innerHeight;
     const slope = Math.min(aspect, Math.tan(Math.PI / 8) * Math.max(FRAMING_ASPECT, aspect));

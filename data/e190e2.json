@@ -6,7 +6,8 @@
     "ja": "新主翼とギヤードターボファンを採用する第2世代E-Jetの中型機です。"
   },
   "sources": [
-    "https://www.embraercommercialaviation.com/commercial-jets/e190-e2/"
+    "https://www.embraercommercialaviation.com/commercial-jets/e190-e2/",
+    "https://www.embraer.com/media/vmsjxvk5/e-jets-e2_apm_e-jetse2.pdf"
   ],
   "specifications": {
     "機組員與載客": [
@@ -22,7 +23,11 @@
     "尺寸": [
       [
         "翼展",
-        "33.7 m"
+        "33.72 m"
+      ],
+      [
+        "機長",
+        "36.33 m"
       ]
     ],
     "性能": [
@@ -59,14 +64,14 @@
       },
       "en": "FUSELAGE",
       "summary": {
-        "zh": "約 36.2 公尺長的四人並排機身維持 E190 級容量，圓整機鼻與低置尾翼延續家族外觀。相較 E195-E2，它的翼前後圓筒段較短。",
-        "en": "The approximately 36.2-metre four-abreast fuselage retains E190-class capacity and the family's rounded nose and low tail. Its body sections around the wing are shorter than the E195-E2's.",
-        "ja": "全長約36.2 mの4席横胴体はE190級容量と家族共通の丸い機首・低位置尾翼を維持します。E195-E2より主翼前後の胴体区間が短い型です。"
+        "zh": "約 36.3 公尺長的四人並排機身維持 E190 級容量，圓整機鼻與低置尾翼延續家族外觀。相較 E195-E2，它的翼前後圓筒段較短。",
+        "en": "The approximately 36.3-metre four-abreast fuselage retains E190-class capacity and the family's rounded nose and low tail. Its body sections around the wing are shorter than the E195-E2's.",
+        "ja": "全長約36.3 mの4席横胴体はE190級容量と家族共通の丸い機首・低位置尾翼を維持します。E195-E2より主翼前後の胴体区間が短い型です。"
       },
       "specs": [
         [
           "全長",
-          "36.24 m"
+          "36.33 m"
         ]
       ],
       "fact": {
@@ -75,7 +80,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/e190e2/fuselage.jpg?v=babfd2f34dd5",
+          "caption": {
+            "zh": "E190-E2 · 機身 · 實拍裁切 © Valentin Hintikka",
+            "en": "E190-E2 · Fuselage · Photo crop © Valentin Hintikka",
+            "ja": "E190-E2 · 胴体 · 実機写真の切り出し © Valentin Hintikka"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Wider%C3%B8e%2C_LN-WEA%2C_Embraer_E190-E2_%40_HEL.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
     },
     "cockpit": {
       "name": {
@@ -96,7 +113,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/e190e2/cockpit.jpg?v=f4b01e1331ed",
+          "caption": {
+            "zh": "E195-E2 · 同系列座艙對照 · 實拍 © EneasMx",
+            "en": "E195-E2 · E2 family cockpit reference · Photograph © EneasMx",
+            "ja": "E195-E2 · 同系列の操縦室の参考例 · 実機写真 © EneasMx"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Embraer_E195-E2_cockpit.jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ]
     },
     "wing": {
       "name": {
@@ -122,7 +151,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/e190e2/wing.jpg?v=5d90dc5a9155",
+          "caption": {
+            "zh": "E190-E2 · 主翼 · 實拍裁切 © Valentin Hintikka",
+            "en": "E190-E2 · Wing · Photo crop © Valentin Hintikka",
+            "ja": "E190-E2 · 主翼 · 実機写真の切り出し © Valentin Hintikka"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Wider%C3%B8e%2C_LN-WEA%2C_Embraer_E190-E2_%40_HEL.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
     },
     "engine": {
       "name": {
@@ -148,7 +189,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/e190e2/engine.jpg?v=f9b14b29db92",
+          "caption": {
+            "zh": "E190-E2 · 引擎 · 實拍裁切 © Valentin Hintikka",
+            "en": "E190-E2 · Engine · Photo crop © Valentin Hintikka",
+            "ja": "E190-E2 · エンジン · 実機写真の切り出し © Valentin Hintikka"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Wider%C3%B8e%2C_LN-WEA%2C_Embraer_E190-E2_%40_HEL.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
     },
     "vstab": {
       "name": {
@@ -169,7 +222,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/e190e2/vstab.jpg?v=154043274cdd",
+          "caption": {
+            "zh": "E190-E2 · 垂直尾翼 · 實拍裁切 © Valentin Hintikka",
+            "en": "E190-E2 · Vertical stabilizer · Photo crop © Valentin Hintikka",
+            "ja": "E190-E2 · 垂直尾翼 · 実機写真の切り出し © Valentin Hintikka"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Wider%C3%B8e%2C_LN-WEA%2C_Embraer_E190-E2_%40_HEL.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
     },
     "hstab": {
       "name": {
@@ -190,7 +255,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/e190e2/hstab.jpg?v=93906bbdff87",
+          "caption": {
+            "zh": "E190-E2 · 水平尾翼 · 實拍裁切 © Valentin Hintikka",
+            "en": "E190-E2 · Horizontal stabilizer · Photo crop © Valentin Hintikka",
+            "ja": "E190-E2 · 水平尾翼 · 実機写真の切り出し © Valentin Hintikka"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Wider%C3%B8e%2C_LN-WEA%2C_Embraer_E190-E2_%40_HEL.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
     },
     "gear": {
       "name": {
@@ -211,7 +288,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/e190e2/gear.jpg?v=cfa7057264af",
+          "caption": {
+            "zh": "E190-E2 · 起落架 · 實拍裁切 © Valentin Hintikka",
+            "en": "E190-E2 · Landing gear · Photo crop © Valentin Hintikka",
+            "ja": "E190-E2 · 着陸装置 · 実機写真の切り出し © Valentin Hintikka"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Wider%C3%B8e%2C_LN-WEA%2C_Embraer_E190-E2_%40_HEL.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
     },
     "overview": {
       "summary": {
@@ -231,7 +320,19 @@
         "ja": "全体外観"
       },
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/e190e2/overview.jpg?v=658df333b183",
+          "caption": {
+            "zh": "E190-E2 · 整體外型 · 實拍 © Valentin Hintikka",
+            "en": "E190-E2 · Overall profile · Photograph © Valentin Hintikka",
+            "ja": "E190-E2 · 全体外観 · 実機写真 © Valentin Hintikka"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Wider%C3%B8e%2C_LN-WEA%2C_Embraer_E190-E2_%40_HEL.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
     },
     "windshield": {
       "summary": {
@@ -251,7 +352,19 @@
         "ja": "コックピット窓"
       },
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/e190e2/windshield.jpg?v=fcb78927c610",
+          "caption": {
+            "zh": "E190-E2 · 駕駛艙外窗 · 實拍裁切 © Valentin Hintikka",
+            "en": "E190-E2 · Cockpit windows · Photo crop © Valentin Hintikka",
+            "ja": "E190-E2 · コックピット窓 · 実機写真の切り出し © Valentin Hintikka"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Wider%C3%B8e%2C_LN-WEA%2C_Embraer_E190-E2_%40_HEL.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
     },
     "wingtip": {
       "summary": {
@@ -271,7 +384,19 @@
         "ja": "翼端装置"
       },
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/e190e2/wingtip.jpg?v=83a141e4be46",
+          "caption": {
+            "zh": "E190-E2 · 翼尖小翼 · 實拍裁切 © Valentin Hintikka",
+            "en": "E190-E2 · Wingtip device · Photo crop © Valentin Hintikka",
+            "ja": "E190-E2 · 翼端装置 · 実機写真の切り出し © Valentin Hintikka"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Wider%C3%B8e%2C_LN-WEA%2C_Embraer_E190-E2_%40_HEL.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
     }
   }
 }

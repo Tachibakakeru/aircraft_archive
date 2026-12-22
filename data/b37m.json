@@ -6,7 +6,9 @@
     "ja": "737-700級市場を継ぐ737 MAXの短胴・長距離型です。"
   },
   "sources": [
-    "https://www.boeing.com/commercial/737max"
+    "https://www.boeing.com/commercial/737max",
+    "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737MAX_RevK.pdf",
+    "https://www.safran-group.com/products-services/leap-1b-new-generation-engine-single-aisle-commercial-jets"
   ],
   "specifications": {
     "機組員與載客": [
@@ -22,7 +24,11 @@
     "尺寸": [
       [
         "翼展",
-        "35.9 m"
+        "35.92 m"
+      ],
+      [
+        "機長",
+        "35.56 m"
       ]
     ],
     "性能": [
@@ -79,7 +85,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b37m/fuselage.jpg?v=1635e6ad79f9",
+          "caption": {
+            "zh": "737 MAX 7 · 機身 · 實拍裁切 © Steve Lynes",
+            "en": "737 MAX 7 · Fuselage · Photo crop © Steve Lynes",
+            "ja": "737 MAX 7 · 胴体 · 実機写真の切り出し © Steve Lynes"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:EGLF_-_Boeing_737_Max_-_N720IS_%2841646299740%29.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
     },
     "cockpit": {
       "name": {
@@ -105,7 +123,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b37m/cockpit.jpg?v=61a361627d63",
+          "caption": {
+            "zh": "737 MAX 8 · 試飛座艙，含測試設備 · 實拍 © Funforme3",
+            "en": "737 MAX 8 · Flight-test cockpit with test equipment · Photograph © Funforme3",
+            "ja": "737 MAX 8 · 試験装置付きの試験飛行用操縦室 · 実機写真 © Funforme3"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:737_Max_Cockpit.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "wing": {
       "name": {
@@ -122,7 +152,7 @@
       "specs": [
         [
           "翼展",
-          "35.9 m"
+          "35.92 m"
         ]
       ],
       "fact": {
@@ -131,7 +161,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b37m/wing.jpg?v=29ba11b28a48",
+          "caption": {
+            "zh": "737 MAX 7 · 主翼 · 實拍裁切 © Steve Lynes",
+            "en": "737 MAX 7 · Wing · Photo crop © Steve Lynes",
+            "ja": "737 MAX 7 · 主翼 · 実機写真の切り出し © Steve Lynes"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:EGLF_-_Boeing_737_Max_-_N720IS_%2841646299740%29.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
     },
     "engine": {
       "name": {
@@ -157,7 +199,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b37m/engine.jpg?v=61d173557601",
+          "caption": {
+            "zh": "737 MAX 7 · 引擎 · 實拍裁切 © Steve Lynes",
+            "en": "737 MAX 7 · Engine · Photo crop © Steve Lynes",
+            "ja": "737 MAX 7 · エンジン · 実機写真の切り出し © Steve Lynes"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:EGLF_-_Boeing_737_Max_-_N720IS_%2841646299740%29.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
     },
     "vstab": {
       "name": {
@@ -178,7 +232,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b37m/vstab.jpg?v=c9e00c436012",
+          "caption": {
+            "zh": "737 MAX 7 · 垂直尾翼 · 實拍裁切 © Steve Lynes",
+            "en": "737 MAX 7 · Vertical stabilizer · Photo crop © Steve Lynes",
+            "ja": "737 MAX 7 · 垂直尾翼 · 実機写真の切り出し © Steve Lynes"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:EGLF_-_Boeing_737_Max_-_N720IS_%2841646299740%29.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
     },
     "hstab": {
       "name": {
@@ -199,7 +265,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b37m/hstab.jpg?v=ccd51162e6a3",
+          "caption": {
+            "zh": "737 MAX 7 · 水平尾翼 · 實拍裁切 © Steve Lynes",
+            "en": "737 MAX 7 · Horizontal stabilizer · Photo crop © Steve Lynes",
+            "ja": "737 MAX 7 · 水平尾翼 · 実機写真の切り出し © Steve Lynes"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:EGLF_-_Boeing_737_Max_-_N720IS_%2841646299740%29.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
     },
     "gear": {
       "name": {
@@ -220,7 +298,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b37m/gear.jpg?v=c91c541411c5",
+          "caption": {
+            "zh": "737 MAX 7 · 起落架 · 實拍裁切 © Steve Lynes",
+            "en": "737 MAX 7 · Landing gear · Photo crop © Steve Lynes",
+            "ja": "737 MAX 7 · 着陸装置 · 実機写真の切り出し © Steve Lynes"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:EGLF_-_Boeing_737_Max_-_N720IS_%2841646299740%29.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
     },
     "overview": {
       "name": {
@@ -241,7 +331,19 @@
       },
       "bullets": [],
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b37m/overview.jpg?v=8ee53d6bba66",
+          "caption": {
+            "zh": "737 MAX 7 · 整體外型 · 實拍 © Steve Lynes",
+            "en": "737 MAX 7 · Overall profile · Photograph © Steve Lynes",
+            "ja": "737 MAX 7 · 全体外観 · 実機写真 © Steve Lynes"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:EGLF_-_Boeing_737_Max_-_N720IS_%2841646299740%29.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
     },
     "wingtip": {
       "name": {
@@ -262,7 +364,19 @@
       },
       "bullets": [],
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b37m/wingtip.jpg?v=fc4dde4335e2",
+          "caption": {
+            "zh": "737 MAX 7 · 翼尖小翼 · 實拍裁切 © Steve Lynes",
+            "en": "737 MAX 7 · Wingtip device · Photo crop © Steve Lynes",
+            "ja": "737 MAX 7 · 翼端装置 · 実機写真の切り出し © Steve Lynes"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:EGLF_-_Boeing_737_Max_-_N720IS_%2841646299740%29.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
     },
     "windshield": {
       "name": {
@@ -283,7 +397,19 @@
       },
       "bullets": [],
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b37m/windshield.jpg?v=346ce8975fcf",
+          "caption": {
+            "zh": "737 MAX 7 · 駕駛艙外窗 · 實拍裁切 © Steve Lynes",
+            "en": "737 MAX 7 · Cockpit windows · Photo crop © Steve Lynes",
+            "ja": "737 MAX 7 · コックピット窓 · 実機写真の切り出し © Steve Lynes"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:EGLF_-_Boeing_737_Max_-_N720IS_%2841646299740%29.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
     }
   }
 }

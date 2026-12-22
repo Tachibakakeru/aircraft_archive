@@ -1213,17 +1213,16 @@
         "ja": "ナローボディ"
       },
       "firstFlight": "2018",
-      "span": "35.9 m",
+      "span": "35.92 m",
       "seats": "138–153",
       "tagline": {
         "zh": "737 MAX 家族的短機身長航程型，承接 737-700 級距市場。",
         "en": "The short-fuselage, long-range 737 MAX member succeeding the 737-700 size class.",
         "ja": "737-700級市場を継ぐ737 MAXの短胴・長距離型です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_b37m.png",
       "icao": "B37M",
-      "iata": "7M7",
-      "has3d": false
+      "iata": "7M7"
     },
     {
       "id": "b38m",
@@ -1235,17 +1234,16 @@
         "ja": "ナローボディ"
       },
       "firstFlight": "2016",
-      "span": "35.9 m",
+      "span": "35.92 m",
       "seats": "162–178",
       "tagline": {
         "zh": "737 MAX 家族的主力型，採 LEAP-1B 與 Advanced Technology 翼尖小翼。",
         "en": "The core 737 MAX variant with LEAP-1B engines and Advanced Technology winglets.",
         "ja": "LEAP-1BとAdvanced Technologyウイングレットを備える737 MAXの主力型です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_b38m.png",
       "icao": "B38M",
-      "iata": "7M8",
-      "has3d": false
+      "iata": "7M8"
     },
     {
       "id": "b39m",
@@ -1257,17 +1255,16 @@
         "ja": "ナローボディ"
       },
       "firstFlight": "2017",
-      "span": "35.9 m",
+      "span": "35.92 m",
       "seats": "178–193",
       "tagline": {
         "zh": "737 MAX 8 的加長型，提高座位與貨艙容量。",
         "en": "A stretched 737 MAX 8 derivative with greater seating and cargo capacity.",
         "ja": "737 MAX 8を延長し、座席数と貨物容量を増やした型です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_b39m.png",
       "icao": "B39M",
-      "iata": "7M9",
-      "has3d": false
+      "iata": "7M9"
     },
     {
       "id": "b3xm",
@@ -1411,17 +1408,16 @@
         "ja": "リージョナル旅客機"
       },
       "firstFlight": "2016",
-      "span": "33.7 m",
+      "span": "33.72 m",
       "seats": "97–114",
       "tagline": {
         "zh": "第二代 E-Jet 中型支線客機，採新機翼與齒輪傳動渦扇。",
         "en": "The mid-size second-generation E-Jet with a new wing and geared turbofans.",
         "ja": "新主翼とギヤードターボファンを採用する第2世代E-Jetの中型機です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_e190e2.png",
       "icao": "E290",
-      "iata": "290",
-      "has3d": false
+      "iata": "290"
     },
     {
       "id": "e195e2",
@@ -1475,17 +1471,16 @@
         "ja": "貨物機"
       },
       "firstFlight": "2020",
-      "span": "27.1 m",
+      "span": "27.05 m",
       "seats": "最大酬載約 9.2 t",
       "tagline": {
         "zh": "原廠新造、配備大型貨門的 ATR 72 專用貨機。",
         "en": "A purpose-built ATR 72 freighter with a large main-deck cargo door.",
         "ja": "大型貨物扉を備える新造ATR 72専用貨物機です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_atr72f.png",
       "icao": "AT76",
-      "iata": "",
-      "has3d": false
+      "iata": ""
     },
     {
       "id": "dhc6-400",

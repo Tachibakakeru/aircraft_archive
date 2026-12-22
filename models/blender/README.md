@@ -332,3 +332,28 @@ python tools/check_model_inventory.py
 - 依 [Airbus A320 Family Facts and Figures](https://mediaassets.airbus.com/pm_38_914_914157-tlwvtuuhjj.pdf?fileName=airbus-a320-family-facts-and-figures-june-2026.pdf#page=5) 及 [AC A321 2026 年 7 月版](https://mediaassets.airbus.com/pm_38_916_916230-7u6neg4lfg.pdf?fileName=aca32101-jul-2026.pdf#page=73) PDF 頁 73–74、107、116、137、420，機長 44.51 m、翼展 35.80 m、機高 11.76 m、軸距 16.90 m、主輪距 7.59 m。主輪採 1270 × 455 R22，前輪採 30 × 8.8 R15 的未受壓標稱尺寸。機體採本站 F-WXLR 照片所示的雙翼上出口配置，艙門中心按第 116 頁全機站位圖定位。
 - [Airbus 試飛資料](https://www.airbus.com/en/newsroom/stories/2022-09-the-only-way-is-up-flight-testing-the-a321xlr-gathers-pace) 說明內側改為單縫襟翼，本模型外側保留雙縫。含 20 根活動縫翼導軌、6 組分段襟翼滑軌整流罩、兩具可旋轉風扇、反推套筒、風扇整流罩、6 扇客艙與勤務門、3 扇貨艙門。401 姿態檢查涵蓋輪艙門、輪胎對外殼、油箱對輪組、襟翼間與整流罩等，地勤動作另抽樣 101 姿態。
 - [後中央油箱 RCT 原廠說明](https://www.airbus.com/en/newsroom/stories/2020-07-first-metal-cut-for-the-first-a321xlrs-rear-centre-tank-at-airbus)。建模以主輪艙與後貨艙間的機身下半部概略表示，12,900 L 為原廠容量。藍色透視是網站解說效果。Blender 與 GLB 保留外殼內的獨立網格。未建油箱內部、完整客艙與貨艙內裝。翼上出口固定，翼身整流罩輪廓、機輪樞軸、襟翼行程及地勤時序為展示近似。
+
+## E190-E2、ATR 72-600F 與 737 MAX（2026-12-22）
+
+- **E190-E2**。按 [Embraer APM 5824 圖 2.1](https://www.embraer.com/media/vmsjxvk5/e-jets-e2_apm_e-jetse2.pdf#page=20) 建立長 36.33 m、翼展 33.72 m、機高 10.72 m 的機身，主輪軸距 12.77 m、輪距 6.73 m。相對 E195-E2 分別縮短翼前、翼後及翼尖，每側一扇翼上出口。兩款 E2 共用新的內輪艙門樞軸高度。E190-E2 新增 16 根活動縫翼導軌。
+- **ATR 72-600F**。適用本文件 ATR 72-600 段所列的 FlightGear 作者、GPL-3.0 授權及來源。以站內客機版和共用的 atr72-airframe.jpg 為基礎，移除客窗，重做兩側蒙皮，放大左前門，加裝滾輪、貨盤、貨物及束帶。門寬依 [ATR 貨機介紹](https://www.atr-aircraft.com/regional-mobility/regional-aircraft/atr-72-600f-freighter/) 取 2.95 m，垂直淨高示意 1.80 m。門弧沿用客機截面，保留機組登機梯、勤務門，貨盤為固定展示物。
+- **737 MAX**。原創幾何，按 [Boeing D6-38A004 Rev K §2.2、2.3、2.7](https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737MAX_RevK.pdf#page=25) 建立 737-7、737-8 和 737-9，採含水平尾翼全長 35.56／39.47／42.11 m，軸距 13.36／15.60／17.17 m，翼展均 35.92 m。使用 [LEAP-1B](https://www.safran-group.com/products-services/leap-1b-new-generation-engine-single-aisle-commercial-jets) 進氣扇、鋸齒尾緣、反推套筒與對開維修罩。內側克魯格襟翼與外側縫翼連動，後緣襟翼有兩段與活動滑軌尾罩。主輪外側露出，輪艙外緣為分段開合示意。MAX 9 取有翼後出口的配置，照片中的聯合航空是艙門封板配置。
+- **MAX 腹艙門（v282）**。依 [D6-38A004 Rev K §2.7.7，PDF 第 48 頁](https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737MAX_RevK.pdf#page=48) 的剖面與淨開口，機身右側的整片前、後門各沿上緣向內上翻。兩門淨寬 1.22 m，前門淨高 0.89 m、後門 0.84 m。建模時要區分弧形門板尺寸、切口高度及門把下方淨高。轉角約 52° 是由模型關閉時兩端高差和橫向距離算出的展示值。check_e195e2_blender.py 檢查上緣位移、下緣向內行程、全開姿態及可用淨高。
+- 三組模型均供外觀辨識與動作展示。翼上出口及 MAX 9 翼後出口為固定輪廓。艙門開度、鉸鏈、支柱、滑軌、舵面行程、扇葉轉速及輪艙內部為近似值，沒有完整內裝或真實液壓連桿。照片來源、作者、裁切與授權見各機型 JSON。座艙圖以 E195-E2、客運 ATR 72-600、737 MAX 8 試飛機為系列對照。
+
+以下在專案根目錄執行，每架各用一個新的 Blender 背景執行程序。MAX 可替換為 b37m 或 b39m。E195-E2 沿用原本不傳參數的建模指令。
+
+~~~powershell
+blender -b --factory-startup --python-exit-code 1 -P tools/build_e195e2_blender.py -- e190e2
+blender -b --factory-startup --python-exit-code 1 -P tools/build_737max_blender.py -- b38m
+foreach ($model in 'e190e2','b38m') {
+  blender -b "models/blender/$model.blend" --python-exit-code 1 -P tools/check_e195e2_blender.py
+  blender -b "models/blender/$model.blend" --python-exit-code 1 -P tools/export_blender_glb.py
+}
+python tools/build_atr72f.py
+blender -b --factory-startup --python-exit-code 1 -P tools/check_atr72_blender.py -- atr72f
+blender -b --factory-startup --python-exit-code 1 -P tools/build_an225_blender.py -- atr72f
+blender -b --factory-startup --python-exit-code 1 -P tools/check_ground_access.py -- atr72f
+~~~
+
+重新建模後使用 make_thumb.py、build_silhouettes.py 與 check_model_inventory.py 同步網站資產。補實拍時使用 download_reference_photos.ps1，傳入機型清單與已核對授權的 Commons 原檔目錄。縮小或裁切沿用圖說所標的授權。

@@ -1,4 +1,4 @@
-"""Original E195-E2 exterior. Metre stations follow Embraer APM 5824 fig. 2.2."""
+"""Original E2 exteriors. Metre stations follow Embraer APM 5824 figs. 2.1 and 2.2."""
 import math
 import sys
 from pathlib import Path
@@ -12,7 +12,14 @@ import build_a321neo_blender as panels
 import build_dreamlifter_blender as d
 import build_concorde_blender as c
 
-LENGTH = 41.60
+E190 = sys.argv[-1]=='e190e2'
+MODEL = 'e190e2' if E190 else 'e195e2'
+# Different plugs forward and aft of the wing, measured from the gear and door stations.
+SHIFT = 2.94 if E190 else 0
+SHORTER = 5.27 if E190 else 0
+LENGTH = 36.33 if E190 else 41.60
+TIP = 16.86 if E190 else 17.56
+FIN = 10.72 if E190 else 10.62
 X = lambda s: LENGTH/2-s
 rad = math.radians
 UP, DOWN = d.UP, d.DOWN
@@ -25,7 +32,9 @@ HULL = [(0,.025,2.52,.03),(.18,.34,2.55,.24),(.7,.67,2.63,.49),
 BELLY = [(11.7,.9,2.18,.06),(14.3,1.63,2.14,.52),(17.7,1.76,2.10,.71),
          (21.6,1.76,2.10,.71),(24.5,1.58,2.17,.47),(26.2,1,2.28,.09)]
 NOSE = (1.82,5.02,.49)
-MAIN = (19.08,20.88,3.81)
+MAIN = (19.08-SHIFT,20.88-SHIFT,3.81)
+HULL = [(s-SHORTER if s>30 else s,r,z,h) for s,r,z,h in HULL]
+BELLY = [(s-SHIFT,r,z,h) for s,r,z,h in BELLY]
 
 
 def loft(name,profile,material):
@@ -51,12 +60,12 @@ def glazing(name,quad,side,part,material='glass'):
     d.mesh(name,points,d.grid_faces(9,7,False,False),material,part)
 
 
-def flight_deck_window(side, front):
+def flight_deck_window(side, front, *, brow=3.62, post_base=2.38, side_end=3.76, low_corner=.07):
     # The front and sliding panes meet at a raked post. Set their sill and
     # header in elevation: interpolating polar angles makes the side glass taper away.
     def point(u,v):
-        z=3.62+.60*v
-        post=2.38+.45*v
+        z=brow+.60*v
+        post=post_base+.45*v
         if front:
             _,centre,h=c.profile(HULL,post-.065)
             outer=math.degrees(math.asin((z-centre)/h))
@@ -69,8 +78,8 @@ def flight_deck_window(side, front):
                 else: hi=s
             s=(lo+hi)/2
         else:
-            s=post+(3.76-.16*v-post)*u
-            z-=.07*u*(1-v)
+            s=post+(side_end-.16*v-post)*u
+            z-=low_corner*u*(1-v)
             _,centre,h=c.profile(HULL,s)
             angle=math.degrees(math.asin((z-centre)/h))
         return shell(s,angle,side,.014)
@@ -99,7 +108,7 @@ def flight_deck_window(side, front):
     d.mesh(name+' seal',ring(1)+ring(.94),d.grid_faces(2,n,caps=False),'trim',part)
 
 
-def opening_door(hull, key, station, width, sill, height, side, cargo=False):
+def opening_door(hull, key, station, width, sill, height, side, cargo=False, inward=False):
     # Cut a recessed opening with jambs and an inner wall so the open door reveals a hold.
     top = sill + height
     bpy.ops.mesh.primitive_cube_add(size=1, location=(X(station+width/2),side*1.36,(sill+top)/2))
@@ -118,8 +127,17 @@ def opening_door(hull, key, station, width, sill, height, side, cargo=False):
 
     mid = station+width/2
     if cargo:
-        hinge = skin(mid,top) + Vector((0,side*.025,.012))
-        d.joint(key,hinge,(1,0,0),side*rad(153),key,'fuselage')
+        if inward:
+            # 737 MAX: top hinge within the skin thickness. Stow the curved leaf
+            # under the cabin floor, with its upper and lower edges level.
+            upper = skin(mid,top-.012)
+            lower = skin(mid,sill+.012)
+            hinge = upper - Vector((0,side*.018,0))
+            travel = -math.atan2(upper.z-lower.z,abs(upper.y-lower.y))
+        else:
+            hinge = skin(mid,top) + Vector((0,side*.025,.012))
+            travel = rad(153)
+        d.joint(key,hinge,(1,0,0),side*travel,key,'fuselage')
     else:
         # A linked arm carries the door forward, leaving the inner face towards the cabin.
         channel = 'cabin_doors'
@@ -157,12 +175,13 @@ def body():
     for side in (-1,1):
         flight_deck_window(side,front=True)
         flight_deck_window(side,front=False)
-        for i in range(36):
+        exit_stations=(14.06,) if E190 else (16.35,17.35)
+        for i in range(29 if E190 else 36):
             s=6.54+i*.735
-            if 16.1<s<18.15: continue
+            if (13.86<s<15.12 if E190 else 16.1<s<18.15): continue
             p=[shell(s+.136*math.cos(rad(a)),14+7.4*math.sin(rad(a)),side,.017) for a in range(0,360,12)]
             d.mesh('Passenger window',p,[tuple(range(len(p)))],'glass','fuselage')
-        for station in (16.35,17.35):
+        for station in exit_stations:
             low=1
             for a,b,l,h in [(station,station+.025,low,49),(station+.84,station+.865,low,49),
                              (station,station+.865,48,49),(station,station+.865,low,low+1)]:
@@ -170,15 +189,26 @@ def body():
         tag = 'L' if side==1 else 'R'
         opening_door(fuselage,'front_'+tag,4.71 if side==1 else 4.27,
                      .94 if side==1 else .75,2.79,1.82,side)
-        opening_door(fuselage,'aft_'+tag,32.87,.75,2.83,1.76,side)
+        opening_door(fuselage,'aft_'+tag,32.87-SHORTER,.75,2.83,1.76,side)
     opening_door(fuselage,'cargo_fwd',6.82,1.00,1.82,.90,-1,True)
-    opening_door(fuselage,'cargo_aft',29.83,.98,2.08,.87,-1,True)
+    opening_door(fuselage,'cargo_aft',29.83-SHORTER,.98,2.08,.87,-1,True)
+
+
+def guides(w,guide,tag,i,u,v,stroke,front,end):
+    # Translate the guides independently of slat rotation, keeping the back
+    # of each rod inside the torsion box throughout the stroke.
+    for f in (.22,.78):
+        y=u+(v-u)*f
+        a=w.point(y,front)
+        b=w.point(y,end)-Vector((stroke+.08,0,0))
+        rod=c.rod(f'Slat guide {tag} {i}',a,b,.015,d.M['steel'],'wing',guide,sides=10)
+        rod['slide']=(stroke,0,-.017 if E190 else -.047)
 
 
 def wing(side):
     tag='L' if side==1 else 'R'
-    le=lambda y:14.56+.548*y+max(0,y-15.45)*.49
-    te=lambda y:21.13+.011*y+max(0,y-5.6)*.325
+    le=lambda y:14.56-SHIFT+.548*y+max(0,y-15.45)*.49
+    te=lambda y:21.13-SHIFT+.011*y+max(0,y-5.6)*.325
     w=d.Surface(le,te,lambda y:2.63+.083*y,lambda y:.134-.0033*y,(0,1,0),UP,side)
     box=w.solid('Wing torsion box '+tag,[.85,1.55,3.9,5.6,10,13.1,15.45],.169,.70,'white','wing')
     panels.open_wheel_bay(box,*MAIN,2.73)
@@ -186,6 +216,9 @@ def wing(side):
     w.solid('Pylon leading edge '+tag,[4.65,5.12],0,.168,'white','wing')
     root=w.solid('Root trailing edge',[.85,1.82],.701,1,'white','wing')
     panels.open_wheel_bay(root,*MAIN,3.23)
+    if E190:
+        guide='leading_edge_tracks_'+tag
+        d.joint(guide,w.point(6,.15),(0,1,0),0,'slats','wing')
     for i,(u,v) in enumerate(((1.96,4.54),(5.18,7.88),(7.94,11.66),(11.72,15.45))):
         key=f'slat_{tag}_{i}'
         a,b=w.point(u,.12),w.point(v,.12)
@@ -193,6 +226,7 @@ def wing(side):
         sections = [u,5.6,v] if u<5.6<v else [u,v]
         ob=w.solid(key,sections,0,.158,'control','wing',key)
         panels.move_panel(ob,key,(.30,0,-.07))
+        if E190: guides(w,guide,tag,i,u,v,.30,.146,.169)
     for i,(u,v,hinge) in enumerate(((1.87,5.58,.88),(5.64,12.27,.80))):
         key=f'flap_{tag}_{i}'
         fixed=w.solid('Rear spar '+tag,[u,v],.701,hinge-.012,'white','wing')
@@ -207,18 +241,18 @@ def wing(side):
         a,b=w.point(u,.48,1),w.point(v,.48,1)
         d.joint(key,a,b-a,rad(43),'spoilers','wing',probe=w.point((u+v)/2,.65,1),want=UP)
         w.skin_panel(key,u,v,.48,.657,1,'control','wing',key,.018)
-    tip=d.Surface(le,lambda y:te(15.45)+(le(17.56)+.065-te(15.45))*(y-15.45)/2.11,
+    tip=d.Surface(le,lambda y:te(15.45)+(le(TIP)+.065-te(15.45))*(y-15.45)/(TIP-15.45),
                   w.height,w.tc,(0,1,0),UP,side)
-    tip.solid('Swept raked tip '+tag,[15.46,16.5,17.15,17.56],0,1,'white','wingtip')
+    tip.solid('Swept raked tip '+tag,[15.46,16.155 if E190 else 16.5,TIP-.41,TIP],0,1,'white','wingtip')
 
 
 def tail():
-    fin=d.Surface(lambda z:34.48+.86*(z-4.4),lambda z:39.55+.265*(z-4.4),
+    fin=d.Surface(lambda z:34.48-SHORTER+.86*(z-4.4),lambda z:39.55-SHORTER+.265*(z-4.4),
                   lambda z:0,lambda z:.093-.005*(z-4.4),UP,(0,1,0))
-    fin.solid('Vertical fin',[4.38,5.2,8.8,10.62],0,.715,'blue','vstab')
-    fin.hinged('rudder',4.48,10.62,.729,rad(25),'rudder','vstab','control',(0,1,0))
+    fin.solid('Vertical fin',[4.38,5.2,8.8,FIN],0,.715,'blue','vstab')
+    fin.hinged('rudder',4.48,FIN,.729,rad(25),'rudder','vstab','control',(0,1,0))
     for s in (-1,1):
-        h=d.Surface(lambda y:34.45+.985*y,lambda y:41.18-.048*y,
+        h=d.Surface(lambda y:34.45-SHORTER+.985*y,lambda y:41.18-SHORTER-.048*y,
                     lambda y:3.95+.15*y,lambda y:.107-.008*y,(0,1,0),UP,s)
         tag='L' if s==1 else 'R'
         key='trim_'+tag
@@ -228,7 +262,7 @@ def tail():
 
 
 def engine(side):
-    pos=(X(13.46),4.87*side,1.76)
+    pos=(X(13.46-SHIFT),4.87*side,1.76)
     x,y,z=pos
     tag='L' if side==1 else 'R'
     def shell_ring(name,profile,mat,joint=None):
@@ -282,9 +316,9 @@ def gear():
                  (3.45,2.76),(3.81,2.60),(3.81,2.405)]
         def shoulder(s,y,z):
             # The fairing drops away beneath the inboard flap, aft of the main trunnion.
-            ramp=min(1,max(0,(s-19.78)/.55))*min(1,max(0,(y-1.25)/.50))
+            ramp=min(1,max(0,(s-19.78+SHIFT)/.55))*min(1,max(0,(y-1.25)/.50))
             return max(underside(s,y),z-.23*ramp)
-        stations=[MAIN[0],19.78,20.33,MAIN[1]]
+        stations=[MAIN[0],19.78-SHIFT,20.33-SHIFT,MAIN[1]]
         verts=[(X(s),side*y,shoulder(s,y,z)) for s in stations for y,z in section]
         d.mesh('Wheel bay shoulder',verts,d.grid_faces(len(stations),len(section),False,False),'white','wing')
         for s in MAIN[:2]:
@@ -296,7 +330,7 @@ def gear():
             d.mesh('Wheel bay shoulder jamb',verts,d.grid_faces(33,2,False,False),'white','wing')
     for tag,side in [('nose',0),('L',1),('R',-1)]:
         main=side!=0
-        wc=Vector((X(20.26 if main else 4.55),side*3.365,.53 if main else .30))
+        wc=Vector((X(20.26-SHIFT if main else 4.55),side*3.365,.53 if main else .30))
         pv=Vector((wc.x+(.72 if main else .1),wc.y-side*.35,2.61 if main else 2.44))
         fold='gear_'+tag
         d.joint(fold,pv,(1,0,0) if main else (0,1,0),rad(90),'gear','gear',probe=wc,
@@ -325,7 +359,9 @@ def gear():
             if label=='fwd':
                 d.RIG[door]['motion']=[(0,0),(.14,1),(.83,1),(1,0)]
         inner='main_door_inner_'+tag
-        panels.bay_panel(inner,MAIN[0]+.012,MAIN[1]-.012,.012,1.67,side,underside,95,hinge_aft=True)
+        # Keep the long inner panel clear of the ramp during its brief open phase.
+        d.joint(inner,(X(MAIN[1]-.012),0,1.99),(0,1,0),rad(93),'gear','gear')
+        panels.bay_panel(inner,MAIN[0]+.012,MAIN[1]-.012,.012,1.67,side,underside,joint=inner)
         d.RIG[inner]['motion']=[(0,0),(.14,1),(.83,1),(1,0)]
         panels.bay_panel('main_door_leg_'+tag,MAIN[0]+.012,MAIN[1]-.012,1.68,MAIN[2]-.012,side,
                          underside,90,hinge_aft=True)
@@ -356,6 +392,7 @@ def build():
     bpy.ops.object.select_all(action='SELECT')
     bpy.ops.object.delete(use_global=False)
     c.SCALE=12/LENGTH
+    panels.UPDATED=E190
     d.X=panels.station_x=X
     d.FOLDING_DOOR_TRAVEL=[(0,1),(.83,1),(1,0)]
     for key,rgb in dict(white=(.90,.94,.97),control=(.79,.85,.89),glass=(.029,.078,.115),
@@ -369,6 +406,15 @@ def build():
     tail()
     gear()
     d.recalc_normals()
+    controls=jet_controls()
+    stations=dict(cockpit=(3.0,1.1,4.1),windshield=(2.0,.6,4.0),fuselage=(10,0,4.87),
+                  wing=(20-SHIFT,9,3.3),wingtip=(24.8-SHIFT-(17.56-TIP),TIP-.56,3.89),engine=(14.5-SHIFT,4.87,1.78),
+                  hstab=(38.5-SHORTER,3,4.4),vstab=(38.4-SHORTER,0,8.1),gear=(20.26-SHIFT,3.365,.53))
+    anchors={k:(X(s),y,z) for k,(s,y,z) in stations.items()}
+    d.export_model(MODEL,MODEL,'SKY ARCHIVE / Embraer '+('E190-E2' if E190 else 'E195-E2'),controls,anchors,ground_demo)
+
+
+def jet_controls():
     controls=[(k,c.tr('後緣襟翼','Trailing-edge flaps','後縁フラップ') if k=='flaps' else label,low)
               for k,label,low in panels.CONTROLS]
     controls.append(('wheels',c.tr('機輪旋轉','Wheel rotation','車輪回転'),0))
@@ -378,11 +424,7 @@ def build():
         ('cargo_fwd',c.tr('前貨艙門','Forward cargo door','前方貨物扉'),0),
         ('cargo_aft',c.tr('後貨艙門','Aft cargo door','後方貨物扉'),0),
         ('cabin_doors',c.tr('客艙與勤務門','Passenger and service doors','客室・サービス扉'),0)])
-    stations=dict(cockpit=(3.0,1.1,4.1),windshield=(2.0,.6,4.0),fuselage=(10,0,4.87),
-                  wing=(20,9,3.3),wingtip=(24.8,17,3.89),engine=(14.5,4.87,1.78),
-                  hstab=(38.5,3,4.4),vstab=(38.4,0,8.1),gear=(20.26,3.365,.53))
-    anchors={k:(X(s),y,z) for k,(s,y,z) in stations.items()}
-    d.export_model('e195e2','e195e2','SKY ARCHIVE / Embraer E195-E2',controls,anchors,ground_demo)
+    return controls
 
 
 if __name__=='__main__':
