@@ -7,7 +7,8 @@
   },
   "sources": [
     "https://www.embraercommercialaviation.com/commercial-jets/e190-e2/",
-    "https://www.embraer.com/media/vmsjxvk5/e-jets-e2_apm_e-jetse2.pdf"
+    "https://www.embraer.com/media/vmsjxvk5/e-jets-e2_apm_e-jetse2.pdf",
+    "https://www.planetrackapp.com/blog/how-to-tell-embraer-e-jets-apart"
   ],
   "specifications": {
     "機組員與載客": [
@@ -283,9 +284,9 @@
       },
       "specs": [],
       "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
+        "zh": "與第一代 E175 不同，收輪後可從機腹看到覆蓋主輪的艙門。放輪完成時，內側大門關回機腹，支柱旁仍留有較小的外側護板。",
+        "en": "Unlike the first-generation E175, the E2 covers its stowed main wheels with doors. Once the gear is down, the large inboard doors close again and smaller shields remain beside the struts.",
+        "ja": "初代のE175と異なり、E2は格納時に主車輪を扉で覆います。脚を下ろすと大きな内側扉は再び閉まり、支柱の横には小さな外側のカバーが残ります。"
       },
       "bullets": [],
       "images": [

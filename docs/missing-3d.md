@@ -1,13 +1,13 @@
 # 飛行圖鑑待建 3D 模型清單
 
-2026-12-22 · 本機 v282 · 共 210 款，已有 61 款（29.0%），待建 149 款。
+2026-12-22 · v286 · 共 210 款，已有 63 款（30.0%），待建 147 款。
 
 以 [圖鑑索引](../data/fleet.json) 的機型 ID 對照 models 內的站用 JSON 與 [盤點檔](../data/model_inventory.json)。已有模型但尚未補齊可動部件的機型不列入。依原圖鑑分類，區域客機與支線客機分列。
 
 ## 建議順序
 
-1. **Boeing 737 MAX 10**。先確認加長機身與主輪連桿的幾何差異，分別測試離地、壓縮與收輪。
-2. **Embraer E175**。此型屬於第一代 E-Jet，需重新比對翼尖、發動機和艙門位置。
+1. **COMAC C919**。完成後窄體客機 26 款將全數具備 3D 模型。先比對機鼻、駕駛艙窗型、翼尖與短艙。
+2. **Airbus A350-1000**。以 A350-900 為基礎，重核機身站位、機翼與主起落架。
 
 ## 依圖鑑分類
 
@@ -148,11 +148,10 @@
 | [Piper M500](https://aircraft-archive.pages.dev/viewer?model=m500) | `m500` | 0 |
 | [Piper M700 Fury](https://aircraft-archive.pages.dev/viewer?model=m700) | `m700` | 0 |
 
-### 窄體客機（待建 2 款，共 26 款）
+### 窄體客機（待建 1 款，共 26 款）
 
 | 機型 | 圖鑑 ID | 圖數 |
 |---|---|---:|
-| [Boeing 737 MAX 10](https://aircraft-archive.pages.dev/viewer?model=b3xm) | `b3xm` | 0 |
 | [COMAC C919](https://aircraft-archive.pages.dev/viewer?model=c919) | `c919` | 11 |
 
 ### 廣體客機（待建 7 款，共 24 款）
@@ -227,12 +226,6 @@
 | [Schempp-Hirth Arcus](https://aircraft-archive.pages.dev/viewer?model=arcus) | `arcus` | 0 |
 | [Schempp-Hirth Ventus 3](https://aircraft-archive.pages.dev/viewer?model=ventus3) | `ventus3` | 0 |
 
-### 區域客機（待建 1 款，共 8 款）
-
-| 機型 | 圖鑑 ID | 圖數 |
-|---|---|---:|
-| [Embraer E175](https://aircraft-archive.pages.dev/viewer?model=e175) | `e175` | 0 |
-
 ### 特種用途機（待建 2 款，共 2 款）
 
 | 機型 | 圖鑑 ID | 圖數 |
@@ -252,4 +245,4 @@
 |---|---|---:|
 | [Extra NG](https://aircraft-archive.pages.dev/viewer?model=extrang) | `extrang` | 0 |
 
-超音速客機、通用航空兩類均已收錄現有清單中的全部模型，各 1 款。
+區域客機 8 款、超音速客機與通用航空各 1 款皆已具備 3D 模型。

@@ -357,3 +357,33 @@ blender -b --factory-startup --python-exit-code 1 -P tools/check_ground_access.p
 ~~~
 
 重新建模後使用 make_thumb.py、build_silhouettes.py 與 check_model_inventory.py 同步網站資產。補實拍時使用 download_reference_photos.ps1，傳入機型清單與已核對授權的 Commons 原檔目錄。縮小或裁切沿用圖說所標的授權。
+
+## 737 MAX 10 與 E175（2026-12-22）
+
+- **b3xm** 依 [Boeing D6-38A004 Rev K §2.2.4](https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737MAX_RevK.pdf#page=28) 的初步資料建模，長 43.79 m、翼展 35.92 m、軸距 18.34 m、輪距 5.72 m。起飛離地時模擬[主起落架約 9 吋伸長及收輪前縮回](https://www.geekwire.com/2018/boeing-737-max-10-landing-gear/)。保留同系列向內上收的前後腹艙門。實拍外觀為 MAX 10，駕駛艙照片為 MAX 8 試飛機，圖說註明借用。
+- **e175** 採第一代 E175 加大翼尖構型，依 [Embraer APM-2259 圖 2.2](<https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=pdf&FileName=DCA20IA014+Attachment+2+-+Embraer+175+Airport+Planning+Manual-Rel.pdf&ID=13691419>) 建模，長 31.68 m、翼展 28.65 m、高 9.86 m、軸距 11.4 m、輪距 5.2 m。短艙及風扇參照 [GE CF34-8E](https://www.geaviation.com/sites/default/files/datasheet-CF34-8E.pdf) 與 [CF34 系列圖表](https://www.livebrandexperience.com/GE_Interactive/commercial/cf34/)。
+- 兩者皆為外觀與機構展示，未建立完整內裝。鉸鏈、伸縮曲線、收放時序及轉速為示意值。各型實拍照片的作者與授權記在 data/b3xm.json 與 data/e175.json，不隨 GLB 打包。
+
+在專案根目錄執行下列建模命令，接著將檢查及匯出命令中的 MODEL 換成 b3xm 或 e175。
+
+```sh
+blender -b --factory-startup --python-exit-code 1 -P tools/build_737max_blender.py -- b3xm
+blender -b --factory-startup --python-exit-code 1 -P tools/build_e175_blender.py
+blender -b models/blender/MODEL.blend --python-exit-code 1 -P tools/check_e195e2_blender.py
+blender -b models/blender/MODEL.blend --python-exit-code 1 -P tools/export_blender_glb.py
+```
+
+GLB 包含幾何、材質與動畫。匯入空白場景後比對第 1、61、146 幀的襟翼、輪胎與前後貨艙門。要改鉸鏈或關鍵幀請開啟 .blend。網頁的各部位滑桿、機型資料、鏡頭控制與起飛示範程式均由網站另行載入。
+
+## 擾流板下方與主輪外罩（v286，2026-12-22）
+
+[737 落地實拍](https://commons.wikimedia.org/wiki/File:Boeing_737_with_flaps_and_spoilers_extended_after_touchdown.jpg)與 [A320 系列翼面結構教材](https://studylib.net/doc/28032100/51-57-structure-level-a)可對照固定後緣、擾流板及襟翼。擾流板升起會露出下方的結構，襟翼後移形成的縫隙能否透見地面取決於視線。故保留翼盒底面。作動筒、樞軸和肋條為示意，未模擬液壓活塞伸縮及各廠完整管路。
+
+- 13 款程序建模機型共用 build_dreamlifter_blender.py 的 Surface.spoiler_box 與 spoiler。A319neo、A320neo、A321neo、A321XLR、Dreamlifter、C-5M 仍需依原流程執行 add_ground_access.py。E175、E190-E2、E195-E2 和四款 MAX 使用各自建模檔與 export_blender_glb.py。
+- A321、A350-900、ATR 72-600 與貨機版保留原開口。An-225 在上翼面依各板投影裁槽，保留 UV、底面和跪姿父節點。這五型需在完成既有建模與地面部件後，加跑以下第一行。已處理的檔案會跳過，重新建模時務必使用原始來源。若貨機以 ATR 72-600 為底稿，先完成兩者基礎模型，再一併安裝機構。
+- [E175 落地照片](https://commons.wikimedia.org/wiki/File:KLM_Embraer_E175.jpg)、[E-Jet 世代辨識](https://www.planetrackapp.com/blog/how-to-tell-embraer-e-jets-apart)、[E2 ATA 32](https://www.scribd.com/document/1024534990/MTM-E2-Vol-14-ATA-32-v2)、[737 主輪構造](https://studylib.net/doc/28296967/b737-6-32-b1-1aug2011)。E175 與 737 MAX 保留收輪後的圓形開口。E2 正常放輪後與完全收輪時內側門都關閉。外側護板採長向鉸鏈、固定邊角，另以活動輪井邊條近似輪組通過時的淨空。角度與時間曲線為視覺近似。
+
+```sh
+blender -b --factory-startup --python-exit-code 1 -P tools/fit_spoiler_bays.py -- a321 a359 atr72 atr72f an225
+blender -b --factory-startup --python-exit-code 1 -P tools/check_spoiler_bays.py
+```

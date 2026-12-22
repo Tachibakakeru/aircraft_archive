@@ -1,5 +1,5 @@
 """Original 737 MAX family. Boeing D6-38A004 Rev K 2.2, 2.3, 2.7.
-Metres, nose +X. Run in a fresh Blender background process with -- b37m/b38m/b39m.
+Metres, nose +X. Run in a fresh Blender background process with -- b37m/b38m/b39m/b3xm.
 """
 import math
 import sys
@@ -16,13 +16,16 @@ from build_e195e2_blender import panels, c, d, rad, UP, DOWN
 # Overall length (including swept tips), gear wheelbase, exit centres, aft hold,
 # aft entry. Wing and rear shell have separate reference stations.
 MODEL=sys.argv[-1]
+MAX10 = MODEL == 'b3xm'
+MID_EXIT = {'b39m':26.70, 'b3xm':28.06}.get(MODEL)
 LENGTH,BASE,EXITS,HOLD,ENTRY={
     'b37m':(35.56,13.36,(14.48,15.44),24.05,27.97),
     'b38m':(39.47,15.60,(16.71,17.68),27.97,31.88),
-    'b39m':(42.11,17.17,(18.29,19.25),30.61,34.52)
+    'b39m':(42.11,17.17,(18.29,19.25),30.61,34.52),
+    'b3xm':(43.79,18.34,(19.30,20.27),32.28,36.20)
 }[MODEL]
 MG=4.09+BASE
-ENG=MG-6.69
+ENG=15.60 if MAX10 else MG-6.69
 END=LENGTH-.35
 NOSE=(1.77,4.69,.485)
 MAIN=(MG-.74,MG+.74,3.36)
@@ -62,14 +65,14 @@ def body():
         jets.opening_door(hull,'aft_'+tag,ENTRY-.39,.78,2.77,1.81,side)
         for s in EXITS:
             exit_outline(s,side)
-        if MODEL=='b39m':
-            exit_outline(26.70,side,True)
-        # Two overwing hatches; the MAX 9 illustrated here has an active mid exit.
+        if MID_EXIT:
+            exit_outline(MID_EXIT,side,True)
+        # Two overwing hatches; the MAX 9/10 have an active mid exit.
         windows=[s for s in EXITS]
         for start,stop in [(6.02,EXITS[0]-.56),(EXITS[1]+.63,ENTRY-.81)]:
             windows.extend(start+i*.508 for i in range(int((stop-start)/.508)+1))
         for s in windows:
-            if (MODEL=='b39m' and abs(s-26.70)<.61) or MG-5.55<s<MG-5.04:continue
+            if (MID_EXIT and abs(s-MID_EXIT)<.61) or MG-5.55<s<MG-5.04:continue
             p=[jets.shell(s+.129*math.cos(rad(a)),10.4+5.85*math.sin(rad(a)),side,.015) for a in range(0,360,12)]
             d.mesh('Passenger window',p,[tuple(range(len(p)))],'glass','fuselage')
     # D6-38A004 §2.7.7: 1.22 m clear width. The curved leaf and handle
@@ -124,7 +127,8 @@ def wing(side,tag):
     w=d.Surface(le,te,lambda y:2.29+.114*max(0,y-2),lambda y:.128-.0026*y,(0,1,0),UP,side)
     for key,us,a,b in [('Wing torsion box ',[.94,2,3.52,5.83,8,11.7,14.13,16.74],.155,.686),
                        ('Root trailing ',[.94,2],.687,1)]:
-        ob=w.solid(key+tag,us,a,b,'white','wing')
+        ob=(w.spoiler_box(key+tag,us,a,b,'white',
+                          ((2.28,3.96),(4.06,5.80),(5.95,7.73),(7.83,9.64),(9.74,11.51),(11.61,13.36)),.485,.658) if key.startswith('Wing torsion') else w.solid(key+tag,us,a,b,'white','wing'))
         panels.open_wheel_bay(ob,*MAIN,2.91)
     w.solid('Root nose',[.94,2,4.49,5.14],0,.154,'white','wing')
     # Underside panels flip forward around their leading hinges.
@@ -164,11 +168,8 @@ def wing(side,tag):
         for y in ((4.26,) if i==0 else (7.25,10.05,12.65)):
             panels.flap_fairing(w,y,main,hinge)
     w.hinged('aileron_'+tag,13.57,16.69,.701,rad(19),'ailerons','wing','control',UP if side==1 else DOWN)
-    for i,(u,v) in enumerate(((2.28,3.96),(4.06,5.80),(5.95,7.73),(7.83,9.64),(9.74,11.51),(11.61,13.36))):
-        key=f'spoiler_{tag}_{i}'
-        a,b=w.point(u,.485,1),w.point(v,.485,1)
-        d.joint(key,a,b-a,rad(43),'spoilers','wing',probe=w.point((u+v)/2,.66,1),want=UP)
-        w.skin_panel(key,u,v,.485,.658,1,'control','wing',key,.019)
+    for i,(u,v) in enumerate(w.spoiler_spans):
+        w.spoiler(f'spoiler_{tag}_{i}',u,v,.485,.658,43)
     split_tip(w,tag)
 
 
@@ -223,27 +224,10 @@ def main_well(side,tag):
     section=[(0,2.84),(1.52,2.80),(1.94,2.53),(2.62,2.48),(3.36,2.51),(3.36,2.26)]
     points=[(X(s),side*y,z) for s in MAIN[:2] for y,z in section]
     d.mesh('Wheel bay shoulder '+tag,points,d.grid_faces(2,len(section),False,False),'white','wing')
-    # Rectangular-to-round wheel recess, tangent to the belly.
-    verts=[]
-    for outer in (False,True):
-        for i in range(64):
-            a=i*math.tau/64
-            r=.615 if not outer else .738/max(abs(math.cos(a)),abs(math.sin(a)))
-            y=1.015+r*math.sin(a)
-            verts.append((X(MG)+r*math.cos(a),side*y,1.204+.11*max(0,y-1.12)))
-    leaf='main_door_leg_'+tag
-    d.joint(leaf,(X(MG+.728),side*1.77,1.66),(0,side,.51),side*rad(87),'gear','gear',
-            motion=d.FOLDING_DOOR_TRAVEL)
-    panels.bay_panel(leaf,MG-.728,MG+.728,1.77,3.345,side,
-                     lambda s,y:1.293+.51*(y-1.77),joint=leaf)
-    # The outer arc travels with the strut fairing, leaving room for both tyres.
-    faces=d.grid_faces(2,64,True,False)
-    d.mesh('Wheel rim '+tag,verts,faces[32:],'white','gear')
-    hinge='well_arc_'+tag
-    d.joint(hinge,(X(MG+.738),0,1.665),(0,1,0),rad(90),'gear','gear',motion=d.FOLDING_DOOR_TRAVEL)
-    d.mesh('Wheel rim outer '+tag,verts,faces[:32],'control','gear',hinge)
-    d.extrude('Wheel rim keel '+tag,[(X(s),side*y,1.204) for s,y in
-              [(MG-.738,0),(MG+.738,0),(MG+.738,.277),(MG-.738,.277)]],(0,0,.045),'white','gear')
+    def lip(s,y):
+        return 1.204+.11*max(0,y-1.12)+.40*max(0,y-1.77)
+    jets.exposed_well(tag,side,MG,MG-.733,MG+.733,1.015,.615,2.20,lip,1.665)
+    jets.strut_panel(tag,side,MG-.728,MG+.728,2.216,3.345,lip,72,front=.088,rear=.31)
     for s in MAIN[:2]:
         points=[]
         for i in range(21):
@@ -264,16 +248,26 @@ def gear():
         fold='gear_'+tag
         d.joint(fold,pv,(1,0,0) if side else (0,1,0),rad(90),'gear','gear',probe=wc,
                 want=(0,-side,0) if side else d.FWD,motion=d.GEAR_TRAVEL)
-        c.rod('Upper oleo '+tag,pv,pv.lerp(wc,.63),.12,d.M['trim'],'gear',fold)
+        lever = MAX10 and side
+        knee = wc+Vector((.46,0,.12)) if lever else wc
+        c.rod('Upper oleo '+tag,pv,pv.lerp(knee,.63),.12,d.M['trim'],'gear',fold)
         lower=fold
         if not side:
             lower='steer_nose'
             d.joint(lower,wc,UP,rad(76),'steer','gear',parent=fold)
-        c.rod('Piston '+tag,pv.lerp(wc,.6),wc,.085,d.M['steel'],'gear',lower)
-        c.rod('Drag brace '+tag,pv+Vector((.44,0,0)),pv.lerp(wc,.52),.045,d.M['steel'],'gear',fold)
+        c.rod('Piston '+tag,pv.lerp(knee,.6),knee,.085,d.M['steel'],'gear',lower)
+        c.rod('Drag brace '+tag,pv+Vector((.44,0,0)),pv.lerp(knee,.52),.045,d.M['steel'],'gear',fold)
+        if lever:
+            # Approximate semi-levered gear. Unload at rotation, then
+            # return the axle to the common MAX well envelope before folding.
+            lower='shrink_link_'+tag
+            d.joint(lower,knee,(0,1,0),-rad(33),'gear','gear',parent=fold,
+                    motion=[(0,0),(.08,1),(.10,1),(.15,0),(1,0)])
+            c.rod('Trailing link '+tag,knee,wc,.091,d.M['trim'],'gear',lower)
+            c.rod('Knee pin '+tag,knee-Vector((0,.13,0)),knee+Vector((0,.13,0)),.08,d.M['steel'],'gear',lower)
         wheel='wheel_'+tag
         track=.262 if side else .168
-        d.joint(wheel,wc,(0,1,0),rad(180),'wheels','gear',parent=lower)
+        d.joint(wheel,wc,(0,1,0),rad(360 if MAX10 else 180),'wheels','gear',parent=lower)
         c.rod('Axle '+tag,wc-Vector((0,track,0)),wc+Vector((0,track,0)),.068,d.M['steel'],'gear',lower)
         for sign in (-1,1):
             d.wheel(tag,wc+Vector((0,sign*track,0)),wheel,wc.z,.38 if side else .206)
@@ -307,7 +301,8 @@ def build():
                   wing=(MG+1,9,3.1),wingtip=(MG+4,17.52,5.07),engine=(ENG+1,4.82,1.65),
                   hstab=(END-2,4.43,5),vstab=(END-3,0,9),gear=(MG,2.86,.56))
     anchors={k:(X(s),y,z) for k,(s,y,z) in stations.items()}
-    d.export_model(MODEL,MODEL,'SKY ARCHIVE / Boeing 737 MAX '+MODEL[2],controls,anchors,jets.ground_demo)
+    d.export_model(MODEL,MODEL,'SKY ARCHIVE / Boeing 737 MAX '+('10' if MAX10 else MODEL[2]),controls,anchors,jets.ground_demo,
+                   takeoff={'wheelRadius':.56*c.SCALE,'unloadGear':.08} if MAX10 else None)
 
 
 if __name__=='__main__':

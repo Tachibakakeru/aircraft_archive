@@ -23,16 +23,16 @@ function loadData(){
   if (local){
     try { return Promise.resolve(JSON.parse(local)); } catch {}
   }
-  return fetch(`data/${MODEL_ID}.json?v=${["a321xlr", "a321n", "e190e2", "atr72f", "b37m", "b38m", "b39m"].includes(MODEL_ID) ? 281 : MODEL_ID === "a319n" ? 274 : MODEL_ID === "a320n" ? 272 : MODEL_ID === "e195e2" ? 264 : MODEL_ID === "atr72" ? 260 : MODEL_ID === "c5m" ? 236 : 210}`).then(r => { if(!r.ok) throw 0; return r.json(); });
+  return fetch(`data/${MODEL_ID}.json?v=${["a321xlr", "a321n", "e190e2", "atr72f", "b37m", "b38m", "b39m", "b3xm", "e175", "e195e2"].includes(MODEL_ID) ? 285 : MODEL_ID === "a319n" ? 274 : MODEL_ID === "a320n" ? 272 : MODEL_ID === "atr72" ? 260 : MODEL_ID === "c5m" ? 236 : 210}`).then(r => { if(!r.ok) throw 0; return r.json(); });
 }
 
-// 3D 模型是可選的（如 DC-9、707 家族等尚未建過幾何的機型只有規格文案，
+// 3D 模型是可選的（尚未建模的機型只有規格文案，
 // 見 fleet.json 的 has3d:false）——models/<id>.json 404 時不當作致命錯誤，
 // 一律 fallback 成空殼模型，讓 init() 照常畫出規格抽屜，只是場景裡沒有
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetch(`models/${MODEL_ID}.json?v=${["b37m", "b38m", "b39m"].includes(MODEL_ID) ? 282 : ["e190e2", "e195e2", "atr72f"].includes(MODEL_ID) ? 281 : MODEL_ID === "a321xlr" ? 276 : MODEL_ID === "a319n" ? 274 : MODEL_ID === "a320n" ? 272 : ["a321","a321n","a359","dreamlifter","an225","concorde","c5m","atr72"].includes(MODEL_ID) ? 270 : 224}`).then(r => r.ok ? r.json() : null).catch(() => null)
+  fetch(`models/${MODEL_ID}.json?v=286`).then(r => r.ok ? r.json() : null).catch(() => null)
 ]).then(([DATA, MODEL]) => init(DATA, MODEL || { parts: {}, anchors: {}, meta: {} }))
   .catch(() => fail(I18N.t("viewer.loaderror").replace("{id}", MODEL_ID)));
 
@@ -302,7 +302,17 @@ function init(DATA, MODEL){
     }
     return start ? Math.max(0, Math.min(1, (amount - start) / (1 - start))) : amount;
   }
+  // MAX 10: during the free-standing gear demonstration keep the main
+  // tyres on the ground as the semi-lever swings down before retraction.
+  const unload = MODEL?.meta?.unloadGear;
+  const link = unload && MODEL.surfaces.find(s => s.id === "shrink_link_L");
+  const axle = link && MODEL.surfaces.find(s => s.parent === link.id && s.channel === "wheels");
   function applyDeploy(){
+    if (axle && !takeoff){
+      const angle = link.ax[2] * link.angle * hingeTravel(link, articulation.gear.now);
+      const dx = axle.pv[0] - link.pv[0], dy = axle.pv[1] - link.pv[1];
+      airplane.position.y = dy * (1 - Math.cos(angle)) - dx * Math.sin(angle);
+    }
     if (MODEL?.meta?.kneelDrop && articulation.loading){
       const drop = MODEL.meta.kneelDrop * articulation.loading.now;
       for (const group of airplane.children){
@@ -1603,7 +1613,10 @@ function init(DATA, MODEL){
         for (const id of flapChannels) setChannel(id, id === "slats" ? Math.min(1, flaps/.42) : flaps/.42*(MODEL.meta?.takeoffFlaps ?? .67));
       }
       if (articulation.gear){
-        const gear=smooth((flightT-7)/1.7);
+        // Unload the semi-lever at rotation. Other aircraft retain their
+        // normal travel, beginning at lift-off.
+        const gear=unload ? unload*rotate+(1-unload)*smooth((flightT-7)/1.7)
+                          : smooth((flightT-7)/1.7);
         setChannel("gear", gear);
       }
       // Use runway displacement and tyre radius for wheel rotation during the ground roll.

@@ -386,7 +386,8 @@ def build_wing(side):
     tag = 'L' if side > 0 else 'R'
     wing = wing_surface(side)
     stations = [0, 1.96, 3.1, 6.45, 9.1, 12.5, 15.1, 16.9]
-    box = wing.solid('Wing box '+tag, stations, .165, .685, 'white', 'wing')
+    box = wing.spoiler_box('Wing box '+tag, stations, .165, .685, 'white',
+                           [(2.88,4.59),(4.65,6.45),(6.51,8.10),(8.16,9.83),(9.89,11.43)],.54,.675)
     open_main_bay(box)
     wing.solid('Wing root leading edge '+tag, [0,2.12], 0, .165, 'white', 'wing')
     slats = [(2.12,4.84),(4.9,7.45),(7.52,10.33),(10.4,13.38),(13.45,16.9)]
@@ -419,11 +420,8 @@ def build_wing(side):
     wing.hinged(f'aileron_{tag}',12.40,16.58,.68,rad(23),'ailerons','wing','control',
                 DOWN if side>0 else UP)
     wing.solid('Fixed tip trailing edge',[16.61,16.9],.68,1,'white','wing')
-    for i, (u0,u1) in enumerate(zip((2.88,4.65,6.51,8.16,9.89),(4.59,6.45,8.10,9.83,11.43)),1):
-        joint = f'spoiler_{tag}_{i}'
-        a,b = wing.point(u0,.54,1), wing.point(u1,.54,1)
-        d.joint(joint,a,b-a,rad(48),'spoilers','wing',probe=wing.point((u0+u1)/2,.68,1),want=UP)
-        wing.skin_panel('Upper wing spoiler',u0,u1,.54,.675,1,'control','wing',joint,.025)
+    for i,(u0,u1) in enumerate(wing.spoiler_spans,1):
+        wing.spoiler(f'spoiler_{tag}_{i}',u0,u1,.54,.675,48,'Upper wing spoiler')
     rails = (4.87,8.30,11.91) if UPDATED else (4.1,7.7,10.9)
     for y, flap in zip(rails,(inboard,outboard,outboard)):
         flap_fairing(wing,y,flap)

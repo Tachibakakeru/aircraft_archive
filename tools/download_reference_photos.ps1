@@ -266,6 +266,10 @@ $photos = [ordered]@{
   "b38m/cockpit.jpg" = "737_Max_Cockpit.jpg"
   "b39m/overview.jpg" = "United_Boeing_737-9_MAX_N17425_BWI_MD1.jpg"
   "b39m/cockpit.jpg" = "737_Max_Cockpit.jpg"
+  "e175/overview.jpg" = "AlaskaAirlinesEmbraer175.jpg"
+  "e175/cockpit.jpg" = "Cockpit_of_LOT_Embraer_ERJ-175LR_(SP-LIN).jpg"
+  "b3xm/overview.jpg" = "N27751_B737_MAX_10,_Boeing_Field_09-15-26.jpg"
+  "b3xm/cockpit.jpg" = "737_Max_Cockpit.jpg"
   "a321xlr/cockpit.jpg" = "Airbus A321 cockpit - G-EUXG British Airways.jpg"
 }
 
@@ -749,6 +753,22 @@ $windowPhotos += @(
   @{ Dest="b39m/vstab.jpg"; Title="United_Boeing_737-9_MAX_N17425_BWI_MD1.jpg"; Crop=@(0.717857,0.101266,0.269643) }
   @{ Dest="b39m/hstab.jpg"; Title="United_Boeing_737-9_MAX_N17425_BWI_MD1.jpg"; Crop=@(0.773214,0.396624,0.225000) }
   @{ Dest="b39m/gear.jpg"; Title="United_Boeing_737-9_MAX_N17425_BWI_MD1.jpg"; Crop=@(0.042857,0.578059,0.208929) }
+  @{ Dest="e175/windshield.jpg"; Title="AlaskaAirlinesEmbraer175.jpg"; Crop=@(0.723958,0.431325,0.161458) }
+  @{ Dest="e175/wing.jpg"; Title="AlaskaAirlinesEmbraer175.jpg"; Crop=@(0.194792,0.354217,0.398958) }
+  @{ Dest="e175/fuselage.jpg"; Title="AlaskaAirlinesEmbraer175.jpg"; Crop=@(0.432292,0.334940,0.372917) }
+  @{ Dest="e175/wingtip.jpg"; Title="AlaskaAirlinesEmbraer175.jpg"; Crop=@(0.169792,0.392771,0.233333) }
+  @{ Dest="e175/gear.jpg"; Title="AlaskaAirlinesEmbraer175.jpg"; Crop=@(0.394792,0.583133,0.165625) }
+  @{ Dest="e175/engine.jpg"; Title="AlaskaAirlinesEmbraer175.jpg"; Crop=@(0.462500,0.546988,0.164583) }
+  @{ Dest="e175/hstab.jpg"; Title="AlaskaAirlinesEmbraer175.jpg"; Crop=@(0.016667,0.363855,0.227083) }
+  @{ Dest="e175/vstab.jpg"; Title="AlaskaAirlinesEmbraer175.jpg"; Crop=@(0.030208,0.091566,0.363542) }
+  @{ Dest="b3xm/windshield.jpg"; Title="N27751_B737_MAX_10,_Boeing_Field_09-15-26.jpg"; Crop=@(0.005435,0.389251,0.157609) }
+  @{ Dest="b3xm/wing.jpg"; Title="N27751_B737_MAX_10,_Boeing_Field_09-15-26.jpg"; Crop=@(0.331522,0.267101,0.440217) }
+  @{ Dest="b3xm/fuselage.jpg"; Title="N27751_B737_MAX_10,_Boeing_Field_09-15-26.jpg"; Crop=@(0.484783,0.330619,0.403261) }
+  @{ Dest="b3xm/wingtip.jpg"; Title="N27751_B737_MAX_10,_Boeing_Field_09-15-26.jpg"; Crop=@(0.580435,0.299674,0.206522) }
+  @{ Dest="b3xm/gear.jpg"; Title="N27751_B737_MAX_10,_Boeing_Field_09-15-26.jpg"; Crop=@(0.429348,0.521173,0.167391) }
+  @{ Dest="b3xm/engine.jpg"; Title="N27751_B737_MAX_10,_Boeing_Field_09-15-26.jpg"; Crop=@(0.319565,0.456026,0.217391) }
+  @{ Dest="b3xm/hstab.jpg"; Title="N27751_B737_MAX_10,_Boeing_Field_09-15-26.jpg"; Crop=@(0.736957,0.372964,0.258696) }
+  @{ Dest="b3xm/vstab.jpg"; Title="N27751_B737_MAX_10,_Boeing_Field_09-15-26.jpg"; Crop=@(0.656522,0.224756,0.336957) }
 )
 
 $windowByTitle = Get-CommonsImageInfo ($windowPhotos | ForEach-Object Title) 0

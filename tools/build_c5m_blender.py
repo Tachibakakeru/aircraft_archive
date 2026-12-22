@@ -178,7 +178,8 @@ def wing(side):
     w=d.Surface(lambda u:24.8+.574*u,lambda u:40.5+.23*u,
                 lambda u:9.28-.066*u,lambda u:.128-.05*u/(SPAN/2),(0,1,0),UP,side)
     w.solid('Centre box '+tag,[0,3.35],0,1,'skin','wing')
-    w.solid('Main box '+tag,[3.35,10,20,30,32.9],.13,.70,'skin','wing')
+    w.spoiler_box('Main box '+tag,[3.35,10,20,30,32.9],.13,.70,'skin',
+                  [(4+i*3.6,7.5+i*3.6) for i in range(6)],.53,.69)
     w.solid('Rounded tip '+tag,[32.9,SPAN/2],0,1,'skin','wingtip')
     # Fixed leading-edge cuffs carry the two pylons. Leave clearance for the
     # swept slat hinge as well as the static width of each pylon.
@@ -197,13 +198,8 @@ def wing(side):
         want=DOWN if channel=='flaps' or side==1 else UP
         w.hinged(f'{channel}_{tag}{i}',u,v,.70,rad(40 if channel=='flaps' else 21),
                  channel,'wing','control',want,(-.82,0,-.18) if channel=='flaps' else None)
-    for i in range(6):
-        u=4+i*3.6
-        v=u+3.50
-        h=f'spoiler_{tag}{i}'
-        p,q=w.point(u,.53,1),w.point(v,.53,1)
-        joint(h,p,q-p,rad(48),'spoilers','wing',probe=w.point(u,.69,1),want=UP)
-        w.skin_panel(h,u,v,.53,.69,1,'control','wing',h)
+    for i,(u,v) in enumerate(w.spoiler_spans):
+        w.spoiler(f'spoiler_{tag}{i}',u,v,.53,.69,48)
     for u,flap in [(6.3,0),(15,2),(21.8,3),(25.1,3)]:
         hinge=f'flaps_{tag}{flap}'
         chord=w.te(u)-w.le(u)

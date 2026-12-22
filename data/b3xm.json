@@ -6,7 +6,9 @@
     "ja": "737 MAXで最長・最大容量の型で、改良型主脚を採用します。"
   },
   "sources": [
-    "https://www.boeing.com/commercial/737max"
+    "https://www.boeing.com/commercial/737max",
+    "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737MAX_RevK.pdf#page=28",
+    "https://www.geekwire.com/2018/boeing-737-max-10-landing-gear/"
   ],
   "specifications": {
     "機組員與載客": [
@@ -21,8 +23,12 @@
     ],
     "尺寸": [
       [
+        "機長",
+        "43.79 m"
+      ],
+      [
         "翼展",
-        "35.9 m"
+        "35.92 m"
       ]
     ],
     "性能": [
@@ -74,12 +80,24 @@
         ]
       ],
       "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
+        "zh": "右側的前、後腹艙門沿上緣向內翻起。兩扇門的淨寬都是 1.22 公尺，前門淨高 0.89 公尺，後門 0.84 公尺。",
+        "en": "Both lower hold doors on the right swing inward and up. Each opening is 1.22 m wide, with 0.89 m clear height forward and 0.84 m aft.",
+        "ja": "右側の前後貨物扉は上端を軸に内側へ開きます。有効幅はいずれも1.22 m、高さは前方0.89 m、後方0.84 mです。"
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "caption": {
+            "zh": "737 MAX 10 · 機身 · 實拍裁切 © DUNCAN KIRK",
+            "en": "737 MAX 10 · Fuselage · Photo crop © DUNCAN KIRK",
+            "ja": "737 MAX 10 · 胴体 · 実機写真の切り出し © DUNCAN KIRK"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N27751_B737_MAX_10,_Boeing_Field_09-15-26.jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "src": "assets/reference/b3xm/fuselage.jpg?v=0b15fae2670d"
+        }
+      ]
     },
     "cockpit": {
       "name": {
@@ -105,7 +123,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b3xm/cockpit.jpg?v=61a361627d63",
+          "caption": {
+            "zh": "737 MAX 8 試飛座艙 · 同系列對照 © Funforme3",
+            "en": "737 MAX 8 test cockpit · Family reference © Funforme3",
+            "ja": "737 MAX 8 試験機の操縦室・同系列の参考写真 © Funforme3"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:737_Max_Cockpit.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "wing": {
       "name": {
@@ -131,7 +161,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "caption": {
+            "zh": "737 MAX 10 · 主翼 · 實拍裁切 © DUNCAN KIRK",
+            "en": "737 MAX 10 · Wing · Photo crop © DUNCAN KIRK",
+            "ja": "737 MAX 10 · 主翼 · 実機写真の切り出し © DUNCAN KIRK"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N27751_B737_MAX_10,_Boeing_Field_09-15-26.jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "src": "assets/reference/b3xm/wing.jpg?v=ecc012a3c84e"
+        }
+      ]
     },
     "engine": {
       "name": {
@@ -157,7 +199,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "caption": {
+            "zh": "737 MAX 10 · 引擎 · 實拍裁切 © DUNCAN KIRK",
+            "en": "737 MAX 10 · Engine · Photo crop © DUNCAN KIRK",
+            "ja": "737 MAX 10 · エンジン · 実機写真の切り出し © DUNCAN KIRK"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N27751_B737_MAX_10,_Boeing_Field_09-15-26.jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "src": "assets/reference/b3xm/engine.jpg?v=20e1b29c34d1"
+        }
+      ]
     },
     "vstab": {
       "name": {
@@ -178,7 +232,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "caption": {
+            "zh": "737 MAX 10 · 垂直尾翼 · 實拍裁切 © DUNCAN KIRK",
+            "en": "737 MAX 10 · Vertical stabilizer · Photo crop © DUNCAN KIRK",
+            "ja": "737 MAX 10 · 垂直尾翼 · 実機写真の切り出し © DUNCAN KIRK"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N27751_B737_MAX_10,_Boeing_Field_09-15-26.jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "src": "assets/reference/b3xm/vstab.jpg?v=ff5f54c76a26"
+        }
+      ]
     },
     "hstab": {
       "name": {
@@ -199,7 +265,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "caption": {
+            "zh": "737 MAX 10 · 水平尾翼 · 實拍裁切 © DUNCAN KIRK",
+            "en": "737 MAX 10 · Horizontal stabilizer · Photo crop © DUNCAN KIRK",
+            "ja": "737 MAX 10 · 水平尾翼 · 実機写真の切り出し © DUNCAN KIRK"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N27751_B737_MAX_10,_Boeing_Field_09-15-26.jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "src": "assets/reference/b3xm/hstab.jpg?v=590e42f3f31d"
+        }
+      ]
     },
     "gear": {
       "name": {
@@ -220,12 +298,24 @@
         ]
       ],
       "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
+        "zh": "留意主輪上方的連桿。抬頭時主輪向下伸出約 23 公分，增加機尾與跑道的間隙。收輪時連桿縮回，讓輪組能放進原尺寸的輪艙。",
+        "en": "Watch the link above the main wheels. At rotation it lets the axle drop about 23 cm for tail clearance. The linkage shortens for retraction so the wheels fit the existing bay.",
+        "ja": "主輪上部のリンクに注目。離陸時の機首上げで車軸が約23 cm下がり、尾部と滑走路の間隔を確保します。格納時はリンクが縮み、従来の脚室に収まります。"
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "caption": {
+            "zh": "737 MAX 10 · 起落架 · 實拍裁切 © DUNCAN KIRK",
+            "en": "737 MAX 10 · Landing gear · Photo crop © DUNCAN KIRK",
+            "ja": "737 MAX 10 · 着陸装置 · 実機写真の切り出し © DUNCAN KIRK"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N27751_B737_MAX_10,_Boeing_Field_09-15-26.jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "src": "assets/reference/b3xm/gear.jpg?v=c5bf3f15d28f"
+        }
+      ]
     },
     "overview": {
       "name": {
@@ -246,7 +336,19 @@
       },
       "bullets": [],
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "caption": {
+            "zh": "737 MAX 10 · 全機 · 實拍 © DUNCAN KIRK",
+            "en": "737 MAX 10 · Exterior · Photograph © DUNCAN KIRK",
+            "ja": "737 MAX 10 · 全景 · 実機写真 © DUNCAN KIRK"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N27751_B737_MAX_10,_Boeing_Field_09-15-26.jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "src": "assets/reference/b3xm/overview.jpg?v=1c9422afa82c"
+        }
+      ]
     },
     "wingtip": {
       "name": {
@@ -267,7 +369,19 @@
       },
       "bullets": [],
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "caption": {
+            "zh": "737 MAX 10 · 翼尖小翼 · 實拍裁切 © DUNCAN KIRK",
+            "en": "737 MAX 10 · Wingtip device · Photo crop © DUNCAN KIRK",
+            "ja": "737 MAX 10 · 翼端装置 · 実機写真の切り出し © DUNCAN KIRK"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N27751_B737_MAX_10,_Boeing_Field_09-15-26.jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "src": "assets/reference/b3xm/wingtip.jpg?v=b219937ac750"
+        }
+      ]
     },
     "windshield": {
       "name": {
@@ -288,7 +402,19 @@
       },
       "bullets": [],
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "caption": {
+            "zh": "737 MAX 10 · 駕駛艙外窗 · 實拍裁切 © DUNCAN KIRK",
+            "en": "737 MAX 10 · Cockpit windows · Photo crop © DUNCAN KIRK",
+            "ja": "737 MAX 10 · コックピット窓 · 実機写真の切り出し © DUNCAN KIRK"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N27751_B737_MAX_10,_Boeing_Field_09-15-26.jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "src": "assets/reference/b3xm/windshield.jpg?v=8ef1cf5534dc"
+        }
+      ]
     }
   }
 }

@@ -210,7 +210,8 @@ def wing(side):
     le=lambda y:14.56-SHIFT+.548*y+max(0,y-15.45)*.49
     te=lambda y:21.13-SHIFT+.011*y+max(0,y-5.6)*.325
     w=d.Surface(le,te,lambda y:2.63+.083*y,lambda y:.134-.0033*y,(0,1,0),UP,side)
-    box=w.solid('Wing torsion box '+tag,[.85,1.55,3.9,5.6,10,13.1,15.45],.169,.70,'white','wing')
+    box=w.spoiler_box('Wing torsion box '+tag,[.85,1.55,3.9,5.6,10,13.1,15.45],.169,.70,'white',
+                      ((2.03,4.33),(4.40,5.94),(6.08,8.58),(8.65,10.44),(10.51,12.18)),.48,.657)
     panels.open_wheel_bay(box,*MAIN,2.73)
     w.solid('Root nose',[.85,1.82],0,.168,'white','wing')
     w.solid('Pylon leading edge '+tag,[4.65,5.12],0,.168,'white','wing')
@@ -236,11 +237,8 @@ def wing(side):
         for y in ((4.15,) if i==0 else (7.6,10.65)):
             panels.flap_fairing(w,y,flap,hinge)
     w.hinged('aileron_'+tag,12.36,15.45,.715,rad(19),'ailerons','wing','control',UP if side==1 else DOWN)
-    for i,(u,v) in enumerate(((2.03,4.33),(4.40,5.94),(6.08,8.58),(8.65,10.44),(10.51,12.18))):
-        key=f'spoiler_{tag}_{i}'
-        a,b=w.point(u,.48,1),w.point(v,.48,1)
-        d.joint(key,a,b-a,rad(43),'spoilers','wing',probe=w.point((u+v)/2,.65,1),want=UP)
-        w.skin_panel(key,u,v,.48,.657,1,'control','wing',key,.018)
+    for i,(u,v) in enumerate(w.spoiler_spans):
+        w.spoiler(f'spoiler_{tag}_{i}',u,v,.48,.657,43)
     tip=d.Surface(le,lambda y:te(15.45)+(le(TIP)+.065-te(15.45))*(y-15.45)/(TIP-15.45),
                   w.height,w.tc,(0,1,0),UP,side)
     tip.solid('Swept raked tip '+tag,[15.46,16.155 if E190 else 16.5,TIP-.41,TIP],0,1,'white','wingtip')
@@ -261,32 +259,38 @@ def tail():
         h.hinged('elevator_'+tag,.74,5,.717,rad(23),'elevators','hstab','control',DOWN,parent=key)
 
 
-def engine(side):
-    pos=(X(13.46-SHIFT),4.87*side,1.76)
+def engine(side,*,cf34=False):
+    pos=(X(10.25),4.15*side,1.28) if cf34 else (X(13.46-SHIFT),4.87*side,1.76)
+    # CF34-8E fan diameter 46.2 in. Its core projects behind a shorter bypass duct.
+    radial=.632 if cf34 else 1
+    axial=.815 if cf34 else 1
+    def section_size(profile):
+        return [(length*axial,r*radial) for length,r in profile]
     x,y,z=pos
     tag='L' if side==1 else 'R'
     def shell_ring(name,profile,mat,joint=None):
-        return d.revolve(name+' '+tag,pos,profile,mat,'engine',joint,sides=64)
-    shell_ring('PW1900G inlet lip',[(.18,1.01),(.035,.985),(0,1.055),(.045,1.14),(.19,1.205)],'steel')
+        return d.revolve(name+' '+tag,pos,section_size(profile),mat,'engine',joint,sides=64)
+    shell_ring('CF34 inlet lip' if cf34 else 'PW1900G inlet lip',[(.18,1.01),(.035,.985),(0,1.055),(.045,1.14),(.19,1.205)],'steel')
     shell_ring('Fan casing',[(.20,1.12),(.62,1.15),(1.42,1.13),(2.03,1.09)],'trim')
     shell_ring('Fan duct',[(.18,1.015),(.47,.95),(.70,.95)],'dark')
     profile=[(.20,1.206),(.65,1.27),(1.38,1.28),(2.035,1.235)]
     for half in (-1,1):
         key=f'cowl_{tag}_{half}'
-        hinge=(x-.20,y+half*.29,z+1.27)
+        hinge=(x-.20*axial,y+half*.29*radial,z+1.27*radial)
         d.joint(key,hinge,(1,0,0),half*rad(55),'fan_cowl','engine')
         # Upright fixed spine between hinges. Outer and inner skins close each shell edge.
         for start,stop,moving in [(0,13,False),(13.6,179.45,True)]:
             vertices=[]
-            for depth,radius in profile:
+            for depth,radius in section_size(profile):
                 angles=[rad(start+(stop-start)*n/32) for n in range(33)]
                 section=[(a,radius) for a in angles]+[(a,radius-.025) for a in reversed(angles)]
                 vertices.extend((x-depth,y+half*r*math.sin(a),z+r*math.cos(a)) for a,r in section)
             d.mesh(('Fan cowl ' if moving else 'Nacelle spine ')+key,vertices,d.grid_faces(4,66),
                    'white','engine',key if moving else None)
     k=c.rotor('fan_'+tag,pos,42)
-    c.rotor_blades('Swept fan '+tag,pos,[(.56,.22,-.11),(.41,.915,-.045),(.45,.9271,.13),(.61,.29,.16)],
-                   18,.018,d.M['steel'],k)
+    blades=[(.56,.22,-.11),(.41,.915,-.045),(.45,.9271,.13),(.61,.29,.16)]
+    c.rotor_blades('Swept fan '+tag,pos,[(x*axial,r*radial,a*radial) for x,r,a in blades],
+                   28 if cf34 else 18,.018,d.M['steel'],k)
     shell_ring('Spinner',[(.22,.009),(.32,.16),(.59,.272),(.69,.28)],'steel',k)
     shell_ring('Core and exhaust',[(.69,.99),(.72,.04),(1.96,.91),(2.68,.89),(3.36,.74),(3.95,.43),(4.05,.04)],'dark')
     k='reverse_'+tag
@@ -296,17 +300,71 @@ def engine(side):
     for start,stop,name,hinge in [(13,347,'Translating sleeve',k),(-12.6,12.6,'Reverser spine',None)]:
         count=1+math.ceil((stop-start)/5)
         angles=[rad(start+(stop-start)*i/(count-1)) for i in range(count)]
-        verts=[(x-depth,y+r*math.sin(a),z+r*math.cos(a)) for depth,r in sleeve_profile for a in angles]
+        verts=[(x-depth,y+r*math.sin(a),z+r*math.cos(a)) for depth,r in section_size(sleeve_profile) for a in angles]
         ob=d.mesh(name+' '+tag,verts,d.grid_faces(len(sleeve_profile),count,False,False),'white','engine',hinge)
         if hinge:
-            ob['slide']=(-.45,0,0)
+            ob['slide']=(-.45*axial,0,0)
     shell_ring('Reverser cascade',[(2.03,1.12),(2.58,1.09)],'trim')
+    if cf34:
+        d.extrude('Engine pylon '+tag,[(x-.8,y,z+.68),(x-1.48,y,z+.91),
+                  (x-3.64,y,2.68),(x-3.58,y,2.27)],(0,.28,0),'white','engine')
+        return
     d.extrude('Engine pylon '+tag,[(x-.94,y,z+1.02),(x-1.78,y,z+1.41),(x-5.38,y,2.97),(x-4.05,y,2.60)],
               (0,.34,0),'white','engine')
 
 
-def gear():
+def strut_panel(tag,side,start,end,inner,outer,profile,opening,*,front,rear):
+    # The shallow shield lies outboard of the leg. Its pivot runs fore/aft,
+    # unlike the broad transverse gate that used to hang behind both tyres.
+    key='main_door_leg_'+tag
+    a=Vector((X(start),side*outer,profile(start,outer)))
+    b=Vector((X(end),side*outer,profile(end,outer)))
+    d.joint(key,a,a-b,side*rad(opening),'gear','gear',motion=d.FOLDING_DOOR_TRAVEL)
+    # Narrow the shield toward its foot. The two adjoining cheek panels
+    # stay on the wing, closing the unused corners around the extended leg.
+    def point(s,y):
+        return (X(s),side*y,profile(s,y))
+    foot0,foot1=start+front+.09,end-rear-.13
+    top0,top1=start+front,end-rear
+    def leaf(name,limit0,limit1,other0,other1,hinge):
+        pts=[point(limit0,inner),point(other0,inner),point(other1,outer),point(limit1,outer)]
+        d.extrude(name,pts,(0,0,.018),'control','gear',hinge)
+    leaf(key,foot0,top0,foot1,top1,key)
+    leaf('Cheek fore '+tag,start,start,foot0-.014,top0-.014,None)
+    leaf('Cheek aft '+tag,foot1+.014,top1+.014,end,end,None)
+
+
+def exposed_well(tag,side,station,start,end,y0,radius,outer,profile,hinge_z):
+    # A tire-sized round opening and an inboard fixed lip. The outer annulus
+    # clears the wheel during travel and returns flush at both end stops.
+    verts=[]
+    for border in (False,True):
+        for i in range(64):
+            a=i*math.tau/64
+            x,y=math.cos(a),math.sin(a)
+            if border:
+                r=min(((station-start) if x>=0 else (end-station))/max(abs(x),1e-9),
+                      ((outer-y0) if y>=0 else (y0-.008))/max(abs(y),1e-9))
+            else:
+                r=radius
+            s,u=station-x*r,y0+y*r
+            verts.append((X(s),side*u,profile(s,u)))
+    faces=d.grid_faces(2,64,True,False)
+    d.mesh('Wheel rim '+tag,verts,faces[32:],'white','gear')
+    key='well_arc_'+tag
+    d.joint(key,(X(end),0,hinge_z),(0,1,0),rad(90),'gear','gear',
+            motion=[(0,0),(.14,1),(.83,1),(1,0)])
+    d.mesh('Wheel rim outer '+tag,verts,faces[:32],'control','gear',key)
+
+
+def gear(*,compact=False):
+    # The E175 has a 5.20 m main track and smaller wheels. Keep its
+    # trunnions, outboard closing panels and stowed tyres in the same bay.
+    track_half,axle_z,nose_station=(2.60,.435,4.13) if compact else (3.365,.53,4.55)
+    # E175 flap begins at 1.87 m. Keep the rotating rim inboard even at full travel.
+    split=1.83 if compact else 2.65
     def underside(s,y):
+        if compact:return panels.lower_shell(BELLY,s,min(y,1.35))+.28*max(0,y-1.35)
         if y<=1.51:return panels.lower_shell(BELLY,s,y)
         return 1.74+.29*(y-1.51)
     # The pocket spans the belly and both wing roots. Close the shoulder above
@@ -314,6 +372,9 @@ def gear():
     for side in (-1,1):
         section=[(0,3.18),(1.25,3.08),(1.55,2.83),(2.05,2.74),
                  (3.45,2.76),(3.81,2.60),(3.81,2.405)]
+        if compact:
+            section=[(0,2.78),(1.25,2.62),(1.55,2.45),(2.05,2.39),
+                     (2.63,2.35),(MAIN[2],2.34),(MAIN[2],2.08)]
         def shoulder(s,y,z):
             # The fairing drops away beneath the inboard flap, aft of the main trunnion.
             ramp=min(1,max(0,(s-19.78+SHIFT)/.55))*min(1,max(0,(y-1.25)/.50))
@@ -330,8 +391,8 @@ def gear():
             d.mesh('Wheel bay shoulder jamb',verts,d.grid_faces(33,2,False,False),'white','wing')
     for tag,side in [('nose',0),('L',1),('R',-1)]:
         main=side!=0
-        wc=Vector((X(20.26-SHIFT if main else 4.55),side*3.365,.53 if main else .30))
-        pv=Vector((wc.x+(.72 if main else .1),wc.y-side*.35,2.61 if main else 2.44))
+        wc=Vector((X(20.26-SHIFT if main else nose_station),side*track_half,axle_z if main else .30))
+        pv=Vector((wc.x+(.72 if main else .1),wc.y-side*.35,(2.16 if compact else 2.61) if main else 2.44))
         fold='gear_'+tag
         d.joint(fold,pv,(1,0,0) if main else (0,1,0),rad(90),'gear','gear',probe=wc,
                 want=(0,-side,0) if main else d.FWD,motion=d.GEAR_TRAVEL)
@@ -346,11 +407,11 @@ def gear():
             c.rod('Trailing link '+tag,knee,wc,.087,d.M['trim'],'gear',fold)
         c.rod('Drag brace '+tag,pv+Vector((.31,0,0)),pv.lerp(wc,.47),.054,d.M['steel'],'gear',fold)
         wheel='wheel_'+tag
-        track=.255 if main else .167
-        d.joint(wheel,wc,(0,1,0),rad(180),'wheels','gear',parent=lower)
+        track=(.215 if compact else .255) if main else .167
+        d.joint(wheel,wc,(0,1,0),rad(360 if compact else 180),'wheels','gear',parent=lower)
         c.rod('Axle '+tag,wc-Vector((0,track,0)),wc+Vector((0,track,0)),.073,d.M['steel'],'gear',lower)
         for sign in (-1,1):
-            d.wheel(tag,wc+Vector((0,sign*track,0)),wheel,wc.z,.29 if main else .195)
+            d.wheel(tag,wc+Vector((0,sign*track,0)),wheel,wc.z,(.25 if compact else .29) if main else .195)
     for side,tag in [(1,'L'),(-1,'R')]:
         for label,start,end in [('fwd',NOSE[0],3.85),('leg',3.85,NOSE[1])]:
             door='nose_door_'+label+'_'+tag
@@ -358,13 +419,21 @@ def gear():
                              partial(panels.lower_shell,HULL),-side*87,hinge_outside=True)
             if label=='fwd':
                 d.RIG[door]['motion']=[(0,0),(.14,1),(.83,1),(1,0)]
-        inner='main_door_inner_'+tag
-        # Keep the long inner panel clear of the ramp during its brief open phase.
-        d.joint(inner,(X(MAIN[1]-.012),0,1.99),(0,1,0),rad(93),'gear','gear')
-        panels.bay_panel(inner,MAIN[0]+.012,MAIN[1]-.012,.012,1.67,side,underside,joint=inner)
-        d.RIG[inner]['motion']=[(0,0),(.14,1),(.83,1),(1,0)]
-        panels.bay_panel('main_door_leg_'+tag,MAIN[0]+.012,MAIN[1]-.012,1.68,MAIN[2]-.012,side,
-                         underside,90,hinge_aft=True)
+        start,end=MAIN[0]+.012,MAIN[1]-.012
+        if compact:
+            def lip(s,y):
+                return 1.405+.19*max(0,y-1.01)
+            exposed_well(tag,side,15.53,start,end,.525,.485,split,lip,2.11)
+            def cover(s,y):
+                return lip(s,split)+.44*(y-split)
+        else:
+            inner='main_door_inner_'+tag
+            d.joint(inner,(X(end),0,1.99),(0,1,0),rad(93),'gear','gear',
+                    motion=[(0,0),(.14,1),(.83,1),(1,0)])
+            panels.bay_panel(inner,start,end,.012,split,side,underside,joint=inner)
+            cover=underside
+        strut_panel(tag,side,start,end,split+.016,MAIN[2]-.012,cover,71 if compact else 80,
+                    front=.037,rear=.58)
 
 
 def ground_demo():

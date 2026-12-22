@@ -6,7 +6,11 @@
     "ja": "70～80席市場で広く使われるE-Jetのリージョナル型です。"
   },
   "sources": [
-    "https://www.embraercommercialaviation.com/commercial-jets/e175/"
+    "https://www.embraercommercialaviation.com/commercial-jets/e175/",
+    "https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=pdf&FileName=DCA20IA014+Attachment+2+-+Embraer+175+Airport+Planning+Manual-Rel.pdf&ID=13691419",
+    "https://www.embraer.com/media/o3sjzbwl/e175_spec.pdf",
+    "https://www.geaviation.com/sites/default/files/datasheet-CF34-8E.pdf",
+    "https://www.planetrackapp.com/blog/how-to-tell-embraer-e-jets-apart"
   ],
   "specifications": {
     "機組員與載客": [
@@ -21,8 +25,16 @@
     ],
     "尺寸": [
       [
+        "機長",
+        "31.68 m"
+      ],
+      [
         "翼展",
-        "26.0 m"
+        "28.65 m"
+      ],
+      [
+        "機高",
+        "9.86 m"
       ]
     ],
     "性能": [
@@ -79,7 +91,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "caption": {
+            "zh": "E175 · 機身 · 實拍裁切 © AerospaceloverVC-25A",
+            "en": "E175 · Fuselage · Photo crop © AerospaceloverVC-25A",
+            "ja": "E175 · 胴体 · 実機写真の切り出し © AerospaceloverVC-25A"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:AlaskaAirlinesEmbraer175.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "src": "assets/reference/e175/fuselage.jpg?v=2f20d404a51d"
+        }
+      ]
     },
     "cockpit": {
       "name": {
@@ -100,7 +124,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "caption": {
+            "zh": "E175 · 駕駛艙 · 實拍 © Oleg Belyakov",
+            "en": "E175 · Cockpit · Photograph © Oleg Belyakov",
+            "ja": "E175 · コックピット · 実機写真 © Oleg Belyakov"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cockpit_of_LOT_Embraer_ERJ-175LR_(SP-LIN).jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "src": "assets/reference/e175/cockpit.jpg?v=feef21bec53b"
+        }
+      ]
     },
     "wing": {
       "name": {
@@ -121,7 +157,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "caption": {
+            "zh": "E175 · 主翼 · 實拍裁切 © AerospaceloverVC-25A",
+            "en": "E175 · Wing · Photo crop © AerospaceloverVC-25A",
+            "ja": "E175 · 主翼 · 実機写真の切り出し © AerospaceloverVC-25A"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:AlaskaAirlinesEmbraer175.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "src": "assets/reference/e175/wing.jpg?v=58d84301eb10"
+        }
+      ]
     },
     "engine": {
       "name": {
@@ -142,7 +190,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "caption": {
+            "zh": "E175 · 引擎 · 實拍裁切 © AerospaceloverVC-25A",
+            "en": "E175 · Engine · Photo crop © AerospaceloverVC-25A",
+            "ja": "E175 · エンジン · 実機写真の切り出し © AerospaceloverVC-25A"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:AlaskaAirlinesEmbraer175.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "src": "assets/reference/e175/engine.jpg?v=91ef486de0b9"
+        }
+      ]
     },
     "vstab": {
       "name": {
@@ -163,7 +223,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "caption": {
+            "zh": "E175 · 垂直尾翼 · 實拍裁切 © AerospaceloverVC-25A",
+            "en": "E175 · Vertical stabilizer · Photo crop © AerospaceloverVC-25A",
+            "ja": "E175 · 垂直尾翼 · 実機写真の切り出し © AerospaceloverVC-25A"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:AlaskaAirlinesEmbraer175.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "src": "assets/reference/e175/vstab.jpg?v=697be5523c45"
+        }
+      ]
     },
     "hstab": {
       "name": {
@@ -184,7 +256,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "caption": {
+            "zh": "E175 · 水平尾翼 · 實拍裁切 © AerospaceloverVC-25A",
+            "en": "E175 · Horizontal stabilizer · Photo crop © AerospaceloverVC-25A",
+            "ja": "E175 · 水平尾翼 · 実機写真の切り出し © AerospaceloverVC-25A"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:AlaskaAirlinesEmbraer175.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "src": "assets/reference/e175/hstab.jpg?v=72346a0c961e"
+        }
+      ]
     },
     "gear": {
       "name": {
@@ -195,17 +279,29 @@
       "en": "LANDING GEAR",
       "summary": {
         "zh": "E175 前腳雙輪、左右主腳各雙輪，共六輪；主腳位於翼根附近，可觀察輪距以及翼下引擎的離地間隙。",
-        "en": "The E175 uses twin nose wheels and twin wheels on each main leg, six total. The mains sit near the wing roots;  their track and underwing engine clearance.",
+        "en": "The E175 has twin wheels on the nose leg and each main leg, six wheels in all. The main gear sits near the wing roots.",
         "ja": "E175は前脚2輪、左右主脚各2輪の計6輪。主脚は翼根付近にあり、実機では輪距と翼下エンジンの地上間隔を確認できます。"
       },
       "specs": [],
       "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
+        "zh": "從機腹觀察收輪後的 E175，仍能看到左右主輪的外側輪面。放輪時，支柱外側的小整流罩會隨機構展開。可切換到 E190-E2 比較兩代輪艙的差異。",
+        "en": "Look underneath a gear-up E175. The outer faces of both main wheel sets remain visible. With the gear down, a small fairing sits beside each leg. Compare the E190-E2 to see the change in wheel well design.",
+        "ja": "E175を下から見ると、格納後も左右の主車輪の外側が見えます。脚を下ろすと支柱の外側に小さなフェアリングが見えます。E190-E2と比較してみましょう。"
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "caption": {
+            "zh": "E175 · 起落架 · 實拍裁切 © AerospaceloverVC-25A",
+            "en": "E175 · Landing gear · Photo crop © AerospaceloverVC-25A",
+            "ja": "E175 · 着陸装置 · 実機写真の切り出し © AerospaceloverVC-25A"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:AlaskaAirlinesEmbraer175.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "src": "assets/reference/e175/gear.jpg?v=d09e2bc576ad"
+        }
+      ]
     },
     "overview": {
       "summary": {
@@ -225,7 +321,19 @@
         "ja": "全体外観"
       },
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "caption": {
+            "zh": "E175 · 全機 · 實拍 © AerospaceloverVC-25A",
+            "en": "E175 · Exterior · Photograph © AerospaceloverVC-25A",
+            "ja": "E175 · 全景 · 実機写真 © AerospaceloverVC-25A"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:AlaskaAirlinesEmbraer175.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "src": "assets/reference/e175/overview.jpg?v=64779bc95639"
+        }
+      ]
     },
     "windshield": {
       "summary": {
@@ -245,7 +353,19 @@
         "ja": "コックピット窓"
       },
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "caption": {
+            "zh": "E175 · 駕駛艙外窗 · 實拍裁切 © AerospaceloverVC-25A",
+            "en": "E175 · Cockpit windows · Photo crop © AerospaceloverVC-25A",
+            "ja": "E175 · コックピット窓 · 実機写真の切り出し © AerospaceloverVC-25A"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:AlaskaAirlinesEmbraer175.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "src": "assets/reference/e175/windshield.jpg?v=6b008df17295"
+        }
+      ]
     },
     "wingtip": {
       "summary": {
@@ -254,9 +374,9 @@
         "ja": "E175の翼端は滑らかにつながって上向きに曲がり、正面で傾きと後退が分かる、単なる垂直板ではない形です。"
       },
       "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
+        "zh": "早期 E175 的翼展為 26.00 公尺。這架模型採用向外延伸的改良翼尖，翼展增加到 28.65 公尺。從機頭方向看，左右翼尖向外傾斜的角度特別明顯。",
+        "en": "Earlier E175s span 26.00 m. This model has the enhanced, outward-canted tips with a 28.65 m span. Their outward tilt is especially visible head-on.",
+        "ja": "初期型の翼幅は26.00 mです。このモデルは外側に傾けた改良型翼端を備え、翼幅は28.65 mです。正面から見ると傾きがよく分かります。"
       },
       "bullets": [],
       "name": {
@@ -265,7 +385,19 @@
         "ja": "翼端装置"
       },
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "caption": {
+            "zh": "E175 · 翼尖小翼 · 實拍裁切 © AerospaceloverVC-25A",
+            "en": "E175 · Wingtip device · Photo crop © AerospaceloverVC-25A",
+            "ja": "E175 · 翼端装置 · 実機写真の切り出し © AerospaceloverVC-25A"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:AlaskaAirlinesEmbraer175.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "src": "assets/reference/e175/wingtip.jpg?v=fd24133805af"
+        }
+      ]
     }
   }
 }

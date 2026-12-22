@@ -6,6 +6,7 @@ from mathutils.bvhtree import BVHTree
 
 scene=bpy.context.scene
 max_series="krueger_L_0" in scene.objects
+e175="e175" in bpy.data.filepath
 meshes=[o for o in scene.objects if o.type=='MESH']
 def named(prefix):
     return [o for o in meshes if o.name.startswith(prefix)]
@@ -31,7 +32,7 @@ for pane in ('Front windshield','Sliding side window'):
             assert max(p.x for p in points)-min(p.x for p in points)>(.64 if max_series else 1.2)
 
 gear=named(('nose tyre','R tyre','L tyre','nose hub','L hub','R hub','Upper oleo','Piston','Axle','Drag brace','Trailing link'))
-doors=named(('main_door','nose_door'))
+doors=named(('main_door','nose_door','Cheek '))
 hull=named(('Pressure shell','Wing body','Wing torsion','Root trailing','Wheel bay shoulder'))
 flaps=named('flap_')
 tracks=named(('Moving flap track','Fixed flap track'))
@@ -39,7 +40,7 @@ pairs=[(g,o) for g in gear for o in doors+hull]
 pairs += [(a,b) for a in flaps for b in tracks+named(('Rear spar','Wing torsion','aileron_','spoiler_','Engine pylon'))]
 pairs += [(a,b) for a in flaps for b in doors+gear+named('Wheel bay shoulder')]
 pairs += [(a,b) for a in named('Fixed flap track') for b in named('Moving flap track')]
-pairs += [(a,b) for a in named('Swept fan') for b in named(('Fan duct','PW1900G inlet','Fan casing'))]
+pairs += [(a,b) for a in named('Swept fan') for b in named(('Fan duct','PW1900G inlet','CF34 inlet','Fan casing'))]
 leaves=named(('Door skin','Handle '))
 pairs += [(a,b) for a in leaves for b in named(('Pressure shell','Inner liner','Exit seal','Passenger window','Engine pylon'))]
 pairs += [(a,b) for a in named('slat_') for b in named(('Wing torsion','Root nose','Pylon leading edge','Engine pylon','Swept raked tip'))]
@@ -51,12 +52,12 @@ pairs += [(a,b) for a in named('spoiler_') for b in named(('Wing torsion','flap_
 pairs += [(a,b) for a in named('Fan cowl ') for b in named(('Stationary cowl ring','Nacelle spine','Fan casing','PW1900G inlet','Engine pylon','Translating sleeve','Wing torsion','slat_'))]
 pairs += [(a,b) for a in named('Fan cowl ') for b in named('Fan cowl ') if a.name<b.name]
 pairs += [(a,b) for a in named('Translating sleeve') for b in named(('Engine pylon','Reverser cascade','Core and exhaust','Fan casing'))]
+if e175 or max_series:
+    pairs += [(a,b) for a in gear+doors for b in named('Wheel rim')]
+    pairs += [(a,b) for a in named('Wheel rim outer') for b in flaps+tracks]
 if max_series:
     assert len(named('krueger_'))==4 and len(flaps)==8
     assert len(named('Moving flap track'))==8
-    pairs += [(a,b) for a in gear for b in named('Wheel rim')]
-    pairs += [(a,b) for a in named('Wheel rim outer') for b in flaps+tracks]
-    pairs += [(a,b) for a in named('Wheel rim outer') for b in doors+named('Wheel rim keel')]
     pairs += [(a,b) for a in named('krueger_') for b in named(('Root nose','Fan cowl ','Engine pylon','Wing torsion'))]
     pairs += [(a,b) for a in named('slat_')+named('aileron_') for b in named(('Upper winglet','Lower foil'))]
     pairs += [(a,b) for a in named('Swept fan') for b in named('LEAP-1B inlet')]
@@ -81,7 +82,7 @@ for rod in named('Slat guide '):
     slat,=named(f'slat_{side}_{idx}')
     box,=named('Wing torsion box '+side)
     guides.append((rod,slat,box))
-if max_series or 'e190e2' in bpy.data.filepath:
+if max_series or 'e190e2' in bpy.data.filepath or e175:
     assert len(guides)==16
 for i in range(101):
     trees=scan(1+i*.6)
@@ -97,15 +98,39 @@ for i in range(101):
 for wheel in named(('nose tyre','R tyre','L tyre')):
     for v in wheel.data.vertices:
         pos=wheel.matrix_world@v.co
-        if max_series and not wheel.name.startswith('nose'):
-            # 737 main tyres form part of the underside when stowed.
-            assert 1.19<pos.z<2.15 and abs(pos.y)<1.60,(wheel.name,pos)
+        if (max_series or e175) and not wheel.name.startswith('nose'):
+            # E175 and 737 main tyres form part of the underside when stowed.
+            assert 1.19<pos.z<2.15 and abs(pos.y)<(1 if e175 else 1.60),(wheel.name,pos)
             continue
         for direction in ((0,0,-1),(0,0,1),(0,1,0),(0,-1,0),(1,0,0),(-1,0,0)):
             if not any(trees[o].ray_cast(pos,Vector(direction))[0] is not None for o in hull+doors):
                 fail.setdefault(('Visible wheel',wheel.name),[]).append((pos,direction))
 for i in range(1,201):
     scan(61+i*.6)
+if 'shrink_link_L' in scene.objects or 'e175' in bpy.data.filepath:
+    scene.frame_set(1)
+    def axle(tag):
+        ob=scene.objects['Axle '+tag]
+        return sum((ob.matrix_world@v.co for v in ob.data.vertices),Vector())/len(ob.data.vertices)
+    wheelbase,track=(18.34,5.72) if max_series else (11.40,5.20)
+    assert abs(axle('nose').x-axle('L').x-wheelbase)<.001
+    assert abs(axle('L').y-axle('R').y-track)<.001
+    for tag in ('nose','L','R'):
+        assert abs(min((ob.matrix_world@v.co).z for ob in named(tag+' tyre') for v in ob.data.vertices))<.003
+        assert abs(scene.objects['wheel_'+tag].rotation_axis_angle[0])<.001
+    scene.frame_set(61)
+    assert abs(scene.objects['wheel_L'].rotation_axis_angle[0]-math.tau)<.001
+if 'shrink_link_L' in scene.objects:
+    for side in ('L','R'):
+        axle=scene.objects['Axle '+side]
+        def centre(frame):
+            scene.frame_set(frame)
+            return sum((axle.matrix_world@v.co for v in axle.data.vertices),Vector())/len(axle.data.vertices)
+        rest=centre(1)
+        extension=rest.z-centre(6).z
+        assert abs(extension-.229)<.004 and (centre(10)-rest).length<.001,extension
+        assert (centre(116)-centre(6)).length<.001
+        print('MAX 10 semi-lever extension (m)',side,round(extension,4))
 if max_series:
     # Physical opening, independent of the slider: the door must clear the
     # loading path, with its upper edge anchored and the lower edge inboard.
@@ -143,7 +168,7 @@ def sweeps(group,first,last):
     return samples
 
 for group_a,group_b,travel_b in [
-    (flaps,doors+gear+named('spoiler_'),(1,61)),
+    (flaps,doors+gear+named(('spoiler_','Wheel rim outer')),(1,61)),
     (named('slat_')+named('krueger_')+named('Translating sleeve'),named('Fan cowl '),(121,142))
 ]:
     target=sweeps(group_b,*travel_b)

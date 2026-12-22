@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-22",
   "fleetCount": 210,
-  "modelCount": 61,
-  "missingCount": 149,
+  "modelCount": 63,
+  "missingCount": 147,
   "missing": [
     {
       "id": "c909",
@@ -45,11 +45,6 @@
       "manufacturer": "Airbus"
     },
     {
-      "id": "b3xm",
-      "name": "Boeing 737 MAX 10",
-      "manufacturer": "Boeing"
-    },
-    {
       "id": "b779",
       "name": "Boeing 777-9",
       "manufacturer": "Boeing"
@@ -68,11 +63,6 @@
       "id": "b77f",
       "name": "Boeing 777 Freighter",
       "manufacturer": "Boeing"
-    },
-    {
-      "id": "e175",
-      "name": "Embraer E175",
-      "manufacturer": "Embraer"
     },
     {
       "id": "dhc6-400",

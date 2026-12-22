@@ -1276,17 +1276,16 @@
         "ja": "ナローボディ"
       },
       "firstFlight": "2021",
-      "span": "35.9 m",
+      "span": "35.92 m",
       "seats": "188–204",
       "tagline": {
         "zh": "737 MAX 家族最長、容量最大的型號，採改良式主起落架。",
         "en": "The longest and highest-capacity 737 MAX, with revised main landing gear geometry.",
         "ja": "737 MAXで最長・最大容量の型で、改良型主脚を採用します。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_b3xm.png",
       "icao": "B3XM",
-      "iata": "7MJ",
-      "has3d": false
+      "iata": "7MJ"
     },
     {
       "id": "b779",
@@ -1386,17 +1385,16 @@
         "ja": "リージョナル旅客機"
       },
       "firstFlight": "2003",
-      "span": "26.0 m",
+      "span": "28.65 m",
       "seats": "76–88",
       "tagline": {
         "zh": "E-Jet 家族廣泛使用的支線型，主打 70 至 80 席級市場。",
         "en": "A widely used E-Jet regional model serving the 70- to 80-seat market.",
         "ja": "70～80席市場で広く使われるE-Jetのリージョナル型です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_e175.png",
       "icao": "E75L",
-      "iata": "E75",
-      "has3d": false
+      "iata": "E75"
     },
     {
       "id": "e190e2",

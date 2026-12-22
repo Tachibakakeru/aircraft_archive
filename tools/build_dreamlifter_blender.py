@@ -147,6 +147,57 @@ class Surface:
             verts += [self.point(u, f, 1) for f in fr] + [self.point(u, f, -1) for f in reversed(fr)]
         return mesh(name, verts, grid_faces(len(us), 2*nf), mat, part, joint_name)
 
+    def spoiler_box(self, name, us, f0, f1, mat, spans, hinge, lip):
+        '''Model the upper recess only. Keep the underside and wheel-well roof intact.'''
+        self.spoiler_spans = spans
+        stations = sorted(set(us + [p for a,b in spans for p in (a-.012,a,b,b+.012)]))
+        steps = [f0+(hinge-f0)*i/8 for i in range(9)]
+        steps += [hinge+.006, (hinge+lip)/2, lip-.005, lip, f1]
+        verts = []
+        for y in stations:
+            inside = any(a<=y<=b for a,b in spans)
+            for f in steps:
+                depth = self.well_depth(y,f) if inside and hinge < f < lip else 0
+                verts.append(self.point(y,f,1,-depth))
+            verts.extend(self.point(y,f,-1) for f in reversed(steps))
+        ob = mesh(name,verts,grid_faces(len(stations),2*len(steps)),mat,'wing')
+        # Avoid smoothing the recessed walls into the wing leading edge.
+        for face in ob.data.polygons:
+            if abs(face.normal.z) < .45:
+                face.use_smooth=False
+        return ob
+
+    def well_depth(self,y,f):
+        return min(.29, .90 * (self.point(y,f,1)-self.point(y,f)).length)
+
+    def spoiler(self, key, u0, u1, f0, f1, degrees, label=None):
+        '''Upper cover, two hinge fittings, actuator and ribs in a shallow trailing-edge bay.'''
+        a,b = self.point(u0,f0,1), self.point(u1,f0,1)
+        mid = (u0+u1)/2
+        joint(key,a,b-a,rad(degrees),'spoilers','wing',probe=self.point(mid,f1,1),want=UP)
+        if 'bay' not in M:
+            M['bay']=c.material('Recess shadow',(.095,.128,.153),.12)
+            M['actuator']=c.material('Hydraulic barrel',(.34,.40,.30),.44)
+        # A thin ribbed cover tracks the upper contour across the chord.
+        fs=[f0+(f1-f0)*i/4 for i in range(5)]
+        verts=[self.point(y,f,1,lift) for y in (u0,u1)
+               for lift,section in ((.016,fs),(.002,list(reversed(fs)))) for f in section]
+        mesh(label or key,verts,grid_faces(2,10),'control','wing',key,False)
+        def p(s,t,depth):
+            y=u0+s*(u1-u0)
+            f=f0+t*(f1-f0)
+            return self.point(y,f,1,-min(.077,self.well_depth(y,f)*.76)*depth)
+        floor=[p(s,t,1) for s in (.014,.5,.986) for t in (.07,.47,.94)]
+        mesh('Spoiler tray '+key,floor,grid_faces(3,3,False,False),'bay','wing',smooth=False)
+        r=min(.023,self.well_depth(mid,f1)*.20)
+        for s in (.15,.85):
+            rod('Tray rib',p(s,.09,.78),p(s,.93,.78),r*.61,M['steel'],'wing',sides=8)
+            rod('Hinge pin',p(s-.06,.106,.52),p(s+.06,.106,.52),r,M['steel'],'wing',sides=10)
+            rod('Cover stiffener',p(s,.09,.06),p(s,.87,.06),r*.52,M['steel'],'wing',key,sides=8)
+        rod('Hydraulic barrel',p(.5,.4,.57),p(.5,.86,.57),r,M['actuator'],'wing',sides=12)
+        rod('Piston rod',p(.5,.125,.57),p(.5,.43,.57),r*.52,M['steel'],'wing',sides=10)
+        rod('Bellcrank pin',p(.455,.128,.51),p(.545,.128,.51),r,M['steel'],'wing',sides=10)
+
     def skin_panel(self, name, u0, u1, f0, f1, where, mat, part, joint_name, thick=.035):
         """Thin plate lying on the upper (+1) or lower (−1) skin: spoilers, Krueger flaps."""
         verts = [self.point(u, f, where, lift) for lift in (where*.012, where*(.012+thick))
@@ -207,7 +258,8 @@ def build_wing(side):
     w = Surface(wing_le, wing_te, wing_z, wing_tc, (0, 1, 0), UP, side)
     tag = 'L' if side > 0 else 'R'
     BOX = .68
-    w.solid(f'Wing box {tag}', [0, 3.25, KINK, 20.8, TIP_START], 0, BOX, 'white', 'wing')
+    w.spoiler_box(f'Wing box {tag}', [0, 3.25, KINK, 20.8, TIP_START], 0, BOX, 'white',
+                  [(4.6,7.6),(7.7,10.7),(13.5,15.4),(15.5,17.4),(17.5,19.4),(19.5,21.4)],.56,BOX-.005)
     w.solid(f'Wingtip {tag}', [TIP_START, 31.6, HALF_SPAN], 0, 1, 'white', 'wingtip')
     # Triple-slotted Fowler flaps, inboard high-speed and outboard low-speed ailerons.
     flap = lambda n, a, b: (f'flap_{tag}_{n}', a, b, 0, 'flaps', DOWN, None)
@@ -226,12 +278,8 @@ def build_wing(side):
                      'white', 'wing', fore, sides=16)
         ob['slide'], ob['slideEnd'] = tuple(BY_NAME[fore]['slide']), 1.0
     # Six spoiler panels per wing ahead of the flaps (two inboard, four outboard).
-    spans = [(4.6, 7.6), (7.7, 10.7), (13.5, 15.4), (15.5, 17.4), (17.5, 19.4), (19.5, 21.4)]
-    for n, (a, b) in enumerate(spans):
-        name = f'spoiler_{tag}_{n}'
-        p0, p1 = w.point(a, .56, 1), w.point(b, .56, 1)
-        joint(name, p0, p1-p0, rad(45), 'spoilers', 'wing', probe=w.point((a+b)/2, BOX, 1), want=UP)
-        w.skin_panel(name, a, b, .56, BOX-.005, 1, 'control', 'wing', name)
+    for n,(a,b) in enumerate(w.spoiler_spans):
+        w.spoiler(f'spoiler_{tag}_{n}',a,b,.56,BOX-.005,45)
     # Leading edge: 3 inboard Krueger flaps + 11 outboard variable-camber Krueger flaps per wing.
     kr = [(4.4, 6.5), (6.6, 8.7), (8.8, 10.6)] + \
          [(12.8+i*1.42, 12.8+i*1.42+1.36) for i in range(5)] + \
@@ -485,7 +533,7 @@ CONTROLS = [
     ('swingtail', tr('擺尾式貨艙門', 'Swing-tail cargo door', 'スイングテール貨物扉'), 0)]
 
 
-def export_model(model_id, blend_name, source, control_specs, anchor_points, configure_demo=None):
+def export_model(model_id, blend_name, source, control_specs, anchor_points, configure_demo=None, *, takeoff=None):
     bpy.context.view_layer.update()
     world = c.world
     parts = {p: [] for p in ('cockpit', 'windshield', 'fuselage', 'engine', 'wingtip', 'wing', 'vstab', 'hstab', 'gear')}
@@ -521,6 +569,8 @@ def export_model(model_id, blend_name, source, control_specs, anchor_points, con
                          source=source,
                          units='normalized: length 12; source metres', prototype=True),
                texture=None, parts=parts, anchors=anchors, surfaces=surfaces, controls=controls)
+    if takeoff:
+        out['meta'].update(takeoff)
     (ROOT/f'models/{model_id}.json').write_text(json.dumps(out, separators=(',', ':')), encoding='utf-8')
     # Editable .blend uses the same piecewise linear travel as the viewer.
     bpy.context.preferences.edit.keyframe_new_interpolation_type = 'LINEAR'

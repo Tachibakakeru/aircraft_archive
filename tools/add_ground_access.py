@@ -20,7 +20,7 @@ from mathutils.bvhtree import BVHTree
 
 ROOT = Path(__file__).resolve().parents[1]
 LENGTH = dict(a321=44.51, a321n=44.51, a320n=37.57, a319n=33.84, a321xlr=44.51, a359=66.8, concorde=61.66,
-              dreamlifter=71.68, atr72=27.166, an225=84., c5m=75.3)
+              dreamlifter=71.68, atr72=27.166, atr72f=27.166, an225=84., c5m=75.3)
 LABELS = {
     "reverse": ("反推裝置", "Thrust reversers", "逆推力装置"),
     "trim": ("水平尾翼配平", "Stabilizer trim", "水平安定板トリム"),
