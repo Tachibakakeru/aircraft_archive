@@ -55,6 +55,14 @@ if REG:
 tail_length=9.1 if REG else 12.8 if SMALL else 16.6 if DREAM else 17.21
 last=30.91 if REG else 67.48 if DREAM else 75.21 if X9 else 62.94 if TWIN else 54.03
 HULL=[(s*nose_length,r*W/2,Z+dz*H/2,h*H/2) for s,r,dz,h in nose_data]
+if TWIN:
+    # Side profiles, 777F ACAP 2.2.3 and preliminary 777-9 ACAP 2.2.1.
+    # Nose tip, half-breadth, waterline, half-height (m). Preserve the
+    # break in slope where the radome shoulder meets the front panes.
+    HULL=[(0,.025,4.84,.035),(.07,.33,4.85,.285),(.27,.64,4.87,.515),(.60,.88,4.90,.76),
+          (1.08,1.17,4.95,1.02),(1.80,1.53,5.075,1.46),(2.21,1.70,5.15,1.71),
+          (3.00,2.01,5.24,2.00),(4.26,2.45,5.33,2.38),(6.15,2.82,5.41,2.76),
+          (8.57,3.04,5.44,3.01),(10.7,3.10,5.44,3.10)]
 HULL += [(last-tail_length*(1-s),r*W/2,Z+dz*H/2,h*H/2) for s,r,dz,h in
          [(0,1,0,1),(.25,.931,.068,.922),(.55,.65,.247,.663),(.8,.34,.421,.339),(.961,.128,.48,.136),(1,.065,.486,.081)]]
 if REG:
@@ -101,6 +109,58 @@ BELLY=[(s,r,z+(1-min(1,h/(.27*H)))*.09,h*(.16 if i in (0,5) else .74 if i in (1,
 if REG:
     BELLY=[(s if s<MID+2 else MID+2+(s-MID-2)*.51,r*(.73 if s>MID+2 else 1),z,h) for s,r,z,h in BELLY]
 
+def triple_seven_glass(side):
+    # Stations and elevations estimated from Boeing drawings and frontal
+    # and side photos. Independent frames, not a continuous dark surround.
+    # Each pair is the foot and head of a post, (station, elevation).
+    posts=[((1.78,6.05),(2.23,6.66)),((2.43,5.83),(2.61,6.64)),
+           ((3.045,5.89),(3.04,6.56))]
+    def point(j,u,v,lift):
+        def at(k):
+            lo,hi=posts[k]
+            return tuple(a+v*(b-a) for a,b in zip(lo,hi))
+        s,z=at(j)
+        if not j:
+            # Solve the intersection of each row with the crown, preserving
+            # the thin centre mullion and the slight V in the sill.
+            _,cz,h=c.profile(HULL,s)
+            ang=90-u*math.degrees(math.acos((z-cz)/h))
+            z-=(1-u)*(.085-.038*v)
+            lo,hi=.55,s
+            for _ in range(18):
+                s=(lo+hi)/2
+                _,cz,h=c.profile(HULL,s)
+                if cz+h*math.sin(rad(ang))<z:lo=s
+                else:hi=s
+        else:
+            x,y=at(j-1)
+            s,z=x+u*(s-x),y+u*(z-y)
+            _,cz,h=c.profile(HULL,s)
+            ang=math.degrees(math.asin((z-cz)/h))
+        return jets.shell(s,ang,side,lift)
+
+    for j,name in enumerate(('Front windshield','Sliding side window','Aft quarter window')):
+        part='windshield' if not j else 'cockpit'
+        surround='white' if X9 else 'steel'
+        for suffix,mat,pad,lift in [(' frame',surround,.012,.008),(' seal','mask',.054,.014),('','glass',.073,.021)]:
+            points=[]
+            for row in range(17):
+                v=row/16
+                r=max(0,.16-min(v,1-v))**2
+                # Window No. 3 has a visibly softer aft corner.
+                a=pad*(.82 if j==0 else 1.16)+r*.9
+                b=1-pad*(.90 if j==0 else 1.16)-r*(3.35 if j==2 else 1.1)
+                for col in range(25):
+                    points.append(point(j,a+(b-a)*col/24,pad+v*(1-2*pad),lift))
+            d.mesh(('Surround '+name if mat==surround else name)+suffix,points,
+                   d.grid_faces(17,25,False,False),mat,part)
+    for name,start,end,radius,lift in [('Wiper blade',(.10,.13),(.91,.115),.014,.040),
+                                      ('Wiper arm',(.025,-.04),(.49,.12),.010,.060)]:
+        line=[point(0,start[0]+(end[0]-start[0])*i/14,start[1]+(end[1]-start[1])*i/14,lift) for i in range(15)]
+        for a,b in zip(line,line[1:]):
+            c.rod(name,a,b,radius,d.M['mask'],'windshield',sides=8)
+
+
 def body():
     hull=jets.loft('Pressure shell',HULL,'white')
     belly=jets.loft('Wing body fairing',BELLY,'white')
@@ -111,13 +171,21 @@ def body():
         s=NOSE[0]+.005
         verts=[(X(s),y,z) for y in (-.315,.315) for z in (1.904,2.515)]
         d.mesh('Wheel bay shoulder nose',verts,[(0,1,3,2)],'trim','gear')
+    if TWIN:
+        # Front jamb behind the forward doors. Match their curved sill, even
+        # on a horizontal line of sight through the narrow door-to-skin seam.
+        s=NOSE[0]+.006
+        ys=[NOSE[2]*(j/24-1) for j in range(49)]
+        wall=[(X(s),y,z) for y in ys for z in (panels.lower_shell(HULL,s,abs(y))+.002,4.70)]
+        d.mesh('Wheel bay shoulder nose',wall,d.grid_faces(len(ys),2,False,False),'trim','gear')
     layout=((3.13,.626,[(1.60,2.03),(2.46,2.74),(3.15,3.02)]) if REG else
             (5.72,.91,[(2.57,3.54),(4.78,4.78)]) if DREAM else
             (5.07,.79,[(2.18,2.83),(3.17,3.58),(4.15,4.02)]) if SMALL else
-            (5.91,.893,[(2.72,3.52),(3.93,4.41),(5.03,4.88)]))
+            None)
     width=.815 if REG else .93 if SMALL else 1.1
     for side,tag in SIDES:
-        air.windows(side,layout)
+        if TWIN:triple_seven_glass(side)
+        else:air.windows(side,layout)
         for j,s in enumerate(DOORS):
             if REG and j==1 and side==1:continue
             jets.opening_door(hull,f'door{j}_{tag}',s,width,2.49 if REG else Z-.36,1.76 if REG else 1.995,side)
@@ -293,6 +361,8 @@ def build():
                   fuselage=(L*.26,0,Z+H*.5),wing=(le(TIP*.55)+1.7,TIP*.55,h(TIP*.55)+.29),
                   wingtip=(le(tip)+1,tip+.3,h(tip)+.15),hstab=(L*.92,TIP*.156,8.25 if REG else Z+2),
                   vstab=(L*.89,0,FIN*.82),engine=(s+.71,y,z+.11),gear=(MID,TRACK/2,R))
+    if TWIN:
+        stations.update(cockpit=(2.59,1.58,6.19),windshield=(1.63,.57,6.29))
     anchors={k:(X(s),y,z) for k,(s,y,z) in stations.items()}
     opts=dict(wheelRadius=R*c.SCALE)
     if not REG:opts.update(unloadGear=.065,bogiePitch=kit.tilt,semiLever=DREAM or X9)

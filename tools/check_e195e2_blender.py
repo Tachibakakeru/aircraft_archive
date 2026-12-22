@@ -41,6 +41,29 @@ for pane in (('Front windshield','Sliding side window','Aft quarter window') if 
             assert max(p.z for p in points)-min(p.z for p in points)>(.38 if business else .5 if max_series else .55)
             assert max(p.x for p in points)-min(p.x for p in points)>(.45 if business else .60 if max_series or wide or new else 1.2)
 
+if fleet_id in ('b77f','b779'):
+    # Six discrete surrounds. Check the complete assembly at both cheeks.
+    assert len(named('Surround '))==6
+    for ob in named(('Surround ','Wiper blade','Wiper arm')):
+        assert not skin.overlap(tree(ob)),ob.name
+    for side in (-1,1):
+        panes=[]
+        for prefix in ('Front windshield','Sliding side window','Aft quarter window'):
+            pane,=[o for o in named(prefix) if 'seal' not in o.name and side*o.data.vertices[0].co.y>0]
+            panes.append(tree(pane))
+        assert not any(a.overlap(b) for j,a in enumerate(panes) for b in panes[:j])
+
+if fleet_id in ('e175','e190e2','e195e2'):
+    half=5 if e175 else 4.92
+    for tag in 'LR':
+        verts=[v.co for obj in meshes if obj.name in ('Horizontal stabilizer '+tag,'Stabilizer tip '+tag,'Stabilizer inboard '+tag) for v in obj.data.vertices]
+        def chord(y):
+            xs=[v.x for v in verts if abs(abs(v.y)-y)<1e-4]
+            return max(xs)-min(xs)
+        assert abs(max(abs(v.y) for v in verts)-half)<1e-4
+        root=chord(.34)+.34*(chord(.34)-chord(half))/(half-.34)
+        assert abs(half*(root+chord(half))-23.25)<.002
+
 gear=named(('nose tyre','R tyre','L tyre','nose hub','L hub','R hub','Upper oleo','Piston','Axle','Drag brace','Trailing link'))
 doors=named(('main_door','nose_door','Cheek '))
 hull=named(('Pressure shell','Wing body','Wing torsion','Root trailing','Wheel bay shoulder'))
@@ -57,7 +80,7 @@ pairs += [(a,b) for a in named('slat_') for b in named(('Wing torsion','Root nos
 pairs += [(a,b) for a in doors for b in doors if a.name<b.name]
 pairs += [(a,b) for a in named('aileron_') for b in named(('Wing torsion','flap_','Swept raked tip'))]
 pairs += [(a,b) for a in named('rudder') for b in named(('Vertical fin','Horizontal stabilizer','elevator_'))]
-pairs += [(a,b) for a in named('elevator_') for b in named(('Horizontal stabilizer','Vertical fin'))]
+pairs += [(a,b) for a in named('elevator_') for b in named(('Horizontal stabilizer','Vertical fin','Stabilizer tip ','Stabilizer inboard '))]
 pairs += [(a,b) for a in named('spoiler_') for b in named(('Wing torsion','flap_','aileron_'))]
 pairs += [(a,b) for a in named('Fan cowl ') for b in named(('Stationary cowl ring','Nacelle spine','Fan casing','PW1900G inlet','Engine pylon','Translating sleeve','Wing torsion','slat_'))]
 pairs += [(a,b) for a in named('Fan cowl ') for b in named('Fan cowl ') if a.name<b.name]
@@ -294,6 +317,19 @@ for frame in (1,61):
             joint.rotation_axis_angle=(angle*step/50,*axis)
             bpy.context.view_layer.update()
             scan_pose((frame,joint.name,step),subset,posed)
+if fleet_id in ('e175','e190e2','e195e2'):
+    scene.frame_set(61)
+    # Coupled pitch travel: the elevator axis follows the tilting tailplane.
+    for trim in range(-5,6):
+        for elevator in range(-23,24):
+            for joint,(_, *axis) in signed:
+                if joint.name.startswith(('elevator_', 'trim_')):
+                    deg=elevator if joint.name.startswith('elevator_') else trim
+                    joint.rotation_axis_angle=(math.radians(deg),*axis)
+            bpy.context.view_layer.update()
+            for leaf in named('elevator_'):
+                assert not skin.overlap(tree(leaf)),(leaf.name,trim,elevator)
+    print('517 combined trim and elevator settings clear of the pressure shell')
 for names,steps in fail.items():
     print('HIT',*names,steps[0],steps[-1])
 assert not fail, 'Overlapping parts'

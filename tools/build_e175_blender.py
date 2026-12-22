@@ -108,7 +108,7 @@ def build():
     for side in (-1,1):
         wing(side)
         jets.engine(side,cf34=True)
-    jets.tail()
+    jets.tail(e175=True)
     jets.gear(compact=True)
     d.recalc_normals()
     stations=dict(cockpit=(3.0,1.1,3.86),windshield=(2,.6,3.75),fuselage=(10,0,4.65),

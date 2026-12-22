@@ -13,6 +13,7 @@ from export_blender_glb import export as export_glb
 
 ID = sys.argv[-1] if sys.argv[-1] in ('c5a','c5b','c5c') else 'c5m'
 SCM = ID == 'c5c'
+CLASSIC = ID in ('c5a','c5b')
 c = d.c
 LENGTH, SPAN, HEIGHT = 75.3, 67.89, 19.84
 DROP = 1.45
@@ -58,6 +59,85 @@ def cargo_floor(name, s0, s1, width, z0, z1, hinge=None):
               d.M['steel'],'fuselage',hinge,8)
 
 
+def heritage_shell(name, start, end, lo, hi, joint=None, rings=32):
+    # Split the skin at the actual paint boundary. No duplicated shell through
+    # the door aperture. The sections on the visor and rear petals travel with them.
+    cuts=[lo]+[a for a in (0,2,178,180) if lo<a<hi]+[hi]
+    for a,b in zip(cuts,cuts[1:]):
+        mid=(a+b)/2
+        mat='porcelain' if 2<mid<178 else 'ink' if 0<mid<180 else 'skin'
+        shell(name+' '+mat,start,end,a,b,mat,'fuselage',joint,rings,max(1,round((b-a)/3.75)))
+
+
+def stencil(label,text,size,point,part,material):
+    curve=bpy.data.curves.new(label,'FONT')
+    curve.body=text
+    curve.size=size
+    curve.align_x='CENTER'
+    ob=bpy.data.objects.new('Paint layout',curve)
+    bpy.context.collection.objects.link(ob)
+    bpy.context.view_layer.update()
+    layout=bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    layout.calc_loop_triangles()
+    mesh(label,[point(v.co.x,v.co.y) for v in layout.vertices],
+         [tuple(t.vertices) for t in layout.loop_triangles],material,part,smooth=False)
+    bpy.data.objects.remove(ob,do_unlink=True)
+    bpy.data.meshes.remove(layout)
+    bpy.data.curves.remove(curve)
+
+
+def airlift_details(fin):
+    early=ID=='c5a'
+    # Both examples have the T-tail leading-edge fairing. Keep it below
+    # the moving stabilizer and clear of the upper rudder.
+    c.loft('Fin head fairing',[(X(s),r,z,r*.83) for s,z,r in
+           [(58.50,18.58,.025),(59.27,18.56,.26),(60.61,18.54,.37),(62.12,18.53,.19)]],
+           d.M['porcelain' if early else 'skin'],'vstab',sides=24)
+    for side in (-1,1):
+        def mark(x,y,offset=.034):
+            z=13.62+y
+            f=(60.72+x*side-fin.le(z))/(fin.te(z)-fin.le(z))
+            return fin.point(z,f,side,side*offset)
+        def band(name,lo,hi,x0,x1,mat,lift):
+            pts=[mark(x,y,lift) for y in (lo,hi) for x in [x0+(x1-x0)*j/16 for j in range(17)]]
+            mesh(name,pts,d.grid_faces(2,17,False,False),mat,'vstab')
+        if early:
+            band('MAC tail band',-.15,.59,-2.86,2.86,'ink',.025)
+            stencil('MAC command','MAC',.74,lambda x,y:mark(x,y-.055,.052),'vstab','porcelain')
+        else:
+            band('Travis band',-.09,.55,-2.90,2.90,'insignia',.026)
+            stencil('Travis base','TRAVIS',.57,lambda x,y:mark(x,y+.025,.055),'vstab','porcelain')
+            stencil('AMC command','AMC',.58,lambda x,y:mark(x,y+.82),'vstab','ink')
+        stencil('Serial number','90014' if early else '60024',.65,lambda x,y:mark(x,y-.86),'vstab','ink')
+        def title(x,y):
+            s=16.0+x*side
+            _,b,t=c.profile(STATIONS,s)
+            z=(5.25 if early else 6.75)+y
+            p=skin(s,math.asin(math.copysign(abs((2*z-t-b)/(t-b))**(1/.86),z-(b+t)/2)),.032)
+            p.y*=side
+            return p
+        stencil('USAF titles','U.S. AIR FORCE',.69,title,'fuselage','ink')
+        # Small rescue panel visible on the museum example below the cheatline.
+        if early:
+            pts=[title(side*x,y) for x,y in [(-6.9,.12),(-6.73,.35),(-6.12,.35),(-6.12,-.09),(-6.73,-.09)]]
+            mesh('Rescue marker',pts,[tuple(range(5))],'rescue','fuselage')
+        # Paired troop compartment windows just aft of the wing.
+        for s in (44.8,45.4):
+            for r,mat,lift in ((.23,'edge',.035),(.168,'glass',.053)):
+                rim=[]
+                for j in range(24):
+                    a=math.tau*j/24
+                    p=skin(s+r*math.cos(a),rad(33)+.31*r*math.sin(a),lift)
+                    rim.append((p.x,p.y*side,p.z))
+                mesh('Troop port '+mat,rim,[tuple(range(24))],mat,'fuselage')
+    # Observed dorsal blade on 86-0024. Do not infer a type-wide fit.
+    if not early:
+        z=skin(44.1,math.pi/2).z
+        verts=[(X(44.1+x),sign*.036,z+dz) for sign in (-1,1)
+               for x,dz in [(0,-.06),(.08,.34),(.23,.34),(.37,-.06)]]
+        mesh('Dorsal aerial',verts,d.grid_faces(2,4),'edge','fuselage',smooth=False)
+
+
 def fuselage():
     # The visor joint follows a slanted seam under the fixed flight deck.
     def seam(a):
@@ -66,21 +146,33 @@ def fuselage():
     joint('visor',(X(20.1),0,5.8),(0,1,0),rad(-38),'loading','fuselage',
           motion=[(0,0),(.08,0),(.62,1),(1,1)])
     shell('Radome',0,1.52,-90,270,'radome','fuselage','visor',12,64)
-    shell('Hinged nose visor',1.52,seam,-90,270,'skin','fuselage','visor',22,64)
+    if ID=='c5a':
+        heritage_shell('Hinged nose visor',1.52,seam,-90,270,'visor',22)
+    else:
+        shell('Hinged nose visor',1.52,seam,-90,270,'skin','fuselage','visor',22,64)
     visor_guides()
-    shell('Forward fuselage',seam,12.65,0,360,'skin','fuselage',rings=32,arcs=96)
-    shell('Centre fuselage',17.65,51,0,360,'skin','fuselage',rings=110,arcs=96)
+    if ID=='c5a':
+        heritage_shell('Forward fuselage',seam,12.65,0,360)
+    else:
+        shell('Forward fuselage',seam,12.65,0,360,'skin','fuselage',rings=32,arcs=96)
+    if ID=='c5a':
+        heritage_shell('Centre fuselage',17.65,51,0,360,rings=110)
+    else:
+        shell('Centre fuselage',17.65,51,0,360,'skin','fuselage',rings=110,arcs=96)
     bay_band('nose',12.65,17.65,skin,96,(66,69,72,75,78))
     # Space Cargo Modified: high split line instead of a troop compartment.
     split=28 if SCM else 8
-    shell('Aft crown',51,70.28,split,180-split,'skin','fuselage')
+    shell('Aft crown',51,70.28,split,180-split,'porcelain' if ID=='c5a' else 'skin','fuselage')
     for tag,side,a0,a1 in [('L',1,-90,split),('R',-1,180-split,270)]:
         p = skin(51,rad(a1 if side==1 else a0))
         q = skin(66,rad(a1 if side==1 else a0))
         h = 'aft_petal_'+tag
         joint(h,p,q-p,rad(95),'loading','fuselage',probe=skin(57,rad(-65 if side==1 else 245)),
               want=(0,side,0),motion=[(0,0),(.12,0),(.59,1),(1,1)])
-        shell('Aft clamshell '+tag,51.015,70.28,a0,a1,'skin','fuselage',h)
+        if ID=='c5a':
+            heritage_shell('Aft clamshell '+tag,51.015,70.28,a0,a1,h,36)
+        else:
+            shell('Aft clamshell '+tag,51.015,70.28,a0,a1,'skin','fuselage',h)
     cargo_floor('Main cargo deck',8.8,51.1,2.35,2.9,2.9)
     for s in range(12,51,3):
         for side in (-1,1):
@@ -118,7 +210,7 @@ def fuselage():
             if last is not None:
                 c.rod('Visor seal',last,p,.024,d.M['radome'],'fuselage','visor',6)
             last=p
-        for s in (12,14.1) if SCM else (12,14.1,42,44.2,46.4,48.6,50.8):
+        for s in (12,14.1) if SCM or CLASSIC else (12,14.1,42,44.2,46.4,48.6,50.8):
             verts=[skin(s+ds,rad(a),.018) for ds,a in [(-.18,34),(.18,34),(.18,39),(-.18,39)]]
             mesh('Upper deck port',[(p.x,p.y*side,p.z) for p in verts],[(0,1,2,3)],'glass','cockpit')
 
@@ -258,7 +350,9 @@ def track_guide(tag,u,hinge,split):
 def fin():
     f=d.Surface(lambda z:53.3+.62*(z-8),lambda z:67.75+.12*(z-8),
                 lambda z:0,lambda z:.075,(0,0,1),(0,1,0))
-    f.solid('Swept vertical stabilizer',[8,10,15,19.84],0,.72,'skin','vstab')
+    f.solid('Swept vertical stabilizer',[8,10,15,19.84],0,.72,'porcelain' if ID=='c5a' else 'skin','vstab')
+    if CLASSIC:
+        airlift_details(f)
     for i,(lo,hi) in enumerate([(8,14.3),(14.32,19.84)]):
         f.hinged('rudder_'+str(i),lo,hi,.72,rad(24),'rudder','vstab','control',(0,1,0))
 
@@ -378,7 +472,10 @@ def bay_band(tag,start,end,point,count,cuts):
                     'control' if hinge else 'skin','fuselage',hinge)
 
     left,fold_l,centre,fold_r,right=cuts
-    patch('Bay surround '+tag,0,left)
+    if tag=='nose' and ID=='c5a':
+        heritage_shell('Bay surround nose',start,end,0,left*360/count,rings=10)
+    else:
+        patch('Bay surround '+tag,0,left)
     patch('Bay surround '+tag,right,count)
     mid=(start+end)/2
     timing=[(0,0),(.85,0),(1,1)]
@@ -499,11 +596,18 @@ def build():
     if ID=='c5a':
         d.M['skin']=d.M['blue']=c.material('Light airlift grey',(.61,.655,.677),.1)
         d.M['radome']=c.material('Black nose',(.022,.029,.034),0)
+    if CLASSIC:
+        for key,color in dict(porcelain=(.92,.935,.95),ink=(.015,.022,.035),
+                              insignia=(.043,.159,.34),rescue=(.91,.55,.04)).items():
+            d.M[key]=c.material(key,color,.1)
+        if ID=='c5a':
+            d.M['control']=d.M['porcelain']
     fuselage()
     fin()
     gear(13.8,0,'nose',True)
     for side,tag in [(1,'L'),(-1,'R')]:
-        markings(side)
+        if not CLASSIC:
+            markings(side)
         wing(side)
         sponson(side)
         for u,number in [(10.35,'1'),(20.95,'2')]:
@@ -514,7 +618,7 @@ def build():
     anchors=dict(fuselage=(X(27),0,10),cockpit=(X(8),0,9.2),windshield=(X(6),1.2,8.5),
                  wing=(X(38),15,8.5),wingtip=(X(45),33.1,7.1),engine=(X(28),10.35,6.2),
                  hstab=(X(68),6.2,19.3),vstab=(X(64),0,16),gear=(X(32.19),4.23,.85))
-    lo,hi=d.export_model(ID,ID,'SKY ARCHIVE original '+ID.upper()+' / USAF dimensional reference',CONTROLS,anchors)
+    lo,hi=d.export_model(ID,ID,'SKY ARCHIVE / '+ID.upper()+' / '+{'c5a':'69-0014 / Dover','c5b':'86-0024 / Travis'}.get(ID,'USAF dimensional reference'),CONTROLS,anchors)
     assert abs(hi[0]-lo[0]-LENGTH)<.05 and abs(hi[1]-lo[1]-SPAN)<.02
     assert abs(hi[2]-HEIGHT)<.12 and abs(lo[2])<.01
     path=d.ROOT/f'models/{ID}.json'

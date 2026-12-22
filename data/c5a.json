@@ -326,7 +326,11 @@
           "19.84 m"
         ]
       ],
-      "fact": {},
+      "fact": {
+        "zh": "這架 C-5A 以多佛博物館的 69-0014 為原型。尾號 90014、MAC 黑帶和白灰機身呈現復原塗裝，其他 A 型也曾換裝灰色。",
+        "en": "This C-5A depicts Dover’s restored 69-0014. Look for 90014, the black MAC stripe and the white over gray finish. Other A models also wore gray.",
+        "ja": "この C-5A はドーバーで復元された 69-0014 がモデルです。尾番 90014、黒い MAC 帯、白と灰色の塗装に注目してください。灰色の A 型もありました。"
+      },
       "bullets": [],
       "images": [
         {

@@ -267,7 +267,11 @@
           "19.84 m"
         ]
       ],
-      "fact": {},
+      "fact": {
+        "zh": "這架 C-5B 以 2000 年在蘇黎世拍攝的 86-0024 為原型。垂尾的 60024、AMC 和 TRAVIS 可辨認當時的機號與基地。辨識 A、B 型還要核對機號。",
+        "en": "The model depicts C-5B 86-0024 photographed in Zurich in 2000. The fin carries 60024, AMC and TRAVIS. Check the serial to tell an A from a B.",
+        "ja": "2000 年にチューリヒで撮影された C-5B、86-0024 がモデルです。垂直尾翼に 60024、AMC、TRAVIS とあります。A 型と B 型の判別には機体番号も確認します。"
+      },
       "bullets": [],
       "images": [
         {

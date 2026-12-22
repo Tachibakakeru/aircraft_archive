@@ -254,19 +254,30 @@ def wing(side):
     tip.solid('Swept raked tip '+tag,[15.46,16.155 if E190 else 16.5,TIP-.41,TIP],0,1,'white','wingtip')
 
 
-def tail():
+def tail(*, e175=False):
     fin=d.Surface(lambda z:34.48-SHORTER+.86*(z-4.4),lambda z:39.55-SHORTER+.265*(z-4.4),
                   lambda z:0,lambda z:.093-.005*(z-4.4),UP,(0,1,0))
     fin.solid('Vertical fin',[4.38,5.2,8.8,FIN],0,.715,'blue','vstab')
     fin.hinged('rudder',4.48,FIN,.729,rad(25),'rudder','vstab','control',(0,1,0))
+    # Embraer APM 2259 / 5824 §2.2.9. Gross planform includes the portion
+    # inside the tail cone. Reconstruct the root from the tabulated area.
+    span = 5.0 if e175 else 4.92
+    tip = 1.42 if e175 else 1.46
+    root = 23.25/span - tip
+    leading = 41.60-SHORTER-(5.36 if e175 else 5.25)
+    sweep = (3.32 if e175 else 3.26)/span
+    level = 3.69 if e175 else 3.94
     for s in (-1,1):
-        h=d.Surface(lambda y:34.45-SHORTER+.985*y,lambda y:41.18-SHORTER-.048*y,
-                    lambda y:3.95+.15*y,lambda y:.107-.008*y,(0,1,0),UP,s)
+        h=d.Surface(lambda y:leading+sweep*y,
+                    lambda y:leading+root+(sweep+(tip-root)/span)*y,
+                    lambda y:level+.13*y,lambda y:.107-.008*y,(0,1,0),UP,s)
         tag='L' if s==1 else 'R'
         key='trim_'+tag
         d.joint(key,h.point(.45,.36),(0,1,0),rad(5),'trim','hstab')
-        h.solid('Horizontal stabilizer '+tag,[.34,1.22,3,5],0,.699,'white','hstab',key)
-        h.hinged('elevator_'+tag,.74,5,.717,rad(23),'elevators','hstab','control',DOWN,parent=key)
+        h.solid('Horizontal stabilizer '+tag,[.34,1.12,3,span-.20],0,.697,'white','hstab',key)
+        h.solid('Stabilizer tip '+tag,[span-.196,span],0,1,'white','hstab',key)
+        h.solid('Stabilizer inboard '+tag,[.34,1.09],.70,1,'white','hstab',key)
+        h.hinged('elevator_'+tag,1.16,span-.26,.717,rad(23),'elevators','hstab','control',DOWN,parent=key)
 
 
 def engine(side,*,cf34=False,installation=None,target=False):

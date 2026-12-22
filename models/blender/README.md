@@ -457,7 +457,7 @@ Blender 第 1–121 格收放輪組與飛控，121–181 格展示地勤及轉�
 
 | 型號 | 長 × 翼展 × 高（公尺） | 實機依據、呈現方式 |
 |---|---|---|
-| C-5A／B／C | 75.30 × 67.89 × 19.84 | [美國空軍 AMC](https://www.amc.af.mil/About-Us/Fact-Sheets/Display/Article/977534/c-5-abc-galaxy-and-c-5m-super-galaxy/) 的尺寸口徑，原始 [TF39 一級半風扇](https://faculty.ucr.edu/~chappell/INW/oldplanes/enginecase.shtml)，28 輪、跪姿、前後坡道及機組梯。A、B 以不同時期塗色區分，共用主要外形。C 型依 [太空貨物改裝說明](https://www.amc.af.mil/News/Article-Display/Article/872526/unique-c-5-completes-major-inspection/) 取消後段運兵艙，抬高後貨門分界。 |
+| C-5A／B／C | 75.30 × 67.89 × 19.84 | [美國空軍 AMC](https://www.amc.af.mil/About-Us/Fact-Sheets/Display/Article/977534/c-5-abc-galaxy-and-c-5m-super-galaxy/) 的尺寸口徑，原始 [TF39 一級半風扇](https://faculty.ucr.edu/~chappell/INW/oldplanes/enginecase.shtml)，28 輪、跪姿、前後坡道及機組梯。A、B 依下方機號區分，保留共同尺寸。C 型依 [太空貨物改裝說明](https://www.amc.af.mil/News/Article-Display/Article/872526/unique-c-5-completes-major-inspection/) 取消後段運兵艙，抬高後貨門分界。 |
 | [G500](https://www.gulfstream.com/en/aircraft/gulfstream-g500/) | 27.79 × 26.31 × 7.77 | PW814GA、每側 7 扇橢圓客窗 |
 | [G600](https://www.gulfstream.com/en/aircraft/gulfstream-g600/) | 29.29 × 28.70 × 7.70 | PW815GA、每側 7 扇橢圓客窗 |
 | [G700](https://www.gulfstream.com/en/aircraft/gulfstream-g700/) | 33.48 × 31.39 × 7.75 | Pearl 700、每側 10 扇橢圓客窗、[雙瓣反推](https://www.safran-group.com/products-services/gulfstream-g700-g800-nacelles) |
@@ -499,3 +499,11 @@ Blender 第 1–121 格收放輪組與飛控，121–181 格展示地勤及轉�
 [FAA Aircraft Characteristics Database](https://www.faa.gov/airports/engineering/aircraft_char_database) 的 2024-10 資料提供 GA5C、GA6C 及 GL7T 的前後輪軸距，本版分別取 13.716、13.716、13.472 m。G700 暫估 15.75 m。Global 5500 和 6500 暫按 GL5T 與 GLEX 取 14.752、15.149 m。外側胎面總寬與支柱中線距分開計算。局部截面、主翼站位、窗框、出入口、滑軌、短艙與門軸仍是外觀近似。
 
 驗證重點為正側面輪廓、客窗列數、風擋分片、方向舵對垂尾與頂罩、行李艙門對翼根整流罩、收輪與艙門時序、襟翼與滑軌全行程。GLB 重新匯入後比對第 229、247、301 格的反推門開合及相鄰格的轉子。檢測僅涵蓋指定網格組合及抽樣姿態。
+
+
+### v297 ／ C-5、E-Jet、777 實機比對
+
+- C-5A 取材自 [AMC Museum 的 69-0014 復原紀錄，頁 5](https://www.amcmuseum.org/wp-content/uploads/2016/07/Hangar_Digest_October_2015.pdf#page=5)與 [Dover 實照](https://commons.wikimedia.org/wiki/File:Lockheed_C-5A_Galaxy_(27575220753).jpg)，白頂、黑線、灰腹隨機鼻與後艙門開合，尾號 90014。C-5B 取材自 [86-0024，蘇黎世，2000-01-27](https://commons.wikimedia.org/wiki/File:81bm_-_United_States_Air_Force_Lockheed_C-5B_Galaxy;_86-0024@ZRH;27.01.2000_(5326775089).jpg)，尾號 60024，另有 TRAVIS、AMC 及背部天線。兩型補上 T 尾前端整流罩、成對的小圓窗。色彩、字體、窗位和天線為實例近似，不能只憑色彩區分所有年代。
+- [Embraer 175 APM](https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=pdf&FileName=DCA20IA014+Attachment+2+-+Embraer+175+Airport+Planning+Manual-Rel.pdf&ID=13691419#page=30) 與 [E2 APM §2.2.9、圖 2.1–2.2](https://www.embraer.com/media/vmsjxvk5/e-jets-e2_apm_e-jetse2.pdf#page=19) 給出第一代 E175 展長 10.00 m，E190-E2／E195-E2 展長 9.84 m。E2 圖面另標 10.0 m，這裡取與面積 23.25 m²、展弦比 4.16 一致的公制表值。以含機身內段的梯形面積反算根弦，後掠、端弦、上反角和升降舵間隙為圖面估值。實機參考 [Alaska E175](https://commons.wikimedia.org/wiki/File:AlaskaAirlinesEmbraer175.jpg)、[Widerøe E190-E2](https://commons.wikimedia.org/wiki/File:Wider%C3%B8e%2C_LN-WEA%2C_Embraer_E190-E2_%40_HEL.jpg) 與 [Embraer E195-E2](https://www.embraer.com/e-jets-e2/e195e2/en/)。
+- [777F 圖 2.2.3](https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200LR-300ER-F_Rev_G.pdf#page=19)、[777-9 初步圖 2.2.1](https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777X_Rev_G.pdf#page=17)、[漢莎貨機](https://commons.wikimedia.org/wiki/File:Lufthansa_Cargo_Boeing_777F_D-ALFI.jpg)、[777-9 正面](https://commons.wikimedia.org/wiki/File:Boeing_777-9_front_view.jpg)及[側面](https://commons.wikimedia.org/wiki/File:777X_Roll-Out_(46457914305).jpg)。依窗柱、窗臺轉折與鼻罩重建共通的六片外窗，分色框、密封條、停放雨刷及輪艙前框。框色按個體表現。窗角與玻璃曲率為展示近似，不推論兩者零件可互換。
+- E-Jet 和 777 用相應建模腳本後，以該 blend 執行 check_e195e2_blender.py 與 export_blender_glb.py。C-5 先建模與 check_c5m_blender.py，再執行 add_ground_access.py 與 check_ground_access.py。站內 JSON、blend、GLB 與縮圖、剪影一併更新。外部照片只用於校對，未作為紋理嵌入。

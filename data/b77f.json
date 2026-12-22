@@ -356,9 +356,9 @@
         "ja": "777は幅広い前面窓と、後方へ絞られる角張った外側窓を持ち、太い多角形枠に見えます。"
       },
       "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
+        "zh": "從機鼻斜前方看，每側依序是主風擋、滑動側窗與後側固定窗。窗框的金屬色參考漢莎貨運實機。若要識別 777F，可再看主甲板貨艙門與客窗配置。",
+        "en": "From the front quarter, look for a windshield, sliding pane and fixed aft pane on each side. The metallic trim follows a Lufthansa Cargo example. Check the main deck freight door and cabin windows to identify a 777F.",
+        "ja": "斜め前から見ると、片側に前面窓、開閉式の側窓、後方の固定窓が並びます。金属色の枠はルフトハンザ・カーゴ機を参考にしました。777F の識別には主貨物扉と客室窓も確認します。"
       },
       "bullets": [],
       "name": {
