@@ -6,7 +6,9 @@
     "ja": "高推力Trent XWB-97を搭載するA350の長胴・大容量型です。"
   },
   "sources": [
-    "https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a350-family"
+    "https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a350-family",
+    "https://mediaassets.airbus.com/pm_38_916_916746-gxtwm2qvq4.pdf?fileName=a350-aircraft-characteristics-airport-and-maintenance-planning.pdf",
+    "https://www.aircraft.airbus.com/en/aircraft/a350/a350-1000"
   ],
   "specifications": {
     "機組員與載客": [
@@ -21,11 +23,27 @@
     ],
     "尺寸": [
       [
+        "全長",
+        "73.79 m"
+      ],
+      [
         "翼展",
         "64.75 m"
+      ],
+      [
+        "機高",
+        "17.26 m"
+      ],
+      [
+        "機身寬度",
+        "5.96 m"
       ]
     ],
     "性能": [
+      [
+        "巡航速度",
+        "Mach 0.85"
+      ],
       [
         "飛行距離（滿載）",
         "16,100 km (8,700 nmi)"
@@ -79,7 +97,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/a35k/fuselage.jpg?v=b17c3c03e604",
+          "caption": {
+            "zh": "A350-1000 · 機身 · 實拍裁切 © Juke Schweizer",
+            "en": "A350-1000 · Fuselage · Photo crop © Juke Schweizer",
+            "ja": "A350-1000 · 胴体 · 実機写真の切り出し © Juke Schweizer"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Qatar_Airways_Airbus_A350-1000.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "cockpit": {
       "name": {
@@ -121,7 +151,19 @@
           "ja": "中央台とオーバーヘッドには物理操作部が残り、全面タッチ式ではありません。"
         }
       ],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/a359/cockpit.jpg",
+          "caption": {
+            "zh": "A350-900 試飛機 F-WWYB，同系列座艙對照 © Joao Carlos Medau",
+            "en": "A350-900 test aircraft F-WWYB · family cockpit reference © Joao Carlos Medau",
+            "ja": "A350-900試験機 F-WWYB・同系列の操縦室参考写真 © Joao Carlos Medau"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Airbus_A-350_XWB_F-WWYB_cockpit_view.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
     },
     "wing": {
       "name": {
@@ -165,9 +207,26 @@
           "zh": "翼下只有兩具 Trent XWB，位置靠近翼根。",
           "en": "Two Trent XWBs hang beneath the inner wing.",
           "ja": "2基のTrent XWBが内翼下に配置されます。"
+        },
+        {
+          "zh": "每翼七片擾流板、兩段副翼。內側前緣向下偏轉，外側六段縫翼向前伸出。",
+          "en": "Each wing has seven spoilers and two ailerons. The inboard nose droops while the six outboard slats extend.",
+          "ja": "片翼にスポイラー7枚とエルロン2枚。内側前縁が下がり、外側のスラット6枚が前方へ伸びます。"
         }
       ],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/a35k/wing.jpg?v=3fcf6255b0f2",
+          "caption": {
+            "zh": "A350-1000 · 主翼 · 實拍裁切 © Phil Guest",
+            "en": "A350-1000 · Wing · Photo crop © Phil Guest",
+            "ja": "A350-1000 · 主翼 · 実機写真の切り出し © Phil Guest"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Airbus_A350-1000_in_flight._(42693188735).jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+        }
+      ]
     },
     "engine": {
       "name": {
@@ -193,7 +252,19 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/a35k/engine.jpg?v=d433c469d4da",
+          "caption": {
+            "zh": "A350-1000 · 引擎 · 實拍裁切 © JCSigma2000",
+            "en": "A350-1000 · Engine · Photo crop © JCSigma2000",
+            "ja": "A350-1000 · エンジン · 実機写真の切り出し © JCSigma2000"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:G-XWBN(A35K)27R(CrashGate).jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "vstab": {
       "name": {
@@ -235,7 +306,19 @@
           "ja": "後部胴体は777より細長く滑らかに見えます。"
         }
       ],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/a35k/vstab.jpg?v=68a41d8db547",
+          "caption": {
+            "zh": "A350-1000 · 垂直尾翼 · 實拍裁切 © Juke Schweizer",
+            "en": "A350-1000 · Vertical stabilizer · Photo crop © Juke Schweizer",
+            "ja": "A350-1000 · 垂直尾翼 · 実機写真の切り出し © Juke Schweizer"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Qatar_Airways_Airbus_A350-1000.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "hstab": {
       "name": {
@@ -256,9 +339,9 @@
         ]
       ],
       "fact": {
-        "zh": "水平尾翼本身不是可靠的單一判型特徵；應配合上彎翼尖、黑色窗罩與四輪主腳。",
-        "en": "The tailplane is not a reliable standalone cue; combine it with curved tips, the black mask and four-wheel bogies.",
-        "ja": "水平尾翼単独は弱い識別点です。曲線翼端、黒マスク、4輪主脚を組み合わせます。"
+        "zh": "從後方看，兩側平尾在尾錐兩旁向後伸展。再看主輪，每側三軸六輪能幫你區分 A350-1000 和 A350-900。",
+        "en": "The tailplanes sweep back on either side of the tail cone. Check for three axles and six tyres per main leg to distinguish the -1000 from the -900.",
+        "ja": "尾部の左右に後退した水平尾翼があります。主脚が片側3軸6輪なら、A350-900と区別できます。"
       },
       "bullets": [
         {
@@ -272,12 +355,24 @@
           "ja": "付け根は777の重厚な移行部より細く見えます。"
         },
         {
-          "zh": "從後方辨識時先看主腳四輪而非只看尾翼。",
-          "en": "From the rear, check the four-wheel main gear before relying on tail shape.",
-          "ja": "後方からは尾翼より先に4輪主脚を確認します。"
+          "zh": "側面可數出每側主腳的三根輪軸。",
+          "en": "Look for three main axles per side in profile.",
+          "ja": "側面から片側3本の主脚車軸が見えます。"
         }
       ],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/a35k/hstab.jpg?v=4203b10b656f",
+          "caption": {
+            "zh": "A350-1000 · 水平尾翼 · 實拍裁切 © Phil Guest",
+            "en": "A350-1000 · Horizontal stabilizer · Photo crop © Phil Guest",
+            "ja": "A350-1000 · 水平尾翼 · 実機写真の切り出し © Phil Guest"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Airbus_A350-1000_in_flight._(42693188735).jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+        }
+      ]
     },
     "gear": {
       "name": {
@@ -294,16 +389,40 @@
       "specs": [
         [
           "主起落架",
-          "每側 3 軸 × 6 輪"
+          "2 × 3 × 2"
+        ],
+        [
+          "總輪數",
+          "14"
+        ],
+        [
+          "主輪距",
+          "10.734 m"
+        ],
+        [
+          "軸距",
+          "32.484 m"
         ]
       ],
       "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
+        "zh": "前輪向前收，主腳向機身中心折入。留意機腹的大門，在地面放輪和空中收輪兩個穩定位置都會關閉。每側主輪前、後軸的輪心間距為 1.400 公尺，中軸為 1.474 公尺。",
+        "en": "The nose gear folds forward and both main legs fold inward. The main doors are closed with the gear fully down or fully up. Tyre centres are 1.400 m apart on the first and last axles and 1.474 m on the middle axle.",
+        "ja": "前脚は前方へ、主脚は内側へ格納されます。主脚の大扉は脚を出し切った状態でも格納後でも閉じます。左右のタイヤ中心間隔は前後軸で1.400 m、中間軸で1.474 mです。"
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/a35k/gear.jpg?v=ebc39eab758c",
+          "caption": {
+            "zh": "A350-1000 · 起落架 · 實拍裁切 © Juke Schweizer",
+            "en": "A350-1000 · Landing gear · Photo crop © Juke Schweizer",
+            "ja": "A350-1000 · 着陸装置 · 実機写真の切り出し © Juke Schweizer"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Qatar_Airways_Airbus_A350-1000.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "overview": {
       "summary": {
@@ -323,7 +442,19 @@
         "ja": "全体外観"
       },
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/a35k/overview.jpg?v=9d1f3fbc1b86",
+          "caption": {
+            "zh": "A350-1000 · 整體外型 · 實拍裁切 © Juke Schweizer",
+            "en": "A350-1000 · Overall profile · Photo crop © Juke Schweizer",
+            "ja": "A350-1000 · 全体外観 · 実機写真の切り出し © Juke Schweizer"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Qatar_Airways_Airbus_A350-1000.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "windshield": {
       "summary": {
@@ -359,7 +490,30 @@
         "ja": "コックピット窓"
       },
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/a35k/window-front.jpg?v=f13594780390",
+          "caption": {
+            "zh": "A350-1000 · 風擋前斜視角 · 實拍裁切 © JCSigma2000",
+            "en": "A350-1000 · Front quarter view · Photo crop © JCSigma2000",
+            "ja": "A350-1000 · 前方斜めからの窓 · 実機写真の切り出し © JCSigma2000"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:G-XWBN(A35K)27R(CrashGate).jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "src": "assets/reference/a35k/window-side.jpg?v=3b1f360f094e",
+          "caption": {
+            "zh": "A350-1000 · 風擋側面 · 實拍裁切 © Juke Schweizer",
+            "en": "A350-1000 · Side glazing · Photo crop © Juke Schweizer",
+            "ja": "A350-1000 · 操縦室の側窓 · 実機写真の切り出し © Juke Schweizer"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Qatar_Airways_Airbus_A350-1000.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "wingtip": {
       "summary": {
@@ -395,7 +549,19 @@
         "ja": "翼端装置"
       },
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/a35k/wingtip.jpg?v=4def41087ade",
+          "caption": {
+            "zh": "A350-1000 · 翼尖小翼 · 實拍裁切 © Juke Schweizer",
+            "en": "A350-1000 · Wingtip device · Photo crop © Juke Schweizer",
+            "ja": "A350-1000 · 翼端装置 · 実機写真の切り出し © Juke Schweizer"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Qatar_Airways_Airbus_A350-1000.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     }
   }
 }

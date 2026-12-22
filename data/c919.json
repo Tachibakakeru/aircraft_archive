@@ -1,6 +1,10 @@
 {
   "title": "COMAC C919",
-  "sub": "尚無 3D 模型（來源倉庫未收錄），僅提供規格資料",
+  "sub": {
+    "zh": "中國商飛研製的單走道幹線客機，2023 年投入商業營運，目標與 A320／737 家族競爭。",
+    "en": "COMAC's single-aisle mainline jet, entering commercial service in 2023 as China's answer to the A320 and 737 families.",
+    "ja": "中国商飛が開発した単通路幹線機。2023年に商業運航を開始し、A320／737ファミリーに挑む。"
+  },
   "specifications": {
     "機組員與載客": [
       [
@@ -412,6 +416,11 @@
           "zh": "翼下雙發吊架。",
           "en": "Two underwing pylons.",
           "ja": "翼下双発パイロン。"
+        },
+        {
+          "zh": "每翼五段前緣縫翼、兩段後緣襟翼和五片擾流板。",
+          "en": "Five slats, two flaps and five spoilers per wing.",
+          "ja": "片翼にスラット5枚、フラップ2枚、スポイラー5枚。"
         }
       ],
       "name": {
@@ -558,9 +567,9 @@
         "ja": "C919は引込前三点式で、前脚2輪、左右主脚各2輪の計6輪です。"
       },
       "fact": {
-        "zh": "主腳從翼盒／機腹附近伸出，收入機腹輪艙；進場照片可同時看到鼻腳與左右主腳位置。",
-        "en": "The main legs extend from the wing-box belly area and retract into belly bays; the approach image shows the nose and both main positions together.",
-        "ja": "主脚は翼箱・機腹付近から伸び機腹脚室へ格納され、進入写真で前脚と左右主脚位置を同時に確認できます。"
+        "zh": "每側主腳配三片艙門。內門由液壓作動，中門及外門隨起落架連動。前輪向前收，兩組主輪向內折。",
+        "en": "Each main leg has a hydraulic inner door and two mechanically linked doors. The nose gear retracts forward and the main gear retracts inward.",
+        "ja": "片側の主脚には油圧式の内扉と脚に連動する中扉・外扉があります。前脚は前方、主脚は内側に格納されます。"
       },
       "bullets": [
         {
@@ -592,6 +601,14 @@
         [
           "總輪數",
           "6 輪"
+        ],
+        [
+          "主輪距",
+          "7.62 m"
+        ],
+        [
+          "軸距",
+          "13.47 m"
         ]
       ],
       "images": [
@@ -618,5 +635,9 @@
     "vstab",
     "hstab",
     "gear"
+  ],
+  "sources": [
+    "https://www.comac.cc/fujian/c919acap_en.pdf",
+    "https://www.comac.cc/fujian/c919rsoi.pdf"
   ]
 }

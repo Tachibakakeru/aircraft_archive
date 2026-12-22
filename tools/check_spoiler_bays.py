@@ -75,7 +75,7 @@ def check(path):
             leg=[mask@v for v in points(lid['e'][0])]
             wheel=points(rig['wheel_'+tag]['e'][0])
             assert min(v.y for v in leg)>np.mean([v.y for v in wheel])
-            rim=rig[('main_door_inner_' if name in ('e190e2','e195e2') else 'well_arc_')+tag]
+            rim=rig[('main_door_inner_' if 'main_door_inner_'+tag in rig else 'well_arc_')+tag]
             assert rim['motion'][0][1]==rim['motion'][-1][1]==0
     print(name,legacy or len(panels),'panels, 101 settings, portable assets OK')
     return 1

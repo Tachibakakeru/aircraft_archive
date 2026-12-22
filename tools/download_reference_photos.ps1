@@ -769,6 +769,16 @@ $windowPhotos += @(
   @{ Dest="b3xm/engine.jpg"; Title="N27751_B737_MAX_10,_Boeing_Field_09-15-26.jpg"; Crop=@(0.319565,0.456026,0.217391) }
   @{ Dest="b3xm/hstab.jpg"; Title="N27751_B737_MAX_10,_Boeing_Field_09-15-26.jpg"; Crop=@(0.736957,0.372964,0.258696) }
   @{ Dest="b3xm/vstab.jpg"; Title="N27751_B737_MAX_10,_Boeing_Field_09-15-26.jpg"; Crop=@(0.656522,0.224756,0.336957) }
+  @{ Dest="a35k/overview.jpg"; Title="Qatar_Airways_Airbus_A350-1000.jpg"; Crop=@(0,0.045,1) }
+  @{ Dest="a35k/window-side.jpg"; Title="Qatar_Airways_Airbus_A350-1000.jpg"; Crop=@(0.008,0.378,0.119) }
+  @{ Dest="a35k/window-front.jpg"; Title="G-XWBN(A35K)27R(CrashGate).jpg"; Crop=@(0,0.331,0.155) }
+  @{ Dest="a35k/engine.jpg"; Title="G-XWBN(A35K)27R(CrashGate).jpg"; Crop=@(0.39,0.438,0.198) }
+  @{ Dest="a35k/fuselage.jpg"; Title="Qatar_Airways_Airbus_A350-1000.jpg"; Crop=@(0.04,0.218,0.456) }
+  @{ Dest="a35k/wing.jpg"; Title="Airbus_A350-1000_in_flight._(42693188735).jpg"; Crop=@(0.022,0.184,0.576) }
+  @{ Dest="a35k/wingtip.jpg"; Title="Qatar_Airways_Airbus_A350-1000.jpg"; Crop=@(0.614,0.237,0.197) }
+  @{ Dest="a35k/gear.jpg"; Title="Qatar_Airways_Airbus_A350-1000.jpg"; Crop=@(0.43,0.504,0.143) }
+  @{ Dest="a35k/vstab.jpg"; Title="Qatar_Airways_Airbus_A350-1000.jpg"; Crop=@(0.74,0.25,0.26) }
+  @{ Dest="a35k/hstab.jpg"; Title="Airbus_A350-1000_in_flight._(42693188735).jpg"; Crop=@(0.01,0.443,0.241) }
 )
 
 $windowByTitle = Get-CommonsImageInfo ($windowPhotos | ForEach-Object Title) 0
@@ -777,6 +787,7 @@ Add-Type -AssemblyName System.Drawing
 foreach ($photo in $windowPhotos) {
   if ($Models.Count -and $photo.Dest.Split('/')[0] -notin $Models) { continue }
   $dest = Join-Path $root ("assets/reference/" + $photo.Dest)
+  New-Item -ItemType Directory -Force -Path (Split-Path -Parent $dest) | Out-Null
   if ((Test-Path $dest) -and -not $photo.Force) { continue }
   $info = $windowByTitle[$photo.Title]
   if (-not $info) { throw "Wikimedia Commons file not found: $($photo.Title)" }

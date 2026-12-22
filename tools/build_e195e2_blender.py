@@ -111,9 +111,10 @@ def flight_deck_window(side, front, *, brow=3.62, post_base=2.38, side_end=3.76,
 def opening_door(hull, key, station, width, sill, height, side, cargo=False, inward=False):
     # Cut a recessed opening with jambs and an inner wall so the open door reveals a hold.
     top = sill + height
-    bpy.ops.mesh.primitive_cube_add(size=1, location=(X(station+width/2),side*1.36,(sill+top)/2))
+    depth=max(2.08,max(row[1] for row in HULL))
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(X(station+width/2),side*(.32+depth/2),(sill+top)/2))
     cutter = bpy.context.object
-    cutter.dimensions = (width,2.08,height)
+    cutter.dimensions = (width,depth,height)
     bpy.context.view_layer.objects.active = hull
     cut = hull.modifiers.new(key,'BOOLEAN')
     cut.operation = 'DIFFERENCE'
@@ -259,18 +260,23 @@ def tail():
         h.hinged('elevator_'+tag,.74,5,.717,rad(23),'elevators','hstab','control',DOWN,parent=key)
 
 
-def engine(side,*,cf34=False):
+def engine(side,*,cf34=False,installation=None):
     pos=(X(10.25),4.15*side,1.28) if cf34 else (X(13.46-SHIFT),4.87*side,1.76)
     # CF34-8E fan diameter 46.2 in. Its core projects behind a shorter bypass duct.
     radial=.632 if cf34 else 1
     axial=.815 if cf34 else 1
+    count=28 if cf34 else 18
+    inlet='CF34' if cf34 else 'PW1900G'
+    if installation:
+        pos,inlet,diameter,axial,count,pylon=installation
+        radial=diameter/(2*.9271)
     def section_size(profile):
         return [(length*axial,r*radial) for length,r in profile]
     x,y,z=pos
     tag='L' if side==1 else 'R'
     def shell_ring(name,profile,mat,joint=None):
         return d.revolve(name+' '+tag,pos,section_size(profile),mat,'engine',joint,sides=64)
-    shell_ring('CF34 inlet lip' if cf34 else 'PW1900G inlet lip',[(.18,1.01),(.035,.985),(0,1.055),(.045,1.14),(.19,1.205)],'steel')
+    shell_ring(inlet+' inlet lip',[(.18,1.01),(.035,.985),(0,1.055),(.045,1.14),(.19,1.205)],'steel')
     shell_ring('Fan casing',[(.20,1.12),(.62,1.15),(1.42,1.13),(2.03,1.09)],'trim')
     shell_ring('Fan duct',[(.18,1.015),(.47,.95),(.70,.95)],'dark')
     profile=[(.20,1.206),(.65,1.27),(1.38,1.28),(2.035,1.235)]
@@ -290,7 +296,7 @@ def engine(side,*,cf34=False):
     k=c.rotor('fan_'+tag,pos,42)
     blades=[(.56,.22,-.11),(.41,.915,-.045),(.45,.9271,.13),(.61,.29,.16)]
     c.rotor_blades('Swept fan '+tag,pos,[(x*axial,r*radial,a*radial) for x,r,a in blades],
-                   28 if cf34 else 18,.018,d.M['steel'],k)
+                   count,.018,d.M['steel'],k)
     shell_ring('Spinner',[(.22,.009),(.32,.16),(.59,.272),(.69,.28)],'steel',k)
     shell_ring('Core and exhaust',[(.69,.99),(.72,.04),(1.96,.91),(2.68,.89),(3.36,.74),(3.95,.43),(4.05,.04)],'dark')
     k='reverse_'+tag
@@ -305,6 +311,10 @@ def engine(side,*,cf34=False):
         if hinge:
             ob['slide']=(-.45*axial,0,0)
     shell_ring('Reverser cascade',[(2.03,1.12),(2.58,1.09)],'trim')
+    if installation:
+        d.extrude('Engine pylon '+tag,[(x-a,y,b) for a,b in pylon],(0,.345*radial,0),'white','engine')
+        shell_ring('Exhaust cone',[(3.92,.36),(4.16,.21),(4.45,.018)],'steel')
+        return
     if cf34:
         d.extrude('Engine pylon '+tag,[(x-.8,y,z+.68),(x-1.48,y,z+.91),
                   (x-3.64,y,2.68),(x-3.58,y,2.27)],(0,.28,0),'white','engine')

@@ -1,17 +1,12 @@
 {
   "updated": "2026-12-22",
   "fleetCount": 210,
-  "modelCount": 63,
-  "missingCount": 147,
+  "modelCount": 65,
+  "missingCount": 145,
   "missing": [
     {
       "id": "c909",
       "name": "COMAC C909 (ARJ21)",
-      "manufacturer": "COMAC"
-    },
-    {
-      "id": "c919",
-      "name": "COMAC C919",
       "manufacturer": "COMAC"
     },
     {
@@ -32,11 +27,6 @@
     {
       "id": "a339",
       "name": "Airbus A330-900",
-      "manufacturer": "Airbus"
-    },
-    {
-      "id": "a35k",
-      "name": "Airbus A350-1000",
       "manufacturer": "Airbus"
     },
     {

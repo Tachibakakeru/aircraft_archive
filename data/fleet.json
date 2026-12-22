@@ -981,10 +981,9 @@
         "en": "COMAC's single-aisle mainline jet, entering commercial service in 2023 as China's answer to the A320 and 737 families.",
         "ja": "中国商飛が開発した単通路幹線機。2023年に商業運航を開始し、A320／737ファミリーに挑む。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_c919.png",
       "icao": "C919",
-      "iata": "919",
-      "has3d": false
+      "iata": "919"
     },
     {
       "id": "c929",
@@ -1176,10 +1175,9 @@
         "en": "The stretched, higher-capacity A350 powered by the higher-thrust Trent XWB-97.",
         "ja": "高推力Trent XWB-97を搭載するA350の長胴・大容量型です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_a35k.png",
       "icao": "A35K",
-      "iata": "351",
-      "has3d": false
+      "iata": "351"
     },
     {
       "id": "belugaxl",

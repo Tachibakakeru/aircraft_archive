@@ -387,3 +387,19 @@ GLB 包含幾何、材質與動畫。匯入空白場景後比對第 1、61、146
 blender -b --factory-startup --python-exit-code 1 -P tools/fit_spoiler_bays.py -- a321 a359 atr72 atr72f an225
 blender -b --factory-startup --python-exit-code 1 -P tools/check_spoiler_bays.py
 ```
+
+## COMAC C919、Airbus A350-1000（2026-12-22）
+
+兩架為本站建立的外觀展示模型，以公尺建模。網站把機長縮放至 12。每型有 15 個機械控制通道，檢視器另提供連續引擎轉速。對照照片來源、作者、裁切與授權另見 data/c919.json、data/a35k.json。
+
+- **C919**　[商飛機場規劃手冊](https://www.comac.cc/fujian/c919acap_en.pdf) 02-02、02-09、07-02 及[救援圖](https://www.comac.cc/fujian/c919rsoi.pdf)。參照 [B-919A](https://commons.wikimedia.org/wiki/File:B-919A@PEK_(20221226151718).jpg) 的風擋與 [B-919X](https://commons.wikimedia.org/wiki/File:B-919X@PEK_(20240829112234).jpg) 的外形。長 38.90 m、翼展 35.80 m、高 11.95 m，軸距 13.4685 m、主輪距 7.620 m。LEAP-1C、每翼五片擾流板、五段縫翼、兩段襟翼和一片副翼。每邊主輪有一對輪胎，依內、中、外門分件。
+- **A350-1000**　[Airbus 機場及維修規劃圖冊](https://mediaassets.airbus.com/pm_38_916_916746-gxtwm2qvq4.pdf?fileName=a350-aircraft-characteristics-airport-and-maintenance-planning.pdf) 2-2-0、2-3-0、2-9-0、7-2-0，[飛控分布](https://www.parlonsaviation.com/wp-content/uploads/2017/12/a350-flight-controls.pdf#page=2) 及[實機進場](https://commons.wikimedia.org/wiki/File:Qatar_Airways_Airbus_A350-1000.jpg)。採三視圖全長 73.79 m、翼展 64.75 m、示意高度 17.26 m。軸距 32.484 m、主輪距 10.734 m，左右各三軸六輪，軸距 1.397 m。Trent XWB-97、每翼七片擾流板、兩片副翼、兩段襟翼、六段縫翼與內側下垂前緣。內段前緣由縫翼通道連動。
+- **機構近似**　展開擾流板可見翼槽、肋板和簡化作動筒，底部保留翼盒下蒙皮。襟翼與活動滑軌罩一併運動。兩型前輪向前、主輪向內，主輪內門先開，輪組通過後關回。窄護板及輪艙角落以簡化聯動避讓，邊角活動補片僅用於收口。滑桿曲線、轉角、剖面和連桿用於視覺教學，不模擬液壓與實際負載。未建客艙、貨艙或駕駛艙內裝。C919 座艙照片為外觀，A350 座艙照片註明採同系列 -900 試飛機。
+- **驗收**　每架重建與匯出各跑一次下列前三行（將 c919 換成 a35k 跑第二架），最後跑全庫檢查。另於空白場景匯入 GLB 確認動畫。檢視器從上方看翼根，再由斜下方確認輪艙和起落架的中途姿態。
+
+```sh
+blender -b --factory-startup --python-exit-code 1 -P tools/build_c919_a35k_blender.py -- c919
+blender -b models/blender/c919.blend --python-exit-code 1 -P tools/check_e195e2_blender.py
+blender -b models/blender/c919.blend --python-exit-code 1 -P tools/export_blender_glb.py
+blender -b --factory-startup --python-exit-code 1 -P tools/check_spoiler_bays.py
+```

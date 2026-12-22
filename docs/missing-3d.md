@@ -1,13 +1,13 @@
 # 飛行圖鑑待建 3D 模型清單
 
-2026-12-22 · v286 · 共 210 款，已有 63 款（30.0%），待建 147 款。
+2026-12-22 · v287 · 共 210 款，已有 65 款（31.0%），待建 145 款。
 
 以 [圖鑑索引](../data/fleet.json) 的機型 ID 對照 models 內的站用 JSON 與 [盤點檔](../data/model_inventory.json)。已有模型但尚未補齊可動部件的機型不列入。依原圖鑑分類，區域客機與支線客機分列。
 
 ## 建議順序
 
-1. **COMAC C919**。完成後窄體客機 26 款將全數具備 3D 模型。先比對機鼻、駕駛艙窗型、翼尖與短艙。
-2. **Airbus A350-1000**。以 A350-900 為基礎，重核機身站位、機翼與主起落架。
+1. **Airbus A330-900**。建議先確立 A330neo 的外翼、Trent 7000 與輪艙。
+2. **Airbus A330-800**。再依短機身的站位和軸距重設機門與翼根。
 
 ## 依圖鑑分類
 
@@ -148,19 +148,14 @@
 | [Piper M500](https://aircraft-archive.pages.dev/viewer?model=m500) | `m500` | 0 |
 | [Piper M700 Fury](https://aircraft-archive.pages.dev/viewer?model=m700) | `m700` | 0 |
 
-### 窄體客機（待建 1 款，共 26 款）
+### 窄體客機（已完成 26 款）
 
-| 機型 | 圖鑑 ID | 圖數 |
-|---|---|---:|
-| [COMAC C919](https://aircraft-archive.pages.dev/viewer?model=c919) | `c919` | 11 |
-
-### 廣體客機（待建 7 款，共 24 款）
+### 廣體客機（待建 6 款，共 24 款）
 
 | 機型 | 圖鑑 ID | 圖數 |
 |---|---|---:|
 | [Airbus A330-800](https://aircraft-archive.pages.dev/viewer?model=a338) | `a338` | 0 |
 | [Airbus A330-900](https://aircraft-archive.pages.dev/viewer?model=a339) | `a339` | 0 |
-| [Airbus A350-1000](https://aircraft-archive.pages.dev/viewer?model=a35k) | `a35k` | 0 |
 | [Boeing 777-9](https://aircraft-archive.pages.dev/viewer?model=b779) | `b779` | 0 |
 | [Boeing 787-10](https://aircraft-archive.pages.dev/viewer?model=b78x) | `b78x` | 0 |
 | [COMAC C929](https://aircraft-archive.pages.dev/viewer?model=c929) | `c929` | 0 |

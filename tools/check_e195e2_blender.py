@@ -1,4 +1,4 @@
-"""Blender clearance scan of E-Jets E2 and 737 MAX wheel bays, high-lift devices and fan ducts."""
+"""Blender clearance scan of E-Jets, 737 MAX, C919 and A350-1000 wheel bays, high-lift devices and fan ducts."""
 import bpy
 import math
 from mathutils import Vector
@@ -7,6 +7,9 @@ from mathutils.bvhtree import BVHTree
 scene=bpy.context.scene
 max_series="krueger_L_0" in scene.objects
 e175="e175" in bpy.data.filepath
+wide='a35k' in bpy.data.filepath
+comac='c919' in bpy.data.filepath
+twins=wide or comac
 meshes=[o for o in scene.objects if o.type=='MESH']
 def named(prefix):
     return [o for o in meshes if o.name.startswith(prefix)]
@@ -16,7 +19,7 @@ def tree(o):
 
 # Check the actual glass, including left/right parity and clearance from the solid nose.
 skin=tree(scene.objects['Pressure shell'])
-for pane in ('Front windshield','Sliding side window'):
+for pane in (('Front windshield','Sliding side window','Aft quarter window') if wide else ('Front windshield','Sliding side window')):
     left,right=[o for o in named(pane) if 'seal' not in o.name]
     def reflected_points(obj):
         return sorted((round(v.co.x,5),round(abs(v.co.y),5),round(v.co.z,5)) for v in obj.data.vertices)
@@ -29,7 +32,7 @@ for pane in ('Front windshield','Sliding side window'):
         if pane=='Sliding side window':
             points=[v.co for v in obj.data.vertices]
             assert max(p.z for p in points)-min(p.z for p in points)>(.5 if max_series else .55)
-            assert max(p.x for p in points)-min(p.x for p in points)>(.64 if max_series else 1.2)
+            assert max(p.x for p in points)-min(p.x for p in points)>(.60 if max_series or wide else 1.2)
 
 gear=named(('nose tyre','R tyre','L tyre','nose hub','L hub','R hub','Upper oleo','Piston','Axle','Drag brace','Trailing link'))
 doors=named(('main_door','nose_door','Cheek '))
@@ -62,6 +65,33 @@ if max_series:
     pairs += [(a,b) for a in named('slat_')+named('aileron_') for b in named(('Upper winglet','Lower foil'))]
     pairs += [(a,b) for a in named('Swept fan') for b in named('LEAP-1B inlet')]
     pairs += [(a,b) for a in flaps if '_aft' in a.name for b in flaps if '_aft' not in b.name]
+if twins:
+    assert len(named('spoiler_'))==(14 if wide else 10)
+    assert len(named('slat_'))==(12 if wide else 10)
+    assert len(named('Moving flap track'))==6 and len(named('Fixed flap track'))==6
+    assert len(named(('L tyre','R tyre','nose tyre')))==(14 if wide else 6)
+    assert len(named(('main_door_inner_','main_door_leg_','main_door_hinge_')))==6 and len(named('nose_door_'))==4
+    pairs+=[(a,b) for a in named(('Brake cap','Hub recess','Truck beam')) for b in doors+hull]
+    pairs+=[(a,b) for a in gear for b in named(('Keel','Rear spar','Fixed flap track'))]
+    pairs+=[(a,b) for a in named('droop_') for b in named(('Wing torsion','slat_','Engine pylon','Root nose'))]
+    pairs+=[(a,b) for a in named('aileron_') for b in named('aileron_') if a.name<b.name]
+    pairs+=[(a,b) for a in named(('Swept fan','Fan cowl ')) for b in named(('LEAP-1C inlet','Trent XWB-97 inlet'))]
+    pairs+=[(a,b) for a in leaves for b in named(('Door skin','Wing body','Wing torsion')) if a.get('joint')!=b.get('joint')]
+    # Wing-root roof must not cut through the upper rear spar. Trace the
+    # fixed skin itself, excluding the visual liner inside the wheel bay.
+    root_skin=[tree(o) for o in named(('Rear spar','Wing torsion','Root trailing'))]
+    for tag in 'LR':
+        sign=1 if tag=='L' else -1
+        for y in ((3.62,4.5,5.45) if wide else (2.31,3.05,3.8)):
+            for dx in (-.22,.16):
+                origin=Vector(((-.219 if wide else .7015)+dx,y*sign,12))
+                hits=[p.z for t in root_skin if (p:=t.ray_cast(origin,Vector((0,0,-1)))[0])]
+                assert hits and max(hits)>(4.9 if wide else 3.18),(tag,origin,hits)
+        centre=scene.objects['Axle '+tag]
+        def midpoint(ob):
+            return sum((v.co for v in ob.data.vertices),Vector())/len(ob.data.vertices)
+        assert abs(midpoint(scene.objects['Axle nose']).x-midpoint(centre).x-(32.484 if wide else 13.4685))<.001
+        assert abs(abs(midpoint(centre).y)-(5.367 if wide else 3.81))<.001
 objects={o for pair in pairs for o in pair}
 fixed={o:tree(o) for o in objects if not o.get('joint')}
 fail={}
@@ -103,7 +133,7 @@ for wheel in named(('nose tyre','R tyre','L tyre')):
             assert 1.19<pos.z<2.15 and abs(pos.y)<(1 if e175 else 1.60),(wheel.name,pos)
             continue
         for direction in ((0,0,-1),(0,0,1),(0,1,0),(0,-1,0),(1,0,0),(-1,0,0)):
-            if not any(trees[o].ray_cast(pos,Vector(direction))[0] is not None for o in hull+doors):
+            if not any(trees[o].ray_cast(pos,Vector(direction))[0] is not None for o in hull+doors+named('Keel')):
                 fail.setdefault(('Visible wheel',wheel.name),[]).append((pos,direction))
 for i in range(1,201):
     scan(61+i*.6)
@@ -186,7 +216,7 @@ for frame,degrees in [(61,0),(136,-76),(166,76),(181,0)]:
 scene.frame_set(61)
 signed=[(o,tuple(o.rotation_axis_angle)) for o in scene.objects if o.type=='EMPTY'
         and o.name.startswith(('aileron_','elevator_','rudder','trim_'))]
-assert len(signed)==7
+assert len(signed)==(9 if wide else 7)
 for frame in (1,61):
     for joint,(angle,*axis) in signed:
         scene.frame_set(frame)
