@@ -14,6 +14,7 @@ comac='c919' in bpy.data.filepath
 twins=wide or comac
 from pathlib import Path
 fleet_id=Path(bpy.data.filepath).stem
+business=fleet_id in ("g500","g600","g700","global5500","global6500","global7500","cl650")
 new=fleet_id in ('b78x','b779','b77f','b763f','c909')
 if new:wide=fleet_id!='c909'
 meshes=[o for o in scene.objects if o.type=='MESH']
@@ -25,7 +26,7 @@ def tree(o):
 
 # Check the actual glass, including left/right parity and clearance from the solid nose.
 skin=tree(scene.objects['Pressure shell'])
-for pane in (('Front windshield','Sliding side window','Aft quarter window') if (wide and fleet_id!='b78x') or fleet_id=='c909' else ('Front windshield','Sliding side window')):
+for pane in (('Front windshield','Sliding side window','Aft quarter window') if (wide and fleet_id!='b78x') or fleet_id=='c909' or fleet_id=='cl650' else ('Front windshield','Sliding side window')):
     left,right=[o for o in named(pane) if 'seal' not in o.name]
     def reflected_points(obj):
         return sorted((round(v.co.x,5),round(abs(v.co.y),5),round(v.co.z,5)) for v in obj.data.vertices)
@@ -37,8 +38,8 @@ for pane in (('Front windshield','Sliding side window','Aft quarter window') if 
             assert (v.co-hit).dot(normal)>0 and distance<.025, obj.name
         if pane=='Sliding side window':
             points=[v.co for v in obj.data.vertices]
-            assert max(p.z for p in points)-min(p.z for p in points)>(.5 if max_series else .55)
-            assert max(p.x for p in points)-min(p.x for p in points)>(.60 if max_series or wide or new else 1.2)
+            assert max(p.z for p in points)-min(p.z for p in points)>(.38 if business else .5 if max_series else .55)
+            assert max(p.x for p in points)-min(p.x for p in points)>(.45 if business else .60 if max_series or wide or new else 1.2)
 
 gear=named(('nose tyre','R tyre','L tyre','nose hub','L hub','R hub','Upper oleo','Piston','Axle','Drag brace','Trailing link'))
 doors=named(('main_door','nose_door','Cheek '))
@@ -71,6 +72,24 @@ if max_series:
     pairs += [(a,b) for a in named('slat_')+named('aileron_') for b in named(('Upper winglet','Lower foil'))]
     pairs += [(a,b) for a in named('Swept fan') for b in named('LEAP-1B inlet')]
     pairs += [(a,b) for a in flaps if '_aft' in a.name for b in flaps if '_aft' not in b.name]
+if business:
+    if fleet_id!='cl650':
+        assert len(named('Cabin window'))==4*dict(g500=7,g600=7,g700=10,global5500=11,global6500=13,global7500=15)[fleet_id]
+        assert len(named('Aft quarter window'))==0
+        pairs += [(a,b) for a in named('Door skin') for b in named(('Cabin window','Exit outline','Dorsal radome','Fan cowl '))]
+        pairs += [(a,b) for a in named('Fan cowl ') for b in named(('Pressure shell','Vertical fin','Dorsal radome'))]
+        pairs += [(a,b) for a in named('rudder') for b in named(('Rudder cap','Rudder heel','T tail fairing'))]
+    assert len(named(('L tyre','R tyre','nose tyre')))==6
+    assert not named('Truck beam') and len(tracks)==12
+    if fleet_id.startswith('global'):
+        assert len(named('Trailing link'))==4
+        assert len(named('spoiler_'))==(10 if fleet_id=='global7500' else 12)
+        assert len(named('slat_'))==(8 if fleet_id=='global7500' else 10)
+    else:
+        assert len(named('spoiler_'))==(6 if fleet_id=='cl650' else 8)
+    assert len(named('Target door'))==(0 if fleet_id=='cl650' else 4)
+    pairs += [(a,b) for a in named('Target door') for b in named(('Target door','Tailpipe','Bypass duct','Engine pylon')) if a!=b]
+    pairs += [(a,b) for a in named('Airstair tread') for b in hull+gear]
 if new:
     assert len(named('spoiler_'))==dict(b779=14,b77f=14,b78x=14,b763f=12,c909=8)[fleet_id]
     assert len(tracks)==(12 if not wide else 16)
@@ -83,6 +102,7 @@ if new:
         print('Folded wingspan',span)
         assert abs(span-64.85)<.003,span
         scene.frame_set(1)
+if business or new:
     pairs += [(a,b) for a in gear+named(('Truck beam','Brake cap ')) for b in doors+hull+named(('Keel','Rear spar','Fixed flap track'))]
     pairs += [(a,b) for a in leaves for b in named(('Door skin','Wing body','Wing torsion','Fan cowl ')) if a.get('joint')!=b.get('joint')]
     pairs += [(a,b) for a in named('Swept raked tip') for b in named(('Wing torsion','slat_','aileron_'))]
@@ -171,8 +191,8 @@ for wheel in named(('nose tyre','R tyre','L tyre')):
         for direction in ((0,0,-1),(0,0,1),(0,1,0),(0,-1,0),(1,0,0),(-1,0,0)):
             if not any(trees[o].ray_cast(pos,Vector(direction))[0] is not None for o in hull+doors+named('Keel')):
                 fail.setdefault(('Visible wheel',wheel.name),[]).append((pos,direction))
-if new:
-    sleeve=named('Translating sleeve')
+if new or business:
+    sleeve=named(('Translating sleeve','Target door'))
     components=[pair for pair in pairs if pair[0] in sleeve]
     for i in range(101):
         frame=229+18*i/100
@@ -180,7 +200,7 @@ if new:
         scan_pose(frame,components,sleeve)
     for pose in (229,247,283,301):
         scene.frame_set(pose)
-        for panel in sleeve:
+        for panel in named('Translating sleeve'):
             assert abs(panel.location.length-(0 if pose in (229,301) else abs(panel['slide'][0])))<.001
 for i in range(1,201):
     scan(61+i*.6)
@@ -249,7 +269,7 @@ for group_a,group_b,travel_b in [
     (named('slat_')+named('krueger_')+named('Translating sleeve'),named('Fan cowl '),(121,142))
 ]:
     target=sweeps(group_b,*travel_b)
-    for i,left in enumerate(sweeps(group_a,1,61)+(sweeps(named('Translating sleeve'),229,247) if new and group_a!=flaps else [])):
+    for i,left in enumerate(sweeps(group_a,1,61)+(sweeps(named('Translating sleeve'),229,247) if (new or business) and group_a!=flaps else [])):
         for j,right in enumerate(target):
             for a,ta in left:
                 for b,tb in right:
@@ -263,7 +283,7 @@ for frame,degrees in [(61,0),(136,-76),(166,76),(181,0)]:
 scene.frame_set(61)
 signed=[(o,tuple(o.rotation_axis_angle)) for o in scene.objects if o.type=='EMPTY'
         and o.name.startswith(('aileron_','elevator_','rudder','trim_'))]
-assert len(signed)==(9 if wide else 7)
+assert len(signed)==(9 if wide or fleet_id=='global7500' else 7)
 for frame in (1,61):
     for joint,(angle,*axis) in signed:
         scene.frame_set(frame)

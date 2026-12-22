@@ -19,7 +19,7 @@ def points(objects):
 
 scene=bpy.context.scene
 tyres=[ob for ob in scene.objects if ob.type=='MESH' and ' tyre' in ob.name]
-archive=json.loads((model.d.ROOT/'models/c5m.json').read_text())
+archive=json.loads((model.d.ROOT/'models'/(Path(bpy.data.filepath).stem+'.json')).read_text())
 assert len(tyres)==28 and sum('rpm' in s for s in archive['surfaces'])==4
 assert set(c['id'] for c in archive['controls'])==set(s['channel'] for s in archive['surfaces'] if 'rpm' not in s)
 for spec in archive['surfaces']:
@@ -110,4 +110,4 @@ for ramp in ('forward_ramp','aft_pressure_door'):
     assert abs(toe)<.12, (ramp,toe)
 assert min(p.z for p in points(visor))>5, 'Open visor obstructs the loading entrance'
 assert abs(bpy.data.objects['Kneeling airframe'].location.z+model.DROP)<1e-5
-print('C-5M passed: 20 flush leaves (<1 mm edge tolerance), 101 wing poses, 46 retraction and 91 loading poses.')
+print(Path(bpy.data.filepath).stem,'passed: 20 flush leaves (<1 mm edge tolerance), 101 wing poses, 46 retraction and 91 loading poses.')

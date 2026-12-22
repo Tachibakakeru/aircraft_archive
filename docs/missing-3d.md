@@ -1,28 +1,24 @@
 # 飛行圖鑑待建 3D 模型清單
 
-2026-12-22 · v291 · 共 210 款，已有 72 款（34.3%），待建 138 款。
+2026-12-22 · v293 · 共 210 款，已有 82 款（39.0%），待建 128 款。
 
 以 [圖鑑索引](../data/fleet.json) 的機型 ID 對照 models 內的站用 JSON 與 [盤點檔](../data/model_inventory.json)。已有模型但尚未補齊可動部件的機型不列入。依原圖鑑分類，區域客機與支線客機分列。
 
 ## 建議順序
 
 1. **Airbus BelugaXL**。可參照 A330 家族，需另建超大貨艙、上掀艙門及尾翼。
-2. **Lockheed C-5A／B／C**。沿用 C-5M 的地面裝載與輪組架構，另核對各型引擎和特有貨艙。
+2. **其他公務機**。用本批公務機的艙門與反推檢查作為起點，先核對實際引擎、窗數及起落架，再建模。
 
 ## 依圖鑑分類
 
 名稱連到正式站機型頁。圖數為本站部位資料引用、可在本機找到的不同圖片檔數，含裁圖。只有整機照片的機型仍需補部位照。
 
-### 公務機（待建 30 款，共 31 款）
+### 公務機（待建 23 款，共 31 款）
 
 | 機型 | 圖鑑 ID | 圖數 |
 |---|---|---:|
 | [Airbus ACJ TwoTwenty](https://aircraft-archive.pages.dev/viewer?model=acj220) | `acj220` | 0 |
 | [Bombardier Challenger 3500](https://aircraft-archive.pages.dev/viewer?model=cl3500) | `cl3500` | 0 |
-| [Bombardier Challenger 650](https://aircraft-archive.pages.dev/viewer?model=cl650) | `cl650` | 0 |
-| [Bombardier Global 5500](https://aircraft-archive.pages.dev/viewer?model=global5500) | `global5500` | 0 |
-| [Bombardier Global 6500](https://aircraft-archive.pages.dev/viewer?model=global6500) | `global6500` | 0 |
-| [Bombardier Global 7500](https://aircraft-archive.pages.dev/viewer?model=global7500) | `global7500` | 0 |
 | [Bombardier Global 8000](https://aircraft-archive.pages.dev/viewer?model=global8000) | `global8000` | 0 |
 | [Cessna Citation CJ3 Gen3](https://aircraft-archive.pages.dev/viewer?model=citationcj3) | `citationcj3` | 0 |
 | [Cessna Citation CJ4 Gen3](https://aircraft-archive.pages.dev/viewer?model=citationcj4) | `citationcj4` | 0 |
@@ -41,9 +37,6 @@
 | [Embraer Praetor 500E](https://aircraft-archive.pages.dev/viewer?model=praetor500e) | `praetor500e` | 0 |
 | [Embraer Praetor 600E](https://aircraft-archive.pages.dev/viewer?model=praetor600e) | `praetor600e` | 0 |
 | [Gulfstream G400](https://aircraft-archive.pages.dev/viewer?model=g400) | `g400` | 0 |
-| [Gulfstream G500](https://aircraft-archive.pages.dev/viewer?model=g500) | `g500` | 0 |
-| [Gulfstream G600](https://aircraft-archive.pages.dev/viewer?model=g600) | `g600` | 0 |
-| [Gulfstream G700](https://aircraft-archive.pages.dev/viewer?model=g700) | `g700` | 0 |
 | [Gulfstream G800](https://aircraft-archive.pages.dev/viewer?model=g800) | `g800` | 0 |
 | [HondaJet Elite II](https://aircraft-archive.pages.dev/viewer?model=hondajet) | `hondajet` | 0 |
 | [Pilatus PC-24](https://aircraft-archive.pages.dev/viewer?model=pc24) | `pc24` | 0 |
@@ -117,7 +110,7 @@
 | [Piper M350](https://aircraft-archive.pages.dev/viewer?model=m350) | `m350` | 0 |
 | [Tecnam P2010](https://aircraft-archive.pages.dev/viewer?model=p2010) | `p2010` | 0 |
 
-### 軍用運輸機（待建 11 款，共 12 款）
+### 軍用運輸機（待建 8 款，共 12 款）
 
 | 機型 | 圖鑑 ID | 圖數 |
 |---|---|---:|
@@ -129,9 +122,6 @@
 | [Antonov An-72](https://aircraft-archive.pages.dev/viewer?model=an72) | `an72` | 0 |
 | [Antonov An-74](https://aircraft-archive.pages.dev/viewer?model=an74) | `an74` | 0 |
 | [Antonov An-8](https://aircraft-archive.pages.dev/viewer?model=an8) | `an8` | 0 |
-| [Lockheed C-5A Galaxy](https://aircraft-archive.pages.dev/viewer?model=c5a) | `c5a` | 1 |
-| [Lockheed C-5B Galaxy](https://aircraft-archive.pages.dev/viewer?model=c5b) | `c5b` | 1 |
-| [Lockheed C-5C Galaxy](https://aircraft-archive.pages.dev/viewer?model=c5c) | `c5c` | 0 |
 
 ### 渦輪螺旋槳（待建 10 款，共 13 款）
 

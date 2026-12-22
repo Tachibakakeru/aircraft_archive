@@ -447,3 +447,55 @@ python tools/check_model_inventory.py
 ```
 
 Blender 第 1–121 格收放輪組與飛控，121–181 格展示地勤及轉向，181–313 格在地面加速、減速、反推展開、加力、減速、收回及停止。GLB 匯出同一段動畫。檢查包含 301 個組合姿態、101 個獨立套筒位置、左右有號操縱面、收輪遮蔽與相鄰控制的獨立抽樣。重新匯入時請用動畫秒數對照，播放端的影格率可能不同。
+
+### C-5 原型系列與七款公務機（2026-12-22）
+
+- 圖鑑 210 型中 82 型有 3D、128 型待補。C-5A／B／C 沿用 tools/build_c5m_blender.py，以 -- c5a、c5b 或 c5c 指定，驗收後再用 tools/add_ground_access.py 加機組入口。原 C-5M 預設流程不變。TF39 的前級轉子與環形固定導流葉須分開。
+- tools/build_business_jets.py 支援 g500、g600、g700、global5500、global6500、global7500、cl650，搭配 tools/check_e195e2_blender.py 與 tools/export_blender_glb.py。公務機左右主輪各為單軸雙輪。先從正、側面排除遠側主輪在照片中造成的重疊，再判定是否需要多軸俯仰。反推須區分雙瓣與平移套筒，兩種都要驗證轉速連鎖。來源和限制見 models/blender/README.md。
+
+#### 規格、實拍與範圍
+
+| 型號 | 長 × 翼展 × 高（公尺） | 實機依據、呈現方式 |
+|---|---|---|
+| C-5A／B／C | 75.30 × 67.89 × 19.84 | [美國空軍 AMC](https://www.amc.af.mil/About-Us/Fact-Sheets/Display/Article/977534/c-5-abc-galaxy-and-c-5m-super-galaxy/) 的尺寸口徑，原始 [TF39 一級半風扇](https://faculty.ucr.edu/~chappell/INW/oldplanes/enginecase.shtml)，28 輪、跪姿、前後坡道及機組梯。A、B 以不同時期塗色區分，共用主要外形。C 型依 [太空貨物改裝說明](https://www.amc.af.mil/News/Article-Display/Article/872526/unique-c-5-completes-major-inspection/) 取消後段運兵艙，抬高後貨門分界。 |
+| [G500](https://www.gulfstream.com/en/aircraft/gulfstream-g500/) | 27.79 × 26.31 × 7.77 | PW814GA、每側 7 扇橢圓客窗 |
+| [G600](https://www.gulfstream.com/en/aircraft/gulfstream-g600/) | 29.29 × 28.70 × 7.70 | PW815GA、每側 7 扇橢圓客窗 |
+| [G700](https://www.gulfstream.com/en/aircraft/gulfstream-g700/) | 33.48 × 31.39 × 7.75 | Pearl 700、每側 10 扇橢圓客窗、[雙瓣反推](https://www.safran-group.com/products-services/gulfstream-g700-g800-nacelles) |
+| [Global 5500](https://resources.globalair.com/specs/aircraftbrochures/4430_global5500brochure.pdf#page=2) | 29.50 × 28.70 × 7.80 | Pearl 15、[雙瓣反推](https://www.safran-group.com/products-services/bombardier-global-55006500-thrust-reversers) |
+| [Global 6500](https://resources.globalair.com/specs/aircraftbrochures/4335_global-6500-brochure.pdf#page=22) | 30.30 × 28.70 × 7.80 | 相同翼展、機身加長、Pearl 15 |
+| [Global 7500](https://resources.globalair.com/specs/aircraftbrochures/4291_Global_7500_Brochure_Feb2021_ENG.pdf#page=30) | 33.80 × 31.70 × 8.20 | [Passport 短艙](https://www.nexcelle.com/about-us/programs/)、[每側四片縫翼、兩片襟翼、兩片副翼和三片多功能擾流板](https://www.tlb.gov.hk/aaia/doc/Investigation_Report_IVR-2026-01.pdf#page=8) |
+| [Challenger 650](https://aeg.caac.gov.cn/aeg/site/projectFileById/2a595433e642492da7f2564749689775#page=9) | 20.86 × 19.61 × 5.84 | [CF34-3 系列](https://technicalpublications.spiritaero.com/technical-publications/cf34-3-nacelle-78-30-00/)，滑移式套筒 |
+
+每架 data 檔保留圖說、作者、來源和授權。C-5C 的貨艙、尾翼、輪架取自該型實拍，前段共通件以 C-5A／B 照片對照，圖說標出來源機型。無法確認風扇錐標記時留素色。翼面分段、門軸、風扇直徑與葉片數、輪距、引擎支架、反推角度與起落架連桿行程為展示近似。G500／600 的反推採雙瓣示意。模型呈現機外與門後內襯，沒有建完整客艙。所有機構只供辨識，未重現全套液壓、聯鎖與飛控混控。
+
+#### 背景重建（以 C-5C 與 Global 7500 為例）
+
+```powershell
+& D:/blender.exe -b --factory-startup --python-exit-code 1 -P tools/build_c5m_blender.py -- c5c
+& D:/blender.exe -b models/blender/c5c.blend --python-exit-code 1 -P tools/check_c5m_blender.py
+& D:/blender.exe -b --python-exit-code 1 -P tools/add_ground_access.py -- c5c
+& D:/blender.exe -b --python-exit-code 1 -P tools/check_ground_access.py -- c5c
+& D:/blender.exe -b --factory-startup --python-exit-code 1 -P tools/build_business_jets.py -- global7500
+& D:/blender.exe -b models/blender/global7500.blend --python-exit-code 1 -P tools/check_e195e2_blender.py
+& D:/blender.exe -b models/blender/global7500.blend --python-exit-code 1 -P tools/export_blender_glb.py
+& D:/blender.exe -b --python-exit-code 1 -P tools/check_spoiler_bays.py
+```
+
+### 六型公務機第二版 · 2026-12-22
+
+上表列出各型原廠尺寸。核對機身、翼展與高度時以原廠數據為準。不同視角、改裝及相機透視會影響照片中的間距。副翼、縫翼與反推分件以現有可動機構為基準。重建後更新本站 JSON、Blender、GLB、縮圖和剪影。
+
+| 機型與側面實拍 | 補充資料和本版調整 |
+|---|---|
+| G500 · [N309EL](../../assets/reference/g500/fuselage.jpg) | [Gulfstream](https://www.gulfstream.com/en/aircraft/gulfstream-g500/) 規格列 14 扇橢圓窗，上一版的 12 扇有誤。採較短翼展、較陡的上彎翼尖與緊湊的窗距。另參照 [FAA 存檔的維修圖](https://downloads.regulations.gov/FAA-2023-1805-0003/attachment_6.pdf#page=19) 核對局部站位。 |
+| G600 · [I-GATC](../../assets/reference/g600/fuselage.jpg) | [Gulfstream](https://www.gulfstream.com/en/aircraft/gulfstream-g600/) 的外形、14 扇窗與 PW815GA，另以 [AVpro N920BM 第 5 頁](https://aviapages.com/media/2022/07/28/1658501754406.pdf#page=5) 的俯視、正視線圖對照翼根、翼尖和水平尾翼。該頁兩處翼展標示不同，採原廠 28.70 m。 |
+| G700 · [N706GD](../../assets/reference/g700/fuselage.jpg) | [Gulfstream](https://www.gulfstream.com/en/aircraft/gulfstream-g700/) 的外觀相片與 20 扇客窗。獨立的前機身截面與窗柱，另調整後掠翼尖、背部整流罩和 Pearl 700 短艙。 |
+| Global 5500 · [N880JV](../../assets/reference/global5500/fuselage.jpg) | [原廠 EPD](https://bombardier.com/en/Bombardier-EPD-Global5500-en.pdf?attachment=) 及 [CFS S/N 60047 第 13 頁](https://cfsjets.com/wp-content/uploads/2025/04/2021-Global-5500-SN-60047-CFS-Brochure.pdf#page=13) 的三視示意。調整翼根、平尾和輪位，客窗每側 11 扇。 |
+| Global 6500 · [CS-GLI](../../assets/reference/global6500/fuselage.jpg) | [原廠 EPD](https://bombardier.com/en/Bombardier-EPD-Global6500-en.pdf?attachment=) 及 [第 17、19 頁的機翼圖](https://resources.globalair.com/specs/aircraftbrochures/4335_global-6500-brochure.pdf#page=17)。機長增加 0.80 m，按照片改為每側 13 扇，移動窗列、行李艙與引擎站位。 |
+| Global 7500 · [T-787](../../assets/reference/global7500/fuselage.jpg) | [原廠 EPD 第 7 頁](https://www.electricmotornews.com/wp-content/uploads/2020/07/Bombardier-Global7500-Environmental-Product-Declaration-brochure-EN.pdf#page=7) 的三視草圖與 [原廠手冊第 28–29 頁](https://resources.globalair.com/specs/aircraftbrochures/4291_Global_7500_Brochure_Feb2021_ENG.pdf#page=28)。前機身、風擋、15 扇大窗、外傾翼尖、雙副翼與 Passport 引擎。 |
+
+未取得六架各自完整的原廠工程三視圖。部分圖來自經銷商或為示意草圖，不能量取精密尺寸。照片原址與授權列在各機型 data 檔。Global 的窗數為所選外觀配置，左右採對稱近似。三款 Gulfstream 都採每側兩片風擋玻璃。GVII 和較早兩款 Global 各保留共用前段，詳見[共用檢查](../../docs/model-reuse-audit.md)。
+
+[FAA Aircraft Characteristics Database](https://www.faa.gov/airports/engineering/aircraft_char_database) 的 2024-10 資料提供 GA5C、GA6C 及 GL7T 的前後輪軸距，本版分別取 13.716、13.716、13.472 m。G700 暫估 15.75 m。Global 5500 和 6500 暫按 GL5T 與 GLEX 取 14.752、15.149 m。外側胎面總寬與支柱中線距分開計算。局部截面、主翼站位、窗框、出入口、滑軌、短艙與門軸仍是外觀近似。
+
+驗證重點為正側面輪廓、客窗列數、風擋分片、方向舵對垂尾與頂罩、行李艙門對翼根整流罩、收輪與艙門時序、襟翼與滑軌全行程。GLB 重新匯入後比對第 229、247、301 格的反推門開合及相鄰格的轉子。檢測僅涵蓋指定網格組合及抽樣姿態。

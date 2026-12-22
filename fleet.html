@@ -18,7 +18,7 @@
 <script src="js/transition.js?v=6"></script>
 <script src="js/sitebar.js?v=254" defer></script>
 <script src="js/extras.js?v=6" defer></script>
-<script src="js/motion.js?v=22" defer></script>
+<script src="js/motion.js?v=25" defer></script>
 </head>
 <body>
 
@@ -84,7 +84,7 @@
 (async () => {
   const grid = document.getElementById("fleet-grid");
   try {
-    const res = await fetch("data/fleet.json?v=291");
+    const res = await fetch("data/fleet.json?v=296");
     if (!res.ok) throw new Error(res.status);
     const fleet = await res.json();
 

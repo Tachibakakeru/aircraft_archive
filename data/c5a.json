@@ -7,7 +7,9 @@
   },
   "sources": [
     "https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/1232198/lockheed-c-5a-galaxy/",
-    "https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104492/c-5m-super-galaxy/"
+    "https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104492/c-5m-super-galaxy/",
+    "https://www.amc.af.mil/About-Us/Fact-Sheets/Display/Article/977534/c-5-abc-galaxy-and-c-5m-super-galaxy/",
+    "https://faculty.ucr.edu/~chappell/INW/oldplanes/enginecase.shtml"
   ],
   "specifications": {
     "機組員與載客": [
@@ -31,7 +33,7 @@
     "尺寸": [
       [
         "全長",
-        "75.3 m"
+        "75.30 m"
       ],
       [
         "翼展",
@@ -89,13 +91,15 @@
   },
   "partOrder": [
     "overview",
+    "cockpit",
     "windshield",
     "fuselage",
     "engine",
+    "wingtip",
     "wing",
     "vstab",
-    "gear",
-    "cockpit"
+    "hstab",
+    "gear"
   ],
   "parts": {
     "overview": {
@@ -160,7 +164,32 @@
       "specs": [],
       "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/c5a/window-front.jpg?v=21a96241980b",
+          "caption": {
+            "zh": "Lockheed C-5A Galaxy 前風擋（裁切）",
+            "en": "Lockheed C-5A Galaxy windshield (crop)",
+            "ja": "Lockheed C-5A Galaxy 前面窓（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Lockheed_C-5A_Galaxy_(27575220753).jpg",
+          "author": "Clemens Vasters from Viersen, Germany, Germany",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        },
+        {
+          "src": "assets/reference/c5a/window-side.jpg?v=7905207157b8",
+          "caption": {
+            "zh": "Lockheed C-5A Galaxy 側窗（裁切）",
+            "en": "Lockheed C-5A Galaxy side windows (crop)",
+            "ja": "Lockheed C-5A Galaxy 側面窓（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Lockheed_C-5A_Galaxy_(27575220753).jpg",
+          "author": "Clemens Vasters from Viersen, Germany, Germany",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
     },
     "fuselage": {
       "name": {
@@ -190,7 +219,20 @@
       ],
       "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/c5a/fuselage.jpg?v=2f8e83cf86bf",
+          "caption": {
+            "zh": "Lockheed C-5A Galaxy 機身與艙門（裁切）",
+            "en": "Lockheed C-5A Galaxy fuselage and doors (crop)",
+            "ja": "Lockheed C-5A Galaxy 胴体とドア（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:137th_Airlift_Squadron_-_Lockheed_C-5A_Galaxy_69-0001.jpg",
+          "author": "United States Air Force",
+          "license": "US public domain",
+          "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-Military-Air_Force"
+        }
+      ]
     },
     "engine": {
       "name": {
@@ -200,9 +242,9 @@
       },
       "en": "ENGINE",
       "summary": {
-        "zh": "四具 TF39 是家族早期的高旁通比渦扇；日後 C-5M 改用 CF6 系。",
-        "en": "Four high-bypass TF39 turbofans powered the early Galaxy; the C-5M switched to the CF6 family.",
-        "ja": "初期型は高バイパス比ターボファンTF39を4基搭載。C-5MはCF6系列に換装された。"
+        "zh": "四具 GE TF39 採一級半風扇。從進氣口可看到較小的前轉子，外圍一圈為固定導流葉片，後方才是全徑風扇。",
+        "en": "Four GE TF39s. An annulus of stationary vanes surrounds the smaller forward rotor, ahead of the full-span fan.",
+        "ja": "GE TF39 を4基搭載。小径の前段ローターを固定案内翼が囲み、奥には全径ファンがあります。"
       },
       "specs": [
         [
@@ -216,7 +258,20 @@
       ],
       "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/c5a/engine.jpg?v=7ea58762aaad",
+          "caption": {
+            "zh": "Lockheed C-5A Galaxy 發動機（裁切）",
+            "en": "Lockheed C-5A Galaxy engine (crop)",
+            "ja": "Lockheed C-5A Galaxy エンジン（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Lockheed_C-5A_Galaxy_(27575220753).jpg",
+          "author": "Clemens Vasters from Viersen, Germany, Germany",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
     },
     "wing": {
       "name": {
@@ -238,7 +293,20 @@
       ],
       "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/c5a/wing.jpg?v=e8653530c98b",
+          "caption": {
+            "zh": "Lockheed C-5A Galaxy 主翼（裁切）",
+            "en": "Lockheed C-5A Galaxy wing (crop)",
+            "ja": "Lockheed C-5A Galaxy 主翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Lockheed_C-5A_Galaxy_(27575220753).jpg",
+          "author": "Clemens Vasters from Viersen, Germany, Germany",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
     },
     "vstab": {
       "name": {
@@ -260,7 +328,20 @@
       ],
       "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/c5a/vstab.jpg?v=9b3eb1673927",
+          "caption": {
+            "zh": "Lockheed C-5A Galaxy 垂直尾翼（裁切）",
+            "en": "Lockheed C-5A Galaxy vertical tail (crop)",
+            "ja": "Lockheed C-5A Galaxy 垂直尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Lockheed_C-5A_Galaxy_(27575220753).jpg",
+          "author": "Clemens Vasters from Viersen, Germany, Germany",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
     },
     "gear": {
       "name": {
@@ -277,7 +358,20 @@
       "specs": [],
       "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/c5a/gear.jpg?v=3a8d0bd2627f",
+          "caption": {
+            "zh": "Lockheed C-5A Galaxy 主起落架（裁切）",
+            "en": "Lockheed C-5A Galaxy main landing gear (crop)",
+            "ja": "Lockheed C-5A Galaxy 主脚（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:137th_Airlift_Squadron_-_Lockheed_C-5A_Galaxy_69-0001.jpg",
+          "author": "United States Air Force",
+          "license": "US public domain",
+          "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-Military-Air_Force"
+        }
+      ]
     },
     "cockpit": {
       "name": {
@@ -299,7 +393,80 @@
       ],
       "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/c5a/cockpit.jpg?v=7ea2ffb943a8",
+          "caption": {
+            "zh": "Lockheed C-5A Galaxy 駕駛艙外觀（裁切）",
+            "en": "Lockheed C-5A Galaxy flight deck exterior (crop)",
+            "ja": "Lockheed C-5A Galaxy 操縦室の外観（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Lockheed_C-5A_Galaxy_(27575220753).jpg",
+          "author": "Clemens Vasters from Viersen, Germany, Germany",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖小翼",
+        "en": "Wingtip device",
+        "ja": "翼端装置"
+      },
+      "en": "WINGTIP DEVICE",
+      "summary": {
+        "zh": "主翼由翼根向外下斜，末端為圓弧收邊，沒有高聳的翼尖小翼。",
+        "en": "The wing slopes down outboard and ends in a rounded tip without an upright winglet.",
+        "ja": "主翼には下反角があり、翼端は丸く、垂直に立つウイングレットはありません。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/c5a/wingtip.jpg?v=996d9004b8b1",
+          "caption": {
+            "zh": "Lockheed C-5A Galaxy 翼尖（裁切）",
+            "en": "Lockheed C-5A Galaxy wingtip (crop)",
+            "ja": "Lockheed C-5A Galaxy 翼端（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:137th_Airlift_Squadron_-_Lockheed_C-5A_Galaxy_69-0001.jpg",
+          "author": "United States Air Force",
+          "license": "US public domain",
+          "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-Military-Air_Force"
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "HORIZONTAL STABILIZER",
+      "summary": {
+        "zh": "高置的水平尾翼跨過垂尾頂端。調整安定面配平時，升降舵會隨安定面一起移動。",
+        "en": "The stabilizer straddles the top of the fin. Its elevators move with it when trim changes.",
+        "ja": "垂直尾翼の頂部に水平安定板があり、トリム操作に合わせて昇降舵も移動します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/c5a/hstab.jpg?v=b5ab003c16b2",
+          "caption": {
+            "zh": "Lockheed C-5A Galaxy 水平尾翼（裁切）",
+            "en": "Lockheed C-5A Galaxy horizontal tail (crop)",
+            "ja": "Lockheed C-5A Galaxy 水平尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Lockheed_C-5A_Galaxy_(27575220753).jpg",
+          "author": "Clemens Vasters from Viersen, Germany, Germany",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
     }
   }
 }

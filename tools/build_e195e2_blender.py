@@ -108,7 +108,7 @@ def flight_deck_window(side, front, *, brow=3.62, post_base=2.38, side_end=3.76,
     d.mesh(name+' seal',ring(1)+ring(.94),d.grid_faces(2,n,caps=False),'trim',part)
 
 
-def opening_door(hull, key, station, width, sill, height, side, cargo=False, inward=False):
+def opening_door(hull, key, station, width, sill, height, side, cargo=False, inward=False, stairs=False):
     # Cut a recessed opening with jambs and an inner wall so the open door reveals a hold.
     top = sill + height
     depth=max(2.08,max(row[1] for row in HULL))
@@ -127,7 +127,16 @@ def opening_door(hull, key, station, width, sill, height, side, cargo=False, inw
         return Vector((X(s),side*radius*math.sqrt(1-((z-centre)/h)**2),z))
 
     mid = station+width/2
-    if cargo:
+    if stairs:
+        hinge=skin(mid,sill)+Vector((0,side*.035,0))
+        d.joint(key,hinge,(1,0,0),-side*rad(126),'cabin_doors','fuselage')
+        for j in range(7):
+            z=sill+height*(j+.925)/7.42
+            p=skin(mid,z)
+            d.extrude('Airstair tread '+str(j),[(X(station+dx),p.y-side*dy,z-.51*dy)
+                      for dx,dy in ((.08,.05),(width-.08,.05),(width-.08,.29),(.08,.29))],
+                      (0,0,.045),'trim','fuselage',key)
+    elif cargo:
         if inward:
             # 737 MAX: top hinge within the skin thickness. Stow the curved leaf
             # under the cabin floor, with its upper and lower edges level.
@@ -260,7 +269,7 @@ def tail():
         h.hinged('elevator_'+tag,.74,5,.717,rad(23),'elevators','hstab','control',DOWN,parent=key)
 
 
-def engine(side,*,cf34=False,installation=None):
+def engine(side,*,cf34=False,installation=None,target=False):
     pos=(X(10.25),4.15*side,1.28) if cf34 else (X(13.46-SHIFT),4.87*side,1.76)
     # CF34-8E fan diameter 46.2 in. Its core projects behind a shorter bypass duct.
     radial=.632 if cf34 else 1
@@ -315,6 +324,22 @@ def engine(side,*,cf34=False,installation=None):
                                z+(r+.002)*radial*math.sin(a)))
         d.mesh('Spinner spiral '+tag,stripe,d.grid_faces(121,2,False,False),'white','engine',k)
     shell_ring('Core and exhaust',[(.69,.99),(.72,.04),(1.96,.91),(2.68,.89),(3.36,.74),(3.95,.43),(4.05,.04)],'dark')
+    if target:
+        # Two opposed buckets at the nozzle, rotating about transverse pins.
+        shell_ring('Bypass duct',[(2.06,1.235),(3.20,1.165),(3.93,1.025),(3.99,.986)],'white')
+        shell_ring('Tailpipe',[(3.96,.94),(4.05,.85),(4.07,.813)],'steel')
+        shell_ring('Exhaust liner',[(4.055,.839),(4.05,.01)],'dark')
+        for sign in (1,-1):
+            key=f'bucket_{tag}_{sign}'
+            pivot=(x-5.51*axial,y,z)
+            d.joint(key,pivot,(0,1,0),-sign*rad(87),'reverse','engine')
+            vertices=[]
+            for depth,radius in section_size([(4.02,1.025),(4.75,.976),(5.51,.895),(5.48,.845)]):
+                for i in range(41):
+                    a=math.pi*(.006+.988*i/40)
+                    vertices.append((x-depth,y+radius*math.cos(a),z+sign*radius*math.sin(a)))
+            d.mesh('Target door '+key,vertices,d.grid_faces(4,41,False,False),'white','engine',key)
+        return
     k='reverse_'+tag
     d.joint(k,pos,(1,0,0),0,'reverse','engine')
     # The top strip is fixed to the pylon. Only the surrounding sleeve translates.

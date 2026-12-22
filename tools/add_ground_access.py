@@ -20,7 +20,7 @@ from mathutils.bvhtree import BVHTree
 
 ROOT = Path(__file__).resolve().parents[1]
 LENGTH = dict(a321=44.51, a321n=44.51, a320n=37.57, a319n=33.84, a321xlr=44.51, a359=66.8, concorde=61.66,
-              dreamlifter=71.68, atr72=27.166, atr72f=27.166, an225=84., c5m=75.3)
+              dreamlifter=71.68, atr72=27.166, atr72f=27.166, an225=84., c5m=75.3, c5a=75.3, c5b=75.3, c5c=75.3)
 LABELS = {
     "reverse": ("反推裝置", "Thrust reversers", "逆推力装置"),
     "trim": ("水平尾翼配平", "Stabilizer trim", "水平安定板トリム"),
@@ -824,7 +824,7 @@ class Retrofit:
             door("access-service","service_door",20.75,.73,1.27,1.72,1)
             for index,center in ((0,4.07),(3,-4.06)):
                 self.cowls(lambda r:r["index"]==index,center,3.20,3.90,3.76,.56,"engine_access")
-        elif self.name=="c5m":
+        elif self.name in ("c5m","c5a","c5b","c5c"):
             door("access-crew","crew_door",12.1,.85,2.98,1.80,-1,"stairs")
         elif self.name=="an225":
             door("access-crew","crew_door",14.1,.86,3.32,1.75,-1)

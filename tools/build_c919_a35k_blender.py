@@ -218,11 +218,14 @@ def wing(side,tag,plan=None):
             panels.open_wheel_bay(ob,*MAIN[:2],2.75 if WIDE else 2.185,ROOF)
     cut(box)
     cut(w.solid('Root trailing edge',[1.2,root-.025],.701,1,'white','wing'))
-    w.solid('Root nose',[1.2,slats[0][0]-.18],0,.169,'white','wing')
+    w.solid('Root nose',[1.2,slats[0][0]-.18 if slats else root],0,.169,'white','wing')
     for i,(u,v) in enumerate(spans):
         w.spoiler(f'spoiler_{tag}_{i}',u,v,.485,.665,43)
     guide='leading_edge_tracks_'+tag
-    d.joint(guide,w.point(kink,.15),(0,1,0),0,'slats','wing')
+    if not slats:
+        w.solid('Fixed leading edge '+tag,[root,kink,tip],0,.169,'white','wing')
+    else:
+        d.joint(guide,w.point(kink,.15),(0,1,0),0,'slats','wing')
     for i,(u,v) in enumerate(slats):
         if i and u-slats[i-1][1]>.3:
             w.solid('Pylon leading edge '+tag,[slats[i-1][1]+.108,u-.113],0,.169,'white','wing')
@@ -327,17 +330,22 @@ def rolling_gear(tag,side,kit=None):
     scale=(kit.bar_scale if kit else 1.45 if WIDE else 1)* (1 if main else .79)
     def bar(name,a,b,r,mat='trim',joint=key):
         c.rod(name+' '+tag,a,b,r*scale,d.M[mat],'gear',joint)
-    bar('Upper oleo',pivot,pivot.lerp(axle,.62),.135)
+    trailing=main and getattr(kit,'trailing',False)
+    knuckle=axle+Vector((.268,0,.215)) if trailing else axle
+    bar('Upper oleo',pivot,pivot.lerp(knuckle,.62),.135)
     low=key
     if not main:
         low='steer_nose'
         d.joint(low,axle,UP,rad(76),'steer','gear',parent=key)
-    bar('Piston',pivot.lerp(axle,.6),axle,.097,'steel',low)
+    bar('Piston',pivot.lerp(knuckle,.6),knuckle,.097,'steel',low)
+    if trailing:
+        bar('Trailing link',knuckle,axle,.105)
+        bar('Trailing link damper',pivot.lerp(knuckle,.48),axle,.055,'steel')
     for pos in ((-.36,.36) if main and kit and WIDE else (-.405,.405) if main and WIDE else (.39,)):
         start=pivot+Vector((pos,-side*.26,-.08))
         elbow=start.lerp(axle,.29)+Vector((0,-side*(.18 if WIDE else .053),0))
         bar('Drag brace',start,elbow,.054)
-        bar('Drag brace lower',elbow,pivot.lerp(axle,.57),.043,'steel')
+        bar('Drag brace lower',elbow,pivot.lerp(knuckle,.57),.043,'steel')
     offsets=(0,)
     if main and WIDE:
         reach=kit.reach if kit else .9905 if NEO else 1.397

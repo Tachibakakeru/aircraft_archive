@@ -11,7 +11,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 import build_c919_a35k_blender as air
 from build_c919_a35k_blender import d,c,jets,panels,rad,UP,DOWN,SIDES
 
-ID=sys.argv[-1]
+ID=sys.argv[-1] if __name__=='__main__' else 'c909'
 DREAM=ID=='b78x'
 X9=ID=='b779'
 TWIN=ID in ('b779','b77f')

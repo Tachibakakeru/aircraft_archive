@@ -7,7 +7,9 @@
   },
   "sources": [
     "https://www.nasa.gov/wp-content/uploads/2023/04/1985.pdf",
-    "https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104492/c-5m-super-galaxy/"
+    "https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104492/c-5m-super-galaxy/",
+    "https://www.amc.af.mil/About-Us/Fact-Sheets/Display/Article/977534/c-5-abc-galaxy-and-c-5m-super-galaxy/",
+    "https://faculty.ucr.edu/~chappell/INW/oldplanes/enginecase.shtml"
   ],
   "specifications": {
     "機組員與載客": [
@@ -27,7 +29,7 @@
     "尺寸": [
       [
         "全長",
-        "75.3 m"
+        "75.30 m"
       ],
       [
         "翼展",
@@ -47,11 +49,14 @@
   },
   "partOrder": [
     "overview",
+    "cockpit",
     "windshield",
     "fuselage",
     "engine",
+    "wingtip",
     "wing",
     "vstab",
+    "hstab",
     "gear"
   ],
   "parts": {
@@ -117,7 +122,32 @@
       "specs": [],
       "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/c5b/window-front.jpg?v=ec8bbc3491f9",
+          "caption": {
+            "zh": "Lockheed C-5B Galaxy 前風擋（裁切）",
+            "en": "Lockheed C-5B Galaxy windshield (crop)",
+            "ja": "Lockheed C-5B Galaxy 前面窓（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:A_right_side_view_of_a_75th_Airlift_Squadron_(75th_AS)_C-5B_Galaxy_aircraft_landing_on_base_F-3282-SPT-92-000167-XX-0696.jpg",
+          "author": "Staff Sgt. John McDowell",
+          "license": "US public domain",
+          "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-Military-Air_Force"
+        },
+        {
+          "src": "assets/reference/c5b/window-side.jpg?v=1320fbc81b7e",
+          "caption": {
+            "zh": "Lockheed C-5B Galaxy 側窗（裁切）",
+            "en": "Lockheed C-5B Galaxy side windows (crop)",
+            "ja": "Lockheed C-5B Galaxy 側面窓（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:A_right_side_view_of_a_75th_Airlift_Squadron_(75th_AS)_C-5B_Galaxy_aircraft_landing_on_base_F-3282-SPT-92-000167-XX-0696.jpg",
+          "author": "Staff Sgt. John McDowell",
+          "license": "US public domain",
+          "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-Military-Air_Force"
+        }
+      ]
     },
     "fuselage": {
       "name": {
@@ -134,7 +164,20 @@
       "specs": [],
       "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/c5b/fuselage.jpg?v=18aa817006b3",
+          "caption": {
+            "zh": "Lockheed C-5B Galaxy 機身與艙門（裁切）",
+            "en": "Lockheed C-5B Galaxy fuselage and doors (crop)",
+            "ja": "Lockheed C-5B Galaxy 胴体とドア（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:A_right_side_view_of_a_75th_Airlift_Squadron_(75th_AS)_C-5B_Galaxy_aircraft_landing_on_base_F-3282-SPT-92-000167-XX-0696.jpg",
+          "author": "Staff Sgt. John McDowell",
+          "license": "US public domain",
+          "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-Military-Air_Force"
+        }
+      ]
     },
     "engine": {
       "name": {
@@ -144,9 +187,9 @@
       },
       "en": "ENGINE",
       "summary": {
-        "zh": "延續 TF39 與四發翼下構型。辨識 B 型應以機身編號或可靠圖說輔助。",
-        "en": "It retained four underwing TF39s. A reliable caption or serial number helps identify a B-model airframe.",
-        "ja": "翼下のTF39を4基装備する構成を継承。B型の識別には機体番号や信頼できる写真説明も重要。"
+        "zh": "四具 GE TF39 採一級半風扇。從進氣口可看到較小的前轉子，外圍一圈為固定導流葉片，後方才是全徑風扇。",
+        "en": "Four GE TF39s. An annulus of stationary vanes surrounds the smaller forward rotor, ahead of the full-span fan.",
+        "ja": "GE TF39 を4基搭載。小径の前段ローターを固定案内翼が囲み、奥には全径ファンがあります。"
       },
       "specs": [
         [
@@ -156,7 +199,20 @@
       ],
       "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/c5b/engine.jpg?v=7db255b77478",
+          "caption": {
+            "zh": "Lockheed C-5B Galaxy 發動機（裁切）",
+            "en": "Lockheed C-5B Galaxy engine (crop)",
+            "ja": "Lockheed C-5B Galaxy エンジン（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:A_right_side_view_of_a_75th_Airlift_Squadron_(75th_AS)_C-5B_Galaxy_aircraft_landing_on_base_F-3282-SPT-92-000167-XX-0696.jpg",
+          "author": "Staff Sgt. John McDowell",
+          "license": "US public domain",
+          "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-Military-Air_Force"
+        }
+      ]
     },
     "wing": {
       "name": {
@@ -178,7 +234,20 @@
       ],
       "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/c5b/wing.jpg?v=d0a542085bb3",
+          "caption": {
+            "zh": "Lockheed C-5B Galaxy 主翼（裁切）",
+            "en": "Lockheed C-5B Galaxy wing (crop)",
+            "ja": "Lockheed C-5B Galaxy 主翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:81bm_-_United_States_Air_Force_Lockheed_C-5B_Galaxy;_86-0024@ZRH;27.01.2000_(5326775089).jpg",
+          "author": "Aero Icarus from Zürich, Switzerland",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+        }
+      ]
     },
     "vstab": {
       "name": {
@@ -200,7 +269,20 @@
       ],
       "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/c5b/vstab.jpg?v=80fa7f8f7785",
+          "caption": {
+            "zh": "Lockheed C-5B Galaxy 垂直尾翼（裁切）",
+            "en": "Lockheed C-5B Galaxy vertical tail (crop)",
+            "ja": "Lockheed C-5B Galaxy 垂直尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:81bm_-_United_States_Air_Force_Lockheed_C-5B_Galaxy;_86-0024@ZRH;27.01.2000_(5326775089).jpg",
+          "author": "Aero Icarus from Zürich, Switzerland",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+        }
+      ]
     },
     "gear": {
       "name": {
@@ -217,7 +299,110 @@
       "specs": [],
       "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/c5b/gear.jpg?v=67408086203d",
+          "caption": {
+            "zh": "Lockheed C-5B Galaxy 主起落架（裁切）",
+            "en": "Lockheed C-5B Galaxy main landing gear (crop)",
+            "ja": "Lockheed C-5B Galaxy 主脚（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:A_right_side_view_of_a_75th_Airlift_Squadron_(75th_AS)_C-5B_Galaxy_aircraft_landing_on_base_F-3282-SPT-92-000167-XX-0696.jpg",
+          "author": "Staff Sgt. John McDowell",
+          "license": "US public domain",
+          "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-Military-Air_Force"
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "COCKPIT",
+      "summary": {
+        "zh": "駕駛艙位在上層前端，正下方是可掀起的機鼻貨門。開啟跪姿裝卸時，可觀察風擋保持在原位，機鼻沿前緣向上掀起。",
+        "en": "The flight deck occupies the front of the upper deck, above the loading entrance. Watch the nose visor rise while the windshield stays fixed to the airframe.",
+        "ja": "操縦室は上層前部の貨物入口の上にあります。機首扉を上げても、前面窓は機体に固定されたままです。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/c5b/cockpit.jpg?v=117813c4a36f",
+          "caption": {
+            "zh": "Lockheed C-5B Galaxy 駕駛艙外觀（裁切）",
+            "en": "Lockheed C-5B Galaxy flight deck exterior (crop)",
+            "ja": "Lockheed C-5B Galaxy 操縦室の外観（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:A_right_side_view_of_a_75th_Airlift_Squadron_(75th_AS)_C-5B_Galaxy_aircraft_landing_on_base_F-3282-SPT-92-000167-XX-0696.jpg",
+          "author": "Staff Sgt. John McDowell",
+          "license": "US public domain",
+          "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-Military-Air_Force"
+        }
+      ]
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖小翼",
+        "en": "Wingtip device",
+        "ja": "翼端装置"
+      },
+      "en": "WINGTIP DEVICE",
+      "summary": {
+        "zh": "主翼由翼根向外下斜，末端為圓弧收邊，沒有高聳的翼尖小翼。",
+        "en": "The wing slopes down outboard and ends in a rounded tip without an upright winglet.",
+        "ja": "主翼には下反角があり、翼端は丸く、垂直に立つウイングレットはありません。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/c5b/wingtip.jpg?v=b36ff22885f0",
+          "caption": {
+            "zh": "Lockheed C-5B Galaxy 翼尖（裁切）",
+            "en": "Lockheed C-5B Galaxy wingtip (crop)",
+            "ja": "Lockheed C-5B Galaxy 翼端（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:81bm_-_United_States_Air_Force_Lockheed_C-5B_Galaxy;_86-0024@ZRH;27.01.2000_(5326775089).jpg",
+          "author": "Aero Icarus from Zürich, Switzerland",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "HORIZONTAL STABILIZER",
+      "summary": {
+        "zh": "高置的水平尾翼跨過垂尾頂端。調整安定面配平時，升降舵會隨安定面一起移動。",
+        "en": "The stabilizer straddles the top of the fin. Its elevators move with it when trim changes.",
+        "ja": "垂直尾翼の頂部に水平安定板があり、トリム操作に合わせて昇降舵も移動します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/c5b/hstab.jpg?v=2bd30121f949",
+          "caption": {
+            "zh": "Lockheed C-5B Galaxy 水平尾翼（裁切）",
+            "en": "Lockheed C-5B Galaxy horizontal tail (crop)",
+            "ja": "Lockheed C-5B Galaxy 水平尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:81bm_-_United_States_Air_Force_Lockheed_C-5B_Galaxy;_86-0024@ZRH;27.01.2000_(5326775089).jpg",
+          "author": "Aero Icarus from Zürich, Switzerland",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+        }
+      ]
     }
   }
 }

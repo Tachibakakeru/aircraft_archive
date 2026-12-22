@@ -6,7 +6,8 @@
     "ja": "高速巡航と新設計の大型客室を両立する双発ビジネスジェットです。"
   },
   "sources": [
-    "https://www.gulfstream.com/en/aircraft/gulfstream-g500"
+    "https://www.gulfstream.com/en/aircraft/gulfstream-g500",
+    "https://www.gulfstream.com/en/aircraft/gulfstream-g500/"
   ],
   "specifications": {
     "機組員與載客": [
@@ -21,8 +22,16 @@
     ],
     "尺寸": [
       [
+        "全長",
+        "27.79 m"
+      ],
+      [
         "翼展",
-        "26.3 m"
+        "26.31 m"
+      ],
+      [
+        "機高",
+        "7.77 m"
       ]
     ],
     "性能": [
@@ -37,5 +46,353 @@
         "2 × Pratt & Whitney PW814GA"
       ]
     ]
-  }
+  },
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "en": "OVERALL PROFILE",
+      "summary": {
+        "zh": "強調高速巡航與大型全新客艙的雙發公務機。",
+        "en": "A twinjet combining high-speed cruise with a clean-sheet large cabin.",
+        "ja": "高速巡航と新設計の大型客室を両立する双発ビジネスジェットです。"
+      },
+      "specs": [
+        [
+          "全長",
+          "27.79 m"
+        ],
+        [
+          "翼展",
+          "26.31 m"
+        ],
+        [
+          "機高",
+          "7.77 m"
+        ]
+      ],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/g500/overview.jpg?v=dba2a507bbd0",
+          "caption": {
+            "zh": "Gulfstream G500 全機外觀（裁切）",
+            "en": "Gulfstream G500 exterior (crop)",
+            "ja": "Gulfstream G500 機体全景（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N2320C_(55104865502).jpg",
+          "author": "Liam Thompson",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "COCKPIT",
+      "summary": {
+        "zh": "Symmetry 駕駛艙採主動連動側桿，兩名飛行員可感知對方的操縱輸入。",
+        "en": "The Symmetry flight deck uses linked active sidesticks so each pilot can feel the other’s inputs.",
+        "ja": "Symmetry 操縦室のアクティブ・サイドスティックは左右が連動し、相手の操作を感じ取れます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/g500/cockpit.jpg?v=789a643e981f",
+          "caption": {
+            "zh": "Gulfstream G500 駕駛艙外觀（裁切）",
+            "en": "Gulfstream G500 flight deck exterior (crop)",
+            "ja": "Gulfstream G500 操縦室の外観（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Gulfstream_GVII-G500_G500_(N142HC,_cn_72008)_(10-20-2022).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "en": "COCKPIT WINDOWS",
+      "summary": {
+        "zh": "從正面看中央窗柱和風擋的斜度，再從側面找出後緣，對照第一扇橢圓客窗。",
+        "en": "Compare the centre post and windshield rake with the trailing edge of the side glass and the first oval cabin window.",
+        "ja": "正面の中央窓柱や傾斜と、側窓の後縁や最初の楕円形客室窓を見比べてください。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/g500/window-front.jpg?v=e85d8cf3cc3e",
+          "caption": {
+            "zh": "Gulfstream G500 前風擋（裁切）",
+            "en": "Gulfstream G500 windshield (crop)",
+            "ja": "Gulfstream G500 前面窓（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Gulfstream_GVII-G500_G500_(N142HC,_cn_72008)_(10-20-2022).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "src": "assets/reference/g500/window-side.jpg?v=1d4f74ff458e",
+          "caption": {
+            "zh": "Gulfstream G500 側窗（裁切）",
+            "en": "Gulfstream G500 side windows (crop)",
+            "ja": "Gulfstream G500 側面窓（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N2320C_(55104865502).jpg",
+          "author": "Liam Thompson",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "FUSELAGE",
+      "summary": {
+        "zh": "機身長 27.79 公尺。大型橢圓客窗共 14 扇，左側前門向下展開為登機梯。",
+        "en": "The 27.79 m airframe has 14 large oval windows. The forward left door lowers to form a stairway.",
+        "ja": "全長27.79 m。大きな楕円形客室窓が14枚あり、左前方の扉が階段になります。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "G500 和 G600 都有 14 扇客窗。若兩架並排，G500 的機身短 1.50 公尺，翼展也少 2.39 公尺。",
+        "en": "Both jets have 14 cabin windows. Next to the G600, the G500 is 1.50 m shorter and spans 2.39 m less.",
+        "ja": "G500 と G600 の客室窓はともに14枚。並べると G500 は全長が1.50 m、翼幅が2.39 m 小さいことが分かります。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/g500/fuselage.jpg?v=8a7163a90b2a",
+          "caption": {
+            "zh": "Gulfstream G500 機身與艙門（裁切）",
+            "en": "Gulfstream G500 fuselage and doors (crop)",
+            "ja": "Gulfstream G500 胴体とドア（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Gulfstream_Aerospace_G500_-_G-VII_(c-n_72135,_N309EL)_2025-11-05_Andre_Gerwing_Collection_ID_027264.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎",
+        "en": "Engine",
+        "ja": "エンジン"
+      },
+      "en": "ENGINE",
+      "summary": {
+        "zh": "2 × Pratt & Whitney PW814GA。雙發位於後機身兩側，觀察短艙後段的反推機構，與前端維修用風扇罩分開操作。",
+        "en": "2 × Pratt & Whitney PW814GA. Compare the thrust reverser at the rear of each aft-mounted nacelle with its forward service cowls.",
+        "ja": "2 × Pratt & Whitney PW814GA。胴体後方の左右に搭載。ナセル後部の逆推力装置と前部の整備用カウルを別々に操作できます。"
+      },
+      "specs": [
+        [
+          "型號",
+          "2 × Pratt & Whitney PW814GA"
+        ]
+      ],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/g500/engine.jpg?v=d96e55c891ff",
+          "caption": {
+            "zh": "Gulfstream G500 發動機（裁切）",
+            "en": "Gulfstream G500 engine (crop)",
+            "ja": "Gulfstream G500 エンジン（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Gulfstream_GVII-G500_G500_(N142HC,_cn_72008)_(10-20-2022).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖小翼",
+        "en": "Wingtip device",
+        "ja": "翼端装置"
+      },
+      "en": "WINGTIP DEVICE",
+      "summary": {
+        "zh": "翼尖平滑向上後方延伸。從機翼前方可以看清上彎弧度。",
+        "en": "The tip sweeps up and aft. A head-on view reveals the curvature.",
+        "ja": "翼端は後方に向かって立ち上がります。正面から曲がり方を確認できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/g500/wingtip.jpg?v=dadfc147de6e",
+          "caption": {
+            "zh": "Gulfstream G500 翼尖（裁切）",
+            "en": "Gulfstream G500 wingtip (crop)",
+            "ja": "Gulfstream G500 翼端（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N2320C_(55104865502).jpg",
+          "author": "Liam Thompson",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "WING",
+      "summary": {
+        "zh": "翼展 26.31 公尺。上翼面擾流板打開時，可觀察下方凹槽、連桿與後方襟翼的相對位置。",
+        "en": "Span 26.31 m. Raise the spoilers to see their recessed bays and links just ahead of the flaps.",
+        "ja": "翼幅26.31 m。スポイラーを開いて、収納部、リンク、後ろのフラップの位置関係を確認できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/g500/wing.jpg?v=c434139865ec",
+          "caption": {
+            "zh": "Gulfstream G500 主翼（裁切）",
+            "en": "Gulfstream G500 wing (crop)",
+            "ja": "Gulfstream G500 主翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N2320C_(55104865502).jpg",
+          "author": "Liam Thompson",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "VERTICAL STABILIZER",
+      "summary": {
+        "zh": "機高 7.77 公尺。垂尾上端支撐水平安定面，後緣的方向舵控制偏航。",
+        "en": "Height 7.77 m. The fin supports the stabilizer at its tip. The trailing rudder controls yaw.",
+        "ja": "全高7.77 m。垂直尾翼の頂部は水平安定板を支え、後縁の方向舵はヨーを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/g500/vstab.jpg?v=5206d713706e",
+          "caption": {
+            "zh": "Gulfstream G500 垂直尾翼（裁切）",
+            "en": "Gulfstream G500 vertical tail (crop)",
+            "ja": "Gulfstream G500 垂直尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:BAIRLINE_FLUG_GMBH_GULFSTREAM_G500_OE-LUB_(52889731126).jpg",
+          "author": "simon butler from halesowen, uk",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "HORIZONTAL STABILIZER",
+      "summary": {
+        "zh": "T 形尾翼把水平安定面抬到引擎上方。分別操作配平與升降舵，對照整片和後緣的動作。",
+        "en": "The T-tail places the stabilizer above the engines. Compare stabilizer trim with elevator deflection.",
+        "ja": "T字尾翼はエンジンより高い位置にあります。安定板全体のトリムと後縁の昇降舵の動きを比較できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/g500/hstab.jpg?v=20f23f04e378",
+          "caption": {
+            "zh": "Gulfstream G500 水平尾翼（裁切）",
+            "en": "Gulfstream G500 horizontal tail (crop)",
+            "ja": "Gulfstream G500 水平尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:BAIRLINE_FLUG_GMBH_GULFSTREAM_G500_OE-LUB_(52889731126).jpg",
+          "author": "simon butler from halesowen, uk",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "LANDING GEAR",
+      "summary": {
+        "zh": "雙輪前架可轉向，兩側主起落架均為單軸雙輪。離地時沒有多軸輪架的俯仰動作。",
+        "en": "Twin steerable nose wheels and two wheels on each single-axle main leg. There is no multi-axle bogie to pitch on lift-off.",
+        "ja": "前脚は操向式の2輪、主脚は左右各1軸2輪です。離陸時に複数車軸の台車が傾く動作はありません。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/g500/gear.jpg?v=4e78191699fc",
+          "caption": {
+            "zh": "Gulfstream G500 主起落架（裁切）",
+            "en": "Gulfstream G500 main landing gear (crop)",
+            "ja": "Gulfstream G500 主脚（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N2320C_(55104865502).jpg",
+          "author": "Liam Thompson",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    }
+  },
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }

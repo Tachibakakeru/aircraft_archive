@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-22",
   "fleetCount": 210,
-  "modelCount": 72,
-  "missingCount": 138,
+  "modelCount": 82,
+  "missingCount": 128,
   "missing": [
     {
       "id": "c929",
@@ -40,21 +40,6 @@
       "manufacturer": "Gulfstream"
     },
     {
-      "id": "g500",
-      "name": "Gulfstream G500",
-      "manufacturer": "Gulfstream"
-    },
-    {
-      "id": "g600",
-      "name": "Gulfstream G600",
-      "manufacturer": "Gulfstream"
-    },
-    {
-      "id": "g700",
-      "name": "Gulfstream G700",
-      "manufacturer": "Gulfstream"
-    },
-    {
       "id": "g800",
       "name": "Gulfstream G800",
       "manufacturer": "Gulfstream"
@@ -62,26 +47,6 @@
     {
       "id": "cl3500",
       "name": "Bombardier Challenger 3500",
-      "manufacturer": "Bombardier"
-    },
-    {
-      "id": "cl650",
-      "name": "Bombardier Challenger 650",
-      "manufacturer": "Bombardier"
-    },
-    {
-      "id": "global5500",
-      "name": "Bombardier Global 5500",
-      "manufacturer": "Bombardier"
-    },
-    {
-      "id": "global6500",
-      "name": "Bombardier Global 6500",
-      "manufacturer": "Bombardier"
-    },
-    {
-      "id": "global7500",
-      "name": "Bombardier Global 7500",
       "manufacturer": "Bombardier"
     },
     {
@@ -678,21 +643,6 @@
       "id": "an178",
       "name": "Antonov An-178",
       "manufacturer": "Antonov"
-    },
-    {
-      "id": "c5a",
-      "name": "Lockheed C-5A Galaxy",
-      "manufacturer": "Lockheed"
-    },
-    {
-      "id": "c5b",
-      "name": "Lockheed C-5B Galaxy",
-      "manufacturer": "Lockheed"
-    },
-    {
-      "id": "c5c",
-      "name": "Lockheed C-5C Galaxy",
-      "manufacturer": "Lockheed"
     }
   ]
 }

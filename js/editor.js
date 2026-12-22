@@ -21,7 +21,7 @@ const setZh = (old, value) => old && typeof old === "object" && !Array.isArray(o
   wirePwToggle($("gh-token"));
 
   try {
-    fleet = await (await fetch("data/fleet.json?v=291")).json();
+    fleet = await (await fetch("data/fleet.json?v=296")).json();
   } catch {
     $("ed-note").innerHTML = "無法載入 <code>data/fleet.json</code>，請以本機伺服器開啟（<code>python3 -m http.server</code>）。";
     return;
@@ -59,7 +59,7 @@ async function loadModel(id){
 }
 
 async function fetchModel(id){
-  const d = await (await fetch(`data/${id}.json?v=${["a321xlr", "a321n", "e190e2", "atr72f", "b37m", "b38m", "b39m", "b3xm", "e175", "e195e2", "c919", "a35k", "a338", "a339", "b78x", "b779", "b77f", "b763f", "c909"].includes(id) ? 291 : id === "a319n" ? 273 : id === "a320n" ? 271 : 183}`)).json();
+  const d = await (await fetch(`data/${id}.json?v=${["a321xlr", "a321n", "e190e2", "atr72f", "b37m", "b38m", "b39m", "b3xm", "e175", "e195e2", "c919", "a35k", "a338", "a339", "b78x", "b779", "b77f", "b763f", "c909", "c5a", "c5b", "c5c", "g500", "g600", "g700", "global5500", "global6500", "global7500", "cl650"].includes(id) ? 296 : id === "a319n" ? 273 : id === "a320n" ? 271 : 183}`)).json();
   // 確保每個部位都有 bullets / images 欄位
   for (const p of Object.values(d.parts || {})){
     p.bullets = p.bullets || [];

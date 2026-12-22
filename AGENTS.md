@@ -4,7 +4,7 @@
 
 「天空檔案 / SKY ARCHIVE」是部署在 Cloudflare Pages 的純靜態航空資料網站與 PWA。它有四個可獨立瀏覽、可經驗證後編輯並發布的資料庫：
 
-1. **飛行器圖鑑**：210 個機型的資料、規格、家族、比較與可互動的 Three.js 3D 檢視器；其中 72 型已有 3D，138 型待補。
+1. **飛行器圖鑑**：210 個機型的資料、規格、家族、比較與可互動的 Three.js 3D 檢視器；其中 82 型已有 3D，128 型待補。
 2. **機場與跑道**：85,587 座機場的搜尋、跑道、衛星圖、比較、收藏與資料編輯。
 3. **全球航空公司**：目前 594 家航空公司的公司資料、呼號、機隊、樞紐、航線、收藏與航線地圖。
 4. **航空小知識**：84 個三語航空知識條目，以座艙／飛航場景的可滑動互動 UI 呈現。
@@ -248,3 +248,14 @@ A320neo 與 A321neo 共用建模程式。使用 Blender 依序執行 `tools/buil
 
 - 圖鑑共 210 型，72 型有 3D，138 型待補。b78x、b779、b77f、b763f、c909 以 Blender 執行 tools/build_widebody_c909.py -- 機型ID。重建、試驗與來源見 models/blender/README.md。
 - 建模與修改後一併驗證反推收放前降速、部分展開鎖速、完全展開後可加速、收輪與反推互鎖。按實機判斷旋轉標記、輪架前後軸姿態與半槓桿支點。可摺翼尖的航行燈須查證燈位。執行 tools/check_e195e2_blender.py、tools/check_spoiler_bays.py 及 tools/check_takeoff.cjs，並以實際檢視器核對。
+
+### C-5 原型系列與七款公務機（2026-12-22）
+
+- 圖鑑 210 型中 82 型有 3D、128 型待補。C-5A／B／C 沿用 tools/build_c5m_blender.py，以 -- c5a、c5b 或 c5c 指定，驗收後再用 tools/add_ground_access.py 加機組入口。原 C-5M 預設流程不變。TF39 的前級轉子與環形固定導流葉須分開。
+- tools/build_business_jets.py 支援 g500、g600、g700、global5500、global6500、global7500、cl650，搭配 tools/check_e195e2_blender.py 與 tools/export_blender_glb.py。公務機左右主輪各為單軸雙輪。先從正、側面排除遠側主輪在照片中造成的重疊，再判定是否需要多軸俯仰。反推須區分雙瓣與平移套筒，兩種都要驗證轉速連鎖。來源和限制見 models/blender/README.md。
+
+
+### 同家族機型建模與共用檢查（2026-12-22）
+
+- 逐型比對原廠尺寸、可取得的多視圖及同型號實機照片。區分原廠工程圖、原廠示意、第三方線圖與照片推估。記下機號、客窗、艙門、風擋、翼根、翼尖、尾翼、引擎站位與軸距。翼展相同不能當作其餘部件相同的證據。相同實機構造也不必刻意改形。
+- 執行 `python tools/audit_model_reuse.py` 與 `--by-axis` 版本比對站內網格，再對照 [共用檢查](docs/model-reuse-audit.md)。檢視器會把機長正規化，跨型號比較要以公尺統一比例看側、頂、正三向。六款公務機的依據、推估和重建流程見 [模型說明](models/blender/README.md)。

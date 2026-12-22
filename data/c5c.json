@@ -7,7 +7,10 @@
   },
   "sources": [
     "https://www.af.mil/News/Features/Display/Article/787687/travis-two-c-5cs-designed-to-haul-special-cargo/",
-    "https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104492/c-5m-super-galaxy/"
+    "https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104492/c-5m-super-galaxy/",
+    "https://www.amc.af.mil/About-Us/Fact-Sheets/Display/Article/977534/c-5-abc-galaxy-and-c-5m-super-galaxy/",
+    "https://faculty.ucr.edu/~chappell/INW/oldplanes/enginecase.shtml",
+    "https://www.amc.af.mil/News/Article-Display/Article/872526/unique-c-5-completes-major-inspection/"
   ],
   "specifications": {
     "機組員與載客": [
@@ -31,7 +34,7 @@
     "尺寸": [
       [
         "全長",
-        "75.3 m"
+        "75.30 m"
       ],
       [
         "翼展",
@@ -55,11 +58,14 @@
   },
   "partOrder": [
     "overview",
+    "cockpit",
     "windshield",
     "fuselage",
     "engine",
+    "wingtip",
     "wing",
     "vstab",
+    "hstab",
     "gear"
   ],
   "parts": {
@@ -99,7 +105,20 @@
         "ja": "改修母体はC-5Aの68-0213と68-0216の2機。"
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/c5c/overview.jpg?v=bc37b8160b7a",
+          "caption": {
+            "zh": "Lockheed C-5C Galaxy 全機外觀（裁切）",
+            "en": "Lockheed C-5C Galaxy exterior (crop)",
+            "ja": "Lockheed C-5C Galaxy 機体全景（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Travis_loadmasters_load_a_Space_Container_Transportation_System_onto_a_C-5C_Galaxy_modified_for_space_cargo.jpg",
+          "author": "Master Sgt. Steven Edmundson",
+          "license": "US public domain",
+          "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-Military-Air_Force"
+        }
+      ]
     },
     "windshield": {
       "name": {
@@ -116,7 +135,32 @@
       "specs": [],
       "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/c5c/window-front.jpg?v=21a96241980b",
+          "caption": {
+            "zh": "同系列對照 · C-5A 前風擋（裁切）",
+            "en": "Family reference · C-5A windshield (crop)",
+            "ja": "同系列の参考写真 · C-5A 前面窓（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Lockheed_C-5A_Galaxy_(27575220753).jpg",
+          "author": "Clemens Vasters from Viersen, Germany, Germany",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        },
+        {
+          "src": "assets/reference/c5c/window-side.jpg?v=1320fbc81b7e",
+          "caption": {
+            "zh": "同系列對照 · C-5B 側窗（裁切）",
+            "en": "Family reference · C-5B side windows (crop)",
+            "ja": "同系列の参考写真 · C-5B 側面窓（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:A_right_side_view_of_a_75th_Airlift_Squadron_(75th_AS)_C-5B_Galaxy_aircraft_landing_on_base_F-3282-SPT-92-000167-XX-0696.jpg",
+          "author": "Staff Sgt. John McDowell",
+          "license": "US public domain",
+          "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-Military-Air_Force"
+        }
+      ]
     },
     "fuselage": {
       "name": {
@@ -126,14 +170,27 @@
       },
       "en": "FUSELAGE / DOORS",
       "summary": {
-        "zh": "拆除原有部隊人員區，修改後部隔板與壓力門，並擴大後貨門，以收納太空計畫的大型運輸容器。",
-        "en": "Removing the troop compartment and reworking the rear bulkhead, pressure door and aft opening made room for large space-program containers.",
-        "ja": "兵員区画を取り除き、後部の隔壁、圧力扉、貨物開口を改修して宇宙計画用の大型容器に対応した。"
+        "zh": "兩架 C-5A 為運載大型太空貨櫃改裝成 C-5C，取消後部上層運兵艙，並更改後貨艙門，讓高大的貨物通過。",
+        "en": "Two C-5As were converted for space cargo. Removing the aft troop compartment and revising the rear doors cleared the way for tall containers.",
+        "ja": "宇宙貨物用にC-5Aを2機改修。後部上階の兵員室を撤去し、後部扉を変更して背の高いコンテナに対応しました。"
       },
       "specs": [],
       "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/c5c/fuselage.jpg?v=98490eadafde",
+          "caption": {
+            "zh": "Lockheed C-5C Galaxy 機身與艙門（裁切）",
+            "en": "Lockheed C-5C Galaxy fuselage and doors (crop)",
+            "ja": "Lockheed C-5C Galaxy 胴体とドア（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Travis_loadmasters_load_a_Space_Container_Transportation_System_onto_a_C-5C_Galaxy_modified_for_space_cargo.jpg",
+          "author": "Master Sgt. Steven Edmundson",
+          "license": "US public domain",
+          "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-Military-Air_Force"
+        }
+      ]
     },
     "engine": {
       "name": {
@@ -143,9 +200,9 @@
       },
       "en": "ENGINE",
       "summary": {
-        "zh": "C 型最初沿用 TF39，日後重新換發的飛機使用 C-5M 構型，不能混用兩期規格。",
-        "en": "The C originally kept TF39s. Re-engined examples use the C-5M configuration, so the two periods should be kept distinct.",
-        "ja": "C型は当初TF39を継承。換装後はC-5M仕様となり、両時期の諸元は区別する。"
+        "zh": "四具 GE TF39 採一級半風扇。從進氣口可看到較小的前轉子，外圍一圈為固定導流葉片，後方才是全徑風扇。",
+        "en": "Four GE TF39s. An annulus of stationary vanes surrounds the smaller forward rotor, ahead of the full-span fan.",
+        "ja": "GE TF39 を4基搭載。小径の前段ローターを固定案内翼が囲み、奥には全径ファンがあります。"
       },
       "specs": [
         [
@@ -159,7 +216,20 @@
       ],
       "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/c5c/engine.jpg?v=7ea58762aaad",
+          "caption": {
+            "zh": "同系列對照 · C-5A 發動機（裁切）",
+            "en": "Family reference · C-5A engine (crop)",
+            "ja": "同系列の参考写真 · C-5A エンジン（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Lockheed_C-5A_Galaxy_(27575220753).jpg",
+          "author": "Clemens Vasters from Viersen, Germany, Germany",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
     },
     "wing": {
       "name": {
@@ -181,7 +251,20 @@
       ],
       "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/c5c/wing.jpg?v=e8653530c98b",
+          "caption": {
+            "zh": "同系列對照 · C-5A 主翼（裁切）",
+            "en": "Family reference · C-5A wing (crop)",
+            "ja": "同系列の参考写真 · C-5A 主翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Lockheed_C-5A_Galaxy_(27575220753).jpg",
+          "author": "Clemens Vasters from Viersen, Germany, Germany",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
     },
     "vstab": {
       "name": {
@@ -203,7 +286,20 @@
       ],
       "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/c5c/vstab.jpg?v=dec1966b738a",
+          "caption": {
+            "zh": "Lockheed C-5C Galaxy 垂直尾翼（裁切）",
+            "en": "Lockheed C-5C Galaxy vertical tail (crop)",
+            "ja": "Lockheed C-5C Galaxy 垂直尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Travis_loadmasters_load_a_Space_Container_Transportation_System_onto_a_C-5C_Galaxy_modified_for_space_cargo.jpg",
+          "author": "Master Sgt. Steven Edmundson",
+          "license": "US public domain",
+          "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-Military-Air_Force"
+        }
+      ]
     },
     "gear": {
       "name": {
@@ -220,7 +316,110 @@
       "specs": [],
       "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/c5c/gear.jpg?v=3e46db119795",
+          "caption": {
+            "zh": "Lockheed C-5C Galaxy 主起落架（裁切）",
+            "en": "Lockheed C-5C Galaxy main landing gear (crop)",
+            "ja": "Lockheed C-5C Galaxy 主脚（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Travis_loadmasters_load_a_Space_Container_Transportation_System_onto_a_C-5C_Galaxy_modified_for_space_cargo.jpg",
+          "author": "Master Sgt. Steven Edmundson",
+          "license": "US public domain",
+          "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-Military-Air_Force"
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "COCKPIT",
+      "summary": {
+        "zh": "駕駛艙位於上層，開啟前方機鼻貨門時，駕駛艙留在原位。",
+        "en": "The flight deck remains above the load path as the nose visor opens.",
+        "ja": "機首貨物扉を開く際にも上部の操縦室は動きません。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/c5c/cockpit.jpg?v=7ea2ffb943a8",
+          "caption": {
+            "zh": "同系列對照 · C-5A 駕駛艙外觀（裁切）",
+            "en": "Family reference · C-5A flight deck exterior (crop)",
+            "ja": "同系列の参考写真 · C-5A 操縦室の外観（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Lockheed_C-5A_Galaxy_(27575220753).jpg",
+          "author": "Clemens Vasters from Viersen, Germany, Germany",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖小翼",
+        "en": "Wingtip device",
+        "ja": "翼端装置"
+      },
+      "en": "WINGTIP DEVICE",
+      "summary": {
+        "zh": "主翼由翼根向外下斜，末端為圓弧收邊，沒有高聳的翼尖小翼。",
+        "en": "The wing slopes down outboard and ends in a rounded tip without an upright winglet.",
+        "ja": "主翼には下反角があり、翼端は丸く、垂直に立つウイングレットはありません。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/c5c/wingtip.jpg?v=996d9004b8b1",
+          "caption": {
+            "zh": "同系列對照 · C-5A 翼尖（裁切）",
+            "en": "Family reference · C-5A wingtip (crop)",
+            "ja": "同系列の参考写真 · C-5A 翼端（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:137th_Airlift_Squadron_-_Lockheed_C-5A_Galaxy_69-0001.jpg",
+          "author": "United States Air Force",
+          "license": "US public domain",
+          "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-Military-Air_Force"
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "HORIZONTAL STABILIZER",
+      "summary": {
+        "zh": "高置的水平尾翼跨過垂尾頂端。調整安定面配平時，升降舵會隨安定面一起移動。",
+        "en": "The stabilizer straddles the top of the fin. Its elevators move with it when trim changes.",
+        "ja": "垂直尾翼の頂部に水平安定板があり、トリム操作に合わせて昇降舵も移動します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/c5c/hstab.jpg?v=7a8c82c98b2b",
+          "caption": {
+            "zh": "Lockheed C-5C Galaxy 水平尾翼（裁切）",
+            "en": "Lockheed C-5C Galaxy horizontal tail (crop)",
+            "ja": "Lockheed C-5C Galaxy 水平尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Travis_loadmasters_load_a_Space_Container_Transportation_System_onto_a_C-5C_Galaxy_modified_for_space_cargo.jpg",
+          "author": "Master Sgt. Steven Edmundson",
+          "license": "US public domain",
+          "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-Military-Air_Force"
+        }
+      ]
     }
   }
 }

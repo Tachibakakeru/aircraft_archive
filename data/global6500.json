@@ -6,7 +6,10 @@
     "ja": "Global 5500の長距離姉妹型で、高速性能と大型客室を両立します。"
   },
   "sources": [
-    "https://bombardier.com/en/aircraft/global-6500"
+    "https://bombardier.com/en/aircraft/global-6500",
+    "https://resources.globalair.com/specs/aircraftbrochures/4335_global-6500-brochure.pdf#page=22",
+    "https://www.safran-group.com/products-services/bombardier-global-55006500-thrust-reversers",
+    "https://assets.publishing.service.gov.uk/media/5fabbfbe8fa8f56da0228578/Bombardier_BD-700-1A10_Global_6000_9H-VJM_12-20.pdf#page=7"
   ],
   "specifications": {
     "機組員與載客": [
@@ -21,8 +24,16 @@
     ],
     "尺寸": [
       [
+        "全長",
+        "30.30 m"
+      ],
+      [
         "翼展",
-        "28.7 m"
+        "28.70 m"
+      ],
+      [
+        "機高",
+        "7.80 m"
       ]
     ],
     "性能": [
@@ -37,5 +48,357 @@
         "2 × Rolls-Royce Pearl 15"
       ]
     ]
-  }
+  },
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "en": "OVERALL PROFILE",
+      "summary": {
+        "zh": "Global 5500 的加長航程姊妹型，兼顧高速與大型客艙。",
+        "en": "The longer-range sister to the Global 5500, combining speed with a large cabin.",
+        "ja": "Global 5500の長距離姉妹型で、高速性能と大型客室を両立します。"
+      },
+      "specs": [
+        [
+          "全長",
+          "30.30 m"
+        ],
+        [
+          "翼展",
+          "28.70 m"
+        ],
+        [
+          "機高",
+          "7.80 m"
+        ]
+      ],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/global6500/overview.jpg?v=baf533aa8293",
+          "caption": {
+            "zh": "Bombardier Global 6500 全機外觀（裁切）",
+            "en": "Bombardier Global 6500 exterior (crop)",
+            "ja": "Bombardier Global 6500 機体全景（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Bombardier_BD-700-1A10_Global_6500_(c-n_60148,_s-n_106148,_064)_2026-11-19_Andre_Gerwing_Collection_ID_032203.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "COCKPIT",
+      "summary": {
+        "zh": "Bombardier Vision 駕駛艙位於登機門之前。從側面看，可觀察風擋後緣如何銜接機身。",
+        "en": "The Bombardier Vision flight deck sits forward of the entry door. A side view shows where the windows meet the fuselage.",
+        "ja": "乗降扉の前方に Bombardier Vision 操縦室があります。側面から窓と胴体の境界を確認できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/global6500/cockpit.jpg?v=fb4032cfd3f0",
+          "caption": {
+            "zh": "Bombardier Global 6500 駕駛艙外觀（裁切）",
+            "en": "Bombardier Global 6500 flight deck exterior (crop)",
+            "ja": "Bombardier Global 6500 操縦室の外観（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Bombardier_Global_6500_N650SS_FDK_MD2.jpg",
+          "author": "Acroterion",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "en": "COCKPIT WINDOWS",
+      "summary": {
+        "zh": "前風擋沿機鼻收窄，側窗向後延伸。從側面比較窗柱間距與機鼻輪廓。",
+        "en": "The windshield narrows towards the nose. Look at the spacing of the side posts and the curve of the nose in profile.",
+        "ja": "前面窓は機首に向けて細くなります。側面の窓柱の間隔と機首の曲線を見比べてください。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/global6500/window-front.jpg?v=d850c6fece12",
+          "caption": {
+            "zh": "Bombardier Global 6500 前風擋（裁切）",
+            "en": "Bombardier Global 6500 windshield (crop)",
+            "ja": "Bombardier Global 6500 前面窓（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Bombardier_Global_6500_N650SS_FDK_MD2.jpg",
+          "author": "Acroterion",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "src": "assets/reference/global6500/window-side.jpg?v=22375954c40d",
+          "caption": {
+            "zh": "Bombardier Global 6500 側窗（裁切）",
+            "en": "Bombardier Global 6500 side windows (crop)",
+            "ja": "Bombardier Global 6500 側面窓（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Bombardier_Global_6500_‘CS-GLI’_(53695811492).jpg",
+          "author": "Alan Wilson from Peterborough, Cambs, UK",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "FUSELAGE",
+      "summary": {
+        "zh": "全長 30.30 公尺。從左側依序辨認登機梯艙門、客窗與後置引擎前方的行李艙門。",
+        "en": "Overall length 30.30 m. On the left, trace the airstair door, cabin windows and baggage hatch ahead of the engines.",
+        "ja": "全長30.30 m。左側には階段付き乗降扉、客室窓、エンジン前方の荷物室扉が並びます。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "這架模型按 CS-GLI 的照片每側配置 13 扇客窗。和 5500 並排時，對照前門後方的第一扇窗及翼根位置，比看翼尖容易區分。實機窗列可能因客艙配置而異。",
+        "en": "The 13 windows per side on this model follow CS-GLI. Compare the first window behind the entry door and the wing root with the 5500. They are more useful clues than the tips. Layouts can vary.",
+        "ja": "CS-GLI の写真を参考に客室窓を片側13枚としました。5500 とは翼端よりも乗降口の後ろの最初の窓と翼の付け根の位置を比べてみてください。窓の配置には個体差があります。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/global6500/fuselage.jpg?v=99c02d332e10",
+          "caption": {
+            "zh": "Bombardier Global 6500 機身與艙門（裁切）",
+            "en": "Bombardier Global 6500 fuselage and doors (crop)",
+            "ja": "Bombardier Global 6500 胴体とドア（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Bombardier_Global_6500_‘CS-GLI’_(53695811492).jpg",
+          "author": "Alan Wilson from Peterborough, Cambs, UK",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎",
+        "en": "Engine",
+        "ja": "エンジン"
+      },
+      "en": "ENGINE",
+      "summary": {
+        "zh": "2 × Rolls-Royce Pearl 15。雙發位於後機身兩側，觀察短艙後段的反推機構，與前端維修用風扇罩分開操作。",
+        "en": "2 × Rolls-Royce Pearl 15. Compare the thrust reverser at the rear of each aft-mounted nacelle with its forward service cowls.",
+        "ja": "2 × Rolls-Royce Pearl 15。胴体後方の左右に搭載。ナセル後部の逆推力装置と前部の整備用カウルを別々に操作できます。"
+      },
+      "specs": [
+        [
+          "型號",
+          "2 × Rolls-Royce Pearl 15"
+        ]
+      ],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/global6500/engine.jpg?v=0d0ee3c9fe6c",
+          "caption": {
+            "zh": "Bombardier Global 6500 發動機（裁切）",
+            "en": "Bombardier Global 6500 engine (crop)",
+            "ja": "Bombardier Global 6500 エンジン（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Bombardier_Global_6500_N650SS_FDK_MD2.jpg",
+          "author": "Acroterion",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖小翼",
+        "en": "Wingtip device",
+        "ja": "翼端装置"
+      },
+      "en": "WINGTIP DEVICE",
+      "summary": {
+        "zh": "翼尖小翼高於副翼，從後方可看出翼尖與主翼的接合處。",
+        "en": "The winglet rises beyond the aileron. Look from behind to see its junction with the wing.",
+        "ja": "補助翼の外側にウイングレットがあります。後方から主翼との接合部が見えます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/global6500/wingtip.jpg?v=9f38085eed12",
+          "caption": {
+            "zh": "Bombardier Global 6500 翼尖（裁切）",
+            "en": "Bombardier Global 6500 wingtip (crop)",
+            "ja": "Bombardier Global 6500 翼端（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Bombardier_Global_6500_N650SS_FDK_MD2.jpg",
+          "author": "Acroterion",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "WING",
+      "summary": {
+        "zh": "翼展 28.70 公尺。上翼面擾流板打開時，可觀察下方凹槽、連桿與後方襟翼的相對位置。",
+        "en": "Span 28.70 m. Raise the spoilers to see their recessed bays and links just ahead of the flaps.",
+        "ja": "翼幅28.70 m。スポイラーを開いて、収納部、リンク、後ろのフラップの位置関係を確認できます。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "前緣縫翼向前伸出，後緣襟翼向後下方展開。",
+        "en": "The slats extend forward while the flaps move aft and down.",
+        "ja": "前縁スラットが前へ、後縁フラップが後下方へ動きます。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/global6500/wing.jpg?v=435d7ed5fa7e",
+          "caption": {
+            "zh": "Bombardier Global 6500 主翼（裁切）",
+            "en": "Bombardier Global 6500 wing (crop)",
+            "ja": "Bombardier Global 6500 主翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Bombardier_BD-700-1A10_Global_6500_(c-n_60148,_s-n_106148,_064)_2026-11-19_Andre_Gerwing_Collection_ID_032203.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "VERTICAL STABILIZER",
+      "summary": {
+        "zh": "機高 7.80 公尺。垂尾上端支撐水平安定面，後緣的方向舵控制偏航。",
+        "en": "Height 7.80 m. The fin supports the stabilizer at its tip. The trailing rudder controls yaw.",
+        "ja": "全高7.80 m。垂直尾翼の頂部は水平安定板を支え、後縁の方向舵はヨーを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/global6500/vstab.jpg?v=93107039e15f",
+          "caption": {
+            "zh": "Bombardier Global 6500 垂直尾翼（裁切）",
+            "en": "Bombardier Global 6500 vertical tail (crop)",
+            "ja": "Bombardier Global 6500 垂直尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Bombardier_Global_6500_‘CS-GLI’_(53695811492).jpg",
+          "author": "Alan Wilson from Peterborough, Cambs, UK",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "HORIZONTAL STABILIZER",
+      "summary": {
+        "zh": "T 形尾翼把水平安定面抬到引擎上方。分別操作配平與升降舵，對照整片和後緣的動作。",
+        "en": "The T-tail places the stabilizer above the engines. Compare stabilizer trim with elevator deflection.",
+        "ja": "T字尾翼はエンジンより高い位置にあります。安定板全体のトリムと後縁の昇降舵の動きを比較できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/global6500/hstab.jpg?v=94fc3c1b214a",
+          "caption": {
+            "zh": "Bombardier Global 6500 水平尾翼（裁切）",
+            "en": "Bombardier Global 6500 horizontal tail (crop)",
+            "ja": "Bombardier Global 6500 水平尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Bombardier_BD-700-1A10_Global_6500_(c-n_60148,_s-n_106148,_064)_2026-11-19_Andre_Gerwing_Collection_ID_032203.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "LANDING GEAR",
+      "summary": {
+        "zh": "前起落架與左右主起落架各有一根輪軸、兩個輪胎。主輪位於拖曳臂末端，離地時沒有前後兩軸的俯仰。",
+        "en": "Each of the three legs carries two wheels on a single axle. The main wheels sit on trailing arms, with no tandem truck to pitch on lift-off.",
+        "ja": "前脚と左右の主脚はそれぞれ1軸2輪です。主輪はトレーリングアームの先にあり、離陸時に前後2軸の台車が傾く動きはありません。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/global6500/gear.jpg?v=9a5a76260be9",
+          "caption": {
+            "zh": "Bombardier Global 6500 主起落架（裁切）",
+            "en": "Bombardier Global 6500 main landing gear (crop)",
+            "ja": "Bombardier Global 6500 主脚（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:106148_Bombardier_Global_6500_Swedish_AF_ARN_01.jpg",
+          "author": "Bene Riobó",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    }
+  },
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }

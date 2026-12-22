@@ -1569,17 +1569,16 @@
         "ja": "ビジネス機"
       },
       "firstFlight": "2015",
-      "span": "26.3 m",
+      "span": "26.31 m",
       "seats": "最多 19",
       "tagline": {
         "zh": "強調高速巡航與大型全新客艙的雙發公務機。",
         "en": "A twinjet combining high-speed cruise with a clean-sheet large cabin.",
         "ja": "高速巡航と新設計の大型客室を両立する双発ビジネスジェットです。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_g500.png",
       "icao": "GLF5",
-      "iata": "",
-      "has3d": false
+      "iata": ""
     },
     {
       "id": "g600",
@@ -1591,17 +1590,16 @@
         "ja": "ビジネス機"
       },
       "firstFlight": "2016",
-      "span": "29.0 m",
+      "span": "28.7 m",
       "seats": "最多 19",
       "tagline": {
         "zh": "G500 的長航程大型客艙姊妹型，可高速跨洲飛行。",
         "en": "The longer-range large-cabin sister model to the G500 for fast intercontinental travel.",
         "ja": "G500の長距離型にあたる大型客室機で、高速大陸間飛行に対応します。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_g600.png",
       "icao": "GLF6",
-      "iata": "",
-      "has3d": false
+      "iata": ""
     },
     {
       "id": "g700",
@@ -1613,17 +1611,16 @@
         "ja": "ビジネス機"
       },
       "firstFlight": "2020",
-      "span": "31.4 m",
+      "span": "31.39 m",
       "seats": "最多 19",
       "tagline": {
         "zh": "具多個生活區與超長程能力的 Gulfstream 大型旗艦。",
         "en": "A Gulfstream flagship with multiple living areas and ultra-long-range capability.",
         "ja": "複数の居住区画と超長距離性能を持つガルフストリームの旗艦機です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_g700.png",
       "icao": "GLF7",
-      "iata": "",
-      "has3d": false
+      "iata": ""
     },
     {
       "id": "g800",
@@ -1679,17 +1676,16 @@
         "ja": "ビジネス機"
       },
       "firstFlight": "—",
-      "span": "19.6 m",
+      "span": "19.61 m",
       "seats": "最多 12",
       "tagline": {
         "zh": "以寬敞客艙、成熟系統與洲際航程見長的大型公務機。",
         "en": "A large business jet known for its wide cabin, mature systems, and transcontinental range.",
         "ja": "広い客室、実績あるシステム、大陸横断性能を特徴とする大型ビジネスジェットです。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_cl650.png",
       "icao": "CL60",
-      "iata": "",
-      "has3d": false
+      "iata": ""
     },
     {
       "id": "global5500",
@@ -1708,10 +1704,9 @@
         "en": "A Global-family long-range model with Pearl 15 engines and a redesigned wing.",
         "ja": "Pearl 15と新設計主翼を備えるGlobalファミリーの長距離型です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_global5500.png",
       "icao": "GL5T",
-      "iata": "",
-      "has3d": false
+      "iata": ""
     },
     {
       "id": "global6500",
@@ -1730,10 +1725,9 @@
         "en": "The longer-range sister to the Global 5500, combining speed with a large cabin.",
         "ja": "Global 5500の長距離姉妹型で、高速性能と大型客室を両立します。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_global6500.png",
       "icao": "GL6T",
-      "iata": "",
-      "has3d": false
+      "iata": ""
     },
     {
       "id": "global7500",
@@ -1752,10 +1746,9 @@
         "en": "Bombardier's ultra-long-range flagship with four distinct living spaces.",
         "ja": "4つの独立した居住区画を備えるボンバルディアの超長距離旗艦機です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_global7500.png",
       "icao": "GL7T",
-      "iata": "",
-      "has3d": false
+      "iata": ""
     },
     {
       "id": "global8000",
@@ -4544,8 +4537,7 @@
         "en": "The original Galaxy production model first flew in 1968 and began deliveries in 1970. Its high wing, T-tail and two-ended loading defined the family.",
         "ja": "初代量産型ギャラクシー。1968年に初飛行し、1970年に引き渡しが始まった。高翼、T尾翼、前後の荷役口が系列の特徴となった。"
       },
-      "thumb": "assets/reference/c5a/overview.jpg?v=1ae4ead4ee4e",
-      "has3d": false,
+      "thumb": "assets/thumb_c5a.png",
       "aliases": [
         "洛克希德",
         "C-5",
@@ -4572,8 +4564,7 @@
         "en": "The second newly built Galaxy version first flew in 1985 and entered unit service in 1986. Fifty were delivered.",
         "ja": "新造ギャラクシーの第2世代。1985年に初飛行し、1986年に部隊配備が始まった。50機が納入された。"
       },
-      "thumb": "assets/reference/c5b/overview.jpg?v=159d96b7ed37",
-      "has3d": false,
+      "thumb": "assets/thumb_c5b.png",
       "aliases": [
         "洛克希德",
         "C-5",
@@ -4600,8 +4591,7 @@
         "en": "Two C-5As were modified for space cargo and delivered in fiscal 1989. The type’s history includes transport of the Hubble Space Telescope.",
         "ja": "C-5Aの2機を宇宙関連貨物用に改修し、1989会計年度に引き渡した。ハッブル宇宙望遠鏡の輸送にも使われた。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
-      "has3d": false,
+      "thumb": "assets/thumb_c5c.png",
       "aliases": [
         "洛克希德",
         "C-5",

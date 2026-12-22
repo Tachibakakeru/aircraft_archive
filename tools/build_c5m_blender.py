@@ -11,6 +11,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_dreamlifter_blender as d
 from export_blender_glb import export as export_glb
 
+ID = sys.argv[-1] if sys.argv[-1] in ('c5a','c5b','c5c') else 'c5m'
+SCM = ID == 'c5c'
 c = d.c
 LENGTH, SPAN, HEIGHT = 75.3, 67.89, 19.84
 DROP = 1.45
@@ -69,10 +71,12 @@ def fuselage():
     shell('Forward fuselage',seam,12.65,0,360,'skin','fuselage',rings=32,arcs=96)
     shell('Centre fuselage',17.65,51,0,360,'skin','fuselage',rings=110,arcs=96)
     bay_band('nose',12.65,17.65,skin,96,(66,69,72,75,78))
-    shell('Aft crown',51,70.28,8,172,'skin','fuselage')
-    for tag,side,a0,a1 in [('L',1,-90,8),('R',-1,172,270)]:
-        p = skin(51,rad(8 if side==1 else 172))
-        q = skin(66,rad(8 if side==1 else 172))
+    # Space Cargo Modified: high split line instead of a troop compartment.
+    split=28 if SCM else 8
+    shell('Aft crown',51,70.28,split,180-split,'skin','fuselage')
+    for tag,side,a0,a1 in [('L',1,-90,split),('R',-1,180-split,270)]:
+        p = skin(51,rad(a1 if side==1 else a0))
+        q = skin(66,rad(a1 if side==1 else a0))
         h = 'aft_petal_'+tag
         joint(h,p,q-p,rad(95),'loading','fuselage',probe=skin(57,rad(-65 if side==1 else 245)),
               want=(0,side,0),motion=[(0,0),(.12,0),(.59,1),(1,1)])
@@ -82,7 +86,7 @@ def fuselage():
         for side in (-1,1):
             c.rod('Hold frame',(X(s),side*2.80,2.91),(X(s),side*3.17,6.85),.055,
                   d.M['steel'],'fuselage',sides=8)
-    cargo_floor('Upper deck floor',6.4,54,2.12,7.60,7.60)
+    cargo_floor('Upper deck floor',6.4,21 if SCM else 54,2.12,7.60,7.60)
     for h,s,end,top,angle in [('forward_ramp',8.8,7.9,7.12,98),('aft_ramp',51,57,4.37,-24)]:
         joint(h,(X(s),0,2.9),(0,1,0),rad(angle),'loading','fuselage',
               motion=[(0,0),(.60,0),(1,1)])
@@ -114,7 +118,7 @@ def fuselage():
             if last is not None:
                 c.rod('Visor seal',last,p,.024,d.M['radome'],'fuselage','visor',6)
             last=p
-        for s in (12,14.1,42,44.2,46.4,48.6,50.8):
+        for s in (12,14.1) if SCM else (12,14.1,42,44.2,46.4,48.6,50.8):
             verts=[skin(s+ds,rad(a),.018) for ds,a in [(-.18,34),(.18,34),(.18,39),(-.18,39)]]
             mesh('Upper deck port',[(p.x,p.y*side,p.z) for p in verts],[(0,1,2,3)],'glass','cockpit')
 
@@ -266,25 +270,49 @@ def engine(side,u,tag):
     ctr=(x,y,z)
     def ring(name,profile,mat,hinge=None):
         return d.revolve(name+' '+tag,ctr,profile,mat,'engine',hinge,sides=48)
-    ring('Rounded inlet',[(.02,1.22),(0,1.28),(.09,1.39),(.40,1.46),(1.01,1.474)],'skin')
-    ring('Inlet liner',[(.02,1.22),(.2,1.19),(.91,1.18)],'edge')
-    d.fan_cowl(ctr,tag,'CF6-80C2')
+    if ID!='c5m':
+        # TF39: reduced-radius first rotor ahead of the full fan. The
+        # annular guide vanes around the half-stage stay fixed.
+        ring('TF39 inlet lip',[(.12,1.245),(0,1.277),(.03,1.409),(.24,1.455),(1.01,1.474)],'skin')
+        ring('TF39 duct',[(.12,1.245),(.48,1.23),(1.12,1.215)],'dark')
+    else:
+        ring('Rounded inlet',[(.02,1.22),(0,1.28),(.09,1.39),(.40,1.46),(1.01,1.474)],'skin')
+        ring('Inlet liner',[(.02,1.22),(.2,1.19),(.91,1.18)],'edge')
+    d.fan_cowl(ctr,tag,'CF6-80C2' if ID=='c5m' else 'TF39-GE-1C')
     ring('Cascade vanes',[(2.16,1.37),(3.32,1.34)],'dark')
     for i in range(9):
         t=2.22+i*.11
         ring('Cascade ring',[(t,1.36),(t+.035,1.378)],'steel')
     h='reverser_'+tag
     joint(h,ctr,(1,0,0),0,'reverse','engine')
-    sleeve=ring('Translating reverser sleeve',[(2.165,1.477),(3.2,1.45),(4.45,1.24),(4.48,1.18)],'skin',h)
-    sleeve['slide']=(-.93,0,0)
-    ring('Core exhaust',[(3.5,.92),(4.8,.84),(5.6,.67),(5.65,.59)],'steel')
-    ring('Tail cone',[(5.05,.60),(5.7,.52),(6.55,.055)],'dark')
-    ring('Fan backing',[(.94,1.18),(.95,.23)],'dark')
-    h=c.rotor('CF6_fan_'+tag,ctr,37)
-    ring('Conical spinner',[(.92,.32),(.64,.27),(.43,.13),(.39,.018)],'edge',h)
-    c.rotor_blades('CF6 swept fan blades '+tag,ctr,
-                   [(.79,.29,-.10),(.63,1.15,.08),(.77,1.15,.18),(.91,.29,.06)],
-                   38,.032,d.M['steel'],h)
+    if ID!='c5m':
+        sleeve=ring('TF39 fan reverser',[(2.165,1.477),(2.78,1.427),(3.40,1.396),(3.53,1.312)],'skin',h)
+        sleeve['slide']=(-.77,0,0)
+        ring('TF39 inner nozzle',[(3.43,1.015),(4.42,.88),(5.37,.795),(5.4,.70)],'steel')
+        ring('TF39 exhaust plug',[(4.9,.69),(5.7,.46),(6.23,.07)],'dark')
+        ring('Fan backing',[(1.14,1.23),(1.17,.08)],'dark')
+        ring('TF39 guide ring',[(.205,.749),(.201,.773),(.648,.79)],'edge')
+        for i in range(36):
+            a=math.tau*i/36
+            c.rod('Fixed inlet vane',(x-.287,y+.77*math.cos(a),z+.77*math.sin(a)),
+                  (x-.399,y+1.23*math.cos(a+.045),z+1.23*math.sin(a+.045)),.031,d.M['steel'],'engine',sides=5)
+        h=c.rotor('TF39_fan_'+tag,ctr,37)
+        ring('TF39 spinner',[(.57,.26),(.20,.209),(.105,.086),(.084,.018)],'edge',h)
+        for label,offset,r,n in [('half stage',.39,.73,22),('full fan',.88,1.19,38)]:
+            c.rotor_blades('TF39 '+label+' '+tag,ctr,
+                [(offset,.194,-.046),(offset-.12,r,.03),(offset+.07,r,.131),(offset+.12,.195,.036)],
+                n,.021,d.M['steel'],h)
+    else:
+        sleeve=ring('Translating reverser sleeve',[(2.165,1.477),(3.2,1.45),(4.45,1.24),(4.48,1.18)],'skin',h)
+        sleeve['slide']=(-.93,0,0)
+        ring('Core exhaust',[(3.5,.92),(4.8,.84),(5.6,.67),(5.65,.59)],'steel')
+        ring('Tail cone',[(5.05,.60),(5.7,.52),(6.55,.055)],'dark')
+        ring('Fan backing',[(.94,1.18),(.95,.23)],'dark')
+        h=c.rotor('CF6_fan_'+tag,ctr,37)
+        ring('Conical spinner',[(.92,.32),(.64,.27),(.43,.13),(.39,.018)],'edge',h)
+        c.rotor_blades('CF6 swept fan blades '+tag,ctr,
+                       [(.79,.29,-.10),(.63,1.15,.08),(.77,1.15,.18),(.91,.29,.06)],
+                       38,.032,d.M['steel'],h)
     d.extrude('Streamlined pylon '+tag,[(x-dx,y,z+dz) for dx,dz in
               [(1.2,1.38),(3.6,2.41),(7.6,2.60),(7.1,1.88),(4.6,1.05),(2.9,1.41)]],
               (0,.43,0),'skin','engine')
@@ -468,6 +496,9 @@ def build():
                             ('glass',(.033,.091,.12),.35),('dark',(.05,.055,.06),.20)]:
         d.M[key]=c.material(key,color,metal)
     d.M.update(blue=d.M['skin'],metal=d.M['edge'])
+    if ID=='c5a':
+        d.M['skin']=d.M['blue']=c.material('Light airlift grey',(.61,.655,.677),.1)
+        d.M['radome']=c.material('Black nose',(.022,.029,.034),0)
     fuselage()
     fin()
     gear(13.8,0,'nose',True)
@@ -483,15 +514,15 @@ def build():
     anchors=dict(fuselage=(X(27),0,10),cockpit=(X(8),0,9.2),windshield=(X(6),1.2,8.5),
                  wing=(X(38),15,8.5),wingtip=(X(45),33.1,7.1),engine=(X(28),10.35,6.2),
                  hstab=(X(68),6.2,19.3),vstab=(X(64),0,16),gear=(X(32.19),4.23,.85))
-    lo,hi=d.export_model('c5m','c5m','SKY ARCHIVE original C-5M / USAF dimensional reference',CONTROLS,anchors)
+    lo,hi=d.export_model(ID,ID,'SKY ARCHIVE original '+ID.upper()+' / USAF dimensional reference',CONTROLS,anchors)
     assert abs(hi[0]-lo[0]-LENGTH)<.05 and abs(hi[1]-lo[1]-SPAN)<.02
     assert abs(hi[2]-HEIGHT)<.12 and abs(lo[2])<.01
-    path=d.ROOT/'models/c5m.json'
+    path=d.ROOT/f'models/{ID}.json'
     model=json.loads(path.read_text())
     model['meta'].update(wheelRadius=.63*c.SCALE,kneelDrop=DROP*c.SCALE)
     path.write_text(json.dumps(model,separators=(',',':')),encoding='utf8')
     demo_timeline()
-    bpy.ops.wm.save_as_mainfile(filepath=str(d.ROOT/'models/blender/c5m.blend'),compress=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(d.ROOT/f'models/blender/{ID}.blend'),compress=True)
     export_glb()
 
 

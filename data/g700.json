@@ -6,7 +6,9 @@
     "ja": "複数の居住区画と超長距離性能を持つガルフストリームの旗艦機です。"
   },
   "sources": [
-    "https://www.gulfstream.com/en/aircraft/gulfstream-g700"
+    "https://www.gulfstream.com/en/aircraft/gulfstream-g700",
+    "https://gulfstream.com/en/aircraft/gulfstream-g700/",
+    "https://www.safran-group.com/products-services/gulfstream-g700-g800-nacelles"
   ],
   "specifications": {
     "機組員與載客": [
@@ -21,8 +23,16 @@
     ],
     "尺寸": [
       [
+        "全長",
+        "33.48 m"
+      ],
+      [
         "翼展",
-        "31.4 m"
+        "31.39 m"
+      ],
+      [
+        "機高",
+        "7.75 m"
       ]
     ],
     "性能": [
@@ -37,5 +47,353 @@
         "2 × Rolls-Royce Pearl 700"
       ]
     ]
-  }
+  },
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "en": "OVERALL PROFILE",
+      "summary": {
+        "zh": "具多個生活區與超長程能力的 Gulfstream 大型旗艦。",
+        "en": "A Gulfstream flagship with multiple living areas and ultra-long-range capability.",
+        "ja": "複数の居住区画と超長距離性能を持つガルフストリームの旗艦機です。"
+      },
+      "specs": [
+        [
+          "全長",
+          "33.48 m"
+        ],
+        [
+          "翼展",
+          "31.39 m"
+        ],
+        [
+          "機高",
+          "7.75 m"
+        ]
+      ],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/g700/overview.jpg?v=f314de612f8a",
+          "caption": {
+            "zh": "Gulfstream G700 全機外觀（裁切）",
+            "en": "Gulfstream G700 exterior (crop)",
+            "ja": "Gulfstream G700 機体全景（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Gulfstream_Aerospace_G700_(c-n_87081,_A7-CHI)_2026-11-19_Andre_Gerwing_Collection_ID_032216.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "COCKPIT",
+      "summary": {
+        "zh": "Symmetry 駕駛艙採主動連動側桿，兩名飛行員可感知對方的操縱輸入。",
+        "en": "The Symmetry flight deck uses linked active sidesticks so each pilot can feel the other’s inputs.",
+        "ja": "Symmetry 操縦室のアクティブ・サイドスティックは左右が連動し、相手の操作を感じ取れます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/g700/cockpit.jpg?v=072ac0bc1836",
+          "caption": {
+            "zh": "Gulfstream G700 駕駛艙外觀（裁切）",
+            "en": "Gulfstream G700 flight deck exterior (crop)",
+            "ja": "Gulfstream G700 操縦室の外観（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Gulfstream_G700_(53899688088).jpg",
+          "author": "Airwolfhound from Hertfordshire, UK",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+        }
+      ]
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "en": "COCKPIT WINDOWS",
+      "summary": {
+        "zh": "從正面看中央窗柱和風擋的斜度，再從側面找出後緣，對照第一扇橢圓客窗。",
+        "en": "Compare the centre post and windshield rake with the trailing edge of the side glass and the first oval cabin window.",
+        "ja": "正面の中央窓柱や傾斜と、側窓の後縁や最初の楕円形客室窓を見比べてください。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/g700/window-front.jpg?v=1ef16adf138a",
+          "caption": {
+            "zh": "Gulfstream G700 前風擋（裁切）",
+            "en": "Gulfstream G700 windshield (crop)",
+            "ja": "Gulfstream G700 前面窓（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Gulfstream_G700_(53899688088).jpg",
+          "author": "Airwolfhound from Hertfordshire, UK",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+        },
+        {
+          "src": "assets/reference/g700/window-side.jpg?v=cc6b70a1d65a",
+          "caption": {
+            "zh": "Gulfstream G700 側窗（裁切）",
+            "en": "Gulfstream G700 side windows (crop)",
+            "ja": "Gulfstream G700 側面窓（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Gulfstream_GVI-G700_G700_(N706GD,_cn_87006)_(10-20-2022).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "FUSELAGE",
+      "summary": {
+        "zh": "機身長 33.48 公尺。大型橢圓客窗共 20 扇，左側前門向下展開為登機梯。",
+        "en": "The 33.48 m airframe has 20 large oval windows. The forward left door lowers to form a stairway.",
+        "ja": "全長33.48 m。大きな楕円形客室窓が20枚あり、左前方の扉が階段になります。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "沿著機身數過去，每側有 10 扇橢圓客窗，比 G600 多 3 扇。再從上方看，左右翼尖向後延伸得更遠。",
+        "en": "Count ten oval windows on each side, three more than on the G600. From above, notice how far the tips sweep aft on this model.",
+        "ja": "片側の楕円窓は10枚で、G600 より3枚多くなっています。上からは翼端が後方へ長く伸びる形も確認できます。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/g700/fuselage.jpg?v=5f579f2f25df",
+          "caption": {
+            "zh": "Gulfstream G700 機身與艙門（裁切）",
+            "en": "Gulfstream G700 fuselage and doors (crop)",
+            "ja": "Gulfstream G700 胴体とドア（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Gulfstream_GVI-G700_G700_(N706GD,_cn_87006)_(10-20-2022).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎",
+        "en": "Engine",
+        "ja": "エンジン"
+      },
+      "en": "ENGINE",
+      "summary": {
+        "zh": "2 × Rolls-Royce Pearl 700。雙發位於後機身兩側，觀察短艙後段的反推機構，與前端維修用風扇罩分開操作。",
+        "en": "2 × Rolls-Royce Pearl 700. Compare the thrust reverser at the rear of each aft-mounted nacelle with its forward service cowls.",
+        "ja": "2 × Rolls-Royce Pearl 700。胴体後方の左右に搭載。ナセル後部の逆推力装置と前部の整備用カウルを別々に操作できます。"
+      },
+      "specs": [
+        [
+          "型號",
+          "2 × Rolls-Royce Pearl 700"
+        ]
+      ],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/g700/engine.jpg?v=91c5b13d9cc0",
+          "caption": {
+            "zh": "Gulfstream G700 發動機（裁切）",
+            "en": "Gulfstream G700 engine (crop)",
+            "ja": "Gulfstream G700 エンジン（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Gulfstream_G700_(53899688088).jpg",
+          "author": "Airwolfhound from Hertfordshire, UK",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+        }
+      ]
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖小翼",
+        "en": "Wingtip device",
+        "ja": "翼端装置"
+      },
+      "en": "WINGTIP DEVICE",
+      "summary": {
+        "zh": "翼尖平滑向上後方延伸。從機翼前方可以看清上彎弧度。",
+        "en": "The tip sweeps up and aft. A head-on view reveals the curvature.",
+        "ja": "翼端は後方に向かって立ち上がります。正面から曲がり方を確認できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/g700/wingtip.jpg?v=c308fbadf24e",
+          "caption": {
+            "zh": "Gulfstream G700 翼尖（裁切）",
+            "en": "Gulfstream G700 wingtip (crop)",
+            "ja": "Gulfstream G700 翼端（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Gulfstream_Aerospace_G700_(c-n_87081,_A7-CHI)_2026-11-19_Andre_Gerwing_Collection_ID_032216.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "WING",
+      "summary": {
+        "zh": "翼展 31.39 公尺。上翼面擾流板打開時，可觀察下方凹槽、連桿與後方襟翼的相對位置。",
+        "en": "Span 31.39 m. Raise the spoilers to see their recessed bays and links just ahead of the flaps.",
+        "ja": "翼幅31.39 m。スポイラーを開いて、収納部、リンク、後ろのフラップの位置関係を確認できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/g700/wing.jpg?v=999a731b3565",
+          "caption": {
+            "zh": "Gulfstream G700 主翼（裁切）",
+            "en": "Gulfstream G700 wing (crop)",
+            "ja": "Gulfstream G700 主翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Gulfstream_Aerospace_G700_(c-n_87081,_A7-CHI)_2026-11-19_Andre_Gerwing_Collection_ID_032216.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "VERTICAL STABILIZER",
+      "summary": {
+        "zh": "機高 7.75 公尺。垂尾上端支撐水平安定面，後緣的方向舵控制偏航。",
+        "en": "Height 7.75 m. The fin supports the stabilizer at its tip. The trailing rudder controls yaw.",
+        "ja": "全高7.75 m。垂直尾翼の頂部は水平安定板を支え、後縁の方向舵はヨーを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/g700/vstab.jpg?v=aab6e3a1911e",
+          "caption": {
+            "zh": "Gulfstream G700 垂直尾翼（裁切）",
+            "en": "Gulfstream G700 vertical tail (crop)",
+            "ja": "Gulfstream G700 垂直尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Gulfstream_Aerospace_G700_(c-n_87081,_A7-CHI)_2026-11-19_Andre_Gerwing_Collection_ID_032216.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "HORIZONTAL STABILIZER",
+      "summary": {
+        "zh": "T 形尾翼把水平安定面抬到引擎上方。分別操作配平與升降舵，對照整片和後緣的動作。",
+        "en": "The T-tail places the stabilizer above the engines. Compare stabilizer trim with elevator deflection.",
+        "ja": "T字尾翼はエンジンより高い位置にあります。安定板全体のトリムと後縁の昇降舵の動きを比較できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/g700/hstab.jpg?v=aa22956c25db",
+          "caption": {
+            "zh": "Gulfstream G700 水平尾翼（裁切）",
+            "en": "Gulfstream G700 horizontal tail (crop)",
+            "ja": "Gulfstream G700 水平尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Gulfstream_GVI-G700_G700_(N706GD,_cn_87006)_(10-20-2022).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "LANDING GEAR",
+      "summary": {
+        "zh": "雙輪前架可轉向，兩側主起落架均為單軸雙輪。離地時沒有多軸輪架的俯仰動作。",
+        "en": "Twin steerable nose wheels and two wheels on each single-axle main leg. There is no multi-axle bogie to pitch on lift-off.",
+        "ja": "前脚は操向式の2輪、主脚は左右各1軸2輪です。離陸時に複数車軸の台車が傾く動作はありません。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/g700/gear.jpg?v=0fc58c66f8e1",
+          "caption": {
+            "zh": "Gulfstream G700 主起落架（裁切）",
+            "en": "Gulfstream G700 main landing gear (crop)",
+            "ja": "Gulfstream G700 主脚（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Gulfstream_Aerospace_G700_(c-n_87081,_A7-CHI)_2026-11-19_Andre_Gerwing_Collection_ID_032216.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
+    }
+  },
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }
