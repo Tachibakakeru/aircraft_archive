@@ -1,9 +1,20 @@
 {
-  "KMEM": {
-    "name": "Memphis International Airport  (Frederick W. Smith International Airport)",
-    "city": "Memphis",
-    "country": "US",
-    "iata": "MEM",
+  "RJBB": {
+    "name": "Kansai International Airport",
+    "nameZh": "大阪關西國際機場",
+    "nameJa": "関西国際空港",
+    "city": "Osaka",
+    "country": "JP",
+    "iata": "KIX",
+    "type": "large_airport"
+  },
+  "RJTT": {
+    "name": "Tokyo Haneda International Airport",
+    "nameZh": "東京羽田機場",
+    "nameJa": "東京国際空港（羽田空港）",
+    "city": "Tokyo",
+    "country": "JP",
+    "iata": "HND",
     "type": "large_airport"
   }
 }
