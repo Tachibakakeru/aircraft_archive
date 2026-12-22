@@ -799,6 +799,50 @@ $windowPhotos += @(
   @{ Dest="a338/hstab.jpg"; Title="9K-API_JFK_Landing_31R_KU_A330_841_Al_Shuwai_Small_Beacon_(52785354119).png"; Crop=@(0.727,0.4,0.266) }
   @{ Dest="a338/window-front.jpg"; Title="RP-C3906_cockpit_MNL_2023-08-05.jpg"; Crop=@(0.105,0.228,0.788) }
   @{ Dest="a338/window-side.jpg"; Title="5X-NIL_Airbus_A330-841Neo_Uganda_Airlines_LGW_24.10.25_(54876645146).jpg"; Crop=@(0.008,0.407,0.139) }
+  @{ Dest="b78x/overview.jpg"; Title="KLM_Boeing_787-10_PH-BKK_IAD_VA1.jpg"; Crop=@(0.025,0.012,0.9); Force=$true }
+  @{ Dest="b78x/fuselage.jpg"; Title="(SGP-Singapore)_Singapore_Airlines_Boeing_787-10_9V-SCU_@_WSSS_2025-11-19.jpg"; Crop=@(0.47,0.24,0.53); Force=$true }
+  @{ Dest="b78x/engine.jpg"; Title="KLM_Boeing_787-10_PH-BKK_IAD_VA1.jpg"; Crop=@(0.373,0.428,0.19); Force=$true }
+  @{ Dest="b78x/wing.jpg"; Title="British_Airways_Boeing_787-10_G-ZBLF_MD1.jpg"; Crop=@(0.19,0.019,0.542); Force=$true }
+  @{ Dest="b78x/wingtip.jpg"; Title="British_Airways_Boeing_787-10_G-ZBLF_MD1.jpg"; Crop=@(0.211,0.023,0.221); Force=$true }
+  @{ Dest="b78x/gear.jpg"; Title="KLM_Boeing_787-10_PH-BKK_IAD_VA1.jpg"; Crop=@(0.259,0.57,0.172); Force=$true }
+  @{ Dest="b78x/vstab.jpg"; Title="(SGP-Singapore)_Singapore_Airlines_Boeing_787-10_9V-SCU_@_WSSS_2025-11-19.jpg"; Crop=@(0.002,0.187,0.331); Force=$true }
+  @{ Dest="b78x/hstab.jpg"; Title="KLM_Boeing_787-10_PH-BKK_IAD_VA1.jpg"; Crop=@(0.592,0.486,0.36); Force=$true }
+  @{ Dest="b78x/window-front.jpg"; Title="KLM_Boeing_787-10_PH-BKK_IAD_VA1.jpg"; Crop=@(0.048,0.307,0.099); Force=$true }
+  @{ Dest="b78x/window-side.jpg"; Title="(SGP-Singapore)_Singapore_Airlines_Boeing_787-10_9V-SCU_@_WSSS_2025-11-19.jpg"; Crop=@(0.866,0.43,0.134); Force=$true }
+  @{ Dest="b78x/cockpit.jpg"; Title="KLM_Boeing_787-10_PH-BKK_IAD_VA1.jpg"; Crop=@(0.029,0.268,0.212); Force=$true }
+  @{ Dest="b779/overview.jpg"; Title="N779XY_B777-9,_Boeing_Field_09-15-26.jpg"; Crop=@(0,0.06,0.999); Force=$true }
+  @{ Dest="b779/fuselage.jpg"; Title="N779XX_B777-9,_Boeing,_Boeing_Field_09-15-26.jpg"; Crop=@(0.007,0.342,0.47); Force=$true }
+  @{ Dest="b779/engine.jpg"; Title="Boeing_777-9_front_view.jpg"; Crop=@(0.687,0.49,0.313); Force=$true }
+  @{ Dest="b779/wing.jpg"; Title="777X_Roll-Out_(40407369583).jpg"; Crop=@(0.025,0.099,0.803); Force=$true }
+  @{ Dest="b779/wingtip.jpg"; Title="777X_Roll-Out_FoldingWingtip.jpg"; Crop=@(0.47,0.016,0.529); Force=$true }
+  @{ Dest="b779/gear.jpg"; Title="N779XY_B777-9,_Boeing_Field_09-15-26.jpg"; Crop=@(0.392,0.522,0.21); Force=$true }
+  @{ Dest="b779/vstab.jpg"; Title="N779XX_B777-9,_Boeing,_Boeing_Field_09-15-26.jpg"; Crop=@(0.615,0.21,0.378); Force=$true }
+  @{ Dest="b779/hstab.jpg"; Title="N779XY_B777-9,_Boeing_Field_09-15-26.jpg"; Crop=@(0.68,0.365,0.32); Force=$true }
+  @{ Dest="b779/window-front.jpg"; Title="Boeing_777-9_front_view.jpg"; Crop=@(0.157,0.143,0.363); Force=$true }
+  @{ Dest="b779/window-side.jpg"; Title="777X_Roll-Out_(46457914305).jpg"; Crop=@(0,0.21,0.242); Force=$true }
+  @{ Dest="b779/cockpit.jpg"; Title="N779XX_2020_BOEING_777-9_s_n_64241_(51892164803).jpg"; Crop=@(0.426,0.135,0.572); Force=$true }
+  @{ Dest="b77f/overview.jpg"; Title="Frankfurt_Airport_Lufthansa_Cargo_Boeing_777-F_D-ALFG_(DSC03193).jpg"; Crop=@(0.004,0,0.992); Force=$true }
+  @{ Dest="b77f/fuselage.jpg"; Title="Lufthansa_Cargo_Boeing_777F_(D-ALFE)_at_Frankfurt_Airport.jpg"; Crop=@(0.549,0.246,0.445); Force=$true }
+  @{ Dest="b77f/engine.jpg"; Title="Lufthansa_Cargo_Boeing_777F_D-ALFI.jpg"; Crop=@(0.537,0.525,0.315); Force=$true }
+  @{ Dest="b77f/wing.jpg"; Title="Frankfurt_Airport_Lufthansa_Cargo_Boeing_777-F_D-ALFG_(DSC03193).jpg"; Crop=@(0.135,0.215,0.452); Force=$true }
+  @{ Dest="b77f/wingtip.jpg"; Title="Frankfurt_Airport_Lufthansa_Cargo_Boeing_777-F_D-ALFG_(DSC03193).jpg"; Crop=@(0.112,0.197,0.217); Force=$true }
+  @{ Dest="b77f/gear.jpg"; Title="Frankfurt_Airport_Lufthansa_Cargo_Boeing_777-F_D-ALFG_(DSC03193).jpg"; Crop=@(0.41,0.548,0.194); Force=$true }
+  @{ Dest="b77f/vstab.jpg"; Title="Lufthansa_Cargo_Boeing_777F_(D-ALFE)_at_Frankfurt_Airport.jpg"; Crop=@(0.015,0.173,0.342); Force=$true }
+  @{ Dest="b77f/hstab.jpg"; Title="Lufthansa_Cargo_Boeing_777F_(D-ALFE)_at_Frankfurt_Airport.jpg"; Crop=@(0,0.382,0.245); Force=$true }
+  @{ Dest="b77f/window-front.jpg"; Title="Lufthansa_Cargo_Boeing_777F_D-ALFI.jpg"; Crop=@(0.022,0.411,0.221); Force=$true }
+  @{ Dest="b77f/window-side.jpg"; Title="Frankfurt_Airport_Lufthansa_Cargo_Boeing_777-F_D-ALFG_(DSC03193).jpg"; Crop=@(0.837,0.354,0.161); Force=$true }
+  @{ Dest="b77f/cockpit.jpg"; Title="AeroLogic_777F.jpg"; Crop=@(0.19,0.383,0.28); Force=$true }
+  @{ Dest="b763f/overview.jpg"; Title="N174FE_B767-300F,_FedEx,_Salt_Lake_City_07-23-26_(55472197622).jpg"; Crop=@(0.002,0.03,0.996); Force=$true }
+  @{ Dest="b763f/fuselage.jpg"; Title="FedEx_Boeing_767-300F_N285FE_lining_up_at_Boston_December_2025.jpg"; Crop=@(0.089,0.325,0.468); Force=$true }
+  @{ Dest="b763f/engine.jpg"; Title="UPS_Airlines_B767-300F_(N328UP)_landing_at_San_Jose_International_Airport.jpg"; Crop=@(0.329,0.416,0.236); Force=$true }
+  @{ Dest="b763f/wing.jpg"; Title="N174FE_B767-300F,_FedEx,_Salt_Lake_City_07-23-26_(55472197622).jpg"; Crop=@(0.318,0.299,0.464); Force=$true }
+  @{ Dest="b763f/wingtip.jpg"; Title="N174FE_B767-300F,_FedEx,_Salt_Lake_City_07-23-26_(55472197622).jpg"; Crop=@(0.547,0.342,0.225); Force=$true }
+  @{ Dest="b763f/gear.jpg"; Title="UPS_Boeing_767-300F_N339UP_on_final_approach_to_Boston_July_2026_2.jpg"; Crop=@(0.403,0.504,0.2); Force=$true }
+  @{ Dest="b763f/vstab.jpg"; Title="FedEx_Boeing_767-300F_N285FE_lining_up_at_Boston_December_2025.jpg"; Crop=@(0.633,0.223,0.36); Force=$true }
+  @{ Dest="b763f/hstab.jpg"; Title="N357UP_UNITED_PARCEL_SERVICE_(UPS)_BOEING_767-300F_(49837083226).jpg"; Crop=@(0.018,0.401,0.295); Force=$true }
+  @{ Dest="b763f/window-front.jpg"; Title="UPS_Airlines_B767-300F_(N328UP)_landing_at_San_Jose_International_Airport.jpg"; Crop=@(0.006,0.328,0.2); Force=$true }
+  @{ Dest="b763f/window-side.jpg"; Title="UPS_Boeing_767-300F_N339UP_on_final_approach_to_Boston_July_2026_2.jpg"; Crop=@(0.05,0.427,0.123); Force=$true }
+  @{ Dest="b763f/cockpit.jpg"; Title="Boeing_767-300F_Glass_Cockpit.jpg"; Crop=@(0,0.114,1); Force=$true }
 )
 
 $windowByTitle = Get-CommonsImageInfo ($windowPhotos | ForEach-Object Title) 0

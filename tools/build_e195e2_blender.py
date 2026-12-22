@@ -283,7 +283,7 @@ def engine(side,*,cf34=False,installation=None):
     for half in (-1,1):
         key=f'cowl_{tag}_{half}'
         hinge=(x-.20*axial,y+half*.29*radial,z+1.27*radial)
-        d.joint(key,hinge,(1,0,0),half*rad(55),'fan_cowl','engine')
+        d.joint(key,hinge,(1,0,0),half*rad((18 if half==-side else 49) if inlet=='CF34-10A' else 31 if inlet=="GE9X" else 37 if inlet in ('GE9X','GE90','CF6-80C2','GEnx-1B') else 55),'fan_cowl','engine')
         # Upright fixed spine between hinges. Outer and inner skins close each shell edge.
         for start,stop,moving in [(0,13,False),(13.6,179.45,True)]:
             vertices=[]
@@ -298,7 +298,7 @@ def engine(side,*,cf34=False,installation=None):
     c.rotor_blades('Swept fan '+tag,pos,[(x*axial,r*radial,a*radial) for x,r,a in blades],
                    count,.018,d.M['steel'],k)
     cone=[(.22,.009),(.32,.16),(.59,.272),(.69,.28)]
-    marked=inlet=='Trent 7000'
+    marked=inlet in ('Trent 7000','GE90','GE9X','GEnx-1B','CF6-80C2')
     shell_ring('Spinner',cone,'dark' if marked else 'steel',k)
     if marked:
         # Paint follows the conical profile and shares the fan pivot.
@@ -323,12 +323,20 @@ def engine(side,*,cf34=False,installation=None):
         count=1+math.ceil((stop-start)/5)
         angles=[rad(start+(stop-start)*i/(count-1)) for i in range(count)]
         verts=[(x-depth,y+r*math.sin(a),z+r*math.cos(a)) for depth,r in section_size(sleeve_profile) for a in angles]
+        if inlet=='GEnx-1B':
+            # 787 serrated bypass nozzle shares the sleeve translation.
+            for j,a in enumerate(angles):
+                for ring in (3,4):
+                    idx=ring*count+j
+                    bx,by,bz=verts[idx]
+                    verts[idx]=(bx-.185*axial*(1+math.cos(18*a))/2,by,bz)
         ob=d.mesh(name+' '+tag,verts,d.grid_faces(len(sleeve_profile),count,False,False),'white','engine',hinge)
         if hinge:
             ob['slide']=(-.45*axial,0,0)
     shell_ring('Reverser cascade',[(2.03,1.12),(2.58,1.09)],'trim')
     if installation:
-        d.extrude('Engine pylon '+tag,[(x-a,y,b) for a,b in pylon],(0,.345*radial,0),'white','engine')
+        if pylon:
+            d.extrude('Engine pylon '+tag,[(x-a,y,b) for a,b in pylon],(0,.345*radial,0),'white','engine')
         shell_ring('Exhaust cone',[(3.92,.36),(4.16,.21),(4.45,.018)],'steel')
         return
     if cf34:
@@ -468,7 +476,7 @@ def ground_demo():
         channel = r['channel']
         if channel == 'steer':
             steps = [(0,0),(1,0),(2,0),(2.25,-1),(2.75,1),(3,0)]
-        elif channel in ('cargo_fwd','cargo_aft','cabin_doors','fan_cowl'):
+        elif channel in ('cargo_fwd','cargo_aft','cabin_doors','fan_cowl','main_cargo','wing_fold'):
             steps = [(0,0),(1,0),(2,0),(2.35,1),(2.65,1),(3,0)]
         elif 'rpm' in r:
             # keyframe_joint's rotor unit is radians per frame at demo RPM.

@@ -420,3 +420,30 @@ node tools/check_takeoff.cjs /path/to/three.min.js
 
 - 兩機分別為 604 / 580 個網格，各 90 鉸鏈。機鼻、座艙外窗、機翼、引擎與門扇以截面和實拍近似。輪艙內部及作動桿簡化，未建完整座艙內裝。輪架後軸離地時較低，門序及角度為展示設定。主輪大門於全伸及全收均閉合，另有支柱護板。檢查中途 301 姿態，包含先前輪胎靠近門片交界處及襟翼與活動罩行程。
 - a319n、a320n、a321n、a321xlr、b37m、b38m、b39m、b3xm、c919、a35k 的原有 .blend / v2 重建後，執行 `blender -b --factory-startup --python-exit-code 1 -P tools/fit_spinner_marks.py -- a35k`（換成目標 ID，雙橫線後留空則處理這十型）。腳本沿各旋轉錐實際曲面重建標記並輸出三格式，A330neo 不需此步。舊機型的起飛輪架角由網站呈現，未改動其獨立 GLB 收納時間軸。詳見 [67 型核對表](../../docs/takeoff-gear-audit.md)。
+
+## Boeing 787-10、777-9、777F、767-300F 及 COMAC C909（2026-12-22）
+
+五架皆為依公開資料製作的外觀與動作示意。原廠平面、側面、正面圖定位全長、翼展、主輪距、軸距與起落架。下列長度單位為公尺，標記對照各機資料檔的實拍來源。
+
+| 圖鑑 ID 與原廠資料 | 長 × 展 × 高 | 引擎配置 | 主輪架與功能 |
+|---|---|---|---|
+| [b78x](https://www.boeing.com/content/dam/boeing/v2/airports/acaps/787_Rev_P.pdf#page=22) | 68.30 × 60.12 × 17.02 | GEnx-1B | 四輪半槓桿、四片駕駛艙玻璃、鋸齒狀反推套筒 |
+| [b779](https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777X_Rev_G.pdf#page=17) | 76.73 × 71.76 × 19.53 | GE9X | 六輪半槓桿、翼尖向上摺 90°，摺後 64.85 |
+| [b77f](https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200LR-300ER-F_Rev_G.pdf#page=19) | 63.73 × 64.80 × 18.59 | GE90 | 每側六輪、主甲板左後貨艙門 |
+| [b763f](https://www.boeing.com/content/dam/boeing/v2/airports/acaps/767_REV_K.pdf#page=30) | 54.94 × 47.57 × 15.85 | CF6-80C2 | 每側四輪、主甲板左前貨艙門、傳統翼尖 |
+| [c909](https://www.comac.cc/fujian/c909acap_en.pdf#page=29) | 33.46 × 27.29 × 8.44 | CF34-10A | 每側雙輪、後置引擎、T 尾與上彎翼尖 |
+
+777-9 使用 [GE9X 風扇](https://www.geaerospace.com/news/articles/paris-airshow-product-technology/ge9x-you-have-questions-our-chief-test-pilot-has-answers)、[摺線內側航行燈](https://www.boeing.com/content/dam/boeing/boeingdotcom/commercial/mmel/777_9_FAA_PMMEL_02262026_5E.pdf#page=780)、[半槓桿主架](https://www.boeing.com/content/dam/boeing/boeingdotcom/commercial/mmel/777_9_FAA_PMMEL_02262026_5Ea.pdf#page=706)及[反推連鎖](https://www.boeing.com/content/dam/boeing/boeingdotcom/commercial/mmel/777_9_FAA_PMMEL_02262026_5Ea.pdf#page=1167)作參考。777X 資料為設計階段公開值。詳見 [起飛及反推對照表](../../docs/takeoff-gear-audit.md)。四款波音模型的白色螺旋參考各自實拍，C909 暫無法確認。翼型、機鼻截面、起落架連桿、門扇及作動筒軌跡與輪架角度以示意呈現，沒有模擬 777 後軸轉向、液壓、機載電腦或逐型發動機控制律。實拍用於網頁對照，來源、裁圖及授權見各 data 檔，沒有貼到模型上。
+
+從專案根目錄執行，將 b779 換成表中的 ID。
+
+```powershell
+D:/blender.exe -b --factory-startup --python-exit-code 1 -P tools/build_widebody_c909.py -- b779
+D:/blender.exe -b models/blender/b779.blend --python-exit-code 1 -P tools/check_e195e2_blender.py
+D:/blender.exe -b models/blender/b779.blend --python-exit-code 1 -P tools/export_blender_glb.py
+D:/blender.exe -b --factory-startup --python-exit-code 1 -P tools/check_spoiler_bays.py
+python tools/make_thumb.py models/b779.json assets/thumb_b779.png
+python tools/check_model_inventory.py
+```
+
+Blender 第 1–121 格收放輪組與飛控，121–181 格展示地勤及轉向，181–313 格在地面加速、減速、反推展開、加力、減速、收回及停止。GLB 匯出同一段動畫。檢查包含 301 個組合姿態、101 個獨立套筒位置、左右有號操縱面、收輪遮蔽與相鄰控制的獨立抽樣。重新匯入時請用動畫秒數對照，播放端的影格率可能不同。

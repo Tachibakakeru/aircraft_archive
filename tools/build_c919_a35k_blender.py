@@ -13,7 +13,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 import build_e195e2_blender as jets
 from build_e195e2_blender import d,c,panels,rad,UP,DOWN
 
-MODEL=sys.argv[-1]
+MODEL=sys.argv[-1] if __name__=='__main__' else 'c919'
 NEO=MODEL in ('a338','a339')
 SHORT=MODEL=='a338'
 assert NEO or MODEL in ('c919','a35k')
@@ -81,10 +81,12 @@ def X(s):
     return L/2-s
 
 
-def windows(side):
+def windows(side,layout=None):
     # The A350 mask wraps around a third pane. C919 has only two panes per side.
     # Coordinates are measured on the skin at constant sill / header elevations.
-    if NEO:
+    if layout:
+        sill,height,posts=layout
+    elif NEO:
         sill,height=5.77,.816
         posts=[(2.61,3.27),(3.72,4.1),(4.73,4.54)]
     elif WIDE:
@@ -163,8 +165,10 @@ def body():
     end=HULL[-1]
     d.revolve('APU exhaust',(X(end[0]),0,end[2]),[(-.01,end[1]),(.003,end[1]*.8)],'dark','fuselage',caps=True)
 
-def wing(side,tag):
-    if NEO:
+def wing(side,tag,plan=None):
+    if plan:
+        le,te,h,tc,root,kink,tip,spoilers,slats,flap_edges,ailerons=plan.geometry()
+    elif NEO:
         # Six spoiler panels, seven slats, flap tracks 2-5, two ailerons.
         le=lambda y:20.21-SHIFT+.608*y+.57*max(0,1-abs(y-6)/4)
         te=lambda y:34.01-SHIFT+.066*y+.346*max(0,y-9.37)
@@ -201,11 +205,14 @@ def wing(side,tag):
         ailerons=[(13.02,tip-.05)]
         rise,sweep=.96,2.10
     w=d.Surface(le,te,h,tc,(0,1,0),UP,side)
-    spans=[(a+.034,b-.034) for a,b in zip(spoilers,spoilers[1:])]
+    spans=plan.spans if plan else [(a+.034,b-.034) for a,b in zip(spoilers,spoilers[1:])]
     box=w.spoiler_box('Wing torsion box '+tag,[1.2,root,kink,tip],.17,.70,'white',spans,.485,.665)
     def cut(ob):
         # Narrow high pocket under the fuselage, shallow outboard cut below
         # the rear spar. A single roof height can punch through the upper skin.
+        if plan:
+            plan.cut(ob)
+            return
         panels.open_wheel_bay(ob,*MAIN,4.665 if NEO else 4.84 if WIDE else 3.145)
         if ob==box or ob.name.startswith('Root trailing'):
             panels.open_wheel_bay(ob,*MAIN[:2],2.75 if WIDE else 2.185,ROOF)
@@ -219,7 +226,7 @@ def wing(side,tag):
     for i,(u,v) in enumerate(slats):
         if i and u-slats[i-1][1]>.3:
             w.solid('Pylon leading edge '+tag,[slats[i-1][1]+.108,u-.113],0,.169,'white','wing')
-        droop=WIDE and not NEO and i==0
+        droop=not plan and WIDE and not NEO and i==0
         key=('droop_' if droop else 'slat_')+tag+'_'+str(i)
         a,b=w.point(u,.123),w.point(v,.123)
         d.joint(key,a,b-a,rad(13 if droop else 20),'slats','wing',probe=w.point((u+v)/2,0),want=DOWN)
@@ -234,7 +241,7 @@ def wing(side,tag):
         key=f'flap_{tag}_{i}'
         spar=w.solid('Rear spar '+tag,[u,v],.701,f-(.036 if WIDE else .012),'white','wing')
         if i==0:cut(spar)
-        if WIDE and not NEO:
+        if not plan and WIDE and not NEO:
             # Dropped hinge: the flap translates aft by turning about a lower axis.
             a,b=[w.point(y,f,0,-.78) for y in (u,v)]
             d.joint(key,a,b-a,rad(34),'flaps','wing',probe=w.point((u+v)/2,1),want=DOWN)
@@ -242,11 +249,14 @@ def wing(side,tag):
             panels.move_panel(ob,key,(-.14,0,-.015))
         else:
             ob=w.hinged(key,u,v,f,rad(34),'flaps','wing','control',DOWN)
-            panels.move_panel(ob,key,(-.86,0,-.093) if NEO else (-.56,0,-.074))
+            panels.move_panel(ob,key,plan.stroke if plan else (-.86,0,-.093) if NEO else (-.56,0,-.074))
         for y in tracks:
             panels.flap_fairing(w,y,ob,f)
     for i,(u,v) in enumerate(ailerons):
         w.hinged(f'aileron_{tag}_{i}',u,v,.72,rad(19),'ailerons','wing','control',UP if side==1 else DOWN)
+    if plan:
+        plan.finish(w,side,tag)
+        return
     # Roll the thickness normal outward with the tip to keep a finite leading-edge radius.
     verts=[]
     for i in range(25):
@@ -307,14 +317,14 @@ def engine(side):
     jets.engine(side,installation=((X(s),side*y,z),*nacelle))
 
 
-def rolling_gear(tag,side):
+def rolling_gear(tag,side,kit=None):
     main=bool(side)
     axle=Vector((X(NLG+BASE if main else NLG),side*TRACK/2,WHEEL_Z if main else NOSE_Z))
-    pivot=Vector((axle.x-.09,axle.y-side*.09,PIVOT if main else (3.46 if WIDE else 2.65)))
+    pivot=Vector((axle.x-.09,axle.y-side*.09,PIVOT if main else kit.nose_hinge if kit else (3.46 if WIDE else 2.65)))
     key='gear_'+tag
-    d.joint(key,pivot,(1,0,0) if main else (0,1,0),rad(105 if WIDE and not main else 90),'gear','gear',
+    d.joint(key,pivot,(1,0,0) if main else (0,1,0),rad((109 if kit and not WIDE else 105) if (kit or WIDE) and not main else 90),'gear','gear',
             probe=axle,want=(0,-side,0) if main else d.FWD,motion=d.GEAR_TRAVEL)
-    scale=(1.45 if WIDE else 1)* (1 if main else .79)
+    scale=(kit.bar_scale if kit else 1.45 if WIDE else 1)* (1 if main else .79)
     def bar(name,a,b,r,mat='trim',joint=key):
         c.rod(name+' '+tag,a,b,r*scale,d.M[mat],'gear',joint)
     bar('Upper oleo',pivot,pivot.lerp(axle,.62),.135)
@@ -323,21 +333,21 @@ def rolling_gear(tag,side):
         low='steer_nose'
         d.joint(low,axle,UP,rad(76),'steer','gear',parent=key)
     bar('Piston',pivot.lerp(axle,.6),axle,.097,'steel',low)
-    for pos in ((-.405,.405) if main and WIDE else (.39,)):
+    for pos in ((-.36,.36) if main and kit and WIDE else (-.405,.405) if main and WIDE else (.39,)):
         start=pivot+Vector((pos,-side*.26,-.08))
         elbow=start.lerp(axle,.29)+Vector((0,-side*(.18 if WIDE else .053),0))
         bar('Drag brace',start,elbow,.054)
         bar('Drag brace lower',elbow,pivot.lerp(axle,.57),.043,'steel')
     offsets=(0,)
     if main and WIDE:
-        reach=.9905 if NEO else 1.397
-        if NEO:
+        reach=kit.reach if kit else .9905 if NEO else 1.397
+        if NEO or kit:
             # Positive nose-up pitch (Blender -Y). Level before wheel well entry.
             low='bogie_'+tag
-            d.joint(low,axle,(0,-1,0),rad(14),'gear','gear',parent=key,
+            d.joint(low,axle,(0,-1,0),rad(kit.tilt if kit else 14),'gear','gear',parent=key,
                     motion=[(0,0),(.065,1),(.089,1),(.145,0),(1,0)])
         bar('Truck beam',axle+Vector((-reach,0,0)),axle+Vector((reach,0,0)),.118,joint=low)
-        offsets=(reach,-reach) if NEO else (0,reach,-reach)
+        offsets=(reach,-reach) if NEO or (kit and kit.axles==2) else (0,reach,-reach)
     for offset in offsets:
         centre=axle+Vector((offset,0,0))
         suffix='' if not offset else '_front' if offset>0 else '_aft'
@@ -345,6 +355,7 @@ def rolling_gear(tag,side):
         d.joint(wheel,centre,(0,1,0),math.tau,'wheels','gear',parent=low)
         gap,width=(.6985,.53) if NEO and main else (.355,.395) if NEO else ((.70 if offset else .737,.508) if WIDE else (.46355,.4318)) if main else (
                   (.374,.395) if WIDE else (.25,.22352))
+        if kit:gap,width=kit.main_pair if main else kit.nose_pair
         bar('Axle'+suffix,centre-Vector((0,gap,0)),centre+Vector((0,gap,0)),.078,'steel',low)
         for sign in (1,-1):
             hub=centre+Vector((0,sign*gap,0))
@@ -357,10 +368,10 @@ def rolling_gear(tag,side):
                 c.rod('Hub recess '+tag,p,p+Vector((0,sign*.004,0)),hub.z*.057,d.M['dark'],'gear',wheel,8)
 
 
-def bay(side,tag):
+def bay(side,tag,kit=None):
     # Keep the linked shields slender. The curved, powered inner leaf closes at both stops.
     transit=[(0,0),(.14,1),(.83,1),(1,0)]
-    split=NLG-(.78 if WIDE else .56)
+    split=NLG-(kit.split if kit else .78 if WIDE else .56)
     for name,a,b in [('fwd',NOSE[0],split),('leg',split,NOSE[1])]:
         key='nose_door_'+name+'_'+tag
         panels.bay_panel(key,a+.012,b-.012,.01,NOSE[2]-.012,side,
@@ -368,12 +379,15 @@ def bay(side,tag):
         if name=='fwd':d.RIG[key]['motion']=transit
     front,end,outer=MAIN
     root,lip,link=(1.155,3.066,5.14) if NEO else (1.04,2.881,5.14) if WIDE else (.80,2.21,3.69)
+    if kit:root,lip,link=kit.partition
     def underside(s,y):
+        if kit:return kit.underside(y)
         if not WIDE:
             return 1.54+.036*min(y,lip)**2+.39*max(0,y-lip)
         return 2.0+.046*min(y,lip)**2+.446*max(0,y-lip)
     # The central keel separates the wells; the roof steps down towards the trunnions.
     def roof(y):
+        if kit:return kit.roof(y)
         edge=2.62 if WIDE else 2.152
         crown=4.61 if NEO else 4.78 if WIDE else 3.105
         if NEO and 3.18<=y<4.42:crown=4.36+.13*(y-3.18)
@@ -384,10 +398,19 @@ def bay(side,tag):
         d.mesh('Wheel bay shoulder jamb',wall,d.grid_faces(len(ys),2,False,False),'white','wing')
     cover=[(X(s),side*y,roof(y)) for s in (front,end) for y in ys]
     d.mesh('Wheel bay shoulder',cover,d.grid_faces(2,len(ys),False,False),'white','wing')
-    keel=[(X(s),side*y,underside(s,y)) for s in (front,end) for y in (0,root*.5,root-.012)]
+    if kit:
+        # Close the outer end of the well under the wing skin.
+        verts=[(X(s),side*outer,z) for s in (front,end) for z in (underside(s,outer),roof(outer))]
+        d.mesh('Wheel bay shoulder return',verts,[(0,1,3,2)],'white','wing')
+    keel=[(X(s),side*y,underside(s,y)) for s in (front,end) for y in (0,root*.5,root-(.002 if kit else .012))]
     d.mesh('Keel',keel,d.grid_faces(2,3,False,False),'white','gear')
     key='main_door_inner_'+tag
-    panels.bay_panel(key,front+.014,end-.014,root,lip,side,underside,side*89)
+    if kit and not WIDE:
+        # Compact well: the inner door is carried by a raised, offset hinge.
+        d.joint(key,(X(front),side*(root+.371),underside(front,root)+.309),(1,0,0),-side*rad(89),'gear','gear')
+        panels.bay_panel(key,front+.014,end-.014,root,lip,side,underside,joint=key)
+    else:
+        panels.bay_panel(key,front+.014,end-.014,root,lip,side,underside,side*89)
     d.RIG[key]['motion']=transit
     # One outboard hinge and a separate curved fairing immediately beneath it.
     # The central part of the aperture carries the strut. Fore/aft sections rise
@@ -419,6 +442,7 @@ def bay(side,tag):
             y=lip+.016+(outer-lip-.016)*i/24
             delta=((.44 if WIDE else .29)+(.13 if WIDE else .14)*(y-lip-.025)/(link-.016-lip-.025) if y<link
                    else (.57 if WIDE else .43)+.12*(y-link)/(outer-.015-link))+(.034 if WIDE else .026)
+            if kit:delta-=.033 if WIDE else .009
             z=underside(s,y)
             verts.extend([(X(s),side*y,z),(X(mid+sign*delta),side*y,z)])
         d.mesh('Cheek '+tag,verts,d.grid_faces(25,2,False,False),'white','gear',flank)

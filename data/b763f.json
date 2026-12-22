@@ -6,7 +6,8 @@
     "ja": "ボーイングの製品群に残る中型双発貨物機です。"
   },
   "sources": [
-    "https://www.boeing.com/commercial/freighters"
+    "https://www.boeing.com/commercial/freighters",
+    "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/767_REV_K.pdf"
   ],
   "specifications": {
     "機組員與載客": [
@@ -21,8 +22,16 @@
     ],
     "尺寸": [
       [
+        "全長",
+        "54.94 m"
+      ],
+      [
         "翼展",
-        "47.6 m"
+        "47.57 m"
+      ],
+      [
+        "機高",
+        "15.85 m"
       ]
     ],
     "性能": [
@@ -79,7 +88,20 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b763f/fuselage.jpg?v=3c56dc37d846",
+          "caption": {
+            "zh": "Boeing 767-300F 機身與艙門（裁切）",
+            "en": "Boeing 767-300F fuselage and doors (crop)",
+            "ja": "Boeing 767-300F 胴体とドア（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:FedEx_Boeing_767-300F_N285FE_lining_up_at_Boston_December_2025.jpg",
+          "author": "4300streetcar",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ]
     },
     "wing": {
       "name": {
@@ -100,7 +122,20 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b763f/wing.jpg?v=f08f9dc40518",
+          "caption": {
+            "zh": "Boeing 767-300F 主翼（裁切）",
+            "en": "Boeing 767-300F wing (crop)",
+            "ja": "Boeing 767-300F 主翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N174FE_B767-300F,_FedEx,_Salt_Lake_City_07-23-26_(55472197622).jpg",
+          "author": "DUNCAN KIRK",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ]
     },
     "engine": {
       "name": {
@@ -126,7 +161,20 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b763f/engine.jpg?v=4ff0488dba9e",
+          "caption": {
+            "zh": "Boeing 767-300F 發動機（裁切）",
+            "en": "Boeing 767-300F engine (crop)",
+            "ja": "Boeing 767-300F エンジン（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:UPS_Airlines_B767-300F_(N328UP)_landing_at_San_Jose_International_Airport.jpg",
+          "author": "Dylan Ashe",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+        }
+      ]
     },
     "vstab": {
       "name": {
@@ -147,7 +195,20 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b763f/vstab.jpg?v=ff6b519919ec",
+          "caption": {
+            "zh": "Boeing 767-300F 垂直尾翼（裁切）",
+            "en": "Boeing 767-300F vertical tail (crop)",
+            "ja": "Boeing 767-300F 垂直尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:FedEx_Boeing_767-300F_N285FE_lining_up_at_Boston_December_2025.jpg",
+          "author": "4300streetcar",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ]
     },
     "hstab": {
       "name": {
@@ -168,7 +229,20 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b763f/hstab.jpg?v=411cd321188c",
+          "caption": {
+            "zh": "Boeing 767-300F 水平尾翼（裁切）",
+            "en": "Boeing 767-300F horizontal tail (crop)",
+            "ja": "Boeing 767-300F 水平尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N357UP_UNITED_PARCEL_SERVICE_(UPS)_BOEING_767-300F_(49837083226).jpg",
+          "author": "km30192002",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
     },
     "gear": {
       "name": {
@@ -184,12 +258,25 @@
       },
       "specs": [],
       "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
+        "zh": "前後輪距 22.76 m，主輪架中心距 9.3 m。離地後前軸低於後軸。",
+        "en": "Wheelbase 22.76 m, main gear track 9.3 m. The front axle hangs lower after lift-off.",
+        "ja": "ホイールベース 22.76 m、主脚間隔 9.3 m。離陸後は前軸が低くなります。"
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b763f/gear.jpg?v=24a505f4cc01",
+          "caption": {
+            "zh": "Boeing 767-300F 主起落架（裁切）",
+            "en": "Boeing 767-300F main landing gear (crop)",
+            "ja": "Boeing 767-300F 主脚（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:UPS_Boeing_767-300F_N339UP_on_final_approach_to_Boston_July_2026_2.jpg",
+          "author": "4300streetcar",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ]
     },
     "overview": {
       "summary": {
@@ -209,7 +296,20 @@
         "ja": "全体外観"
       },
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b763f/overview.jpg?v=dbfb43b7f66b",
+          "caption": {
+            "zh": "Boeing 767-300F 全機外觀（裁切）",
+            "en": "Boeing 767-300F exterior (crop)",
+            "ja": "Boeing 767-300F 機体全景（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N174FE_B767-300F,_FedEx,_Salt_Lake_City_07-23-26_(55472197622).jpg",
+          "author": "DUNCAN KIRK",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ]
     },
     "cockpit": {
       "summary": {
@@ -229,7 +329,20 @@
         "ja": "コックピット"
       },
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b763f/cockpit.jpg?v=f8ee06e2abf9",
+          "caption": {
+            "zh": "Boeing 767-300F 駕駛艙儀表（裁切）",
+            "en": "Boeing 767-300F flight deck (crop)",
+            "ja": "Boeing 767-300F 操縦室（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Boeing_767-300F_Glass_Cockpit.jpg",
+          "author": "KDTW Flyer",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "windshield": {
       "summary": {
@@ -249,7 +362,32 @@
         "ja": "コックピット窓"
       },
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b763f/window-front.jpg?v=1bd321d223b6",
+          "caption": {
+            "zh": "Boeing 767-300F 前風擋（裁切）",
+            "en": "Boeing 767-300F windshield (crop)",
+            "ja": "Boeing 767-300F 前面窓（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:UPS_Airlines_B767-300F_(N328UP)_landing_at_San_Jose_International_Airport.jpg",
+          "author": "Dylan Ashe",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+        },
+        {
+          "src": "assets/reference/b763f/window-side.jpg?v=1e5bf75d0932",
+          "caption": {
+            "zh": "Boeing 767-300F 側窗（裁切）",
+            "en": "Boeing 767-300F side windows (crop)",
+            "ja": "Boeing 767-300F 側面窓（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:UPS_Boeing_767-300F_N339UP_on_final_approach_to_Boston_July_2026_2.jpg",
+          "author": "4300streetcar",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ]
     },
     "wingtip": {
       "summary": {
@@ -269,7 +407,20 @@
         "ja": "翼端装置"
       },
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b763f/wingtip.jpg?v=caecc215eb56",
+          "caption": {
+            "zh": "Boeing 767-300F 翼尖（裁切）",
+            "en": "Boeing 767-300F wingtip (crop)",
+            "ja": "Boeing 767-300F 翼端（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N174FE_B767-300F,_FedEx,_Salt_Lake_City_07-23-26_(55472197622).jpg",
+          "author": "DUNCAN KIRK",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ]
     }
   }
 }

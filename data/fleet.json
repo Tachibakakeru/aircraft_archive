@@ -952,17 +952,16 @@
         "ja": "リージョナルジェット"
       },
       "firstFlight": "2008",
-      "span": "27.28 m",
+      "span": "27.29 m",
       "seats": "78–97",
       "tagline": {
         "zh": "原名 ARJ21「翔鳳」，中國首款自製支線噴射客機，2024 年為拓展外銷市場更名 C909。",
         "en": "Originally the ARJ21 \"Xiangfeng\", China's first domestically developed regional jet — renamed C909 in 2024 for export markets.",
         "ja": "旧称ARJ21「翔鳳」。中国初の国産リージョナルジェットで、輸出市場向けに2024年C909へ改称。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_c909.png",
       "icao": "AR21",
-      "iata": "909",
-      "has3d": false
+      "iata": "909"
     },
     {
       "id": "c919",
@@ -1293,17 +1292,16 @@
         "ja": "ワイドボディ"
       },
       "firstFlight": "2020",
-      "span": "71.8 m（地面折翼 64.8 m）",
+      "span": "71.76 m（地面折翼 64.85 m）",
       "seats": "約 426",
       "tagline": {
         "zh": "777X 家族的大型客機，採複合材料機翼、折疊翼尖與 GE9X。",
         "en": "The large 777X passenger model with a composite wing, folding tips, and GE9X engines.",
         "ja": "複合材主翼、折り畳み翼端、GE9Xを備える777Xの大型旅客型です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_b779.png",
       "icao": "B779",
-      "iata": "779",
-      "has3d": false
+      "iata": "779"
     },
     {
       "id": "b78x",
@@ -1315,17 +1313,16 @@
         "ja": "ワイドボディ"
       },
       "firstFlight": "2017",
-      "span": "60.1 m",
+      "span": "60.12 m",
       "seats": "約 336",
       "tagline": {
         "zh": "787 家族最長、載客量最高的型號，適合高需求中長程航線。",
         "en": "The longest and highest-capacity 787, optimized for high-demand medium- and long-haul routes.",
         "ja": "787で最長・最大容量の型で、需要の高い中長距離路線向けです。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_b78x.png",
       "icao": "B78X",
-      "iata": "781",
-      "has3d": false
+      "iata": "781"
     },
     {
       "id": "b763f",
@@ -1337,17 +1334,16 @@
         "ja": "貨物機"
       },
       "firstFlight": "1995",
-      "span": "47.6 m",
+      "span": "47.57 m",
       "seats": "最大酬載約 52.5 t",
       "tagline": {
         "zh": "目前仍列於 Boeing 貨機產品線的中型雙發貨機。",
         "en": "A medium twin-engine freighter that remains in Boeing's commercial product lineup.",
         "ja": "ボーイングの製品群に残る中型双発貨物機です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_b763f.png",
       "icao": "B763",
-      "iata": "76Y",
-      "has3d": false
+      "iata": "76Y"
     },
     {
       "id": "b77f",
@@ -1366,10 +1362,9 @@
         "en": "A long-range large twin-engine freighter derived from the 777-200LR.",
         "ja": "777-200LRを基礎とする長距離大型双発貨物機です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_b77f.png",
       "icao": "B77L",
-      "iata": "77X",
-      "has3d": false
+      "iata": "77X"
     },
     {
       "id": "e175",

@@ -1,14 +1,9 @@
 {
   "updated": "2026-12-22",
   "fleetCount": 210,
-  "modelCount": 67,
-  "missingCount": 143,
+  "modelCount": 72,
+  "missingCount": 138,
   "missing": [
-    {
-      "id": "c909",
-      "name": "COMAC C909 (ARJ21)",
-      "manufacturer": "COMAC"
-    },
     {
       "id": "c929",
       "name": "COMAC C929",
@@ -23,26 +18,6 @@
       "id": "belugaxl",
       "name": "Airbus BelugaXL",
       "manufacturer": "Airbus"
-    },
-    {
-      "id": "b779",
-      "name": "Boeing 777-9",
-      "manufacturer": "Boeing"
-    },
-    {
-      "id": "b78x",
-      "name": "Boeing 787-10",
-      "manufacturer": "Boeing"
-    },
-    {
-      "id": "b763f",
-      "name": "Boeing 767-300F",
-      "manufacturer": "Boeing"
-    },
-    {
-      "id": "b77f",
-      "name": "Boeing 777 Freighter",
-      "manufacturer": "Boeing"
     },
     {
       "id": "dhc6-400",

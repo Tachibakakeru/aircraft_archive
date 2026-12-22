@@ -6,7 +6,8 @@
     "ja": "777-200LRを基礎とする長距離大型双発貨物機です。"
   },
   "sources": [
-    "https://www.boeing.com/commercial/freighters"
+    "https://www.boeing.com/commercial/freighters",
+    "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777-200LR-300ER-F_Rev_G.pdf"
   ],
   "specifications": {
     "機組員與載客": [
@@ -21,8 +22,16 @@
     ],
     "尺寸": [
       [
+        "全長",
+        "63.73 m"
+      ],
+      [
         "翼展",
-        "64.8 m"
+        "64.80 m"
+      ],
+      [
+        "機高",
+        "18.59 m"
       ]
     ],
     "性能": [
@@ -79,7 +88,20 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b77f/fuselage.jpg?v=1d3b4a33775a",
+          "caption": {
+            "zh": "Boeing 777 Freighter 機身與艙門（裁切）",
+            "en": "Boeing 777 Freighter fuselage and doors (crop)",
+            "ja": "Boeing 777 Freighter 胴体とドア（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Lufthansa_Cargo_Boeing_777F_(D-ALFE)_at_Frankfurt_Airport.jpg",
+          "author": "tjdarmstadt",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
     },
     "wing": {
       "name": {
@@ -105,7 +127,20 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b77f/wing.jpg?v=2ef023e4833f",
+          "caption": {
+            "zh": "Boeing 777 Freighter 主翼（裁切）",
+            "en": "Boeing 777 Freighter wing (crop)",
+            "ja": "Boeing 777 Freighter 主翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Frankfurt_Airport_Lufthansa_Cargo_Boeing_777-F_D-ALFG_(DSC03193).jpg",
+          "author": "MarcelX42",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "engine": {
       "name": {
@@ -131,7 +166,20 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b77f/engine.jpg?v=229cffe37036",
+          "caption": {
+            "zh": "Boeing 777 Freighter 發動機（裁切）",
+            "en": "Boeing 777 Freighter engine (crop)",
+            "ja": "Boeing 777 Freighter エンジン（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Lufthansa_Cargo_Boeing_777F_D-ALFI.jpg",
+          "author": "Arthur CHI YEN",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+        }
+      ]
     },
     "vstab": {
       "name": {
@@ -152,7 +200,20 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b77f/vstab.jpg?v=24b6f2d56a64",
+          "caption": {
+            "zh": "Boeing 777 Freighter 垂直尾翼（裁切）",
+            "en": "Boeing 777 Freighter vertical tail (crop)",
+            "ja": "Boeing 777 Freighter 垂直尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Lufthansa_Cargo_Boeing_777F_(D-ALFE)_at_Frankfurt_Airport.jpg",
+          "author": "tjdarmstadt",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
     },
     "hstab": {
       "name": {
@@ -173,7 +234,20 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b77f/hstab.jpg?v=e680b89cdbac",
+          "caption": {
+            "zh": "Boeing 777 Freighter 水平尾翼（裁切）",
+            "en": "Boeing 777 Freighter horizontal tail (crop)",
+            "ja": "Boeing 777 Freighter 水平尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Lufthansa_Cargo_Boeing_777F_(D-ALFE)_at_Frankfurt_Airport.jpg",
+          "author": "tjdarmstadt",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
     },
     "gear": {
       "name": {
@@ -189,12 +263,25 @@
       },
       "specs": [],
       "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
+        "zh": "前後輪距 25.89 m，主輪架中心距 10.97 m。離地後後軸低於前軸。",
+        "en": "Wheelbase 25.89 m, main gear track 10.97 m. The aft axle hangs lower after lift-off.",
+        "ja": "ホイールベース 25.89 m、主脚間隔 10.97 m。離陸後は後軸が低くなります。"
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b77f/gear.jpg?v=924c2df59f2b",
+          "caption": {
+            "zh": "Boeing 777 Freighter 主起落架（裁切）",
+            "en": "Boeing 777 Freighter main landing gear (crop)",
+            "ja": "Boeing 777 Freighter 主脚（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Frankfurt_Airport_Lufthansa_Cargo_Boeing_777-F_D-ALFG_(DSC03193).jpg",
+          "author": "MarcelX42",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "overview": {
       "summary": {
@@ -214,7 +301,20 @@
         "ja": "全体外観"
       },
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b77f/overview.jpg?v=ca132b54ebe6",
+          "caption": {
+            "zh": "Boeing 777 Freighter 全機外觀（裁切）",
+            "en": "Boeing 777 Freighter exterior (crop)",
+            "ja": "Boeing 777 Freighter 機体全景（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Frankfurt_Airport_Lufthansa_Cargo_Boeing_777-F_D-ALFG_(DSC03193).jpg",
+          "author": "MarcelX42",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "cockpit": {
       "summary": {
@@ -234,7 +334,20 @@
         "ja": "コックピット"
       },
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b77f/cockpit.jpg?v=b47a50622603",
+          "caption": {
+            "zh": "Boeing 777 Freighter 駕駛艙外觀（裁切）",
+            "en": "Boeing 777 Freighter flight deck exterior (crop)",
+            "ja": "Boeing 777 Freighter 操縦室の外観（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:AeroLogic_777F.jpg",
+          "author": "Alpha2221",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "windshield": {
       "summary": {
@@ -254,7 +367,32 @@
         "ja": "コックピット窓"
       },
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b77f/window-front.jpg?v=7bc643f5f565",
+          "caption": {
+            "zh": "Boeing 777 Freighter 前風擋（裁切）",
+            "en": "Boeing 777 Freighter windshield (crop)",
+            "ja": "Boeing 777 Freighter 前面窓（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Lufthansa_Cargo_Boeing_777F_D-ALFI.jpg",
+          "author": "Arthur CHI YEN",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+        },
+        {
+          "src": "assets/reference/b77f/window-side.jpg?v=44ad303f79b8",
+          "caption": {
+            "zh": "Boeing 777 Freighter 側窗（裁切）",
+            "en": "Boeing 777 Freighter side windows (crop)",
+            "ja": "Boeing 777 Freighter 側面窓（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Frankfurt_Airport_Lufthansa_Cargo_Boeing_777-F_D-ALFG_(DSC03193).jpg",
+          "author": "MarcelX42",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "wingtip": {
       "summary": {
@@ -274,7 +412,20 @@
         "ja": "翼端装置"
       },
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b77f/wingtip.jpg?v=af77039f6827",
+          "caption": {
+            "zh": "Boeing 777 Freighter 翼尖（裁切）",
+            "en": "Boeing 777 Freighter wingtip (crop)",
+            "ja": "Boeing 777 Freighter 翼端（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Frankfurt_Airport_Lufthansa_Cargo_Boeing_777-F_D-ALFG_(DSC03193).jpg",
+          "author": "MarcelX42",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     }
   }
 }

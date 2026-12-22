@@ -1,6 +1,10 @@
 {
   "title": "COMAC C909 (ARJ21)",
-  "sub": "尚無 3D 模型（來源倉庫未收錄），僅提供規格資料",
+  "sub": {
+    "zh": "採用尾置雙發、T 形尾翼與上翹翼尖的中國商飛支線客機，原名 ARJ21。",
+    "en": "COMAC regional jet with twin aft engines, a T-tail and upturned wingtips, formerly known as ARJ21.",
+    "ja": "旧称 ARJ21。後部双発エンジン、T 字尾翼、上向きの翼端が特徴の中国商飛のリージョナル機。"
+  },
   "specifications": {
     "機組員與載客": [
       [
@@ -27,7 +31,7 @@
       ],
       [
         "翼展",
-        "27.28 m（89 ft 6 in）"
+        "27.29 m"
       ],
       [
         "機高",
@@ -116,11 +120,14 @@
         {
           "src": "assets/reference/c909/overview.jpg?v=e10242a7ff5e",
           "caption": {
-            "zh": "中國國際航空ARJ21-700 B-605U進場；C909為2024年採用的新名稱",
-            "en": "Air China ARJ21-700 B-605U on approach; C909 is the name adopted in 2024",
-            "ja": "中国国際航空ARJ21-700 B-605U進入；C909は2024年採用名称"
+            "zh": "中國國際航空ARJ21-700 B-605U進場；C909為2024年採用的新名稱（裁切）",
+            "en": "Air China ARJ21-700 B-605U on approach; C909 is the name adopted in 2024 (crop)",
+            "ja": "中国国際航空ARJ21-700 B-605U進入；C909は2024年採用名称（トリミング）"
           },
-          "source": "https://commons.wikimedia.org/wiki/File:B-605U@PEK_(20200802164325).jpg"
+          "source": "https://commons.wikimedia.org/wiki/File:B-605U@PEK_(20200802164325).jpg",
+          "author": "N509FZ",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
         }
       ]
     },
@@ -162,11 +169,14 @@
         {
           "src": "assets/reference/c909/cockpit.jpg?v=092d0ba93818",
           "caption": {
-            "zh": "C909／ARJ21實機座艙區外觀；非座艙內裝照",
-            "en": "Exterior cockpit area of a real C909/ARJ21; not a flight-deck interior",
-            "ja": "C909／ARJ21実機の操縦席外部；操縦席内写真ではありません"
+            "zh": "C909／ARJ21實機座艙區外觀；非座艙內裝照（裁切）",
+            "en": "Exterior cockpit area of a real C909/ARJ21; not a flight-deck interior (crop)",
+            "ja": "C909／ARJ21実機の操縦席外部；操縦席内写真ではありません（トリミング）"
           },
-          "source": "https://commons.wikimedia.org/wiki/File:B-605U@PEK_(20200905164455).jpg"
+          "source": "https://commons.wikimedia.org/wiki/File:B-605U@PEK_(20200905164455).jpg",
+          "author": "N509FZ",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
         }
       ]
     },
@@ -208,20 +218,26 @@
         {
           "src": "assets/reference/c909/window-front.jpg?v=91ce706992da",
           "caption": {
-            "zh": "ARJ21-700 B-605U前斜角窗型（非正投影）",
-            "en": "ARJ21-700 B-605U front-quarter glazing (not orthographic)",
-            "ja": "ARJ21-700 B-605U斜め前方窓（正投影ではありません）"
+            "zh": "ARJ21-700 B-605U前斜角窗型（非正投影）（裁切）",
+            "en": "ARJ21-700 B-605U front-quarter glazing (not orthographic) (crop)",
+            "ja": "ARJ21-700 B-605U斜め前方窓（正投影ではありません）（トリミング）"
           },
-          "source": "https://commons.wikimedia.org/wiki/File:B-605U@PEK_(20200905164455).jpg"
+          "source": "https://commons.wikimedia.org/wiki/File:B-605U@PEK_(20200905164455).jpg",
+          "author": "N509FZ",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
         },
         {
           "src": "assets/reference/c909/window-side.jpg?v=dec9c731378f",
           "caption": {
-            "zh": "ARJ21-700 B-605U側窗（進場實照裁切）",
-            "en": "ARJ21-700 B-605U side glazing (approach-photo crop)",
-            "ja": "ARJ21-700 B-605U側窓（進入写真切り出し）"
+            "zh": "ARJ21-700 B-605U側窗（進場實照裁切）（裁切）",
+            "en": "ARJ21-700 B-605U side glazing (approach-photo crop) (crop)",
+            "ja": "ARJ21-700 B-605U側窓（進入写真切り出し）（トリミング）"
           },
-          "source": "https://commons.wikimedia.org/wiki/File:B-605U@PEK_(20200905164455).jpg"
+          "source": "https://commons.wikimedia.org/wiki/File:B-605U@PEK_(20200905164455).jpg",
+          "author": "N509FZ",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
         }
       ]
     },
@@ -272,11 +288,14 @@
         {
           "src": "assets/reference/c909/fuselage.jpg?v=ebd00830f1e2",
           "caption": {
-            "zh": "實機機身、舷窗與艙門細節",
-            "en": "Real fuselage, window and door detail",
-            "ja": "実機の胴体・窓・ドア詳細"
+            "zh": "實機機身、舷窗與艙門細節（裁切）",
+            "en": "Real fuselage, window and door detail (crop)",
+            "ja": "実機の胴体・窓・ドア詳細（トリミング）"
           },
-          "source": "https://commons.wikimedia.org/wiki/File:B-605U@PEK_(20200802164331).jpg"
+          "source": "https://commons.wikimedia.org/wiki/File:B-605U@PEK_(20200802164331).jpg",
+          "author": "N509FZ",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
         }
       ]
     },
@@ -327,11 +346,14 @@
         {
           "src": "assets/reference/c909/engine.jpg?v=ff0ad22b9933",
           "caption": {
-            "zh": "C909／ARJ21的CF34短艙與進氣唇口近照",
-            "en": "Close-up of a C909/ARJ21 CF34 nacelle and inlet lip",
-            "ja": "C909／ARJ21 CF34ナセルと吸入口リップの近接写真"
+            "zh": "C909／ARJ21的CF34短艙與進氣唇口近照（裁切）",
+            "en": "Close-up of a C909/ARJ21 CF34 nacelle and inlet lip (crop)",
+            "ja": "C909／ARJ21 CF34ナセルと吸入口リップの近接写真（トリミング）"
           },
-          "source": "https://commons.wikimedia.org/wiki/File:ARJ21%E7%9A%84CF34%E5%BC%95%E6%93%8E.jpg"
+          "source": "https://commons.wikimedia.org/wiki/File:ARJ21%E7%9A%84CF34%E5%BC%95%E6%93%8E.jpg",
+          "author": "Lhzss8",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
         }
       ]
     },
@@ -378,19 +400,22 @@
         {
           "src": "assets/reference/c909/wingtip.jpg?v=63e2c04c7735",
           "caption": {
-            "zh": "實機翼尖裝置外形",
-            "en": "Real wingtip-device profile",
-            "ja": "実機翼端装置の外形"
+            "zh": "實機翼尖裝置外形（裁切）",
+            "en": "Real wingtip-device profile (crop)",
+            "ja": "実機翼端装置の外形（トリミング）"
           },
-          "source": "https://commons.wikimedia.org/wiki/File:B-605U@PEK_(20200802164325).jpg"
+          "source": "https://commons.wikimedia.org/wiki/File:B-605U@PEK_(20200802164325).jpg",
+          "author": "N509FZ",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
         }
       ]
     },
     "wing": {
       "summary": {
-        "zh": "C909採翼展27.28公尺的低置超臨界後掠翼，前緣後掠約25度；引擎移到後機身，使主翼下方輪廓乾淨。",
-        "en": "The C909 uses a 27.28 m low-mounted supercritical swept wing with about 25 degrees of leading-edge sweep. Aft engines leave the wing underside free of nacelles.",
-        "ja": "C909は翼幅27.28 m、前縁後退約25度の低位置超臨界翼で、後部エンジンのため翼下面にナセルがありません。"
+        "zh": "C909採翼展27.29公尺的低置超臨界後掠翼，前緣後掠約25度；引擎移到後機身，使主翼下方輪廓乾淨。",
+        "en": "The C909 uses a 27.29 m low-mounted supercritical swept wing with about 25 degrees of leading-edge sweep. Aft engines leave the wing underside free of nacelles.",
+        "ja": "C909は翼幅27.29 m、前縁後退約25度の低位置超臨界翼で、後部エンジンのため翼下面にナセルがありません。"
       },
       "fact": {
         "zh": "進場照片顯示後緣襟翼展開；這是起降構型，不代表巡航時的翼面外形。",
@@ -399,9 +424,9 @@
       },
       "bullets": [
         {
-          "zh": "翼展27.28公尺。",
-          "en": "27.28 m span.",
-          "ja": "翼幅27.28 m。"
+          "zh": "翼展27.29公尺。",
+          "en": "27.29 m span.",
+          "ja": "翼幅27.29 m。"
         },
         {
           "zh": "約25度後掠。",
@@ -422,7 +447,7 @@
       "specs": [
         [
           "翼展",
-          "27.28 m"
+          "27.29 m"
         ],
         [
           "前緣後掠",
@@ -433,11 +458,14 @@
         {
           "src": "assets/reference/c909/wing.jpg?v=033d794c58f8",
           "caption": {
-            "zh": "實機主翼平面與外形",
-            "en": "Real wing planform and profile",
-            "ja": "実機主翼の平面・外形"
+            "zh": "實機主翼平面與外形（裁切）",
+            "en": "Real wing planform and profile (crop)",
+            "ja": "実機主翼の平面・外形（トリミング）"
           },
-          "source": "https://commons.wikimedia.org/wiki/File:B-605U@PEK_(20200802164331).jpg"
+          "source": "https://commons.wikimedia.org/wiki/File:B-605U@PEK_(20200802164331).jpg",
+          "author": "N509FZ",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
         }
       ]
     },
@@ -488,11 +516,14 @@
         {
           "src": "assets/reference/c909/vstab.jpg?v=22c580d66184",
           "caption": {
-            "zh": "實機垂直尾翼外形",
-            "en": "Real vertical-tail profile",
-            "ja": "実機垂直尾翼の外形"
+            "zh": "實機垂直尾翼外形（裁切）",
+            "en": "Real vertical-tail profile (crop)",
+            "ja": "実機垂直尾翼の外形（トリミング）"
           },
-          "source": "https://commons.wikimedia.org/wiki/File:B-605U@PEK_(20200905164455).jpg"
+          "source": "https://commons.wikimedia.org/wiki/File:B-605U@PEK_(20200905164455).jpg",
+          "author": "N509FZ",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
         }
       ]
     },
@@ -543,11 +574,14 @@
         {
           "src": "assets/reference/c909/hstab.jpg?v=976118363e30",
           "caption": {
-            "zh": "實機水平尾翼外形",
-            "en": "Real horizontal-tail profile",
-            "ja": "実機水平尾翼の外形"
+            "zh": "實機水平尾翼外形（裁切）",
+            "en": "Real horizontal-tail profile (crop)",
+            "ja": "実機水平尾翼の外形（トリミング）"
           },
-          "source": "https://commons.wikimedia.org/wiki/File:B-605U@PEK_(20200905164455).jpg"
+          "source": "https://commons.wikimedia.org/wiki/File:B-605U@PEK_(20200905164455).jpg",
+          "author": "N509FZ",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
         }
       ]
     },
@@ -598,11 +632,14 @@
         {
           "src": "assets/reference/c909/gear.jpg?v=355f8d6eb110",
           "caption": {
-            "zh": "實機起落架細節",
-            "en": "Real landing-gear detail",
-            "ja": "実機着陸装置の詳細"
+            "zh": "實機起落架細節（裁切）",
+            "en": "Real landing-gear detail (crop)",
+            "ja": "実機着陸装置の詳細（トリミング）"
           },
-          "source": "https://commons.wikimedia.org/wiki/File:B-605U@PEK_(20200628125529).jpg"
+          "source": "https://commons.wikimedia.org/wiki/File:B-605U@PEK_(20200628125529).jpg",
+          "author": "N509FZ",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
         }
       ]
     }
@@ -618,5 +655,8 @@
     "vstab",
     "hstab",
     "gear"
+  ],
+  "sources": [
+    "https://www.comac.cc/fujian/c909acap_en.pdf"
   ]
 }

@@ -15,7 +15,7 @@ let idA = "b738", idB = "a320";
 let pickerA = null, pickerB = null;
 
 (async () => {
-  fleet = await (await fetch("data/fleet.json?v=289")).json();
+  fleet = await (await fetch("data/fleet.json?v=291")).json();
   fleet.aircraft.sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true, sensitivity: "base" }));
 
   const params = new URLSearchParams(location.search);
@@ -38,7 +38,7 @@ let pickerA = null, pickerB = null;
 
 async function loadData(id){
   if (dataCache[id]) return dataCache[id];
-  const d = await (await fetch(`data/${id}.json?v=${["a321xlr", "a321n", "e190e2", "atr72f", "b37m", "b38m", "b39m", "b3xm", "e175", "e195e2", "c919", "a35k", "a338", "a339"].includes(id) ? 289 : id === "a319n" ? 273 : id === "a320n" ? 271 : 183}`)).json();
+  const d = await (await fetch(`data/${id}.json?v=${["a321xlr", "a321n", "e190e2", "atr72f", "b37m", "b38m", "b39m", "b3xm", "e175", "e195e2", "c919", "a35k", "a338", "a339", "b78x", "b779", "b77f", "b763f", "c909"].includes(id) ? 291 : id === "a319n" ? 273 : id === "a320n" ? 271 : 183}`)).json();
   dataCache[id] = d;
   return d;
 }

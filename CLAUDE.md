@@ -120,3 +120,8 @@ A320neo 與 A321neo 共用建模程式。使用 Blender 依序執行 `tools/buil
 
 - 210 型中已有 67 型有 3D，143 型待補。以 tools/build_c919_a35k_blender.py 加 -- a339 或 -- a338 重建。Trent 7000 旋轉標記內建於生成器。另十型重建時須在外部模型、地勤部件和擾流板凹槽完成後，再以 Blender 執行 tools/fit_spinner_marks.py -- 機型ID。對照 [重建說明](models/blender/README.md)。
 - 逐型查證風扇錐實拍、主輪架離地前後的傾斜方向和收納順序。勿把單軸輪加上前後輪架角，勿把旋轉辨識標記一律當作防鳥擊裝置。起飛示範在既有幀迴圈內先算滑桿再套輪架姿態，退回時復位。修改舊輪架網格順序要檢查 js/viewer.js 的 takeoffSupport、輪架桿件與轉軸。用 Three.js r128 跑 tools/check_takeoff.cjs，逐型結果和限制見 [輪架與引擎盤點](docs/takeoff-gear-audit.md)。
+
+### 波音寬體與 C909（2026-12-22）
+
+- 圖鑑共 210 型，72 型有 3D，138 型待補。b78x、b779、b77f、b763f、c909 以 Blender 執行 tools/build_widebody_c909.py -- 機型ID。重建、試驗與來源見 models/blender/README.md。
+- 建模與修改後一併驗證反推收放前降速、部分展開鎖速、完全展開後可加速、收輪與反推互鎖。按實機判斷旋轉標記、輪架前後軸姿態與半槓桿支點。可摺翼尖的航行燈須查證燈位。執行 tools/check_e195e2_blender.py、tools/check_spoiler_bays.py 及 tools/check_takeoff.cjs，並以實際檢視器核對。

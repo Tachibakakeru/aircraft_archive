@@ -37,6 +37,7 @@ function takeoffSupport(modelId, airplane, pivots, groups, smooth){
   }
   for (const side of ["L","R"]){
     switch (modelId){
+      case "b779": case "b77f": case "b78x": case "b763f":
       case "a338": case "a339": {
         const joint = pivots["bogie_"+side];
         if (joint) trucks.push({joint, pitch:joint.userData.angle, native:true});
@@ -84,9 +85,10 @@ function takeoffSupport(modelId, airplane, pivots, groups, smooth){
   }
   return {
     pose(angle, time, gear){
-      // Both axles touch until lift-off. Blend to the unloaded attitude,
-      // then hand back to the native hinge before entering the wheel bay.
-      const free = smooth((time-6)/.72);
+      // Semi-levered gear rotates about the aft axle before lift-off.
+      // Blend to the free-hanging pitch, then hand back to the retraction cam.
+      const rearPivot = modelId==="b78x" || modelId==="b779";
+      const free = Math.max(rearPivot ? .55*smooth((time-4.7)/1.3) : 0, smooth((time-6)/.72));
       for (const {joint,pitch,native} of trucks){
         if (native && gear>=.089) continue;
         const stow = native ? 1 : 1-smooth(gear/.145);
@@ -96,6 +98,23 @@ function takeoffSupport(modelId, airplane, pivots, groups, smooth){
     reset(){ for (const {joint} of trucks) joint.rotation.z=0; },
     clearance
   };
+}
+
+// Visual percentages only, not N1 limits. A translating sleeve (or bucket)
+// must wait at either lock until the fan has wound down to idle.
+function reverseLimit(reverse){
+  if (!reverse || (reverse.now===0 && reverse.target===0)) return 100;
+  return reverse.now===1 && reverse.target===1 ? 70 : 18;
+}
+function reverseSequence(reverse, speed, elapsed, blocked=false){
+  const limit=reverseLimit(reverse);
+  const next=Math.max(limit,speed-82*elapsed);
+  let position=reverse?.now ?? 0;
+  if (reverse && speed<=limit && (!blocked || !reverse.target)){
+    const diff=reverse.target-position;
+    position=Math.abs(diff)<=elapsed*1.35 ? reverse.target : position+Math.sign(diff)*elapsed*1.35;
+  }
+  return {speed:Math.min(speed,next), position};
 }
 
 function fail(html){
@@ -110,7 +129,7 @@ function loadData(){
   if (local){
     try { return Promise.resolve(JSON.parse(local)); } catch {}
   }
-  return fetch(`data/${MODEL_ID}.json?v=${["a321xlr", "a321n", "e190e2", "atr72f", "b37m", "b38m", "b39m", "b3xm", "e175", "e195e2", "c919", "a35k", "a338", "a339"].includes(MODEL_ID) ? 289 : MODEL_ID === "a319n" ? 274 : MODEL_ID === "a320n" ? 272 : MODEL_ID === "atr72" ? 260 : MODEL_ID === "c5m" ? 236 : 210}`).then(r => { if(!r.ok) throw 0; return r.json(); });
+  return fetch(`data/${MODEL_ID}.json?v=${["a321xlr", "a321n", "e190e2", "atr72f", "b37m", "b38m", "b39m", "b3xm", "e175", "e195e2", "c919", "a35k", "a338", "a339", "b78x", "b779", "b77f", "b763f", "c909"].includes(MODEL_ID) ? 291 : MODEL_ID === "a319n" ? 274 : MODEL_ID === "a320n" ? 272 : MODEL_ID === "atr72" ? 260 : MODEL_ID === "c5m" ? 236 : 210}`).then(r => { if(!r.ok) throw 0; return r.json(); });
 }
 
 // 3D 模型是可選的（尚未建模的機型只有規格文案，
@@ -119,7 +138,7 @@ function loadData(){
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetch(`models/${MODEL_ID}.json?v=289`).then(r => r.ok ? r.json() : null).catch(() => null)
+  fetch(`models/${MODEL_ID}.json?v=291`).then(r => r.ok ? r.json() : null).catch(() => null)
 ]).then(([DATA, MODEL]) => init(DATA, MODEL || { parts: {}, anchors: {}, meta: {} }))
   .catch(() => fail(I18N.t("viewer.loaderror").replace("{id}", MODEL_ID)));
 
@@ -481,6 +500,15 @@ function init(DATA, MODEL){
       }
     });
     if (!minZ || !maxZ) return;
+    // 777-9 position and anti-collision lights share an assembly just
+    // inboard of each fold. The outer tip can rotate independently.
+    if (pivotById.fold_L && pivotById.fold_R){
+      for (const [point,hinge] of [[minZ,pivotById.fold_L],[maxZ,pivotById.fold_R]]){
+        point.copy(hinge.userData.base);
+        point.y -= .026;
+        point.z *= .997;
+      }
+    }
     const span = maxZ.z - minZ.z;
     // 防撞燈：機身部位（fuselage）中心線上、機翼附近的最高點（不取垂直尾翼）
     const fus = partGroups.fuselage;
@@ -923,6 +951,11 @@ function init(DATA, MODEL){
   let engineSpeed = 0, resumeEngineSpeed = 100, shownEngineSpeed = 0;
   let splitThrust = null;
   let engineSpeedInput, engineSpeedValue;
+  function commandSpeed(value){
+    const limit=reverseLimit(articulation.reverse);
+    // Do not let a new throttle command bypass a pending stow/deploy.
+    setEngineSpeed(Math.min(limit,value));
+  }
   function setEngineSpeed(value){
     splitThrust = null;
     engineSpeed = engineRotors.length ? THREE.MathUtils.clamp(value, 0, 100) : 0;
@@ -930,7 +963,7 @@ function init(DATA, MODEL){
       for (const id of ["fan_cowl","engine_access"]) if (articulation[id]?.target) setChannel(id, 0);
     }
     const percent = Math.round(engineSpeed);
-    if (percent === shownEngineSpeed) return;
+    if (percent === shownEngineSpeed && (!engineSpeedInput || engineSpeedInput.valueAsNumber===percent)) return;
     if (!percent || !shownEngineSpeed) btnEngines.setAttribute("aria-pressed", String(percent > 0));
     shownEngineSpeed = percent;
     const label = percent + "%";
@@ -948,7 +981,7 @@ function init(DATA, MODEL){
   btnEngines.addEventListener("click", () => {
     const wasRunning = engineSpeed > 0;
     stopTakeoff();
-    setEngineSpeed(wasRunning ? 0 : resumeEngineSpeed);
+    commandSpeed(wasRunning ? 0 : resumeEngineSpeed);
   });
   btnRotate.setAttribute("aria-pressed", String(autoRotate));
   btnRotate.addEventListener("click", () => {
@@ -1351,6 +1384,15 @@ function init(DATA, MODEL){
       control.slider.setAttribute("aria-valuetext", display);
     }
   }
+  function showReverseTravel(state){
+    const control=channelInputs.get("reverse");
+    if (!control?.readout) return;
+    const actual=Math.round(state.now*100), demand=Math.round(state.target*100);
+    const display=actual===demand ? demand+"%" : actual+"% → "+demand+"%";
+    if (control.readout.textContent===display) return;
+    control.readout.textContent=display;
+    control.slider.setAttribute("aria-valuetext",display);
+  }
   function isDeployed(){
     return !takeoff && (deployTarget > .5 || deployChannels.some(id => articulation[id].target !== 0));
   }
@@ -1383,7 +1425,7 @@ function init(DATA, MODEL){
       [{zh:"操縱面", en:"Flight controls", ja:"操縦翼面"}, []],
       [{zh:"起落架", en:"Landing gear", ja:"降着装置"}, ["gear", "steer", "wheels"]],
       [{zh:"引擎", en:"Engines", ja:"エンジン"}, ["engine-speed", "reverse", "fan_cowl", "engine_access", "pitch", "propbrake"]],
-      [{zh:"貨艙", en:"Cargo", ja:"貨物室"}, ["loading", "swingtail", "cargo", "tailprop", "cargo_fwd", "cargo_aft", "bulk_door", "lower_hold"]],
+      [{zh:"貨艙", en:"Cargo", ja:"貨物室"}, ["loading", "swingtail", "cargo", "tailprop", "main_cargo", "cargo_fwd", "cargo_aft", "bulk_door", "lower_hold"]],
       [{zh:"客艙", en:"Cabin", ja:"客室"}, ["cabin_doors","crew_door","service_door","stairs"]]
     ];
     const content = document.createElement("div");
@@ -1448,7 +1490,7 @@ function init(DATA, MODEL){
         stopTakeoff();
         pauseViewForControls();
         if (value > 0) resumeEngineSpeed = value;
-        setEngineSpeed(value);
+        commandSpeed(value);
       });
       label.append(heading, engineSpeedInput);
       (groups.get("engine-speed") || details).append(label);
@@ -1469,7 +1511,11 @@ function init(DATA, MODEL){
           if (c.id === "steer") setChannel("gear", 0);
         }
         if (value !== 0){
-          const groundEquipment = ["tailprop","cargo","stairs","propbrake","cargo_fwd","cargo_aft",
+          if (c.id==="reverse"){
+            for (const id of ["gear","fan_cowl","engine_access"]) if (articulation[id]) setChannel(id,0);
+          }
+          if (["gear","fan_cowl","engine_access"].includes(c.id) && articulation.reverse) setChannel("reverse",0);
+          const groundEquipment = ["wing_fold","main_cargo","tailprop","cargo","stairs","propbrake","cargo_fwd","cargo_aft",
                                    "bulk_door","lower_hold","cabin_doors","crew_door","service_door","fan_cowl","engine_access","swingtail"];
           if (c.id === "fan_cowl" || c.id === "engine_access") setEngineSpeed(0);
           if (c.id === "gear"){
@@ -1645,7 +1691,7 @@ function init(DATA, MODEL){
       deployTarget=s.deployTarget; deployNow=s.deployNow;
       for (const [id,value] of Object.entries(s.channels)){
         setChannel(id, value);
-        articulation[id].now=value;
+        articulation[id].now=s.positions[id];
       }
       applyDeploy();
       syncDeploy();
@@ -1660,6 +1706,7 @@ function init(DATA, MODEL){
         position:airplane.position.clone(),rotation:airplane.rotation.clone(),
         target:target.clone(),panOffset:panOffset.clone(),theta,phi,radius,autoRotate,engineSpeed,splitThrust,
         deployTarget,deployNow,
+        positions:Object.fromEntries(Object.entries(articulation).map(([id, st]) => [id, st.now])),
         channels:Object.fromEntries(Object.entries(articulation).map(([id, st]) => [id, st.target])),
         gridVisible:grid.visible,part:selectedPartId
       };
@@ -1767,9 +1814,18 @@ function init(DATA, MODEL){
         setChannel(id,st.now);
       }
     }
+    if (articulation.reverse?.target && ["gear","fan_cowl","engine_access"].some(k=>articulation[k]?.target)){
+      articulation.reverse.now=0;
+      setChannel("reverse",0);
+    }
     if (pose.has("n1-left") && pose.has("n1-right")) {
       const pair = ["n1-left","n1-right"].map(k=>Number(pose.get(k)));
       if (pair.every(n=>Number.isFinite(n) && n>=0 && n<=100)) {
+        // A forward-thrust command from the A350 cockpit cancels reverse.
+        if (Math.max(...pair)>18 && articulation.reverse) {
+          articulation.reverse.now=0;
+          setChannel("reverse",0);
+        }
         setEngineSpeed((pair[0]+pair[1])/2);
         if (pair[0]!==pair[1]) splitThrust=pair;
       }
@@ -1779,7 +1835,7 @@ function init(DATA, MODEL){
     function prepareInteriorLink() {
       const next = new URLSearchParams();
       for (const [id,st] of Object.entries(articulation)) next.set(id,st.target.toFixed(3));
-      const rpm = splitThrust || [engineSpeed,engineSpeed];
+      const rpm = articulation.reverse?.target ? [18,18] : splitThrust || [engineSpeed,engineSpeed];
       for (const [i,side] of ["left","right"].entries()) {
         next.set("n1-"+side,rpm[i].toFixed(2));
         next.set("thrust-"+side,Math.round(THREE.MathUtils.clamp((rpm[i]-22)/.76,0,100)));
@@ -1831,9 +1887,21 @@ function init(DATA, MODEL){
   let lastFrame = performance.now();
   function tick(now = performance.now()){
     requestAnimationFrame(tick);
-    const elapsed = Math.min(.05, Math.max(0, (now-lastFrame)/1000));
+    // Keep fan animation sampling bounded, but don't make the sleeve
+    // sequence run in slow motion on slower renderers.
+    const seconds = Math.max(0, (now-lastFrame)/1000);
+    const elapsed = Math.min(.05, seconds);
     lastFrame = now;
     airplane.userData.updateTakeoff?.(now);
+    const {reverse,gear} = articulation;
+    const speed=splitThrust ? Math.max(...splitThrust) : engineSpeed;
+    const seq=reverseSequence(reverse,speed,Math.min(seconds,.5),
+      gear?.now>0 || articulation.fan_cowl?.now>0 || articulation.engine_access?.now>0);
+    if (seq.speed!==speed){
+      const pair=splitThrust?.map(n=>Math.min(n,seq.speed));
+      setEngineSpeed(pair ? (pair[0]+pair[1])/2 : seq.speed);
+      if (pair && pair[0]!==pair[1]) splitThrust=pair;
+    }
     if (engineSpeed > 0 && !document.hidden){
       for (const rotor of engineRotors){
         const speed = splitThrust ? splitThrust[rotor.pivot.userData.base.z < 0 ? 0 : 1] : engineSpeed;
@@ -1851,12 +1919,18 @@ function init(DATA, MODEL){
       const target = Number.isFinite(state.target)
         ? Math.max(state.min, Math.min(state.max, state.target)) : 0;
       if (state.now === target) continue;
+      if ((state===articulation.fan_cowl || state===articulation.engine_access) && target>0 && reverse?.now>0) continue;
+      if (state===gear && target>0 && reverse?.now>0) continue;
       const diff = target - state.now;
       const direct = reducedMotion && !takeoff && !state.animateDeploy;
-      state.now = direct || Math.abs(diff) < .001
+      if (state===reverse){
+        if (state.now===seq.position) continue;
+        state.now=seq.position;
+      } else state.now = direct || Math.abs(diff) < .001
         ? target : state.now + diff * (state.animateDeploy ? deployBlend : blend);
       poseChanged = true;
     }
+    if (reverse) showReverseTravel(reverse);
     if (deployNow !== deployTarget){
       const diff = deployTarget - deployNow;
       deployNow = Math.abs(diff) < .001 ? deployTarget : deployNow + diff * deployBlend;

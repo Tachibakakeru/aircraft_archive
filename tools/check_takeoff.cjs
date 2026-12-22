@@ -15,15 +15,60 @@ const build = new Function("THREE","MODEL_ID","MODEL","PARTS",[
   "const scene=new THREE.Scene(),liveryTex=null; let takeoff={flaps:0};",
   block("const airplane = new THREE.Group();","/* ── 時段場景"),
   block("const smooth = n =>","function syncTakeoffText"),
-  "return {airplane, support, smooth, articulation, applyDeploy, pivotById};"
+  "return {airplane, support, smooth, articulation, applyDeploy, pivotById,engineRotors};"
 ].join("\n"));
-let count=0, wheels=0;
-const expectations={a338:14,a339:14,a359:-9,a35k:4,concorde:-8,dreamlifter:45};
+let count=0, wheels=0, reversers=0;
+const {reverseLimit,reverseSequence}=new Function(block("function reverseLimit","function fail(")+
+  "return {reverseLimit,reverseSequence};")();
+function checkReverse(id,state,pivots,apply,rotors){
+  const moved=Object.values(pivots).filter(p=>p.userData.channel==="reverse");
+  assert(moved.length && rotors.length && rotors.every(r=>Number.isFinite(r.rate) && r.rate!==0),id+" reverse system");
+  const pose=()=>moved.map(p=>[p,...p.children].flatMap(o=>[...o.position.toArray(),...o.quaternion.toArray()]));
+  apply();
+  const rest=pose();
+  for(const fps of [30,60,120]){
+    let speed=100;
+    const tick=(blocked=false)=>{
+      const next=reverseSequence(state,speed,1/fps,blocked);
+      if (state.now!==next.position) assert(speed<=18,id+" moved under power");
+      state.now=next.position;
+      speed=next.speed;
+    };
+    state.target=1;
+    for(let n=0;n<2*fps;n++) tick(true);
+    assert.equal(state.now,0);
+    assert.equal(speed,18);
+    for(let n=0;n<fps/3;n++)tick();
+    assert(state.now>0 && state.now<1);
+    state.target=0;
+    for(let n=0;n<fps;n++)tick();
+    assert.equal(state.now,0);
+    speed=100;
+    for(const target of [.51,1,0]){
+      state.target=target;
+      for(let n=0;n<fps*2;n++)tick();
+      assert.equal(state.now,target);
+      assert.equal(speed,18);
+      apply();
+      if(target===1){
+        pose().forEach((mat,i)=>assert.notDeepEqual(mat,rest[i],id+" locked sleeve "+i));
+        speed=reverseLimit(state);
+        assert.equal(speed,70);
+      }else if(target===0){
+        assert.deepEqual(pose(),rest);
+        assert.equal(reverseLimit(state),100);
+      }else assert.equal(reverseLimit(state),18);
+    }
+  }
+  reversers++;
+}
+const expectations={b779:13,b77f:13,b78x:11,b763f:-17,a338:14,a339:14,a359:-9,a35k:4,concorde:-8,dreamlifter:45};
 for (const {id} of JSON.parse(fs.readFileSync("data/fleet.json")).aircraft){
   const path="models/"+id+".json";
   if (!fs.existsSync(path) || ["ask21","heli"].includes(id)) continue;
   const model=JSON.parse(fs.readFileSync(path));
-  const {airplane,support,smooth,articulation,applyDeploy,pivotById}=build(THREE,id,model,JSON.parse(fs.readFileSync("data/"+id+".json")).parts);
+  const {airplane,support,smooth,articulation,applyDeploy,pivotById,engineRotors}=build(THREE,id,model,JSON.parse(fs.readFileSync("data/"+id+".json")).parts);
+  if(articulation.reverse) checkReverse(id,articulation.reverse,pivotById,applyDeploy,engineRotors);
   const axles=Object.values(pivotById).filter(p=>p.userData.channel==="wheels");
   const main=axles.filter(a=>a.userData.base.x<2);
   if (articulation.gear) { assert(main.length>0, id); wheels++; }
@@ -58,7 +103,9 @@ for (const {id} of JSON.parse(fs.readFileSync("data/fleet.json")).aircraft){
       if(t<=6) maxGap=Math.max(maxGap,y+.039);
       if(t<=6 && expectations[id] && id!=="dreamlifter"){
         const p=positions().map(v=>v.y);
-        assert(Math.max(...p)-Math.min(...p)<.001,id+" uneven axles");
+        if (model.meta.semiLever && t>4.7){
+          if (t>5.5) assert(p[initial.findIndex(a=>a.x===Math.max(...initial.map(b=>b.x)))]>Math.min(...p)+.01,id+" rear pivot");
+        } else assert(Math.max(...p)-Math.min(...p)<.001,id+" uneven axles");
       }
     }
   }
@@ -70,4 +117,4 @@ for (const {id} of JSON.parse(fs.readFileSync("data/fleet.json")).aircraft){
   assert(minGap>=-.001 && maxGap<=.001,id+" contact");
   count++;
 }
-console.log(count,"takeoffs checked,",wheels,"with articulated wheels");
+console.log(count,"takeoffs checked,",wheels,"with articulated wheels,",reversers,"reverse systems checked");

@@ -12,6 +12,10 @@ short='a338' in bpy.data.filepath
 wide=neo or 'a35k' in bpy.data.filepath
 comac='c919' in bpy.data.filepath
 twins=wide or comac
+from pathlib import Path
+fleet_id=Path(bpy.data.filepath).stem
+new=fleet_id in ('b78x','b779','b77f','b763f','c909')
+if new:wide=fleet_id!='c909'
 meshes=[o for o in scene.objects if o.type=='MESH']
 def named(prefix):
     return [o for o in meshes if o.name.startswith(prefix)]
@@ -21,7 +25,7 @@ def tree(o):
 
 # Check the actual glass, including left/right parity and clearance from the solid nose.
 skin=tree(scene.objects['Pressure shell'])
-for pane in (('Front windshield','Sliding side window','Aft quarter window') if wide else ('Front windshield','Sliding side window')):
+for pane in (('Front windshield','Sliding side window','Aft quarter window') if (wide and fleet_id!='b78x') or fleet_id=='c909' else ('Front windshield','Sliding side window')):
     left,right=[o for o in named(pane) if 'seal' not in o.name]
     def reflected_points(obj):
         return sorted((round(v.co.x,5),round(abs(v.co.y),5),round(v.co.z,5)) for v in obj.data.vertices)
@@ -34,7 +38,7 @@ for pane in (('Front windshield','Sliding side window','Aft quarter window') if 
         if pane=='Sliding side window':
             points=[v.co for v in obj.data.vertices]
             assert max(p.z for p in points)-min(p.z for p in points)>(.5 if max_series else .55)
-            assert max(p.x for p in points)-min(p.x for p in points)>(.60 if max_series or wide else 1.2)
+            assert max(p.x for p in points)-min(p.x for p in points)>(.60 if max_series or wide or new else 1.2)
 
 gear=named(('nose tyre','R tyre','L tyre','nose hub','L hub','R hub','Upper oleo','Piston','Axle','Drag brace','Trailing link'))
 doors=named(('main_door','nose_door','Cheek '))
@@ -67,6 +71,24 @@ if max_series:
     pairs += [(a,b) for a in named('slat_')+named('aileron_') for b in named(('Upper winglet','Lower foil'))]
     pairs += [(a,b) for a in named('Swept fan') for b in named('LEAP-1B inlet')]
     pairs += [(a,b) for a in flaps if '_aft' in a.name for b in flaps if '_aft' not in b.name]
+if new:
+    assert len(named('spoiler_'))==dict(b779=14,b77f=14,b78x=14,b763f=12,c909=8)[fleet_id]
+    assert len(tracks)==(12 if not wide else 16)
+    assert len(named(('L tyre','R tyre','nose tyre')))==dict(b779=14,b77f=14,b78x=10,b763f=10,c909=6)[fleet_id]
+    assert len(named('Spinner spiral '))==(0 if fleet_id=='c909' else 2)
+    assert all(o.parent.name.startswith('fan_') for o in named('Spinner spiral '))
+    if fleet_id=='b779':
+        scene.frame_set(151)
+        span=2*max(abs((o.matrix_world@v.co).y) for o in named('Swept raked tip') for v in o.data.vertices)
+        print('Folded wingspan',span)
+        assert abs(span-64.85)<.003,span
+        scene.frame_set(1)
+    pairs += [(a,b) for a in gear+named(('Truck beam','Brake cap ')) for b in doors+hull+named(('Keel','Rear spar','Fixed flap track'))]
+    pairs += [(a,b) for a in leaves for b in named(('Door skin','Wing body','Wing torsion','Fan cowl ')) if a.get('joint')!=b.get('joint')]
+    pairs += [(a,b) for a in named('Swept raked tip') for b in named(('Wing torsion','slat_','aileron_'))]
+    pairs += [(a,b) for a in named('Fan cowl ') for b in named(('Pressure shell','Horizontal stabilizer','Swept fan','Pylon leading edge'))]
+    pairs += [(a,b) for a in named('aileron_') for b in named('Rear spar')]
+    pairs=list(dict.fromkeys(pairs))
 if twins:
     assert len(named('spoiler_'))==(12 if neo else 14 if wide else 10)
     assert len(named('slat_'))==(14 if neo else 12 if wide else 10)
@@ -149,6 +171,17 @@ for wheel in named(('nose tyre','R tyre','L tyre')):
         for direction in ((0,0,-1),(0,0,1),(0,1,0),(0,-1,0),(1,0,0),(-1,0,0)):
             if not any(trees[o].ray_cast(pos,Vector(direction))[0] is not None for o in hull+doors+named('Keel')):
                 fail.setdefault(('Visible wheel',wheel.name),[]).append((pos,direction))
+if new:
+    sleeve=named('Translating sleeve')
+    components=[pair for pair in pairs if pair[0] in sleeve]
+    for i in range(101):
+        frame=229+18*i/100
+        scene.frame_set(int(frame),subframe=frame%1)
+        scan_pose(frame,components,sleeve)
+    for pose in (229,247,283,301):
+        scene.frame_set(pose)
+        for panel in sleeve:
+            assert abs(panel.location.length-(0 if pose in (229,301) else abs(panel['slide'][0])))<.001
 for i in range(1,201):
     scan(61+i*.6)
 if 'shrink_link_L' in scene.objects or 'e175' in bpy.data.filepath:
@@ -216,7 +249,7 @@ for group_a,group_b,travel_b in [
     (named('slat_')+named('krueger_')+named('Translating sleeve'),named('Fan cowl '),(121,142))
 ]:
     target=sweeps(group_b,*travel_b)
-    for i,left in enumerate(sweeps(group_a,1,61)):
+    for i,left in enumerate(sweeps(group_a,1,61)+(sweeps(named('Translating sleeve'),229,247) if new and group_a!=flaps else [])):
         for j,right in enumerate(target):
             for a,ta in left:
                 for b,tb in right:

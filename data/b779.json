@@ -6,7 +6,10 @@
     "ja": "複合材主翼、折り畳み翼端、GE9Xを備える777Xの大型旅客型です。"
   },
   "sources": [
-    "https://www.boeing.com/commercial/777x"
+    "https://www.boeing.com/commercial/777x",
+    "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/777X_Rev_G.pdf",
+    "https://www.geaerospace.com/news/articles/paris-airshow-product-technology/ge9x-you-have-questions-our-chief-test-pilot-has-answers",
+    "https://www.lawa.org/sites/lawa/files/documents/noiseRT_140910_Aviation%20Noise%20News.pdf#page=9"
   ],
   "specifications": {
     "機組員與載客": [
@@ -21,8 +24,16 @@
     ],
     "尺寸": [
       [
+        "全長",
+        "76.73 m"
+      ],
+      [
         "翼展",
-        "71.8 m（地面折翼 64.8 m）"
+        "71.76 m（地面折翼 64.85 m）"
+      ],
+      [
+        "機高",
+        "19.53 m"
       ]
     ],
     "性能": [
@@ -75,7 +86,20 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b779/fuselage.jpg?v=8791a4528cb2",
+          "caption": {
+            "zh": "Boeing 777-9 機身與艙門（裁切）",
+            "en": "Boeing 777-9 fuselage and doors (crop)",
+            "ja": "Boeing 777-9 胴体とドア（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N779XX_B777-9,_Boeing,_Boeing_Field_09-15-26.jpg",
+          "author": "DUNCAN KIRK",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ]
     },
     "wing": {
       "name": {
@@ -101,7 +125,20 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b779/wing.jpg?v=749c1fe8358b",
+          "caption": {
+            "zh": "Boeing 777-9 主翼（裁切）",
+            "en": "Boeing 777-9 wing (crop)",
+            "ja": "Boeing 777-9 主翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:777X_Roll-Out_(40407369583).jpg",
+          "author": "Dan Nevill from Seattle, WA, United States",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
     },
     "engine": {
       "name": {
@@ -111,9 +148,9 @@
       },
       "en": "ENGINE",
       "summary": {
-        "zh": "兩具 GE9X 是目前最大級民航渦輪扇之一，具有巨大風扇、複合材料葉片與鋸齒狀短艙尾緣。其直徑和圓潤進氣口遠大於早期 777 的 GE90。",
-        "en": "Two GE9X engines rank among the largest civil turbofans, with huge fans, composite blades and chevron nacelle trailing edges. Their diameter and rounded inlets exceed those of earlier 777 GE90 installations.",
-        "ja": "2基のGE9Xは最大級の民間ターボファンで、巨大ファン、複合材ブレード、シェブロン付きナセル後縁を備えます。直径と丸い吸気口は従来777のGE90を上回ります。"
+        "zh": "兩具 GE9X 的風扇直徑約 3.4 公尺，各有 16 片碳纖維複合材料扇葉。從側面看，短艙後緣平順，可與 787 的鋸齒狀後緣對照。",
+        "en": "Each GE9X has a roughly 3.4 m fan with 16 carbon-fibre composite blades. Compare the smooth aft nacelle edge with the chevrons on a 787.",
+        "ja": "左右の GE9X は直径約 3.4 m のファンに炭素繊維複合材のブレードを16枚備えます。側面からナセルの滑らかな後縁と787の鋸歯状の後縁を見比べてください。"
       },
       "specs": [
         [
@@ -127,7 +164,20 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b779/engine.jpg?v=d33189d22b22",
+          "caption": {
+            "zh": "Boeing 777-9 發動機（裁切）",
+            "en": "Boeing 777-9 engine (crop)",
+            "ja": "Boeing 777-9 エンジン（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Boeing_777-9_front_view.jpg",
+          "author": "AlexanderCraker",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "vstab": {
       "name": {
@@ -148,7 +198,20 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b779/vstab.jpg?v=e74cde73fee6",
+          "caption": {
+            "zh": "Boeing 777-9 垂直尾翼（裁切）",
+            "en": "Boeing 777-9 vertical tail (crop)",
+            "ja": "Boeing 777-9 垂直尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N779XX_B777-9,_Boeing,_Boeing_Field_09-15-26.jpg",
+          "author": "DUNCAN KIRK",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ]
     },
     "hstab": {
       "name": {
@@ -169,7 +232,20 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b779/hstab.jpg?v=2a86483a7faf",
+          "caption": {
+            "zh": "Boeing 777-9 水平尾翼（裁切）",
+            "en": "Boeing 777-9 horizontal tail (crop)",
+            "ja": "Boeing 777-9 水平尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N779XY_B777-9,_Boeing_Field_09-15-26.jpg",
+          "author": "DUNCAN KIRK",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ]
     },
     "gear": {
       "name": {
@@ -190,12 +266,25 @@
         ]
       ],
       "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
+        "zh": "前後輪距 32.33 m，主輪架中心距 10.82 m。起飛時以主輪架後軸為支點，前軸先抬起。",
+        "en": "Wheelbase 32.33 m, main gear track 10.82 m. The front axle lifts first as the aircraft rotates about the aft axle.",
+        "ja": "ホイールベース 32.33 m、主脚間隔 10.82 m。離陸時は後軸を支点にして前軸が先に浮きます。"
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b779/gear.jpg?v=4a4aa8b91a73",
+          "caption": {
+            "zh": "Boeing 777-9 主起落架（裁切）",
+            "en": "Boeing 777-9 main landing gear (crop)",
+            "ja": "Boeing 777-9 主脚（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N779XY_B777-9,_Boeing_Field_09-15-26.jpg",
+          "author": "DUNCAN KIRK",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ]
     },
     "overview": {
       "summary": {
@@ -215,7 +304,20 @@
         "ja": "全体外観"
       },
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b779/overview.jpg?v=f6693c465fbf",
+          "caption": {
+            "zh": "Boeing 777-9 全機外觀（裁切）",
+            "en": "Boeing 777-9 exterior (crop)",
+            "ja": "Boeing 777-9 機体全景（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N779XY_B777-9,_Boeing_Field_09-15-26.jpg",
+          "author": "DUNCAN KIRK",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ]
     },
     "cockpit": {
       "summary": {
@@ -235,7 +337,20 @@
         "ja": "コックピット"
       },
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b779/cockpit.jpg?v=da166551ab1e",
+          "caption": {
+            "zh": "Boeing 777-9 駕駛艙外觀（裁切）",
+            "en": "Boeing 777-9 flight deck exterior (crop)",
+            "ja": "Boeing 777-9 操縦室の外観（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N779XX_2020_BOEING_777-9_s_n_64241_(51892164803).jpg",
+          "author": "Tomás Del Coro from Fabulous Las Vegas, Nevada, USA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "windshield": {
       "summary": {
@@ -255,7 +370,32 @@
         "ja": "コックピット窓"
       },
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b779/window-front.jpg?v=41fe787a15d6",
+          "caption": {
+            "zh": "Boeing 777-9 前風擋（裁切）",
+            "en": "Boeing 777-9 windshield (crop)",
+            "ja": "Boeing 777-9 前面窓（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Boeing_777-9_front_view.jpg",
+          "author": "AlexanderCraker",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "src": "assets/reference/b779/window-side.jpg?v=f44b5ea03e8a",
+          "caption": {
+            "zh": "Boeing 777-9 側窗（裁切）",
+            "en": "Boeing 777-9 side windows (crop)",
+            "ja": "Boeing 777-9 側面窓（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:777X_Roll-Out_(46457914305).jpg",
+          "author": "Dan Nevill from Seattle, WA, United States",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
     },
     "wingtip": {
       "summary": {
@@ -275,7 +415,20 @@
         "ja": "翼端装置"
       },
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b779/wingtip.jpg?v=bf4e3b127422",
+          "caption": {
+            "zh": "Boeing 777-9 翼尖（裁切）",
+            "en": "Boeing 777-9 wingtip (crop)",
+            "ja": "Boeing 777-9 翼端（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:777X_Roll-Out_FoldingWingtip.jpg",
+          "author": "Dan Nevill from Seattle, WA, United States",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ]
     }
   }
 }

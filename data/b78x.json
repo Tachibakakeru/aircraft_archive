@@ -6,7 +6,8 @@
     "ja": "787で最長・最大容量の型で、需要の高い中長距離路線向けです。"
   },
   "sources": [
-    "https://www.boeing.com/commercial/787"
+    "https://www.boeing.com/commercial/787",
+    "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/787_Rev_P.pdf"
   ],
   "specifications": {
     "機組員與載客": [
@@ -21,8 +22,16 @@
     ],
     "尺寸": [
       [
+        "全長",
+        "68.30 m"
+      ],
+      [
         "翼展",
-        "60.1 m"
+        "60.12 m"
+      ],
+      [
+        "機高",
+        "17.02 m"
       ]
     ],
     "性能": [
@@ -79,7 +88,20 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b78x/fuselage.jpg?v=0d6b4d35e197",
+          "caption": {
+            "zh": "Boeing 787-10 機身與艙門（裁切）",
+            "en": "Boeing 787-10 fuselage and doors (crop)",
+            "ja": "Boeing 787-10 胴体とドア（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Singapore_Airlines_Boeing_787-10_9V-SCU_@_WSSS_2025-11-19.jpg",
+          "author": "S5A-0043",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ]
     },
     "wing": {
       "name": {
@@ -100,7 +122,20 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b78x/wing.jpg?v=0013f5ccb1d5",
+          "caption": {
+            "zh": "Boeing 787-10 主翼（裁切）",
+            "en": "Boeing 787-10 wing (crop)",
+            "ja": "Boeing 787-10 主翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:British_Airways_Boeing_787-10_G-ZBLF_MD1.jpg",
+          "author": "Acroterion",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "engine": {
       "name": {
@@ -121,7 +156,20 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b78x/engine.jpg?v=4e959432e741",
+          "caption": {
+            "zh": "Boeing 787-10 發動機（裁切）",
+            "en": "Boeing 787-10 engine (crop)",
+            "ja": "Boeing 787-10 エンジン（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:KLM_Boeing_787-10_PH-BKK_IAD_VA1.jpg",
+          "author": "Acroterion",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "vstab": {
       "name": {
@@ -142,7 +190,20 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b78x/vstab.jpg?v=5c17edd15521",
+          "caption": {
+            "zh": "Boeing 787-10 垂直尾翼（裁切）",
+            "en": "Boeing 787-10 vertical tail (crop)",
+            "ja": "Boeing 787-10 垂直尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Singapore_Airlines_Boeing_787-10_9V-SCU_@_WSSS_2025-11-19.jpg",
+          "author": "S5A-0043",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ]
     },
     "hstab": {
       "name": {
@@ -163,7 +224,20 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b78x/hstab.jpg?v=916a3ee9fec1",
+          "caption": {
+            "zh": "Boeing 787-10 水平尾翼（裁切）",
+            "en": "Boeing 787-10 horizontal tail (crop)",
+            "ja": "Boeing 787-10 水平尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:KLM_Boeing_787-10_PH-BKK_IAD_VA1.jpg",
+          "author": "Acroterion",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "gear": {
       "name": {
@@ -179,12 +253,25 @@
       },
       "specs": [],
       "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
+        "zh": "前後輪距 28.88 m，主輪架中心距 9.8 m。起飛時以主輪架後軸為支點，前軸先抬起。",
+        "en": "Wheelbase 28.88 m, main gear track 9.8 m. The front axle lifts first as the aircraft rotates about the aft axle.",
+        "ja": "ホイールベース 28.88 m、主脚間隔 9.8 m。離陸時は後軸を支点にして前軸が先に浮きます。"
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b78x/gear.jpg?v=f70fc1d9547f",
+          "caption": {
+            "zh": "Boeing 787-10 主起落架（裁切）",
+            "en": "Boeing 787-10 main landing gear (crop)",
+            "ja": "Boeing 787-10 主脚（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:KLM_Boeing_787-10_PH-BKK_IAD_VA1.jpg",
+          "author": "Acroterion",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "overview": {
       "summary": {
@@ -204,7 +291,20 @@
         "ja": "全体外観"
       },
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b78x/overview.jpg?v=13833458badc",
+          "caption": {
+            "zh": "Boeing 787-10 全機外觀（裁切）",
+            "en": "Boeing 787-10 exterior (crop)",
+            "ja": "Boeing 787-10 機体全景（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:KLM_Boeing_787-10_PH-BKK_IAD_VA1.jpg",
+          "author": "Acroterion",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "cockpit": {
       "summary": {
@@ -224,7 +324,20 @@
         "ja": "コックピット"
       },
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b78x/cockpit.jpg?v=d3c2aea3b24e",
+          "caption": {
+            "zh": "Boeing 787-10 駕駛艙外觀（裁切）",
+            "en": "Boeing 787-10 flight deck exterior (crop)",
+            "ja": "Boeing 787-10 操縦室の外観（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:KLM_Boeing_787-10_PH-BKK_IAD_VA1.jpg",
+          "author": "Acroterion",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "windshield": {
       "summary": {
@@ -244,7 +357,32 @@
         "ja": "コックピット窓"
       },
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b78x/window-front.jpg?v=27c479bc652a",
+          "caption": {
+            "zh": "Boeing 787-10 前風擋（裁切）",
+            "en": "Boeing 787-10 windshield (crop)",
+            "ja": "Boeing 787-10 前面窓（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:KLM_Boeing_787-10_PH-BKK_IAD_VA1.jpg",
+          "author": "Acroterion",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "src": "assets/reference/b78x/window-side.jpg?v=acd1934763ec",
+          "caption": {
+            "zh": "Boeing 787-10 側窗（裁切）",
+            "en": "Boeing 787-10 side windows (crop)",
+            "ja": "Boeing 787-10 側面窓（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:(SGP-Singapore)_Singapore_Airlines_Boeing_787-10_9V-SCU_@_WSSS_2025-11-19.jpg",
+          "author": "S5A-0043",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ]
     },
     "wingtip": {
       "summary": {
@@ -264,7 +402,20 @@
         "ja": "翼端装置"
       },
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/b78x/wingtip.jpg?v=2503baff9eca",
+          "caption": {
+            "zh": "Boeing 787-10 翼尖（裁切）",
+            "en": "Boeing 787-10 wingtip (crop)",
+            "ja": "Boeing 787-10 翼端（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:British_Airways_Boeing_787-10_G-ZBLF_MD1.jpg",
+          "author": "Acroterion",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     }
   }
 }

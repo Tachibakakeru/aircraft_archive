@@ -1,13 +1,13 @@
 # 飛行圖鑑待建 3D 模型清單
 
-2026-12-22 · v289 · 共 210 款，已有 67 款（31.9%），待建 143 款。
+2026-12-22 · v291 · 共 210 款，已有 72 款（34.3%），待建 138 款。
 
 以 [圖鑑索引](../data/fleet.json) 的機型 ID 對照 models 內的站用 JSON 與 [盤點檔](../data/model_inventory.json)。已有模型但尚未補齊可動部件的機型不列入。依原圖鑑分類，區域客機與支線客機分列。
 
 ## 建議順序
 
-1. **Boeing 787-10**。可參照同系列 -8、-9，重新核對主輪半槓桿與機身站位。
-2. **Boeing 777-9**。需獨立處理摺疊翼尖、六輪主輪架與 GE9X。
+1. **Airbus BelugaXL**。可參照 A330 家族，需另建超大貨艙、上掀艙門及尾翼。
+2. **Lockheed C-5A／B／C**。沿用 C-5M 的地面裝載與輪組架構，另核對各型引擎和特有貨艙。
 
 ## 依圖鑑分類
 
@@ -150,16 +150,14 @@
 
 ### 窄體客機（已完成 26 款）
 
-### 廣體客機（待建 4 款，共 24 款）
+### 廣體客機（待建 2 款，共 24 款）
 
 | 機型 | 圖鑑 ID | 圖數 |
 |---|---|---:|
-| [Boeing 777-9](https://aircraft-archive.pages.dev/viewer?model=b779) | `b779` | 0 |
-| [Boeing 787-10](https://aircraft-archive.pages.dev/viewer?model=b78x) | `b78x` | 0 |
 | [COMAC C929](https://aircraft-archive.pages.dev/viewer?model=c929) | `c929` | 0 |
 | [COMAC C939](https://aircraft-archive.pages.dev/viewer?model=c939) | `c939` | 0 |
 
-### 貨機（待建 6 款，共 10 款）
+### 貨機（待建 4 款，共 10 款）
 
 | 機型 | 圖鑑 ID | 圖數 |
 |---|---|---:|
@@ -167,8 +165,6 @@
 | [Antonov An-12](https://aircraft-archive.pages.dev/viewer?model=an12) | `an12` | 0 |
 | [Antonov An-124 Ruslan](https://aircraft-archive.pages.dev/viewer?model=an124) | `an124` | 1 |
 | [Antonov An-22 Antei](https://aircraft-archive.pages.dev/viewer?model=an22) | `an22` | 0 |
-| [Boeing 767-300F](https://aircraft-archive.pages.dev/viewer?model=b763f) | `b763f` | 0 |
-| [Boeing 777 Freighter](https://aircraft-archive.pages.dev/viewer?model=b77f) | `b77f` | 0 |
 
 ### 飛行訓練機（待建 7 款，共 7 款）
 
@@ -182,7 +178,7 @@
 | [Tecnam P-Mentor](https://aircraft-archive.pages.dev/viewer?model=pmentor) | `pmentor` | 0 |
 | [Tecnam P2006T NG](https://aircraft-archive.pages.dev/viewer?model=p2006t) | `p2006t` | 0 |
 
-### 支線客機（待建 5 款，共 5 款）
+### 支線客機（待建 4 款，共 5 款）
 
 | 機型 | 圖鑑 ID | 圖數 |
 |---|---|---:|
@@ -190,7 +186,6 @@
 | [Antonov An-148](https://aircraft-archive.pages.dev/viewer?model=an148) | `an148` | 0 |
 | [Antonov An-158](https://aircraft-archive.pages.dev/viewer?model=an158) | `an158` | 0 |
 | [Antonov An-24](https://aircraft-archive.pages.dev/viewer?model=an24) | `an24` | 0 |
-| [COMAC C909 (ARJ21)](https://aircraft-archive.pages.dev/viewer?model=c909) | `c909` | 11 |
 
 ### 輕型運動機（待建 4 款，共 4 款）
 
