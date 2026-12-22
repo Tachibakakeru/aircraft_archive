@@ -1,13 +1,13 @@
 # 飛行圖鑑待建 3D 模型清單
 
-2026-12-22 · v287 · 共 210 款，已有 65 款（31.0%），待建 145 款。
+2026-12-22 · v289 · 共 210 款，已有 67 款（31.9%），待建 143 款。
 
 以 [圖鑑索引](../data/fleet.json) 的機型 ID 對照 models 內的站用 JSON 與 [盤點檔](../data/model_inventory.json)。已有模型但尚未補齊可動部件的機型不列入。依原圖鑑分類，區域客機與支線客機分列。
 
 ## 建議順序
 
-1. **Airbus A330-900**。建議先確立 A330neo 的外翼、Trent 7000 與輪艙。
-2. **Airbus A330-800**。再依短機身的站位和軸距重設機門與翼根。
+1. **Boeing 787-10**。可參照同系列 -8、-9，重新核對主輪半槓桿與機身站位。
+2. **Boeing 777-9**。需獨立處理摺疊翼尖、六輪主輪架與 GE9X。
 
 ## 依圖鑑分類
 
@@ -150,12 +150,10 @@
 
 ### 窄體客機（已完成 26 款）
 
-### 廣體客機（待建 6 款，共 24 款）
+### 廣體客機（待建 4 款，共 24 款）
 
 | 機型 | 圖鑑 ID | 圖數 |
 |---|---|---:|
-| [Airbus A330-800](https://aircraft-archive.pages.dev/viewer?model=a338) | `a338` | 0 |
-| [Airbus A330-900](https://aircraft-archive.pages.dev/viewer?model=a339) | `a339` | 0 |
 | [Boeing 777-9](https://aircraft-archive.pages.dev/viewer?model=b779) | `b779` | 0 |
 | [Boeing 787-10](https://aircraft-archive.pages.dev/viewer?model=b78x) | `b78x` | 0 |
 | [COMAC C929](https://aircraft-archive.pages.dev/viewer?model=c929) | `c929` | 0 |

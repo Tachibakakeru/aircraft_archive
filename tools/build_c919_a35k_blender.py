@@ -1,4 +1,4 @@
-"""Original C919 and A350-1000 exteriors. Blender -b --factory-startup -P this_file -- c919|a35k.
+"""Original C919, A350-1000 and A330neo exteriors. Blender -b --factory-startup -P this_file -- c919|a35k|a338|a339.
 
 Stations (metres) per COMAC ACAP 02-02/02-09/07-02 and Airbus AC 2-2-0,
 2-3-0, 2-9-0 and 7-2-0. Section curves, hinges and timing are illustrative.
@@ -14,10 +14,34 @@ import build_e195e2_blender as jets
 from build_e195e2_blender import d,c,panels,rad,UP,DOWN
 
 MODEL=sys.argv[-1]
-assert MODEL in ('c919','a35k')
-WIDE=MODEL=='a35k'
+NEO=MODEL in ('a338','a339')
+SHORT=MODEL=='a338'
+assert NEO or MODEL in ('c919','a35k')
+WIDE=NEO or MODEL=='a35k'
 SIDES=((1,'L'),(-1,'R'))
-if WIDE:
+if NEO:
+    # A330 AC (Dec 2025) figs 2-2-0, 2-7-0, 7-2-0. The shorter airframe
+    # loses separate plugs ahead and aft of the wing, and gets the taller fin.
+    SHIFT=3.195 if SHORT else 0.
+    AFT=5.33 if SHORT else 0.
+    L,TIP,FIN=(58.82,32.,17.39) if SHORT else (63.66,32.,16.79)
+    NLG,BASE,TRACK=6.67,25.375-SHIFT,10.684
+    ENGINE=(21.05-SHIFT,9.37,2.63)
+    HULL=[(0,.03,4.67,.05),(.25,.63,4.68,.57),(.93,1.27,4.72,1.09),
+          (1.78,1.72,4.77,1.48),(2.52,2.06,4.89,1.95),(3.75,2.45,4.98,2.48),
+          (5.31,2.742,5.05,2.768),(7.7,2.82,5.08,2.82),(48.8-AFT,2.82,5.11,2.82),
+          (52.9-AFT,2.72,5.24,2.725),(56.78-AFT,2.31,5.71,2.24),
+          (59.88-AFT,1.57,6.37,1.54),(61.63-AFT,.97,6.89,.96),(62.84-AFT,.32,7.35,.33)]
+    BELLY=[(s-SHIFT,r,z,h) for s,r,z,h in
+           [(19.48,1.2,3.8,.16),(22,2.97,3.5,1.16),(28,3.47,3.41,1.46),
+            (34.2,3.47,3.41,1.46),(36.9,3,3.41,1.17),(39.29,1.57,3.77,.12)]]
+    NOSE=(3.04,7.45,.76)
+    MAIN=(NLG+BASE-1.88,NLG+BASE+1.88,6.04)
+    WHEEL_Z,NOSE_Z=.70,.525
+    ROOF,PIVOT=5.24,4.01
+    DOORS=(5.85,14.56,32.77,45.63) if SHORT else (5.85,17.74,35.96,50.96)
+    CARGO=((9.53,2.70,2.78,1.68),(38.98 if SHORT else 44.36,2.72,2.88,1.68))
+elif WIDE:
     L,TIP,FIN=73.79,32.375,17.26
     NLG,BASE,TRACK=4.63,32.484,10.734
     ENGINE=(25.78,10.50,2.73)
@@ -60,7 +84,10 @@ def X(s):
 def windows(side):
     # The A350 mask wraps around a third pane. C919 has only two panes per side.
     # Coordinates are measured on the skin at constant sill / header elevations.
-    if WIDE:
+    if NEO:
+        sill,height=5.77,.816
+        posts=[(2.61,3.27),(3.72,4.1),(4.73,4.54)]
+    elif WIDE:
         sill,height=6.02,.86
         posts=[(3.05,3.79),(4.21,4.72),(5.12,5.01)]
     else:
@@ -114,12 +141,12 @@ def body():
         panels.open_wheel_bay(ob,*MAIN,ROOF)
     for side,tag in SIDES:
         windows(side)
-        width=1.15 if WIDE else .93
+        width=1.07 if NEO else 1.15 if WIDE else .93
         for i,s in enumerate(DOORS):
-            jets.opening_door(shell,f'door{i+1}_{tag}',s,width,(5.1+.05*i if WIDE else 3.45+.04*i),
+            jets.opening_door(shell,f'door{i+1}_{tag}',s,width,(4.68+.14*i if NEO else 5.1+.05*i if WIDE else 3.45+.04*i),
                               2.05 if WIDE else 1.88,side)
-        for i in range(85 if WIDE else 47):
-            s=7.99+.605*i if WIDE else 6.31+.51*i
+        for i in range((63 if SHORT else 73) if NEO else 85 if WIDE else 47):
+            s=7.36+.59*i if NEO else 7.99+.605*i if WIDE else 6.31+.51*i
             if any(q-.26<s<q+width+.26 for q in DOORS):continue
             if not WIDE and 14.82<s<17.05:continue
             glass=[jets.shell(s+.15*math.cos(rad(a)),(13+4.5*math.sin(rad(a)) if WIDE
@@ -137,7 +164,20 @@ def body():
     d.revolve('APU exhaust',(X(end[0]),0,end[2]),[(-.01,end[1]),(.003,end[1]*.8)],'dark','fuselage',caps=True)
 
 def wing(side,tag):
-    if WIDE:
+    if NEO:
+        # Six spoiler panels, seven slats, flap tracks 2-5, two ailerons.
+        le=lambda y:20.21-SHIFT+.608*y+.57*max(0,1-abs(y-6)/4)
+        te=lambda y:34.01-SHIFT+.066*y+.346*max(0,y-9.37)
+        h=lambda y:4.515+.085*y
+        tc=lambda y:.133-.00139*y
+        root,kink,tip=3.54,9.37,28.85
+        spoilers=[3.84,6.66,kink,12.54,15.24,17.84,20.42]
+        slats=[(3.8,8.93),(9.83,13.12),(13.22,16.35),(16.45,19.55),
+               (19.65,22.83),(22.93,25.91),(26.01,28.79)]
+        flap_edges=[(root,kink-.05,.905,[7.46]),(kink+.06,20.54,.821,[10.88,14.21,17.65])]
+        ailerons=[(20.66,24.64),(24.75,tip-.095)]
+        rise,sweep=1.29,43.97-SHIFT-le(tip)
+    elif WIDE:
         le=lambda y:24.85+.72*y
         te=lambda y:40.91+.02*y+.433*max(0,y-10.4)
         h=lambda y:4.64+.09*y
@@ -166,7 +206,7 @@ def wing(side,tag):
     def cut(ob):
         # Narrow high pocket under the fuselage, shallow outboard cut below
         # the rear spar. A single roof height can punch through the upper skin.
-        panels.open_wheel_bay(ob,*MAIN,4.84 if WIDE else 3.145)
+        panels.open_wheel_bay(ob,*MAIN,4.665 if NEO else 4.84 if WIDE else 3.145)
         if ob==box or ob.name.startswith('Root trailing'):
             panels.open_wheel_bay(ob,*MAIN[:2],2.75 if WIDE else 2.185,ROOF)
     cut(box)
@@ -179,7 +219,7 @@ def wing(side,tag):
     for i,(u,v) in enumerate(slats):
         if i and u-slats[i-1][1]>.3:
             w.solid('Pylon leading edge '+tag,[slats[i-1][1]+.108,u-.113],0,.169,'white','wing')
-        droop=WIDE and i==0
+        droop=WIDE and not NEO and i==0
         key=('droop_' if droop else 'slat_')+tag+'_'+str(i)
         a,b=w.point(u,.123),w.point(v,.123)
         d.joint(key,a,b-a,rad(13 if droop else 20),'slats','wing',probe=w.point((u+v)/2,0),want=DOWN)
@@ -194,7 +234,7 @@ def wing(side,tag):
         key=f'flap_{tag}_{i}'
         spar=w.solid('Rear spar '+tag,[u,v],.701,f-(.036 if WIDE else .012),'white','wing')
         if i==0:cut(spar)
-        if WIDE:
+        if WIDE and not NEO:
             # Dropped hinge: the flap translates aft by turning about a lower axis.
             a,b=[w.point(y,f,0,-.78) for y in (u,v)]
             d.joint(key,a,b-a,rad(34),'flaps','wing',probe=w.point((u+v)/2,1),want=DOWN)
@@ -202,7 +242,7 @@ def wing(side,tag):
             panels.move_panel(ob,key,(-.14,0,-.015))
         else:
             ob=w.hinged(key,u,v,f,rad(34),'flaps','wing','control',DOWN)
-            panels.move_panel(ob,key,(-.56,0,-.074))
+            panels.move_panel(ob,key,(-.86,0,-.093) if NEO else (-.56,0,-.074))
         for y in tracks:
             panels.flap_fairing(w,y,ob,f)
     for i,(u,v) in enumerate(ailerons):
@@ -213,7 +253,7 @@ def wing(side,tag):
         a=math.pi*i/50
         s=math.sin(a)
         t=1-math.cos(a)
-        y=tip+(TIP-tip-.012)*s
+        y=tip+(TIP-tip-(.0155 if NEO else .012))*s
         z=h(y)+rise*t
         front=le(tip)+(TIP-tip)*.60*s+(sweep-(TIP-tip)*.60)*t
         chord=(te(tip)-le(tip))*(1-.88*s)
@@ -222,11 +262,18 @@ def wing(side,tag):
                 f=.5-.5*math.cos(math.pi*j/14)
                 thick=sign*max(.006,d.naca(f,tc(y))*chord)
                 verts.append((X(front+chord*f),side*(y-thick*s),z+thick*math.cos(a)))
+    if NEO:
+        # Match the span at the outer skin, not the tip chord centreline.
+        span_scale=(TIP-tip)/(max(abs(y) for x,y,z in verts)-tip)
+        verts=[(x,side*(tip+(abs(y)-tip)*span_scale),z) for x,y,z in verts]
     d.mesh('Swept raked tip '+tag,verts,d.grid_faces(25,30),'white','wingtip')
 
 
 def tail():
-    if WIDE:
+    if NEO:
+        base,front,back,leading,trailing=7.87,52.42-AFT,60.16-AFT,L-4.53,L-1.43
+        span,hs,ht,hz=9.7,55.24-AFT,61.45-AFT,6.81
+    elif WIDE:
         base,front,back,leading,trailing=6.85,60.23,69.61,70.55,73.59
         span,hs,ht,hz=9.395,60.75,71.41,6.73
     else:
@@ -239,7 +286,7 @@ def tail():
     v.hinged('rudder',base+(.99 if WIDE else .27),FIN,.71,rad(26),'rudder','vstab','control',(0,1,0))
     for side,tag in SIDES:
         key='trim_'+tag
-        leading_tip,back_tip=(72.25,73.79) if WIDE else (37.09,38.35)
+        leading_tip,back_tip=(L-2.02,L) if NEO else (72.25,73.79) if WIDE else (37.09,38.35)
         h=d.Surface(lambda y:hs+(leading_tip-hs)*y/span,lambda y:ht+(back_tip-ht)*y/span,
                     lambda y:hz+.117*y,lambda y:.099,(0,1,0),UP,side)
         d.joint(key,h.point(.5,.4),(0,1,0),rad(5),'trim','hstab')
@@ -248,7 +295,10 @@ def tail():
 
 def engine(side):
     s,y,z=ENGINE
-    if WIDE:
+    if NEO:
+        nacelle=('Trent 7000',2.8448,1.387,20,
+                 [(1.23,4.28),(2.25,4.76),(8.03,5.53),(6.07,4.43)])
+    elif WIDE:
         nacelle=('Trent XWB-97',2.9972,1.64,22,
                  [(1.39,4.44),(2.88,4.96),(9.1,5.59),(7.04,4.61)])
     else:
@@ -278,14 +328,22 @@ def rolling_gear(tag,side):
         elbow=start.lerp(axle,.29)+Vector((0,-side*(.18 if WIDE else .053),0))
         bar('Drag brace',start,elbow,.054)
         bar('Drag brace lower',elbow,pivot.lerp(axle,.57),.043,'steel')
+    offsets=(0,)
     if main and WIDE:
-        bar('Truck beam',axle+Vector((-1.397,0,0)),axle+Vector((1.397,0,0)),.118)
-    for offset in ((0,1.397,-1.397) if main and WIDE else (0,)):
+        reach=.9905 if NEO else 1.397
+        if NEO:
+            # Positive nose-up pitch (Blender -Y). Level before wheel well entry.
+            low='bogie_'+tag
+            d.joint(low,axle,(0,-1,0),rad(14),'gear','gear',parent=key,
+                    motion=[(0,0),(.065,1),(.089,1),(.145,0),(1,0)])
+        bar('Truck beam',axle+Vector((-reach,0,0)),axle+Vector((reach,0,0)),.118,joint=low)
+        offsets=(reach,-reach) if NEO else (0,reach,-reach)
+    for offset in offsets:
         centre=axle+Vector((offset,0,0))
         suffix='' if not offset else '_front' if offset>0 else '_aft'
         wheel='wheel_'+tag+suffix
         d.joint(wheel,centre,(0,1,0),math.tau,'wheels','gear',parent=low)
-        gap,width=((.70 if offset else .737,.508) if WIDE else (.46355,.4318)) if main else (
+        gap,width=(.6985,.53) if NEO and main else (.355,.395) if NEO else ((.70 if offset else .737,.508) if WIDE else (.46355,.4318)) if main else (
                   (.374,.395) if WIDE else (.25,.22352))
         bar('Axle'+suffix,centre-Vector((0,gap,0)),centre+Vector((0,gap,0)),.078,'steel',low)
         for sign in (1,-1):
@@ -309,7 +367,7 @@ def bay(side,tag):
                          partial(panels.lower_shell,HULL),-side*88,hinge_outside=True)
         if name=='fwd':d.RIG[key]['motion']=transit
     front,end,outer=MAIN
-    root,lip,link=(1.04,2.881,5.14) if WIDE else (.80,2.21,3.69)
+    root,lip,link=(1.155,3.066,5.14) if NEO else (1.04,2.881,5.14) if WIDE else (.80,2.21,3.69)
     def underside(s,y):
         if not WIDE:
             return 1.54+.036*min(y,lip)**2+.39*max(0,y-lip)
@@ -317,7 +375,8 @@ def bay(side,tag):
     # The central keel separates the wells; the roof steps down towards the trunnions.
     def roof(y):
         edge=2.62 if WIDE else 2.152
-        crown=4.78 if WIDE else 3.105
+        crown=4.61 if NEO else 4.78 if WIDE else 3.105
+        if NEO and 3.18<=y<4.42:crown=4.36+.13*(y-3.18)
         return min(max(crown,ROOF-.02-12*max(0,y-edge)),underside(front,y)+max(.16,(outer-y)*1.53))
     ys=[outer*i/120 for i in range(121)]
     for s in (front,end):
@@ -392,10 +451,15 @@ def build():
                   vstab=(67,0,12.6)) if WIDE else dict(
                   cockpit=(3.26,1.69,4.6),windshield=(1.92,.56,4.56),fuselage=(9.4,0,5.96),
                   wing=(20.8,10.55,4.18),wingtip=(23,17.69,4.9),hstab=(36,3.8,5.13),vstab=(35,0,8.86))
+    if NEO:
+        stations=dict(cockpit=(4.13,2.11,6.13),windshield=(2.48,.63,6.19),
+                      fuselage=(12.81,0,7.91),wing=(31-SHIFT,15,6.05),
+                      wingtip=(43-SHIFT,31.75,8.18),hstab=(59.6-AFT,5.12,7.51),
+                      vstab=(59.3-AFT,0,12.66))
     stations.update(engine=(ENGINE[0]+.94,*ENGINE[1:]),gear=(NLG+BASE,TRACK/2,WHEEL_Z))
     anchors={k:(X(s),y,z) for k,(s,y,z) in stations.items()}
-    d.export_model(MODEL,MODEL,'SKY ARCHIVE / '+('Airbus A350-1000' if WIDE else 'COMAC C919'),
-                   jets.jet_controls(),anchors,jets.ground_demo,takeoff={'wheelRadius':WHEEL_Z*c.SCALE})
+    d.export_model(MODEL,MODEL,'SKY ARCHIVE / '+('Airbus A330-800' if SHORT else 'Airbus A330-900' if NEO else 'Airbus A350-1000' if WIDE else 'COMAC C919'),
+                   jets.jet_controls(),anchors,jets.ground_demo,takeoff={'wheelRadius':WHEEL_Z*c.SCALE,**({'unloadGear':.065} if NEO else {})})
 
 
 if __name__=='__main__':

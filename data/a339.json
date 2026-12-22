@@ -6,7 +6,9 @@
     "ja": "A330-300級の機体に新主翼と新エンジンを導入したA330neoの主力型です。"
   },
   "sources": [
-    "https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a330-family"
+    "https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a330-family",
+    "https://www.aircraft.airbus.com/sites/default/files/2025-12/AC_A330_20251201.pdf",
+    "https://www.rolls-royce.com/~/media/Files/R/Rolls-Royce/documents/civil-aerospace-downloads/High-Res-posters/High-Res-poster_Trent-7000.pdf"
   ],
   "specifications": {
     "機組員與載客": [
@@ -21,8 +23,20 @@
     ],
     "尺寸": [
       [
+        "全長",
+        "63.66 m"
+      ],
+      [
         "翼展",
         "64.0 m"
+      ],
+      [
+        "機高",
+        "16.79 m"
+      ],
+      [
+        "機身寬度",
+        "5.64 m"
       ]
     ],
     "性能": [
@@ -79,7 +93,20 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/a339/fuselage.jpg?v=43f86b5c429d",
+          "caption": {
+            "zh": "A330-900 機身與艙門（裁切） © Acroterion",
+            "en": "A330-900 fuselage and doors (crop) © Acroterion",
+            "ja": "A330-900 胴体とドア（トリミング） © Acroterion"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Virgin_Atlantic_Airbus_A330-900_G-VEII_IAD_VA1.jpg",
+          "author": "Acroterion",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "wing": {
       "name": {
@@ -100,12 +127,25 @@
         ]
       ],
       "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
+        "zh": "每側有 7 片前緣縫翼、6 片擾流板和兩段後緣襟翼。翼下的四道滑軌整流罩包覆襟翼作動機構，活動後段會隨襟翼移動。",
+        "en": "Each wing has seven slats, six spoilers and two flap sections. Four fairings cover the flap tracks. Their aft sections move with the flaps.",
+        "ja": "片翼にスラット7枚、スポイラー6枚、フラップ2区画があります。翼下の4本のフェアリングはフラップのレールを覆い、後部がフラップと連動します。"
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/a339/wing.jpg?v=f307f2d85bef",
+          "caption": {
+            "zh": "A330-900 主翼（裁切） © 4300streetcar",
+            "en": "A330-900 wing (crop) © 4300streetcar",
+            "ja": "A330-900 主翼（トリミング） © 4300streetcar"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Delta_A330-900_N406DX_on_final_approach_at_Boston_Oct_2024_1.jpg",
+          "author": "4300streetcar",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ]
     },
     "engine": {
       "name": {
@@ -126,12 +166,25 @@
         ]
       ],
       "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
+        "zh": "Trent 7000 的風扇直徑 112 吋（約 2.84 公尺），有 20 片扇葉。照片中白色螺旋隨風扇錐一起轉動，方便地勤辨識風扇是否仍在轉。",
+        "en": "The Trent 7000 has a 112-inch (2.84 m) fan with 20 blades. The white spiral on the photographed spinner helps ground crews see whether the fan is turning.",
+        "ja": "Trent 7000 のファン直径は112インチ（約2.84 m）で、ブレードは20枚。写真の白い渦巻きはスピナーと一緒に回り、地上係員が回転を見分ける目印になります。"
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/a339/engine.jpg?v=ef2874f59201",
+          "caption": {
+            "zh": "A330-900 Trent 7000 發動機（裁切） © LMP 2001",
+            "en": "A330-900 Trent 7000 engine (crop) © LMP 2001",
+            "ja": "A330-900 Trent 7000 エンジン（トリミング） © LMP 2001"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Rolls-Royce_Trent_7000_on_RP-C3906_MNL_2023-08-05.jpg",
+          "author": "LMP 2001",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "vstab": {
       "name": {
@@ -141,9 +194,9 @@
       },
       "en": "VERTICAL STABILIZER",
       "summary": {
-        "zh": "A330-300 垂直尾翼高大、前緣後掠，根部以長背鰭連接機身；整體比例與 A340 家族相近。",
-        "en": "The A330-300 has a tall swept fin with a long dorsal root fairing, sharing broad proportions with the A340 family.",
-        "ja": "A330-300は高い後退垂直尾翼と長いドーサル根元を持ち、A340ファミリーと近い比率です。"
+        "zh": "A330-900 垂直尾翼高大、前緣後掠，根部以長背鰭連接機身；整體比例與 A340 家族相近。",
+        "en": "The A330-900 has a tall swept fin with a long dorsal root fairing, sharing broad proportions with the A340 family.",
+        "ja": "A330-900は高い後退垂直尾翼と長いドーサル根元を持ち、A340ファミリーと近い比率です。"
       },
       "specs": [
         [
@@ -168,12 +221,25 @@
           "ja": "長いドーサルフィレットが機背へ明確につながります。"
         },
         {
-          "zh": "照片為 A330-300 尾部，可直接觀察垂尾比例。",
-          "en": "The reference shows an A330-300 tail and its fin proportions directly.",
-          "ja": "参考写真はA330-300尾部で垂直尾翼比率を直接確認できます。"
+          "zh": "照片為 A330-900 尾部，可直接觀察垂尾比例。",
+          "en": "The reference shows an A330-900 tail and its fin proportions directly.",
+          "ja": "参考写真はA330-900尾部で垂直尾翼比率を直接確認できます。"
         }
       ],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/a339/vstab.jpg?v=48551bcc93a1",
+          "caption": {
+            "zh": "A330-900 垂直尾翼（裁切） © 4300streetcar",
+            "en": "A330-900 vertical tail (crop) © 4300streetcar",
+            "ja": "A330-900 垂直尾翼（トリミング） © 4300streetcar"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Virgin_Atlantic_Airbus_A330-900neo_G-VLDY_on_final_approach_to_Boston_Feb_2025.jpg",
+          "author": "4300streetcar",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ]
     },
     "hstab": {
       "name": {
@@ -210,12 +276,25 @@
           "ja": "後縁に分割昇降舵があります。"
         },
         {
-          "zh": "應搭配直立翼尖擋板與平滑短艙確認 A330。",
-          "en": "Confirm an A330 using upright tip fences and smooth nacelles.",
-          "ja": "直立翼端フェンスと滑らかなナセルでA330を確認します。"
+          "zh": "搭配上彎翼尖與 Trent 7000 短艙確認 A330neo。",
+          "en": "Check for upswept tips and Trent 7000 nacelles to identify an A330neo.",
+          "ja": "反り上がった翼端と Trent 7000 のナセルで A330neo を確認します。"
         }
       ],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/a339/hstab.jpg?v=7334fa6d18ae",
+          "caption": {
+            "zh": "A330-900 水平尾翼（裁切） © 4300streetcar",
+            "en": "A330-900 horizontal tail (crop) © 4300streetcar",
+            "ja": "A330-900 水平尾翼（トリミング） © 4300streetcar"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Delta_A330-900_N406DX_on_final_approach_at_Boston_Oct_2024_2.jpg",
+          "author": "4300streetcar",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ]
     },
     "gear": {
       "name": {
@@ -225,9 +304,9 @@
       },
       "en": "LANDING GEAR",
       "summary": {
-        "zh": "A330-300 每組主起落架為兩軸四輪，前起落架雙輪；主腳向內收入翼身整流區，配置與 787-9 的輪數相同。",
-        "en": "Each A330-300 main bogie has two axles and four tyres, retracting inward into the wing-body fairing; its wheel count matches the 787-9.",
-        "ja": "A330-300の各主脚は2軸4輪で翼胴フェアリングへ内側格納され、輪数は787-9と同じです。"
+        "zh": "A330-900 每組主起落架為兩軸四輪，前起落架雙輪；主腳向內收入翼身整流區，配置與 787-9 的輪數相同。",
+        "en": "Each A330-900 main bogie has two axles and four tyres, retracting inward into the wing-body fairing; its wheel count matches the 787-9.",
+        "ja": "A330-900の各主脚は2軸4輪で翼胴フェアリングへ内側格納され、輪数は787-9と同じです。"
       },
       "specs": [
         [
@@ -236,9 +315,9 @@
         ]
       ],
       "fact": {
-        "zh": "四輪主腳無法區分 A330 與 787；照片應用來理解結構，判型仍回到翼尖、窗型與引擎後緣。",
-        "en": "Four-wheel bogies do not separate A330 and 787. Use the photograph for structure, then identify by wingtips, glazing and nacelle trailing edges.",
-        "ja": "4輪主脚ではA330と787を区別できません。構造理解に使い、翼端、窓、ナセル後縁で判別します。"
+        "zh": "前後輪距 25.375 m，左右主輪架中心距 10.684 m。離地後，主輪架後軸低於前軸。大型液壓艙門在起落架完全伸出與收起後都會關閉。",
+        "en": "Wheelbase 25.375 m, main gear track 10.684 m. The rear axle hangs lower in flight. The large hydraulic doors close with the gear fully down or up.",
+        "ja": "ホイールベースは 25.375 m、主脚間隔は 10.684 m。離陸すると後軸が前軸より下がります。大型の油圧扉は脚の伸展・格納のどちらが完了しても閉じます。"
       },
       "bullets": [
         {
@@ -257,7 +336,20 @@
           "ja": "輪数は787と同じで単独識別には使えません。"
         }
       ],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/a339/gear.jpg?v=63ab810f2bef",
+          "caption": {
+            "zh": "A330-900 主起落架（裁切） © Acroterion",
+            "en": "A330-900 main landing gear (crop) © Acroterion",
+            "ja": "A330-900 主脚（トリミング） © Acroterion"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Virgin_Atlantic_Airbus_A330-900_G-VEII_IAD_VA1.jpg",
+          "author": "Acroterion",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ]
     },
     "overview": {
       "summary": {
@@ -277,18 +369,31 @@
         "ja": "全体外観"
       },
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/a339/overview.jpg?v=17a677cb72af",
+          "caption": {
+            "zh": "A330-900 全機外觀（裁切） © 4300streetcar",
+            "en": "A330-900 exterior (crop) © 4300streetcar",
+            "ja": "A330-900 機体全景（トリミング） © 4300streetcar"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Delta_A330-900_N406DX_on_final_approach_at_Boston_Oct_2024_2.jpg",
+          "author": "4300streetcar",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ]
     },
     "cockpit": {
       "summary": {
-        "zh": "A330ceo 駕駛艙採 Airbus 側桿、飛行員正前方桌板與六具較傳統的顯示器；中央 ECAM 顯示引擎與系統狀態。",
-        "en": "The A330ceo flight deck uses Airbus sidesticks, tray tables ahead of the pilots and six earlier-generation displays, with central ECAM screens for engines and systems.",
-        "ja": "A330ceoの操縦席はAirbus式サイドスティック、正面テーブル、6面の従来型表示器を備え、中央ECAMがエンジンとシステムを表示します。"
+        "zh": "A330neo 保留雙側桿和中央 ECAM。兩位飛行員各有主飛行顯示器與導航顯示器，中央兩面螢幕集中顯示引擎、警告與系統資訊。",
+        "en": "The A330neo retains sidesticks and central ECAM. Each pilot has a primary flight display and navigation display. The central pair shows engines, alerts and aircraft systems.",
+        "ja": "A330neo はサイドスティックと中央の ECAM を継承。左右に主飛行・航法表示器があり、中央の2面にエンジン、警報、各系統の情報を表示します。"
       },
       "fact": {
-        "zh": "與 787 相比，最直觀差異是沒有駕駛盤；A330neo 可換裝更新顯示器，因此螢幕外觀需視子型與改裝狀態判讀。",
-        "en": "The clearest difference from a 787 is the absence of yokes. A330neo and upgrades may use newer displays, so screen appearance depends on variant and retrofit.",
-        "ja": "787との最明確な差は操縦輪がないことです。A330neoや改修機は新型画面を使うため表示器外観は仕様で変わります。"
+        "zh": "座艙布局相近，從外面看翼尖和發動機比較容易分辨 A330neo 和早期 A330。",
+        "en": "The wingtips and engines are better identifiers of the neo than the flight deck layout.",
+        "ja": "従来型と neo を識別するには操縦席の配置よりも翼端とエンジンに注目します。"
       },
       "bullets": [
         {
@@ -313,7 +418,20 @@
         "ja": "コックピット"
       },
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/a333/cockpit.jpg",
+          "caption": {
+            "zh": "同系列座艙布局參考，圖為 A330-302 EC-LYF，非 neo © BriYYZ from Toronto, Canada",
+            "en": "Layout reference only, A330-302 EC-LYF (not a neo) © BriYYZ from Toronto, Canada",
+            "ja": "配置参考用の A330-302 EC-LYF（neo ではありません） © BriYYZ from Toronto, Canada"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Airbus_A330-302_Iberia_EC-LYF_cockpit_(10983484845).jpg",
+          "author": "BriYYZ from Toronto, Canada",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+        }
+      ]
     },
     "windshield": {
       "summary": {
@@ -349,13 +467,38 @@
         "ja": "コックピット窓"
       },
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/a339/window-front.jpg?v=1ddabc076d17",
+          "caption": {
+            "zh": "A330-900 RP-C3906 前風擋（同系列參考）（裁切） © LMP 2001",
+            "en": "A330-900 RP-C3906 windscreen (family reference) (crop) © LMP 2001",
+            "ja": "A330-900 RP-C3906 前面窓（同系列の参考例）（トリミング） © LMP 2001"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:RP-C3906_cockpit_MNL_2023-08-05.jpg",
+          "author": "LMP 2001",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "src": "assets/reference/a339/window-side.jpg?v=7b32557eaf15",
+          "caption": {
+            "zh": "A330-900 側窗（裁切） © 4300streetcar",
+            "en": "A330-900 side windows (crop) © 4300streetcar",
+            "ja": "A330-900 側面窓（トリミング） © 4300streetcar"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Virgin_Atlantic_Airbus_A330-900neo_G-VLDY_on_final_approach_to_Boston_Feb_2025.jpg",
+          "author": "4300streetcar",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ]
     },
     "wingtip": {
       "summary": {
-        "zh": "長而向上彎曲的複合材料翼尖取代 A330ceo 的小型上下翼尖柵，外形受 A350 設計經驗影響。它增加有效展弦比並降低誘導阻力。",
-        "en": "Long, upward-curving composite tips replace the A330ceo's small upper-and-lower fences. Influenced by A350 design experience, they increase effective aspect ratio and reduce induced drag.",
-        "ja": "長く上方へ湾曲する複合材翼端がA330ceoの小型上下フェンスを置き換えます。A350の設計経験を取り入れ、有効アスペクト比を高めて誘導抵抗を減らします。"
+        "zh": "翼端逐漸變窄並向上彎曲，與早期 A330 較短、折角較明顯的翼梢小翼不同。",
+        "en": "The tips taper into a smooth upward curve. Earlier A330s have shorter winglets with a more distinct bend.",
+        "ja": "翼端は細くなりながら滑らかに上に反ります。従来の A330 は短いウィングレットで折れ角が目立ちます。"
       },
       "fact": {
         "zh": "",
@@ -369,7 +512,20 @@
         "ja": "翼端装置"
       },
       "specs": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/a339/wingtip.jpg?v=0dfdbd97c3f0",
+          "caption": {
+            "zh": "A330-900 上彎翼尖（裁切） © 4300streetcar",
+            "en": "A330-900 curved wingtip (crop) © 4300streetcar",
+            "ja": "A330-900 湾曲した翼端（トリミング） © 4300streetcar"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Delta_A330-900_N406DX_on_final_approach_at_Boston_Oct_2024_2.jpg",
+          "author": "4300streetcar",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ]
     }
   }
 }

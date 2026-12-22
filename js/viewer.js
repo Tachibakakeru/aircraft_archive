@@ -11,6 +11,93 @@ const overlay = document.getElementById("overlay");
 const overlayMsg = document.getElementById("overlay-msg");
 const overlayTag = document.querySelector("#overlay .tag");
 
+// The simulator uses X forward, Y up. A positive pitch leaves the rear axle low.
+// Beam mesh ranges are specific to these legacy rigs; leave their stow paths intact.
+function takeoffSupport(modelId, airplane, pivots, groups, smooth){
+  const trucks = [];
+  function beam(id, first, end, degrees){
+    const leg = pivots[id];
+    if (!leg) return;
+    const wheels = leg.children.filter(c => c.userData.channel === "wheels");
+    const hardware = leg.children.slice(first, end);
+    if (wheels.length < 2 || hardware.length !== end-first || !hardware.every(c => c.isMesh)) return;
+    const joint = new THREE.Group();
+    for (const wheel of wheels) joint.position.add(wheel.position);
+    joint.position.divideScalar(wheels.length);
+    // Concorde's beam and axles share a telescoping stroke.
+    const slide = wheels[0].userData.slide;
+    if (slide) joint.userData.slide = {...slide, base:joint.position.clone()};
+    leg.add(joint);
+    for (const c of [...hardware, ...wheels]){
+      c.position.sub(joint.position);
+      delete c.userData.slide;
+      joint.add(c);
+    }
+    trucks.push({joint, pitch:degrees*Math.PI/180});
+  }
+  for (const side of ["L","R"]){
+    switch (modelId){
+      case "a338": case "a339": {
+        const joint = pivots["bogie_"+side];
+        if (joint) trucks.push({joint, pitch:joint.userData.angle, native:true});
+        break;
+      }
+      case "a359": beam(side==="L" ? "port-strut" : "starboard-strut",5,8,-9); break;
+      case "a35k": beam("gear_"+side,6,10,4); break;
+      case "concorde": beam(side==="L" ? "main_gear_-1" : "main_gear_1",3,4,-8); break;
+      case "dreamlifter":
+        beam("wing_gear_"+side,2,5,45);
+        beam("body_gear_"+side+"_truck",0,3,7);
+        break;
+    }
+  }
+  // Cache tyre vertices, or the lower hull of fixed and gearless models. Only
+  // the small set of moving wheels needs full matrix projection during the roll.
+  const tyres = [], hull = new Map();
+  for (const leg of Object.values(pivots)){
+    if (leg.userData.channel !== "wheels") continue;
+    leg.traverse(c => { if (c.isMesh) tyres.push(c); });
+  }
+  if (!tyres.length){
+    for (const group of Object.values(groups)) group.traverse(c => {
+      if (!c.isMesh || group.userData.internal) return;
+      const p=c.geometry.attributes.position.array;
+      for (let i=0;i<p.length;i+=3){
+        const key=Math.floor(p[i]*100), pt=hull.get(key);
+        if (!pt || pt.y>p[i+1]) hull.set(key,{x:p[i],y:p[i+1]});
+      }
+    });
+  }
+  function clearance(angle){
+    let low=Infinity;
+    const sin=Math.sin(angle), cos=Math.cos(angle);
+    for (const {x,y} of hull.values()) low=Math.min(low,x*sin+y*cos);
+    for (const mesh of tyres){
+      mesh.updateWorldMatrix(true,false);
+      const e=mesh.matrixWorld.elements, p=mesh.geometry.attributes.position.array;
+      const dy=e[13]-airplane.position.y;
+      for (let i=0;i<p.length;i+=3){
+        low=Math.min(low,e[1]*p[i]+e[5]*p[i+1]+e[9]*p[i+2]+dy);
+      }
+    }
+    return Number.isFinite(low) ? -.039-low : 0;
+  }
+  return {
+    pose(angle, time, gear){
+      // Both axles touch until lift-off. Blend to the unloaded attitude,
+      // then hand back to the native hinge before entering the wheel bay.
+      const free = smooth((time-6)/.72);
+      for (const {joint,pitch,native} of trucks){
+        if (native && gear>=.089) continue;
+        const stow = native ? 1 : 1-smooth(gear/.145);
+        joint.rotation.z = (free*pitch - (1-free)*angle)*stow;
+      }
+    },
+    reset(){ for (const {joint} of trucks) joint.rotation.z=0; },
+    clearance
+  };
+}
+
 function fail(html){
   overlayTag.textContent = "LOAD ERROR";
   overlayTag.style.animation = "none";
@@ -23,7 +110,7 @@ function loadData(){
   if (local){
     try { return Promise.resolve(JSON.parse(local)); } catch {}
   }
-  return fetch(`data/${MODEL_ID}.json?v=${["a321xlr", "a321n", "e190e2", "atr72f", "b37m", "b38m", "b39m", "b3xm", "e175", "e195e2", "c919", "a35k"].includes(MODEL_ID) ? 287 : MODEL_ID === "a319n" ? 274 : MODEL_ID === "a320n" ? 272 : MODEL_ID === "atr72" ? 260 : MODEL_ID === "c5m" ? 236 : 210}`).then(r => { if(!r.ok) throw 0; return r.json(); });
+  return fetch(`data/${MODEL_ID}.json?v=${["a321xlr", "a321n", "e190e2", "atr72f", "b37m", "b38m", "b39m", "b3xm", "e175", "e195e2", "c919", "a35k", "a338", "a339"].includes(MODEL_ID) ? 289 : MODEL_ID === "a319n" ? 274 : MODEL_ID === "a320n" ? 272 : MODEL_ID === "atr72" ? 260 : MODEL_ID === "c5m" ? 236 : 210}`).then(r => { if(!r.ok) throw 0; return r.json(); });
 }
 
 // 3D 模型是可選的（尚未建模的機型只有規格文案，
@@ -32,7 +119,7 @@ function loadData(){
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetch(`models/${MODEL_ID}.json?v=288`).then(r => r.ok ? r.json() : null).catch(() => null)
+  fetch(`models/${MODEL_ID}.json?v=289`).then(r => r.ok ? r.json() : null).catch(() => null)
 ]).then(([DATA, MODEL]) => init(DATA, MODEL || { parts: {}, anchors: {}, meta: {} }))
   .catch(() => fail(I18N.t("viewer.loaderror").replace("{id}", MODEL_ID)));
 
@@ -257,6 +344,13 @@ function init(DATA, MODEL){
         base: new THREE.Vector3(s.pv[0], s.pv[1], s.pv[2]) };
       for (const e of s.e){
         const mesh = makeMesh(e);
+        // A small amount of diffuse fill keeps the narrow painted stripe
+        // legible in the shaded fan duct, including at twilight.
+        if (s.rpm && e.name?.startsWith("Spinner spiral ")){
+          mesh.userData.spinnerPaint = true;
+          mesh.material.emissive.copy(mesh.material.color);
+          mesh.material.emissiveIntensity = .25;
+        }
         mesh.position.set(-s.pv[0], -s.pv[1], -s.pv[2]);   // 幾何相對樞紐
         if (e.slide) mesh.userData.slide = { delta: new THREE.Vector3(...e.slide),
           start: e.slideStart || 0, end: e.slideEnd || 1, base: mesh.position.clone() };
@@ -611,7 +705,8 @@ function init(DATA, MODEL){
   function setEmissive(group, hex, intensity){
     group.traverse(o => {
       if (o.isMesh){
-        o.material.emissive = new THREE.Color(hex);
+        if (o.userData.spinnerPaint) return;
+        o.material.emissive.setHex(hex);
         o.material.emissiveIntensity = intensity;
       }
     });
@@ -1529,6 +1624,7 @@ function init(DATA, MODEL){
     for (let x=-42; x<44; x+=7) slab(3.1, .12, x, -.021, 0, paint);
 
     const smooth = n => { n=Math.max(0,Math.min(1,n)); return n*n*(3-2*n); };
+    const support = takeoffSupport(MODEL_ID, airplane, pivotById, partGroups, smooth);
     function syncTakeoffText(){
       if (!takeoff) return;
       takeoffPhase.textContent = I18N.t("viewer.takeoff." + takeoff.stage);
@@ -1538,6 +1634,7 @@ function init(DATA, MODEL){
       if (!takeoff) return;
       const s = takeoff.saved;
       takeoff = null;
+      support.reset();
       airplane.position.copy(s.position); airplane.rotation.copy(s.rotation);
       applyGroundShadow();
       target.copy(s.target); panOffset.copy(s.panOffset); theta=s.theta; phi=s.phi; radius=s.radius;
@@ -1545,10 +1642,13 @@ function init(DATA, MODEL){
       autoRotate=s.autoRotate; btnRotate.setAttribute("aria-pressed", String(autoRotate));
       setEngineSpeed(s.engineSpeed);
       splitThrust = s.splitThrust;
-      deployTarget=s.deployTarget; deployNow=s.deployNow; applyDeploy();
-      for (const id of Object.keys(s.channels)) setChannel(id, s.channels[id]);
+      deployTarget=s.deployTarget; deployNow=s.deployNow;
+      for (const [id,value] of Object.entries(s.channels)){
+        setChannel(id, value);
+        articulation[id].now=value;
+      }
+      applyDeploy();
       syncDeploy();
-      if (articulation.gear) setChannel("gear", s.gear);
       grid.visible=s.gridVisible; runway.visible=false; hotspotLayer.hidden=false;
       takeoffHud.hidden=true; btnTakeoff.setAttribute("aria-pressed", "false");
       btnTakeoff.textContent=I18N.t("viewer.takeoff");
@@ -1559,7 +1659,7 @@ function init(DATA, MODEL){
       const saved={
         position:airplane.position.clone(),rotation:airplane.rotation.clone(),
         target:target.clone(),panOffset:panOffset.clone(),theta,phi,radius,autoRotate,engineSpeed,splitThrust,
-        gear:articulation.gear?.target ?? 0,deployTarget,deployNow,
+        deployTarget,deployNow,
         channels:Object.fromEntries(Object.entries(articulation).map(([id, st]) => [id, st.target])),
         gridVisible:grid.visible,part:selectedPartId
       };
@@ -1567,6 +1667,7 @@ function init(DATA, MODEL){
       panOffset.set(0,0,0);
       autoRotate=false; btnRotate.setAttribute("aria-pressed", "false");
       setEngineSpeed(0);
+      for (const state of Object.values(articulation)) state.now=0;
       deployTarget=deployNow=0; applyDeploy();
       radiusMax=48;
       grid.visible=false; runway.visible=true; hotspotLayer.hidden=true;
@@ -1592,16 +1693,20 @@ function init(DATA, MODEL){
       }
       const rotate=smooth((flightT-4.5)/2.3), climb=smooth((flightT-6)/5.5);
       const x=-26+68*smooth(flightT/11), angle=.15*rotate;
-      const lift=Math.max(0,-bounds.min.x*Math.sin(angle));
-      airplane.position.set(x,-bounds.min.y+lift+8*climb,0);
+      airplane.position.x=x;
+      airplane.position.z=0;
       airplane.rotation.set(0,0,angle);
+      takeoff.flightT=flightT;
+      takeoff.climb=climb;
       shadow.position.x=x;
       shadow.material.opacity=.12*(1-climb*.94);
       const wingFocus=hasTakeoffFlaps ? 1-smooth(flightT/1.6) : 0;
-      target.set(x+wingCenterX*wingFocus,airplane.position.y+1.15-.4*wingFocus,wingFocusZ*wingFocus);
+      takeoff.wingFocus=wingFocus;
       if (!takeoff.manualCamera){
-        theta=2.15-.25*climb+.38*wingFocus;
-        phi=1.18+.36*climb-.19*wingFocus;
+        // Side-on through rotation and retraction, clear of the near wing.
+        const side = articulation.wheels ? smooth((flightT-1.6)/3.1)*(1-smooth((flightT-8.6)/2.6)) : 0;
+        theta=(2.15-.25*climb+.38*wingFocus)*(1-side)+1.66*side;
+        phi=(1.18+.36*climb-.19*wingFocus)*(1-side)+1.565*side;
         const aspect = Math.max(FRAMING_ASPECT, camera.aspect);
         const chaseRadius=Math.min(46,Math.max(20,19/aspect))+2*climb;
         const focusRadius=Math.min(30,Math.max(13,11/aspect));
@@ -1613,10 +1718,10 @@ function init(DATA, MODEL){
         for (const id of flapChannels) setChannel(id, id === "slats" ? Math.min(1, flaps/.42) : flaps/.42*(MODEL.meta?.takeoffFlaps ?? .67));
       }
       if (articulation.gear){
-        // Unload the semi-lever at rotation. Other aircraft retain their
-        // normal travel, beginning at lift-off.
-        const gear=unload ? unload*rotate+(1-unload)*smooth((flightT-7)/1.7)
-                          : smooth((flightT-7)/1.7);
+        // Only the MAX 10 extends its lever during rotation. Opening the
+        // A330 doors here would couple bogie pitch to the hydraulic sequence.
+        const retract=smooth((flightT-7)/1.7);
+        const gear=link ? unload*rotate+(1-unload)*retract : retract;
         setChannel("gear", gear);
       }
       // Use runway displacement and tyre radius for wheel rotation during the ground roll.
@@ -1639,6 +1744,16 @@ function init(DATA, MODEL){
     document.addEventListener("keydown", e => { if (e.key==="Escape") stopTakeoff(); });
     // 渲染迴圈可同時用於檢視器與示範；不另開第二個 animation loop。
     airplane.userData.updateTakeoff=updateTakeoff;
+    airplane.userData.seatOnRunway=()=>{
+      const {flightT,climb,wingFocus}=takeoff;
+      const angle=airplane.rotation.z;
+      support.pose(angle,flightT,articulation.gear?.now || 0);
+      // Through nose-up and suspension release, even the lowest moving
+      // tyre must clear the runway. Freeze the baseline before retraction.
+      if (flightT<=6.8 || takeoff.restY==null) takeoff.restY=support.clearance(angle);
+      airplane.position.y=takeoff.restY+8*climb;
+      target.set(airplane.position.x+wingCenterX*wingFocus,airplane.position.y+1.15-.4*wingFocus,wingFocusZ*wingFocus);
+    };
   }
 
   /* ── 深連結：載入時自動選取部位、還原相機 ── */
@@ -1748,6 +1863,7 @@ function init(DATA, MODEL){
       poseChanged = true;
     }
     if (poseChanged) applyDeploy();
+    if (takeoff) airplane.userData.seatOnRunway();
     if (walk) stepWalk(now);
     applyCamera();
     frameCutaway(blend);

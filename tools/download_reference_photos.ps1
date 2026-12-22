@@ -779,6 +779,26 @@ $windowPhotos += @(
   @{ Dest="a35k/gear.jpg"; Title="Qatar_Airways_Airbus_A350-1000.jpg"; Crop=@(0.43,0.504,0.143) }
   @{ Dest="a35k/vstab.jpg"; Title="Qatar_Airways_Airbus_A350-1000.jpg"; Crop=@(0.74,0.25,0.26) }
   @{ Dest="a35k/hstab.jpg"; Title="Airbus_A350-1000_in_flight._(42693188735).jpg"; Crop=@(0.01,0.443,0.241) }
+  @{ Dest="a339/overview.jpg"; Title="Delta_A330-900_N406DX_on_final_approach_at_Boston_Oct_2024_2.jpg"; Crop=@(0.005,0.005,0.99) }
+  @{ Dest="a339/fuselage.jpg"; Title="Virgin_Atlantic_Airbus_A330-900_G-VEII_IAD_VA1.jpg"; Crop=@(0.022,0.207,0.431) }
+  @{ Dest="a339/engine.jpg"; Title="Rolls-Royce_Trent_7000_on_RP-C3906_MNL_2023-08-05.jpg"; Crop=@(0.15,0.241,0.71) }
+  @{ Dest="a339/wing.jpg"; Title="Delta_A330-900_N406DX_on_final_approach_at_Boston_Oct_2024_1.jpg"; Crop=@(0.38,0.111,0.581) }
+  @{ Dest="a339/wingtip.jpg"; Title="Delta_A330-900_N406DX_on_final_approach_at_Boston_Oct_2024_2.jpg"; Crop=@(0.637,0.083,0.259) }
+  @{ Dest="a339/gear.jpg"; Title="Virgin_Atlantic_Airbus_A330-900_G-VEII_IAD_VA1.jpg"; Crop=@(0.392,0.536,0.218) }
+  @{ Dest="a339/vstab.jpg"; Title="Virgin_Atlantic_Airbus_A330-900neo_G-VLDY_on_final_approach_to_Boston_Feb_2025.jpg"; Crop=@(0.699,0.247,0.295) }
+  @{ Dest="a339/hstab.jpg"; Title="Delta_A330-900_N406DX_on_final_approach_at_Boston_Oct_2024_2.jpg"; Crop=@(0.747,0.448,0.242) }
+  @{ Dest="a339/window-front.jpg"; Title="RP-C3906_cockpit_MNL_2023-08-05.jpg"; Crop=@(0.015,0.13,0.95) }
+  @{ Dest="a339/window-side.jpg"; Title="Virgin_Atlantic_Airbus_A330-900neo_G-VLDY_on_final_approach_to_Boston_Feb_2025.jpg"; Crop=@(0.002,0.357,0.135) }
+  @{ Dest="a338/overview.jpg"; Title="5X-NIL_Airbus_A330-841Neo_Uganda_Airlines_LGW_24.10.25_(54876645146).jpg"; Crop=@(0,0.063,1) }
+  @{ Dest="a338/fuselage.jpg"; Title="9K-APF_Airbus_A330-841_Kuwait_Airways_Frankfurt_22.6.22.jpg"; Crop=@(0.018,0.355,0.46) }
+  @{ Dest="a338/engine.jpg"; Title="9K-API_JFK_Landing_31R_KU_A330_841_Al_Shuwai_Small_Beacon_(52785354119).png"; Crop=@(0.221,0.349,0.21) }
+  @{ Dest="a338/wing.jpg"; Title="9K-API_JFK_Landing_31R_KU_A330_841_Al_Shuwai_Small_Beacon_(52785354119).png"; Crop=@(0.36,0.146,0.51) }
+  @{ Dest="a338/wingtip.jpg"; Title="9K-API_JFK_Landing_31R_KU_A330_841_Al_Shuwai_Small_Beacon_(52785354119).png"; Crop=@(0.629,0.123,0.264) }
+  @{ Dest="a338/gear.jpg"; Title="5X-NIL_Airbus_A330-841Neo_Uganda_Airlines_LGW_24.10.25_(54876645146).jpg"; Crop=@(0.37,0.554,0.211) }
+  @{ Dest="a338/vstab.jpg"; Title="5X-NIL_Airbus_A330-841Neo_Uganda_Airlines_LGW_24.10.25_(54876645146).jpg"; Crop=@(0.677,0.231,0.316) }
+  @{ Dest="a338/hstab.jpg"; Title="9K-API_JFK_Landing_31R_KU_A330_841_Al_Shuwai_Small_Beacon_(52785354119).png"; Crop=@(0.727,0.4,0.266) }
+  @{ Dest="a338/window-front.jpg"; Title="RP-C3906_cockpit_MNL_2023-08-05.jpg"; Crop=@(0.105,0.228,0.788) }
+  @{ Dest="a338/window-side.jpg"; Title="5X-NIL_Airbus_A330-841Neo_Uganda_Airlines_LGW_24.10.25_(54876645146).jpg"; Crop=@(0.008,0.407,0.139) }
 )
 
 $windowByTitle = Get-CommonsImageInfo ($windowPhotos | ForEach-Object Title) 0

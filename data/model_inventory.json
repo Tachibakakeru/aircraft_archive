@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-22",
   "fleetCount": 210,
-  "modelCount": 65,
-  "missingCount": 145,
+  "modelCount": 67,
+  "missingCount": 143,
   "missing": [
     {
       "id": "c909",
@@ -18,16 +18,6 @@
       "id": "c939",
       "name": "COMAC C939",
       "manufacturer": "COMAC"
-    },
-    {
-      "id": "a338",
-      "name": "Airbus A330-800",
-      "manufacturer": "Airbus"
-    },
-    {
-      "id": "a339",
-      "name": "Airbus A330-900",
-      "manufacturer": "Airbus"
     },
     {
       "id": "belugaxl",

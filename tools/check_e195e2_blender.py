@@ -1,4 +1,4 @@
-"""Blender clearance scan of E-Jets, 737 MAX, C919 and A350-1000 wheel bays, high-lift devices and fan ducts."""
+"""Blender clearance scan of E-Jets, 737 MAX, C919, A330neo and A350-1000 wheel bays, high-lift devices and fan ducts."""
 import bpy
 import math
 from mathutils import Vector
@@ -7,7 +7,9 @@ from mathutils.bvhtree import BVHTree
 scene=bpy.context.scene
 max_series="krueger_L_0" in scene.objects
 e175="e175" in bpy.data.filepath
-wide='a35k' in bpy.data.filepath
+neo=any(m in bpy.data.filepath for m in ('a338','a339'))
+short='a338' in bpy.data.filepath
+wide=neo or 'a35k' in bpy.data.filepath
 comac='c919' in bpy.data.filepath
 twins=wide or comac
 meshes=[o for o in scene.objects if o.type=='MESH']
@@ -66,16 +68,16 @@ if max_series:
     pairs += [(a,b) for a in named('Swept fan') for b in named('LEAP-1B inlet')]
     pairs += [(a,b) for a in flaps if '_aft' in a.name for b in flaps if '_aft' not in b.name]
 if twins:
-    assert len(named('spoiler_'))==(14 if wide else 10)
-    assert len(named('slat_'))==(12 if wide else 10)
-    assert len(named('Moving flap track'))==6 and len(named('Fixed flap track'))==6
-    assert len(named(('L tyre','R tyre','nose tyre')))==(14 if wide else 6)
+    assert len(named('spoiler_'))==(12 if neo else 14 if wide else 10)
+    assert len(named('slat_'))==(14 if neo else 12 if wide else 10)
+    assert len(named('Moving flap track'))==len(named('Fixed flap track'))==(8 if neo else 6)
+    assert len(named(('L tyre','R tyre','nose tyre')))==(10 if neo else 14 if wide else 6)
     assert len(named(('main_door_inner_','main_door_leg_','main_door_hinge_')))==6 and len(named('nose_door_'))==4
     pairs+=[(a,b) for a in named(('Brake cap','Hub recess','Truck beam')) for b in doors+hull]
     pairs+=[(a,b) for a in gear for b in named(('Keel','Rear spar','Fixed flap track'))]
     pairs+=[(a,b) for a in named('droop_') for b in named(('Wing torsion','slat_','Engine pylon','Root nose'))]
     pairs+=[(a,b) for a in named('aileron_') for b in named('aileron_') if a.name<b.name]
-    pairs+=[(a,b) for a in named(('Swept fan','Fan cowl ')) for b in named(('LEAP-1C inlet','Trent XWB-97 inlet'))]
+    pairs+=[(a,b) for a in named(('Swept fan','Fan cowl ')) for b in named(('LEAP-1C inlet','Trent XWB-97 inlet','Trent 7000 inlet'))]
     pairs+=[(a,b) for a in leaves for b in named(('Door skin','Wing body','Wing torsion')) if a.get('joint')!=b.get('joint')]
     # Wing-root roof must not cut through the upper rear spar. Trace the
     # fixed skin itself, excluding the visual liner inside the wheel bay.
@@ -84,14 +86,26 @@ if twins:
         sign=1 if tag=='L' else -1
         for y in ((3.62,4.5,5.45) if wide else (2.31,3.05,3.8)):
             for dx in (-.22,.16):
-                origin=Vector(((-.219 if wide else .7015)+dx,y*sign,12))
+                origin=Vector(((.56 if short else -.215 if neo else -.219 if wide else .7015)+dx,y*sign,12))
                 hits=[p.z for t in root_skin if (p:=t.ray_cast(origin,Vector((0,0,-1)))[0])]
-                assert hits and max(hits)>(4.9 if wide else 3.18),(tag,origin,hits)
-        centre=scene.objects['Axle '+tag]
+                assert hits and max(hits)>(4.75 if neo else 4.9 if wide else 3.18),(tag,origin,hits)
+        centre=scene.objects[('Truck beam ' if neo else 'Axle ')+tag]
         def midpoint(ob):
             return sum((v.co for v in ob.data.vertices),Vector())/len(ob.data.vertices)
-        assert abs(midpoint(scene.objects['Axle nose']).x-midpoint(centre).x-(32.484 if wide else 13.4685))<.001
-        assert abs(abs(midpoint(centre).y)-(5.367 if wide else 3.81))<.001
+        assert abs(midpoint(scene.objects['Axle nose']).x-midpoint(centre).x-(22.18 if short else 25.375 if neo else 32.484 if wide else 13.4685))<.001
+        assert abs(abs(midpoint(centre).y)-(5.342 if neo else 5.367 if wide else 3.81))<.001
+if neo:
+    assert len(named('Spinner spiral '))==2
+    assert all(o.parent.name.startswith('fan_') for o in named('Spinner spiral '))
+    assert max(abs(v.co.y) for o in named('Swept raked tip') for v in o.data.vertices)==32
+    for step in (0,.065,.145,1):
+        scene.frame_set(int(1+60*step),subframe=(60*step)%1)
+        for tag in 'LR':
+            truck=scene.objects['bogie_'+tag]
+            assert abs(math.degrees(truck.rotation_axis_angle[0])-(14 if step==.065 else 0))<.01
+            if step==.065:
+                assert scene.objects['wheel_'+tag+'_front'].matrix_world.translation.z > scene.objects['wheel_'+tag+'_aft'].matrix_world.translation.z
+    scene.frame_set(1)
 objects={o for pair in pairs for o in pair}
 fixed={o:tree(o) for o in objects if not o.get('joint')}
 fail={}

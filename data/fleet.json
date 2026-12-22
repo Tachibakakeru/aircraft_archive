@@ -1131,10 +1131,9 @@
         "en": "The shorter, longer-range A330neo with Trent 7000 engines and new wingtip devices.",
         "ja": "Trent 7000と新型翼端を備えるA330neoの短胴・長距離型です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_a338.png",
       "icao": "A338",
-      "iata": "338",
-      "has3d": false
+      "iata": "338"
     },
     {
       "id": "a339",
@@ -1153,10 +1152,9 @@
         "en": "The principal A330neo variant, adding a new wing and engines to the A330-300-sized airframe.",
         "ja": "A330-300級の機体に新主翼と新エンジンを導入したA330neoの主力型です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_a339.png",
       "icao": "A339",
-      "iata": "339",
-      "has3d": false
+      "iata": "339"
     },
     {
       "id": "a35k",

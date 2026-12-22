@@ -73,7 +73,7 @@ def check(path):
             assert abs(lid['ax'][0])>.99
             mask=motion(lid,0)
             leg=[mask@v for v in points(lid['e'][0])]
-            wheel=points(rig['wheel_'+tag]['e'][0])
+            wheel=points(rig['wheel_'+tag+('' if 'wheel_'+tag in rig else '_aft')]['e'][0])
             assert min(v.y for v in leg)>np.mean([v.y for v in wheel])
             rim=rig[('main_door_inner_' if 'main_door_inner_'+tag in rig else 'well_arc_')+tag]
             assert rim['motion'][0][1]==rim['motion'][-1][1]==0

@@ -297,7 +297,23 @@ def engine(side,*,cf34=False,installation=None):
     blades=[(.56,.22,-.11),(.41,.915,-.045),(.45,.9271,.13),(.61,.29,.16)]
     c.rotor_blades('Swept fan '+tag,pos,[(x*axial,r*radial,a*radial) for x,r,a in blades],
                    count,.018,d.M['steel'],k)
-    shell_ring('Spinner',[(.22,.009),(.32,.16),(.59,.272),(.69,.28)],'steel',k)
+    cone=[(.22,.009),(.32,.16),(.59,.272),(.69,.28)]
+    marked=inlet=='Trent 7000'
+    shell_ring('Spinner',cone,'dark' if marked else 'steel',k)
+    if marked:
+        # Paint follows the conical profile and shares the fan pivot.
+        stripe=[]
+        for i in range(121):
+            t=i/120
+            for r in (.012+.24*t,.044+.214*t):
+                for (x0,r0),(x1,r1) in zip(cone,cone[1:]):
+                    if r<=r1:
+                        depth=x0+(x1-x0)*(r-r0)/(r1-r0)
+                        break
+                a=1.6-7.75*t
+                stripe.append((x-depth*axial+.002,y+(r+.002)*radial*math.cos(a),
+                               z+(r+.002)*radial*math.sin(a)))
+        d.mesh('Spinner spiral '+tag,stripe,d.grid_faces(121,2,False,False),'white','engine',k)
     shell_ring('Core and exhaust',[(.69,.99),(.72,.04),(1.96,.91),(2.68,.89),(3.36,.74),(3.95,.43),(4.05,.04)],'dark')
     k='reverse_'+tag
     d.joint(k,pos,(1,0,0),0,'reverse','engine')

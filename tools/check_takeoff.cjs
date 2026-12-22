@@ -1,0 +1,73 @@
+// node tools/check_takeoff.cjs <path to Three.js r128 CommonJS bundle>
+// Run the real viewer geometry decoder, hinge and takeoff code without WebGL.
+const fs = require("node:fs");
+const assert = require("node:assert/strict");
+const THREE = require(process.argv[2] || 'three');
+const source = fs.readFileSync("js/viewer.js","utf8");
+function block(from,to){
+  const a=source.indexOf(from), b=source.indexOf(to,a);
+  assert(a>=0 && b>a, from);
+  return source.slice(a,b);
+}
+const build = new Function("THREE","MODEL_ID","MODEL","PARTS",[
+  block("function takeoffSupport","function fail("),
+  block("function b64ToArray","let liveryTex"),
+  "const scene=new THREE.Scene(),liveryTex=null; let takeoff={flaps:0};",
+  block("const airplane = new THREE.Group();","/* ── 時段場景"),
+  block("const smooth = n =>","function syncTakeoffText"),
+  "return {airplane, support, smooth, articulation, applyDeploy, pivotById};"
+].join("\n"));
+let count=0, wheels=0;
+const expectations={a338:14,a339:14,a359:-9,a35k:4,concorde:-8,dreamlifter:45};
+for (const {id} of JSON.parse(fs.readFileSync("data/fleet.json")).aircraft){
+  const path="models/"+id+".json";
+  if (!fs.existsSync(path) || ["ask21","heli"].includes(id)) continue;
+  const model=JSON.parse(fs.readFileSync(path));
+  const {airplane,support,smooth,articulation,applyDeploy,pivotById}=build(THREE,id,model,JSON.parse(fs.readFileSync("data/"+id+".json")).parts);
+  const axles=Object.values(pivotById).filter(p=>p.userData.channel==="wheels");
+  const main=axles.filter(a=>a.userData.base.x<2);
+  if (articulation.gear) { assert(main.length>0, id); wheels++; }
+  const positions=()=>main.map(w=>w.getWorldPosition(new THREE.Vector3()));
+  applyDeploy();
+  const initial=positions();
+  let minGap=0, maxGap=0;
+  for(let i=0;i<=180;i++){
+    const t=4+i/36, angle=.15*smooth((t-4.5)/2.3), stow=smooth((t-7)/1.7);
+    const ext=id==="b3xm" ? model.meta.unloadGear : 0;
+    if(articulation.gear) articulation.gear.now=ext*smooth((t-4.5)/2.3)+(1-ext)*stow;
+    if(articulation.wheels) articulation.wheels.now=i/180;
+    airplane.rotation.z=angle;
+    applyDeploy();
+    support.pose(angle,t,articulation.gear?.now||0);
+    if(t<=6.8) airplane.position.y=support.clearance(angle)+8*smooth((t-6)/5.5);
+    assert(Number.isFinite(airplane.position.y),id);
+    if(!main.length) continue;
+    if(i===99 && expectations[id]){
+      const joint=main[0].parent;
+      assert(Math.abs(joint.rotation.z*180/Math.PI-expectations[id])<.01,id);
+    }
+    if(t<=6.8){
+      let y=Infinity;
+      for(const wheel of main) wheel.traverse(mesh=>{
+        if(!mesh.isMesh) return;
+        mesh.updateWorldMatrix(true,false);
+        const v=mesh.geometry.attributes.position.array, e=mesh.matrixWorld.elements;
+        for(let j=0;j<v.length;j+=3) y=Math.min(y,e[1]*v[j]+e[5]*v[j+1]+e[9]*v[j+2]+e[13]);
+      });
+      minGap=Math.min(minGap,y+.039);
+      if(t<=6) maxGap=Math.max(maxGap,y+.039);
+      if(t<=6 && expectations[id] && id!=="dreamlifter"){
+        const p=positions().map(v=>v.y);
+        assert(Math.max(...p)-Math.min(...p)<.001,id+" uneven axles");
+      }
+    }
+  }
+  support.reset(); airplane.rotation.z=0; airplane.position.y=0;
+  for (const a of Object.values(articulation)) a.now=0;
+  applyDeploy();
+  positions().forEach((p,i)=>assert(p.distanceTo(initial[i])<1e-5,id+" reset"));
+  if(minGap<-.001||maxGap>.001||expectations[id]) console.log(id,minGap.toFixed(5),maxGap.toFixed(5));
+  assert(minGap>=-.001 && maxGap<=.001,id+" contact");
+  count++;
+}
+console.log(count,"takeoffs checked,",wheels,"with articulated wheels");

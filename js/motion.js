@@ -915,7 +915,7 @@
   function viewerNav(){
     const id = new URLSearchParams(location.search).get("model"), brand = $(".v-header .brand");
     if (!id || !brand) return;
-    fetch("data/fleet.json?v=287").then(r => r.json()).then(f => {
+    fetch("data/fleet.json?v=289").then(r => r.json()).then(f => {
       const list = f.aircraft.filter(a => a.has3d !== false).sort((a, b) => a.name.localeCompare(b.name));
       const i = list.findIndex(a => a.id === id);
       if (i < 0 || list.length < 2) return;

@@ -403,3 +403,20 @@ blender -b models/blender/c919.blend --python-exit-code 1 -P tools/check_e195e2_
 blender -b models/blender/c919.blend --python-exit-code 1 -P tools/export_blender_glb.py
 blender -b --factory-startup --python-exit-code 1 -P tools/check_spoiler_bays.py
 ```
+
+## A330-900 / A330-800 與全庫起飛示範（2026-12-22）
+
+原創外部展示模型。依 [Airbus A330 機場規劃文件](https://www.aircraft.airbus.com/sites/default/files/2025-12/AC_A330_20251201.pdf) 2-2-0、2-3-0、2-7-0、2-9-0、7-2-0 與 [Trent 7000 原廠剖面](https://www.rolls-royce.com/~/media/Files/R/Rolls-Royce/documents/civil-aerospace-downloads/High-Res-posters/High-Res-poster_Trent-7000.pdf) 及 data/a338.json、data/a339.json 所列實拍對照。機身標稱 63.66 / 58.82 m，翼展 64 m，輪距 10.684 m，軸距 25.375 / 22.180 m。不同圖表包含天線、不同停機姿態及基準點，模型採標稱值。短機身另調機翼前後段、翼根、尾翼、門位及起落架。每翼 7 片縫翼、6 片擾流板、兩段襟翼、四道滑軌罩。風扇 20 葉，錐上白色螺旋參考 [RP-C3906 實拍](https://commons.wikimedia.org/wiki/File:Rolls-Royce_Trent_7000_on_RP-C3906_MNL_2023-08-05.jpg)。
+
+在根目錄執行以下指令，短機型將 a339 換成 a338。
+
+```sh
+blender -b --factory-startup --python-exit-code 1 -P tools/build_c919_a35k_blender.py -- a339
+blender -b models/blender/a339.blend --python-exit-code 1 -P tools/check_e195e2_blender.py
+blender -b models/blender/a339.blend --python-exit-code 1 -P tools/export_blender_glb.py
+blender -b --factory-startup --python-exit-code 1 -P tools/check_spoiler_bays.py
+node tools/check_takeoff.cjs /path/to/three.min.js
+```
+
+- 兩機分別為 604 / 580 個網格，各 90 鉸鏈。機鼻、座艙外窗、機翼、引擎與門扇以截面和實拍近似。輪艙內部及作動桿簡化，未建完整座艙內裝。輪架後軸離地時較低，門序及角度為展示設定。主輪大門於全伸及全收均閉合，另有支柱護板。檢查中途 301 姿態，包含先前輪胎靠近門片交界處及襟翼與活動罩行程。
+- a319n、a320n、a321n、a321xlr、b37m、b38m、b39m、b3xm、c919、a35k 的原有 .blend / v2 重建後，執行 `blender -b --factory-startup --python-exit-code 1 -P tools/fit_spinner_marks.py -- a35k`（換成目標 ID，雙橫線後留空則處理這十型）。腳本沿各旋轉錐實際曲面重建標記並輸出三格式，A330neo 不需此步。舊機型的起飛輪架角由網站呈現，未改動其獨立 GLB 收納時間軸。詳見 [67 型核對表](../../docs/takeoff-gear-audit.md)。
