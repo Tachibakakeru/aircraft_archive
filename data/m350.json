@@ -6,6 +6,8 @@
     "ja": "現行機では数少ない加圧客室付き単発ピストン旅行機です。"
   },
   "sources": [
+    "https://www.piper.com/wp-content/uploads/2021/02/2021_M350-Spec-Book_Lo-Res.pdf#page=3",
+    "https://www.intaerotechamt.com/Piper/PA46%20POH.pdf#page=18",
     "https://www.piper.com/model/m350/"
   ],
   "specifications": {
@@ -21,8 +23,16 @@
     ],
     "尺寸": [
       [
+        "全長",
+        "8.8 m"
+      ],
+      [
         "翼展",
         "13.1 m"
+      ],
+      [
+        "全高",
+        "3.4 m"
       ]
     ],
     "性能": [
@@ -37,5 +47,327 @@
         "1 × Lycoming TIO-540-AE2A"
       ]
     ]
+  },
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ],
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "en": "Overall profile",
+      "summary": {
+        "zh": "少數仍提供加壓客艙的單發活塞旅行機之一。",
+        "en": "One of the few current single-engine piston touring aircraft with a pressurized cabin.",
+        "ja": "現行機では数少ない加圧客室付き単発ピストン旅行機です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/m350/overview.jpg?v=3862475954af",
+          "caption": {
+            "zh": "Piper M350 · 整體外型（實拍裁切）",
+            "en": "Piper M350 · Overall profile (crop)",
+            "ja": "Piper M350 · 全体外観（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_PA-46_M350_(VH-NCA)_at_Wagga_Wagga_Airport.jpg",
+          "author": "Bidgee",
+          "license": "CC BY-SA 3.0 au",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/au/deed.en"
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "從側面比較風擋、側窗和第一扇客艙窗的距離。",
+        "en": "Compare the gap from the cockpit side glass to the first cabin window.",
+        "ja": "操縦席の側窓から客室の最前列の窓までの間隔に注目してください。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/m350/cockpit.jpg?v=63ef5331d5df",
+          "caption": {
+            "zh": "Piper M350 · 駕駛艙外觀（實拍裁切）",
+            "en": "Piper M350 · Cockpit exterior (crop)",
+            "ja": "Piper M350 · 操縦室外観（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_M350_at_EBACE_2019,_Le_Grand-Saconnex_(EB190185).jpg",
+          "author": "Matti Blume",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "en": "Cockpit windows",
+      "summary": {
+        "zh": "前窗沿機鼻弧面轉向側窗，黑色窗框標出兩者的交界。",
+        "en": "Trace the centre post and the change of angle at the side window.",
+        "ja": "中央の支柱から側窓までガラスの角度が変わる様子を確認できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/m350/windshield.jpg?v=1eb6b27ec1be",
+          "caption": {
+            "zh": "Piper M350 · 駕駛艙外窗（實拍裁切）",
+            "en": "Piper M350 · Cockpit windows (crop)",
+            "ja": "Piper M350 · コックピット窓（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_M350_at_EBACE_2019,_Le_Grand-Saconnex_(EB190185).jpg",
+          "author": "Matti Blume",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "全長 8.8 m。此模型每側配置 3 扇客艙窗，駕駛側窗另計。",
+        "en": "Length 8.8 m. This model has 3 cabin windows per side, excluding cockpit glazing.",
+        "ja": "全長 8.8 m。模型の客室窓は操縦席を除き片側 3 枚です。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "左後登機門分成上下兩扇，下扇帶踏階。另可在左前方找到機鼻行李艙。",
+        "en": "The left rear entrance has an upper door and a lower step door. A separate baggage hatch sits in the left nose.",
+        "ja": "左後方の乗降口は上下に分かれ、下部にはステップがあります。左前方には独立した荷物扉があります。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/m350/fuselage.jpg?v=56db10136dfd",
+          "caption": {
+            "zh": "Piper M350 · 機身（實拍裁切）",
+            "en": "Piper M350 · Fuselage (crop)",
+            "ja": "Piper M350 · 胴体（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_M350_at_EBACE_2019,_Le_Grand-Saconnex_(EB190185).jpg",
+          "author": "Matti Blume",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎與螺旋槳",
+        "en": "Engine and propeller",
+        "ja": "エンジンとプロペラ"
+      },
+      "en": "Engine and propeller",
+      "summary": {
+        "zh": "1 × Lycoming TIO-540-AE2A · 機鼻單發，帶動 3 葉螺旋槳。",
+        "en": "1 × Lycoming TIO-540-AE2A · Single nose-mounted engine driving a 3-blade propeller.",
+        "ja": "1 × Lycoming TIO-540-AE2A · 機首のエンジンで 3 枚のプロペラを回します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/m350/engine.jpg?v=93569c7eadb3",
+          "caption": {
+            "zh": "Piper M350 · 引擎與螺旋槳（實拍裁切）",
+            "en": "Piper M350 · Engine and propeller (crop)",
+            "ja": "Piper M350 · エンジンとプロペラ（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_M350_at_EBACE_2019,_Le_Grand-Saconnex_(EB190185).jpg",
+          "author": "Matti Blume",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "長翼外段收窄，翼根接近機腹，注意低翼與機鼻的相對高度。",
+        "en": "The long tapered wing joins the lower fuselage. Compare the wing root with the nose.",
+        "ja": "長い先細り翼が胴体下部につながります。翼根と機首の高さを比べてください。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/m350/wingtip.jpg?v=f84de1efb953",
+          "caption": {
+            "zh": "Piper M350 · 翼尖（實拍裁切）",
+            "en": "Piper M350 · Wingtip (crop)",
+            "ja": "Piper M350 · 翼端（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_M350_at_EBACE_2019,_Le_Grand-Saconnex_(EB190185).jpg",
+          "author": "Matti Blume",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "翼展 13.1 m。內側襟翼改變翼型，外側副翼左右差動。",
+        "en": "Span 13.1 m. Inboard flaps change camber while the outer ailerons move differentially.",
+        "ja": "翼幅 13.1 m。内側にフラップ、外側に左右逆に動く補助翼があります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/m350/wing.jpg?v=97779ee850d5",
+          "caption": {
+            "zh": "Piper M350 · 主翼（實拍裁切）",
+            "en": "Piper M350 · Wing (crop)",
+            "ja": "Piper M350 · 主翼（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_M350_at_EBACE_2019,_Le_Grand-Saconnex_(EB190185).jpg",
+          "author": "Matti Blume",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "Vertical stabilizer",
+      "summary": {
+        "zh": "全高 3.4 m。垂直尾翼後緣為方向舵，控制偏航。",
+        "en": "Overall height 3.4 m. The rudder at the rear of the fin controls yaw.",
+        "ja": "全高 3.4 m。垂直尾翼の後縁にある方向舵でヨーを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/m350/vstab.jpg?v=e764135dd944",
+          "caption": {
+            "zh": "Piper M350 · 垂直尾翼（實拍裁切）",
+            "en": "Piper M350 · Vertical stabilizer (crop)",
+            "ja": "Piper M350 · 垂直尾翼（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_M350_at_EBACE_2019,_Le_Grand-Saconnex_(EB190185).jpg",
+          "author": "Matti Blume",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "Horizontal stabilizer",
+      "summary": {
+        "zh": "常規平尾的後緣設升降舵，另有配平片。",
+        "en": "The conventional tailplane has elevators and a trim tab.",
+        "ja": "水平尾翼の後縁に昇降舵とトリムタブがあります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/m350/hstab.jpg?v=8b4315be0ec2",
+          "caption": {
+            "zh": "Piper M350 · 水平尾翼（實拍裁切）",
+            "en": "Piper M350 · Horizontal stabilizer (crop)",
+            "ja": "Piper M350 · 水平尾翼（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_PA-46_M350_(VH-NCA)_at_Wagga_Wagga_Airport.jpg",
+          "author": "Bidgee",
+          "license": "CC BY-SA 3.0 au",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/au/deed.en"
+        }
+      ]
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "可收放前三點式，主輪朝機身中心線收起。",
+        "en": "Retractable tricycle gear with inward-folding main legs.",
+        "ja": "引込式の三車輪で主脚は胴体側に収納されます。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "前輪向後收起。",
+        "en": "The nosewheel retracts aft.",
+        "ja": "前脚は後方に格納されます。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/m350/gear.jpg?v=ef2f0923ef58",
+          "caption": {
+            "zh": "Piper M350 · 起落架（實拍裁切）",
+            "en": "Piper M350 · Landing gear (crop)",
+            "ja": "Piper M350 · 着陸装置（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_M350_at_EBACE_2019,_Le_Grand-Saconnex_(EB190185).jpg",
+          "author": "Matti Blume",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    }
   }
 }

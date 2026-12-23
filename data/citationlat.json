@@ -6,7 +6,8 @@
     "ja": "幅広いフラットフロア客室を特徴とする中型Citationです。"
   },
   "sources": [
-    "https://cessna.txtav.com/en/citation/latitude"
+    "https://cessna.txtav.com/en/citation/latitude",
+    "https://tadistributors.com/wp-content/uploads/2016/03/SD-Latitude-Unit-0031-to-TBD-2015-Oct.pdf#page=8"
   ],
   "specifications": {
     "機組員與載客": [
@@ -21,8 +22,16 @@
     ],
     "尺寸": [
       [
+        "全長",
+        "18.97 m"
+      ],
+      [
         "翼展",
-        "22.1 m"
+        "22.05 m"
+      ],
+      [
+        "全高",
+        "6.35 m"
       ]
     ],
     "性能": [
@@ -37,5 +46,328 @@
         "2 × Pratt & Whitney Canada PW306D1"
       ]
     ]
+  },
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ],
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "en": "Overall profile",
+      "summary": {
+        "zh": "以平地板寬客艙為特色的中型 Citation。",
+        "en": "A midsize Citation distinguished by its wide, flat-floor cabin.",
+        "ja": "幅広いフラットフロア客室を特徴とする中型Citationです。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationlat/overview.jpg?v=8e03508cbd07",
+          "caption": {
+            "zh": "Citation Latitude · 整體外型（實拍裁切）",
+            "en": "Citation Latitude · Overall profile (crop)",
+            "ja": "Citation Latitude · 全体外観（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_680A_-_Citation_Latitude_(c-n_443,_CS-LUD)_2026-10-19_Andre_Gerwing_Collection_ID_031792.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "從側面比較風擋、側窗和第一扇客艙窗的距離。",
+        "en": "Compare the gap from the cockpit side glass to the first cabin window.",
+        "ja": "操縦席の側窓から客室の最前列の窓までの間隔に注目してください。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationlat/cockpit.jpg?v=bc4fa31a68b1",
+          "caption": {
+            "zh": "Citation Latitude · 駕駛艙外觀（實拍裁切）",
+            "en": "Citation Latitude · Cockpit exterior (crop)",
+            "ja": "Citation Latitude · 操縦室外観（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_680A_-_Citation_Latitude_(c-n_443,_CS-LUD)_2026-10-19_Andre_Gerwing_Collection_ID_031792.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "en": "Cockpit windows",
+      "summary": {
+        "zh": "前窗沿機鼻弧面轉向側窗，黑色窗框標出兩者的交界。",
+        "en": "Trace the centre post and the change of angle at the side window.",
+        "ja": "中央の支柱から側窓までガラスの角度が変わる様子を確認できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationlat/windshield.jpg?v=20b4565924bf",
+          "caption": {
+            "zh": "Citation Latitude · 駕駛艙外窗（實拍裁切）",
+            "en": "Citation Latitude · Cockpit windows (crop)",
+            "ja": "Citation Latitude · コックピット窓（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_680A_-_Citation_Latitude_(c-n_443,_CS-LUD)_2026-10-19_Andre_Gerwing_Collection_ID_031792.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "全長 18.97 m。此模型每側配置 5 扇客艙窗，駕駛側窗另計。",
+        "en": "Length 18.97 m. This model has 5 cabin windows per side, excluding cockpit glazing.",
+        "ja": "全長 18.97 m。模型の客室窓は操縦席を除き片側 5 枚です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationlat/fuselage.jpg?v=0d75cfd1b1c0",
+          "caption": {
+            "zh": "Citation Latitude · 機身（實拍裁切）",
+            "en": "Citation Latitude · Fuselage (crop)",
+            "ja": "Citation Latitude · 胴体（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_680A_-_Citation_Latitude_(c-n_443,_CS-LUD)_2026-10-19_Andre_Gerwing_Collection_ID_031792.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎",
+        "en": "Engines",
+        "ja": "エンジン"
+      },
+      "en": "Engines",
+      "summary": {
+        "zh": "2 × Pratt & Whitney Canada PW306D1 · 尾段兩側各一具，外側整流罩可開啟。",
+        "en": "2 × Pratt & Whitney Canada PW306D1 · Aft-mounted pair with opening outboard fan cowls.",
+        "ja": "2 × Pratt & Whitney Canada PW306D1 · 後部の左右に各1基を配置し外側のカウルを開閉できます。"
+      },
+      "specs": [
+        [
+          "推力",
+          "2 × 26.28 kN"
+        ]
+      ],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationlat/engine.jpg?v=df650d485001",
+          "caption": {
+            "zh": "Citation Latitude · 引擎（實拍裁切）",
+            "en": "Citation Latitude · Engines (crop)",
+            "ja": "Citation Latitude · エンジン（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_680A_-_Citation_Latitude_(c-n_186,_CS-LTL)_2025-09-18_Andre_Gerwing_Collection_ID_025869.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "從翼根向外逐漸收窄，在末端緩緩向上彎。",
+        "en": "The tapered panel curls up gradually at the tip.",
+        "ja": "先細りの主翼が外端で緩やかに上に曲がります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationlat/wingtip.jpg?v=83de16ce4943",
+          "caption": {
+            "zh": "Citation Latitude · 翼尖（實拍裁切）",
+            "en": "Citation Latitude · Wingtip (crop)",
+            "ja": "Citation Latitude · 翼端（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_680A_-_Citation_Latitude_(c-n_186,_CS-LTL)_2025-09-18_Andre_Gerwing_Collection_ID_025869.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "翼展 22.05 m。內側襟翼改變翼型，外側副翼左右差動。",
+        "en": "Span 22.05 m. Inboard flaps change camber while the outer ailerons move differentially.",
+        "ja": "翼幅 22.05 m。内側にフラップ、外側に左右逆に動く補助翼があります。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "每側有五片擾流板，後緣另有分成三段的襟翼。可分別操作，從後上方觀察。",
+        "en": "Each wing has five spoiler panels and three flap sections. Try them separately from above and behind.",
+        "ja": "片翼にスポイラー5枚とフラップ3区画があります。斜め後方から別々に動かせます。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationlat/wing.jpg?v=ab37e95ce558",
+          "caption": {
+            "zh": "Citation Latitude · 主翼（實拍裁切）",
+            "en": "Citation Latitude · Wing (crop)",
+            "ja": "Citation Latitude · 主翼（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_680A_-_Citation_Latitude_(c-n_186,_CS-LTL)_2025-09-18_Andre_Gerwing_Collection_ID_025869.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "Vertical stabilizer",
+      "summary": {
+        "zh": "全高 6.35 m。垂直尾翼後緣為方向舵，控制偏航。",
+        "en": "Overall height 6.35 m. The rudder at the rear of the fin controls yaw.",
+        "ja": "全高 6.35 m。垂直尾翼の後縁にある方向舵でヨーを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationlat/vstab.jpg?v=28af469f5c59",
+          "caption": {
+            "zh": "Citation Latitude · 垂直尾翼（實拍裁切）",
+            "en": "Citation Latitude · Vertical stabilizer (crop)",
+            "ja": "Citation Latitude · 垂直尾翼（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_680A_-_Citation_Latitude_(c-n_443,_CS-LUD)_2026-10-19_Andre_Gerwing_Collection_ID_031792.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "Horizontal stabilizer",
+      "summary": {
+        "zh": "平尾位於垂尾上端，升降舵沿平尾後緣偏轉。",
+        "en": "A high T-tail carries the elevators along its trailing edge.",
+        "ja": "T 字尾翼の水平尾翼後縁に昇降舵を備えます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationlat/hstab.jpg?v=436b93d45af4",
+          "caption": {
+            "zh": "Citation Latitude · 水平尾翼（實拍裁切）",
+            "en": "Citation Latitude · Horizontal stabilizer (crop)",
+            "ja": "Citation Latitude · 水平尾翼（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_680A_-_Citation_Latitude_(c-n_186,_CS-LTL)_2025-09-18_Andre_Gerwing_Collection_ID_025869.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "前輪向前收，主輪往翼根收。",
+        "en": "The nose gear folds forward and the main gear folds inward.",
+        "ja": "前脚は前方、主脚は内側に格納されます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationlat/gear.jpg?v=c2af5e97c1f0",
+          "caption": {
+            "zh": "Citation Latitude · 起落架（實拍裁切）",
+            "en": "Citation Latitude · Landing gear (crop)",
+            "ja": "Citation Latitude · 着陸装置（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_680A_-_Citation_Latitude_(c-n_443,_CS-LUD)_2026-10-19_Andre_Gerwing_Collection_ID_031792.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    }
   }
 }

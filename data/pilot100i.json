@@ -6,7 +6,8 @@
     "ja": "飛行学校のコストと耐久性を重視した3座初等練習機です。"
   },
   "sources": [
-    "https://www.piper.com/model/pilot-100i/"
+    "https://www.piper.com/model/pilot-100i/",
+    "https://www.tampabayaviation.com/wp-content/uploads/2023/11/Pilot-100i-e-POH.pdf#page=14"
   ],
   "specifications": {
     "機組員與載客": [
@@ -21,8 +22,16 @@
     ],
     "尺寸": [
       [
+        "全長",
+        "7.315 m"
+      ],
+      [
         "翼展",
-        "10.7 m"
+        "10.82 m"
+      ],
+      [
+        "全高",
+        "2.223 m"
       ]
     ],
     "性能": [
@@ -37,5 +46,323 @@
         "1 × Lycoming IO-360-B4A"
       ]
     ]
+  },
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ],
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "en": "Overall profile",
+      "summary": {
+        "zh": "為飛行學校成本與耐用性設計的三座入門訓練機。",
+        "en": "A three-seat primary trainer designed around flight-school cost and durability.",
+        "ja": "飛行学校のコストと耐久性を重視した3座初等練習機です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/pilot100i/overview.jpg?v=ba18bcb5a554",
+          "caption": {
+            "zh": "Piper Pilot 100i · 整體外型（實拍裁切）",
+            "en": "Piper Pilot 100i · Overall profile (crop)",
+            "ja": "Piper Pilot 100i · 全体外観（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_PA-28-181_Pilot_100i_(N8581A,_cn_28020159)_(4-9-2024).png",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "從側面比較風擋、側窗和第一扇客艙窗的距離。",
+        "en": "Compare the gap from the cockpit side glass to the first cabin window.",
+        "ja": "操縦席の側窓から客室の最前列の窓までの間隔に注目してください。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/pilot100i/cockpit.jpg?v=a6a7180ba506",
+          "caption": {
+            "zh": "Piper Pilot 100i · 駕駛艙外觀（實拍裁切）",
+            "en": "Piper Pilot 100i · Cockpit exterior (crop)",
+            "ja": "Piper Pilot 100i · 操縦室外観（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_PA-28-181_Pilot_100i_(N8581A,_cn_28020159)_(4-9-2024).png",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "en": "Cockpit windows",
+      "summary": {
+        "zh": "前窗沿機鼻弧面轉向側窗，黑色窗框標出兩者的交界。",
+        "en": "Trace the centre post and the change of angle at the side window.",
+        "ja": "中央の支柱から側窓までガラスの角度が変わる様子を確認できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/pilot100i/windshield.jpg?v=2f53b5f256ce",
+          "caption": {
+            "zh": "Piper Pilot 100i · 駕駛艙外窗（實拍裁切）",
+            "en": "Piper Pilot 100i · Cockpit windows (crop)",
+            "ja": "Piper Pilot 100i · コックピット窓（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_PA-28-181_Pilot_100i_(N8581A,_cn_28020159)_(4-9-2024).png",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "全長 7.315 m。此模型每側配置 1 扇客艙窗，駕駛側窗另計。",
+        "en": "Length 7.315 m. This model has 1 cabin windows per side, excluding cockpit glazing.",
+        "ja": "全長 7.315 m。模型の客室窓は操縦席を除き片側 1 枚です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/pilot100i/fuselage.jpg?v=49becfdcb185",
+          "caption": {
+            "zh": "Piper Pilot 100i · 機身（實拍裁切）",
+            "en": "Piper Pilot 100i · Fuselage (crop)",
+            "ja": "Piper Pilot 100i · 胴体（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_PA-28-181_Pilot_100i_(N8581A,_cn_28020159)_(4-9-2024).png",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎與螺旋槳",
+        "en": "Engine and propeller",
+        "ja": "エンジンとプロペラ"
+      },
+      "en": "Engine and propeller",
+      "summary": {
+        "zh": "1 × Lycoming IO-360-B4A · 機鼻單發，帶動 2 葉螺旋槳。",
+        "en": "1 × Lycoming IO-360-B4A · Single nose-mounted engine driving a 2-blade propeller.",
+        "ja": "1 × Lycoming IO-360-B4A · 機首のエンジンで 2 枚のプロペラを回します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/pilot100i/engine.jpg?v=1050c1fc2edf",
+          "caption": {
+            "zh": "Piper Pilot 100i · 引擎與螺旋槳（實拍裁切）",
+            "en": "Piper Pilot 100i · Engine and propeller (crop)",
+            "ja": "Piper Pilot 100i · エンジンとプロペラ（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_PA-28-181_Pilot_100i_(N8581A,_cn_28020159)_(4-9-2024).png",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "低翼教練機，翼端與副翼外側緊鄰。",
+        "en": "The tip of this low-wing trainer sits just outboard of the aileron.",
+        "ja": "低翼練習機で、補助翼のすぐ外側が翼端です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/pilot100i/wingtip.jpg?v=79ae97fd3529",
+          "caption": {
+            "zh": "Piper Pilot 100i · 翼尖（實拍裁切）",
+            "en": "Piper Pilot 100i · Wingtip (crop)",
+            "ja": "Piper Pilot 100i · 翼端（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_PA-28-181_Pilot_100i_(N8581A,_cn_28020159)_(4-9-2024).png",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "翼展 10.82 m。內側襟翼改變翼型，外側副翼左右差動。",
+        "en": "Span 10.82 m. Inboard flaps change camber while the outer ailerons move differentially.",
+        "ja": "翼幅 10.82 m。内側にフラップ、外側に左右逆に動く補助翼があります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/pilot100i/wing.jpg?v=d8eefe1a501c",
+          "caption": {
+            "zh": "Piper Pilot 100i · 主翼（實拍裁切）",
+            "en": "Piper Pilot 100i · Wing (crop)",
+            "ja": "Piper Pilot 100i · 主翼（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_PA-28-181_Pilot_100i_(N8581A,_cn_28020159)_(4-9-2024).png",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "Vertical stabilizer",
+      "summary": {
+        "zh": "全高 2.223 m。垂直尾翼後緣為方向舵，控制偏航。",
+        "en": "Overall height 2.223 m. The rudder at the rear of the fin controls yaw.",
+        "ja": "全高 2.223 m。垂直尾翼の後縁にある方向舵でヨーを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/pilot100i/vstab.jpg?v=9826a883e5bb",
+          "caption": {
+            "zh": "Piper Pilot 100i · 垂直尾翼（實拍裁切）",
+            "en": "Piper Pilot 100i · Vertical stabilizer (crop)",
+            "ja": "Piper Pilot 100i · 垂直尾翼（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_PA-28-181_Pilot_100i_(N8581A,_cn_28020159)_(4-9-2024).png",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "Horizontal stabilizer",
+      "summary": {
+        "zh": "全動平尾與後緣反伺服片分開示範。",
+        "en": "The stabilator and trailing-edge anti-servo tab are shown separately.",
+        "ja": "全遊動式の水平尾翼と後縁のアンチサーボタブを別々に動かせます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/pilot100i/hstab.jpg?v=ee536283720d",
+          "caption": {
+            "zh": "Piper Pilot 100i · 水平尾翼（實拍裁切）",
+            "en": "Piper Pilot 100i · Horizontal stabilizer (crop)",
+            "ja": "Piper Pilot 100i · 水平尾翼（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_PA-28-181_Pilot_100i_(N8581A,_cn_28020159)_(4-9-2024).png",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "固定前三點式，前輪可轉向。",
+        "en": "Fixed tricycle gear with a steerable nosewheel.",
+        "ja": "前輪操向式の固定三車輪です。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "教練機採固定式起落架。起飛時機輪會轉動，離地後輪架仍留在外面。",
+        "en": "The trainer has fixed gear. The wheels spin during the takeoff roll and the legs remain extended in flight.",
+        "ja": "固定脚の練習機です。滑走中は車輪が回り、離陸後も脚は外に残ります。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/pilot100i/gear.jpg?v=b504229ced0a",
+          "caption": {
+            "zh": "Piper Pilot 100i · 起落架（實拍裁切）",
+            "en": "Piper Pilot 100i · Landing gear (crop)",
+            "ja": "Piper Pilot 100i · 着陸装置（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_PA-28-181_Pilot_100i_(N8581A,_cn_28020159)_(4-9-2024).png",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    }
   }
 }

@@ -6,6 +6,8 @@
     "ja": "運用効率と加圧快適性を重視するM-Class単発ターボプロップです。"
   },
   "sources": [
+    "https://www.piper.com/wp-content/uploads/2026/01/2026_M500_Brochure.pdf#page=5",
+    "https://www.piper.com/wp-content/uploads/2021/02/2021_M500-Spec-Book_Lo-Res.pdf#page=3",
     "https://www.piper.com/model/m500/"
   ],
   "specifications": {
@@ -21,8 +23,16 @@
     ],
     "尺寸": [
       [
+        "全長",
+        "9 m"
+      ],
+      [
         "翼展",
         "13.1 m"
+      ],
+      [
+        "全高",
+        "3.4 m"
       ]
     ],
     "性能": [
@@ -37,5 +47,323 @@
         "1 × Pratt & Whitney Canada PT6A-42A"
       ]
     ]
+  },
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ],
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "en": "Overall profile",
+      "summary": {
+        "zh": "以操作效率與加壓舒適性為主的單發渦槳 M-Class。",
+        "en": "A pressurized M-Class single turboprop focused on operating efficiency.",
+        "ja": "運用効率と加圧快適性を重視するM-Class単発ターボプロップです。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/m500/overview.jpg?v=944a04a65734",
+          "caption": {
+            "zh": "Piper M500 · 整體外型（實拍裁切）",
+            "en": "Piper M500 · Overall profile (crop)",
+            "ja": "Piper M500 · 全体外観（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_Meridian_M500_LV-KIR_en_el_Aeropuerto_Internacional_de_Posadas_(01).jpg",
+          "author": "Horacio Cambeiro",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "從側面比較風擋、側窗和第一扇客艙窗的距離。",
+        "en": "Compare the gap from the cockpit side glass to the first cabin window.",
+        "ja": "操縦席の側窓から客室の最前列の窓までの間隔に注目してください。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/m500/cockpit.jpg?v=8061bdb15c20",
+          "caption": {
+            "zh": "Piper M500 · 駕駛艙外觀（實拍裁切）",
+            "en": "Piper M500 · Cockpit exterior (crop)",
+            "ja": "Piper M500 · 操縦室外観（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_Meridian_M500_LV-KIR_en_el_Aeropuerto_Internacional_de_Posadas_(01).jpg",
+          "author": "Horacio Cambeiro",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+        }
+      ]
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "en": "Cockpit windows",
+      "summary": {
+        "zh": "前窗沿機鼻弧面轉向側窗，黑色窗框標出兩者的交界。",
+        "en": "Trace the centre post and the change of angle at the side window.",
+        "ja": "中央の支柱から側窓までガラスの角度が変わる様子を確認できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/m500/windshield.jpg?v=422b036a551d",
+          "caption": {
+            "zh": "Piper M500 · 駕駛艙外窗（實拍裁切）",
+            "en": "Piper M500 · Cockpit windows (crop)",
+            "ja": "Piper M500 · コックピット窓（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_Meridian_M500_LV-KIR_en_el_Aeropuerto_Internacional_de_Posadas_(01).jpg",
+          "author": "Horacio Cambeiro",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "全長 9 m。此模型每側配置 3 扇客艙窗，駕駛側窗另計。",
+        "en": "Length 9 m. This model has 3 cabin windows per side, excluding cockpit glazing.",
+        "ja": "全長 9 m。模型の客室窓は操縦席を除き片側 3 枚です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/m500/fuselage.jpg?v=93a21654d3ca",
+          "caption": {
+            "zh": "Piper M500 · 機身（實拍裁切）",
+            "en": "Piper M500 · Fuselage (crop)",
+            "ja": "Piper M500 · 胴体（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_Meridian_M500_LV-KIR_en_el_Aeropuerto_Internacional_de_Posadas_(01).jpg",
+          "author": "Horacio Cambeiro",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎與螺旋槳",
+        "en": "Engine and propeller",
+        "ja": "エンジンとプロペラ"
+      },
+      "en": "Engine and propeller",
+      "summary": {
+        "zh": "1 × Pratt & Whitney Canada PT6A-42A · 機鼻單發，帶動 4 葉螺旋槳。",
+        "en": "1 × Pratt & Whitney Canada PT6A-42A · Single nose-mounted engine driving a 4-blade propeller.",
+        "ja": "1 × Pratt & Whitney Canada PT6A-42A · 機首のエンジンで 4 枚のプロペラを回します。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "與 M350 比較，M500 的渦槳引擎有側排氣管、四葉槳與反槳距功能。後方行李區由艙內進入。",
+        "en": "Compare the M500’s side exhausts, four blades and reverse pitch with the M350. Baggage is accessed inside the cabin.",
+        "ja": "M350 と比較すると、M500 は側面排気管と逆ピッチ対応の4枚羽根が特徴です。手荷物室には客室からアクセスします。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/m500/engine.jpg?v=898c27f9a1d3",
+          "caption": {
+            "zh": "Piper M500 · 引擎與螺旋槳（實拍裁切）",
+            "en": "Piper M500 · Engine and propeller (crop)",
+            "ja": "Piper M500 · エンジンとプロペラ（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_Meridian_M500_LV-KIR_en_el_Aeropuerto_Internacional_de_Posadas_(02).jpg",
+          "author": "Horacio Cambeiro",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+        }
+      ]
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "由靠近機身的厚翼根向外延伸，末端圓滑收束。",
+        "en": "Look for a deep root and a rounded tip on the long wing.",
+        "ja": "厚い翼根から長く伸びた主翼の先端は丸みを帯びます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/m500/wingtip.jpg?v=75e949485326",
+          "caption": {
+            "zh": "Piper M500 · 翼尖（實拍裁切）",
+            "en": "Piper M500 · Wingtip (crop)",
+            "ja": "Piper M500 · 翼端（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_Meridian_M500_LV-KIR_en_el_Aeropuerto_Internacional_de_Posadas_(02).jpg",
+          "author": "Horacio Cambeiro",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "翼展 13.1 m。內側襟翼改變翼型，外側副翼左右差動。",
+        "en": "Span 13.1 m. Inboard flaps change camber while the outer ailerons move differentially.",
+        "ja": "翼幅 13.1 m。内側にフラップ、外側に左右逆に動く補助翼があります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/m500/wing.jpg?v=414d9c2ab29f",
+          "caption": {
+            "zh": "Piper M500 · 主翼（實拍裁切）",
+            "en": "Piper M500 · Wing (crop)",
+            "ja": "Piper M500 · 主翼（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_Meridian_M500_LV-KIR_en_el_Aeropuerto_Internacional_de_Posadas_(02).jpg",
+          "author": "Horacio Cambeiro",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "Vertical stabilizer",
+      "summary": {
+        "zh": "全高 3.4 m。垂直尾翼後緣為方向舵，控制偏航。",
+        "en": "Overall height 3.4 m. The rudder at the rear of the fin controls yaw.",
+        "ja": "全高 3.4 m。垂直尾翼の後縁にある方向舵でヨーを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/m500/vstab.jpg?v=45c229d0fb79",
+          "caption": {
+            "zh": "Piper M500 · 垂直尾翼（實拍裁切）",
+            "en": "Piper M500 · Vertical stabilizer (crop)",
+            "ja": "Piper M500 · 垂直尾翼（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_Meridian_M500_LV-KIR_en_el_Aeropuerto_Internacional_de_Posadas_(01).jpg",
+          "author": "Horacio Cambeiro",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "Horizontal stabilizer",
+      "summary": {
+        "zh": "常規平尾的後緣設升降舵，另有配平片。",
+        "en": "The conventional tailplane has elevators and a trim tab.",
+        "ja": "水平尾翼の後縁に昇降舵とトリムタブがあります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/m500/hstab.jpg?v=ee3ad9d3d431",
+          "caption": {
+            "zh": "Piper M500 · 水平尾翼（實拍裁切）",
+            "en": "Piper M500 · Horizontal stabilizer (crop)",
+            "ja": "Piper M500 · 水平尾翼（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_Meridian_M500_LV-KIR_en_el_Aeropuerto_Internacional_de_Posadas_(01).jpg",
+          "author": "Horacio Cambeiro",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+        }
+      ]
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "可收放前三點式，主輪朝機身中心線收起。",
+        "en": "Retractable tricycle gear with inward-folding main legs.",
+        "ja": "引込式の三車輪で主脚は胴体側に収納されます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/m500/gear.jpg?v=e6dd55ee2127",
+          "caption": {
+            "zh": "Piper M500 · 起落架（實拍裁切）",
+            "en": "Piper M500 · Landing gear (crop)",
+            "ja": "Piper M500 · 着陸装置（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_Meridian_M500_LV-KIR_en_el_Aeropuerto_Internacional_de_Posadas_(01).jpg",
+          "author": "Horacio Cambeiro",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+        }
+      ]
+    }
   }
 }

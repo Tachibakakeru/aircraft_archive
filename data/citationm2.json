@@ -6,7 +6,8 @@
     "ja": "Garmin G3000、Autoland、自動推力制御を備える入門Citationです。"
   },
   "sources": [
-    "https://cessna.txtav.com/en/citation/m2"
+    "https://cessna.txtav.com/en/citation/m2",
+    "https://africair.com/wp-content/uploads/2016/03/SD-M2-Unit-0900-to-TBD-2015-Oct.pdf#page=8"
   ],
   "specifications": {
     "機組員與載客": [
@@ -21,8 +22,16 @@
     ],
     "尺寸": [
       [
+        "全長",
+        "12.98 m"
+      ],
+      [
         "翼展",
-        "14.4 m"
+        "14.39 m"
+      ],
+      [
+        "全高",
+        "4.24 m"
       ]
     ],
     "性能": [
@@ -34,8 +43,331 @@
     "發動機": [
       [
         "型號",
-        "2 × Williams FJ44-1AP"
+        "2 × Williams FJ44-1AP-21"
       ]
     ]
+  },
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ],
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "en": "Overall profile",
+      "summary": {
+        "zh": "配備 Garmin G3000、Autoland 與自動油門的入門 Citation。",
+        "en": "An entry-level Citation with Garmin G3000, Autoland, and autothrottles.",
+        "ja": "Garmin G3000、Autoland、自動推力制御を備える入門Citationです。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationm2/overview.jpg?v=3c55c72e909b",
+          "caption": {
+            "zh": "Citation M2 · 整體外型（同系列實拍裁切）",
+            "en": "Citation M2 · Overall profile (family reference, cropped)",
+            "ja": "Citation M2 · 全体外観（同系列機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_525_Citation_M2_(cn_909,_D-IANP)_2024-10-08_Andre_Gerwing_Collection_ID_022223.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "從側面比較風擋、側窗和第一扇客艙窗的距離。",
+        "en": "Compare the gap from the cockpit side glass to the first cabin window.",
+        "ja": "操縦席の側窓から客室の最前列の窓までの間隔に注目してください。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationm2/cockpit.jpg?v=6d7a4e092f79",
+          "caption": {
+            "zh": "Citation M2 · 駕駛艙外觀（同系列實拍裁切）",
+            "en": "Citation M2 · Cockpit exterior (family reference, cropped)",
+            "ja": "Citation M2 · 操縦室外観（同系列機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_525_Citation_M2_(cn_909,_D-IANP)_2024-10-08_Andre_Gerwing_Collection_ID_022223.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "en": "Cockpit windows",
+      "summary": {
+        "zh": "前窗沿機鼻弧面轉向側窗，黑色窗框標出兩者的交界。",
+        "en": "Trace the centre post and the change of angle at the side window.",
+        "ja": "中央の支柱から側窓までガラスの角度が変わる様子を確認できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationm2/windshield.jpg?v=28f5fdba51e7",
+          "caption": {
+            "zh": "Citation M2 · 駕駛艙外窗（同系列實拍裁切）",
+            "en": "Citation M2 · Cockpit windows (family reference, cropped)",
+            "ja": "Citation M2 · コックピット窓（同系列機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_525_Citation_M2_(cn_909,_D-IANP)_2024-10-08_Andre_Gerwing_Collection_ID_022223.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "全長 12.98 m。此模型每側配置 4 扇客艙窗，駕駛側窗另計。",
+        "en": "Length 12.98 m. This model has 4 cabin windows per side, excluding cockpit glazing.",
+        "ja": "全長 12.98 m。模型の客室窓は操縦席を除き片側 4 枚です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationm2/fuselage.jpg?v=033eafc6b97a",
+          "caption": {
+            "zh": "Citation M2 · 機身（同系列實拍裁切）",
+            "en": "Citation M2 · Fuselage (family reference, cropped)",
+            "ja": "Citation M2 · 胴体（同系列機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_525_Citation_M2_(cn_909,_D-IANP)_2024-10-08_Andre_Gerwing_Collection_ID_022223.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎",
+        "en": "Engines",
+        "ja": "エンジン"
+      },
+      "en": "Engines",
+      "summary": {
+        "zh": "2 × Williams FJ44-1AP-21 · 尾段兩側各一具，外側整流罩可開啟。",
+        "en": "2 × Williams FJ44-1AP-21 · Aft-mounted pair with opening outboard fan cowls.",
+        "ja": "2 × Williams FJ44-1AP-21 · 後部の左右に各1基を配置し外側のカウルを開閉できます。"
+      },
+      "specs": [
+        [
+          "推力",
+          "2 × 8.74 kN"
+        ]
+      ],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationm2/engine.jpg?v=b6acc7112c04",
+          "caption": {
+            "zh": "Citation M2 · 引擎（同系列實拍裁切）",
+            "en": "Citation M2 · Engines (family reference, cropped)",
+            "ja": "Citation M2 · エンジン（同系列機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Colin_Joss_%26_Co_(VH-JSO)_Cessna_525_Citation_M2_at_Wagga_Wagga_Airport.jpg",
+          "author": "Bidgee",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ]
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "小型上翹翼尖與短客艙是 M2 的外觀線索。",
+        "en": "Short cabin and small upturned tips identify the M2.",
+        "ja": "短い客室と小さく立ち上がった翼端が目印です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationm2/wingtip.jpg?v=3e827f5a4787",
+          "caption": {
+            "zh": "Citation M2 · 翼尖（同系列實拍裁切）",
+            "en": "Citation M2 · Wingtip (family reference, cropped)",
+            "ja": "Citation M2 · 翼端（同系列機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_525_Citation_M2_(cn_909,_D-IANP)_2024-10-08_Andre_Gerwing_Collection_ID_022223.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "翼展 14.39 m。內側襟翼改變翼型，外側副翼左右差動。",
+        "en": "Span 14.39 m. Inboard flaps change camber while the outer ailerons move differentially.",
+        "ja": "翼幅 14.39 m。内側にフラップ、外側に左右逆に動く補助翼があります。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "M2 的減速板從翼面上下兩側伸出。放下襟翼時，留意後緣與減速板的不同位置。",
+        "en": "The speed brakes project above and below the wing. Compare their position with the trailing-edge flaps.",
+        "ja": "スピードブレーキは翼の上下に開きます。後縁フラップとの位置の違いを確認できます。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationm2/wing.jpg?v=800b3ebaa545",
+          "caption": {
+            "zh": "Citation M2 · 主翼（同系列實拍裁切）",
+            "en": "Citation M2 · Wing (family reference, cropped)",
+            "ja": "Citation M2 · 主翼（同系列機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_525_Citation_M2_(cn_909,_D-IANP)_2024-10-08_Andre_Gerwing_Collection_ID_022223.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "Vertical stabilizer",
+      "summary": {
+        "zh": "全高 4.24 m。垂直尾翼後緣為方向舵，控制偏航。",
+        "en": "Overall height 4.24 m. The rudder at the rear of the fin controls yaw.",
+        "ja": "全高 4.24 m。垂直尾翼の後縁にある方向舵でヨーを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationm2/vstab.jpg?v=849f503bfc16",
+          "caption": {
+            "zh": "Citation M2 · 垂直尾翼（同系列實拍裁切）",
+            "en": "Citation M2 · Vertical stabilizer (family reference, cropped)",
+            "ja": "Citation M2 · 垂直尾翼（同系列機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_525_Citation_M2_(cn_909,_D-IANP)_2024-10-08_Andre_Gerwing_Collection_ID_022223.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "Horizontal stabilizer",
+      "summary": {
+        "zh": "平尾位於垂尾上端，升降舵沿平尾後緣偏轉。",
+        "en": "A high T-tail carries the elevators along its trailing edge.",
+        "ja": "T 字尾翼の水平尾翼後縁に昇降舵を備えます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationm2/hstab.jpg?v=a48ea361fd90",
+          "caption": {
+            "zh": "Citation M2 · 水平尾翼（同系列實拍裁切）",
+            "en": "Citation M2 · Horizontal stabilizer (family reference, cropped)",
+            "ja": "Citation M2 · 水平尾翼（同系列機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_525_Citation_M2_(cn_909,_D-IANP)_2024-10-08_Andre_Gerwing_Collection_ID_022223.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "前輪向前收，主輪往翼根收。",
+        "en": "The nose gear folds forward and the main gear folds inward.",
+        "ja": "前脚は前方、主脚は内側に格納されます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationm2/gear.jpg?v=81fb8e2bea99",
+          "caption": {
+            "zh": "Citation M2 · 起落架（同系列實拍裁切）",
+            "en": "Citation M2 · Landing gear (family reference, cropped)",
+            "ja": "Citation M2 · 着陸装置（同系列機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_525_Citation_M2_(cn_909,_D-IANP)_2024-10-08_Andre_Gerwing_Collection_ID_022223.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    }
   }
 }

@@ -1,0 +1,1141 @@
+"""Ten light aircraft, modelled in metres from nose stations.
+Blender -b -P tools/build_light_aircraft.py -- citationm2
+See models/blender/README.md for the reference log and limits of the rigs.
+"""
+
+import sys
+from pathlib import Path
+from math import sin, cos, pi, tau, radians as rad, sqrt
+import bpy
+from mathutils import Vector
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_dreamlifter_blender as d
+from build_dreamlifter_blender import mesh, joint, c, tr, grid_faces, extrude
+from light_specs import TYPES
+
+ID = sys.argv[-1]
+a = TYPES[ID]
+L, B, H = a.size
+TIP = B / 2
+W, R, Z = a.body
+N, base, track, tyre = a.gear
+M = N + base
+JET = bool(a.turbine)
+SMALL = ID in ("citationm2", "citationcj3", "citationcj4")
+SPLIT = SMALL or ID == "citationxls"
+PA = ID in ("m350", "m500")
+PILOT = ID == "pilot100i"
+BON = ID == "bonanza"
+XL = ID == "citationxls"
+LONG = ID == "citationlong"
+WIDE = JET and not (XL or SMALL)
+UNSEAT = 1 / 6  # Longitude: push the plug inside before guiding it upwards.
+FIXED = PILOT
+SIDES = ((1, "L"), (-1, "R"))
+X = lambda s: L / 2 - s
+c.SCALE = 12 / L
+bpy.ops.wm.read_factory_settings(use_empty=True)
+for key, rgb in dict(
+    white=(0.928, 0.957, 0.982),
+    control=(0.841, 0.9, 0.942),
+    glass=(0.024, 0.078, 0.116),
+    mask=(0.018, 0.038, 0.059),
+    trim=(0.32, 0.39, 0.44),
+    dark=(0.036, 0.05, 0.07),
+    steel=(0.56, 0.62, 0.68),
+    red=(0.9, 0.07, 0.045),
+    green=(0.03, 0.88, 0.39),
+    blue=a.color,
+    gold=(0.77, 0.49, 0.19),
+    rubber=(0.021, 0.025, 0.032),
+).items():
+    d.M[key] = c.material(key, rgb, 0.54 if key == "steel" else 0)
+
+
+def rod(name, p, q, r, mat, part, j=None):
+    return c.rod(name, p, q, r, d.M[mat], part, j, 16)
+
+
+def surface(name, rows, mat, part, j=None, closed=False):
+    return mesh(name, sum(rows, []), grid_faces(len(rows), len(rows[0]), closed, closed), mat, part, j)
+
+
+def rail(name, pts, r, mat, part, j=None):
+    for p, q in zip(pts, pts[1:]):
+        rod(name, p, q, r, mat, part, j)
+
+
+def smooth(f):
+    return f * f * (3 - 2 * f)
+
+
+def lerp(a, b, t):
+    return a + (b - a) * t
+
+
+def span(a, b, n):
+    return [lerp(a, b, i / n) for i in range(n + 1)]
+
+
+def power(f, k):
+    return abs(f) ** k * (1 if f >= 0 else -1)
+
+
+def arc(u):
+    return 0.5 - 0.5 * cos(pi * u)
+
+
+def ell(name, p, scale, mat, part, j=None):
+    return surface(
+        name,
+        [
+            [
+                (
+                    p[0] + scale[0] * sin(t),
+                    p[1] + scale[1] * cos(t) * cos(u),
+                    p[2] + scale[2] * cos(t) * sin(u),
+                )
+                for u in span(0, tau, 20)[:-1]
+            ]
+            for t in span(-1.545, 1.545, 20)
+        ],
+        mat,
+        part,
+        j,
+        True,
+    )
+
+
+# Vertical and transverse laws are independent. In particular the cockpit
+# crown climbs much later than the cheeks. The empennage has a raised keel.
+nose, roof, _, tail, finish, up = a.profile
+start = 0 if JET else a.prop[1]
+
+
+def section(s):
+    u = min(1, max(0, (s - start) / (nose - start)))
+    f = min(1, max(0, (s - tail) / (finish - tail)))
+    p = min(1, max(0, (s - nose) / (roof - nose)))
+    if JET:
+        w = (u * (2 - u)) ** 0.61
+        rise = -0.363 + 0.713 * w + 0.65 * (0.52 * p + 0.48 * smooth(p))
+        low = -0.363 - 0.637 * w
+    else:
+        w = 0.66 + 0.34 * sin(u * pi / 2)
+        rise = (0.18 if PA else 0.31) + (0.16 if PA else 0.083) * u
+        rise += (1 - rise) * smooth(p)
+        low = -0.60 - 0.4 * sin(pi * u * 0.5)
+        if ID == "m500":
+            w *= 0.87 + 0.13 * u
+        if BON:
+            w *= 0.92 + 0.08 * u
+    if f:
+        w = 1 - 0.952 * f ** (1.07 if PA else 1.318)
+        rise = 1 - (1 - up) * f ** (1.19 if PA else 1.78)
+        low = -1 + (up + 0.87) * (0.8 * f + 0.2 * smooth(f) if PA else smooth(f))
+    return max(0.012, W * w), Z + R * (rise + low) * 0.5, max(0.012, R * (rise - low) * 0.5)
+
+
+def point(s, t, side=1, offset=0):
+    w, z, h = section(s)
+    k = 0.947 if SMALL else 0.911 if JET else 0.757 if PA else 0.726
+    return Vector((X(s), side * (w + offset) * power(cos(t), k), z + (h + offset) * power(sin(t), k)))
+
+
+def band(label, s0, s1, lo, hi, side, mat, part, j=None, off=0.003, n=9, m=8):
+    return surface(
+        label, [[point(s, t, side, off) for t in span(lo, hi, m)] for s in span(s0, s1, n)], mat, part, j
+    )
+
+
+def panel(label, outline, side, part, j=None, mat="glass", off=0.019):
+    # Round each corner on the parametric skin, then interpolate across the
+    # panel so glazing does not sink below the curved cabin.
+    mid = sum((Vector(v) for v in outline), Vector((0.0, 0.0))) / len(outline)
+    loop = []
+    for i, pt in enumerate(outline):
+        p = Vector(pt)
+        q = p.lerp(Vector(outline[i - 1]), 0.115)
+        r = p.lerp(Vector(outline[(i + 1) % len(outline)]), 0.115)
+        loop += [q.lerp(p, t).lerp(p.lerp(r, t), t) for t in [0, 0.25, 0.5, 0.75, 1]]
+        loop += [
+            p.lerp(Vector(outline[(i + 1) % len(outline)]), t)
+            for t in [0.22, 0.34, 0.46, 0.58, 0.69, 0.8]
+        ]
+
+    def patch(suf, rings, m):
+        rows = [[point(*mid.lerp(v, k), side, h) for v in loop] for k, h in rings]
+        mesh(label + suf, sum(rows, []), grid_faces(len(rows), len(loop), True, False), m, part, j)
+        if j:
+            # Glass on the cabin side of the lined door must travel with it too.
+            inside = [[point(*mid.lerp(v, k), side, -h-.006) for v in reversed(loop)]
+                      for k, h in rings]
+            mesh(label + " inside" + suf, sum(inside, []),
+                 grid_faces(len(inside), len(loop), True, False), m, part, j)
+
+    patch(" gasket", [(1.015, off - 0.005), (0.906, off + 0.001)], "mask")
+    patch(
+        "",
+        [
+            (0.924, off + 0.002),
+            (0.8, off + 0.005),
+            (0.62, off + 0.005),
+            (0.4, off + 0.005),
+            (0.2, off + 0.005),
+            (0.01, off + 0.005),
+        ],
+        mat,
+    )
+
+
+def nose_well():
+    r = tyre * 0.79
+    z = section(N)[1] - section(N)[2] + 0.131
+    length = z + 0.072
+    w = r * 0.596 * (1.14 if WIDE else 0.50) + 0.048
+    edge = -pi / 2 + min(0.97, w / section(N)[0])
+    return (N - length, N + 0.10, edge) if JET else (N - 0.10, N + length, edge)
+
+
+def inspection_port():
+    # The M350's forward baggage compartment starts immediately aft of the firewall.
+    return start + 0.15, 1.428 if ID == "m350" else nose - 0.12, 0.045, 1.15
+
+
+def baggage_bay(s0, s1, lo, hi):
+    # Leave a pocket above the opening for the Longitude's sliding panel.
+    # A shallow copy of the skin behind the door would obstruct the travel.
+    back = 0.39
+
+    def inner(s, t):
+        return (X(s), back, point(s, t).z)
+
+    surface("Luggage lining", [[inner(s, t) for t in (lo, hi)] for s in span(s0, s1, 12)],
+            "trim", "fuselage")
+    # Recessed fabric restraint webbing and flush runners on the sill.
+    for s in span(s0 + 0.12, s1 - 0.12, 5):
+        surface("Luggage webbing", [[(X(st), back + 0.006, point(st, t).z)
+                                     for st in (s - 0.011, s + 0.011)] for t in (lo, hi)],
+                "dark", "fuselage")
+    for t in span(lo + 0.10, hi - 0.10, 3):
+        surface("Luggage webbing", [[(X(s), back + 0.009, point(s, a).z)
+                                     for a in (t - 0.009, t + 0.009)] for s in span(s0, s1, 12)],
+                "dark", "fuselage")
+    for s in span(s0 + 0.11, s1 - 0.11, 3):
+        lip = point(s, lo)
+        rod("Luggage runner", (lip.x, back, lip.z), (lip.x, lip.y - 0.09, lip.z),
+            0.008, "steel", "fuselage")
+    for s in (s0, s1):
+        surface("Luggage jamb", [[point(s, t), inner(s, t)] for t in span(lo, hi, 24)],
+                "trim", "fuselage")
+    for t in (lo, hi):
+        rows = []
+        for s in span(s0, s1, 12):
+            lip = point(s, t)
+            stop = lip - Vector((0, 0.035, 0)) if LONG and t == hi else inner(s, t)
+            rows.append([lip, stop])
+        surface("Luggage sill", rows, "trim" if t == lo else "dark", "fuselage")
+
+
+def hull():
+    # Door apertures share the exact meridians of the skin.
+    if JET:
+        ell(
+            "Wing belly fairing",
+            (X(M - 0.27), 0, a.wz + 0.096),
+            (0.137 * L, W * 1.09, 0.355 if WIDE else 0.194),
+            "control",
+            "fuselage",
+        )
+    for side, tag in SIDES:
+        doors = []
+        for loc, width, orient, role in a.doors:
+            if (orient > 0) != (side > 0):
+                continue
+            s0, s1 = loc, loc + width
+            wide_hold = WIDE and role == "cargo_aft"
+            lo, hi = (
+                ((-1.09, 0.77) if JET else (-0.86, 0.76)) if role == "cabin_doors" else (-0.55, 0.46)
+            )
+            if wide_hold:
+                lo, hi = (-0.423, 0.25) if LONG else (-0.57, 0.24)
+            if PA:
+                if role == "cabin_doors":
+                    lo, hi = -0.68, 0.021
+                elif role == "service_door":
+                    lo, hi = 0.021, 0.76
+                else:
+                    lo = -0.44
+            key = role + tag
+            pivot = point(s0, lo, side)
+            if wide_hold and LONG:
+                joint(key, (X(s0), 0, Z), (1, 0, 0), rad(54), role, "fuselage",
+                      motion=[(0, 0), (UNSEAT, 0), (1, 1)])
+            elif wide_hold:
+                # Latitude: the lower sill carries the fold-down step.
+                pivot = point(s0, lo, side, 0.025)
+                axis = point(s1, lo, side, 0.025) - pivot
+                joint(key, pivot, axis, rad(126), role, "fuselage")
+                p = point(loc + 0.26, -0.16, side, -0.085)
+                q = point(s1 - 0.26, -0.16, side, -0.085)
+                inset = Vector((0, -0.095, 0.131))
+                extrude("Integral tread", [p, q, q + inset, p + inset],
+                        (0, 0.014, 0.018), "rubber", "fuselage", key)
+                for v in (p, q):
+                    rod("Step mount", v + Vector((0, 0.077, 0)), v, 0.021, "steel", "fuselage", key)
+            elif abs(orient) == 1:
+                pivot.y = side * (section(s0)[0] + 0.024)
+                joint(key, pivot, (0, 0, 1), -side * rad(69), role, "fuselage")
+            else:
+                top = role in ("cargo_aft", "service_door")
+                pivot = point(s0, hi if top else lo, side, 0.01)
+                axis = point(s1, hi if top else lo, side, 0.01) - pivot
+                if PA:
+                    pivot.y = side * (W + 0.04)
+                joint(key, pivot, axis, side * rad(-103 if top else 119), role, "fuselage")
+            doors.append((s0, s1, lo, hi, key))
+            if wide_hold:
+                baggage_bay(s0, s1, lo, hi)
+            else:
+                band("Recess " + key, s0, s1, lo, hi, side, "dark", "fuselage", off=-0.067)
+                for t in (lo, hi):
+                    surface("Sill", [[point(s, t, side, h) for h in [-0.068, 0]]
+                                     for s in span(s0, s1, 10)], "trim", "fuselage")
+                for s in (s0, s1):
+                    surface("Jamb", [[point(s, t, side, h) for h in [-0.068, 0]]
+                                     for t in span(lo, hi, 24)], "trim", "fuselage")
+            for off, mat in [(0.007, "white"), (-0.013, "trim")]:
+                band(
+                    "Hatch " + key,
+                    s0 + 0.009,
+                    s1 - 0.009,
+                    lo + 0.012,
+                    hi - 0.012,
+                    side,
+                    mat,
+                    "fuselage",
+                    key,
+                    off,
+                    12,
+                    24,
+                )
+            level = (lo + hi) * 0.5 if PA else -0.32 if wide_hold else 0.01
+            rod(
+                "Handle",
+                point(loc + width * 0.7, level, side, 0.025),
+                point(loc + width * 0.89, level, side, 0.025),
+                0.013,
+                "steel",
+                "fuselage",
+                key,
+            )
+            if abs(orient) == 2 and role == "cabin_doors":
+                for t in [-0.47, -0.14] if PA else [-0.67, -0.22, 0.23, 0.59]:
+                    rod(
+                        "Boarding step",
+                        point(s0 + 0.045, t, side, -0.051),
+                        point(s1 - 0.045, t, side, -0.051),
+                        0.043,
+                        "steel",
+                        "fuselage",
+                        key,
+                    )
+        if not JET:
+            doors.append((*inspection_port(), "access_" + tag))
+        b0, b1, edge = nose_well()
+        stations = sorted(
+            set(
+                [start, nose, roof, tail, finish]
+                + ([] if FIXED else [b0, b1])
+                + [s for r in doors for s in r[:2]]
+            )
+        )
+        for l, r in zip(stations, stations[1:]):
+            doors_here = [row for row in doors if row[0] <= l and r <= row[1]]
+            ranges = (
+                [(-pi / 2, doors_here[0][2]), (doors_here[-1][3], pi / 2)]
+                if doors_here
+                else [(-pi / 2, pi / 2)]
+            )
+            part = "engine" if not JET and r <= nose else "cockpit" if r <= roof else "fuselage"
+            if not FIXED and b0 <= l and r <= b1:
+                ranges[0] = (edge, ranges[0][1])
+                band("Nose well roof", l, r, -pi / 2, edge, side, "dark", "gear", off=-0.185)
+                surface(
+                    "Well side",
+                    [[point(s, edge, side, h) for h in [0, -0.185]] for s in span(l, r, 17)],
+                    "trim",
+                    "gear",
+                )
+                for s in (l, r):
+                    if s == b0 or s == b1:
+                        surface(
+                            "Bulkhead",
+                            [
+                                [point(s, t, side, h) for h in [0, -0.185]]
+                                for t in span(-pi / 2, edge, 9)
+                            ],
+                            "trim",
+                            "gear",
+                        )
+            for low, high in ranges:
+                ts = span(low, high, max(8, round((high - low) * 17)))
+                ss = span(l, r, max(6, int(145 * (r - l) / L)))
+                if l == start or r == finish:
+                    ss = [lerp(l, r, arc(t)) for t in span(0, 1, 40)]
+                surface("Cabin loft", [[point(s, t, side) for t in ts] for s in ss], "white", part)
+        for mid, width, col in [(-0.22, 0.082, "blue"), (-0.095, 0.019, "gold")]:
+            for l, r in zip(stations, stations[1:]):
+                if r <= nose:
+                    continue
+                key = next((q[-1] for q in doors if q[0] <= l and r <= q[1]), None)
+                rows = []
+                margin = 0.01 if WIDE and key == "cargo_aftL" else 0.001
+                for s in span(l + margin, r - margin, max(8, int((r - l) * 17))):
+                    f = (s - nose) / (finish - nose)
+                    y = mid + 0.19 * f - 0.24 * sin(f * pi * 1.4) + 0.30 * f**3
+                    rows.append(
+                        [point(s, y + v * width, side, 0.017 if key else 0.007) for v in [-1, 0, 1]]
+                    )
+                surface("Coach line", rows, col, "fuselage", key)
+        A, B, C, D, E, F = a.glass
+        panel(
+            "Windshield " + tag,
+            [(A + 0.018, 1.545), (B, C + 0.114), (D, E), (roof - 0.22, 1.545)],
+            side,
+            "windshield",
+        )
+        def glazing_joint(station, height):
+            return next((k for l,r,lo,hi,k in doors if l < station < r and lo < height < hi), None)
+
+        side_joint = glazing_joint((B + F) / 2, (C + E) / 2)
+        panel(
+            "Cockpit side " + tag,
+            [(B + 0.034, C + 0.059), (D + 0.034, E - 0.032), (F - 0.064, E - 0.068), (F, C + 0.047)],
+            side,
+            "windshield", side_joint, off=.024 if side_joint else .019,
+        )
+        for s, width in a.windows:
+            t = 0.286 if JET else 0.34
+            key = glazing_joint(s, t)
+            if JET:
+                poly = [
+                    (
+                        s + width / 2 * power(cos(u), 0.70),
+                        t + (0.212 if SMALL else 0.192) * power(sin(u), 0.73),
+                    )
+                    for u in span(0, tau, 14)[:-1]
+                ]
+            else:
+                poly = [
+                    (s - width / 2, 0.065),
+                    (s - width * 0.48, 0.67),
+                    (s + width * 0.39, 0.635),
+                    (s + width / 2, 0.067),
+                ]
+            panel("Cabin window " + tag, poly, side, "fuselage", key, off=0.024)
+        if JET:
+            for t in [0.8, 1.1]:
+                rod(
+                    "Pitot probe",
+                    point(A - 0.28, -t / 2, side),
+                    point(A - 0.51, -t / 2, side, 0.089),
+                    0.013,
+                    "steel",
+                    "cockpit",
+                )
+    if LONG:
+        for ob in d.OBJECTS:
+            if ob.get("joint") == "cargo_aftL":
+                ob["slide"], ob["slideEnd"] = (0, -0.235, 0.032), UNSEAT
+    if not JET:
+        w, z, h = section(start)
+        ell("Rounded cowl", (X(start), 0, z), (0.091, w, h), "white", "engine")
+        for side, tag in SIDES:
+            if ID != "m500":
+                ell(
+                    "Cooling inlet",
+                    (X(start) + 0.064, side * w * 0.58, z + 0.012),
+                    (0.033, w * 0.327, h * 0.218),
+                    "dark",
+                    "engine",
+                )
+            else:
+                p = point(0.91, -0.27, side)
+                q = p + Vector((-0.255, side * 0.21, -0.08))
+                rod("PT6 exhaust", p, q, 0.099, "steel", "engine")
+                rod("Outlet", q, q + (q - p) * 0.031, 0.082, "dark", "engine")
+    if not JET:
+        w, z, h = section(finish)
+        ell("Tail fillet", (X(finish), 0, z), (0.056, w, h), "white", "fuselage")
+    if JET or PA:
+        w, z, h = section(finish)
+        rod("Tail cone", (X(finish), 0, z), (X(finish) + 0.084, 0, z), w, "trim", "fuselage")
+
+
+def chord(y):
+    lead, root, slope, tip, dihedral, rise, cant = a.wing
+    t = y / (TIP - cant)
+    # Mildly rounded cuff where a swept panel joins the straight root.
+    s = lead + y * slope
+    width = lerp(root, tip, t)
+    return s, width, a.wz + dihedral * y
+
+
+def wp(y, f, side, face=0):
+    s, w, z = chord(y)
+    return Vector(
+        (
+            X(s + f * w),
+            side * y,
+            z + w * (0.012 * sin(pi * f) + face * max(0.002, d.naca(f, 0.155 - 0.055 * y / TIP))),
+        )
+    )
+
+
+def strip(label, left, right, lo, hi, side, part, mat, j=None, upper=1, lower=-1):
+    rows = []
+    for y in span(left, right, 7):
+        row = []
+        for face in [upper, lower]:
+            for u in (
+                span(0, 1, 9 if hi - lo < 0.1 else 19)
+                if face == upper
+                else span(1, 0, 9 if hi - lo < 0.1 else 19)
+            ):
+                row.append(wp(y, lerp(lo, hi, arc(u)), side, face))
+        rows.append(row)
+    return surface(label, rows, mat, part, j, True)
+
+
+def wing(side, tag):
+    lead, root, slope, tc, dih, rise, cant = a.wing
+    end = TIP - cant
+    cut = end * a.flap
+    count = a.brakes
+    first = W * 1.15
+    strip("Leading edge", 0.022, end, 0.0, 0.432, side, "wing", "white")
+    strip("Rear spar", 0.022, end, 0.694, 0.717, side, "wing", "trim")
+    strip("Fillet", 0.022, first, 0.717, 1, side, "wing", "white")
+    if not count:
+        strip("Wing box", 0.022, end, 0.432, 0.694, side, "wing", "white")
+    else:
+        # Separate recessed skin, lift-dump rams and shallow brake leaves.
+        strip("Centre box", 0.022, first, 0.432, 0.694, side, "wing", "white")
+        strip("Outboard box", cut, end, 0.432, 0.694, side, "wing", "white")
+        strip(
+            "Brake well",
+            first,
+            cut,
+            0.432,
+            0.694,
+            side,
+            "wing",
+            "trim",
+            upper=0.29,
+            lower=-0.29 if SPLIT else -1,
+        )
+        for n in range(count):
+            l = lerp(first, cut, n / count)
+            r = lerp(first, cut, (n + 1) / count)
+            strip("Well rib", l, l + 0.025, 0.432, 0.694, side, "wing", "control")
+            for sign in [1, -1] if SPLIT and (count == 1 or n == count - 1) else [1]:
+                key = f"brake_{tag}_{n}_{sign}"
+                p = wp(l, 0.445, side, sign)
+                joint(key, p, wp(r, 0.445, side, sign) - p, rad(49) * side * sign, "spoilers", "wing")
+                strip(
+                    "Brake leaf",
+                    l + 0.033,
+                    r - 0.015,
+                    0.445,
+                    0.685,
+                    side,
+                    "wing",
+                    "control",
+                    key,
+                    sign,
+                    sign * 0.82,
+                )
+                y = (l + r) / 2
+                rod(
+                    "Actuator",
+                    wp(y, 0.481, side, sign * 0.42),
+                    wp(y, 0.64, side, sign * 0.57),
+                    0.013,
+                    "steel",
+                    "wing",
+                )
+                rod(
+                    "Crank",
+                    wp(y, 0.51, side, sign * 0.78),
+                    wp(y, 0.64, side, sign * 0.84),
+                    0.009,
+                    "trim",
+                    "wing",
+                    key,
+                )
+    for n in range(a.flaps):
+        l = lerp(first, cut, n / a.flaps) + 0.014
+        r = lerp(first, cut, (n + 1) / a.flaps) - 0.014
+        k = f"flap_{tag}_{n}"
+        p = wp(l, 0.744, side, -0.9)
+        joint(k, p, wp(r, 0.744, side, -0.9) - p, -side * rad(a.angle), "flaps", "wing")
+        strip("Flap panel", l, r, 0.734, 1, side, "wing", "control", k)
+        if JET:
+            for y in [lerp(l, r, 0.23), lerp(l, r, 0.8)]:
+                s, w, z = chord(y)
+                P = wp(y, 0.724, side, -1)
+                P.z -= 0.035 * w
+                for name, prof, j in [
+                    ("Fixed rail", [(0, 0.003), (0.067, 0.019), (0.154, 0.026), (0.213, 0.025)], None),
+                    (
+                        "Moving canoe",
+                        [(0.269, 0.024), (0.316, 0.023), (0.458, 0.016), (0.542, 0.003)],
+                        k,
+                    ),
+                ]:
+                    d.revolve(
+                        name + " " + k,
+                        P + Vector((0.241 * w, 0, 0)),
+                        [(w * x, w * q) for x, q in prof],
+                        "control",
+                        "wing",
+                        j,
+                        24,
+                        True,
+                    )
+                rod("Track pin", P, P + Vector((0, 0, 0.039 * w)), 0.009, "steel", "wing")
+    k = "aileron_" + tag
+    l = cut + 0.025
+    r = end - 0.026
+    p = wp(l, 0.742, side)
+    joint(k, p, wp(r, 0.742, side) - p, rad(19), "ailerons", "wing")
+    strip("Aileron", l, r, 0.739, 1, side, "wing", "control", k)
+    rows = []
+    for t in span(0, 1, 28):
+        z = rise * t * t
+        y = end + cant * (sin(t * pi / 2) if rise > 0.32 else t)
+        f = (1 - 0.66 * t**1.35) if rise > 0.09 else sqrt(1 - 0.98 * t**3)
+        row = []
+        for sign in [1, -1]:
+            for u in span(0, 1, 18):
+                v = arc(u if sign == 1 else 1 - u)
+                p = wp(end, lerp(0.48 * (1 - f), 0.48 * (1 - f) + f, v), side)
+                th = sign * max(0.0018, d.naca(v, 0.103) * tc * f)
+                turn = t * 1.51 if rise > 0.09 else t * 0.2
+                row.append(
+                    (p.x - rise * 0.68 * t * t, side * (y - th * sin(turn)), p.z + z + th * cos(turn))
+                )
+        rows.append(row)
+    scale = cant / (max(abs(v[1]) for row in rows for v in row) - end)
+    rows = [[(x, side * (end + (abs(y) - end) * scale), z) for x, y, z in row] for row in rows]
+    surface("Tip fairing " + tag, rows, "blue" if rise > 0.1 else "control", "wingtip", None, True)
+    ell("Navigation lamp", rows[8][0], (0.037, 0.018, 0.019), "red" if side > 0 else "green", "wingtip")
+
+
+def empennage():
+    # Independent fin rake, root fillet, stabilizer mounting and tip sweep.
+    root, cap, width, hs, z0, sweep, ht = a.tail
+    bottom = section(root)[1]
+
+    def v(t, f, g=0):
+        s = (
+            lerp(root, cap, t)
+            - 0.092 * L * max(0, 1 - t * 3) ** 2
+            + 0.012 * L * max(0, (t - 0.875) / 0.125) ** 3
+        )
+        w = lerp(width, ht * 0.91, t) - 0.012 * L * max(0, (t - 0.875) / 0.125) ** 3
+        z = lerp(bottom, H, t)
+        return Vector((X(s + w * f), g * w * max(0.0025, d.naca(f, 0.094)), z))
+
+    def panel(label, fn, l, r, f, g, part, mat, j=None):
+        rows = []
+        for t in span(l, r, 23):
+            rows.append(
+                [
+                    fn(t, lerp(f, g, arc(u)), side)
+                    for side in [1, -1]
+                    for u in (span(0, 1, 15) if side == 1 else span(1, 0, 15))
+                ]
+            )
+        surface(label, rows, mat, part, j, True)
+
+    if JET and not XL:
+        ell(
+            "Tailplane glove",
+            (X(cap + 0.56 * ht), 0, z0),
+            (0.86 * ht, 0.139, (H - z0) * 0.97),
+            "control",
+            "vstab",
+        )
+    panel("Fin", v, 0, 1, 0, 0.675, "vstab", "blue")
+    panel("Fin root", v, 0, 0.193, 0.675, 1, "vstab", "blue")
+    p = v(0.2, 0.69)
+    joint("rudder", p, v(0.944, 0.69) - p, rad(24), "rudder", "vstab")
+    panel("Rudder", v, 0.204, 0.956, 0.692, 1, "vstab", "control", "rudder")
+    panel("Fin crown", v, 0.961, 1, 0.675, 1, "vstab", "blue")
+    for side, tag in SIDES:
+
+        def h(t, f, g=0):
+            s = L - ht - hs * sweep + hs * sweep * t - (0 if JET else 0.218 * (1 - t))
+            w = ht + (1 - t) * min(ht * a.taper, hs * sweep - 0.015 if JET else hs * sweep + 0.218)
+            cuff = (
+                max(0, 1 - t * 2.7) ** 2 * max(0, L - ht - hs * sweep - cap + 0.16)
+                if JET and not XL
+                else 0
+            )
+            return Vector(
+                (
+                    X(s - cuff + (w + cuff) * f),
+                    side * hs * t,
+                    z0 + t * hs * (0.013 if JET else 0.047) + g * w * max(0.002, d.naca(f, 0.097)),
+                )
+            )
+
+        key = "stabilizer_" + tag
+        ev = "elevator_" + tag
+        p = h(0, 0.335)
+        if JET or PILOT:
+            joint(key, p, (0, 1, 0), rad(16 if PILOT else 4), "elevators" if PILOT else "trim", "hstab")
+        else:
+            key = None
+        f = 0.825 if PILOT else 0.65
+        panel("Tailplane", h, 0.008, 1, 0, f, "hstab", "white", key)
+        p = h(0.107, f + 0.02)
+        joint(
+            ev,
+            p,
+            h(0.982, f + 0.02) - p,
+            side * rad(11 if PILOT else 22),
+            "trim" if PILOT else "elevators",
+            "hstab",
+            parent=key,
+        )
+        panel(
+            "Anti-servo tab" if PILOT else "Elevator",
+            h,
+            0.108,
+            0.986,
+            f + 0.02,
+            1,
+            "hstab",
+            "control",
+            ev,
+        )
+        if not JET and not PILOT:
+            k = "tab_" + tag
+            p = h(0.19, 0.885, 1)
+            joint(k, p, h(0.47, 0.885, 1) - p, side * rad(13), "trim", "hstab", parent=ev)
+            panel(
+                "Trim tab",
+                lambda t, x, g: h(t, x, g) + Vector((0, 0, 0.006)),
+                0.19,
+                0.47,
+                0.89,
+                1,
+                "hstab",
+                "trim",
+                k,
+            )
+
+
+def turbofan(side, tag):
+    s, y, z, fan, length, blades = a.turbine
+    p = Vector((X(s), side * y, z))
+    key = "fan_" + tag
+    import build_e195e2_blender as jet
+
+    i = len(d.OBJECTS)
+    jet.engine(side, installation=(p, a.engine, fan, length / 5.48, blades, None), target=True)
+    if SMALL:
+        # Williams FJ44 installations have a fixed exhaust, no buckets.
+        for ob in d.OBJECTS[i:]:
+            if ob.get("joint", "").startswith("bucket_"):
+                ob.parent = None
+                ob.matrix_parent_inverse.identity()
+                del ob["joint"]
+                for v in ob.data.vertices:
+                    v.co.x = X(s + 0.743 * length) + (v.co.x - X(s + 0.743 * length)) * 0.73
+        for key in list(d.RIG):
+            if key.startswith("bucket_" + tag):
+                bpy.data.objects.remove(d.RIG.pop(key)["object"], do_unlink=True)
+    # Only expose the outboard inspection leaf. The fixed inner skin
+    # attaches to the pylon on the fuselage side.
+    inner = f"cowl_{tag}_{-side}"
+    for ob in d.OBJECTS[i:]:
+        if ob.get("joint") == inner:
+            ob.parent = None
+            ob.matrix_parent_inverse.identity()
+            del ob["joint"]
+            ob.name = "Inner nacelle " + tag
+    bpy.data.objects.remove(d.RIG.pop(inner)["object"], do_unlink=True)
+    d.RIG[f"cowl_{tag}_{side}"]["angle"] = side * rad(52)
+    rows = []
+    for t in span(0, 1, 10):
+        rows.append(
+            [
+                (
+                    X(s + length * (0.09 + 0.34 * t + 0.36 * f)),
+                    side * lerp(W * 0.50, y - 0.52 * fan, t),
+                    z - 0.27 * fan * (1 - t) + sign * 0.057 * fan * sin(pi * f),
+                )
+                for sign in [1, -1]
+                for f in (span(0.01, 0.99, 14) if sign == 1 else span(0.99, 0.01, 14))
+            ]
+        )
+    surface("Engine pylon", rows, "control", "engine", None, True)
+
+
+def propeller():
+    blades, hub, radius, axis = a.prop
+    p = Vector((X(hub * 0.47), 0, axis))
+    k = c.rotor("prop", p, 52)
+    d.revolve(
+        "Spinner",
+        (X(0), 0, axis),
+        [(hub * t, 0.144 * sqrt(t * (2 - t))) for t in span(0.001, 1, 21)],
+        "steel",
+        "engine",
+        k,
+    )
+    for i in range(blades):
+        b = tau * i / blades
+        v = Vector((0, cos(b), sin(b)))
+        q = Vector((0, -sin(b), cos(b)))
+        key = k
+        if not PILOT:
+            key = f"pitch_{i}"
+            joint(key, p, v, rad(31), "pitch", "engine", parent=k)
+        if ID == "m500":
+            key2 = f"beta_{i}"
+            joint(key2, p, v, rad(-38), "reverse", "engine", parent=key)
+            rod("Blade ferrule", p + v * 0.126, p + v * 0.196, 0.031, "steel", "engine", key)
+            key = key2
+        for u0, u1, mat in [(0.114, 0.916, "dark"), (0.916, 0.946, "gold"), (0.946, 1, "white")]:
+            rows = []
+            for t in span(u0, u1, 22):
+                chord = (0.033 + 0.046 * sin(t * pi * 0.87)) * sqrt(1 - 0.99 * t**12)
+                twist = 0.87 - 0.63 * t
+                rows.append(
+                    [
+                        p
+                        + v * (radius * t)
+                        + q * (0.061 * t**4 + chord * cos(w) * cos(twist))
+                        + Vector((chord * cos(w) * sin(twist) + 0.011 * sin(w), 0, 0))
+                        for w in span(0, tau, 20)[:-1]
+                    ]
+                )
+            surface("Twisted blade", rows, mat, "engine", key, True)
+    if ID == "m500":
+        ell("Lower induction", (X(hub), 0, axis - 0.253), (0.081, 0.199, 0.065), "dark", "engine")
+    else:
+        for side, tag in SIDES:
+            rod(
+                "Exhaust stack",
+                point(nose - 0.29, -0.91, side),
+                point(nose - 0.16, -0.91, side, 0.133),
+                0.037,
+                "steel",
+                "engine",
+            )
+    from engine_bay import powerplant
+
+    first, last, lo, hi = inspection_port()
+    powerplant(ID, X, start + 0.095, last + 0.04, W, axis)
+    rim = [point(last + 0.06, t, side, -0.009) for side in (1, -1)
+           for t in span(-side*pi/2, side*pi/2, 40)[:-1]]
+    mesh("Firewall", rim, [tuple(range(len(rim)))], "trim", "engine", smooth=False)
+    for side, tag in SIDES:
+        k = "access_" + tag
+        p = point(last, hi, side, 0.024)
+        hinge = point(first, hi, side, 0.024) - p
+        joint(k, p, hinge, side * rad(66), "engine_access", "engine")
+        for t in (lo, hi):
+            surface("Access rim", [[point(s, t, side, off) for off in (0, -0.025)]
+                                    for s in span(first, last, 20)], "trim", "engine")
+            # Overlap the panel edge from inside, leaving travel clearance.
+            inset = .052 if t == lo else -.052
+            surface("Access rim seal", [[point(s, a, side, -.025) for a in (t, t+inset)]
+                                         for s in span(first, last, 20)], "dark", "engine")
+        for s in (first, last):
+            surface("Access jamb", [[point(s, t, side, off) for off in (0, -0.025)]
+                                     for t in span(lo, hi, 22)], "trim", "engine")
+            inset = .019 if s == first else -.019
+            surface("Access jamb seal", [[point(x, t, side, -.024) for x in (s, s+inset)]
+                                          for t in span(lo, hi, 22)], "dark", "engine")
+        rows = []
+        for s in span(first + 0.006, last - 0.006, 20):
+            rows.append([point(s, t, side, off) for off, a0, a1 in
+                         [(0.005, lo + 0.014, hi - 0.014), (-0.005, hi - 0.014, lo + 0.014)]
+                         for t in span(a0, a1, 18)])
+        surface("Inspection hatch", rows, "control", "engine", k, True)
+        for s in span(first + 0.062, last - 0.069, 3):
+            rod(
+                "Cowl fastener",
+                point(s, lo + 0.10, side, 0.003),
+                point(s, lo + 0.10, side, 0.017),
+                0.012,
+                "trim",
+                "engine",
+                k,
+            )
+
+
+def gear(side, tag):
+    front = not side
+    r = tyre * (0.79 if front else 1)
+    y = side * track / 2
+    x = X(N if front else M)
+    z = (
+        section(N)[1] - section(N)[2] + 0.131
+        if front
+        else a.wz + a.wing[4] * abs(y) - (0.095 if SMALL or XL else 0.04)
+    )
+    dual = WIDE
+    wheelwidth = r * 0.596
+    half = wheelwidth * (1.14 if dual else 0.5)
+    k = None
+    p = Vector((x, y, z))
+    hub = Vector((x, y, r))
+    if not FIXED:
+        k = "leg_" + tag
+        axis = (0, 1, 0) if front else (1, 0, 0)
+        sense = (-1 if JET else 1) if front else -side
+        joint(
+            k,
+            p,
+            axis,
+            sense * rad((114 if WIDE else 110 if XL else 105) if front and JET else 90),
+            "gear",
+            "gear",
+            motion=[(0, 0), (0.18, 0), (0.83, 1), (1, 1)],
+        )
+        if front:
+            # Leave only slim strut cheeks open in the extended position.
+            for sign in [-1, 1]:
+                l, h, edge = nose_well()
+                key = "nose_door_" + str(sign)
+                pivot = point(l, edge, sign, 0.011)
+                joint(
+                    key,
+                    pivot,
+                    point(h, edge, sign, 0.011) - pivot,
+                    -sign * rad(88),
+                    "gear",
+                    "gear",
+                    motion=[(0, 1), (0.82, 1), (1, 0)],
+                )
+                band(
+                    "Nose bay leaf",
+                    l,
+                    h,
+                    -pi / 2 + 0.006,
+                    edge,
+                    sign,
+                    "control",
+                    "gear",
+                    key,
+                    0.011,
+                    22,
+                    6,
+                )
+        else:
+            # Small leg-attached outer fairing. Downlocks and PA-46 tyres remain
+            # visible. The Bonanza and large Citations cycle the inboard doors.
+            edge = half + 0.034
+            pts = [
+                (x + dx, y + side * edge, z - dz)
+                for dx, dz in [
+                    (r * 0.4, 0.025),
+                    (-r * 0.53, 0.025),
+                    (-r * 0.7, (z - r) * 0.77),
+                    (r * 0.31, (z - r) * 0.71),
+                ]
+            ]
+            extrude("Leg shield " + tag, pts, (0, 0.009, 0), "control", "gear", k)
+            if BON or WIDE:
+                y0 = max(0.017, abs(y) - (z - r) - r - 0.091)
+                dz = a.wz - half - 0.063
+                q = (x, side * y0, dz)
+                key = "inner_door_" + tag
+                joint(
+                    key,
+                    q,
+                    (1, 0, 0),
+                    -side * rad(85),
+                    "gear",
+                    "gear",
+                    motion=[(0, 0), (0.165, 1), (0.85, 1), (1, 0)],
+                )
+                pts = [
+                    (x + dx, side * (y0 + dy), dz)
+                    for dx, dy in [
+                        (r * 1.13, 0),
+                        (-r * 1.13, 0),
+                        (-r * 0.93, 2 * r + 0.06),
+                        (r, 2 * r + 0.06),
+                    ]
+                ]
+                extrude("Sequenced inner door " + tag, pts, (0, 0, 0.013), "control", "gear", key)
+    if front:
+        rod("Wheel well clevis", p, p + Vector((0, 0, 0.137)), 0.065, "trim", "gear")
+        rod("Trunnion", p - Vector((0, 0.15, 0)), p + Vector((0, 0.15, 0)), 0.046, "trim", "gear", k)
+        joint("steer", p, (0, 0, 1), rad(26), "steer", "gear", parent=k)
+        k = "steer"
+    leg = p.lerp(hub, 0.56)
+    link = hub + Vector((0.52 * r if not front else 0, 0, r * 0.89))
+    rod("Shock body", p, leg, r * 0.214, "trim", "gear", k)
+    rod("Oleo", leg, link, r * 0.146, "steel", "gear", k)
+    q = leg.lerp(link, 0.55) + Vector((-0.48 * r, 0, 0))
+    rail("Scissors", [leg, q, link], r * 0.047, "trim", "gear", k)
+    for sign in [1, -1]:
+        offset = Vector((0, sign * (half + 0.014), 0))
+        rail("Fork", [link, link + offset, hub + offset], r * 0.056, "steel", "gear", k)
+    rod(
+        "Axle",
+        hub - Vector((0, half + 0.022, 0)),
+        hub + Vector((0, half + 0.022, 0)),
+        0.029,
+        "trim",
+        "gear",
+        k,
+    )
+    key = "wheel_" + tag
+    joint(key, hub, (0, 1, 0), tau * 5, "wheels", "gear", parent=k)
+    for delta in [-0.64, 0.64] if dual else [0]:
+        centre = hub + Vector((0, delta * wheelwidth, 0))
+        rows = []
+        for u in span(0, tau, 48)[:-1]:
+            rows.append(
+                [
+                    centre + Vector((cos(u) * r * f, off * wheelwidth, sin(u) * r * f))
+                    for f, off in [
+                        (0.45, -0.4),
+                        (0.704, -0.5),
+                        (0.88, -0.47),
+                        (0.98, -0.29),
+                        (1, 0),
+                        (0.98, 0.29),
+                        (0.88, 0.47),
+                        (0.704, 0.5),
+                        (0.45, 0.4),
+                    ]
+                ]
+            )
+        rows.append(rows[0])
+        surface("Tyre " + tag, rows, "rubber", "gear", key, True)
+        for sign in [1, -1]:
+            q = centre + Vector((0, sign * wheelwidth * 0.48, 0))
+            rod("Hub", centre, q, r * 0.487, "white", "gear", key)
+            for n in range(6):
+                v = q + Vector((r * 0.316 * cos(tau * n / 6), 0, r * 0.316 * sin(tau * n / 6)))
+                rod("Lug", v, v + Vector((0, sign * 0.005, 0)), r * 0.058, "trim", "gear", key)
+
+
+def demo():
+    for key, r in d.RIG.items():
+        ob = r["object"]
+        ob.animation_data_clear()
+        ch = r["channel"]
+        ob["control"] = ch or "rpm"
+        if "rpm" in r:
+            steps = [(0, 0), (2.4, 2.4), (5, 2.4)]
+        elif ch == "gear":
+            m = r["motion"]
+            steps = m + [(2.25 - t, v) for t, v in reversed(m)]
+        elif ch == "wheels":
+            steps = [(0, 0), (0.38, 0.3)]
+        elif ch == "reverse":
+            steps = [(0, 0), (2.5, 0), (3, 1), (3.6, 0)]
+        elif LONG and ch == "cargo_aft":
+            # Match the viewer's push, lift, lower and reseat phases in both exports.
+            steps = [(0, 0), (3.7 + 0.7 * UNSEAT, 0), (4.4, 1), (5 - 0.6 * UNSEAT, 0), (5, 0)]
+            for panel in d.OBJECTS:
+                if panel.get("joint") != key:
+                    continue
+                panel.animation_data_clear()
+                for t, v in [(0, 0), (3.7, 0), (steps[1][0], 1), (steps[3][0], 1), (5, 0)]:
+                    panel.location = Vector(panel["slide"]) * v
+                    panel.keyframe_insert("location", frame=1 + 60 * t)
+        elif ch in ("engine_access", "fan_cowl", "service_door", "cabin_doors", "cargo_aft"):
+            steps = [(0, 0), (3.7, 0), (4.4, 1), (5, 0)]
+        elif ch == "steer":
+            steps = [(0, 0), (2.4, 0), (2.8, 1), (3.2, -1), (3.6, 0)]
+        else:
+            steps = [
+                (0, 0),
+                (0.93, 1),
+                (1.67, -1 if ch in ("ailerons", "elevators", "rudder") else 1),
+                (2.25, 0),
+            ]
+        c.keyframe_joint(r, steps)
+    return 301
+
+
+labels = dict(
+    gear=("起落架", "Landing gear", "降着装置"),
+    wheels=("機輪旋轉", "Wheel rotation", "車輪回転"),
+    steer=("前輪轉向", "Steering", "前輪操向"),
+    flaps=("襟翼", "Flaps", "フラップ"),
+    spoilers=("上下減速板", "Split speed brakes", "上下エアブレーキ")
+    if SPLIT
+    else ("擾流板", "Spoilers", "スポイラー"),
+    ailerons=("副翼", "Ailerons", "補助翼"),
+    rudder=("方向舵", "Rudder", "方向舵"),
+    elevators=("全動平尾", "Stabilator", "全遊動式水平尾翼")
+    if PILOT
+    else ("升降舵", "Elevators", "昇降舵"),
+    trim=("配平", "Trim", "トリム"),
+    pitch=("槳距", "Blade pitch", "プロペラピッチ"),
+    reverse=("反推", "Reverse", "逆推力"),
+    fan_cowl=("風扇整流罩", "Fan cowls", "ファンカウル"),
+    service_door=("上艙門", "Upper door", "上部ドア"),
+    cabin_doors=("下艙門與踏階", "Lower door & steps", "下部ドアとステップ")
+    if PA
+    else ("客艙門", "Cabin door", "客室ドア"),
+    cargo_aft=("行李門", "Baggage hatch", "荷物扉"),
+    engine_access=("引擎檢查蓋", "Cowl access", "点検口"),
+)
+hull()
+gear(0, "N")
+for side, tag in SIDES:
+    wing(side, tag)
+    gear(side, tag)
+    if JET:
+        turbofan(side, tag)
+if not JET:
+    propeller()
+empennage()
+d.recalc_normals()
+ctrl = [
+    (i, tr(*v), -1 if i in ["steer", "elevators", "ailerons", "rudder", "trim"] else 0)
+    for i, v in labels.items()
+    if any(r["channel"] == i for r in d.RIG.values())
+]
+eng = (X(a.turbine[0]), *a.turbine[1:3]) if JET else (X(start), 0, a.prop[3])
+anchors = dict(
+    engine=eng,
+    cockpit=point(roof, 0.6),
+    windshield=point(a.glass[0] + 0.22, 1.28),
+    fuselage=point(0.45 * L, 1.57),
+    wing=wp(TIP * 0.53, 0.5, 1, 1),
+    wingtip=wp(TIP - a.wing[-1], 0.32, 1, 1),
+    vstab=(X(a.tail[1]), 0, H * 0.87),
+    hstab=(X(L - 0.81), a.tail[3] * 0.63, a.tail[4]),
+    gear=(X(M), track / 2, tyre),
+)
+opts = dict(
+    wheelRadius=tyre * c.SCALE,
+    wheelCycleTurns=5,
+    fixedGear=FIXED,
+    betaProp=ID == "m500",
+    takeoffFlaps=0.36,
+)
+if not JET:
+    opts["propellerBlades"] = a.prop[0]
+c.SCALE = 12 / L
+lo, hi = d.export_model(
+    ID, ID, "SKY ARCHIVE / " + ID + " / " + a.engine, ctrl, anchors, demo, takeoff=opts
+)
+assert max(abs(hi[0] - lo[0] - L), abs(hi[1] - lo[1] - B), abs(hi[2] - H), abs(lo[2])) < 0.042, (lo, hi)

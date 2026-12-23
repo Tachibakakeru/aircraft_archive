@@ -6,7 +6,8 @@
     "ja": "CJファミリーで最長航続・最高性能の単独操縦対応型です。"
   },
   "sources": [
-    "https://cessna.txtav.com/en/citation/cj4"
+    "https://cessna.txtav.com/en/citation/cj4",
+    "https://tadistributors.com/wp-content/uploads/2016/03/SD-CJ4-Unit-0200-to-TBD-2015-Oct.pdf#page=8"
   ],
   "specifications": {
     "機組員與載客": [
@@ -21,8 +22,16 @@
     ],
     "尺寸": [
       [
+        "全長",
+        "16.26 m"
+      ],
+      [
         "翼展",
-        "15.5 m"
+        "15.77 m"
+      ],
+      [
+        "全高",
+        "4.69 m"
       ]
     ],
     "性能": [
@@ -37,5 +46,328 @@
         "2 × Williams FJ44-4A"
       ]
     ]
+  },
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ],
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "en": "Overall profile",
+      "summary": {
+        "zh": "CJ 家族中航程與性能最高的單人駕駛型。",
+        "en": "The longest-range and highest-performance single-pilot member of the CJ family.",
+        "ja": "CJファミリーで最長航続・最高性能の単独操縦対応型です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationcj4/overview.jpg?v=2cd150198473",
+          "caption": {
+            "zh": "Citation CJ4 · 整體外型（同系列實拍裁切）",
+            "en": "Citation CJ4 · Overall profile (family reference, cropped)",
+            "ja": "Citation CJ4 · 全体外観（同系列機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_Citation_CJ4_525C_N194ME_FDK_MD1.jpg",
+          "author": "Acroterion",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "從側面比較風擋、側窗和第一扇客艙窗的距離。",
+        "en": "Compare the gap from the cockpit side glass to the first cabin window.",
+        "ja": "操縦席の側窓から客室の最前列の窓までの間隔に注目してください。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationcj4/cockpit.jpg?v=4c377bccecbc",
+          "caption": {
+            "zh": "Citation CJ4 · 駕駛艙外觀（同系列實拍裁切）",
+            "en": "Citation CJ4 · Cockpit exterior (family reference, cropped)",
+            "ja": "Citation CJ4 · 操縦室外観（同系列機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_Citation_CJ4_525C_N194ME_FDK_MD1.jpg",
+          "author": "Acroterion",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "en": "Cockpit windows",
+      "summary": {
+        "zh": "前窗沿機鼻弧面轉向側窗，黑色窗框標出兩者的交界。",
+        "en": "Trace the centre post and the change of angle at the side window.",
+        "ja": "中央の支柱から側窓までガラスの角度が変わる様子を確認できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationcj4/windshield.jpg?v=2772dc280bc2",
+          "caption": {
+            "zh": "Citation CJ4 · 駕駛艙外窗（同系列實拍裁切）",
+            "en": "Citation CJ4 · Cockpit windows (family reference, cropped)",
+            "ja": "Citation CJ4 · コックピット窓（同系列機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_Citation_CJ4_525C_N194ME_FDK_MD1.jpg",
+          "author": "Acroterion",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "全長 16.26 m。此模型每側配置 5 扇客艙窗，駕駛側窗另計。",
+        "en": "Length 16.26 m. This model has 5 cabin windows per side, excluding cockpit glazing.",
+        "ja": "全長 16.26 m。模型の客室窓は操縦席を除き片側 5 枚です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationcj4/fuselage.jpg?v=b8500bb9f8e2",
+          "caption": {
+            "zh": "Citation CJ4 · 機身（同系列實拍裁切）",
+            "en": "Citation CJ4 · Fuselage (family reference, cropped)",
+            "ja": "Citation CJ4 · 胴体（同系列機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_Citation_CJ4_525C_N194ME_FDK_MD1.jpg",
+          "author": "Acroterion",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎",
+        "en": "Engines",
+        "ja": "エンジン"
+      },
+      "en": "Engines",
+      "summary": {
+        "zh": "2 × Williams FJ44-4A · 尾段兩側各一具，外側整流罩可開啟。",
+        "en": "2 × Williams FJ44-4A · Aft-mounted pair with opening outboard fan cowls.",
+        "ja": "2 × Williams FJ44-4A · 後部の左右に各1基を配置し外側のカウルを開閉できます。"
+      },
+      "specs": [
+        [
+          "推力",
+          "2 × 16.11 kN"
+        ]
+      ],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationcj4/engine.jpg?v=08af6d45460a",
+          "caption": {
+            "zh": "Citation CJ4 · 引擎（同系列實拍裁切）",
+            "en": "Citation CJ4 · Engines (family reference, cropped)",
+            "ja": "Citation CJ4 · エンジン（同系列機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_Citation_CJ4_525C_N194ME_FDK_MD1.jpg",
+          "author": "Acroterion",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "主翼後掠明顯，Gen3 的翼尖向上收束。",
+        "en": "The swept wing ends in a short upturned tip on the Gen3.",
+        "ja": "後退した主翼の先端が Gen3 では上へ曲がります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationcj4/wingtip.jpg?v=d5de6f16ece6",
+          "caption": {
+            "zh": "Citation CJ4 · 翼尖（同系列實拍裁切）",
+            "en": "Citation CJ4 · Wingtip (family reference, cropped)",
+            "ja": "Citation CJ4 · 翼端（同系列機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_525C_Citation_Jet_CJ4_(cn_208,_D-COCO)_2024-07-13_Andre_Gerwing_Collection_ID_020630.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "翼展 15.77 m。內側襟翼改變翼型，外側副翼左右差動。",
+        "en": "Span 15.77 m. Inboard flaps change camber while the outer ailerons move differentially.",
+        "ja": "翼幅 15.77 m。内側にフラップ、外側に左右逆に動く補助翼があります。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "Gen3 增加上翹小翼。展開上下減速板時，可從翼下觀察下半片。",
+        "en": "Gen3 adds winglets. Look beneath the wing to see the lower half of the speed brake.",
+        "ja": "Gen3 はウィングレットを追加。下から見るとスピードブレーキの下側が確認できます。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationcj4/wing.jpg?v=d8e3929b405c",
+          "caption": {
+            "zh": "Citation CJ4 · 主翼（同系列實拍裁切）",
+            "en": "Citation CJ4 · Wing (family reference, cropped)",
+            "ja": "Citation CJ4 · 主翼（同系列機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_525C_Citation_Jet_CJ4_(cn_208,_D-COCO)_2024-07-13_Andre_Gerwing_Collection_ID_020630.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "Vertical stabilizer",
+      "summary": {
+        "zh": "全高 4.69 m。垂直尾翼後緣為方向舵，控制偏航。",
+        "en": "Overall height 4.69 m. The rudder at the rear of the fin controls yaw.",
+        "ja": "全高 4.69 m。垂直尾翼の後縁にある方向舵でヨーを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationcj4/vstab.jpg?v=bc679416857e",
+          "caption": {
+            "zh": "Citation CJ4 · 垂直尾翼（同系列實拍裁切）",
+            "en": "Citation CJ4 · Vertical stabilizer (family reference, cropped)",
+            "ja": "Citation CJ4 · 垂直尾翼（同系列機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_Citation_CJ4_525C_N194ME_FDK_MD1.jpg",
+          "author": "Acroterion",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "Horizontal stabilizer",
+      "summary": {
+        "zh": "平尾位於垂尾上端，升降舵沿平尾後緣偏轉。",
+        "en": "A high T-tail carries the elevators along its trailing edge.",
+        "ja": "T 字尾翼の水平尾翼後縁に昇降舵を備えます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationcj4/hstab.jpg?v=f54863209d1d",
+          "caption": {
+            "zh": "Citation CJ4 · 水平尾翼（同系列實拍裁切）",
+            "en": "Citation CJ4 · Horizontal stabilizer (family reference, cropped)",
+            "ja": "Citation CJ4 · 水平尾翼（同系列機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_Citation_CJ4_525C_N194ME_FDK_MD1.jpg",
+          "author": "Acroterion",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "前輪向前收，主輪往翼根收。",
+        "en": "The nose gear folds forward and the main gear folds inward.",
+        "ja": "前脚は前方、主脚は内側に格納されます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationcj4/gear.jpg?v=7119972e1c71",
+          "caption": {
+            "zh": "Citation CJ4 · 起落架（同系列實拍裁切）",
+            "en": "Citation CJ4 · Landing gear (family reference, cropped)",
+            "ja": "Citation CJ4 · 着陸装置（同系列機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_Citation_CJ4_525C_N194ME_FDK_MD1.jpg",
+          "author": "Acroterion",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    }
   }
 }

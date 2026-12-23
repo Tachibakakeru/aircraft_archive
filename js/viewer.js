@@ -142,7 +142,7 @@ function loadData(){
   if (local){
     try { return Promise.resolve(JSON.parse(local)); } catch {}
   }
-  return fetch(`data/${MODEL_ID}.json?v=${["a321xlr", "a321n", "e190e2", "atr72f", "b37m", "b38m", "b39m", "b3xm", "e175", "e195e2", "c919", "a35k", "a338", "a339", "b78x", "b779", "b77f", "b763f", "c909", "c5a", "c5b", "c5c", "g500", "g600", "g700", "global5500", "global6500", "global7500", "cl650", "g400", "g800", "cl3500", "global8000", "c172", "c182", "c182t", "c206", "c208", "c208b", "archerlx", "archerdx", "da20", "da40", "kodiak900", "sr20", "sr22", "sr22t", "p2010", "pmentor", "velise", "slingtsi", "rv10", "rv14"].includes(MODEL_ID) ? 300 : MODEL_ID === "a319n" ? 274 : MODEL_ID === "a320n" ? 272 : MODEL_ID === "atr72" ? 260 : MODEL_ID === "c5m" ? 236 : 210}`).then(r => { if(!r.ok) throw 0; return r.json(); });
+  return fetch(`data/${MODEL_ID}.json?v=${["a321xlr", "a321n", "e190e2", "atr72f", "b37m", "b38m", "b39m", "b3xm", "e175", "e195e2", "c919", "a35k", "a338", "a339", "b78x", "b779", "b77f", "b763f", "c909", "c5a", "c5b", "c5c", "g500", "g600", "g700", "global5500", "global6500", "global7500", "cl650", "g400", "g800", "cl3500", "global8000", "c172", "c182", "c182t", "c206", "c208", "c208b", "archerlx", "archerdx", "da20", "da40", "kodiak900", "sr20", "sr22", "sr22t", "p2010", "pmentor", "velise", "slingtsi", "rv10", "rv14", "citationm2", "citationcj3", "citationcj4", "citationxls", "citationlat", "citationlong", "m350", "m500", "pilot100i", "bonanza"].includes(MODEL_ID) ? 302 : MODEL_ID === "a319n" ? 274 : MODEL_ID === "a320n" ? 272 : MODEL_ID === "atr72" ? 260 : MODEL_ID === "c5m" ? 236 : 210}`).then(r => { if(!r.ok) throw 0; return r.json(); });
 }
 
 // 3D 模型是可選的（尚未建模的機型只有規格文案，
@@ -151,7 +151,7 @@ function loadData(){
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetch(`models/${MODEL_ID}.json?v=301`).then(r => r.ok ? r.json() : null).catch(() => null)
+  fetch(`models/${MODEL_ID}.json?v=305`).then(r => r.ok ? r.json() : null).catch(() => null)
 ]).then(([DATA, MODEL]) => init(DATA, MODEL || { parts: {}, anchors: {}, meta: {} }))
   .catch(() => fail(I18N.t("viewer.loaderror").replace("{id}", MODEL_ID)));
 

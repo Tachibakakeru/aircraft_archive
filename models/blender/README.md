@@ -597,3 +597,54 @@ python tools/build_silhouettes.py
 python tools/make_thumb.py models/kodiak900.json assets/thumb_kodiak900.png --solid
 python -c "from tools.build_silhouettes import silhouette; silhouette('kodiak900')"
 ```
+
+## v302｜六款 Citation、Piper 三型及 Bonanza（2026-12-23）
+
+原創外觀教學模型。機長、翼展、機高採公開規格，站位由圖面、實拍比例估計。下表的原廠圖按發行版註明。Citation 早期機型照片只用於同系列外觀參考。相片與逐部位裁切來源、作者和授權保存在各型 data JSON 的 images，原廠文件只供比對。對照 Longitude 2012 預案的十字尾與 85 ft 翼展後，捨棄其平面比例，以量產 T 尾及 21.01 m 翼展重新放樣。
+
+| 機型與外形資料 | 長 × 翼展 × 高（公尺） | 對照 | 判讀與限制 |
+|---|---|---|---|
+| [Cessna Citation M2 Gen3](https://cessna.txtav.com/en/citation/m2) | 12.98 × 14.39 × 4.24 | [原廠圖](https://africair.com/wp-content/uploads/2016/03/SD-M2-Unit-0900-to-TBD-2015-Oct.pdf#page=8)、[實拍](https://commons.wikimedia.org/wiki/File:Cessna_525_Citation_M2_%28cn_909,_D-IANP%29_2024-10-08_Andre_Gerwing_Collection_ID_022223.jpg) | M2 原廠圖搭配 Gen3 正側視圖。短艙、4 個客艙窗位與上翹翼尖。 |
+| [Cessna Citation CJ3 Gen3](https://cessna.txtav.com/en/citation/cj3) | 15.59 × 16.26 × 4.62 | [原廠圖](https://tadistributors.com/wp-content/uploads/2016/03/SD-CJ3-Unit-0451-to-TBD-2015-Oct.pdf#page=8)、[實拍](https://commons.wikimedia.org/wiki/File:Cessna_525B_CitationJet_CJ3%2B_%28cn_479,_D-CUGF%29_2024-08-29_Andre_Gerwing_Collection_ID_021785.jpg) | CJ3+ 原廠圖搭配 Gen3 正側視圖。六窗、4.88 m 輪距、低平翼尖。 |
+| [Cessna Citation CJ4 Gen3](https://cessna.txtav.com/en/citation/cj4) | 16.26 × 15.77 × 4.69 | [原廠圖](https://tadistributors.com/wp-content/uploads/2016/03/SD-CJ4-Unit-0200-to-TBD-2015-Oct.pdf#page=8)、[實拍](https://commons.wikimedia.org/wiki/File:Cessna_Citation_CJ4_525C_N194ME_FDK_MD1.jpg) | 原 CJ4 圖，翼展及上翹小翼以 Gen3 為準。 |
+| [Cessna Citation XLS Gen2](https://d21buns5ku92am.cloudfront.net/69280/documents/45590-1633990213-Cessna%20Citation%20XLS%20Gen2%20Product%20Card-c477cd.pdf#page=2) | 16 × 17.17 × 5.23 | [原廠圖](https://tadistributors.com/wp-content/uploads/2016/03/SD-XLS-Unit-6172-to-TBD-2015-Oct.pdf#page=8)、[實拍](https://commons.wikimedia.org/wiki/File:Cessna_560XL_Citation_XLS_%28cn_5712,_G-LEAX%29_2024-04-18_Andre_Gerwing_Collection_ID_018095.jpg) | XLS+ 原廠圖配 Gen2 尺寸。十字尾翼、雙瓣反推。 |
+| [Cessna Citation Latitude](https://cessna.txtav.com/en/citation/latitude) | 18.97 × 22.05 × 6.35 | [原廠圖](https://tadistributors.com/wp-content/uploads/2016/03/SD-Latitude-Unit-0031-to-TBD-2015-Oct.pdf#page=8)、[實拍](https://commons.wikimedia.org/wiki/File:Cessna_680A_-_Citation_Latitude_%28c-n_443,_CS-LUD%29_2026-10-19_Andre_Gerwing_Collection_ID_031792.jpg) | 原廠圖與現行規格。每翼三段襟翼、五片擾流板。 |
+| [Cessna Citation Longitude](https://cessna.txtav.com/-/media/cessna/files/product-cards/citation/citation_longitude_product_card.pdf#page=2) | 22.3 × 21.01 × 5.92 | [原廠圖](https://cessna.txtav.com/en/citation/longitude)、[實拍](https://commons.wikimedia.org/wiki/File:N740VM_%2855180983383%29.jpg) | 量產型原廠左、右及正視圖配實機腹面照片。未取得量產型正投影俯視圖。 |
+| [Piper M350](https://www.piper.com/wp-content/uploads/2021/02/2021_M350-Spec-Book_Lo-Res.pdf#page=3) | 8.8 × 13.1 × 3.4 | [原廠圖](https://www.intaerotechamt.com/Piper/PA46%20POH.pdf#page=18)、[實拍](https://commons.wikimedia.org/wiki/File:Piper_PA-46_M350_%28VH-NCA%29_at_Wagga_Wagga_Airport.jpg) | PA-46-350P 手冊與 M350 外形圖。前行李艙與上下登機門。 |
+| [Piper M500](https://www.piper.com/wp-content/uploads/2026/01/2026_M500_Brochure.pdf#page=5) | 9 × 13.1 × 3.4 | [原廠圖](https://www.piper.com/wp-content/uploads/2021/02/2021_M500-Spec-Book_Lo-Res.pdf#page=3)、[實拍](https://commons.wikimedia.org/wiki/File:Piper_Meridian_M500_LV-KIR_en_el_Aeropuerto_Internacional_de_Posadas_%2801%29.jpg) | M500 規格冊三面圖。四葉槳、側排氣管與分扇登機門。 |
+| [Piper Pilot 100i](https://www.piper.com/model/pilot-100i/) | 7.315 × 10.82 × 2.223 | [原廠圖](https://www.tampabayaviation.com/wp-content/uploads/2023/11/Pilot-100i-e-POH.pdf#page=14)、[實拍](https://commons.wikimedia.org/wiki/File:Piper_PA-28-181_Pilot_100i_%28N8581A,_cn_28020159%29_%284-9-2024%29.png) | Pilot 100i 飛行手冊 Figure 1-1。固定輪架、全動平尾及反伺服片。 |
+| [Beechcraft Bonanza G36](https://ee45728f75.clvaw-cdnwnd.com/fb27bf10296933013ab7cd99b9ff6972/200031587-ab46bab46c/G36%20POH-compressed.pdf?ph=ee45728f75#page=36) | 8.38 × 10.21 × 2.62 | [原廠圖](https://ee45728f75.clvaw-cdnwnd.com/fb27bf10296933013ab7cd99b9ff6972/200031587-ab46bab46c/G36%20POH-compressed.pdf?ph=ee45728f75#page=36)、[實拍](https://commons.wikimedia.org/wiki/File:Beech_G36_Bonanza_ZS-BON_%2826005439470%29.jpg) | G36 手冊 Section 1。上反角、常規尾、右側艙門。 |
+
+- 航機沿機鼻向後以公尺定站。共用放樣、分件與輸出方法，尺寸、窗列、翼根弦長、後掠、翼尖曲率、平尾高度和輪距逐型設定。引擎沿用 E195-E2 產生工具中的發動機基礎網格方法。FJ44 為固定尾管，三款大機以雙瓣反推示意，翼上沒有臆加的縫翼。M500 使用反槳距與槳距互鎖。扇葉數、扇軸塗裝未掌握足夠逐具證據，不統一添加防鳥螺旋。都是單軸輪架，沒有套用大型客機多軸輪架的抬頭角。
+- 機身分段曲面、活動整流罩、輪艙及動作以目視辨識為目的。主輪艙內部未完全挖空，座艙及門後為局部凹槽，沒有完整內裝。轉速、操縱角、支柱運動、反推連桿、襟翼導軌、擾流板作動筒及各型減速板分段是示意。收放時遵循單一滑桿時序，碰撞驗證限檢查程式列出的接觸對，未涵蓋任意滑桿組合。
+- 以 `tools/light_specs.py` 的鍵作為機型 id。例如在專案根目錄執行下列 PowerShell 指令。GLB 回匯測試會逐一載入全批十架。縮圖用 `--solid`，剪影使用 `python tools/build_silhouettes.py`，盤點執行 `python tools/check_model_inventory.py`。
+
+```powershell
+$id = "citationlat"
+& D:/blender.exe -b --python-exit-code 1 -P tools/build_light_aircraft.py -- $id
+& D:/blender.exe -b "models/blender/$id.blend" --python-exit-code 1 -P tools/check_light_aircraft.py
+& D:/blender.exe -b "models/blender/$id.blend" --python-exit-code 1 -P tools/export_blender_glb.py
+& D:/blender.exe -b --python-exit-code 1 -P tools/check_light_glb.py
+python tools/make_thumb.py "models/$id.json" "assets/thumb_$id.png" --solid
+```
+
+### Citation 行李門與後置引擎檢查（v303）
+
+- Longitude 依 [Aviation Week 的實機使用回饋](https://aviationweek.com/business-aviation/aircraft-propulsion/20twenty-longitude-cessnas-super-mid-flagship) 把門設於左引擎前方，先向內解座，再沿機身內側向上收。前六分之一行程用各片網格的 slide，其後才旋轉。GLB 的示範時間軸在第 223 至 301 格開關門，第 230 與 295 格為內移完成、尚未上收的位置。
+- Latitude 依 [Cessna Latitude Specification & Description 第 12 頁](https://tadistributors.com/wp-content/uploads/2016/03/SD-Latitude-Unit-0031-to-TBD-2015-Oct.pdf#page=12) 將行李門設在左側吊架下方，門內附踏階。下翻鉸鏈、兩機的門框尺寸、開角、行程、內襯與織帶均為展示近似。
+- Blender 背景執行 `tools/check_cargo_engines.py`，以站內 v2 網格測試貨艙、散貨與行李門。門與整流罩、反推或檢查蓋各自從 0 到 100% 取樣，每隔 1% 檢查三角面相交。轉子與槳葉固定於停放姿態，未涵蓋特殊裝載坡道或擺尾。可在指令末加 `-- citationlong citationlat` 限定機型。兩架另執行 `tools/check_light_aircraft.py` 檢查翼根、機腹、門框與內裝，並以 `tools/check_light_glb.py` 確認匯出後的開關時序。
+
+### 舊外部模型待辦
+
+截至 v302，以下 19 型沒有可動節點，等缺模全數完成後再製作。逐型來源保留在 `data/model_inventory.json` 的 `staticModels`。另有 25 型有舊式動作但沒有獨立控制或轉子，另列 `legacyMotionModels`。
+
+- Flightradar24　Airbus A220-100、Airbus A220-300、Airbus A318、Airbus A319、Airbus A320、Airbus A330-300、Airbus Beluga、Boeing 747-8、Boeing 757-300、Bombardier Dash 8 Q400、BAe 146、Leonardo AW139。
+- FlightGear　McDonnell Douglas DC-9-30、McDonnell Douglas MD-82、McDonnell Douglas DC-10-30、McDonnell Douglas MD-11、Boeing 707-320、Boeing 717、Boeing 727-200。
+
+### v304 引擎檢查蓋及維修視角
+
+- `tools/build_light_aircraft.py` 的 m500、m350、pilot100i、bonanza 改以機身曲面實際切孔，左右蓋板各沿上緣轉動。機架、檢查口尺寸、管線走向及 66° 開角都是展示近似。M500 後段為收起的前輪預留空間。
+- `tools/build_ga_blender.py` 的 archerlx、archerdx、c172、c182、c182t、c206、c208、c208b、da20、da40、kodiak900、p2010、pmentor、rv10、rv14、slingtsi、sr20、sr22、sr22t、velise 保留各自的小檢查口。上述 24 型共用 `tools/engine_bay.py`，依動力配置與機體站位建模。重建原模型後以 `tools/export_blender_glb.py` 另匯出 GLB。
+- atr72、atr72f 的左右短艙及 concorde 的腹部檢修口使用局部曲面、機匣加強環、接頭與管路。完成原有地面開口與機體改型之後，對這三型各執行 `blender -b models/blender/<id>.blend --python-exit-code 1 -P tools/add_engine_bays.py`。這一步替換 Powerplant 前綴的靜態設備，保留原有貼圖與鉸鏈，並同步輸出三種格式。
+- 參考 [Piper M500](https://www.piper.com/model/m500/)、[Pratt & Whitney PT6A](https://app.prattwhitney.com/2016-07-11-Grob-Aircraft-Selects-Iconic-PT6A-Engine-for-Aircraft-Update-Program)、[Lycoming TIO-540-AE2A](https://www.lycoming.com/sites/default/files/file/2025-09/60297-27%20-%20TIO-540-AE2A%20Series.pdf#page=15)、[Continental 500](https://continental.aero/500-series-avgas-engines/)、[CD-155](https://continental.aero/cd-155/)、[Austro E4](https://www.diamondaircraft.com/en/austro-engine/e4-series/overview/)、[Rotax 916](https://www.flyrotax.com/products/916-is-c)、[Velis Electro](https://www.pipistrel-aircraft.com/products/velis-electro/)、[PW100](https://app.prattwhitney.com/2024-07-23-RTXs-Pratt-Whitney-Canada-Celebrates-40-Years-of-PW100-Engine-Family)、[Olympus 593 實機照片](https://commons.wikimedia.org/wiki/File:Olympus_593_arp.jpg)。僅呈現檢視口可見的典型構造，不供維修使用。
+- `tools/check_engine_access.py` 掃描 engine_access 及 fan_cowl。每片蓋按面積取 128 點測鄰近外皮，對新增設備逐扇測 101 種角度，並沿蓋板法線取樣設備可見性。Citation M2、CJ3 的近距離提示來自獨立風扇機匣，另用 `tools/check_light_aircraft.py` 檢查。這些抽樣不涵蓋任意視角或所有可能的動作組合。

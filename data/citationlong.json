@@ -6,6 +6,7 @@
     "ja": "低い客室高度と長距離性能を重視するCitationのスーパー・ミッドサイズ旗艦です。"
   },
   "sources": [
+    "https://cessna.txtav.com/-/media/cessna/files/product-cards/citation/citation_longitude_product_card.pdf#page=2",
     "https://cessna.txtav.com/en/citation/longitude"
   ],
   "specifications": {
@@ -21,8 +22,16 @@
     ],
     "尺寸": [
       [
+        "全長",
+        "22.3 m"
+      ],
+      [
         "翼展",
-        "21.0 m"
+        "21.01 m"
+      ],
+      [
+        "全高",
+        "5.92 m"
       ]
     ],
     "性能": [
@@ -37,5 +46,328 @@
         "2 × Honeywell HTF7700L"
       ]
     ]
+  },
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ],
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "en": "Overall profile",
+      "summary": {
+        "zh": "Citation 家族的超中型旗艦，主打低客艙高度與長航程。",
+        "en": "Citation's super-midsize flagship, emphasizing low cabin altitude and long range.",
+        "ja": "低い客室高度と長距離性能を重視するCitationのスーパー・ミッドサイズ旗艦です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationlong/overview.jpg?v=e310b0caf696",
+          "caption": {
+            "zh": "Citation Longitude · 整體外型（實拍裁切）",
+            "en": "Citation Longitude · Overall profile (crop)",
+            "ja": "Citation Longitude · 全体外観（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N740VM_(55180983383).jpg",
+          "author": "Liam Thompson",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "從側面比較風擋、側窗和第一扇客艙窗的距離。",
+        "en": "Compare the gap from the cockpit side glass to the first cabin window.",
+        "ja": "操縦席の側窓から客室の最前列の窓までの間隔に注目してください。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationlong/cockpit.jpg?v=1e0e39b7f8df",
+          "caption": {
+            "zh": "Citation Longitude · 駕駛艙外觀（實拍裁切）",
+            "en": "Citation Longitude · Cockpit exterior (crop)",
+            "ja": "Citation Longitude · 操縦室外観（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N740VM_(55180983383).jpg",
+          "author": "Liam Thompson",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "en": "Cockpit windows",
+      "summary": {
+        "zh": "前窗沿機鼻弧面轉向側窗，黑色窗框標出兩者的交界。",
+        "en": "Trace the centre post and the change of angle at the side window.",
+        "ja": "中央の支柱から側窓までガラスの角度が変わる様子を確認できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationlong/windshield.jpg?v=5502bb4f94db",
+          "caption": {
+            "zh": "Citation Longitude · 駕駛艙外窗（實拍裁切）",
+            "en": "Citation Longitude · Cockpit windows (crop)",
+            "ja": "Citation Longitude · コックピット窓（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N740VM_(55180983383).jpg",
+          "author": "Liam Thompson",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "全長 22.3 m。此模型每側配置 7 扇客艙窗，駕駛側窗另計。",
+        "en": "Length 22.3 m. This model has 7 cabin windows per side, excluding cockpit glazing.",
+        "ja": "全長 22.3 m。模型の客室窓は操縦席を除き片側 7 枚です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationlong/fuselage.jpg?v=742287ef8894",
+          "caption": {
+            "zh": "Citation Longitude · 機身（實拍裁切）",
+            "en": "Citation Longitude · Fuselage (crop)",
+            "ja": "Citation Longitude · 胴体（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_700_Citation_Longitude_(N823QS,_cn_700-0061)_(1-30-2023).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎",
+        "en": "Engines",
+        "ja": "エンジン"
+      },
+      "en": "Engines",
+      "summary": {
+        "zh": "2 × Honeywell HTF7700L · 尾段兩側各一具，外側整流罩可開啟。",
+        "en": "2 × Honeywell HTF7700L · Aft-mounted pair with opening outboard fan cowls.",
+        "ja": "2 × Honeywell HTF7700L · 後部の左右に各1基を配置し外側のカウルを開閉できます。"
+      },
+      "specs": [
+        [
+          "推力",
+          "2 × 34.10 kN"
+        ]
+      ],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationlong/engine.jpg?v=8bde58576d7c",
+          "caption": {
+            "zh": "Citation Longitude · 引擎（實拍裁切）",
+            "en": "Citation Longitude · Engines (crop)",
+            "ja": "Citation Longitude · エンジン（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N740VM_(55180983383).jpg",
+          "author": "Liam Thompson",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "後掠翼末端轉為大幅上翹的小翼，與 Latitude 對照。",
+        "en": "Compare the high swept winglets with the softer curve on the Latitude.",
+        "ja": "Latitude と比べ、後退翼の先端が大きく上へ立ち上がります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationlong/wingtip.jpg?v=151b1a9aaf30",
+          "caption": {
+            "zh": "Citation Longitude · 翼尖（實拍裁切）",
+            "en": "Citation Longitude · Wingtip (crop)",
+            "ja": "Citation Longitude · 翼端（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N740VM_(55180983383).jpg",
+          "author": "Liam Thompson",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "翼展 21.01 m。內側襟翼改變翼型，外側副翼左右差動。",
+        "en": "Span 21.01 m. Inboard flaps change camber while the outer ailerons move differentially.",
+        "ja": "翼幅 21.01 m。内側にフラップ、外側に左右逆に動く補助翼があります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationlong/wing.jpg?v=97fec383e1ab",
+          "caption": {
+            "zh": "Citation Longitude · 主翼（實拍裁切）",
+            "en": "Citation Longitude · Wing (crop)",
+            "ja": "Citation Longitude · 主翼（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N740VM_(55180983383).jpg",
+          "author": "Liam Thompson",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "Vertical stabilizer",
+      "summary": {
+        "zh": "全高 5.92 m。垂直尾翼後緣為方向舵，控制偏航。",
+        "en": "Overall height 5.92 m. The rudder at the rear of the fin controls yaw.",
+        "ja": "全高 5.92 m。垂直尾翼の後縁にある方向舵でヨーを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationlong/vstab.jpg?v=cc4d03934840",
+          "caption": {
+            "zh": "Citation Longitude · 垂直尾翼（實拍裁切）",
+            "en": "Citation Longitude · Vertical stabilizer (crop)",
+            "ja": "Citation Longitude · 垂直尾翼（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N740VM_(55180983383).jpg",
+          "author": "Liam Thompson",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "Horizontal stabilizer",
+      "summary": {
+        "zh": "平尾位於垂尾上端，升降舵沿平尾後緣偏轉。",
+        "en": "A high T-tail carries the elevators along its trailing edge.",
+        "ja": "T 字尾翼の水平尾翼後縁に昇降舵を備えます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationlong/hstab.jpg?v=491783e009cb",
+          "caption": {
+            "zh": "Citation Longitude · 水平尾翼（實拍裁切）",
+            "en": "Citation Longitude · Horizontal stabilizer (crop)",
+            "ja": "Citation Longitude · 水平尾翼（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N740VM_(55180983383).jpg",
+          "author": "Liam Thompson",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "前輪向前收，主輪往翼根收。",
+        "en": "The nose gear folds forward and the main gear folds inward.",
+        "ja": "前脚は前方、主脚は内側に格納されます。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "前後輪軸距 9.63 m，主輪距 2.95 m。從正面可分辨每根支柱下的雙輪。",
+        "en": "Wheelbase is 9.63 m and main track is 2.95 m. Look head-on for two tyres on each leg.",
+        "ja": "ホイールベースは9.63 m、主脚の輪距は2.95 m。各脚の複列タイヤを正面から確認できます。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationlong/gear.jpg?v=1554f6f20c50",
+          "caption": {
+            "zh": "Citation Longitude · 起落架（實拍裁切）",
+            "en": "Citation Longitude · Landing gear (crop)",
+            "ja": "Citation Longitude · 着陸装置（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N740VM_(55180983383).jpg",
+          "author": "Liam Thompson",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    }
   }
 }

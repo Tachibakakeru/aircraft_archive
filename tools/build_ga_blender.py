@@ -203,6 +203,10 @@ for k,end in ((0,lid0),(lid0,lid1),(lid1,len(rows)-1)):
         lid=k==lid0 and lo==2
         sheet('Oil inspection lid' if lid else 'Cowl',[ (q+[q[0]])[lo:hi+1] for q in rows[k:end+1]],'pearl' if lid else 'white','engine','oil_access' if lid else None)
 mesh('Front plate',rows[0],[tuple(range(32))],'white','engine')
+if REFINED:
+    mesh('Firewall',rows[-1],[tuple(range(32))],'rim','engine',smooth=False)
+from engine_bay import powerplant
+powerplant(ID, X, lip + .065, F - .047, W, axis)
 bar('Prop shaft',P(hub,0,axis),P(lip+.05,0,axis),.068,'rim','engine',rot)
 for sign,tag in SIDES:
     if not CAR and not KOD and not VEL:
@@ -660,7 +664,8 @@ else:
             cargo=side==(-1 if PA else 1)
             bay(end,E,None,2 if PA else 1,lo=belt-.05 if cargo else sill)
             if cargo:
-                joint('baggage',P(E-.64,side*W,belt-.05),(1,0,0),side*rad(72),'cargo_aft','fuselage')
+                # Keep the upper lip clear of the fixed 12 mm skin during the swing.
+                joint('baggage',P(E-.64,side*(W+.012),belt-.05),(1,0,0),side*rad(72),'cargo_aft','fuselage')
                 bay(end,E-.64,None,0,hi=belt-.05)
                 bay(E-.64,E,'baggage',0,hi=belt-.05)
     if not PA:

@@ -6,7 +6,8 @@
     "ja": "短距離性能と立って移動できる客室を特徴とする中型Citationの最新型です。"
   },
   "sources": [
-    "https://cessna.txtav.com/en/citation/xls-gen2"
+    "https://d21buns5ku92am.cloudfront.net/69280/documents/45590-1633990213-Cessna%20Citation%20XLS%20Gen2%20Product%20Card-c477cd.pdf#page=2",
+    "https://tadistributors.com/wp-content/uploads/2016/03/SD-XLS-Unit-6172-to-TBD-2015-Oct.pdf#page=8"
   ],
   "specifications": {
     "機組員與載客": [
@@ -21,8 +22,16 @@
     ],
     "尺寸": [
       [
+        "全長",
+        "16 m"
+      ],
+      [
         "翼展",
-        "17.2 m"
+        "17.17 m"
+      ],
+      [
+        "全高",
+        "5.23 m"
       ]
     ],
     "性能": [
@@ -37,5 +46,323 @@
         "2 × Pratt & Whitney Canada PW545C"
       ]
     ]
+  },
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ],
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "en": "Overall profile",
+      "summary": {
+        "zh": "以短場性能和直立客艙見長的中型 Citation 最新升級。",
+        "en": "The latest midsize Citation evolution, known for short-field performance and a stand-up cabin.",
+        "ja": "短距離性能と立って移動できる客室を特徴とする中型Citationの最新型です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationxls/overview.jpg?v=fe1d3dc7f79f",
+          "caption": {
+            "zh": "Citation XLS · 整體外型（同系列實拍裁切）",
+            "en": "Citation XLS · Overall profile (family reference, cropped)",
+            "ja": "Citation XLS · 全体外観（同系列機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_560XL_Citation_XLS_(cn_5712,_G-LEAX)_2024-04-18_Andre_Gerwing_Collection_ID_018095.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "從側面比較風擋、側窗和第一扇客艙窗的距離。",
+        "en": "Compare the gap from the cockpit side glass to the first cabin window.",
+        "ja": "操縦席の側窓から客室の最前列の窓までの間隔に注目してください。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationxls/cockpit.jpg?v=83de2bdf0052",
+          "caption": {
+            "zh": "Citation XLS · 駕駛艙外觀（同系列實拍裁切）",
+            "en": "Citation XLS · Cockpit exterior (family reference, cropped)",
+            "ja": "Citation XLS · 操縦室外観（同系列機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_560XL_Citation_XLS_(cn_5712,_G-LEAX)_2024-04-18_Andre_Gerwing_Collection_ID_018095.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "en": "Cockpit windows",
+      "summary": {
+        "zh": "前窗沿機鼻弧面轉向側窗，黑色窗框標出兩者的交界。",
+        "en": "Trace the centre post and the change of angle at the side window.",
+        "ja": "中央の支柱から側窓までガラスの角度が変わる様子を確認できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationxls/windshield.jpg?v=4dea458ced07",
+          "caption": {
+            "zh": "Citation XLS · 駕駛艙外窗（同系列實拍裁切）",
+            "en": "Citation XLS · Cockpit windows (family reference, cropped)",
+            "ja": "Citation XLS · コックピット窓（同系列機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_560XL_Citation_XLS_(cn_5712,_G-LEAX)_2024-04-18_Andre_Gerwing_Collection_ID_018095.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "全長 16 m。此模型每側配置 6 扇客艙窗，駕駛側窗另計。",
+        "en": "Length 16 m. This model has 6 cabin windows per side, excluding cockpit glazing.",
+        "ja": "全長 16 m。模型の客室窓は操縦席を除き片側 6 枚です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationxls/fuselage.jpg?v=22058b6ac33f",
+          "caption": {
+            "zh": "Citation XLS · 機身（同系列實拍裁切）",
+            "en": "Citation XLS · Fuselage (family reference, cropped)",
+            "ja": "Citation XLS · 胴体（同系列機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_560XL_Citation_XLS_(cn_5712,_G-LEAX)_2024-04-18_Andre_Gerwing_Collection_ID_018095.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎",
+        "en": "Engines",
+        "ja": "エンジン"
+      },
+      "en": "Engines",
+      "summary": {
+        "zh": "2 × Pratt & Whitney Canada PW545C · 尾段兩側各一具，外側整流罩可開啟。",
+        "en": "2 × Pratt & Whitney Canada PW545C · Aft-mounted pair with opening outboard fan cowls.",
+        "ja": "2 × Pratt & Whitney Canada PW545C · 後部の左右に各1基を配置し外側のカウルを開閉できます。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "PW545C 的反推門在尾噴口後方合攏，讓噴流轉向。試著比較反推與打開檢查罩的動作。",
+        "en": "The PW545C target doors close behind the nozzle to redirect exhaust. Compare them with the fan cowls.",
+        "ja": "PW545C の逆推力ドアは排気口の後ろで閉じて流れを変えます。ファンカウルとの違いを確認できます。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationxls/engine.jpg?v=b71550b9b3c6",
+          "caption": {
+            "zh": "Citation XLS · 引擎（同系列實拍裁切）",
+            "en": "Citation XLS · Engines (family reference, cropped)",
+            "ja": "Citation XLS · エンジン（同系列機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_560XL_Citation_XLS_(cn_5712,_G-LEAX)_2024-04-18_Andre_Gerwing_Collection_ID_018095.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "近直翼配上低平的翼端，平尾裝在垂尾中段。",
+        "en": "Look for low tips on an almost straight wing and a mid-fin tailplane.",
+        "ja": "直線に近い主翼と低い翼端、垂直尾翼中段の水平尾翼が特徴です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationxls/wingtip.jpg?v=0f16f9300431",
+          "caption": {
+            "zh": "Citation XLS · 翼尖（同系列實拍裁切）",
+            "en": "Citation XLS · Wingtip (family reference, cropped)",
+            "ja": "Citation XLS · 翼端（同系列機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_560XL_Citation_XLS_(cn_5712,_G-LEAX)_2024-04-18_Andre_Gerwing_Collection_ID_018095.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "翼展 17.17 m。內側襟翼改變翼型，外側副翼左右差動。",
+        "en": "Span 17.17 m. Inboard flaps change camber while the outer ailerons move differentially.",
+        "ja": "翼幅 17.17 m。内側にフラップ、外側に左右逆に動く補助翼があります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationxls/wing.jpg?v=d2551a4fb9e0",
+          "caption": {
+            "zh": "Citation XLS · 主翼（同系列實拍裁切）",
+            "en": "Citation XLS · Wing (family reference, cropped)",
+            "ja": "Citation XLS · 主翼（同系列機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_560XL_Citation_XLS_(cn_5712,_G-LEAX)_2024-04-18_Andre_Gerwing_Collection_ID_018095.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "Vertical stabilizer",
+      "summary": {
+        "zh": "全高 5.23 m。垂直尾翼後緣為方向舵，控制偏航。",
+        "en": "Overall height 5.23 m. The rudder at the rear of the fin controls yaw.",
+        "ja": "全高 5.23 m。垂直尾翼の後縁にある方向舵でヨーを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationxls/vstab.jpg?v=e4b59937e827",
+          "caption": {
+            "zh": "Citation XLS · 垂直尾翼（同系列實拍裁切）",
+            "en": "Citation XLS · Vertical stabilizer (family reference, cropped)",
+            "ja": "Citation XLS · 垂直尾翼（同系列機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_560XL_Citation_XLS_(cn_5712,_G-LEAX)_2024-04-18_Andre_Gerwing_Collection_ID_018095.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "Horizontal stabilizer",
+      "summary": {
+        "zh": "平尾在垂尾中段穿過，位置低於其他五款 Citation。",
+        "en": "The cruciform tailplane sits lower than on the other five Citations.",
+        "ja": "十字尾翼で、ほかの5機種の Citation より水平尾翼が低い位置にあります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationxls/hstab.jpg?v=81fcf6031cc9",
+          "caption": {
+            "zh": "Citation XLS · 水平尾翼（同系列實拍裁切）",
+            "en": "Citation XLS · Horizontal stabilizer (family reference, cropped)",
+            "ja": "Citation XLS · 水平尾翼（同系列機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_560XL_Citation_XLS_(cn_5712,_G-LEAX)_2024-04-18_Andre_Gerwing_Collection_ID_018095.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "前輪向前收，主輪往翼根收。",
+        "en": "The nose gear folds forward and the main gear folds inward.",
+        "ja": "前脚は前方、主脚は内側に格納されます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationxls/gear.jpg?v=f27a1ba9bcc5",
+          "caption": {
+            "zh": "Citation XLS · 起落架（同系列實拍裁切）",
+            "en": "Citation XLS · Landing gear (family reference, cropped)",
+            "ja": "Citation XLS · 着陸装置（同系列機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_560XL_Citation_XLS_(cn_5712,_G-LEAX)_2024-04-18_Andre_Gerwing_Collection_ID_018095.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    }
   }
 }

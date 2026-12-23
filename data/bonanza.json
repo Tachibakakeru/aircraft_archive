@@ -6,7 +6,7 @@
     "ja": "歴史あるBonanza系列から発展した6座・通常尾翼の単発旅行機です。"
   },
   "sources": [
-    "https://beechcraft.txtav.com/en/bonanza-g36"
+    "https://ee45728f75.clvaw-cdnwnd.com/fb27bf10296933013ab7cd99b9ff6972/200031587-ab46bab46c/G36%20POH-compressed.pdf?ph=ee45728f75#page=36"
   ],
   "specifications": {
     "機組員與載客": [
@@ -21,8 +21,16 @@
     ],
     "尺寸": [
       [
+        "全長",
+        "8.38 m"
+      ],
+      [
         "翼展",
-        "10.2 m"
+        "10.21 m"
+      ],
+      [
+        "全高",
+        "2.62 m"
       ]
     ],
     "性能": [
@@ -37,5 +45,323 @@
         "1 × Continental IO-550-B"
       ]
     ]
+  },
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ],
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "en": "Overall profile",
+      "summary": {
+        "zh": "V 尾早期家族後續發展出的六座傳統尾翼單發旅行機。",
+        "en": "A six-seat conventional-tail single-engine tourer descended from the historic Bonanza family.",
+        "ja": "歴史あるBonanza系列から発展した6座・通常尾翼の単発旅行機です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/bonanza/overview.jpg?v=47be82b0ac01",
+          "caption": {
+            "zh": "Bonanza G36 · 整體外型（實拍裁切）",
+            "en": "Bonanza G36 · Overall profile (crop)",
+            "ja": "Bonanza G36 · 全体外観（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Beech_G36_Bonanza_ZS-BON_(26005439470).jpg",
+          "author": "Bob Adams from Amanzimtoti, South Africa",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "從側面比較風擋、側窗和第一扇客艙窗的距離。",
+        "en": "Compare the gap from the cockpit side glass to the first cabin window.",
+        "ja": "操縦席の側窓から客室の最前列の窓までの間隔に注目してください。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/bonanza/cockpit.jpg?v=d1c95fd0c2c2",
+          "caption": {
+            "zh": "Bonanza G36 · 駕駛艙外觀（實拍裁切）",
+            "en": "Bonanza G36 · Cockpit exterior (crop)",
+            "ja": "Bonanza G36 · 操縦室外観（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N190L_Beechcraft_Bonanza_G36_(Private_Owner)_(45982518274).jpg",
+          "author": "James from Cheltenham, Gloucestershire",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "en": "Cockpit windows",
+      "summary": {
+        "zh": "前窗沿機鼻弧面轉向側窗，黑色窗框標出兩者的交界。",
+        "en": "Trace the centre post and the change of angle at the side window.",
+        "ja": "中央の支柱から側窓までガラスの角度が変わる様子を確認できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/bonanza/windshield.jpg?v=c2edb4beaee9",
+          "caption": {
+            "zh": "Bonanza G36 · 駕駛艙外窗（實拍裁切）",
+            "en": "Bonanza G36 · Cockpit windows (crop)",
+            "ja": "Bonanza G36 · コックピット窓（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N190L_Beechcraft_Bonanza_G36_(Private_Owner)_(45982518274).jpg",
+          "author": "James from Cheltenham, Gloucestershire",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "全長 8.38 m。此模型每側配置 3 扇客艙窗，駕駛側窗另計。",
+        "en": "Length 8.38 m. This model has 3 cabin windows per side, excluding cockpit glazing.",
+        "ja": "全長 8.38 m。模型の客室窓は操縦席を除き片側 3 枚です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/bonanza/fuselage.jpg?v=f2779a3dfb37",
+          "caption": {
+            "zh": "Bonanza G36 · 機身（實拍裁切）",
+            "en": "Bonanza G36 · Fuselage (crop)",
+            "ja": "Bonanza G36 · 胴体（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N190L_Beechcraft_Bonanza_G36_(Private_Owner)_(45982518274).jpg",
+          "author": "James from Cheltenham, Gloucestershire",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎與螺旋槳",
+        "en": "Engine and propeller",
+        "ja": "エンジンとプロペラ"
+      },
+      "en": "Engine and propeller",
+      "summary": {
+        "zh": "1 × Continental IO-550-B · 機鼻單發，帶動 3 葉螺旋槳。",
+        "en": "1 × Continental IO-550-B · Single nose-mounted engine driving a 3-blade propeller.",
+        "ja": "1 × Continental IO-550-B · 機首のエンジンで 3 枚のプロペラを回します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/bonanza/engine.jpg?v=98b1637698b5",
+          "caption": {
+            "zh": "Bonanza G36 · 引擎與螺旋槳（實拍裁切）",
+            "en": "Bonanza G36 · Engine and propeller (crop)",
+            "ja": "Bonanza G36 · エンジンとプロペラ（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N190L_Beechcraft_Bonanza_G36_(Private_Owner)_(45982518274).jpg",
+          "author": "James from Cheltenham, Gloucestershire",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "從前方觀察主翼上反角，翼尖明顯高於翼根。",
+        "en": "Viewed head-on, dihedral sets the tips well above the roots.",
+        "ja": "正面から見ると上反角により翼端が翼根より高くなっています。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/bonanza/wingtip.jpg?v=dab2f6d9b21b",
+          "caption": {
+            "zh": "Bonanza G36 · 翼尖（實拍裁切）",
+            "en": "Bonanza G36 · Wingtip (crop)",
+            "ja": "Bonanza G36 · 翼端（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Beech_G36_Bonanza_ZS-BON_(26005439470).jpg",
+          "author": "Bob Adams from Amanzimtoti, South Africa",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "翼展 10.21 m。內側襟翼改變翼型，外側副翼左右差動。",
+        "en": "Span 10.21 m. Inboard flaps change camber while the outer ailerons move differentially.",
+        "ja": "翼幅 10.21 m。内側にフラップ、外側に左右逆に動く補助翼があります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/bonanza/wing.jpg?v=936af5135700",
+          "caption": {
+            "zh": "Bonanza G36 · 主翼（實拍裁切）",
+            "en": "Bonanza G36 · Wing (crop)",
+            "ja": "Bonanza G36 · 主翼（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Beech_G36_Bonanza_ZS-BON_(26005439470).jpg",
+          "author": "Bob Adams from Amanzimtoti, South Africa",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "Vertical stabilizer",
+      "summary": {
+        "zh": "全高 2.62 m。垂直尾翼後緣為方向舵，控制偏航。",
+        "en": "Overall height 2.62 m. The rudder at the rear of the fin controls yaw.",
+        "ja": "全高 2.62 m。垂直尾翼の後縁にある方向舵でヨーを制御します。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "G36 採傳統單垂尾。早期 Bonanza 著名的 V 尾則用兩片斜置尾翼同時負責俯仰與偏航。",
+        "en": "The G36 has a conventional fin. Earlier V-tail Bonanzas combined pitch and yaw control on two inclined surfaces.",
+        "ja": "G36 は通常の垂直尾翼を装備。初期の V 尾翼型では傾斜した2枚の翼がピッチとヨーを担います。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/bonanza/vstab.jpg?v=51c845dfe4f3",
+          "caption": {
+            "zh": "Bonanza G36 · 垂直尾翼（實拍裁切）",
+            "en": "Bonanza G36 · Vertical stabilizer (crop)",
+            "ja": "Bonanza G36 · 垂直尾翼（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Beech_G36_Bonanza_ZS-BON_(26005439470).jpg",
+          "author": "Bob Adams from Amanzimtoti, South Africa",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "Horizontal stabilizer",
+      "summary": {
+        "zh": "常規平尾的後緣設升降舵，另有配平片。",
+        "en": "The conventional tailplane has elevators and a trim tab.",
+        "ja": "水平尾翼の後縁に昇降舵とトリムタブがあります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/bonanza/hstab.jpg?v=1a6de3dba46d",
+          "caption": {
+            "zh": "Bonanza G36 · 水平尾翼（實拍裁切）",
+            "en": "Bonanza G36 · Horizontal stabilizer (crop)",
+            "ja": "Bonanza G36 · 水平尾翼（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N190L_Beechcraft_Bonanza_G36_(Private_Owner)_(45982518274).jpg",
+          "author": "James from Cheltenham, Gloucestershire",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "可收放前三點式，主輪朝機身中心線收起。",
+        "en": "Retractable tricycle gear with inward-folding main legs.",
+        "ja": "引込式の三車輪で主脚は胴体側に収納されます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/bonanza/gear.jpg?v=71eafe5eca4e",
+          "caption": {
+            "zh": "Bonanza G36 · 起落架（實拍裁切）",
+            "en": "Bonanza G36 · Landing gear (crop)",
+            "ja": "Bonanza G36 · 着陸装置（実機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Beech_G36_Bonanza_ZS-BON_(26005439470).jpg",
+          "author": "Bob Adams from Amanzimtoti, South Africa",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
+    }
   }
 }

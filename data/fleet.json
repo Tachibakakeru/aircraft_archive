@@ -1976,17 +1976,17 @@
         "ja": "ビジネス機"
       },
       "firstFlight": "—",
-      "span": "14.4 m",
+      "span": "14.39 m",
       "seats": "最多 7",
       "tagline": {
         "zh": "配備 Garmin G3000、Autoland 與自動油門的入門 Citation。",
         "en": "An entry-level Citation with Garmin G3000, Autoland, and autothrottles.",
         "ja": "Garmin G3000、Autoland、自動推力制御を備える入門Citationです。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_citationm2.png",
       "icao": "C25M",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "citationcj3",
@@ -1998,17 +1998,17 @@
         "ja": "ビジネス機"
       },
       "firstFlight": "—",
-      "span": "16.7 m",
+      "span": "16.26 m",
       "seats": "最多 9",
       "tagline": {
         "zh": "在 CJ3 平台加入新世代航電、自動油門與緊急自動降落。",
         "en": "A CJ3 evolution with new-generation avionics, autothrottles, and emergency autoland.",
         "ja": "CJ3に新世代アビオニクス、自動推力制御、緊急自動着陸を加えた型です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_citationcj3.png",
       "icao": "C25B",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "citationcj4",
@@ -2020,17 +2020,17 @@
         "ja": "ビジネス機"
       },
       "firstFlight": "—",
-      "span": "15.5 m",
+      "span": "15.77 m",
       "seats": "最多 10",
       "tagline": {
         "zh": "CJ 家族中航程與性能最高的單人駕駛型。",
         "en": "The longest-range and highest-performance single-pilot member of the CJ family.",
         "ja": "CJファミリーで最長航続・最高性能の単独操縦対応型です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_citationcj4.png",
       "icao": "C25C",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "citationxls",
@@ -2042,17 +2042,17 @@
         "ja": "ビジネス機"
       },
       "firstFlight": "—",
-      "span": "17.2 m",
+      "span": "17.17 m",
       "seats": "最多 12",
       "tagline": {
         "zh": "以短場性能和直立客艙見長的中型 Citation 最新升級。",
         "en": "The latest midsize Citation evolution, known for short-field performance and a stand-up cabin.",
         "ja": "短距離性能と立って移動できる客室を特徴とする中型Citationの最新型です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_citationxls.png",
       "icao": "C56X",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "citationlat",
@@ -2064,17 +2064,17 @@
         "ja": "ビジネス機"
       },
       "firstFlight": "2014",
-      "span": "22.1 m",
+      "span": "22.05 m",
       "seats": "最多 9",
       "tagline": {
         "zh": "以平地板寬客艙為特色的中型 Citation。",
         "en": "A midsize Citation distinguished by its wide, flat-floor cabin.",
         "ja": "幅広いフラットフロア客室を特徴とする中型Citationです。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_citationlat.png",
       "icao": "C68A",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "citationlong",
@@ -2086,17 +2086,17 @@
         "ja": "ビジネス機"
       },
       "firstFlight": "2016",
-      "span": "21.0 m",
+      "span": "21.01 m",
       "seats": "最多 12",
       "tagline": {
         "zh": "Citation 家族的超中型旗艦，主打低客艙高度與長航程。",
         "en": "Citation's super-midsize flagship, emphasizing low cabin altitude and long range.",
         "ja": "低い客室高度と長距離性能を重視するCitationのスーパー・ミッドサイズ旗艦です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_citationlong.png",
       "icao": "C700",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "hondajet",
@@ -2322,17 +2322,17 @@
         "ja": "ピストン一般航空"
       },
       "firstFlight": "—",
-      "span": "10.2 m",
+      "span": "10.21 m",
       "seats": "最多 6",
       "tagline": {
         "zh": "V 尾早期家族後續發展出的六座傳統尾翼單發旅行機。",
         "en": "A six-seat conventional-tail single-engine tourer descended from the historic Bonanza family.",
         "ja": "歴史あるBonanza系列から発展した6座・通常尾翼の単発旅行機です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_bonanza.png",
       "icao": "BE36",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "baron",
@@ -2483,10 +2483,10 @@
         "en": "A pressurized M-Class single turboprop focused on operating efficiency.",
         "ja": "運用効率と加圧快適性を重視するM-Class単発ターボプロップです。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_m500.png",
       "icao": "P46T",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "m350",
@@ -2505,10 +2505,10 @@
         "en": "One of the few current single-engine piston touring aircraft with a pressurized cabin.",
         "ja": "現行機では数少ない加圧客室付き単発ピストン旅行機です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_m350.png",
       "icao": "PA46",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "archerlx",
@@ -2562,17 +2562,17 @@
         "ja": "飛行訓練機"
       },
       "firstFlight": "—",
-      "span": "10.7 m",
+      "span": "10.82 m",
       "seats": "最多 3",
       "tagline": {
         "zh": "為飛行學校成本與耐用性設計的三座入門訓練機。",
         "en": "A three-seat primary trainer designed around flight-school cost and durability.",
         "ja": "飛行学校のコストと耐久性を重視した3座初等練習機です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_pilot100i.png",
       "icao": "P28A",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "seminole",

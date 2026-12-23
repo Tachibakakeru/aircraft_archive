@@ -1,0 +1,162 @@
+"""Blender -b models/blender/<id>.blend -P tools/check_light_aircraft.py"""
+
+import json, sys
+from pathlib import Path
+import bpy
+from mathutils import Vector, Matrix
+from mathutils.bvhtree import BVHTree
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from light_specs import TYPES
+
+id = Path(bpy.data.filepath).stem
+spec = TYPES[id]
+model = json.loads((Path(bpy.data.filepath).parents[1] / (id + ".json")).read_text("utf8"))
+rig = {s["id"]: s for s in model["surfaces"]}
+assert len(rig) == len(model["surfaces"])
+assert sum(s["channel"] == "wheels" for s in rig.values()) == 3
+assert sum("rpm" in s for s in rig.values()) == (2 if spec.turbine else 1)
+assert sum(s["channel"] == "flaps" for s in rig.values()) == spec.flaps * 2
+assert ("leg_N" in rig) == (id != "pilot100i")
+
+
+def local(v, scale=1):
+    return Vector((v[0], -v[2], v[1])) * scale
+
+
+def pose(t):
+    result = {None: Matrix.Identity(4)}
+    for k, s in rig.items():
+        f = t
+        for (l, u), (r, v) in zip(s.get("motion", []), s.get("motion", [])[1:]):
+            if l <= t <= r:
+                f = u + (v - u) * (t - l) / (r - l)
+                break
+        if s["channel"] in ("steer", "wheels"):
+            f = 0
+        p = local(s["pv"], spec.size[0] / 12)
+        transform = (
+            result[s.get("parent")]
+            @ Matrix.Translation(p)
+            @ Matrix.Rotation(s["angle"] * f, 4, local(s["ax"]))
+            @ Matrix.Translation(-p)
+        )
+        slides = {(tuple(e["slide"]), e["slideEnd"]) for e in s["e"] if "slide" in e}
+        if slides:
+            assert len(slides) == 1 and all("slide" in e for e in s["e"])
+            delta, end = slides.pop()
+            transform @= Matrix.Translation(local(delta, spec.size[0] / 12) * min(1, t / end))
+        result[k] = transform
+    return result
+
+
+scene = bpy.context.scene
+scene.frame_set(1)
+objs = [o for o in scene.objects if o.type == "MESH"]
+
+
+def group(*names):
+    return [o for o in objs if o.name.startswith(names)]
+
+
+assert len(group("Tyre")) == (6 if id in ("citationlat", "citationlong") else 3)
+for loc, width, orient, role in spec.doors:
+    tag = 'L' if orient > 0 else 'R'
+    expected = role + tag
+    if loc < (spec.glass[1]+spec.glass[-1])/2 < loc+width:
+        glass = group('Cockpit side '+tag)
+        assert len(glass)==4 and all(ob.get('joint')==expected for ob in glass), id
+    if role != 'cabin_doors' or id not in ('m350','m500'):
+        count = sum(loc<s<loc+width for s,_ in spec.windows)
+        panes = [ob for ob in group('Cabin window '+tag) if ob.get('joint')==expected]
+        assert len(panes)==4*count, (id, expected, count)
+
+
+def baked(obs):
+    by = {}
+    for o in obs:
+        vs, fs = by.setdefault(o.get("joint"), ([], []))
+        i = len(vs)
+        vs.extend(v.co.copy() for v in o.data.vertices)
+        fs.extend(tuple(i + n for n in p.vertices) for p in o.data.polygons)
+    return by
+
+
+def tree(data, matrices):
+    verts = []
+    faces = []
+    for k, (v, f) in data.items():
+        i = len(verts)
+        m = matrices[k]
+        verts.extend(m @ pt for pt in v)
+        faces.extend([tuple(i + x for x in face) for face in f] if i else f)
+    return BVHTree.FromPolygons(verts, faces)
+
+
+groups = {
+    "flap": group("Flap panel"),
+    "rail": group("Fixed rail"),
+    "canoe": group("Moving canoe"),
+    "spar": group("Rear spar"),
+    "brake": group("Brake leaf"),
+    "ram": group("Actuator"),
+    "wheel": group("Tyre", "Hub", "Fork", "Shock body", "Scissors", "Oleo"),
+    "door": group("Nose bay leaf", "Sequenced inner door", "Leg shield"),
+    "rudder": group("Rudder"),
+    "elevator": group("Elevator", "Anti-servo tab"),
+    "wing": [o for o in objs if o.get("partId") == "wing" and not o.get("joint")],
+    "prop": group("Twisted blade"),
+    "cover": group("Inspection hatch", "Cowl fastener"),
+    "hatch": [o for o in objs if o.get("joint", "").startswith("cabin_doors")],
+    "upper": [o for o in objs if o.get("joint", "").startswith("service_door")],
+    "fan": group("Fan cowl"),
+    "case": group("Fan casing"),
+    "pylon": group("Engine pylon"),
+    "hold": [o for o in objs if o.get("joint", "").startswith("cargo_aft")],
+    "engine": [o for o in objs if o.get("partId") == "engine"],
+}
+pairs = [
+    ("flap", "rail"),
+    ("flap", "canoe"),
+    ("canoe", "rail"),
+    ("flap", "spar"),
+    ("brake", "ram"),
+    ("wheel", "door"),
+    ("rudder", "elevator"),
+    ("prop", "cover"),
+    ("fan", "pylon"),
+    ("fan", "case"),
+    ("upper", "hatch"),
+    ("flap", "hatch"),
+    ("brake", "flap"),
+]
+if id in ("citationlong", "citationlat"):
+    for name in ("Luggage jamb", "Luggage sill", "Luggage lining", "Luggage webbing",
+                 "Luggage runner", "Wing belly fairing", "Cabin loft"):
+        groups[name] = group(name)
+        assert groups[name], name
+        pairs.append(("hold", name))
+    pairs.extend([("hold", "wing"), ("hold", "flap"), ("hold", "brake")])
+if spec.turbine:
+    pairs.append(("hold", "engine"))
+else:
+    groups["equipment"] = group("Powerplant ")
+    groups["edge"] = group("Access rim", "Access jamb")
+    groups["cowling"] = [o for o in group("Cabin loft") if o["partId"] == "engine"]
+    assert groups["equipment"] and groups["edge"] and groups["cowling"]
+    pairs.extend([("cover", "edge"), ("cover", "cowling"), ("cover", "equipment"),
+                  ("cover", "hold"), ("wheel", "equipment"), ("door", "equipment")])
+pairs = [(x, y) for x, y in pairs if groups[x] and groups[y]]
+tables = {k: baked(groups[k]) for pair in pairs for k in pair}
+static = {k: tree(data, pose(0)) for k, data in tables.items() if set(data) == {None}}
+errors = {}
+for n in range(101):
+    m = pose(n / 100)
+    trees = {k: static.get(k) or tree(v, m) for k, v in tables.items()}
+    for x, y in pairs:
+        if trees[x].overlap(trees[y]):
+            errors.setdefault((x, y), []).append(n)
+for pair, t in errors.items():
+    print("Contact", pair, min(t), max(t), len(t))
+assert not errors, id
+print("PASS", id, len(pairs), "pairs x 101 poses")

@@ -6,7 +6,8 @@
     "ja": "CJ3に新世代アビオニクス、自動推力制御、緊急自動着陸を加えた型です。"
   },
   "sources": [
-    "https://cessna.txtav.com/en/citation/cj3"
+    "https://cessna.txtav.com/en/citation/cj3",
+    "https://tadistributors.com/wp-content/uploads/2016/03/SD-CJ3-Unit-0451-to-TBD-2015-Oct.pdf#page=8"
   ],
   "specifications": {
     "機組員與載客": [
@@ -21,8 +22,16 @@
     ],
     "尺寸": [
       [
+        "全長",
+        "15.59 m"
+      ],
+      [
         "翼展",
-        "16.7 m"
+        "16.26 m"
+      ],
+      [
+        "全高",
+        "4.62 m"
       ]
     ],
     "性能": [
@@ -37,5 +46,328 @@
         "2 × Williams FJ44-3A"
       ]
     ]
+  },
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ],
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "en": "Overall profile",
+      "summary": {
+        "zh": "在 CJ3 平台加入新世代航電、自動油門與緊急自動降落。",
+        "en": "A CJ3 evolution with new-generation avionics, autothrottles, and emergency autoland.",
+        "ja": "CJ3に新世代アビオニクス、自動推力制御、緊急自動着陸を加えた型です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationcj3/overview.jpg?v=1eaa5fb9f0fa",
+          "caption": {
+            "zh": "Citation CJ3+ · 整體外型（同系列實拍裁切）",
+            "en": "Citation CJ3+ · Overall profile (family reference, cropped)",
+            "ja": "Citation CJ3+ · 全体外観（同系列機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_525B_CitationJet_CJ3%2B_(cn_479,_D-CUGF)_2024-08-29_Andre_Gerwing_Collection_ID_021785.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "從側面比較風擋、側窗和第一扇客艙窗的距離。",
+        "en": "Compare the gap from the cockpit side glass to the first cabin window.",
+        "ja": "操縦席の側窓から客室の最前列の窓までの間隔に注目してください。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationcj3/cockpit.jpg?v=64688cde2807",
+          "caption": {
+            "zh": "Citation CJ3+ · 駕駛艙外觀（同系列實拍裁切）",
+            "en": "Citation CJ3+ · Cockpit exterior (family reference, cropped)",
+            "ja": "Citation CJ3+ · 操縦室外観（同系列機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_525B_CitationJet_CJ3%2B_(cn_479,_D-CUGF)_2024-08-29_Andre_Gerwing_Collection_ID_021785.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "en": "Cockpit windows",
+      "summary": {
+        "zh": "前窗沿機鼻弧面轉向側窗，黑色窗框標出兩者的交界。",
+        "en": "Trace the centre post and the change of angle at the side window.",
+        "ja": "中央の支柱から側窓までガラスの角度が変わる様子を確認できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationcj3/windshield.jpg?v=9aa27121cb46",
+          "caption": {
+            "zh": "Citation CJ3+ · 駕駛艙外窗（同系列實拍裁切）",
+            "en": "Citation CJ3+ · Cockpit windows (family reference, cropped)",
+            "ja": "Citation CJ3+ · コックピット窓（同系列機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_525B_CitationJet_CJ3%2B_(cn_479,_D-CUGF)_2024-08-29_Andre_Gerwing_Collection_ID_021785.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "全長 15.59 m。此模型每側配置 6 扇客艙窗，駕駛側窗另計。",
+        "en": "Length 15.59 m. This model has 6 cabin windows per side, excluding cockpit glazing.",
+        "ja": "全長 15.59 m。模型の客室窓は操縦席を除き片側 6 枚です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationcj3/fuselage.jpg?v=3482d3ce79d5",
+          "caption": {
+            "zh": "Citation CJ3+ · 機身（同系列實拍裁切）",
+            "en": "Citation CJ3+ · Fuselage (family reference, cropped)",
+            "ja": "Citation CJ3+ · 胴体（同系列機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_525B_CitationJet_CJ3%2B_(cn_479,_D-CUGF)_2024-08-29_Andre_Gerwing_Collection_ID_021785.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎",
+        "en": "Engines",
+        "ja": "エンジン"
+      },
+      "en": "Engines",
+      "summary": {
+        "zh": "2 × Williams FJ44-3A · 尾段兩側各一具，外側整流罩可開啟。",
+        "en": "2 × Williams FJ44-3A · Aft-mounted pair with opening outboard fan cowls.",
+        "ja": "2 × Williams FJ44-3A · 後部の左右に各1基を配置し外側のカウルを開閉できます。"
+      },
+      "specs": [
+        [
+          "推力",
+          "2 × 12.54 kN"
+        ]
+      ],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationcj3/engine.jpg?v=a9f1464dfbc0",
+          "caption": {
+            "zh": "Citation CJ3+ · 引擎（同系列實拍裁切）",
+            "en": "Citation CJ3+ · Engines (family reference, cropped)",
+            "ja": "Citation CJ3+ · エンジン（同系列機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N264CE_Cessna_525B_Citation_CJ3%2B_3.jpg",
+          "author": "Kakoula10",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "由機翼前緣向外看，翼尖低平，與 M2 的小翼形狀不同。",
+        "en": "Follow the leading edge to the low tip and compare it with the M2.",
+        "ja": "前縁に沿って、M2 とは異なる低い翼端を確認できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationcj3/wingtip.jpg?v=bebb0f5df71c",
+          "caption": {
+            "zh": "Citation CJ3+ · 翼尖（同系列實拍裁切）",
+            "en": "Citation CJ3+ · Wingtip (family reference, cropped)",
+            "ja": "Citation CJ3+ · 翼端（同系列機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_525B_CitationJet_CJ3%2B_(cn_479,_D-CUGF)_2024-08-29_Andre_Gerwing_Collection_ID_021785.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "翼展 16.26 m。內側襟翼改變翼型，外側副翼左右差動。",
+        "en": "Span 16.26 m. Inboard flaps change camber while the outer ailerons move differentially.",
+        "ja": "翼幅 16.26 m。内側にフラップ、外側に左右逆に動く補助翼があります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationcj3/wing.jpg?v=d2656fcbbd88",
+          "caption": {
+            "zh": "Citation CJ3+ · 主翼（同系列實拍裁切）",
+            "en": "Citation CJ3+ · Wing (family reference, cropped)",
+            "ja": "Citation CJ3+ · 主翼（同系列機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_525B_CitationJet_CJ3%2B_(cn_479,_D-CUGF)_2024-08-29_Andre_Gerwing_Collection_ID_021785.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "Vertical stabilizer",
+      "summary": {
+        "zh": "全高 4.62 m。垂直尾翼後緣為方向舵，控制偏航。",
+        "en": "Overall height 4.62 m. The rudder at the rear of the fin controls yaw.",
+        "ja": "全高 4.62 m。垂直尾翼の後縁にある方向舵でヨーを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationcj3/vstab.jpg?v=c4a8f177e33a",
+          "caption": {
+            "zh": "Citation CJ3+ · 垂直尾翼（同系列實拍裁切）",
+            "en": "Citation CJ3+ · Vertical stabilizer (family reference, cropped)",
+            "ja": "Citation CJ3+ · 垂直尾翼（同系列機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_525B_CitationJet_CJ3%2B_(cn_479,_D-CUGF)_2024-08-29_Andre_Gerwing_Collection_ID_021785.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "Horizontal stabilizer",
+      "summary": {
+        "zh": "平尾位於垂尾上端，升降舵沿平尾後緣偏轉。",
+        "en": "A high T-tail carries the elevators along its trailing edge.",
+        "ja": "T 字尾翼の水平尾翼後縁に昇降舵を備えます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationcj3/hstab.jpg?v=27e923383250",
+          "caption": {
+            "zh": "Citation CJ3+ · 水平尾翼（同系列實拍裁切）",
+            "en": "Citation CJ3+ · Horizontal stabilizer (family reference, cropped)",
+            "ja": "Citation CJ3+ · 水平尾翼（同系列機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_525B_CitationJet_CJ3%2B_(cn_479,_D-CUGF)_2024-08-29_Andre_Gerwing_Collection_ID_021785.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "前輪向前收，主輪往翼根收。",
+        "en": "The nose gear folds forward and the main gear folds inward.",
+        "ja": "前脚は前方、主脚は内側に格納されます。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "主輪輪距 4.88 m。向內收起前，左右支柱上的小型整流片會隨輪架一起轉動。",
+        "en": "The main gear has a 4.88 m track. Small leg fairings move with the inward-folding struts.",
+        "ja": "主脚の輪距は4.88 m。小さな脚カバーが主脚と一緒に内側へ回ります。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citationcj3/gear.jpg?v=301669e7d5ab",
+          "caption": {
+            "zh": "Citation CJ3+ · 起落架（同系列實拍裁切）",
+            "en": "Citation CJ3+ · Landing gear (family reference, cropped)",
+            "ja": "Citation CJ3+ · 着陸装置（同系列機・切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_525B_CitationJet_CJ3%2B_(cn_479,_D-CUGF)_2024-08-29_Andre_Gerwing_Collection_ID_021785.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    }
   }
 }

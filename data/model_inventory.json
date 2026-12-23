@@ -1,8 +1,209 @@
 {
+  "staticCount": 19,
+  "staticModels": [
+    {
+      "id": "cs100",
+      "name": "Airbus A220-100",
+      "source": "Flightradar24/fr24-3d-models (GPL-2.0)"
+    },
+    {
+      "id": "cs300",
+      "name": "Airbus A220-300",
+      "source": "Flightradar24/fr24-3d-models (GPL-2.0)"
+    },
+    {
+      "id": "a318",
+      "name": "Airbus A318",
+      "source": "Flightradar24/fr24-3d-models (GPL-2.0)"
+    },
+    {
+      "id": "a319",
+      "name": "Airbus A319",
+      "source": "Flightradar24/fr24-3d-models (GPL-2.0)"
+    },
+    {
+      "id": "a320",
+      "name": "Airbus A320",
+      "source": "Flightradar24/fr24-3d-models (GPL-2.0)"
+    },
+    {
+      "id": "a333",
+      "name": "Airbus A330-300",
+      "source": "Flightradar24/fr24-3d-models (GPL-2.0)"
+    },
+    {
+      "id": "beluga",
+      "name": "Airbus Beluga",
+      "source": "Flightradar24/fr24-3d-models (GPL-2.0)"
+    },
+    {
+      "id": "b748",
+      "name": "Boeing 747-8",
+      "source": "Flightradar24/fr24-3d-models (GPL-2.0)"
+    },
+    {
+      "id": "b753",
+      "name": "Boeing 757-300",
+      "source": "Flightradar24/fr24-3d-models (GPL-2.0)"
+    },
+    {
+      "id": "dc9",
+      "name": "McDonnell Douglas DC-9-30",
+      "source": "FlightGear FGMEMBERS-NONGPL/DC-9-32（https://github.com/FGMEMBERS-NONGPL/DC-9-32），作者 Lester Boffo，AC3D 模型轉換，CC BY-NC-SA 4.0（非商業使用），未含貼圖"
+    },
+    {
+      "id": "md80",
+      "name": "McDonnell Douglas MD-82",
+      "source": "FlightGear Octal450/MD-80（https://github.com/Octal450/MD-80）AC3D 模型轉換（GPL-2.0），未含貼圖"
+    },
+    {
+      "id": "dc10",
+      "name": "McDonnell Douglas DC-10-30",
+      "source": "FlightGear FGAddon 官方機庫 McDonnell Douglas DC-10-30 AC3D 模型轉換（GPLv2+），未含貼圖"
+    },
+    {
+      "id": "md11",
+      "name": "McDonnell Douglas MD-11",
+      "source": "FlightGear Octal450/MD-11（https://github.com/Octal450/MD-11）AC3D 模型轉換（GPL-2.0），未含貼圖；垂尾無獨立命名物件，以方向舵（rudder.l/rudder.u）代表"
+    },
+    {
+      "id": "q400",
+      "name": "Bombardier Dash 8 Q400",
+      "source": "Flightradar24/fr24-3d-models (GPL-2.0)"
+    },
+    {
+      "id": "bae146",
+      "name": "BAe 146",
+      "source": "Flightradar24/fr24-3d-models (GPL-2.0)"
+    },
+    {
+      "id": "heli",
+      "name": "Leonardo AW139",
+      "source": "Flightradar24/fr24-3d-models (GPL-2.0)"
+    },
+    {
+      "id": "b707",
+      "name": "Boeing 707-320",
+      "source": "FlightGear FGAddon 「Lake of Constance Hangar」 Boeing 707（Copyright M.Kraus，GPLv3）AC3D 模型轉換，未含貼圖（原始貼圖檔另行處理）"
+    },
+    {
+      "id": "b717",
+      "name": "Boeing 717",
+      "source": "FlightGear FGAddon 官方機庫 Boeing 717-200 AC3D 模型轉換（GPLv2+），未含貼圖"
+    },
+    {
+      "id": "b727",
+      "name": "Boeing 727-200",
+      "source": "FlightGear FGAddon 官方機庫 Boeing 727-230 AC3D 模型轉換（GPLv2+），未含貼圖；來源檔案命名不完整，部分部位依幾何位置人工比對分類"
+    }
+  ],
+  "legacyMotionCount": 25,
+  "legacyMotionModels": [
+    {
+      "id": "a332",
+      "name": "Airbus A330-200"
+    },
+    {
+      "id": "a343",
+      "name": "Airbus A340-300"
+    },
+    {
+      "id": "a346",
+      "name": "Airbus A340-600"
+    },
+    {
+      "id": "a380",
+      "name": "Airbus A380"
+    },
+    {
+      "id": "b736",
+      "name": "Boeing 737-600"
+    },
+    {
+      "id": "b737",
+      "name": "Boeing 737-700"
+    },
+    {
+      "id": "b738",
+      "name": "Boeing 737-800"
+    },
+    {
+      "id": "b739",
+      "name": "Boeing 737-900"
+    },
+    {
+      "id": "b744",
+      "name": "Boeing 747-400"
+    },
+    {
+      "id": "b752",
+      "name": "Boeing 757-200"
+    },
+    {
+      "id": "b762",
+      "name": "Boeing 767-200"
+    },
+    {
+      "id": "b763",
+      "name": "Boeing 767-300"
+    },
+    {
+      "id": "b764",
+      "name": "Boeing 767-400"
+    },
+    {
+      "id": "b772",
+      "name": "Boeing 777-200"
+    },
+    {
+      "id": "b773",
+      "name": "Boeing 777-300"
+    },
+    {
+      "id": "b788",
+      "name": "Boeing 787-8"
+    },
+    {
+      "id": "b789",
+      "name": "Boeing 787-9"
+    },
+    {
+      "id": "crj700",
+      "name": "Bombardier CRJ700"
+    },
+    {
+      "id": "crj900",
+      "name": "Bombardier CRJ900"
+    },
+    {
+      "id": "e170",
+      "name": "Embraer 170"
+    },
+    {
+      "id": "e190",
+      "name": "Embraer 190"
+    },
+    {
+      "id": "atr42",
+      "name": "ATR 42"
+    },
+    {
+      "id": "citation",
+      "name": "Cessna Citation"
+    },
+    {
+      "id": "pa28",
+      "name": "Piper PA-28"
+    },
+    {
+      "id": "ask21",
+      "name": "Schleicher ASK 21"
+    }
+  ],
   "updated": "2026-12-23",
   "fleetCount": 210,
-  "modelCount": 106,
-  "missingCount": 104,
+  "modelCount": 116,
+  "missingCount": 94,
   "missing": [
     {
       "id": "c929",
@@ -80,36 +281,6 @@
       "manufacturer": "Embraer"
     },
     {
-      "id": "citationm2",
-      "name": "Cessna Citation M2 Gen3",
-      "manufacturer": "Cessna"
-    },
-    {
-      "id": "citationcj3",
-      "name": "Cessna Citation CJ3 Gen3",
-      "manufacturer": "Cessna"
-    },
-    {
-      "id": "citationcj4",
-      "name": "Cessna Citation CJ4 Gen3",
-      "manufacturer": "Cessna"
-    },
-    {
-      "id": "citationxls",
-      "name": "Cessna Citation XLS Gen2",
-      "manufacturer": "Cessna"
-    },
-    {
-      "id": "citationlat",
-      "name": "Cessna Citation Latitude",
-      "manufacturer": "Cessna"
-    },
-    {
-      "id": "citationlong",
-      "name": "Cessna Citation Longitude",
-      "manufacturer": "Cessna"
-    },
-    {
       "id": "hondajet",
       "name": "HondaJet Elite II",
       "manufacturer": "Honda Aircraft"
@@ -128,11 +299,6 @@
       "id": "acj220",
       "name": "Airbus ACJ TwoTwenty",
       "manufacturer": "Airbus Corporate Jets"
-    },
-    {
-      "id": "bonanza",
-      "name": "Beechcraft Bonanza G36",
-      "manufacturer": "Beechcraft"
     },
     {
       "id": "baron",
@@ -162,21 +328,6 @@
     {
       "id": "m700",
       "name": "Piper M700 Fury",
-      "manufacturer": "Piper"
-    },
-    {
-      "id": "m500",
-      "name": "Piper M500",
-      "manufacturer": "Piper"
-    },
-    {
-      "id": "m350",
-      "name": "Piper M350",
-      "manufacturer": "Piper"
-    },
-    {
-      "id": "pilot100i",
-      "name": "Piper Pilot 100i",
       "manufacturer": "Piper"
     },
     {

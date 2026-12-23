@@ -16,7 +16,23 @@ def main() -> None:
         for item in aircraft
         if not (ROOT / "models" / f"{item['id']}.json").exists()
     ]
+    static, legacy = [], []
+    for item in aircraft:
+        path = ROOT / 'models' / (item['id'] + '.json')
+        if not path.exists():
+            continue
+        model = json.loads(path.read_text(encoding="utf-8"))
+        ref = {"id": item["id"], "name": item["name"]}
+        if not model.get('surfaces'):
+            ref["source"] = model.get("meta", {}).get("source", "")
+            static.append(ref)
+        elif not model.get('controls') and not any(node.get('rpm') for node in model['surfaces']):
+            legacy.append(ref)
     report = {
+        "staticCount": len(static),
+        "staticModels": static,
+        "legacyMotionCount": len(legacy),
+        "legacyMotionModels": legacy,
         "updated": date.today().isoformat(),
         "fleetCount": len(aircraft),
         "modelCount": len(aircraft) - len(missing),
@@ -27,6 +43,7 @@ def main() -> None:
         json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     assert report["fleetCount"] == report["modelCount"] + report["missingCount"]
+    print(f"{len(static)} static models, {len(legacy)} with legacy motion only.")
     print(f"{report['modelCount']}/{report['fleetCount']} entries have 3D models; {len(missing)} missing.")
 
 
