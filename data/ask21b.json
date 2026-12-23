@@ -40,7 +40,20 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/ask21b/overview.jpg?v=a78a3f40a3de",
+          "caption": {
+            "zh": "參考機 ASK 21 · 整體外型（實拍裁切，構型可能不同）",
+            "en": "ASK 21 reference · Overall profile (crop, configuration may differ)",
+            "ja": "参考機 ASK 21 · 全体外観（実写切り抜き、仕様差あり）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Schleicher_ASK_21_%28D-0721%29_02.jpg",
+          "author": "Huhu Uet",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+        }
+      ]
     },
     "cockpit": {
       "name": {
@@ -61,7 +74,20 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/ask21b/cockpit.jpg?v=704753318c61",
+          "caption": {
+            "zh": "參考機 ASK 21 · 駕駛艙（實拍裁切，構型可能不同）",
+            "en": "ASK 21 reference · Cockpit (crop, configuration may differ)",
+            "ja": "参考機 ASK 21 · コックピット（実写切り抜き、仕様差あり）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Schleicher_ASK_21_%28D-0721%29_02.jpg",
+          "author": "Huhu Uet",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+        }
+      ]
     },
     "windshield": {
       "name": {
@@ -103,7 +129,20 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/ask21b/fuselage.jpg?v=e377be9ddb25",
+          "caption": {
+            "zh": "參考機 ASK 21 · 機身與艙門（實拍裁切，構型可能不同）",
+            "en": "ASK 21 reference · Fuselage and doors (crop, configuration may differ)",
+            "ja": "参考機 ASK 21 · 胴体とドア（実写切り抜き、仕様差あり）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Schleicher_ASK_21_%28D-0721%29_02.jpg",
+          "author": "Huhu Uet",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+        }
+      ]
     },
     "engine": {
       "name": {
@@ -166,7 +205,20 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/ask21b/wing.jpg?v=92b08e8bb1d9",
+          "caption": {
+            "zh": "參考機 ASK 21 · 主翼（實拍裁切，構型可能不同）",
+            "en": "ASK 21 reference · Main wing (crop, configuration may differ)",
+            "ja": "参考機 ASK 21 · 主翼（実写切り抜き、仕様差あり）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Schleicher_ASK_21_%28D-0721%29_02.jpg",
+          "author": "Huhu Uet",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+        }
+      ]
     },
     "vstab": {
       "name": {
@@ -187,7 +239,20 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/ask21b/vstab.jpg?v=fa499b6aff08",
+          "caption": {
+            "zh": "參考機 ASK 21 · 垂直尾翼（實拍裁切，構型可能不同）",
+            "en": "ASK 21 reference · Vertical stabilizer (crop, configuration may differ)",
+            "ja": "参考機 ASK 21 · 垂直尾翼（実写切り抜き、仕様差あり）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Schleicher_ASK_21_%28D-0721%29_02.jpg",
+          "author": "Huhu Uet",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+        }
+      ]
     },
     "hstab": {
       "name": {
@@ -246,7 +311,11 @@
     "尺寸": [
       [
         "翼展",
-        "17.0 m"
+        "17 m"
+      ],
+      [
+        "機長",
+        "8.35 m"
       ]
     ],
     "性能": [

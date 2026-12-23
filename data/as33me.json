@@ -6,7 +6,8 @@
     "ja": "15m／18m翼端を交換できるAS 33高性能グライダーの電動自力発航型です。"
   },
   "sources": [
-    "https://www.alexander-schleicher.de/flugzeuge/as-33/"
+    "https://www.alexander-schleicher.de/flugzeuge/as-33/",
+    "https://www.alexander-schleicher.de/en/flugzeuge/as-33/"
   ],
   "partOrder": [
     "overview",
@@ -61,7 +62,20 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/as33me/cockpit.jpg?v=80eeeef070ac",
+          "caption": {
+            "zh": "Alexander Schleicher AS 33 Me · 駕駛艙（實拍裁切）",
+            "en": "Alexander Schleicher AS 33 Me · Cockpit (crop)",
+            "ja": "Alexander Schleicher AS 33 Me · コックピット（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Schleicher_AS_33_ME_%2C_D-KFSF%2C_AERO_Friedrichshafen_2025-0590.jpg",
+          "author": "New York-air",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     "windshield": {
       "name": {
@@ -103,7 +117,20 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/as33me/fuselage.jpg?v=0412cfc3f714",
+          "caption": {
+            "zh": "Alexander Schleicher AS 33 Me · 機身與艙門（實拍裁切）",
+            "en": "Alexander Schleicher AS 33 Me · Fuselage and doors (crop)",
+            "ja": "Alexander Schleicher AS 33 Me · 胴体とドア（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Schleicher_AS_33_ME_%2C_D-KFSF%2C_AERO_Friedrichshafen_2025-0590.jpg",
+          "author": "New York-air",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     "engine": {
       "name": {
@@ -247,6 +274,10 @@
       [
         "翼展",
         "15 / 18 m"
+      ],
+      [
+        "機長",
+        "6.5 m"
       ]
     ],
     "性能": [

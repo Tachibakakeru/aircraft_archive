@@ -61,7 +61,7 @@ function takeoffSupport(modelId, airplane, pivots, groups, smooth){
   }
   if (!tyres.length){
     for (const group of Object.values(groups)) group.traverse(c => {
-      if (!c.isMesh || group.userData.internal) return;
+      if (!c.isMesh || c.userData.rotorDisc || group.userData.internal) return;
       const p=c.geometry.attributes.position.array;
       for (let i=0;i<p.length;i+=3){
         const key=Math.floor(p[i]*100), pt=hull.get(key);
@@ -130,6 +130,108 @@ function coupledControl(meta,id){
   }
 }
 
+// Blade pitch pivots supply the actual blade count, disc axis and swept radius.
+// The GLB timeline is intentionally slow. Use a diameter-based tip speed for
+// interactive playback, not an aircraft-specific governor setting.
+function prepareHelicopterRotors(rotors, meta){
+  const rpm = THREE.MathUtils.clamp(4000 / (meta.mainDiameter || 13.8), 240, 530);
+  for (const rotor of rotors){
+    const {pivot, bladeCount} = rotor;
+    const tail = rotor.id === "tailshaft";
+    const grips = pivot.children.filter(c => c.userData.channel === (tail ? "yaw" : "collective"));
+    const count = bladeCount || grips.length;
+    if (!count) continue;
+    const blades = [];
+    if (grips.length){
+      for (const grip of grips) blades.push(...grip.children);
+    } else {
+      // The legacy helicopter's shaft contains its rigid blades directly.
+      blades.push(...pivot.children.slice(tail ? 0 : 1));
+    }
+    const {axis,base} = pivot.userData;
+    const sample = new THREE.Vector3();
+    let radius = 0;
+    for (const blade of blades){
+      blade.userData.rotorBlade = true;
+      const p = blade.geometry.attributes.position;
+      for (let i=0; i<p.count; i++){
+        sample.fromBufferAttribute(p,i).sub(base);
+        sample.addScaledVector(axis,-sample.dot(axis));
+        radius = Math.max(radius,sample.length());
+      }
+    }
+    if (!radius) continue;
+    rotor.rate = Math.sign(rotor.rate) * rpm * Math.PI/30 * (tail ? 5.1 : 1);
+    // One ring per shaft, attached in local space, so even a canted tail
+    // fan follows the airframe. No full-screen blur or duplicated blades.
+    const x = grips[0]?.userData.axis.clone() || new THREE.Vector3(1,0,0);
+    const y = new THREE.Vector3().crossVectors(axis,x).normalize();
+    const material = new THREE.ShaderMaterial({
+      transparent:true, depthWrite:false, side:THREE.DoubleSide,
+      uniforms:{
+        fade:{value:0}, sweep:{value:0}, blades:{value:count*Math.sign(rotor.rate)},
+        tip:{value:grips.length ? 1 : 0}, highlight:{value:0}
+      },
+      vertexShader:`
+        varying vec2 polar;
+        void main(){
+          polar = uv*2.0-1.0;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0);
+        }`,
+      fragmentShader:`
+        varying vec2 polar;
+        uniform float fade, sweep, blades, tip, highlight;
+        void main(){
+          float r = length(polar);
+          float a = -atan(polar.y,polar.x)*blades/6.2831853;
+          float trailing = fract(a);
+          float edge = (1.0-trailing)/(.008+.057*sweep);
+          float streak = exp(-4.0*trailing/(0.14+sweep)) + exp(-edge*edge);
+          float coat = smoothstep(.938,.950,r)*(1.0-smoothstep(.971,.982,r))*tip;
+          float rim = smoothstep(.966,.989,r);
+          float disc = smoothstep(.15,.90,sweep);
+          float density = mix(.13,.245,disc) + .085*(1.0-r) + .088*rim;
+          float alpha = density*disc + streak*mix(.72,.12,disc) + coat*.15;
+          vec3 tint = mix(vec3(.047,.082,.127),vec3(.98,.76,.28),coat*.91);
+          tint += vec3(.13,.26,.43)*highlight;
+          gl_FragColor = vec4(tint, fade*alpha*(1.0-smoothstep(.991,1.,r)));
+        }`
+    });
+    const disc = new THREE.Mesh(new THREE.RingGeometry(radius*(tail ? .17 : .115),radius,128),material);
+    disc.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,y,axis));
+    disc.userData.rotorDisc = true;
+    disc.visible = false;
+    disc.raycast = () => {};
+    pivot.add(disc);
+    rotor.disc = disc;
+    rotor.blades = blades;
+    rotor.tail = tail;
+  }
+}
+
+function animateRotor(rotor, fraction, seconds){
+  if (fraction>0){
+    const dt = Math.min(rotor.disc ? .25 : .05,seconds);
+    rotor.phase = (rotor.phase + dt * rotor.rate * fraction) % (2*Math.PI);
+    rotor.pivot.quaternion.setFromAxisAngle(rotor.pivot.userData.axis,rotor.phase);
+  }
+  if (!rotor.disc || rotor.lastFraction === fraction) return;
+  rotor.lastFraction = fraction;
+  // Tail blades cross the same sight line more often, so their trails merge earlier.
+  const speed = Math.min(1, fraction * (rotor.tail ? 2.6 : 1));
+  const fade = THREE.MathUtils.smoothstep(speed,.065,.48);
+  const solid = 1-THREE.MathUtils.smoothstep(speed,.11,.72);
+  rotor.disc.visible = fade>0;
+  rotor.disc.material.uniforms.fade.value = fade;
+  rotor.disc.material.uniforms.sweep.value = speed;
+  for (const blade of rotor.blades){
+    blade.visible = solid>0;
+    blade.material.opacity = solid;
+    blade.material.transparent = solid<1;
+    blade.material.depthWrite = solid===1;
+  }
+}
+
 function fail(html){
   overlayTag.textContent = "LOAD ERROR";
   overlayTag.style.animation = "none";
@@ -142,7 +244,7 @@ function loadData(){
   if (local){
     try { return Promise.resolve(JSON.parse(local)); } catch {}
   }
-  return fetch(`data/${MODEL_ID}.json?v=${["a321xlr", "a321n", "e190e2", "atr72f", "b37m", "b38m", "b39m", "b3xm", "e175", "e195e2", "c919", "a35k", "a338", "a339", "b78x", "b779", "b77f", "b763f", "c909", "c5a", "c5b", "c5c", "g500", "g600", "g700", "global5500", "global6500", "global7500", "cl650", "g400", "g800", "cl3500", "global8000", "c172", "c182", "c182t", "c206", "c208", "c208b", "archerlx", "archerdx", "da20", "da40", "kodiak900", "sr20", "sr22", "sr22t", "p2010", "pmentor", "velise", "slingtsi", "rv10", "rv14", "citationm2", "citationcj3", "citationcj4", "citationxls", "citationlat", "citationlong", "m350", "m500", "pilot100i", "bonanza"].includes(MODEL_ID) ? 302 : MODEL_ID === "a319n" ? 274 : MODEL_ID === "a320n" ? 272 : MODEL_ID === "atr72" ? 260 : MODEL_ID === "c5m" ? 236 : 210}`).then(r => { if(!r.ok) throw 0; return r.json(); });
+  return fetch(`data/${MODEL_ID}.json?v=308`).then(r => { if(!r.ok) throw 0; return r.json(); });
 }
 
 // 3D 模型是可選的（尚未建模的機型只有規格文案，
@@ -151,7 +253,7 @@ function loadData(){
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetch(`models/${MODEL_ID}.json?v=305`).then(r => r.ok ? r.json() : null).catch(() => null)
+  fetch(`models/${MODEL_ID}.json?v=309`).then(r => r.ok ? r.json() : null).catch(() => null)
 ]).then(([DATA, MODEL]) => init(DATA, MODEL || { parts: {}, anchors: {}, meta: {} }))
   .catch(() => fail(I18N.t("viewer.loaderror").replace("{id}", MODEL_ID)));
 
@@ -164,6 +266,8 @@ function init(DATA, MODEL){
     document.addEventListener("langchange", label);
   }
   const has3D = !!(MODEL.parts && Object.keys(MODEL.parts).length);
+  // Span in viewer units. The original ASK 21 predates the sailplane metadata.
+  const gliderSpan = MODEL.meta?.sailplane || (MODEL_ID === "ask21" ? 24.38 : 0);
   const PARTS = DATA.parts || {};
   const PART_ORDER = DATA.partOrder || Object.keys(PARTS);
 
@@ -398,12 +502,14 @@ function init(DATA, MODEL){
       (host || parent).add(pivot);
       if (s.id) pivotById[s.id] = pivot;
       if (Number.isFinite(s.rpm) && s.rpm !== 0){
-        engineRotors.push({pivot, phase: 0, brakeChannel: s.brakeChannel, rate: s.rpm * Math.PI / 30});
+        engineRotors.push({pivot, id:s.id, bladeCount:s.bladeCount, phase: 0, brakeChannel: s.brakeChannel, rate: s.rpm * Math.PI / 30});
       } else {
         surfaces.push(pivot);
       }
     }
   }
+
+  if (MODEL.meta?.rotorcraft) prepareHelicopterRotors(engineRotors,MODEL.meta);
 
   // 展開角度：取材自 FlightGear 737NG 開源機模的實際操縱面偏轉角（GPL-2.0）
   // https://github.com/omega13a/737-Next-Generation Models/LWing.xml
@@ -503,7 +609,7 @@ function init(DATA, MODEL){
     const v = new THREE.Vector3();
     airplane.updateMatrixWorld(true);
     for (const g of Object.values(partGroups)) g.traverse(o => {
-      if (!o.isMesh) return;
+      if (!o.isMesh || o.userData.rotorDisc || o.userData.rotorBlade) return;
       const pos = o.geometry.attributes.position;
       for (let i = 0; i < pos.count; i += 3){
         v.fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld);
@@ -620,13 +726,16 @@ function init(DATA, MODEL){
   // Match resize()'s portrait FOV, reserving a small margin during rotation.
   function initialRadius(){
     const extent = {a319n: 7.15, a320n: 6.65, a321xlr: 6.4, e190e2: 6.7, atr72f: 7.2, b37m: 7.1, b38m: 6.8, b39m: 6.65}[MODEL_ID];
+    const aspectRatio = innerWidth / Math.max(innerHeight, 1);
+    if (gliderSpan) return Math.min(68, gliderSpan * Math.max(1.36, 1.53 / Math.max(.56, aspectRatio)));
+    if (MODEL.meta?.rotorcraft) return Math.min(27, Math.max(17.4, 18 / Math.max(.62,aspectRatio)));
     if (!extent) return 13;
     const aspect = innerWidth / innerHeight;
     const slope = Math.min(aspect, Math.tan(Math.PI / 8) * Math.max(FRAMING_ASPECT, aspect));
     return Math.max(13, extent * Math.hypot(1, 1 / slope));
   }
   let theta = 0.9, phi = 1.15, radius = initialRadius();
-  const RAD_MIN = 5, RAD_MAX = 26;
+  const RAD_MIN = 5, RAD_MAX = gliderSpan ? 68 : MODEL.meta?.rotorcraft ? 29 : 26;
   let radiusMax = RAD_MAX;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let autoRotate = !reducedMotion;
@@ -733,6 +842,7 @@ function init(DATA, MODEL){
     const hits = raycaster.intersectObjects(airplane.children, true);
     for (const h of hits){
       let o = h.object;
+      if (o.userData.rotorBlade && !o.visible) continue;
       while (o && !o.userData.partId) o = o.parent;
       if (o) return o;
     }
@@ -747,6 +857,7 @@ function init(DATA, MODEL){
     group.traverse(o => {
       if (o.isMesh){
         if (o.userData.spinnerPaint) return;
+        if (o.userData.rotorDisc){ o.material.uniforms.highlight.value = intensity; return; }
         o.material.emissive.setHex(hex);
         o.material.emissiveIntensity = intensity;
       }
@@ -971,6 +1082,7 @@ function init(DATA, MODEL){
   }
   function setEngineSpeed(value){
     splitThrust = null;
+    if (articulation.mast?.target || articulation.mast?.now > .001) value = 0;
     engineSpeed = engineRotors.length ? THREE.MathUtils.clamp(value, 0, 100) : 0;
     if (engineSpeed > 0) {
       for (const id of ["fan_cowl","engine_access"]) if (articulation[id]?.target) setChannel(id, 0);
@@ -1322,6 +1434,11 @@ function init(DATA, MODEL){
     btnWalk.setAttribute("aria-pressed", "false");
     btnWalk.textContent = I18N.t("viewer.walk");
   }
+  function closeViewPanels(trigger){
+    const panel = trigger.closest("details");
+    document.querySelectorAll(".viewer-dock-panel[open], .model-controls[open]").forEach(d => { d.open = false; });
+    if (panel && document.activeElement === trigger) panel.querySelector("summary")?.focus();
+  }
   function startWalk(){
     stopTour(); stopTakeoff();
     autoRotate = false; btnRotate.setAttribute("aria-pressed", "false");
@@ -1333,9 +1450,7 @@ function init(DATA, MODEL){
     btnWalk.setAttribute("aria-pressed", "true");
     btnWalk.textContent = I18N.t("viewer.walk.stop");
     // 收起擋住模型的面板（檢視工具、部位解說、可動部位）；繞機中要停止，可按標籤上的 × 或直接拖曳模型
-    const panel = btnWalk.closest("details");
-    document.querySelectorAll(".viewer-dock-panel[open], .model-controls[open]").forEach(d => { d.open = false; });
-    if (panel && document.activeElement === btnWalk) panel.querySelector("summary")?.focus();
+    closeViewPanels(btnWalk);
     walkX.setAttribute("aria-label", I18N.t("viewer.walk.stop"));
     walkX.title = I18N.t("viewer.walk.stop");
     walkTag.hidden = false;
@@ -1436,13 +1551,13 @@ function init(DATA, MODEL){
     details.append(summary);
     const labels = [];
     const groups = new Map();
-    const electric = MODEL_ID === "velise";
+    const electric = MODEL_ID === "velise" || MODEL_ID === "as33me";
     const categories = [
       [{zh:"操縱面", en:"Flight controls", ja:"操縦翼面"}, []],
       [{zh:"起落架", en:"Landing gear", ja:"降着装置"}, ["gear", "steer", "wheels"]],
-      [electric ? {zh:"電動馬達",en:"Electric motor",ja:"電動モーター"} : {zh:"引擎", en:"Engines", ja:"エンジン"}, ["engine-speed", "reverse", "fan_cowl", "engine_access", "pitch", "propbrake"]],
+      [electric ? {zh:"電動馬達",en:"Electric motor",ja:"電動モーター"} : {zh:"引擎", en:"Engines", ja:"エンジン"}, ["engine-speed", "reverse", "fan_cowl", "engine_access", "pitch", "propbrake", "mast"]],
       [{zh:"貨艙", en:"Cargo", ja:"貨物室"}, ["loading", "swingtail", "cargo", "tailprop", "main_cargo", "cargo_fwd", "cargo_aft", "bulk_door", "lower_hold"]],
-      [{zh:"客艙", en:"Cabin", ja:"客室"}, ["cabin_doors","crew_door","service_door","stairs"]]
+      [{zh:"客艙", en:"Cabin", ja:"客室"}, ["cabin_doors","crew_door","service_door","stairs","canopy"]]
     ];
     const content = document.createElement("div");
     if (GROUPED_CONTROLS){
@@ -1486,7 +1601,9 @@ function init(DATA, MODEL){
       const heading = document.createElement("span");
       heading.className = "model-speed-field";
       const title = document.createElement("span");
-      if (electric) {
+      if (MODEL.meta?.rotorcraft){
+        labels.push([title, {zh:"旋翼轉速",en:"Rotor speed",ja:"ローター回転数"}]);
+      } else if (electric) {
         labels.push([title, {zh:"馬達轉速",en:"Motor speed",ja:"モーター回転数"}]);
       } else {
         title.dataset.i18n = "viewer.engine.speed";
@@ -1537,7 +1654,7 @@ function init(DATA, MODEL){
           if (["gear","fan_cowl","engine_access"].includes(c.id) && articulation.reverse) setChannel("reverse",0);
           const groundEquipment = ["wing_fold","main_cargo","tailprop","cargo","stairs","propbrake","cargo_fwd","cargo_aft",
                                    "bulk_door","lower_hold","cabin_doors","crew_door","service_door","fan_cowl","engine_access","swingtail"];
-          if (c.id === "fan_cowl" || c.id === "engine_access") setEngineSpeed(0);
+          if (["fan_cowl","engine_access","mast"].includes(c.id)) setEngineSpeed(0);
           if (c.id === "gear"){
             for (const id of groundEquipment) if (articulation[id]) setChannel(id, 0);
           } else if (groundEquipment.includes(c.id) && articulation.gear){
@@ -1648,7 +1765,7 @@ function init(DATA, MODEL){
     });
   }
 
-  /* ── 起飛示範：跑道滑跑 → 抬頭 → 爬升；有 gear 鉸鏈才收輪 ── */
+  /* ── 起飛示範：固定翼、直升機、拖曳及電動自力起飛 ── */
   const btnTakeoff = document.getElementById("btn-takeoff");
   const takeoffHud = document.getElementById("takeoff-hud");
   const takeoffPhase = document.getElementById("takeoff-phase");
@@ -1657,11 +1774,22 @@ function init(DATA, MODEL){
   const runway = new THREE.Group();
   runway.visible = false;
   scene.add(runway);
-  if (has3D && !["heli", "ask21"].includes(MODEL_ID)){
+  if (has3D){
+    const vertical = MODEL.meta?.rotorcraft === true;
+    const selfLaunch = !!(gliderSpan && articulation.mast && engineRotors.length);
+    const aerotow = !!gliderSpan && !selfLaunch;
+    const wheelRadius = MODEL.meta.wheelRadius || (gliderSpan && pivotById.wheel?.userData.base.y);
+    const wheelTurns = MODEL.meta.wheelCycleTurns || (gliderSpan && pivotById.wheel?.userData.angle/(2*Math.PI)) || 1;
+    if (vertical || selfLaunch || MODEL_ID === "velise"){
+      const speedLabel = document.getElementById("takeoff-engine-label");
+      speedLabel.dataset.i18n = vertical ? "viewer.takeoff.rotor" : "viewer.takeoff.motor";
+      speedLabel.textContent = I18N.t(speedLabel.dataset.i18n);
+    }
     btnTakeoff.hidden = false;
     const flapChannels = ["flaps", "slats"].filter(id => articulation[id]);
-    const hasTakeoffFlaps = (flapChannels.length > 0 && MODEL.meta?.takeoffFlaps !== 0) || surfaces.some(s => !s.userData.channel && (s.userData.type === "flap" || s.userData.type === "slat"));
-    const preflight = hasTakeoffFlaps ? 2 : 0;
+    const hasTakeoffFlaps = !gliderSpan && !vertical && ((flapChannels.length > 0 && MODEL.meta?.takeoffFlaps !== 0) ||
+      surfaces.some(s => !s.userData.channel && (s.userData.type === "flap" || s.userData.type === "slat")));
+    const preflight = selfLaunch ? 2.6 : hasTakeoffFlaps ? 2 : 0;
     const duration = 12 + preflight;
     const bounds = new THREE.Box3();
     Object.values(partGroups).forEach(g => bounds.expandByObject(g));
@@ -1689,8 +1817,44 @@ function init(DATA, MODEL){
     }
     for (let x=-42; x<44; x+=7) slab(3.1, .12, x, -.021, 0, paint);
 
+    // Follow the nose through rotation. The tug is ahead, outside the frame.
+    let towLine, hook;
+    if (aerotow){
+      hook = new THREE.Vector3(-Infinity,0,0);
+      partGroups.fuselage.traverse(mesh => {
+        if (!mesh.isMesh) return;
+        const p = mesh.geometry.attributes.position;
+        for (let i=0; i<p.count; i++){
+          if (p.getX(i)>hook.x) hook.set(p.getX(i),p.getY(i),0);
+        }
+      });
+      hook.x -= .09;
+      hook.y -= .075;
+      const rope = new THREE.CylinderGeometry(.023,.023,55,8);
+      rope.translate(0,27.5,0);
+      towLine = new THREE.Mesh(rope,new THREE.MeshBasicMaterial({color:0xff982d}));
+      runway.add(towLine);
+    }
+
     const smooth = n => { n=Math.max(0,Math.min(1,n)); return n*n*(3-2*n); };
     const support = takeoffSupport(MODEL_ID, airplane, pivotById, partGroups, smooth);
+    function takeoffStage(t){
+      if (t>=duration) return "complete";
+      const flightT = t-preflight;
+      if (vertical){
+        if (t<3.5) return "spinup";
+        if (t<6.3) return "hover";
+      }
+      if (aerotow) return t<6 ? "towRoll" : t<9.8 ? "towClimb" : "release";
+      if (selfLaunch){
+        if (t<preflight) return "motorOut";
+        if (flightT>=10.8) return "glide";
+        if (flightT>=8) return "motorIn";
+      }
+      if (articulation.gear && flightT>=7 && flightT<9) return "gear";
+      if (vertical || flightT>=6.3) return "climb";
+      return t<preflight ? "flaps" : flightT>=4.5 ? "rotate" : "roll";
+    }
     function syncTakeoffText(){
       if (!takeoff) return;
       takeoffPhase.textContent = I18N.t("viewer.takeoff." + takeoff.stage);
@@ -1706,13 +1870,13 @@ function init(DATA, MODEL){
       target.copy(s.target); panOffset.copy(s.panOffset); theta=s.theta; phi=s.phi; radius=s.radius;
       radiusMax=RAD_MAX;
       autoRotate=s.autoRotate; btnRotate.setAttribute("aria-pressed", String(autoRotate));
-      setEngineSpeed(s.engineSpeed);
-      splitThrust = s.splitThrust;
       deployTarget=s.deployTarget; deployNow=s.deployNow;
       for (const [id,value] of Object.entries(s.channels)){
         setChannel(id, value);
         articulation[id].now=s.positions[id];
       }
+      setEngineSpeed(s.engineSpeed);
+      splitThrust = s.splitThrust;
       applyDeploy();
       syncDeploy();
       grid.visible=s.gridVisible; runway.visible=false; hotspotLayer.hidden=false;
@@ -1722,6 +1886,7 @@ function init(DATA, MODEL){
     };
     function startTakeoff(){
       if (takeoff) stopTakeoff();
+      closeViewPanels(btnTakeoff);
       const saved={
         position:airplane.position.clone(),rotation:airplane.rotation.clone(),
         target:target.clone(),panOffset:panOffset.clone(),theta,phi,radius,autoRotate,engineSpeed,splitThrust,
@@ -1735,31 +1900,49 @@ function init(DATA, MODEL){
       autoRotate=false; btnRotate.setAttribute("aria-pressed", "false");
       setEngineSpeed(0);
       for (const state of Object.values(articulation)) state.now=0;
+      if (selfLaunch){
+        articulation.mast.now=1;
+        for (const rotor of engineRotors){
+          rotor.phase=0;
+          rotor.pivot.quaternion.identity();
+        }
+      }
       deployTarget=deployNow=0; applyDeploy();
-      radiusMax=48;
+      radiusMax=Math.max(48,RAD_MAX);
       grid.visible=false; runway.visible=true; hotspotLayer.hidden=true;
       shadow.position.set(0, .015, 0);
       shadow.rotation.z=0;
       shadow.scale.set(1.05,.58,1);
       if (articulation.gear) setChannel("gear", 0);
       for (const id of Object.keys(articulation)) if (id !== "gear") setChannel(id, 0);   // 擺尾、舵面等先歸零
-      takeoff={saved,started:performance.now(),stage:hasTakeoffFlaps ? "flaps" : "roll",manualCamera:false,flaps:0};
+      takeoff={saved,started:performance.now(),stage:takeoffStage(0),manualCamera:false,flaps:0};
       syncDeploy();
       takeoffHud.hidden=false; btnTakeoff.setAttribute("aria-pressed", "true");
       syncTakeoffText();
     }
+    // Keep flying forward through tow release or motor stowage.
+    const gliderTravel = time => time<6 ? .7*time*time : 25.2+8.4*(time-6);
     function updateTakeoff(now){
       if (!takeoff) return;
       const t=Math.min(duration,(now-takeoff.started)/1000);
       const flightT=Math.max(0,t-preflight);
-      if (engineRotors.length){
+      if (selfLaunch){
+        // Stop and index the propeller before folding it into the fuselage.
+        setEngineSpeed(100*smooth((t-1.1)/1.5)*(1-smooth((flightT-8)/1.4)));
+        if (flightT>=9.5 && !articulation.mast.target) setChannel("mast",1);
+      } else if (engineRotors.length){
         const idle = 18 * smooth(t/1.2);
         const spool = 82 * smooth(t/(preflight+3.2));
         const climbReduction = 18 * smooth((flightT-8.7)/2.3);
-        setEngineSpeed(idle+spool-climbReduction);
+        setEngineSpeed(vertical ? 100*smooth(t/3.5) : idle+spool-climbReduction);
       }
-      const rotate=smooth((flightT-4.5)/2.3), climb=smooth((flightT-6)/5.5);
-      const x=-26+68*smooth(flightT/11), angle=.15*rotate;
+      const rotate=smooth((flightT-4.5)/2.3);
+      const climb=vertical ? .24*smooth((t-3.5)/2.4)+.76*smooth((t-6.8)/5) : smooth((flightT-6)/5.5);
+      const x=vertical ? -21+44*smooth((t-6)/6)
+        : -26+(gliderSpan ? gliderTravel(flightT) : 68*smooth(flightT/11));
+      const angle=vertical ? -.076*smooth((t-6)/2)*(1-smooth((t-10)/2))
+        : gliderSpan ? .05*rotate+.05*smooth((flightT-6)/2)-.12*smooth((flightT-9.8)/2) : .15*rotate;
+      if (vertical && articulation.collective) setChannel("collective",.62*smooth((t-2.9)/1.45)+.19*smooth((t-6)/1.5));
       airplane.position.x=x;
       airplane.position.z=0;
       airplane.rotation.set(0,0,angle);
@@ -1769,7 +1952,13 @@ function init(DATA, MODEL){
       shadow.material.opacity=.12*(1-climb*.94);
       const wingFocus=hasTakeoffFlaps ? 1-smooth(flightT/1.6) : 0;
       takeoff.wingFocus=wingFocus;
-      if (!takeoff.manualCamera){
+      if (!takeoff.manualCamera && (vertical || gliderSpan)){
+        // Keep the near wing above the lower-right progress panel.
+        theta=vertical ? 2.16-.42*climb : 2.115-.17*climb;
+        phi=vertical ? .95+.19*climb : 1.26+.10*climb;
+        const aspect=Math.max(FRAMING_ASPECT,camera.aspect);
+        radius=vertical ? Math.max(19,20/aspect)+climb : gliderSpan*Math.max(1.17,1.30/aspect);
+      } else if (!takeoff.manualCamera){
         // Side-on through rotation and retraction, clear of the near wing.
         const side = articulation.wheels ? smooth((flightT-1.6)/3.1)*(1-smooth((flightT-8.6)/2.6)) : 0;
         theta=(2.15-.25*climb+.38*wingFocus)*(1-side)+1.66*side;
@@ -1793,16 +1982,19 @@ function init(DATA, MODEL){
         setChannel("gear", gear);
       }
       // Use runway displacement and tyre radius for wheel rotation during the ground roll.
-      if (articulation.wheels && MODEL.meta.wheelRadius){
-        const travel = 68*smooth(Math.min(flightT,6)/11);
-        const phase = (travel/(2*Math.PI*MODEL.meta.wheelRadius*(MODEL.meta.wheelCycleTurns || 1)))%1;
+      if (!vertical && articulation.wheels && wheelRadius){
+        const groundTime = Math.min(flightT,6);
+        const travel = gliderSpan ? gliderTravel(groundTime) : 68*smooth(groundTime/11);
+        const phase = (travel/(2*Math.PI*wheelRadius*wheelTurns))%1;
         setChannel("wheels",phase);
         articulation.wheels.now = phase;
         applyDeploy();
       }
-      const stage=t>=duration ? "complete" : t<preflight ? "flaps" : flightT>=7 && articulation.gear ? "gear" : flightT>=6.3 ? "climb" : flightT>=4.5 ? "rotate" : "roll";
+      const stage=takeoffStage(t);
       if (stage!==takeoff.stage){ takeoff.stage=stage; syncTakeoffText(); }
       const progress=Math.round(t/duration*100);
+      if (progress===takeoff.progress) return;
+      takeoff.progress=progress;
       takeoffProgress.setAttribute("aria-valuenow",String(progress));
       takeoffProgressFill.style.width=progress+"%";
     }
@@ -1820,6 +2012,14 @@ function init(DATA, MODEL){
       // tyre must clear the runway. Freeze the baseline before retraction.
       if (flightT<=6.8 || takeoff.restY==null) takeoff.restY=support.clearance(angle);
       airplane.position.y=takeoff.restY+8*climb;
+      if (towLine){
+        const release=smooth((flightT-9.8)/1.5);
+        towLine.visible=release<1;
+        towLine.position.copy(hook).applyQuaternion(airplane.quaternion).add(airplane.position);
+        towLine.position.x+=release*42;
+        towLine.position.y-=release*2;
+        towLine.rotation.z=-Math.PI/2+.09*smooth((flightT-5.8)/2)+.13*release;
+      }
       target.set(airplane.position.x+wingCenterX*wingFocus,airplane.position.y+1.15-.4*wingFocus,wingFocusZ*wingFocus);
     };
   }
@@ -1924,12 +2124,18 @@ function init(DATA, MODEL){
       setEngineSpeed(pair ? (pair[0]+pair[1])/2 : seq.speed);
       if (pair && pair[0]!==pair[1]) splitThrust=pair;
     }
-    if (engineSpeed > 0 && !document.hidden){
+    if (articulation.mast?.target){
+      // Index the two blades vertically before folding the mast aft.
+      for (const rotor of engineRotors){
+        rotor.phase = 0;
+        rotor.pivot.quaternion.identity();
+      }
+    }
+    if (!document.hidden && (engineSpeed > 0 || MODEL.meta?.rotorcraft)){
       for (const rotor of engineRotors){
         const speed = splitThrust ? splitThrust[rotor.pivot.userData.base.z < 0 ? 0 : 1] : engineSpeed;
         const brake = articulation[rotor.brakeChannel]?.now ?? 0;
-        rotor.phase = (rotor.phase + elapsed * rotor.rate * speed/100 * (1-brake)) % (2 * Math.PI);
-        rotor.pivot.quaternion.setFromAxisAngle(rotor.pivot.userData.axis, rotor.phase);
+        animateRotor(rotor, speed/100 * (1-brake), seconds);
       }
     }
     if (autoRotate && !dragging) airplane.rotation.y += 0.0022;

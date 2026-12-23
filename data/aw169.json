@@ -6,7 +6,8 @@
     "ja": "可変ローター回転数とグラスコックピットを備えるAWFamilyの軽中間双発機です。"
   },
   "sources": [
-    "https://helicopters.leonardo.com/en/products/aw169"
+    "https://helicopters.leonardo.com/en/products/aw169",
+    "https://helicopters.leonardo.com/documents/16114711/0/LDO_AW169_Brochure_2025.pdf/7f0a85a8-65cb-1b08-ce1e-b2be5637ea9d?t=1742381221152#page=7"
   ],
   "specifications": {
     "機組員與載客": [
@@ -22,7 +23,7 @@
     "尺寸": [
       [
         "主旋翼直徑",
-        "12.1 m"
+        "12.12 m"
       ]
     ],
     "性能": [
@@ -37,5 +38,249 @@
         "2 × Pratt & Whitney Canada PW210A"
       ]
     ]
-  }
+  },
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "外觀",
+        "en": "Exterior",
+        "ja": "外観"
+      },
+      "en": "Exterior",
+      "summary": {
+        "zh": "AWFamily 中的輕中型雙發機，採可變轉速主旋翼與玻璃座艙。",
+        "en": "The light-intermediate AWFamily twin with variable rotor speed and a glass cockpit.",
+        "ja": "可変ローター回転数とグラスコックピットを備えるAWFamilyの軽中間双発機です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/aw169/overview.jpg?v=8bca195648f9",
+          "caption": {
+            "zh": "Leonardo AW169 · 外觀（實拍裁切）",
+            "en": "Leonardo AW169 · Exterior (crop)",
+            "ja": "Leonardo AW169 · 外観（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Agusta_Westland_AW_169_%28solo%29.jpg",
+          "author": "Adrian",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "Leonardo AW169 以尾樑銜接客艙與尾槳。從側面可觀察艙門和尾樑根部的高度差。",
+        "en": "The tail boom of the Leonardo AW169 connects the cabin to the tail rotor. Compare its height with the door sill.",
+        "ja": "Leonardo AW169 のテールブームは客室とテールローターを結びます。乗降口との高さの差に注目してください。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/aw169/fuselage.jpg?v=803d7b1a43cd",
+          "caption": {
+            "zh": "Leonardo AW169 · 機身（實拍裁切）",
+            "en": "Leonardo AW169 · Fuselage (crop)",
+            "ja": "Leonardo AW169 · 胴体（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Agusta_Westland_AW_169_%28solo%29.jpg",
+          "author": "Adrian",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "操縦席"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "駕駛由總距桿控制主旋翼總距，週期變距桿改變旋翼盤傾斜方向，腳蹬則控制偏航。",
+        "en": "The collective changes blade pitch together. The cyclic tilts the rotor disc and the pedals control yaw.",
+        "ja": "コレクティブで全ブレードのピッチを変え、サイクリックでローター面を傾け、ペダルで機首の向きを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windshield",
+        "ja": "風防"
+      },
+      "en": "Windshield",
+      "summary": {
+        "zh": "前風擋包覆機鼻，側窗隨前艙門開啟，方便觀察駕駛席的側向視野。",
+        "en": "The windshield curves around the nose. Open the cockpit doors to see how the side glazing moves with them.",
+        "ja": "風防は機首に沿って回り込みます。操縦席のドアを開けると側窓も一緒に動きます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/aw169/windshield.jpg?v=ba3c7fc5c1e3",
+          "caption": {
+            "zh": "Leonardo AW169 · 駕駛艙風擋（實拍裁切）",
+            "en": "Leonardo AW169 · Windshield (crop)",
+            "ja": "Leonardo AW169 · 風防（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Agusta_Westland_AW_169_%28solo%29.jpg",
+          "author": "Adrian",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "動力系統",
+        "en": "Powerplant",
+        "ja": "動力装置"
+      },
+      "en": "Powerplant",
+      "summary": {
+        "zh": "2 × Pratt & Whitney Canada PW210A · 發動機經傳動系統驅動主旋翼與尾槳。",
+        "en": "2 × Pratt & Whitney Canada PW210A · The transmission drives both main and tail rotors.",
+        "ja": "2 × Pratt & Whitney Canada PW210A · トランスミッションを介して主・尾部ローターを駆動します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/aw169/engine.jpg?v=f2f82060f60c",
+          "caption": {
+            "zh": "Leonardo AW169 · 動力系統（實拍裁切）",
+            "en": "Leonardo AW169 · Powerplant (crop)",
+            "ja": "Leonardo AW169 · 動力装置（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Agusta_Westland_AW_169_%28solo%29.jpg",
+          "author": "Adrian",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主旋翼",
+        "en": "Main rotor",
+        "ja": "メインローター"
+      },
+      "en": "Main rotor",
+      "summary": {
+        "zh": "5 片主旋翼槳葉，直徑 12.12 m。調整總距時，各槳葉繞自身長軸同步變距。",
+        "en": "The 5-blade rotor spans 12.12 m. Changing collective rotates all blades about their spanwise axes together.",
+        "ja": "直径 12.12 m、5 枚ブレード。コレクティブを動かすと全ブレードの取付角が同時に変わります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/aw169/wing.jpg?v=465409e51f5c",
+          "caption": {
+            "zh": "Leonardo AW169 · 主旋翼（實拍裁切）",
+            "en": "Leonardo AW169 · Main rotor (crop)",
+            "ja": "Leonardo AW169 · メインローター（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Agusta_Westland_AW_169_%28solo%29.jpg",
+          "author": "Adrian",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "尾槳與垂尾",
+        "en": "Tail rotor and fin",
+        "ja": "テールローターと垂直尾翼"
+      },
+      "en": "Tail rotor and fin",
+      "summary": {
+        "zh": "外露尾槳藉由變距改變側向推力，用以平衡主旋翼反扭矩並控制偏航。",
+        "en": "Varying exposed tail rotor pitch changes side thrust to balance torque and control yaw.",
+        "ja": "露出型テールローターのピッチを変えて反トルクを打ち消し、ヨーを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/aw169/vstab.jpg?v=f0a25a2d7144",
+          "caption": {
+            "zh": "Leonardo AW169 · 尾槳與垂尾（實拍裁切）",
+            "en": "Leonardo AW169 · Tail rotor and fin (crop)",
+            "ja": "Leonardo AW169 · テールローターと垂直尾翼（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Agusta_Westland_AW_169_%28solo%29.jpg",
+          "author": "Adrian",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal tail",
+        "ja": "水平尾翼"
+      },
+      "en": "Horizontal tail",
+      "summary": {
+        "zh": "尾樑上的水平安定面可在前飛時提供俯仰穩定性。",
+        "en": "The horizontal stabilizer contributes to pitch stability in forward flight.",
+        "ja": "水平安定板は前進飛行中のピッチ安定性に寄与します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "飛行時將機輪收進輪艙，減少外露部件造成的阻力。可用滑桿檢視收放順序。",
+        "en": "The wheels retract to reduce drag. Use the slider to inspect the extension sequence.",
+        "ja": "飛行中は車輪を収納して抵抗を減らします。スライダーで展開順序を確認できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    }
+  },
+  "partOrder": [
+    "overview",
+    "fuselage",
+    "cockpit",
+    "windshield",
+    "engine",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }

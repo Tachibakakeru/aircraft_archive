@@ -6,7 +6,8 @@
     "ja": "キットまたは工場支援製作で提供される全金属製2座旅行・訓練機です。"
   },
   "sources": [
-    "https://slingaircraft.com/aircraft/sling-2/"
+    "https://slingaircraft.com/aircraft/sling-2/",
+    "https://slingaircraft.com/wp-content/uploads/wpfd/preview_files/Sling-2-LSA-Maintenance-Manual-Rev-2.9%287a1bc993c84aa757a165fbc2984ae42f%29.pdf#page=23"
   ],
   "partOrder": [
     "overview",
@@ -40,7 +41,20 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/sling2/overview.jpg?v=aa77a7de2574",
+          "caption": {
+            "zh": "Sling 2 · 整體外型（實拍裁切）",
+            "en": "Sling 2 · Overall profile (crop)",
+            "ja": "Sling 2 · 全体外観（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Airplane_Factory_Sling_2_%E2%80%98OO-SON%E2%80%99_(34209337312).jpg",
+          "author": "Alan Wilson from Stilton, Peterborough, Cambs, UK",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
     },
     "cockpit": {
       "name": {
@@ -82,7 +96,20 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/sling2/windshield.jpg?v=4330cea2d0ef",
+          "caption": {
+            "zh": "Sling 2 · 駕駛艙外窗（實拍裁切）",
+            "en": "Sling 2 · Cockpit windows (crop)",
+            "ja": "Sling 2 · コックピット窓（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Airplane_Factory_Sling_2_%E2%80%98OO-SON%E2%80%99_(34209337312).jpg",
+          "author": "Alan Wilson from Stilton, Peterborough, Cambs, UK",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
     },
     "fuselage": {
       "name": {
@@ -103,7 +130,20 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/sling2/fuselage.jpg?v=e359d2230299",
+          "caption": {
+            "zh": "Sling 2 · 機身與艙門（實拍裁切）",
+            "en": "Sling 2 · Fuselage and doors (crop)",
+            "ja": "Sling 2 · 胴体とドア（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Airplane_Factory_Sling_2_%E2%80%98OO-SON%E2%80%99_(34209337312).jpg",
+          "author": "Alan Wilson from Stilton, Peterborough, Cambs, UK",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
     },
     "engine": {
       "name": {
@@ -124,7 +164,20 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/sling2/engine.jpg?v=a02663698aa4",
+          "caption": {
+            "zh": "Sling 2 · 動力系統（實拍裁切）",
+            "en": "Sling 2 · Powerplant (crop)",
+            "ja": "Sling 2 · 動力系統（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Airplane_Factory_Sling_2_%E2%80%98OO-SON%E2%80%99_(34209337312).jpg",
+          "author": "Alan Wilson from Stilton, Peterborough, Cambs, UK",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
     },
     "wingtip": {
       "name": {
@@ -166,7 +219,20 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/sling2/wing.jpg?v=83e837a5cf20",
+          "caption": {
+            "zh": "Sling 2 · 主翼（實拍裁切）",
+            "en": "Sling 2 · Main wing (crop)",
+            "ja": "Sling 2 · 主翼（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Airplane_Factory_Sling_2_%E2%80%98OO-SON%E2%80%99_(34209337312).jpg",
+          "author": "Alan Wilson from Stilton, Peterborough, Cambs, UK",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
     },
     "vstab": {
       "name": {
@@ -187,7 +253,20 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/sling2/vstab.jpg?v=a40691579e80",
+          "caption": {
+            "zh": "Sling 2 · 垂直尾翼（實拍裁切）",
+            "en": "Sling 2 · Vertical stabilizer (crop)",
+            "ja": "Sling 2 · 垂直尾翼（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Airplane_Factory_Sling_2_%E2%80%98OO-SON%E2%80%99_(34209337312).jpg",
+          "author": "Alan Wilson from Stilton, Peterborough, Cambs, UK",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
     },
     "hstab": {
       "name": {
@@ -229,7 +308,20 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/sling2/gear.jpg?v=088152da45ae",
+          "caption": {
+            "zh": "Sling 2 · 起落架（實拍裁切）",
+            "en": "Sling 2 · Landing gear (crop)",
+            "ja": "Sling 2 · 着陸装置（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Airplane_Factory_Sling_2_%E2%80%98OO-SON%E2%80%99_(34209337312).jpg",
+          "author": "Alan Wilson from Stilton, Peterborough, Cambs, UK",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
     }
   },
   "specifications": {
@@ -246,7 +338,15 @@
     "尺寸": [
       [
         "翼展",
-        "9.17 m"
+        "9.165 m"
+      ],
+      [
+        "機長",
+        "6.675 m"
+      ],
+      [
+        "機高",
+        "2.5 m"
       ]
     ],
     "性能": [

@@ -6,7 +6,8 @@
     "ja": "高温・高高度性能に優れる軽単発多用途ヘリコプターです。"
   },
   "sources": [
-    "https://www.airbus.com/en/products-services/helicopters/civil-helicopters/h125"
+    "https://www.airbus.com/en/products-services/helicopters/civil-helicopters/h125",
+    "https://www.airbus.com/sites/default/files/2025-01/master-ground-rescue-booklet-h125.pdf#page=3"
   ],
   "specifications": {
     "機組員與載客": [
@@ -22,7 +23,7 @@
     "尺寸": [
       [
         "主旋翼直徑",
-        "10.7 m"
+        "10.69 m"
       ]
     ],
     "性能": [
@@ -37,5 +38,249 @@
         "1 × Safran Arriel 2D"
       ]
     ]
-  }
+  },
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "外觀",
+        "en": "Exterior",
+        "ja": "外観"
+      },
+      "en": "Exterior",
+      "summary": {
+        "zh": "高溫高原性能突出的輕型單發多用途直升機。",
+        "en": "A light single-engine utility helicopter noted for hot-and-high performance.",
+        "ja": "高温・高高度性能に優れる軽単発多用途ヘリコプターです。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/h125/overview.jpg?v=957e70bc9f0a",
+          "caption": {
+            "zh": "Airbus H125 · 外觀（實拍裁切）",
+            "en": "Airbus H125 · Exterior (crop)",
+            "ja": "Airbus H125 · 外観（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:CC-DHZ_%28airbus_H125%29.jpg",
+          "author": "TRTPUWU",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "Airbus H125 以尾樑銜接客艙與尾槳。從側面可觀察艙門和尾樑根部的高度差。",
+        "en": "The tail boom of the Airbus H125 connects the cabin to the tail rotor. Compare its height with the door sill.",
+        "ja": "Airbus H125 のテールブームは客室とテールローターを結びます。乗降口との高さの差に注目してください。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/h125/fuselage.jpg?v=13642560263c",
+          "caption": {
+            "zh": "Airbus H125 · 機身（實拍裁切）",
+            "en": "Airbus H125 · Fuselage (crop)",
+            "ja": "Airbus H125 · 胴体（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:CC-DHZ_%28airbus_H125%29.jpg",
+          "author": "TRTPUWU",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "操縦席"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "駕駛由總距桿控制主旋翼總距，週期變距桿改變旋翼盤傾斜方向，腳蹬則控制偏航。",
+        "en": "The collective changes blade pitch together. The cyclic tilts the rotor disc and the pedals control yaw.",
+        "ja": "コレクティブで全ブレードのピッチを変え、サイクリックでローター面を傾け、ペダルで機首の向きを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windshield",
+        "ja": "風防"
+      },
+      "en": "Windshield",
+      "summary": {
+        "zh": "前風擋包覆機鼻，側窗隨前艙門開啟，方便觀察駕駛席的側向視野。",
+        "en": "The windshield curves around the nose. Open the cockpit doors to see how the side glazing moves with them.",
+        "ja": "風防は機首に沿って回り込みます。操縦席のドアを開けると側窓も一緒に動きます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/h125/windshield.jpg?v=dfb4adfcaf62",
+          "caption": {
+            "zh": "Airbus H125 · 駕駛艙風擋（實拍裁切）",
+            "en": "Airbus H125 · Windshield (crop)",
+            "ja": "Airbus H125 · 風防（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:CC-DHZ_%28airbus_H125%29.jpg",
+          "author": "TRTPUWU",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "動力系統",
+        "en": "Powerplant",
+        "ja": "動力装置"
+      },
+      "en": "Powerplant",
+      "summary": {
+        "zh": "1 × Safran Arriel 2D · 發動機經傳動系統驅動主旋翼與尾槳。",
+        "en": "1 × Safran Arriel 2D · The transmission drives both main and tail rotors.",
+        "ja": "1 × Safran Arriel 2D · トランスミッションを介して主・尾部ローターを駆動します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/h125/engine.jpg?v=d4544fbbaec5",
+          "caption": {
+            "zh": "Airbus H125 · 動力系統（實拍裁切）",
+            "en": "Airbus H125 · Powerplant (crop)",
+            "ja": "Airbus H125 · 動力装置（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:CC-DHZ_%28airbus_H125%29.jpg",
+          "author": "TRTPUWU",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主旋翼",
+        "en": "Main rotor",
+        "ja": "メインローター"
+      },
+      "en": "Main rotor",
+      "summary": {
+        "zh": "3 片主旋翼槳葉，直徑 10.69 m。調整總距時，各槳葉繞自身長軸同步變距。",
+        "en": "The 3-blade rotor spans 10.69 m. Changing collective rotates all blades about their spanwise axes together.",
+        "ja": "直径 10.69 m、3 枚ブレード。コレクティブを動かすと全ブレードの取付角が同時に変わります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/h125/wing.jpg?v=943f38303155",
+          "caption": {
+            "zh": "Airbus H125 · 主旋翼（實拍裁切）",
+            "en": "Airbus H125 · Main rotor (crop)",
+            "ja": "Airbus H125 · メインローター（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:CC-DHZ_%28airbus_H125%29.jpg",
+          "author": "TRTPUWU",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "尾槳與垂尾",
+        "en": "Tail rotor and fin",
+        "ja": "テールローターと垂直尾翼"
+      },
+      "en": "Tail rotor and fin",
+      "summary": {
+        "zh": "外露尾槳藉由變距改變側向推力，用以平衡主旋翼反扭矩並控制偏航。",
+        "en": "Varying exposed tail rotor pitch changes side thrust to balance torque and control yaw.",
+        "ja": "露出型テールローターのピッチを変えて反トルクを打ち消し、ヨーを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal tail",
+        "ja": "水平尾翼"
+      },
+      "en": "Horizontal tail",
+      "summary": {
+        "zh": "尾樑上的水平安定面可在前飛時提供俯仰穩定性。",
+        "en": "The horizontal stabilizer contributes to pitch stability in forward flight.",
+        "ja": "水平安定板は前進飛行中のピッチ安定性に寄与します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "兩側固定滑橇由橫管連接，落地時以滑橇支撐機體。",
+        "en": "Fixed skids joined by cross tubes carry the aircraft on the ground.",
+        "ja": "横パイプで結ばれた固定スキッドで機体を支えます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/h125/gear.jpg?v=d06e0134643d",
+          "caption": {
+            "zh": "Airbus H125 · 起落架（實拍裁切）",
+            "en": "Airbus H125 · Landing gear (crop)",
+            "ja": "Airbus H125 · 降着装置（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:CC-DHZ_%28airbus_H125%29.jpg",
+          "author": "TRTPUWU",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    }
+  },
+  "partOrder": [
+    "overview",
+    "fuselage",
+    "cockpit",
+    "windshield",
+    "engine",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }

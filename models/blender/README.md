@@ -648,3 +648,99 @@ python tools/make_thumb.py "models/$id.json" "assets/thumb_$id.png" --solid
 - atr72、atr72f 的左右短艙及 concorde 的腹部檢修口使用局部曲面、機匣加強環、接頭與管路。完成原有地面開口與機體改型之後，對這三型各執行 `blender -b models/blender/<id>.blend --python-exit-code 1 -P tools/add_engine_bays.py`。這一步替換 Powerplant 前綴的靜態設備，保留原有貼圖與鉸鏈，並同步輸出三種格式。
 - 參考 [Piper M500](https://www.piper.com/model/m500/)、[Pratt & Whitney PT6A](https://app.prattwhitney.com/2016-07-11-Grob-Aircraft-Selects-Iconic-PT6A-Engine-for-Aircraft-Update-Program)、[Lycoming TIO-540-AE2A](https://www.lycoming.com/sites/default/files/file/2025-09/60297-27%20-%20TIO-540-AE2A%20Series.pdf#page=15)、[Continental 500](https://continental.aero/500-series-avgas-engines/)、[CD-155](https://continental.aero/cd-155/)、[Austro E4](https://www.diamondaircraft.com/en/austro-engine/e4-series/overview/)、[Rotax 916](https://www.flyrotax.com/products/916-is-c)、[Velis Electro](https://www.pipistrel-aircraft.com/products/velis-electro/)、[PW100](https://app.prattwhitney.com/2024-07-23-RTXs-Pratt-Whitney-Canada-Celebrates-40-Years-of-PW100-Engine-Family)、[Olympus 593 實機照片](https://commons.wikimedia.org/wiki/File:Olympus_593_arp.jpg)。僅呈現檢視口可見的典型構造，不供維修使用。
 - `tools/check_engine_access.py` 掃描 engine_access 及 fan_cowl。每片蓋按面積取 128 點測鄰近外皮，對新增設備逐扇測 101 種角度，並沿蓋板法線取樣設備可見性。Citation M2、CJ3 的近距離提示來自獨立風扇機匣，另用 `tools/check_light_aircraft.py` 檢查。這些抽樣不涵蓋任意視角或所有可能的動作組合。
+
+## 50 型可動模型 v306–307（2026-12-24）
+
+本批為互動圖鑑的首版。原廠或公開型錄用於比對尺寸、構型與外觀，資料頁另保留原有來源。下表逐型列出本次補充連結和照片使用範圍。不同型號會共用截面放樣與可動關節的建構函式。無公開站位的截面、窗柱、維修開口、內部和行程依外觀估計。窗片採著色面。動畫角度、收放與轉速只供觀察，不能用作維修或性能計算。
+
+- 26 型直升機以旋翼直徑及旋轉時包絡標定比例，依構型分外露／涵道尾槳、滑橇／輪式，展示總距、尾槳變距、艙門與垂直升空。部分輪式收放以伸縮近似，沒有逐件複製連桿、週期變距與傳動機構。
+- 9 型螺旋槳飛機與 11 型商務機依機身站位建立風擋與門片，按機型配置機鼻引擎、機尾雙發／三發及翼上短艙。HondaJet Elite II 的側窗另參照 [N420LR 實機照片](https://www.hondajet.com/-/media/HondaJet/Photos/PreOwnedAircraft/2023-Elite-II/2023-HondaJet-Elite-II_-42000240.pdf#page=10)。引擎檢查口及風扇罩下為簡化機件。
+- 4 型滑翔機以展示翼展配置取景、座艙罩、減速板槽和主輪，網站檢視器以 [ASK 21 B 原廠手冊](https://www.alexander-schleicher.de/wp-content/uploads/2019/04/AS-Einzelprosp-21-B-d-e-03-2019-u-k.pdf#page=5) 的拖曳方式示意 ASK 21、ASK 21 B、Ventus 3 和 Arcus 無動力構型。顯示機鼻拖纜與脫鉤，拖機在畫面外。[AS 33 Me](https://www.alexander-schleicher.de/en/the-as-33-me-is-now-certified/) 以電動自力起飛，爬升後槳葉停轉、對正、折收支架與關門。
+- 48 型有實拍圖，263 張裁圖含 19 型參考機，圖說標記差異。授權、作者、原圖與裁切紀錄在 `tools/airframe_photo_crops.json`，輸出在 `assets/reference/<id>/`。裁圖與模型各依自身來源使用。H140、Falcon 10X 及其他缺少合適實拍的部位仍待補。
+
+### 重建與測試
+
+在專案根目錄執行，以下為代表性機型。批次腳本可在參數末尾加入多個 ID。固定翼穿模測試須個別載入 .blend。Kodiak 100、Sling 2、Explorer 用 check_ga_blender，其餘 17 型固定翼用 check_light_aircraft。縮圖指令亦須逐型執行。integrate_airframes 讀取已裁切相片，保留已寫入的部位欄位。
+
+```powershell
+& D:/blender.exe -b --factory-startup --python-exit-code 1 -P tools/build_airframe_batch.py -- --export h145 as33me hondajet kodiak100
+& D:/blender.exe -b --factory-startup --python-exit-code 1 -P tools/check_airframe_batch.py -- --glb h145 as33me
+& D:/blender.exe -b models/blender/hondajet.blend --python-exit-code 1 -P tools/check_light_aircraft.py
+& D:/blender.exe -b models/blender/kodiak100.blend --python-exit-code 1 -P tools/check_ga_blender.py
+& D:/blender.exe -b --factory-startup --python-exit-code 1 -P tools/check_light_glb.py -- h145 as33me hondajet kodiak100
+python -X utf8 tools/make_thumb.py models/h145.json assets/thumb_h145.png --solid
+python -X utf8 tools/integrate_airframes.py
+python -X utf8 tools/build_silhouettes.py
+python -X utf8 tools/check_model_inventory.py
+```
+
+旋翼檢查以代表槳葉每 2° 掃一圈，另按機型抽測門與機身、起落架、活動翼面等指定組合 101 或 301 個位置。濾查固定窗片不涵蓋貼圖。GLB 回匯檢查節點動畫。測試不保證任意滑桿組合都無交疊。
+
+### 各機資料與實拍
+
+| ID | 機型與補充來源 | 裁圖數 | 參考構型或待補 |
+|---|---|---:|---|
+| `h125` | [Airbus H125](https://www.airbus.com/sites/default/files/2025-01/master-ground-rescue-booklet-h125.pdf#page=3) | 6 | — |
+| `h130` | [Airbus H130](https://www.airbus.com/sites/g/files/jlcbta136/files/2025-01/master-ground-rescue-booklet-h130.pdf#page=4) | 7 | EC130 |
+| `h135` | [Airbus H135](https://www.airbus.com/en/products-services/helicopters/civil-helicopters/h135/h135-technical-information) | 7 | EC135 |
+| `h140` | [Airbus H140](https://mediaassets.airbus.com/pm_38_688_688059-3629woq429.pdf#page=9) | 0 | 待補實拍 |
+| `h145` | [Airbus H145](https://www.airbus.com/en/products-services/helicopters/civil-helicopters/h145/h145-technical-information) | 6 | H145 VP-CPB |
+| `h160` | [Airbus H160](https://www.airbus.com/sites/default/files/2025-01/h160_ground_rescue_booklet_original-issue-february-2021.pdf#page=3) | 7 | — |
+| `h175` | [Airbus H175](https://www.airbus.com/sites/g/files/jlcbta136/files/2025-01/master_ec175_ground_rescue_booklet.pdf#page=3) | 7 | — |
+| `h215` | [Airbus H215](https://mediaassets.airbus.com/pm_38_379_379537-bi15bmaais.pdf?fileName=brochure-h215.pdf#page=7) | 7 | AS332 L1 |
+| `h225` | [Airbus H225](https://mediaassets.airbus.com/pm_38_379_379546-kkc8jtj990.pdf?fileName=brochure-h225.pdf#page=11) | 7 | — |
+| `bell505` | [Bell 505 Jet Ranger X](https://www.bellflight.com/-/media/site-specific/bell-flight/documents/products/505/bell-505-product-specifications.pdf?hash=D295CEE8CDCBAB8ABC737B3C79056B6D&la=en#page=13) | 5 | — |
+| `bell407` | [Bell 407GXi](https://www.bellflight.com/-/media/site-specific/bell-flight/documents/products/407-gxi/bell-407gxi-product-specifications.pdf?hash=D51F2D33A9C42618354EE89506B5BB89&la=en#page=11) | 5 | — |
+| `bell429` | [Bell 429](https://de.bellflight.com/products/-/media/site-specific/bell-flight/documents/products/429/bell-429-product-specifications.pdf?hash=B4C85562BDA4F57876F7060C497754ED&la=en#page=12) | 1 | — |
+| `bell412` | [Subaru Bell 412EPX](https://de.bellflight.com/products/-/media/site-specific/bell-flight/documents/products/412/subaru-bell-412epx-product-specifications.pdf?hash=BC3192BDF8BE3B20017194D7CEC7BBD5&la=en#page=10) | 6 | — |
+| `bell525` | [Bell 525 Relentless](https://www.bellflight.com/products/-/media/site-specific/bell-flight/documents/products/525/bell-525-product-specifications.pdf?hash=0F30293B79198F98DA62416967950EC8&hash=0F30293B79198F98DA62416967950EC8&la=en#page=13) | 6 | — |
+| `aw109` | [Leonardo AW109 Trekker](https://helicopters.leonardo.com/documents/16114711/0/AW109TrekkerM.pdf/7f347126-be89-33c5-0444-73e06ba59542?t=1738069613065#page=7) | 5 | AW109 G-DIDO |
+| `aw119` | [Leonardo AW119Kx](https://helicopters.leonardo.com/documents/16114711/0/Commercial%2BProduct%2BRange.pdf?t=1677662230829#page=3) | 7 | — |
+| `aw169` | [Leonardo AW169](https://helicopters.leonardo.com/documents/16114711/0/LDO_AW169_Brochure_2025.pdf/7f0a85a8-65cb-1b08-ce1e-b2be5637ea9d?t=1742381221152#page=7) | 6 | — |
+| `aw189` | [Leonardo AW189](https://helicopters.leonardo.com/documents/16114711/18086843/AW189%2BRescue%2BServices.pdf#page=7) | 7 | — |
+| `aw09` | [Leonardo AW09](https://helicopters.leonardo.com/documents/16114711/0/BROCHURE%2BAW09.pdf/92a4e520-7cd7-fc11-9528-4fc4d3702265?t=1694165614584#page=4) | 5 | SKYe SH09 HB-ZXC |
+| `r22` | [Robinson R22 Beta II](https://www.robinsonheli.com/api/files/794/r22-brochure.pdf#page=6) | 7 | — |
+| `r44` | [Robinson R44 Raven II](https://www.robinsonheli.com/helicopters/r44-raven-ii-clipper-ii) | 6 | — |
+| `r44cadet` | [Robinson R44 Cadet](https://www.robinsonheli.com/helicopters/r44-cadet) | 1 | R44 |
+| `r66` | [Robinson R66 NxG](https://www.robinsonheli.com/api/files/791/r66-turbine-brochure.pdf#page=6) | 6 | — |
+| `md500e` | [MD Helicopters MD 500E](https://www.mdhelicopters.com/wp-content/uploads/2023/04/MD_500E_Product_Spec.pdf#page=14) | 6 | — |
+| `md530f` | [MD Helicopters MD 530F](https://www.mdhelicopters.com/wp-content/uploads/2023/04/MD_530F_Product_Spec-2023.pdf#page=15) | 6 | MD 530F |
+| `s92` | [Sikorsky S-92A+](https://lockheedmartin.com/content/dam/lockheed-martin/rms/documents/s-92/9244_S-92%20MM_Brochure_2024_1.pdf#page=14) | 7 | — |
+| `m700` | [Piper M700 Fury](https://www.piper.com/wp-content/uploads/2024/02/2026_M700_Brochure.pdf#page=5) | 4 | PA-46 M350 |
+| `tbm910` | [Daher TBM 910](https://www.flythetbm.com/pims/pim_910.pdf#page=17) | 7 | TBM 900 |
+| `tbm960` | [Daher TBM 960](https://www.tbm.aero/documents/file/123#page=12) | 2 | — |
+| `pc12pro` | [Pilatus PC-12 PRO](https://www.pilatus-aircraft.com/assets/files/Brochures/PC-12-PRO/PC-12-PRO-Brochure-web.pdf#page=41) | 4 | PC-12 |
+| `denali` | [Beechcraft Denali](https://beechcraft.txtav.com/-/media/beechcraft/files/product-card/denali_product_card.ashx#page=2) | 6 | — |
+| `kodiak100` | [Daher Kodiak 100 Series III](https://huginnaviation.com/wp-content/uploads/2025/05/K100-and-K900-Comparison.pdf#page=2) | 8 | — |
+| `sling2` | [Sling 2](https://slingaircraft.com/wp-content/uploads/wpfd/preview_files/Sling-2-LSA-Maintenance-Manual-Rev-2.9%287a1bc993c84aa757a165fbc2984ae42f%29.pdf#page=23) | 7 | — |
+| `explorer` | [Pipistrel Explorer](https://www.pipistrel-aircraft.com/wp-content/uploads/2026/09/Pipistrel_Explorer.pdf#page=4) | 5 | Virus SW 127 |
+| `da50` | [Diamond DA50 RG](https://www.diamondaircraft.com/en/private-owners/aircraft/da50/tech-specs/) | 3 | DA50 2007 |
+| `f2000lxs` | [Dassault Falcon 2000LXS](https://www.dassaultfalcon.com/businessjets/falcon-2000lxs/) | 7 | — |
+| `f900lx` | [Dassault Falcon 900LX](https://www.dassaultfalcon.com/app/uploads/2023/01/Falcon-900LX-Backgrounder.pdf#page=7) | 6 | — |
+| `f6x` | [Dassault Falcon 6X](https://www.dassaultfalcon.com/app/uploads/2023/02/Falcon-6X-backgrounder_July-2022.pdf#page=8) | 6 | — |
+| `f8x` | [Dassault Falcon 8X](https://www.dassaultfalcon.com/app/uploads/2023/02/Falcon-8X-backgrounder_-Sept-2020.pdf#page=7) | 6 | — |
+| `f10x` | [Dassault Falcon 10X](https://www.dassault-aviation.com/wp-content/blogs.dir/1/files/2026/06/Falcon-10X-backgrounder-information-19-June-26.pdf#page=8) | 0 | 待補實拍 |
+| `phenom100ex` | [Embraer Phenom 100EX](https://embraer.com/media/03xjembo/114-2024-brochure-phenom-100ex-40-fb-digital.pdf#page=21) | 4 | Phenom 100 |
+| `phenom300ev` | [Embraer Phenom 300EV](https://embraer.com/media/prehi32t/114-2025-brochure-phenom-300e-18-fb-eletronic.pdf#page=10) | 6 | Phenom 300E |
+| `praetor500e` | [Embraer Praetor 500E](https://www.embraer.com/media/a1ubdore/brochure-praetor-500e-electronic.pdf#page=28) | 5 | Praetor 500 |
+| `praetor600e` | [Embraer Praetor 600E](https://embraer.com/media/szcn4t4f/brochure-praetor-600e-electronic.pdf#page=20) | 6 | Praetor 600 |
+| `pc24` | [Pilatus PC-24](https://www.pilatus-aircraft.com/assets/files/Brochures/PC-24/Pilatus-Aircraft-Ltd-PC-24-Factsheet.pdf#page=3) | 3 | — |
+| `hondajet` | [HondaJet Elite II](https://www.hondajet.com/-/media/HondaJet/Documents/Technical-Papers/Elite-II/HondaJet-Elite-II-Brochure_091126.pdf#page=12) | 9 | — |
+| `ventus3` | [Schempp-Hirth Ventus 3](https://www.schempp-hirth.com/fileadmin/schempp-hirth/Resources/Documents/Prospekte/Ventus-3_Prospekt_alle_Modelle_Doppelseiten.pdf#page=1) | 3 | — |
+| `arcus` | [Schempp-Hirth Arcus](https://www.schempp-hirth.com/en/sailplanes/arcus) | 3 | Arcus T |
+| `as33me` | [Alexander Schleicher AS 33 Me](https://www.alexander-schleicher.de/en/flugzeuge/as-33/) | 2 | — |
+| `ask21b` | [Alexander Schleicher ASK 21 B](https://www.alexander-schleicher.de/en/flugzeuge/ask-21-b/) | 5 | ASK 21 |
+
+### 2026-12-24 · v308 · 同批 50 型外形及機械檢查
+
+模型為互動展示用。沿用上表的各型長度、展長、站位與對照資料。弧線、間隙、簡化的門板鉸鏈及時序是模型擬合值，並非維修或製造圖面的尺寸。
+
+- **26 型直升機**：機鼻及下巴曲率、玻璃角度、座艙頂、尾樑根和收束、滑橇彎曲及輪式機側艙依外形參數分開。核對了 [H140 的 T 尾](https://www.airbus.com/en/newsroom/press-releases/2025-03-airbus-introduces-the-light-twin-engined-h140-to-its-range)、[H160 的 12° 傾斜涵道](https://www.airbus.com/en/newsroom/press-releases/2018-04-50th-anniversary-of-the-trademark-fenestron)、[S-92 的單側平尾](https://sikorskyarchives.com/home/sikorsky-product-history/helicopter-innovation-era/sikorsky-s-92/)。保留 R44 家族相近座艙輪廓，[Cadet 後部為載物區](https://www.robinsonheli.com/helicopters/r44-cadet)。另參考 [MD Helicopters 改型資料](https://www.mdhelicopters.com/fielded-fleet-upgrades/) 分開 500E 與 530F 的尾樑、尾部和旋翼。
+- **20 型固定翼動力機**：風擋立柱、機鼻截面、機尾收束及翼尖分型。TBM 910 和 960 保留共同機身，依 [Daher 的 Raptor 槳說明](https://www.daher.com/en/daher-launches-the-tbm-960-very-fast-turboprop-aircraft-with-digital-power/) 調整 960 槳葉。另核對 [Sling 2 座艙罩](https://slingaircraft.com/wp-content/uploads/wpfd/preview_files/Sling-2-Pilot-Operating-Handbook-Rev-2.7%28a3c5e98cbfa4ee6526dd52b58feff672%29.pdf#page=108) 及 [Explorer 減速板](https://www.pipistrel-aircraft.com/products/explorer/)。
+- **主輪艙**：17 型在固定網格切出孔位，加內壁及獨立外門軸。依 [TBM 900 系列雙片滑門](https://www.aircraftrecognitionguide.com/socata-tbm-series)、[HondaJet 封閉輪艙](https://www.hondajet.com/-/media/HondaJet/Documents/Technical-Papers/PDF/Journal_of_Aircraft_Vol42_No3_P755_P764_HondaJet.pdf#page=6) 分開動作。PC-24 的單前輪及左右雙主輪見 [Pilatus 原廠建模圖](https://www.pilatus-aircraft.com/assets/files/Model-Building-Plans/PC-24-Model-Building-Plan.pdf#page=4) 與 [原廠規格](https://www.pilatus-aircraft.com/assets/files/Brochures/PC-24/Pilatus-Aircraft-Ltd-PC-24-Air-Ambulance-Brochure.pdf#page=41)。[飛行評測第 5 頁](https://oldwww.pilatus-aircraft.com/data/news/BCA_PC-24_Flight_Review_2018_Non-Printable.pdf#page=5) 描述三片前門及主輪收妥時外輪可見。並非每型的封閉範圍都有同等完整的資料。
+- **4 型滑翔機**：分開機鼻切線、艙罩肩部、座艙後方曲線、翼尖及垂尾根部。驗證副翼、襟翼、減速板、方向舵、升降舵及適用的可收輪組和動力支架。
+- **重驗方式**：按上節重建。普通 Python 執行 `tools/check_airframe_profiles.py`，將壓縮座標還原，檢查退化面、索引、接地、預算、整機座標及索引是否完全相同。機身沿長度切 50 段比對歸一化的上下左右包絡，分數只用於排序近似者。未比對拓撲置換。用 Blender 在各型 .blend 執行 `check_light_aircraft.py`（17 型，101 姿態）或 `check_ga_blender.py`（3 型，301 姿態）。另在 Blender 用 `check_airframe_batch.py -- --glb` 加 26 型旋翼機、4 型滑翔機及上述 17 型 ID，檢查站內模型。主槳取兩檔槳距、尾槳三檔，各以代表葉片每 2° 檢查一圈。全批用 `check_light_glb.py` 回匯。抽樣通過僅代表指定組合未測得交疊。
+
+### 2026-12-24｜網頁的旋翼顯示
+
+檢視器用旋翼直徑估算展示轉速，轉軸方向沿用模型，高速時用透明圓盤及槳尖軌跡模擬殘影。這些是網頁的效果，Blender、GLB 保留便於檢視部件的慢速時間軸。舊 `heli` 仍為 FR24 通用四槳葉機體，分離原有主、尾旋翼後可轉動，沒有按真實 AW139 重建機身和旋翼。

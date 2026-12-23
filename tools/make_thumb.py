@@ -28,7 +28,8 @@ def main(src, dst, solid=False):
                                 np.uint32 if e["iw"]==4 else np.uint16)
             # Preserve the GA glass and tyre outlines in the two-tone card.
             dark = solid and tuple(round(v,3) for v in e.get('c',[])[:3]) in {
-                (.035,.107,.169), (.026,.03,.034), (.011,.018,.026)}
+                (.024,.078,.116), (.025,.115,.178), (.043,.081,.124), (.021,.025,.032),
+                (.012,.018,.024), (.035,.107,.169), (.026,.03,.034), (.011,.018,.026)}
             tris_all.append((pos[idx.astype(np.int64)].reshape(-1,3,3), (65,86,110) if dark else rgb))
 
     # 依整體包圍盒決定縮放（側視：畫 x-y 平面）

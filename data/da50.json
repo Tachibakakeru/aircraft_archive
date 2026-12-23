@@ -6,7 +6,8 @@
     "ja": "引込脚、5座ワイドキャビン、Jet A動力を備える単発機です。"
   },
   "sources": [
-    "https://www.diamondaircraft.com/en/private-owners/aircraft/da50/overview/"
+    "https://www.diamondaircraft.com/en/private-owners/aircraft/da50/overview/",
+    "https://www.diamondaircraft.com/en/private-owners/aircraft/da50/tech-specs/"
   ],
   "specifications": {
     "機組員與載客": [
@@ -22,7 +23,15 @@
     "尺寸": [
       [
         "翼展",
-        "13.4 m"
+        "13.41 m"
+      ],
+      [
+        "機長",
+        "9.24 m"
+      ],
+      [
+        "機高",
+        "2.95 m"
       ]
     ],
     "性能": [
@@ -37,5 +46,228 @@
         "1 × Continental CD-300"
       ]
     ]
-  }
+  },
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "外觀",
+        "en": "Exterior",
+        "ja": "外観"
+      },
+      "en": "Exterior",
+      "summary": {
+        "zh": "具可收放起落架、五座寬客艙與 Jet A 動力的單發機。",
+        "en": "A five-seat, wide-cabin single with retractable gear and Jet-A power.",
+        "ja": "引込脚、5座ワイドキャビン、Jet A動力を備える単発機です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/da50/overview.jpg?v=7eaac52a83f1",
+          "caption": {
+            "zh": "參考機 DA50 2007 · 外觀（實拍裁切，構型可能不同）",
+            "en": "DA50 2007 reference · Exterior (crop, configuration may differ)",
+            "ja": "参考機 DA50 2007 · 外観（実写切り抜き、仕様差あり）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Diamond_DA50_Oshkosh_2007.jpg",
+          "author": "Jackmar1 at English Wikipedia",
+          "license": "Public domain",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "Diamond DA50 RG 機長 9.24 m。沿窗列往後看，可以找到客艙段轉入尾錐的位置。",
+        "en": "The Diamond DA50 RG measures 9.24 m. Follow the windows aft to see where the cabin tapers into the tail cone.",
+        "ja": "Diamond DA50 RG の全長は 9.24 m。窓の列から後方に向かうと、尾部にかけて胴体が細くなる様子が分かります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "操縦席"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "機鼻上方的駕駛艙提供前方與側方視野，從機外可辨認風擋和兩側窗柱的位置。",
+        "en": "The flight deck sits above the nose. Look for the front glazing and the posts separating the side windows.",
+        "ja": "機首の上に操縦席があり、外から前面ガラスと側窓の間の柱が確認できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/da50/cockpit.jpg?v=dee4b66f32a9",
+          "caption": {
+            "zh": "參考機 DA50 2007 · 駕駛艙（實拍裁切，構型可能不同）",
+            "en": "DA50 2007 reference · Cockpit (crop, configuration may differ)",
+            "ja": "参考機 DA50 2007 · 操縦席（実写切り抜き、仕様差あり）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Diamond_DA50_Oshkosh_2007.jpg",
+          "author": "Jackmar1 at English Wikipedia",
+          "license": "Public domain",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+        }
+      ]
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windshield",
+        "ja": "風防"
+      },
+      "en": "Windshield",
+      "summary": {
+        "zh": "比較前風擋下緣與機鼻的接合線，以及左右外側窗框轉折，可辨認不同機型的機頭輪廓。",
+        "en": "Compare the lower edge of the windscreen and the angles of the outer posts to distinguish nose shapes.",
+        "ja": "風防下端と機首のつながり、外側の窓枠の角度が機種を見分ける手掛かりです。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "engine": {
+      "name": {
+        "zh": "動力系統",
+        "en": "Powerplant",
+        "ja": "動力装置"
+      },
+      "en": "Powerplant",
+      "summary": {
+        "zh": "1 × Continental CD-300 · 機鼻帶動 3 葉螺旋槳。",
+        "en": "1 × Continental CD-300 · The nose engine drives a 3-blade propeller.",
+        "ja": "1 × Continental CD-300 · 機首で 3 枚羽根のプロペラを駆動します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "翼展 13.41 m。內側襟翼放下可增加升力，外側副翼以差動控制滾轉。",
+        "en": "Span 13.41 m. Inboard flaps increase lift and outboard ailerons move differentially to control roll.",
+        "ja": "翼幅 13.41 m。内側フラップで揚力を増し、外側の補助翼でロールを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "從正面觀察翼端的上反角與末端曲線。翼尖形狀會影響渦流和誘導阻力。",
+        "en": "Look head-on at the dihedral and tip profile. Tip geometry affects vortices and induced drag.",
+        "ja": "正面から上反角と翼端の曲線を比較できます。翼端形状は渦と誘導抵抗に影響します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical tail",
+        "ja": "垂直尾翼"
+      },
+      "en": "Vertical tail",
+      "summary": {
+        "zh": "固定的垂直安定面提供方向穩定性，後緣方向舵控制偏航。",
+        "en": "The fin provides directional stability. The hinged rudder controls yaw.",
+        "ja": "垂直安定板で方向安定性を保ち、後縁の方向舵でヨーを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal tail",
+        "ja": "水平尾翼"
+      },
+      "en": "Horizontal tail",
+      "summary": {
+        "zh": "水平安定面負責縱向穩定，升降舵變動時可從側面觀察後緣偏角。",
+        "en": "The stabilizer provides pitch stability. Observe elevator deflection from the side.",
+        "ja": "水平安定板は縦の安定を保ちます。側面から昇降舵の動きを確認できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "飛行時將機輪收進輪艙，減少外露部件造成的阻力。可用滑桿檢視收放順序。",
+        "en": "The wheels retract to reduce drag. Use the slider to inspect the extension sequence.",
+        "ja": "飛行中は車輪を収納して抵抗を減らします。スライダーで展開順序を確認できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/da50/gear.jpg?v=27266bf9762f",
+          "caption": {
+            "zh": "參考機 DA50 2007 · 起落架（實拍裁切，構型可能不同）",
+            "en": "DA50 2007 reference · Landing gear (crop, configuration may differ)",
+            "ja": "参考機 DA50 2007 · 降着装置（実写切り抜き、仕様差あり）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Diamond_DA50_Oshkosh_2007.jpg",
+          "author": "Jackmar1 at English Wikipedia",
+          "license": "Public domain",
+          "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+        }
+      ]
+    }
+  },
+  "partOrder": [
+    "overview",
+    "fuselage",
+    "cockpit",
+    "windshield",
+    "engine",
+    "wing",
+    "wingtip",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }

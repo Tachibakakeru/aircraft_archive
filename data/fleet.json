@@ -1778,17 +1778,17 @@
         "ja": "ビジネス機"
       },
       "firstFlight": "—",
-      "span": "21.4 m",
+      "span": "21.38 m",
       "seats": "8–10",
       "tagline": {
         "zh": "雙發寬客艙 Falcon，兼顧短場性能與洲際航程。",
         "en": "A wide-cabin twin-engine Falcon balancing short-field capability and intercontinental range.",
         "ja": "短距離性能と大陸間航続距離を両立する広胴双発Falconです。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_f2000lxs.png",
       "icao": "F2TH",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "f900lx",
@@ -1800,17 +1800,17 @@
         "ja": "ビジネス機"
       },
       "firstFlight": "—",
-      "span": "21.4 m",
+      "span": "21.38 m",
       "seats": "最多 14",
       "tagline": {
         "zh": "採三發配置與翼尖小翼的成熟大型 Falcon。",
         "en": "A mature large-cabin Falcon distinguished by three engines and winglets.",
         "ja": "3発配置とウイングレットを特徴とする実績豊富な大型Falconです。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_f900lx.png",
       "icao": "F900",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "f6x",
@@ -1822,17 +1822,17 @@
         "ja": "ビジネス機"
       },
       "firstFlight": "2017",
-      "span": "25.9 m",
+      "span": "25.94 m",
       "seats": "最多 16",
       "tagline": {
         "zh": "具有超寬客艙與數位飛控的新世代雙發 Falcon。",
         "en": "A new-generation twin-engine Falcon with an extra-wide cabin and digital flight controls.",
         "ja": "超広幅客室とデジタル飛行制御を備える新世代双発Falconです。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_f6x.png",
       "icao": "FA6X",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "f8x",
@@ -1844,17 +1844,17 @@
         "ja": "ビジネス機"
       },
       "firstFlight": "2015",
-      "span": "26.3 m",
+      "span": "26.29 m",
       "seats": "最多 16",
       "tagline": {
         "zh": "長客艙、三發與遠程能力兼具的 Falcon 旗艦之一。",
         "en": "A long-cabin, three-engine Falcon combining range with flexible airport access.",
         "ja": "長い客室、3発、長距離性能を併せ持つFalconの旗艦機です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_f8x.png",
       "icao": "FA8X",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "f10x",
@@ -1873,10 +1873,10 @@
         "en": "A rolled-out next-generation Falcon with an exceptionally wide cabin and composite wing.",
         "ja": "実機ロールアウト済みで、超広幅客室と複合材主翼を備える次世代Falconです。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_f10x.png",
       "icao": "",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "phenom100ex",
@@ -1895,10 +1895,10 @@
         "en": "A single-pilot-capable entry-level twin-engine business jet.",
         "ja": "単独操縦に対応するエントリー級双発ビジネスジェットです。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_phenom100ex.png",
       "icao": "E50P",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "phenom300ev",
@@ -1910,17 +1910,17 @@
         "ja": "ビジネス機"
       },
       "firstFlight": "—",
-      "span": "15.9 m",
+      "span": "15.91 m",
       "seats": "最多 10",
       "tagline": {
         "zh": "以高速、單人駕駛能力與自動油門為重點的輕型公務機。",
         "en": "A light business jet focused on speed, single-pilot operation, and autothrottle capability.",
         "ja": "高速性能、単独操縦、自動推力制御を特徴とするライトジェットです。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_phenom300ev.png",
       "icao": "E55P",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "praetor500e",
@@ -1932,17 +1932,17 @@
         "ja": "ビジネス機"
       },
       "firstFlight": "—",
-      "span": "20.7 m",
+      "span": "21.5 m",
       "seats": "最多 9",
       "tagline": {
         "zh": "具線傳飛控與主動亂流抑制的中型公務機。",
         "en": "A midsize business jet with fly-by-wire controls and active turbulence reduction.",
         "ja": "フライ・バイ・ワイヤと能動乱気流低減を備える中型ビジネスジェットです。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_praetor500e.png",
       "icao": "E545",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "praetor600e",
@@ -1961,10 +1961,10 @@
         "en": "The super-midsize, longer-range Praetor capable of transatlantic missions.",
         "ja": "大西洋横断に対応するPraetorファミリーのスーパー・ミッドサイズ長距離型です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_praetor600e.png",
       "icao": "E550",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "citationm2",
@@ -2108,17 +2108,17 @@
         "ja": "ビジネス機"
       },
       "firstFlight": "—",
-      "span": "12.1 m",
+      "span": "12.12 m",
       "seats": "最多 8",
       "tagline": {
         "zh": "採翼上引擎配置、可單人駕駛的輕型公務機。",
         "en": "A single-pilot light jet distinguished by its over-the-wing engine mounts.",
         "ja": "主翼上面エンジン配置を特徴とする単独操縦対応ライトジェットです。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_hondajet.png",
       "icao": "HDJT",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "visionjet",
@@ -2152,17 +2152,17 @@
         "ja": "ビジネス機"
       },
       "firstFlight": "2015",
-      "span": "17.0 m",
+      "span": "17 m",
       "seats": "最多 11",
       "tagline": {
         "zh": "可使用短小、甚至部分非鋪裝跑道的雙發公務噴射機。",
         "en": "A twin-engine business jet designed for short and selected unpaved runways.",
         "ja": "短距離および一部未舗装滑走路に対応する双発ビジネスジェットです。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_pc24.png",
       "icao": "PC24",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "acj220",
@@ -2432,17 +2432,17 @@
         "ja": "ターボプロップ"
       },
       "firstFlight": "2021",
-      "span": "16.5 m",
+      "span": "16.54 m",
       "seats": "最多 11",
       "tagline": {
         "zh": "採全新 Catalyst 引擎與大型客艙的單發加壓渦槳機。",
         "en": "A pressurized single-engine turboprop with a clean-sheet Catalyst engine and large cabin.",
         "ja": "新設計Catalystエンジンと大型客室を備える加圧単発ターボプロップです。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_denali.png",
       "icao": "",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "m700",
@@ -2461,10 +2461,10 @@
         "en": "Piper's M-Class flagship with 700 shp, Autoland, and a pressurized cabin.",
         "ja": "700 shp、Autoland、加圧客室を備えるPiper M-Classの旗艦です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_m700.png",
       "icao": "P46T",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "m500",
@@ -2733,17 +2733,17 @@
         "ja": "ピストン一般航空"
       },
       "firstFlight": "2019",
-      "span": "13.4 m",
+      "span": "13.41 m",
       "seats": "最多 5",
       "tagline": {
         "zh": "具可收放起落架、五座寬客艙與 Jet A 動力的單發機。",
         "en": "A five-seat, wide-cabin single with retractable gear and Jet-A power.",
         "ja": "引込脚、5座ワイドキャビン、Jet A動力を備える単発機です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_da50.png",
       "icao": "DA50",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "da62",
@@ -2777,17 +2777,17 @@
         "ja": "ターボプロップ"
       },
       "firstFlight": "—",
-      "span": "12.8 m",
+      "span": "12.833 m",
       "seats": "最多 6",
       "tagline": {
         "zh": "採 G1000 NXi 的高速單發加壓渦槳機。",
         "en": "A fast pressurized single turboprop equipped with Garmin G1000 NXi avionics.",
         "ja": "Garmin G1000 NXiを備える高速加圧単発ターボプロップです。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_tbm910.png",
       "icao": "TBM9",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "tbm960",
@@ -2799,17 +2799,17 @@
         "ja": "ターボプロップ"
       },
       "firstFlight": "—",
-      "span": "12.8 m",
+      "span": "12.833 m",
       "seats": "最多 6",
       "tagline": {
         "zh": "具數位引擎與螺旋槳控制、Autoland 的 TBM 旗艦。",
         "en": "The TBM flagship with digital engine/propeller control and Autoland.",
         "ja": "デジタル式エンジン・プロペラ制御とAutolandを備えるTBM旗艦です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_tbm960.png",
       "icao": "TBM9",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "kodiak100",
@@ -2821,17 +2821,17 @@
         "ja": "汎用輸送機"
       },
       "firstFlight": "—",
-      "span": "13.7 m",
+      "span": "13.72 m",
       "seats": "最多 10",
       "tagline": {
         "zh": "可在粗糙短跑道與水面運作的堅固單發渦槳機。",
         "en": "A rugged single turboprop for short, rough strips and optional float operations.",
         "ja": "短い未舗装滑走路やフロート運用に対応する堅牢な単発ターボプロップです。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_kodiak100.png",
       "icao": "K100",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "kodiak900",
@@ -2864,17 +2864,17 @@
         "ja": "ターボプロップ"
       },
       "firstFlight": "—",
-      "span": "16.3 m",
+      "span": "16.28 m",
       "seats": "最多 9",
       "tagline": {
         "zh": "具大型貨門、非鋪裝跑道能力與新 G3000 Prime 座艙的單發渦槳機。",
         "en": "A single turboprop with a large cargo door, unpaved-runway capability, and a new G3000 Prime cockpit.",
         "ja": "大型貨物扉、未舗装滑走路能力、新G3000 Primeコックピットを備える単発ターボプロップです。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_pc12pro.png",
       "icao": "PC12",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "pmentor",
@@ -2994,17 +2994,17 @@
         "ja": "ヘリコプター"
       },
       "firstFlight": "1974",
-      "span": "10.7 m",
+      "span": "10.69 m",
       "seats": "1 + 6",
       "tagline": {
         "zh": "高溫高原性能突出的輕型單發多用途直升機。",
         "en": "A light single-engine utility helicopter noted for hot-and-high performance.",
         "ja": "高温・高高度性能に優れる軽単発多用途ヘリコプターです。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_h125.png",
       "icao": "AS50",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "h130",
@@ -3016,17 +3016,17 @@
         "ja": "ヘリコプター"
       },
       "firstFlight": "1999",
-      "span": "10.7 m",
+      "span": "10.69 m",
       "seats": "1 + 7",
       "tagline": {
         "zh": "具寬客艙與 Fenestron 涵道尾旋翼的觀光與私人運輸直升機。",
         "en": "A sightseeing and private-transport helicopter with a wide cabin and Fenestron tail rotor.",
         "ja": "広い客室とフェネストロンを備える遊覧・個人輸送ヘリコプターです。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_h130.png",
       "icao": "EC30",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "h135",
@@ -3045,10 +3045,10 @@
         "en": "A light twin widely used for EMS, police, training, and private transport.",
         "ja": "救急、警察、訓練、個人輸送に広く使われる軽双発ヘリコプターです。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_h135.png",
       "icao": "EC35",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "h140",
@@ -3060,17 +3060,17 @@
         "ja": "ヘリコプター"
       },
       "firstFlight": "2025",
-      "span": "10.8 m（約）",
+      "span": "10.8 m",
       "seats": "1–2 + 6",
       "tagline": {
         "zh": "已完成實體首飛的新一代三噸級輕型雙發直升機。",
         "en": "A new-generation three-tonne-class light twin that has completed its physical first flight.",
         "ja": "実機初飛行を完了した新世代3トン級軽双発ヘリコプターです。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_h140.png",
       "icao": "",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "h145",
@@ -3089,10 +3089,10 @@
         "en": "A four-tonne twin with a five-blade rotor and Fenestron, optimized for EMS and public-service missions.",
         "ja": "5枚主ローターとフェネストロンを備え、救急・公共任務に適する4トン級双発機です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_h145.png",
       "icao": "EC45",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "h160",
@@ -3111,10 +3111,10 @@
         "en": "A medium twin with Blue Edge blades, a canted Fenestron, and Helionix avionics.",
         "ja": "Blue Edgeブレード、傾斜フェネストロン、Helionixを備える中型双発機です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_h160.png",
       "icao": "H160",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "h175",
@@ -3133,10 +3133,10 @@
         "en": "A super-medium twin for offshore energy, search and rescue, and corporate transport.",
         "ja": "洋上エネルギー、捜索救難、企業輸送向けのスーパー・ミディアム双発機です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_h175.png",
       "icao": "EC75",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "h215",
@@ -3155,10 +3155,10 @@
         "en": "A heavy multi-role Super Puma retaining a large cabin and external-lift capability.",
         "ja": "大型客室と外部吊下げ能力を持つSuper Puma系列の重多用途型です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_h215.png",
       "icao": "AS32",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "h225",
@@ -3177,10 +3177,10 @@
         "en": "The long-range heavy Super Puma for offshore, SAR, and government transport.",
         "ja": "洋上、捜索救難、政府輸送に使われるSuper Puma系列の長距離重双発型です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_h225.png",
       "icao": "EC25",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "bell505",
@@ -3192,17 +3192,17 @@
         "ja": "ヘリコプター"
       },
       "firstFlight": "2014",
-      "span": "11.3 m",
+      "span": "11.28 m",
       "seats": "1 + 4",
       "tagline": {
         "zh": "採 G1000H 航電與開放式客艙的輕型單發直升機。",
         "en": "A light single with G1000H avionics and an open, flexible cabin.",
         "ja": "G1000Hアビオニクスと開放的で柔軟な客室を持つ軽単発機です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_bell505.png",
       "icao": "B505",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "bell407",
@@ -3214,17 +3214,17 @@
         "ja": "ヘリコプター"
       },
       "firstFlight": "1995",
-      "span": "10.7 m",
+      "span": "10.67 m",
       "seats": "1 + 6",
       "tagline": {
         "zh": "四葉主旋翼、G1000H NXi 與高機動性兼具的輕型單發機。",
         "en": "A light single combining a four-blade rotor, G1000H NXi, and agile handling.",
         "ja": "4枚主ローター、G1000H NXi、高い機動性を併せ持つ軽単発機です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_bell407.png",
       "icao": "B407",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "bell429",
@@ -3236,17 +3236,17 @@
         "ja": "ヘリコプター"
       },
       "firstFlight": "2007",
-      "span": "11.0 m",
+      "span": "10.97 m",
       "seats": "1 + 7",
       "tagline": {
         "zh": "具寬敞平地板客艙與 IFR 能力的輕型雙發多任務直升機。",
         "en": "A light twin multi-mission helicopter with a spacious flat-floor cabin and IFR capability.",
         "ja": "広いフラットフロア客室とIFR能力を持つ軽双発多任務ヘリコプターです。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_bell429.png",
       "icao": "B429",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "bell412",
@@ -3258,17 +3258,17 @@
         "ja": "ヘリコプター"
       },
       "firstFlight": "1979",
-      "span": "14.0 m",
+      "span": "14.02 m",
       "seats": "1–2 + 最多 14",
       "tagline": {
         "zh": "Bell 412 家族最新重載版本，強化傳動與最大起飛重量。",
         "en": "The latest heavy-lift Bell 412 evolution with upgraded transmission and gross weight.",
         "ja": "伝動系と最大重量を強化したBell 412系列の最新重搭載型です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_bell412.png",
       "icao": "B412",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "bell525",
@@ -3280,17 +3280,17 @@
         "ja": "ヘリコプター"
       },
       "firstFlight": "2015",
-      "span": "16.2 m",
+      "span": "16.62 m",
       "seats": "2 + 16",
       "tagline": {
         "zh": "已完成實體試飛、採線傳飛控與大型客艙的超中型雙發直升機。",
         "en": "A flight-tested super-medium twin with fly-by-wire controls and a large cabin.",
         "ja": "実機飛行試験済みで、フライ・バイ・ワイヤと大型客室を備えるスーパー・ミディアム双発機です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_bell525.png",
       "icao": "B525",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "aw109",
@@ -3302,17 +3302,17 @@
         "ja": "ヘリコプター"
       },
       "firstFlight": "2016",
-      "span": "10.8 m",
+      "span": "10.83 m",
       "seats": "2 + 最多 6",
       "tagline": {
         "zh": "以滑橇起落架強化野外任務能力的 AW109 輕型雙發型。",
         "en": "A skid-equipped light-twin AW109 variant optimized for field operations.",
         "ja": "スキッド脚で野外任務能力を高めたAW109軽双発型です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_aw109.png",
       "icao": "A109",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "aw119",
@@ -3324,17 +3324,17 @@
         "ja": "ヘリコプター"
       },
       "firstFlight": "1995",
-      "span": "10.8 m",
+      "span": "10.83 m",
       "seats": "1 + 最多 7",
       "tagline": {
         "zh": "具寬客艙、IFR 航電與高功率的輕型單發直升機。",
         "en": "A light single combining a spacious cabin, IFR avionics, and strong power.",
         "ja": "広い客室、IFRアビオニクス、高出力を備える軽単発ヘリコプターです。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_aw119.png",
       "icao": "A119",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "aw169",
@@ -3346,17 +3346,17 @@
         "ja": "ヘリコプター"
       },
       "firstFlight": "2012",
-      "span": "12.1 m",
+      "span": "12.12 m",
       "seats": "2 + 最多 10",
       "tagline": {
         "zh": "AWFamily 中的輕中型雙發機，採可變轉速主旋翼與玻璃座艙。",
         "en": "The light-intermediate AWFamily twin with variable rotor speed and a glass cockpit.",
         "ja": "可変ローター回転数とグラスコックピットを備えるAWFamilyの軽中間双発機です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_aw169.png",
       "icao": "A169",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "aw189",
@@ -3375,10 +3375,10 @@
         "en": "A super-medium twin designed for offshore energy and search-and-rescue missions.",
         "ja": "洋上エネルギーと捜索救難向けのスーパー・ミディアム双発ヘリコプターです。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_aw189.png",
       "icao": "A189",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "aw09",
@@ -3390,17 +3390,17 @@
         "ja": "ヘリコプター"
       },
       "firstFlight": "2020",
-      "span": "10.8 m（約）",
+      "span": "10.96 m",
       "seats": "1 + 最多 7",
       "tagline": {
         "zh": "已完成實體試飛、具複合材料機身與寬客艙的新世代輕型單發機。",
         "en": "A flight-tested new-generation light single with a composite airframe and wide cabin.",
         "ja": "実機飛行試験済みで、複合材機体と広い客室を備える新世代軽単発機です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_aw09.png",
       "icao": "",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "r22",
@@ -3412,17 +3412,17 @@
         "ja": "ヘリコプター"
       },
       "firstFlight": "1975",
-      "span": "7.7 m",
+      "span": "7.67 m",
       "seats": "2",
       "tagline": {
         "zh": "結構簡潔、成本較低的雙座活塞訓練與私人直升機。",
         "en": "A simple, economical two-seat piston helicopter for training and private flying.",
         "ja": "簡素で経済的な2座ピストン練習・個人用ヘリコプターです。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_r22.png",
       "icao": "R22",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "r44",
@@ -3434,17 +3434,17 @@
         "ja": "ヘリコプター"
       },
       "firstFlight": "1990",
-      "span": "10.1 m",
+      "span": "10.06 m",
       "seats": "4",
       "tagline": {
         "zh": "四座活塞直升機，廣泛用於私人、訓練與巡查任務。",
         "en": "A four-seat piston helicopter widely used for private, training, and patrol work.",
         "ja": "個人、訓練、巡視に広く使われる4座ピストンヘリコプターです。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_r44.png",
       "icao": "R44",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "r44cadet",
@@ -3456,17 +3456,17 @@
         "ja": "ヘリコプター"
       },
       "firstFlight": "—",
-      "span": "10.1 m",
+      "span": "10.06 m",
       "seats": "2",
       "tagline": {
         "zh": "以 R44 機體打造、降低載重與功率的雙座訓練型。",
         "en": "A two-seat training derivative using the R44 airframe with reduced weight and power.",
         "ja": "R44機体を使い、重量と出力を抑えた2座練習型です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_r44cadet.png",
       "icao": "R44",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "r66",
@@ -3478,17 +3478,17 @@
         "ja": "ヘリコプター"
       },
       "firstFlight": "2007",
-      "span": "10.1 m",
+      "span": "10.06 m",
       "seats": "5",
       "tagline": {
         "zh": "五座渦輪軸直升機，保留 Robinson 簡潔機體與低營運成本取向。",
         "en": "A five-seat turboshaft helicopter retaining Robinson's simple, cost-conscious design philosophy.",
         "ja": "Robinsonの簡潔で低運航費志向の設計を受け継ぐ5座ターボシャフト機です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_r66.png",
       "icao": "R66",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "md500e",
@@ -3500,17 +3500,17 @@
         "ja": "ヘリコプター"
       },
       "firstFlight": "—",
-      "span": "8.1 m",
+      "span": "8.05 m",
       "seats": "1 + 4",
       "tagline": {
         "zh": "採五葉主旋翼、機身緊湊且機動性高的輕型單發直升機。",
         "en": "A compact, agile light single with a five-blade main rotor.",
         "ja": "5枚主ローターを備える小型で機動性の高い軽単発ヘリコプターです。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_md500e.png",
       "icao": "H500",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "md530f",
@@ -3522,17 +3522,17 @@
         "ja": "ヘリコプター"
       },
       "firstFlight": "—",
-      "span": "8.3 m",
+      "span": "8.38 m",
       "seats": "1 + 4",
       "tagline": {
         "zh": "針對高溫高原與外吊任務強化的 MD 500 家族型。",
         "en": "An MD 500-family variant strengthened for hot-and-high and external-load missions.",
         "ja": "高温・高高度および外部吊下げ任務向けに強化したMD 500系列型です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_md530f.png",
       "icao": "H500",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "s92",
@@ -3544,17 +3544,17 @@
         "ja": "ヘリコプター"
       },
       "firstFlight": "—",
-      "span": "17.2 m",
+      "span": "17.17 m",
       "seats": "2 + 最多 19",
       "tagline": {
         "zh": "S-92 的新造升級型，增強引擎、變速箱、酬載與重型民用任務能力。",
         "en": "The new-production S-92 evolution with upgraded engines, gearbox, payload, and heavy civil capability.",
         "ja": "エンジン、変速機、搭載量を強化した新造S-92の重民用型です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_s92.png",
       "icao": "S92",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "concorde",
@@ -3696,17 +3696,17 @@
         "ja": "キット機"
       },
       "firstFlight": "2008",
-      "span": "9.17 m",
+      "span": "9.165 m",
       "seats": "2",
       "tagline": {
         "zh": "全金屬雙座旅行與訓練機，可採套件或工廠協助建造。",
         "en": "An all-metal two-seat touring and training aircraft offered as a kit or factory-assisted build.",
         "ja": "キットまたは工場支援製作で提供される全金属製2座旅行・訓練機です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_sling2.png",
       "icao": "SLG2",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "slingtsi",
@@ -3760,17 +3760,17 @@
         "ja": "軽量スポーツ機"
       },
       "firstFlight": "—",
-      "span": "10.70 m",
+      "span": "10.7 m",
       "seats": "2",
       "tagline": {
         "zh": "具碳纖維機體、整機降落傘與 IFR-ready 航電的雙座認證訓練／旅行機。",
         "en": "A certified two-seat trainer and tourer with a carbon airframe, whole-aircraft parachute, and IFR-ready avionics.",
         "ja": "炭素繊維機体、機体パラシュート、IFR対応準備済みアビオニクスを備える認証2座練習・旅行機です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_explorer.png",
       "icao": "",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "extrang",
@@ -3804,17 +3804,17 @@
         "ja": "グライダー"
       },
       "firstFlight": "2016",
-      "span": "15 / 18 m",
+      "span": "18 m",
       "seats": "1",
       "tagline": {
         "zh": "可選 15 或 18 公尺翼展，以及純滑翔、續航或自力起飛動力的高性能單座滑翔機。",
         "en": "A high-performance single-seat glider with 15- or 18-metre wings and pure, sustainer, or self-launching options.",
         "ja": "15m／18m翼と、純滑空・サステナー・自力発航仕様を選べる高性能単座グライダーです。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_ventus3.png",
       "icao": "",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "arcus",
@@ -3826,17 +3826,17 @@
         "ja": "グライダー"
       },
       "firstFlight": "2009",
-      "span": "20.0 m",
+      "span": "20 m",
       "seats": "2",
       "tagline": {
         "zh": "二十公尺級雙座高性能滑翔機，可選純滑翔、返航輔助或自力起飛版本。",
         "en": "A 20-metre-class two-seat high-performance glider offered in pure, sustainer, and self-launching versions.",
         "ja": "純滑空、サステナー、自力発航仕様がある20m級2座高性能グライダーです。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_arcus.png",
       "icao": "",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "as33me",
@@ -3848,17 +3848,17 @@
         "ja": "グライダー"
       },
       "firstFlight": "—",
-      "span": "15 / 18 m",
+      "span": "18 m",
       "seats": "1",
       "tagline": {
         "zh": "AS 33 高性能滑翔機的電動自力起飛型，可使用 15 或 18 公尺翼尖。",
         "en": "The electric self-launching AS 33 high-performance glider with interchangeable 15- and 18-metre tips.",
         "ja": "15m／18m翼端を交換できるAS 33高性能グライダーの電動自力発航型です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_as33me.png",
       "icao": "",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "ask21b",
@@ -3870,17 +3870,17 @@
         "ja": "グライダー"
       },
       "firstFlight": "2018",
-      "span": "17.0 m",
+      "span": "17 m",
       "seats": "2",
       "tagline": {
         "zh": "經典 ASK 21 的現行改良雙座型，持續用於初級、越野與特技滑翔訓練。",
         "en": "The current improved two-seat ASK 21, used for primary, cross-country, and aerobatic glider training.",
         "ja": "初等・クロスカントリー・曲技滑翔訓練に使われる、現行改良型の2座ASK 21です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_ask21b.png",
       "icao": "AS21",
       "iata": "",
-      "has3d": false
+      "has3d": true
     },
     {
       "id": "an2",

@@ -6,7 +6,8 @@
     "ja": "4枚主ローター、G1000H NXi、高い機動性を併せ持つ軽単発機です。"
   },
   "sources": [
-    "https://www.bellflight.com/products/bell-407"
+    "https://www.bellflight.com/products/bell-407",
+    "https://www.bellflight.com/-/media/site-specific/bell-flight/documents/products/407-gxi/bell-407gxi-product-specifications.pdf?hash=D51F2D33A9C42618354EE89506B5BB89&la=en#page=11"
   ],
   "specifications": {
     "機組員與載客": [
@@ -22,7 +23,7 @@
     "尺寸": [
       [
         "主旋翼直徑",
-        "10.7 m"
+        "10.67 m"
       ]
     ],
     "性能": [
@@ -37,5 +38,236 @@
         "1 × Rolls-Royce 250-C47E/4"
       ]
     ]
-  }
+  },
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "外觀",
+        "en": "Exterior",
+        "ja": "外観"
+      },
+      "en": "Exterior",
+      "summary": {
+        "zh": "四葉主旋翼、G1000H NXi 與高機動性兼具的輕型單發機。",
+        "en": "A light single combining a four-blade rotor, G1000H NXi, and agile handling.",
+        "ja": "4枚主ローター、G1000H NXi、高い機動性を併せ持つ軽単発機です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/bell407/overview.jpg?v=3d6cfd26e429",
+          "caption": {
+            "zh": "Bell 407GXi · 外觀（實拍裁切）",
+            "en": "Bell 407GXi · Exterior (crop)",
+            "ja": "Bell 407GXi · 外観（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:CBOSS_Bell_407.jpg",
+          "author": "Dmitry A. Mottl",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "Bell 407GXi 以尾樑銜接客艙與尾槳。從側面可觀察艙門和尾樑根部的高度差。",
+        "en": "The tail boom of the Bell 407GXi connects the cabin to the tail rotor. Compare its height with the door sill.",
+        "ja": "Bell 407GXi のテールブームは客室とテールローターを結びます。乗降口との高さの差に注目してください。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/bell407/fuselage.jpg?v=cfc9c9e15590",
+          "caption": {
+            "zh": "Bell 407GXi · 機身（實拍裁切）",
+            "en": "Bell 407GXi · Fuselage (crop)",
+            "ja": "Bell 407GXi · 胴体（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:CBOSS_Bell_407.jpg",
+          "author": "Dmitry A. Mottl",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "操縦席"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "駕駛由總距桿控制主旋翼總距，週期變距桿改變旋翼盤傾斜方向，腳蹬則控制偏航。",
+        "en": "The collective changes blade pitch together. The cyclic tilts the rotor disc and the pedals control yaw.",
+        "ja": "コレクティブで全ブレードのピッチを変え、サイクリックでローター面を傾け、ペダルで機首の向きを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windshield",
+        "ja": "風防"
+      },
+      "en": "Windshield",
+      "summary": {
+        "zh": "前風擋包覆機鼻，側窗隨前艙門開啟，方便觀察駕駛席的側向視野。",
+        "en": "The windshield curves around the nose. Open the cockpit doors to see how the side glazing moves with them.",
+        "ja": "風防は機首に沿って回り込みます。操縦席のドアを開けると側窓も一緒に動きます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/bell407/windshield.jpg?v=e12a31001991",
+          "caption": {
+            "zh": "Bell 407GXi · 駕駛艙風擋（實拍裁切）",
+            "en": "Bell 407GXi · Windshield (crop)",
+            "ja": "Bell 407GXi · 風防（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:CBOSS_Bell_407.jpg",
+          "author": "Dmitry A. Mottl",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "動力系統",
+        "en": "Powerplant",
+        "ja": "動力装置"
+      },
+      "en": "Powerplant",
+      "summary": {
+        "zh": "1 × Rolls-Royce 250-C47E/4 · 發動機經傳動系統驅動主旋翼與尾槳。",
+        "en": "1 × Rolls-Royce 250-C47E/4 · The transmission drives both main and tail rotors.",
+        "ja": "1 × Rolls-Royce 250-C47E/4 · トランスミッションを介して主・尾部ローターを駆動します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wing": {
+      "name": {
+        "zh": "主旋翼",
+        "en": "Main rotor",
+        "ja": "メインローター"
+      },
+      "en": "Main rotor",
+      "summary": {
+        "zh": "4 片主旋翼槳葉，直徑 10.67 m。調整總距時，各槳葉繞自身長軸同步變距。",
+        "en": "The 4-blade rotor spans 10.67 m. Changing collective rotates all blades about their spanwise axes together.",
+        "ja": "直径 10.67 m、4 枚ブレード。コレクティブを動かすと全ブレードの取付角が同時に変わります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/bell407/wing.jpg?v=ba13f3149f3d",
+          "caption": {
+            "zh": "Bell 407GXi · 主旋翼（實拍裁切）",
+            "en": "Bell 407GXi · Main rotor (crop)",
+            "ja": "Bell 407GXi · メインローター（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:CBOSS_Bell_407.jpg",
+          "author": "Dmitry A. Mottl",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "尾槳與垂尾",
+        "en": "Tail rotor and fin",
+        "ja": "テールローターと垂直尾翼"
+      },
+      "en": "Tail rotor and fin",
+      "summary": {
+        "zh": "外露尾槳藉由變距改變側向推力，用以平衡主旋翼反扭矩並控制偏航。",
+        "en": "Varying exposed tail rotor pitch changes side thrust to balance torque and control yaw.",
+        "ja": "露出型テールローターのピッチを変えて反トルクを打ち消し、ヨーを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal tail",
+        "ja": "水平尾翼"
+      },
+      "en": "Horizontal tail",
+      "summary": {
+        "zh": "尾樑上的水平安定面可在前飛時提供俯仰穩定性。",
+        "en": "The horizontal stabilizer contributes to pitch stability in forward flight.",
+        "ja": "水平安定板は前進飛行中のピッチ安定性に寄与します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "兩側固定滑橇由橫管連接，落地時以滑橇支撐機體。",
+        "en": "Fixed skids joined by cross tubes carry the aircraft on the ground.",
+        "ja": "横パイプで結ばれた固定スキッドで機体を支えます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/bell407/gear.jpg?v=c360e4f61265",
+          "caption": {
+            "zh": "Bell 407GXi · 起落架（實拍裁切）",
+            "en": "Bell 407GXi · Landing gear (crop)",
+            "ja": "Bell 407GXi · 降着装置（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:CBOSS_Bell_407.jpg",
+          "author": "Dmitry A. Mottl",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ]
+    }
+  },
+  "partOrder": [
+    "overview",
+    "fuselage",
+    "cockpit",
+    "windshield",
+    "engine",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }

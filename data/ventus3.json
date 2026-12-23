@@ -6,7 +6,8 @@
     "ja": "15m／18m翼と、純滑空・サステナー・自力発航仕様を選べる高性能単座グライダーです。"
   },
   "sources": [
-    "https://www.schempp-hirth.com/en/sailplanes/ventus/"
+    "https://www.schempp-hirth.com/en/sailplanes/ventus/",
+    "https://www.schempp-hirth.com/fileadmin/schempp-hirth/Resources/Documents/Prospekte/Ventus-3_Prospekt_alle_Modelle_Doppelseiten.pdf#page=1"
   ],
   "partOrder": [
     "overview",
@@ -40,7 +41,20 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/ventus3/overview.jpg?v=4162bb3d54e8",
+          "caption": {
+            "zh": "Schempp-Hirth Ventus 3 · 整體外型（實拍裁切）",
+            "en": "Schempp-Hirth Ventus 3 · Overall profile (crop)",
+            "ja": "Schempp-Hirth Ventus 3 · 全体外観（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Schempp-Hirth_Ventus_3_glider.jpg",
+          "author": "Jmcc150",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     "cockpit": {
       "name": {
@@ -103,7 +117,20 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/ventus3/fuselage.jpg?v=5a225c3c9c2d",
+          "caption": {
+            "zh": "Schempp-Hirth Ventus 3 · 機身與艙門（實拍裁切）",
+            "en": "Schempp-Hirth Ventus 3 · Fuselage and doors (crop)",
+            "ja": "Schempp-Hirth Ventus 3 · 胴体とドア（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Schempp-Hirth_Ventus_3_glider.jpg",
+          "author": "Jmcc150",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     "engine": {
       "name": {
@@ -166,7 +193,20 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/ventus3/wing.jpg?v=a4475334479b",
+          "caption": {
+            "zh": "Schempp-Hirth Ventus 3 · 主翼（實拍裁切）",
+            "en": "Schempp-Hirth Ventus 3 · Main wing (crop)",
+            "ja": "Schempp-Hirth Ventus 3 · 主翼（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Schempp-Hirth_Ventus_3_glider.jpg",
+          "author": "Jmcc150",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     "vstab": {
       "name": {
@@ -247,6 +287,10 @@
       [
         "翼展",
         "15 / 18 m"
+      ],
+      [
+        "機長",
+        "6.63 m"
       ]
     ],
     "性能": [

@@ -6,7 +6,8 @@
     "ja": "エンジン、変速機、搭載量を強化した新造S-92の重民用型です。"
   },
   "sources": [
-    "https://www.lockheedmartin.com/en-us/products/sikorsky-s-92-helicopter.html"
+    "https://www.lockheedmartin.com/en-us/products/sikorsky-s-92-helicopter.html",
+    "https://lockheedmartin.com/content/dam/lockheed-martin/rms/documents/s-92/9244_S-92%20MM_Brochure_2024_1.pdf#page=14"
   ],
   "specifications": {
     "機組員與載客": [
@@ -22,7 +23,7 @@
     "尺寸": [
       [
         "主旋翼直徑",
-        "17.2 m"
+        "17.17 m"
       ]
     ],
     "性能": [
@@ -37,5 +38,262 @@
         "2 × General Electric CT7-8A6"
       ]
     ]
-  }
+  },
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "外觀",
+        "en": "Exterior",
+        "ja": "外観"
+      },
+      "en": "Exterior",
+      "summary": {
+        "zh": "S-92 的新造升級型，增強引擎、變速箱、酬載與重型民用任務能力。",
+        "en": "The new-production S-92 evolution with upgraded engines, gearbox, payload, and heavy civil capability.",
+        "ja": "エンジン、変速機、搭載量を強化した新造S-92の重民用型です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/s92/overview.jpg?v=5178bf059bdb",
+          "caption": {
+            "zh": "Sikorsky S-92A+ · 外觀（實拍裁切）",
+            "en": "Sikorsky S-92A+ · Exterior (crop)",
+            "ja": "Sikorsky S-92A+ · 外観（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:S92_G-IACF_IMG_7005_%28cropped%29.jpg",
+          "author": "Ronnie Robertson",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "Sikorsky S-92A+ 以尾樑銜接客艙與尾槳。從側面可觀察艙門和尾樑根部的高度差。",
+        "en": "The tail boom of the Sikorsky S-92A+ connects the cabin to the tail rotor. Compare its height with the door sill.",
+        "ja": "Sikorsky S-92A+ のテールブームは客室とテールローターを結びます。乗降口との高さの差に注目してください。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/s92/fuselage.jpg?v=62842905ca8c",
+          "caption": {
+            "zh": "Sikorsky S-92A+ · 機身（實拍裁切）",
+            "en": "Sikorsky S-92A+ · Fuselage (crop)",
+            "ja": "Sikorsky S-92A+ · 胴体（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:S92_G-IACF_IMG_7005_%28cropped%29.jpg",
+          "author": "Ronnie Robertson",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "操縦席"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "駕駛由總距桿控制主旋翼總距，週期變距桿改變旋翼盤傾斜方向，腳蹬則控制偏航。",
+        "en": "The collective changes blade pitch together. The cyclic tilts the rotor disc and the pedals control yaw.",
+        "ja": "コレクティブで全ブレードのピッチを変え、サイクリックでローター面を傾け、ペダルで機首の向きを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windshield",
+        "ja": "風防"
+      },
+      "en": "Windshield",
+      "summary": {
+        "zh": "前風擋包覆機鼻，側窗隨前艙門開啟，方便觀察駕駛席的側向視野。",
+        "en": "The windshield curves around the nose. Open the cockpit doors to see how the side glazing moves with them.",
+        "ja": "風防は機首に沿って回り込みます。操縦席のドアを開けると側窓も一緒に動きます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/s92/windshield.jpg?v=e1ba135dedfc",
+          "caption": {
+            "zh": "Sikorsky S-92A+ · 駕駛艙風擋（實拍裁切）",
+            "en": "Sikorsky S-92A+ · Windshield (crop)",
+            "ja": "Sikorsky S-92A+ · 風防（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:S92_G-IACF_IMG_7005_%28cropped%29.jpg",
+          "author": "Ronnie Robertson",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "動力系統",
+        "en": "Powerplant",
+        "ja": "動力装置"
+      },
+      "en": "Powerplant",
+      "summary": {
+        "zh": "2 × General Electric CT7-8A6 · 發動機經傳動系統驅動主旋翼與尾槳。",
+        "en": "2 × General Electric CT7-8A6 · The transmission drives both main and tail rotors.",
+        "ja": "2 × General Electric CT7-8A6 · トランスミッションを介して主・尾部ローターを駆動します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/s92/engine.jpg?v=6765cee61706",
+          "caption": {
+            "zh": "Sikorsky S-92A+ · 動力系統（實拍裁切）",
+            "en": "Sikorsky S-92A+ · Powerplant (crop)",
+            "ja": "Sikorsky S-92A+ · 動力装置（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:S92_G-IACF_IMG_7005_%28cropped%29.jpg",
+          "author": "Ronnie Robertson",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主旋翼",
+        "en": "Main rotor",
+        "ja": "メインローター"
+      },
+      "en": "Main rotor",
+      "summary": {
+        "zh": "4 片主旋翼槳葉，直徑 17.17 m。調整總距時，各槳葉繞自身長軸同步變距。",
+        "en": "The 4-blade rotor spans 17.17 m. Changing collective rotates all blades about their spanwise axes together.",
+        "ja": "直径 17.17 m、4 枚ブレード。コレクティブを動かすと全ブレードの取付角が同時に変わります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/s92/wing.jpg?v=6c192dcb8963",
+          "caption": {
+            "zh": "Sikorsky S-92A+ · 主旋翼（實拍裁切）",
+            "en": "Sikorsky S-92A+ · Main rotor (crop)",
+            "ja": "Sikorsky S-92A+ · メインローター（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:S92_G-IACF_IMG_7005_%28cropped%29.jpg",
+          "author": "Ronnie Robertson",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "尾槳與垂尾",
+        "en": "Tail rotor and fin",
+        "ja": "テールローターと垂直尾翼"
+      },
+      "en": "Tail rotor and fin",
+      "summary": {
+        "zh": "外露尾槳藉由變距改變側向推力，用以平衡主旋翼反扭矩並控制偏航。",
+        "en": "Varying exposed tail rotor pitch changes side thrust to balance torque and control yaw.",
+        "ja": "露出型テールローターのピッチを変えて反トルクを打ち消し、ヨーを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/s92/vstab.jpg?v=2d4e2682b7df",
+          "caption": {
+            "zh": "Sikorsky S-92A+ · 尾槳與垂尾（實拍裁切）",
+            "en": "Sikorsky S-92A+ · Tail rotor and fin (crop)",
+            "ja": "Sikorsky S-92A+ · テールローターと垂直尾翼（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:S92_G-IACF_IMG_7005_%28cropped%29.jpg",
+          "author": "Ronnie Robertson",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal tail",
+        "ja": "水平尾翼"
+      },
+      "en": "Horizontal tail",
+      "summary": {
+        "zh": "尾樑上的水平安定面可在前飛時提供俯仰穩定性。",
+        "en": "The horizontal stabilizer contributes to pitch stability in forward flight.",
+        "ja": "水平安定板は前進飛行中のピッチ安定性に寄与します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "飛行時將機輪收進輪艙，減少外露部件造成的阻力。可用滑桿檢視收放順序。",
+        "en": "The wheels retract to reduce drag. Use the slider to inspect the extension sequence.",
+        "ja": "飛行中は車輪を収納して抵抗を減らします。スライダーで展開順序を確認できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/s92/gear.jpg?v=6fd552374e44",
+          "caption": {
+            "zh": "Sikorsky S-92A+ · 起落架（實拍裁切）",
+            "en": "Sikorsky S-92A+ · Landing gear (crop)",
+            "ja": "Sikorsky S-92A+ · 降着装置（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:S92_G-IACF_IMG_7005_%28cropped%29.jpg",
+          "author": "Ronnie Robertson",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
+    }
+  },
+  "partOrder": [
+    "overview",
+    "fuselage",
+    "cockpit",
+    "windshield",
+    "engine",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }

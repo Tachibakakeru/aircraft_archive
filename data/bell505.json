@@ -6,7 +6,8 @@
     "ja": "G1000Hアビオニクスと開放的で柔軟な客室を持つ軽単発機です。"
   },
   "sources": [
-    "https://www.bellflight.com/products/bell-505"
+    "https://www.bellflight.com/products/bell-505",
+    "https://www.bellflight.com/-/media/site-specific/bell-flight/documents/products/505/bell-505-product-specifications.pdf?hash=D295CEE8CDCBAB8ABC737B3C79056B6D&la=en#page=13"
   ],
   "specifications": {
     "機組員與載客": [
@@ -22,7 +23,7 @@
     "尺寸": [
       [
         "主旋翼直徑",
-        "11.3 m"
+        "11.28 m"
       ]
     ],
     "性能": [
@@ -37,5 +38,236 @@
         "1 × Safran Arrius 2R"
       ]
     ]
-  }
+  },
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "外觀",
+        "en": "Exterior",
+        "ja": "外観"
+      },
+      "en": "Exterior",
+      "summary": {
+        "zh": "採 G1000H 航電與開放式客艙的輕型單發直升機。",
+        "en": "A light single with G1000H avionics and an open, flexible cabin.",
+        "ja": "G1000Hアビオニクスと開放的で柔軟な客室を持つ軽単発機です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/bell505/overview.jpg?v=f20aa11f6df9",
+          "caption": {
+            "zh": "Bell 505 Jet Ranger X · 外觀（實拍裁切）",
+            "en": "Bell 505 Jet Ranger X · Exterior (crop)",
+            "ja": "Bell 505 Jet Ranger X · 外観（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:20180617_Knokke_le_Zoute_Air_Trophy_%28587%29_copie-border_%2828014684427%29_2_%28cropped%29.jpg",
+          "author": "antoine alacusos",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "Bell 505 Jet Ranger X 以尾樑銜接客艙與尾槳。從側面可觀察艙門和尾樑根部的高度差。",
+        "en": "The tail boom of the Bell 505 Jet Ranger X connects the cabin to the tail rotor. Compare its height with the door sill.",
+        "ja": "Bell 505 Jet Ranger X のテールブームは客室とテールローターを結びます。乗降口との高さの差に注目してください。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/bell505/fuselage.jpg?v=ca72fa87af34",
+          "caption": {
+            "zh": "Bell 505 Jet Ranger X · 機身（實拍裁切）",
+            "en": "Bell 505 Jet Ranger X · Fuselage (crop)",
+            "ja": "Bell 505 Jet Ranger X · 胴体（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:20180617_Knokke_le_Zoute_Air_Trophy_%28587%29_copie-border_%2828014684427%29_2_%28cropped%29.jpg",
+          "author": "antoine alacusos",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "操縦席"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "駕駛由總距桿控制主旋翼總距，週期變距桿改變旋翼盤傾斜方向，腳蹬則控制偏航。",
+        "en": "The collective changes blade pitch together. The cyclic tilts the rotor disc and the pedals control yaw.",
+        "ja": "コレクティブで全ブレードのピッチを変え、サイクリックでローター面を傾け、ペダルで機首の向きを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windshield",
+        "ja": "風防"
+      },
+      "en": "Windshield",
+      "summary": {
+        "zh": "前風擋包覆機鼻，側窗隨前艙門開啟，方便觀察駕駛席的側向視野。",
+        "en": "The windshield curves around the nose. Open the cockpit doors to see how the side glazing moves with them.",
+        "ja": "風防は機首に沿って回り込みます。操縦席のドアを開けると側窓も一緒に動きます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "engine": {
+      "name": {
+        "zh": "動力系統",
+        "en": "Powerplant",
+        "ja": "動力装置"
+      },
+      "en": "Powerplant",
+      "summary": {
+        "zh": "1 × Safran Arrius 2R · 發動機經傳動系統驅動主旋翼與尾槳。",
+        "en": "1 × Safran Arrius 2R · The transmission drives both main and tail rotors.",
+        "ja": "1 × Safran Arrius 2R · トランスミッションを介して主・尾部ローターを駆動します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wing": {
+      "name": {
+        "zh": "主旋翼",
+        "en": "Main rotor",
+        "ja": "メインローター"
+      },
+      "en": "Main rotor",
+      "summary": {
+        "zh": "2 片主旋翼槳葉，直徑 11.28 m。調整總距時，各槳葉繞自身長軸同步變距。",
+        "en": "The 2-blade rotor spans 11.28 m. Changing collective rotates all blades about their spanwise axes together.",
+        "ja": "直径 11.28 m、2 枚ブレード。コレクティブを動かすと全ブレードの取付角が同時に変わります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/bell505/wing.jpg?v=314bfd0e2fc8",
+          "caption": {
+            "zh": "Bell 505 Jet Ranger X · 主旋翼（實拍裁切）",
+            "en": "Bell 505 Jet Ranger X · Main rotor (crop)",
+            "ja": "Bell 505 Jet Ranger X · メインローター（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:20180617_Knokke_le_Zoute_Air_Trophy_%28587%29_copie-border_%2828014684427%29_2_%28cropped%29.jpg",
+          "author": "antoine alacusos",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "尾槳與垂尾",
+        "en": "Tail rotor and fin",
+        "ja": "テールローターと垂直尾翼"
+      },
+      "en": "Tail rotor and fin",
+      "summary": {
+        "zh": "外露尾槳藉由變距改變側向推力，用以平衡主旋翼反扭矩並控制偏航。",
+        "en": "Varying exposed tail rotor pitch changes side thrust to balance torque and control yaw.",
+        "ja": "露出型テールローターのピッチを変えて反トルクを打ち消し、ヨーを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/bell505/vstab.jpg?v=e4a3a0c50212",
+          "caption": {
+            "zh": "Bell 505 Jet Ranger X · 尾槳與垂尾（實拍裁切）",
+            "en": "Bell 505 Jet Ranger X · Tail rotor and fin (crop)",
+            "ja": "Bell 505 Jet Ranger X · テールローターと垂直尾翼（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:20180617_Knokke_le_Zoute_Air_Trophy_%28587%29_copie-border_%2828014684427%29_2_%28cropped%29.jpg",
+          "author": "antoine alacusos",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal tail",
+        "ja": "水平尾翼"
+      },
+      "en": "Horizontal tail",
+      "summary": {
+        "zh": "尾樑上的水平安定面可在前飛時提供俯仰穩定性。",
+        "en": "The horizontal stabilizer contributes to pitch stability in forward flight.",
+        "ja": "水平安定板は前進飛行中のピッチ安定性に寄与します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "兩側固定滑橇由橫管連接，落地時以滑橇支撐機體。",
+        "en": "Fixed skids joined by cross tubes carry the aircraft on the ground.",
+        "ja": "横パイプで結ばれた固定スキッドで機体を支えます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/bell505/gear.jpg?v=e0e9f40f6d25",
+          "caption": {
+            "zh": "Bell 505 Jet Ranger X · 起落架（實拍裁切）",
+            "en": "Bell 505 Jet Ranger X · Landing gear (crop)",
+            "ja": "Bell 505 Jet Ranger X · 降着装置（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:20180617_Knokke_le_Zoute_Air_Trophy_%28587%29_copie-border_%2828014684427%29_2_%28cropped%29.jpg",
+          "author": "antoine alacusos",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        }
+      ]
+    }
+  },
+  "partOrder": [
+    "overview",
+    "fuselage",
+    "cockpit",
+    "windshield",
+    "engine",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }

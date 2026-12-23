@@ -6,7 +6,8 @@
     "ja": "純滑空、サステナー、自力発航仕様がある20m級2座高性能グライダーです。"
   },
   "sources": [
-    "https://www.schempp-hirth.com/flugzeuge/arcus/"
+    "https://www.schempp-hirth.com/flugzeuge/arcus/",
+    "https://www.schempp-hirth.com/en/sailplanes/arcus"
   ],
   "partOrder": [
     "overview",
@@ -40,7 +41,20 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/arcus/overview.jpg?v=1898b06c06f4",
+          "caption": {
+            "zh": "參考機 Arcus T · 整體外型（實拍裁切，構型可能不同）",
+            "en": "Arcus T reference · Overall profile (crop, configuration may differ)",
+            "ja": "参考機 Arcus T · 全体外観（実写切り抜き、仕様差あり）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Arcus_T.jpg",
+          "author": "Tobias Kemmerer",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     "cockpit": {
       "name": {
@@ -166,7 +180,20 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/arcus/wing.jpg?v=9e5c1eb5ec39",
+          "caption": {
+            "zh": "參考機 Arcus T · 主翼（實拍裁切，構型可能不同）",
+            "en": "Arcus T reference · Main wing (crop, configuration may differ)",
+            "ja": "参考機 Arcus T · 主翼（実写切り抜き、仕様差あり）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Arcus_T.jpg",
+          "author": "Tobias Kemmerer",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     "vstab": {
       "name": {
@@ -187,7 +214,20 @@
         "ja": ""
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/arcus/vstab.jpg?v=c5a5a66c0b28",
+          "caption": {
+            "zh": "參考機 Arcus T · 垂直尾翼（實拍裁切，構型可能不同）",
+            "en": "Arcus T reference · Vertical stabilizer (crop, configuration may differ)",
+            "ja": "参考機 Arcus T · 垂直尾翼（実写切り抜き、仕様差あり）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Arcus_T.jpg",
+          "author": "Tobias Kemmerer",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     "hstab": {
       "name": {
@@ -246,7 +286,11 @@
     "尺寸": [
       [
         "翼展",
-        "20.0 m"
+        "20 m"
+      ],
+      [
+        "機長",
+        "8.73 m"
       ]
     ],
     "性能": [

@@ -6,7 +6,8 @@
     "ja": "高温・高高度および外部吊下げ任務向けに強化したMD 500系列型です。"
   },
   "sources": [
-    "https://www.mdhelicopters.com/models/md-530f/"
+    "https://www.mdhelicopters.com/models/md-530f/",
+    "https://www.mdhelicopters.com/wp-content/uploads/2023/04/MD_530F_Product_Spec-2023.pdf#page=15"
   ],
   "specifications": {
     "機組員與載客": [
@@ -22,7 +23,7 @@
     "尺寸": [
       [
         "主旋翼直徑",
-        "8.3 m"
+        "8.38 m"
       ]
     ],
     "性能": [
@@ -37,5 +38,249 @@
         "1 × Rolls-Royce 250-C30"
       ]
     ]
-  }
+  },
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "外觀",
+        "en": "Exterior",
+        "ja": "外観"
+      },
+      "en": "Exterior",
+      "summary": {
+        "zh": "針對高溫高原與外吊任務強化的 MD 500 家族型。",
+        "en": "An MD 500-family variant strengthened for hot-and-high and external-load missions.",
+        "ja": "高温・高高度および外部吊下げ任務向けに強化したMD 500系列型です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/md530f/overview.jpg?v=86a826322ca5",
+          "caption": {
+            "zh": "參考機 MD 530F · 外觀（實拍裁切，構型可能不同）",
+            "en": "MD 530F reference · Exterior (crop, configuration may differ)",
+            "ja": "参考機 MD 530F · 外観（実写切り抜き、仕様差あり）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:200123-F-VD309-1305.jpg",
+          "author": "USAFRICOM",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "MD Helicopters MD 530F 以尾樑銜接客艙與尾槳。從側面可觀察艙門和尾樑根部的高度差。",
+        "en": "The tail boom of the MD Helicopters MD 530F connects the cabin to the tail rotor. Compare its height with the door sill.",
+        "ja": "MD Helicopters MD 530F のテールブームは客室とテールローターを結びます。乗降口との高さの差に注目してください。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/md530f/fuselage.jpg?v=99cebd4a650b",
+          "caption": {
+            "zh": "參考機 MD 530F · 機身（實拍裁切，構型可能不同）",
+            "en": "MD 530F reference · Fuselage (crop, configuration may differ)",
+            "ja": "参考機 MD 530F · 胴体（実写切り抜き、仕様差あり）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:200123-F-VD309-1305.jpg",
+          "author": "USAFRICOM",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "操縦席"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "駕駛由總距桿控制主旋翼總距，週期變距桿改變旋翼盤傾斜方向，腳蹬則控制偏航。",
+        "en": "The collective changes blade pitch together. The cyclic tilts the rotor disc and the pedals control yaw.",
+        "ja": "コレクティブで全ブレードのピッチを変え、サイクリックでローター面を傾け、ペダルで機首の向きを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windshield",
+        "ja": "風防"
+      },
+      "en": "Windshield",
+      "summary": {
+        "zh": "前風擋包覆機鼻，側窗隨前艙門開啟，方便觀察駕駛席的側向視野。",
+        "en": "The windshield curves around the nose. Open the cockpit doors to see how the side glazing moves with them.",
+        "ja": "風防は機首に沿って回り込みます。操縦席のドアを開けると側窓も一緒に動きます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/md530f/windshield.jpg?v=6d59f4cbce4c",
+          "caption": {
+            "zh": "參考機 MD 530F · 駕駛艙風擋（實拍裁切，構型可能不同）",
+            "en": "MD 530F reference · Windshield (crop, configuration may differ)",
+            "ja": "参考機 MD 530F · 風防（実写切り抜き、仕様差あり）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:200123-F-VD309-1305.jpg",
+          "author": "USAFRICOM",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "動力系統",
+        "en": "Powerplant",
+        "ja": "動力装置"
+      },
+      "en": "Powerplant",
+      "summary": {
+        "zh": "1 × Rolls-Royce 250-C30 · 發動機經傳動系統驅動主旋翼與尾槳。",
+        "en": "1 × Rolls-Royce 250-C30 · The transmission drives both main and tail rotors.",
+        "ja": "1 × Rolls-Royce 250-C30 · トランスミッションを介して主・尾部ローターを駆動します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wing": {
+      "name": {
+        "zh": "主旋翼",
+        "en": "Main rotor",
+        "ja": "メインローター"
+      },
+      "en": "Main rotor",
+      "summary": {
+        "zh": "5 片主旋翼槳葉，直徑 8.38 m。調整總距時，各槳葉繞自身長軸同步變距。",
+        "en": "The 5-blade rotor spans 8.38 m. Changing collective rotates all blades about their spanwise axes together.",
+        "ja": "直径 8.38 m、5 枚ブレード。コレクティブを動かすと全ブレードの取付角が同時に変わります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/md530f/wing.jpg?v=71716fb80ee7",
+          "caption": {
+            "zh": "參考機 MD 530F · 主旋翼（實拍裁切，構型可能不同）",
+            "en": "MD 530F reference · Main rotor (crop, configuration may differ)",
+            "ja": "参考機 MD 530F · メインローター（実写切り抜き、仕様差あり）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:200123-F-VD309-1305.jpg",
+          "author": "USAFRICOM",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "尾槳與垂尾",
+        "en": "Tail rotor and fin",
+        "ja": "テールローターと垂直尾翼"
+      },
+      "en": "Tail rotor and fin",
+      "summary": {
+        "zh": "外露尾槳藉由變距改變側向推力，用以平衡主旋翼反扭矩並控制偏航。",
+        "en": "Varying exposed tail rotor pitch changes side thrust to balance torque and control yaw.",
+        "ja": "露出型テールローターのピッチを変えて反トルクを打ち消し、ヨーを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/md530f/vstab.jpg?v=48a27716fe6d",
+          "caption": {
+            "zh": "參考機 MD 530F · 尾槳與垂尾（實拍裁切，構型可能不同）",
+            "en": "MD 530F reference · Tail rotor and fin (crop, configuration may differ)",
+            "ja": "参考機 MD 530F · テールローターと垂直尾翼（実写切り抜き、仕様差あり）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:200123-F-VD309-1305.jpg",
+          "author": "USAFRICOM",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal tail",
+        "ja": "水平尾翼"
+      },
+      "en": "Horizontal tail",
+      "summary": {
+        "zh": "尾樑上的水平安定面可在前飛時提供俯仰穩定性。",
+        "en": "The horizontal stabilizer contributes to pitch stability in forward flight.",
+        "ja": "水平安定板は前進飛行中のピッチ安定性に寄与します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "兩側固定滑橇由橫管連接，落地時以滑橇支撐機體。",
+        "en": "Fixed skids joined by cross tubes carry the aircraft on the ground.",
+        "ja": "横パイプで結ばれた固定スキッドで機体を支えます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/md530f/gear.jpg?v=09a4a1725320",
+          "caption": {
+            "zh": "參考機 MD 530F · 起落架（實拍裁切，構型可能不同）",
+            "en": "MD 530F reference · Landing gear (crop, configuration may differ)",
+            "ja": "参考機 MD 530F · 降着装置（実写切り抜き、仕様差あり）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:200123-F-VD309-1305.jpg",
+          "author": "USAFRICOM",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        }
+      ]
+    }
+  },
+  "partOrder": [
+    "overview",
+    "fuselage",
+    "cockpit",
+    "windshield",
+    "engine",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }

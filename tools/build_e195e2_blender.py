@@ -309,7 +309,7 @@ def engine(side,*,cf34=False,installation=None,target=False):
             vertices=[]
             for depth,radius in section_size(profile):
                 angles=[rad(start+(stop-start)*n/32) for n in range(33)]
-                section=[(a,radius) for a in angles]+[(a,radius-.025) for a in reversed(angles)]
+                section=[(a,radius) for a in angles]+[(a,radius-(.016 if inlet=="HF120" else .025)) for a in reversed(angles)]
                 vertices.extend((x-depth,y+half*r*math.sin(a),z+r*math.cos(a)) for a,r in section)
             d.mesh(('Fan cowl ' if moving else 'Nacelle spine ')+key,vertices,d.grid_faces(4,66),
                    'white','engine',key if moving else None)

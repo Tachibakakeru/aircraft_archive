@@ -1,0 +1,1749 @@
+{
+  "arcus": {
+    "source": "https://commons.wikimedia.org/wiki/File:Arcus_T.jpg",
+    "author": "Tobias Kemmerer",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "label": "Arcus T",
+    "crop": {
+      "overview": [
+        0.005,
+        0.233172,
+        0.99
+      ],
+      "wing": [
+        0.0975,
+        0.365169,
+        0.665
+      ],
+      "vstab": [
+        0.5875,
+        0.370767,
+        0.405
+      ]
+    }
+  },
+  "as33me": {
+    "source": "https://commons.wikimedia.org/wiki/File:Schleicher_AS_33_ME_%2C_D-KFSF%2C_AERO_Friedrichshafen_2025-0590.jpg",
+    "author": "New York-air",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "label": "",
+    "crop": {
+      "cockpit": [
+        0.2925,
+        0.236536,
+        0.585
+      ],
+      "fuselage": [
+        0.255,
+        0.383813,
+        0.73
+      ]
+    }
+  },
+  "ask21b": {
+    "source": "https://commons.wikimedia.org/wiki/File:Schleicher_ASK_21_%28D-0721%29_02.jpg",
+    "author": "Huhu Uet",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "label": "ASK 21",
+    "crop": {
+      "overview": [
+        0.129078,
+        0.0,
+        0.811844
+      ],
+      "wing": [
+        0.075,
+        0.009575,
+        0.69
+      ],
+      "fuselage": [
+        0.2575,
+        0.31689,
+        0.555
+      ],
+      "vstab": [
+        0.569353,
+        0.277586,
+        0.43
+      ],
+      "cockpit": [
+        0.155,
+        0.396444,
+        0.44
+      ]
+    }
+  },
+  "aw09": {
+    "source": "https://commons.wikimedia.org/wiki/File:Kopter_HB-ZXC_2021_03.jpg",
+    "author": "Anidaat",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "label": "SKYe SH09 HB-ZXC",
+    "crop": {
+      "overview": [
+        0.1475,
+        0.325156,
+        0.555
+      ],
+      "wing": [
+        0.1775,
+        0.258906,
+        0.435
+      ],
+      "gear": [
+        0.1925,
+        0.588663,
+        0.265
+      ],
+      "vstab": [
+        0.4775,
+        0.455538,
+        0.205
+      ],
+      "fuselage": [
+        0.17,
+        0.473889,
+        0.32
+      ]
+    }
+  },
+  "aw109": {
+    "source": "https://commons.wikimedia.org/wiki/File:G-DIDO_-_AgustaWestland_AW109_%2827888205767%29.jpg",
+    "author": "Tony Hisgett from Birmingham, UK",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "label": "AW109 G-DIDO",
+    "crop": {
+      "overview": [
+        0.122035,
+        0.000442,
+        0.86593
+      ],
+      "vstab": [
+        0.68,
+        0.335262,
+        0.3
+      ],
+      "wing": [
+        0.25,
+        0.072446,
+        0.51
+      ],
+      "fuselage": [
+        0.175,
+        0.253217,
+        0.63
+      ],
+      "windshield": [
+        0.2575,
+        0.44712,
+        0.265
+      ]
+    }
+  },
+  "aw119": {
+    "source": "https://commons.wikimedia.org/wiki/File:NYPD_helicopter_N319PD_%28cropped%29.jpg",
+    "author": "Refueled Dot Net cropped by FOX 52",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "label": "",
+    "crop": {
+      "overview": [
+        0.0025,
+        0.078046,
+        0.995
+      ],
+      "wing": [
+        0.0575,
+        0.0,
+        0.805
+      ],
+      "windshield": [
+        0.0825,
+        0.412768,
+        0.245
+      ],
+      "fuselage": [
+        0.0825,
+        0.340083,
+        0.495
+      ],
+      "gear": [
+        0.1025,
+        0.486287,
+        0.445
+      ],
+      "vstab": [
+        0.6825,
+        0.420657,
+        0.305
+      ],
+      "engine": [
+        0.29,
+        0.293833,
+        0.27
+      ]
+    }
+  },
+  "aw169": {
+    "source": "https://commons.wikimedia.org/wiki/File:Agusta_Westland_AW_169_%28solo%29.jpg",
+    "author": "Adrian",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "label": "",
+    "crop": {
+      "overview": [
+        0.025,
+        0.114206,
+        0.95
+      ],
+      "windshield": [
+        0.065,
+        0.419512,
+        0.29
+      ],
+      "fuselage": [
+        0.1325,
+        0.379107,
+        0.565
+      ],
+      "wing": [
+        0.085,
+        0.037027,
+        0.64
+      ],
+      "engine": [
+        0.2825,
+        0.287097,
+        0.325
+      ],
+      "vstab": [
+        0.604534,
+        0.347267,
+        0.395
+      ]
+    }
+  },
+  "aw189": {
+    "source": "https://commons.wikimedia.org/wiki/File:AW189_-_Lydd_Airport_%28centered%29.jpg",
+    "author": "Airwolfhound",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "label": "",
+    "crop": {
+      "overview": [
+        0.0025,
+        0.114549,
+        0.995
+      ],
+      "fuselage": [
+        0.3125,
+        0.319336,
+        0.615
+      ],
+      "windshield": [
+        0.5975,
+        0.36857,
+        0.345
+      ],
+      "wing": [
+        0.1075,
+        0.0,
+        0.865
+      ],
+      "vstab": [
+        0.0,
+        0.321855,
+        0.415
+      ],
+      "gear": [
+        0.33,
+        0.484476,
+        0.6
+      ],
+      "engine": [
+        0.3725,
+        0.269074,
+        0.305
+      ]
+    }
+  },
+  "bell407": {
+    "source": "https://commons.wikimedia.org/wiki/File:CBOSS_Bell_407.jpg",
+    "author": "Dmitry A. Mottl",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "label": "",
+    "crop": {
+      "overview": [
+        0.0,
+        0.105234,
+        0.995
+      ],
+      "fuselage": [
+        0.2625,
+        0.348776,
+        0.635
+      ],
+      "gear": [
+        0.2075,
+        0.429219,
+        0.675
+      ],
+      "wing": [
+        0.2175,
+        0.011536,
+        0.585
+      ],
+      "windshield": [
+        0.589167,
+        0.343698,
+        0.41
+      ]
+    }
+  },
+  "bell412": {
+    "source": "https://commons.wikimedia.org/wiki/File:%281%29Police_Helicopter_039.jpg",
+    "author": "Sardaka",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "label": "",
+    "crop": {
+      "overview": [
+        0.0,
+        0.037019,
+        0.995
+      ],
+      "fuselage": [
+        0.295,
+        0.276957,
+        0.53
+      ],
+      "windshield": [
+        0.55,
+        0.357564,
+        0.26
+      ],
+      "gear": [
+        0.3675,
+        0.486895,
+        0.475
+      ],
+      "engine": [
+        0.385,
+        0.175857,
+        0.36
+      ],
+      "wing": [
+        0.0625,
+        0.0,
+        0.935
+      ]
+    }
+  },
+  "bell429": {
+    "source": "https://commons.wikimedia.org/wiki/File:Bell_429_GlobalRanger_C-FTNB_cockpit_1.jpg",
+    "author": "Julian Herzog ( Website )",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "label": "",
+    "crop": {
+      "cockpit": [
+        0.0275,
+        0.15613,
+        0.815
+      ]
+    }
+  },
+  "bell505": {
+    "source": "https://commons.wikimedia.org/wiki/File:20180617_Knokke_le_Zoute_Air_Trophy_%28587%29_copie-border_%2828014684427%29_2_%28cropped%29.jpg",
+    "author": "antoine alacusos",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "label": "",
+    "crop": {
+      "overview": [
+        0.058958,
+        0.096625,
+        0.94
+      ],
+      "fuselage": [
+        0.15,
+        0.305181,
+        0.58
+      ],
+      "gear": [
+        0.1825,
+        0.46489,
+        0.525
+      ],
+      "wing": [
+        0.165,
+        0.059739,
+        0.64
+      ],
+      "vstab": [
+        0.496958,
+        0.059714,
+        0.501042
+      ]
+    }
+  },
+  "bell525": {
+    "source": "https://commons.wikimedia.org/wiki/File:525_GKY_%2831495047476%29.jpg",
+    "author": "Zane  Adams",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "label": "",
+    "crop": {
+      "overview": [
+        0.0075,
+        0.153349,
+        0.985
+      ],
+      "windshield": [
+        0.5675,
+        0.430057,
+        0.405
+      ],
+      "fuselage": [
+        0.315,
+        0.364841,
+        0.62
+      ],
+      "gear": [
+        0.335,
+        0.468978,
+        0.63
+      ],
+      "wing": [
+        0.1325,
+        0.108134,
+        0.775
+      ],
+      "vstab": [
+        0.0,
+        0.404998,
+        0.425
+      ]
+    }
+  },
+  "denali": {
+    "source": "https://commons.wikimedia.org/wiki/File:Beechcraft_220_Denali_%28N222NT%2C_cn_220-0002%29_%287-28-2023%29.jpg",
+    "author": "ZLEA",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "label": "",
+    "crop": {
+      "overview": [
+        0.0075,
+        0.109453,
+        0.985
+      ],
+      "fuselage": [
+        0.1975,
+        0.232109,
+        0.635
+      ],
+      "windshield": [
+        0.4775,
+        0.329766,
+        0.285
+      ],
+      "vstab": [
+        0.1025,
+        0.245807,
+        0.405
+      ],
+      "engine": [
+        0.5275,
+        0.31638,
+        0.455
+      ],
+      "gear": [
+        0.26,
+        0.376406,
+        0.53
+      ]
+    }
+  },
+  "explorer": {
+    "source": "https://commons.wikimedia.org/wiki/File:G-PIVI_Pipistrel_Virus_SW127.jpg",
+    "author": "Mike Burdett",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "label": "Virus SW 127",
+    "crop": {
+      "overview": [
+        0.009408,
+        0.15745,
+        0.99
+      ],
+      "wing": [
+        0.2025,
+        0.116344,
+        0.645
+      ],
+      "gear": [
+        0.495,
+        0.486999,
+        0.42
+      ],
+      "vstab": [
+        0.0,
+        0.365309,
+        0.39
+      ],
+      "fuselage": [
+        0.4125,
+        0.327868,
+        0.465
+      ]
+    }
+  },
+  "f2000lxs": {
+    "source": "https://commons.wikimedia.org/wiki/File:Bertelsmann_Dassault_Falcon_2000LXS_,_Frankfurt_(20260412-P1075154).jpg",
+    "author": "Matti Blume",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+    "label": "",
+    "crop": {
+      "overview": [
+        0.035,
+        0.136783,
+        0.92
+      ],
+      "engine": [
+        0.48,
+        0.369082,
+        0.33
+      ],
+      "fuselage": [
+        0.1075,
+        0.253145,
+        0.585
+      ],
+      "windshield": [
+        0.0675,
+        0.329525,
+        0.325
+      ],
+      "vstab": [
+        0.5325,
+        0.25832,
+        0.395
+      ],
+      "wing": [
+        0.24,
+        0.342489,
+        0.63
+      ],
+      "gear": [
+        0.13,
+        0.388694,
+        0.56
+      ]
+    }
+  },
+  "f6x": {
+    "source": "https://commons.wikimedia.org/wiki/File:F-WSIX_-_Dassault_Falcon_6X.jpg",
+    "author": "dylan3300",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "label": "",
+    "crop": {
+      "overview": [
+        0.015,
+        0.11574,
+        0.97
+      ],
+      "fuselage": [
+        0.1375,
+        0.274274,
+        0.535
+      ],
+      "windshield": [
+        0.095,
+        0.39874,
+        0.24
+      ],
+      "engine": [
+        0.4575,
+        0.350219,
+        0.355
+      ],
+      "vstab": [
+        0.5925,
+        0.266886,
+        0.355
+      ],
+      "gear": [
+        0.1525,
+        0.378493,
+        0.525
+      ]
+    }
+  },
+  "f8x": {
+    "source": "https://commons.wikimedia.org/wiki/File:Dassault_Falcon_8X%2C_Paris_Air_Show_2019%2C_Le_Bourget_%28SIAE8602%29.jpg",
+    "author": "Matti Blume",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "label": "",
+    "crop": {
+      "overview": [
+        0.0025,
+        0.223168,
+        0.995
+      ],
+      "wing": [
+        0.135,
+        0.283646,
+        0.74
+      ],
+      "engine": [
+        0.05,
+        0.398171,
+        0.47
+      ],
+      "wingtip": [
+        0.2,
+        0.04722,
+        0.35
+      ],
+      "vstab": [
+        0.0,
+        0.363013,
+        0.415
+      ],
+      "fuselage": [
+        0.345,
+        0.402297,
+        0.64
+      ]
+    }
+  },
+  "f900lx": {
+    "source": "https://commons.wikimedia.org/wiki/File:Air-Invest,_HA-LKZ,_Dassault_Falcon_900LX_(44283566372).jpg",
+    "author": "Anna Zvereva from Tallinn, Estonia",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "label": "",
+    "crop": {
+      "overview": [
+        0.005,
+        0.065677,
+        0.99
+      ],
+      "fuselage": [
+        0.3725,
+        0.232526,
+        0.555
+      ],
+      "windshield": [
+        0.597167,
+        0.264232,
+        0.400833
+      ],
+      "engine": [
+        0.1875,
+        0.241172,
+        0.495
+      ],
+      "vstab": [
+        0.119583,
+        0.180899,
+        0.400833
+      ],
+      "gear": [
+        0.31,
+        0.367656,
+        0.61
+      ]
+    }
+  },
+  "h125": {
+    "source": "https://commons.wikimedia.org/wiki/File:CC-DHZ_%28airbus_H125%29.jpg",
+    "author": "TRTPUWU",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "label": "",
+    "crop": {
+      "overview": [
+        0.0075,
+        0.138776,
+        0.955
+      ],
+      "windshield": [
+        0.5,
+        0.318594,
+        0.43
+      ],
+      "fuselage": [
+        0.2475,
+        0.265026,
+        0.715
+      ],
+      "engine": [
+        0.285,
+        0.139479,
+        0.42
+      ],
+      "wing": [
+        0.0875,
+        0.0,
+        0.745
+      ],
+      "gear": [
+        0.1875,
+        0.378594,
+        0.735
+      ]
+    }
+  },
+  "h130": {
+    "source": "https://commons.wikimedia.org/wiki/File:Eurocopter_130_SP-MTB_3_%28modified%29.jpg",
+    "author": "Łukasz Golowanow & Maciej Hypś, Konflikty.pl",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "label": "EC130",
+    "crop": {
+      "overview": [
+        0.055,
+        0.134982,
+        0.93
+      ],
+      "fuselage": [
+        0.1625,
+        0.370608,
+        0.555
+      ],
+      "windshield": [
+        0.1425,
+        0.431041,
+        0.375
+      ],
+      "gear": [
+        0.1375,
+        0.472265,
+        0.615
+      ],
+      "wing": [
+        0.07,
+        0.012316,
+        0.73
+      ],
+      "vstab": [
+        0.53442,
+        0.392491,
+        0.465
+      ],
+      "engine": [
+        0.3375,
+        0.260558,
+        0.345
+      ]
+    }
+  },
+  "h135": {
+    "source": "https://commons.wikimedia.org/wiki/File:EC-135_-_RIAT_2011_%286199185182%29.jpg",
+    "author": "Tim Felce (Airwolfhound)",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "label": "EC135",
+    "crop": {
+      "overview": [
+        0.015,
+        0.114503,
+        0.97
+      ],
+      "windshield": [
+        0.0675,
+        0.258763,
+        0.385
+      ],
+      "fuselage": [
+        0.0875,
+        0.263166,
+        0.645
+      ],
+      "gear": [
+        0.0975,
+        0.51997,
+        0.555
+      ],
+      "vstab": [
+        0.544512,
+        0.345205,
+        0.455
+      ],
+      "wing": [
+        0.0475,
+        0.0,
+        0.755
+      ],
+      "engine": [
+        0.2675,
+        0.163383,
+        0.355
+      ]
+    }
+  },
+  "h145": {
+    "source": "https://commons.wikimedia.org/wiki/File:Private%2C_VP-CPB%2C_Airbus_Helicopters_H145_%2840700080773%29.jpg",
+    "author": "Anna Zvereva from Tallinn, Estonia",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "label": "H145 VP-CPB",
+    "crop": {
+      "overview": [
+        0.0175,
+        0.117891,
+        0.965
+      ],
+      "wing": [
+        0.154167,
+        0.0,
+        0.845
+      ],
+      "gear": [
+        0.3575,
+        0.448984,
+        0.595
+      ],
+      "vstab": [
+        0.0,
+        0.418594,
+        0.43
+      ],
+      "fuselage": [
+        0.3175,
+        0.277995,
+        0.625
+      ],
+      "windshield": [
+        0.5125,
+        0.304141,
+        0.405
+      ]
+    }
+  },
+  "h160": {
+    "source": "https://commons.wikimedia.org/wiki/File:Airbus_Helicopters_H160_%28cropped%29.jpg",
+    "author": "Berg2",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "label": "",
+    "crop": {
+      "overview": [
+        0.0075,
+        0.095867,
+        0.985
+      ],
+      "fuselage": [
+        0.1325,
+        0.274873,
+        0.605
+      ],
+      "windshield": [
+        0.1725,
+        0.373763,
+        0.315
+      ],
+      "engine": [
+        0.2925,
+        0.231675,
+        0.355
+      ],
+      "vstab": [
+        0.565,
+        0.520573,
+        0.42
+      ],
+      "wing": [
+        0.01,
+        0.015935,
+        0.86
+      ],
+      "gear": [
+        0.19,
+        0.490668,
+        0.49
+      ]
+    }
+  },
+  "h175": {
+    "source": "https://commons.wikimedia.org/wiki/File:Airbus_H175_G-EMEC_MG_6429_%2829535221148%29.jpg",
+    "author": "Ronnie Robertson",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "label": "",
+    "crop": {
+      "overview": [
+        0.015,
+        0.165781,
+        0.97
+      ],
+      "fuselage": [
+        0.2975,
+        0.282214,
+        0.615
+      ],
+      "windshield": [
+        0.585,
+        0.369323,
+        0.29
+      ],
+      "engine": [
+        0.37,
+        0.248229,
+        0.34
+      ],
+      "vstab": [
+        0.0,
+        0.412682,
+        0.365
+      ],
+      "wing": [
+        0.12,
+        0.0,
+        0.87
+      ],
+      "gear": [
+        0.385,
+        0.480625,
+        0.52
+      ]
+    }
+  },
+  "h215": {
+    "source": "https://commons.wikimedia.org/wiki/File:OsakaPrefPolice_AS332L1_JA9679_RJOY_20091023-001.jpg",
+    "author": "J o",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "label": "AS332 L1",
+    "crop": {
+      "overview": [
+        0.0375,
+        0.158699,
+        0.925
+      ],
+      "fuselage": [
+        0.2075,
+        0.348299,
+        0.595
+      ],
+      "windshield": [
+        0.1775,
+        0.45008,
+        0.315
+      ],
+      "vstab": [
+        0.604611,
+        0.357904,
+        0.395
+      ],
+      "wing": [
+        0.0975,
+        0.034463,
+        0.805
+      ],
+      "gear": [
+        0.23,
+        0.484129,
+        0.53
+      ],
+      "engine": [
+        0.3275,
+        0.291492,
+        0.355
+      ]
+    }
+  },
+  "kodiak100": {
+    "source": "https://commons.wikimedia.org/wiki/File:Quest_Kodiak_100_front_right_20130608.jpg",
+    "author": "Mark Wagner",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "label": "",
+    "crop": {
+      "overview": [
+        0.088751,
+        0.000921,
+        0.822497
+      ],
+      "fuselage": [
+        0.24,
+        0.186737,
+        0.53
+      ],
+      "windshield": [
+        0.5125,
+        0.273264,
+        0.305
+      ],
+      "gear": [
+        0.275,
+        0.246666,
+        0.62
+      ],
+      "wingtip": [
+        0.03,
+        0.121687,
+        0.39
+      ],
+      "wing": [
+        0.13,
+        0.0,
+        0.81
+      ],
+      "vstab": [
+        0.1225,
+        0.196727,
+        0.335
+      ],
+      "engine": [
+        0.585,
+        0.365619,
+        0.4
+      ]
+    }
+  },
+  "md500e": {
+    "source": "https://commons.wikimedia.org/wiki/File:Md_helicopters_md-500e_g-sscl_arp.jpg",
+    "author": "Adrian Pingstone ( Arpingstone )",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "label": "",
+    "crop": {
+      "overview": [
+        0.0175,
+        0.103013,
+        0.965
+      ],
+      "fuselage": [
+        0.03,
+        0.243787,
+        0.61
+      ],
+      "windshield": [
+        0.0575,
+        0.334226,
+        0.355
+      ],
+      "gear": [
+        0.0425,
+        0.500557,
+        0.455
+      ],
+      "vstab": [
+        0.604369,
+        0.284092,
+        0.395
+      ],
+      "wing": [
+        0.0,
+        0.0,
+        0.775
+      ]
+    }
+  },
+  "md530f": {
+    "source": "https://commons.wikimedia.org/wiki/File:200123-F-VD309-1305.jpg",
+    "author": "USAFRICOM",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "label": "MD 530F",
+    "crop": {
+      "overview": [
+        0.0,
+        0.273005,
+        0.42
+      ],
+      "windshield": [
+        0.0375,
+        0.35968,
+        0.155
+      ],
+      "fuselage": [
+        0.0425,
+        0.329896,
+        0.285
+      ],
+      "gear": [
+        0.04,
+        0.461122,
+        0.29
+      ],
+      "vstab": [
+        0.3725,
+        0.255466,
+        0.165
+      ],
+      "wing": [
+        0.01,
+        0.139862,
+        0.38
+      ]
+    }
+  },
+  "pc24": {
+    "source": "https://commons.wikimedia.org/wiki/File:Pilatus_PC-24%2C_AERO_Friedrichshafen_201_%281X7A4404%29.jpg",
+    "author": "Matti Blume",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "label": "",
+    "crop": {
+      "windshield": [
+        0.3025,
+        0.192237,
+        0.335
+      ],
+      "fuselage": [
+        0.139635,
+        0.179449,
+        0.86
+      ],
+      "gear": [
+        0.0675,
+        0.621178,
+        0.385
+      ]
+    }
+  },
+  "phenom300ev": {
+    "source": "https://commons.wikimedia.org/wiki/File:D-CVKI_of_DAS_Private_Jets.jpg",
+    "author": "Jose Luis Guerrero",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "label": "Phenom 300E",
+    "crop": {
+      "overview": [
+        0.0025,
+        0.097554,
+        0.995
+      ],
+      "fuselage": [
+        0.3225,
+        0.250459,
+        0.665
+      ],
+      "engine": [
+        0.185,
+        0.251682,
+        0.44
+      ],
+      "vstab": [
+        0.0,
+        0.178899,
+        0.475
+      ],
+      "windshield": [
+        0.579219,
+        0.243272,
+        0.42
+      ],
+      "wing": [
+        0.24,
+        0.373012,
+        0.57
+      ]
+    }
+  },
+  "praetor500e": {
+    "source": "https://commons.wikimedia.org/wiki/File:AS-KPSP-57-66_52454715491_4d9f8fc82f_o_CCD_CloseCrop.jpg",
+    "author": "Highway-99",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "label": "Praetor 500",
+    "crop": {
+      "overview": [
+        0.0525,
+        0.105794,
+        0.895
+      ],
+      "fuselage": [
+        0.1525,
+        0.228642,
+        0.505
+      ],
+      "windshield": [
+        0.135,
+        0.265221,
+        0.28
+      ],
+      "wing": [
+        0.2325,
+        0.210839,
+        0.725
+      ],
+      "gear": [
+        0.165,
+        0.380338,
+        0.58
+      ]
+    }
+  },
+  "praetor600e": {
+    "source": "https://commons.wikimedia.org/wiki/File:N270QS_Praetor_600,_NetJets,_Marana_Regional_03-01-26_(55160826758).jpg",
+    "author": "DUNCAN KIRK from Coeur d'Alene, United States",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "label": "Praetor 600",
+    "crop": {
+      "overview": [
+        0.0025,
+        0.055315,
+        0.995
+      ],
+      "fuselage": [
+        0.395,
+        0.247026,
+        0.58
+      ],
+      "windshield": [
+        0.69,
+        0.361013,
+        0.29
+      ],
+      "vstab": [
+        0.03,
+        0.160398,
+        0.41
+      ],
+      "gear": [
+        0.3925,
+        0.411687,
+        0.565
+      ],
+      "engine": [
+        0.26,
+        0.314821,
+        0.36
+      ]
+    }
+  },
+  "r22": {
+    "source": "https://commons.wikimedia.org/wiki/File:Robinson.r22.g-cbxn.arp.jpg",
+    "author": "Arpingstone",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "label": "",
+    "crop": {
+      "overview": [
+        0.0225,
+        0.135716,
+        0.955
+      ],
+      "fuselage": [
+        0.5175,
+        0.376833,
+        0.455
+      ],
+      "windshield": [
+        0.634418,
+        0.412734,
+        0.365
+      ],
+      "gear": [
+        0.354418,
+        0.484592,
+        0.645
+      ],
+      "engine": [
+        0.4175,
+        0.529046,
+        0.345
+      ],
+      "wing": [
+        0.24,
+        0.0,
+        0.71
+      ],
+      "vstab": [
+        0.0,
+        0.329756,
+        0.385
+      ]
+    }
+  },
+  "r44": {
+    "source": "https://commons.wikimedia.org/wiki/File:Robinson_R44_II_%28cropped%29.jpg",
+    "author": "D. Miller",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "label": "",
+    "crop": {
+      "overview": [
+        0.0175,
+        0.119976,
+        0.965
+      ],
+      "wing": [
+        0.0,
+        0.0,
+        0.795
+      ],
+      "fuselage": [
+        0.1225,
+        0.400453,
+        0.535
+      ],
+      "gear": [
+        0.0875,
+        0.592348,
+        0.485
+      ],
+      "vstab": [
+        0.594645,
+        0.213349,
+        0.405
+      ],
+      "windshield": [
+        0.1075,
+        0.538593,
+        0.325
+      ]
+    }
+  },
+  "r44cadet": {
+    "source": "https://commons.wikimedia.org/wiki/File:R44_tail_rotor.jpg",
+    "author": "User:Glueball",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "label": "R44",
+    "crop": {
+      "vstab": [
+        0.075,
+        0.127495,
+        0.86
+      ]
+    }
+  },
+  "r66": {
+    "source": "https://commons.wikimedia.org/wiki/File:Robinson_R66_G-CIZG.jpg",
+    "author": "Alan Wilson",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "label": "",
+    "crop": {
+      "overview": [
+        0.015,
+        0.053988,
+        0.97
+      ],
+      "fuselage": [
+        0.0025,
+        0.302015,
+        0.605
+      ],
+      "gear": [
+        0.055,
+        0.511547,
+        0.51
+      ],
+      "windshield": [
+        0.05,
+        0.453172,
+        0.27
+      ],
+      "vstab": [
+        0.679731,
+        0.338945,
+        0.32
+      ],
+      "wing": [
+        0.0375,
+        0.0,
+        0.655
+      ]
+    }
+  },
+  "s92": {
+    "source": "https://commons.wikimedia.org/wiki/File:S92_G-IACF_IMG_7005_%28cropped%29.jpg",
+    "author": "Ronnie Robertson",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "label": "",
+    "crop": {
+      "overview": [
+        0.0125,
+        0.102449,
+        0.975
+      ],
+      "windshield": [
+        0.6125,
+        0.391432,
+        0.315
+      ],
+      "vstab": [
+        0.0,
+        0.39008,
+        0.355
+      ],
+      "fuselage": [
+        0.33,
+        0.274531,
+        0.63
+      ],
+      "engine": [
+        0.38,
+        0.230846,
+        0.32
+      ],
+      "gear": [
+        0.385,
+        0.563274,
+        0.47
+      ],
+      "wing": [
+        0.1875,
+        0.0,
+        0.755
+      ]
+    }
+  },
+  "sling2": {
+    "source": "https://commons.wikimedia.org/wiki/File:Airplane_Factory_Sling_2_%E2%80%98OO-SON%E2%80%99_(34209337312).jpg",
+    "author": "Alan Wilson from Stilton, Peterborough, Cambs, UK",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "label": "",
+    "crop": {
+      "overview": [
+        0.0075,
+        0.084557,
+        0.965
+      ],
+      "wing": [
+        0.0725,
+        0.264818,
+        0.755
+      ],
+      "fuselage": [
+        0.265,
+        0.192969,
+        0.55
+      ],
+      "windshield": [
+        0.555,
+        0.265208,
+        0.28
+      ],
+      "engine": [
+        0.674811,
+        0.362891,
+        0.325
+      ],
+      "gear": [
+        0.45,
+        0.42651,
+        0.51
+      ],
+      "vstab": [
+        0.0,
+        0.210677,
+        0.35
+      ]
+    }
+  },
+  "tbm910": {
+    "source": "https://commons.wikimedia.org/wiki/File:N893MA_2015_SOCATA-TBM_900_s-n_1065_%2823427100365%29.jpg",
+    "author": "Tomás Del Coro from Las Vegas, Nevada, USA",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "label": "TBM 900",
+    "crop": {
+      "overview": [
+        0.041024,
+        0.0,
+        0.927951
+      ],
+      "fuselage": [
+        0.21,
+        0.253669,
+        0.52
+      ],
+      "windshield": [
+        0.2,
+        0.324944,
+        0.31
+      ],
+      "engine": [
+        0.045,
+        0.401008,
+        0.37
+      ],
+      "vstab": [
+        0.5425,
+        0.117941,
+        0.385
+      ],
+      "wing": [
+        0.235,
+        0.296933,
+        0.61
+      ],
+      "gear": [
+        0.085,
+        0.396713,
+        0.56
+      ]
+    }
+  },
+  "tbm960": {
+    "source": "https://commons.wikimedia.org/wiki/File:AERO_2025,_Friedrichshafen_(P1046833).jpg",
+    "author": "Matti Blume",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+    "label": "",
+    "crop": {
+      "vstab": [
+        0.27,
+        0.232917,
+        0.49
+      ],
+      "hstab": [
+        0.479807,
+        0.371667,
+        0.52
+      ]
+    }
+  },
+  "da50": {
+    "source": "https://commons.wikimedia.org/wiki/File:Diamond_DA50_Oshkosh_2007.jpg",
+    "author": "Jackmar1 at English Wikipedia",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "label": "DA50 2007",
+    "crop": {
+      "overview": [
+        0.004674,
+        0.063568,
+        0.995
+      ],
+      "cockpit": [
+        0.3325,
+        0.21638,
+        0.455
+      ],
+      "gear": [
+        0.13,
+        0.396771,
+        0.62
+      ]
+    }
+  },
+  "ventus3": {
+    "source": "https://commons.wikimedia.org/wiki/File:Schempp-Hirth_Ventus_3_glider.jpg",
+    "author": "Jmcc150",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "label": "",
+    "crop": {
+      "overview": [
+        0.025,
+        0.1275,
+        0.86
+      ],
+      "wing": [
+        0.02,
+        0.19125,
+        0.69
+      ],
+      "fuselage": [
+        0.2525,
+        0.237708,
+        0.455
+      ]
+    }
+  },
+  "h225": {
+    "source": "https://commons.wikimedia.org/wiki/File:Airbus_Helicopters_H225_Super_Puma_Helimer_401_(27388342926).jpg",
+    "author": "marcosbascuas76",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "label": "",
+    "crop": {
+      "overview": [
+        0.005,
+        0.064655,
+        0.99
+      ],
+      "windshield": [
+        0.055,
+        0.330088,
+        0.52
+      ],
+      "wing": [
+        0.04,
+        0.0,
+        0.86
+      ],
+      "engine": [
+        0.22,
+        0.171755,
+        0.52
+      ],
+      "fuselage": [
+        0.1375,
+        0.335808,
+        0.605
+      ],
+      "vstab": [
+        0.523184,
+        0.399697,
+        0.473633
+      ],
+      "gear": [
+        0.1825,
+        0.452474,
+        0.605
+      ]
+    }
+  },
+  "pc12pro": {
+    "source": "https://commons.wikimedia.org/wiki/File:PC-12_take_off.jpg",
+    "author": "Air Force Special Operations Command",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "label": "PC-12",
+    "crop": {
+      "overview": [
+        0.0,
+        0.254044,
+        0.88
+      ],
+      "wing": [
+        0.0,
+        0.286408,
+        0.845
+      ],
+      "gear": [
+        0.155,
+        0.522465,
+        0.52
+      ],
+      "windshield": [
+        0.2275,
+        0.445943,
+        0.405
+      ]
+    }
+  },
+  "m700": {
+    "source": "https://commons.wikimedia.org/wiki/File:Piper_PA-46_M350_%28VH-NCA%29_at_Wagga_Wagga_Airport.jpg",
+    "author": "Bidgee",
+    "license": "CC BY-SA 3.0 au",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/au/deed.en",
+    "label": "PA-46 M350",
+    "crop": {
+      "overview": [
+        0.0325,
+        0.097115,
+        0.935
+      ],
+      "windshield": [
+        0.47,
+        0.310746,
+        0.33
+      ],
+      "fuselage": [
+        0.21,
+        0.251138,
+        0.57
+      ],
+      "vstab": [
+        0.0275,
+        0.154204,
+        0.385
+      ]
+    }
+  },
+  "hondajet": {
+    "source": "https://commons.wikimedia.org/wiki/File:Honda_HA-420_HondaJet_Elite_II_%28N420LR%2C_cn_42000240%29_%287-28-2023%29.jpg",
+    "author": "ZLEA",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "label": "",
+    "crop": {
+      "overview": [
+        0.0,
+        0.134375,
+        0.975
+      ],
+      "windshield": [
+        0.515,
+        0.36625,
+        0.29
+      ],
+      "wing": [
+        0.015,
+        0.399583,
+        0.49
+      ],
+      "engine": [
+        0.2525,
+        0.397708,
+        0.295
+      ],
+      "vstab": [
+        0.1775,
+        0.315208,
+        0.315
+      ],
+      "wingtip": [
+        0.0,
+        0.502917,
+        0.17
+      ],
+      "fuselage": [
+        0.2625,
+        0.303125,
+        0.525
+      ],
+      "hstab": [
+        0.1125,
+        0.301042,
+        0.375
+      ],
+      "gear": [
+        0.5825,
+        0.523542,
+        0.315
+      ]
+    }
+  },
+  "phenom100ex": {
+    "source": "https://commons.wikimedia.org/wiki/File:4X-CMN_Micha_Sender.jpg",
+    "author": "Micha Sender",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "label": "Phenom 100",
+    "crop": {
+      "overview": [
+        0.0,
+        0.06127,
+        0.99
+      ],
+      "wing": [
+        0.09,
+        0.263009,
+        0.81
+      ],
+      "engine": [
+        0.292088,
+        0.120985,
+        0.595823
+      ],
+      "vstab": [
+        0.402948,
+        0.037651,
+        0.595823
+      ]
+    }
+  }
+}

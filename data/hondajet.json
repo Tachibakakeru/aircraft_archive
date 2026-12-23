@@ -6,7 +6,8 @@
     "ja": "主翼上面エンジン配置を特徴とする単独操縦対応ライトジェットです。"
   },
   "sources": [
-    "https://www.hondajet.com/en/Products/HondaJet-Elite-II"
+    "https://www.hondajet.com/en/Products/HondaJet-Elite-II",
+    "https://www.hondajet.com/-/media/HondaJet/Documents/Technical-Papers/Elite-II/HondaJet-Elite-II-Brochure_091126.pdf#page=12"
   ],
   "specifications": {
     "機組員與載客": [
@@ -22,7 +23,15 @@
     "尺寸": [
       [
         "翼展",
-        "12.1 m"
+        "12.12 m"
+      ],
+      [
+        "機長",
+        "12.99 m"
+      ],
+      [
+        "機高",
+        "4.54 m"
       ]
     ],
     "性能": [
@@ -37,5 +46,306 @@
         "2 × GE Honda HF120"
       ]
     ]
-  }
+  },
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "外觀",
+        "en": "Exterior",
+        "ja": "外観"
+      },
+      "en": "Exterior",
+      "summary": {
+        "zh": "採翼上引擎配置、可單人駕駛的輕型公務機。",
+        "en": "A single-pilot light jet distinguished by its over-the-wing engine mounts.",
+        "ja": "主翼上面エンジン配置を特徴とする単独操縦対応ライトジェットです。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/hondajet/overview.jpg?v=e4a1987c10b7",
+          "caption": {
+            "zh": "HondaJet Elite II · 外觀（實拍裁切）",
+            "en": "HondaJet Elite II · Exterior (crop)",
+            "ja": "HondaJet Elite II · 外観（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Honda_HA-420_HondaJet_Elite_II_%28N420LR%2C_cn_42000240%29_%287-28-2023%29.jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "HondaJet Elite II 機長 12.99 m。沿窗列往後看，可以找到客艙段轉入尾錐的位置。",
+        "en": "The HondaJet Elite II measures 12.99 m. Follow the windows aft to see where the cabin tapers into the tail cone.",
+        "ja": "HondaJet Elite II の全長は 12.99 m。窓の列から後方に向かうと、尾部にかけて胴体が細くなる様子が分かります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/hondajet/fuselage.jpg?v=703670d83f90",
+          "caption": {
+            "zh": "HondaJet Elite II · 機身（實拍裁切）",
+            "en": "HondaJet Elite II · Fuselage (crop)",
+            "ja": "HondaJet Elite II · 胴体（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Honda_HA-420_HondaJet_Elite_II_%28N420LR%2C_cn_42000240%29_%287-28-2023%29.jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "操縦席"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "機鼻上方的駕駛艙提供前方與側方視野，從機外可辨認風擋和兩側窗柱的位置。",
+        "en": "The flight deck sits above the nose. Look for the front glazing and the posts separating the side windows.",
+        "ja": "機首の上に操縦席があり、外から前面ガラスと側窓の間の柱が確認できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windshield",
+        "ja": "風防"
+      },
+      "en": "Windshield",
+      "summary": {
+        "zh": "比較前風擋下緣與機鼻的接合線，以及左右外側窗框轉折，可辨認不同機型的機頭輪廓。",
+        "en": "Compare the lower edge of the windscreen and the angles of the outer posts to distinguish nose shapes.",
+        "ja": "風防下端と機首のつながり、外側の窓枠の角度が機種を見分ける手掛かりです。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/hondajet/windshield.jpg?v=72a84121820e",
+          "caption": {
+            "zh": "HondaJet Elite II · 駕駛艙風擋（實拍裁切）",
+            "en": "HondaJet Elite II · Windshield (crop)",
+            "ja": "HondaJet Elite II · 風防（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Honda_HA-420_HondaJet_Elite_II_%28N420LR%2C_cn_42000240%29_%287-28-2023%29.jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "動力系統",
+        "en": "Powerplant",
+        "ja": "動力装置"
+      },
+      "en": "Powerplant",
+      "summary": {
+        "zh": "2 × GE Honda HF120 · 兩具發動機由主翼上方的支架支撐。",
+        "en": "2 × GE Honda HF120 · The engines stand on pylons above the wings.",
+        "ja": "2 × GE Honda HF120 · 主翼上のパイロンにエンジンを装備しています。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/hondajet/engine.jpg?v=a1eb3522ff89",
+          "caption": {
+            "zh": "HondaJet Elite II · 動力系統（實拍裁切）",
+            "en": "HondaJet Elite II · Powerplant (crop)",
+            "ja": "HondaJet Elite II · 動力装置（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Honda_HA-420_HondaJet_Elite_II_%28N420LR%2C_cn_42000240%29_%287-28-2023%29.jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "翼展 12.12 m。內側襟翼放下可增加升力，外側副翼以差動控制滾轉。",
+        "en": "Span 12.12 m. Inboard flaps increase lift and outboard ailerons move differentially to control roll.",
+        "ja": "翼幅 12.12 m。内側フラップで揚力を増し、外側の補助翼でロールを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/hondajet/wing.jpg?v=fd1ce1283901",
+          "caption": {
+            "zh": "HondaJet Elite II · 主翼（實拍裁切）",
+            "en": "HondaJet Elite II · Wing (crop)",
+            "ja": "HondaJet Elite II · 主翼（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Honda_HA-420_HondaJet_Elite_II_%28N420LR%2C_cn_42000240%29_%287-28-2023%29.jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "從正面觀察翼端的上反角與末端曲線。翼尖形狀會影響渦流和誘導阻力。",
+        "en": "Look head-on at the dihedral and tip profile. Tip geometry affects vortices and induced drag.",
+        "ja": "正面から上反角と翼端の曲線を比較できます。翼端形状は渦と誘導抵抗に影響します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/hondajet/wingtip.jpg?v=aade491419d0",
+          "caption": {
+            "zh": "HondaJet Elite II · 翼尖（實拍裁切）",
+            "en": "HondaJet Elite II · Wingtip (crop)",
+            "ja": "HondaJet Elite II · 翼端（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Honda_HA-420_HondaJet_Elite_II_%28N420LR%2C_cn_42000240%29_%287-28-2023%29.jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical tail",
+        "ja": "垂直尾翼"
+      },
+      "en": "Vertical tail",
+      "summary": {
+        "zh": "固定的垂直安定面提供方向穩定性，後緣方向舵控制偏航。",
+        "en": "The fin provides directional stability. The hinged rudder controls yaw.",
+        "ja": "垂直安定板で方向安定性を保ち、後縁の方向舵でヨーを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/hondajet/vstab.jpg?v=3a57944a0967",
+          "caption": {
+            "zh": "HondaJet Elite II · 垂直尾翼（實拍裁切）",
+            "en": "HondaJet Elite II · Vertical tail (crop)",
+            "ja": "HondaJet Elite II · 垂直尾翼（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Honda_HA-420_HondaJet_Elite_II_%28N420LR%2C_cn_42000240%29_%287-28-2023%29.jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal tail",
+        "ja": "水平尾翼"
+      },
+      "en": "Horizontal tail",
+      "summary": {
+        "zh": "水平安定面負責縱向穩定，升降舵變動時可從側面觀察後緣偏角。",
+        "en": "The stabilizer provides pitch stability. Observe elevator deflection from the side.",
+        "ja": "水平安定板は縦の安定を保ちます。側面から昇降舵の動きを確認できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/hondajet/hstab.jpg?v=c585e3bdd0f8",
+          "caption": {
+            "zh": "HondaJet Elite II · 水平尾翼（實拍裁切）",
+            "en": "HondaJet Elite II · Horizontal tail (crop)",
+            "ja": "HondaJet Elite II · 水平尾翼（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Honda_HA-420_HondaJet_Elite_II_%28N420LR%2C_cn_42000240%29_%287-28-2023%29.jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "飛行時將機輪收進輪艙，減少外露部件造成的阻力。可用滑桿檢視收放順序。",
+        "en": "The wheels retract to reduce drag. Use the slider to inspect the extension sequence.",
+        "ja": "飛行中は車輪を収納して抵抗を減らします。スライダーで展開順序を確認できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/hondajet/gear.jpg?v=f6a5bc17cdaa",
+          "caption": {
+            "zh": "HondaJet Elite II · 起落架（實拍裁切）",
+            "en": "HondaJet Elite II · Landing gear (crop)",
+            "ja": "HondaJet Elite II · 降着装置（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Honda_HA-420_HondaJet_Elite_II_%28N420LR%2C_cn_42000240%29_%287-28-2023%29.jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    }
+  },
+  "partOrder": [
+    "overview",
+    "fuselage",
+    "cockpit",
+    "windshield",
+    "engine",
+    "wing",
+    "wingtip",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }

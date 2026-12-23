@@ -7,7 +7,7 @@ from mathutils import Vector, Matrix
 from mathutils.bvhtree import BVHTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from light_specs import TYPES
+from light_specs import TYPES, LINES
 
 id = Path(bpy.data.filepath).stem
 spec = TYPES[id]
@@ -15,7 +15,7 @@ model = json.loads((Path(bpy.data.filepath).parents[1] / (id + ".json")).read_te
 rig = {s["id"]: s for s in model["surfaces"]}
 assert len(rig) == len(model["surfaces"])
 assert sum(s["channel"] == "wheels" for s in rig.values()) == 3
-assert sum("rpm" in s for s in rig.values()) == (2 if spec.turbine else 1)
+assert sum("rpm" in s for s in rig.values()) == (3 if id in ("f900lx","f8x") else 2 if spec.turbine else 1)
 assert sum(s["channel"] == "flaps" for s in rig.values()) == spec.flaps * 2
 assert ("leg_N" in rig) == (id != "pilot100i")
 
@@ -32,6 +32,8 @@ def pose(t):
             if l <= t <= r:
                 f = u + (v - u) * (t - l) / (r - l)
                 break
+        if id in LINES and s["channel"] in ("elevators","rudder","ailerons","trim"):
+            f=2*t-1
         if s["channel"] in ("steer", "wheels"):
             f = 0
         p = local(s["pv"], spec.size[0] / 12)
@@ -41,6 +43,8 @@ def pose(t):
             @ Matrix.Rotation(s["angle"] * f, 4, local(s["ax"]))
             @ Matrix.Translation(-p)
         )
+        if "travel" in s:
+            transform @= Matrix.Translation(local(s["travel"],spec.size[0]/12)*f)
         slides = {(tuple(e["slide"]), e["slideEnd"]) for e in s["e"] if "slide" in e}
         if slides:
             assert len(slides) == 1 and all("slide" in e for e in s["e"])
@@ -59,14 +63,14 @@ def group(*names):
     return [o for o in objs if o.name.startswith(names)]
 
 
-assert len(group("Tyre")) == (6 if id in ("citationlat", "citationlong") else 3)
+assert len(group("Tyre")) == (5 if id=='pc24' else 6 if id in ("citationlat","citationlong","praetor500e","praetor600e","f900lx","f8x","f10x","f2000lxs","f6x") else 3)
 for loc, width, orient, role in spec.doors:
     tag = 'L' if orient > 0 else 'R'
     expected = role + tag
     if loc < (spec.glass[1]+spec.glass[-1])/2 < loc+width:
         glass = group('Cockpit side '+tag)
         assert len(glass)==4 and all(ob.get('joint')==expected for ob in glass), id
-    if role != 'cabin_doors' or id not in ('m350','m500'):
+    if role != 'cabin_doors' or id not in ('m350','m500','m700','tbm910','tbm960'):
         count = sum(loc<s<loc+width for s,_ in spec.windows)
         panes = [ob for ob in group('Cabin window '+tag) if ob.get('joint')==expected]
         assert len(panes)==4*count, (id, expected, count)
@@ -101,7 +105,7 @@ groups = {
     "brake": group("Brake leaf"),
     "ram": group("Actuator"),
     "wheel": group("Tyre", "Hub", "Fork", "Shock body", "Scissors", "Oleo"),
-    "door": group("Nose bay leaf", "Sequenced inner door", "Leg shield"),
+    "door": group("Nose bay leaf", "Sequenced inner door", "Leg shield", "Sliding shield"),
     "rudder": group("Rudder"),
     "elevator": group("Elevator", "Anti-servo tab"),
     "wing": [o for o in objs if o.get("partId") == "wing" and not o.get("joint")],
@@ -127,7 +131,7 @@ pairs = [
     ("fan", "pylon"),
     ("fan", "case"),
     ("upper", "hatch"),
-    ("flap", "hatch"),
+    ("flap", "hatch"), ("hold","wing"), ("hatch","wing"), ("hold","flap"),
     ("brake", "flap"),
 ]
 if id in ("citationlong", "citationlat"):
@@ -146,6 +150,19 @@ else:
     assert groups["equipment"] and groups["edge"] and groups["cowling"]
     pairs.extend([("cover", "edge"), ("cover", "cowling"), ("cover", "equipment"),
                   ("cover", "hold"), ("wheel", "equipment"), ("door", "equipment")])
+if id in LINES:
+    groups.update(tyres=group("Tyre","Hub"), bays=group("Nose well roof","Well side","Bulkhead",
+                  "Main wheel pocket","Wheel arch","Firewall","Cabin loft","Wing belly fairing"))
+    pairs.extend([('tyres','bays'),('tyres','wing'),('tyres','flap'),('tyres','canoe')])
+    groups.update(mguard=group('Leg shield','Sliding shield'), inboard=group('Sequenced inner door'),
+                  pocket=group('Main wheel pocket','Wheel arch'),strut=group('Shock body','Oleo','Fork'))
+    pairs.extend([('mguard','wing'),('mguard','pocket'),('inboard','wing'),('inboard','pocket'),
+                  ('inboard','mguard'),('strut','wing'),('strut','pocket')])
+    groups.update(fin=group('Fin'), plane=group('Tailplane'),ail=group('Aileron'),
+                  tips=group('Tip fairing'),windscreen=group('Windshield '),
+                  pilot=[o for o in objs if o.get("joint", "").startswith("crew_door")])
+    pairs.extend([('rudder','fin'),('elevator','plane'),('ail','tips'),('ail','flap'),
+                  ('pilot','windscreen'),('hold','brake'),('hatch','brake')])
 pairs = [(x, y) for x, y in pairs if groups[x] and groups[y]]
 tables = {k: baked(groups[k]) for pair in pairs for k in pair}
 static = {k: tree(data, pose(0)) for k, data in tables.items() if set(data) == {None}}
@@ -155,6 +172,12 @@ for n in range(101):
     trees = {k: static.get(k) or tree(v, m) for k, v in tables.items()}
     for x, y in pairs:
         if trees[x].overlap(trees[y]):
+            if '--detail' in sys.argv and (x,y) not in errors:
+                for u in groups[x]:
+                    tu=tree(baked([u]),m)
+                    for v in groups[y]:
+                        if tu.overlap(tree(baked([v]),m)):
+                            print('PAIR',u.name,v.name,n,flush=True)
             errors.setdefault((x, y), []).append(n)
 for pair, t in errors.items():
     print("Contact", pair, min(t), max(t), len(t))

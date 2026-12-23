@@ -42,13 +42,21 @@ TYPES={
  'rv10':Airframe(7.442,9.6774,2.6416,.626,.674,2.185,1.481,2.01,4.02,1.043,2.87,2.81,.218,1.204,.984,2,2.24,1.49,.98,3.46,1.20,5.82,'navy','Van’s RV-10'),
  'rv14':Airframe(6.4262,8.2296,2.4892,.576,.628,1.984,1.34,1.92,3.36,.925,2.43,2.55,.184,1.138,.956,2,1.86,1.44,.98,3.16,1.10,4.93,'red','Van’s RV-14A'),
 }
+TYPES.update({
+ 'kodiak100':Airframe(10.3,13.72,4.65,.762,.925,2.77,2.29,3.35,7.2,1.45,4.82,3.35,.31,1.635,1.193,4,3.55,1.72,.62,6.12,2.35,6.86,'navy','Daher Kodiak 100'),
+ 'sling2':Airframe(6.675,9.165,2.50,.578,.62,1.9,1.34,1.91,3.22,1.02,2.50,2.29,.176,1.08,.858,3,1.8,1.45,.65,2.94,1.11,5.07,'red','Sling 2'),
+ 'explorer':Airframe(6.42,10.7,2.08,.57,.658,1.86,1.19,1.67,2.92,.91,2.15,1.79,.179,1.101,.82,3,1.52,1.02,.65,2.68,2.02,5.16,'green','Pipistrel Virus SW 121 Explorer')
+})
 ID=sys.argv[-1]
 a=TYPES[ID]
 L,B,H,W=a.length,a.span/2,a.height,a.radius
-KOD=ID=='kodiak900'
-VEL=ID=='velise'
+KOD=ID in ('kodiak900','kodiak100')
+VEL=ID in ('velise','explorer')
+EXP=ID=='explorer'
+SL2=ID=='sling2'
+K100=ID=='kodiak100'
 SR=ID in ('sr20','sr22','sr22t')
-SLEEK=SR or ID in ('slingtsi','rv10','rv14','pmentor')
+SLEEK=SR or ID in ('slingtsi','rv10','rv14','sling2','pmentor')
 TECNAM=ID in ('pmentor','p2010')
 CAR=ID in ('c208','c208b')
 UTILITY=CAR or KOD
@@ -138,7 +146,7 @@ for b in range(a.blades):
 # Cowling cross sections. A service lid replaces a patch of skin.
 lip=hub+.214 if CAR or KOD else hub+.183
 under=axis-(.38 if KOD else .49 if CAR else .38)
-upper=2.18 if KOD else 2.24 if CAR else max(belt+.065,axis+.316) if SLEEK else belt+.065
+upper=2.18 if KOD else 2.24 if CAR else max(belt+.065,axis+.316) if SLEEK or EXP else belt+.065
 def smooth(t):
     return t*t*(3-2*t)
 
@@ -152,13 +160,15 @@ def deck(s,h):
 def chin(s):
     return [P(s,W*cos(i*pi/16),floor-(floor-a.belly)*sin(i*pi/16)**.61) for i in range(17)]
 
-sill=belt if DIA or ID in ('rv14','pmentor') else floor
+sill=belt if DIA or ID in ('rv14','sling2','pmentor') else floor
 def lower(s):
     if UTILITY:return chin(s)
-    return [P(s,W*cos(i*pi/16),sill-(sill-a.belly)*sin(i*pi/16)**.61) for i in range(17)]
+    return [P(s,W*cos(i*pi/16),sill-(sill-a.belly)*sin(i*pi/16)**(.88 if EXP or SL2 else .61)) for i in range(17)]
 def arch(s,z,w=W):
+    if EXP:
+        return [P(s,-w*cos(i*pi/16),sill+(z-sill)*sin(i*pi/16)**.93) for i in range(17)]
     if SLEEK:
-        return [P(s,-w*((1 if i<=8 else -1)*abs(cos(i*pi/16))**.71),sill+(z-sill)*sin(i*pi/16)**.85) for i in range(17)]
+        return [P(s,-w*((1 if i<=8 else -1)*abs(cos(i*pi/16))**(.938 if SL2 else .71)),sill+(z-sill)*sin(i*pi/16)**(.975 if SL2 else .85)) for i in range(17)]
     k=.72 if DIA else .30
     return [P(s,-w*cos(i*pi/16),sill+(z-sill)*sin(i*pi/16)**k) for i in range(17)]
 def hoop(s,z):
@@ -171,7 +181,7 @@ def engine_ring(s):
         # Rounded spinner shoulder, then a shallow PT6 thrust line. The
         # last bulkhead meets the keel, vertical cheeks and windshield.
         w=W*((.48 if KOD else .43)+(.52 if KOD else .57)*sin(pi*u/2)**.69)
-        top=axis+(.27 if KOD else .235)
+        top=axis+(.296 if K100 else .27 if KOD else .235)
         high=top+(upper-top)*(1-(1-u)**(2.95 if KOD else 2.12))
         low=under+(a.belly-under)*smooth(u)
         row=ring(s,0,(low+high)/2,w,(high-low)/2,.88)
@@ -220,7 +230,7 @@ for sign,tag in SIDES:
         bar('Exhaust sleeve',p,q,.108,'chrome','engine')
         bar('Exhaust lip',q,Vector(q)+(Vector(q)-Vector(p))*.09,.112,'rim','engine')
         bar('Exhaust throat',q,Vector(q)+(Vector(q)-Vector(p))*.103,.093,'ink','engine')
-    elif (TURBO or sign==-1) and not VEL:
+    elif (TURBO or sign==-1) and ID!='velise':
         s=F-.34 if not (CAR or KOD) else lip+.69
         p=P(s,sign*W*.64,under+.075)
         q=P(s+.16,sign*W*1.01,under-.12)
@@ -244,6 +254,7 @@ loft('Fire seal',[match_ring(rows[-1]),seal],'pearl','fuselage',caps=not REFINED
 aftroof=belt+(.318 if GULL else .265) if SLEEK else belt+.18 if DIA or VEL else roof-.15 if CAR or KOD else belt+.24
 finish=1.02 if VEL else a.tail_z if not DIA else 1.14 if ID=='da40' else 1.02
 # Keep the final tail point inside the fin and tailplane silhouette.
+explorer_aft=roof-.178
 ceiling=roof-(.234 if KOD else .192 if CAR else .084)
 def roofrow(s):
     return [P(s,W*cos(i*pi/24),ceiling+(roof-ceiling)*sin(i*pi/24)) for i in range(25)]
@@ -262,13 +273,14 @@ def tail_ring(t):
     if REFINED:
         # Preserve more cabin fullness under the rear bench, then form
         # a curved shoulder before blending into the tailplane root.
-        q=1-(1-t)**2.8 if VEL else t*t*(2-t)
+        q=1-(1-t)**3.42 if EXP else 1-(1-t)**2.8 if VEL else 1-(1-t)**1.76 if SL2 else t*t*(2-t)
         if not SLEEK:
-            u=(roof+a.belly)/2
+            u=((explorer_aft if EXP else roof)+a.belly)/2
         height=u-a.belly
         h=height-(height-.111)*q
         w=W-(W-.101)*q
         z=u+(finish-u)*(smooth(t) if SLEEK else q)
+        if EXP:z-=.276*t*(1-t)**5
         row=ring(s,0,z,w,h,.95)
         source=[P(s,y*w/W,z+(z0-u)*h/height) for _,y,z0 in tailrows[0]]
         return blend_row(source,row,smooth(min(1,t*1.82)))
@@ -283,8 +295,8 @@ def tail_ring(t):
     return ring(s,0,z,w,h,.83 if CAR else 1)
 # Start on the actual last cabin frame. Match both jambs, crown and
 # keel to a single ring to avoid an overlapping rectangular aft cap.
-if DIA or SLEEK:
-    tailrows=[match_ring(hoop(E,aftroof))]
+if DIA or SLEEK or EXP:
+    tailrows=[match_ring(hoop(E,explorer_aft if EXP else aftroof))]
 else:
     post=[P(E,W,sill+(ceiling-sill)*i/4) for i in range(4)]
     frame=post+roofrow(E)[::3]+[(x,-y,z) for x,y,z in reversed(post)]
@@ -302,7 +314,7 @@ bar('Floor spar',P(F,0,sill),P(E,0,sill),.015,'rim')
 box('Cabin floor',P((F+E)/2,0,sill-.014),(E-F,W*1.89,.028),'seat','cockpit')
 # Diamond fuselage cross section reaches the window rail, so lower
 # its floor and seating before the canopy is fitted.
-if DIA or ID in ('pmentor','rv14'):
+if DIA or ID in ('pmentor','sling2','rv14'):
     for ob in d.OBJECTS[-2:]:
         for v in ob.data.vertices:v.co.z-=.32;v.co.y*=.8
     floor=sill-.295
@@ -331,7 +343,7 @@ for sign,tag in SIDES:
             pt.z+=offset*(pt.y/W)*sign
             stripe.append([pt,pt+Vector((0,0,width*abs(pt.y/W)))])
         sheet('Tail pinstripe',stripe,mat,'fuselage')
-    seat_rows=1 if ID in ('da20','rv14','pmentor','velise') else 5 if ID=='c208b' or KOD else 4 if CAR else 3 if ID=='c206' else 2
+    seat_rows=1 if ID in ('da20','rv14','sling2','pmentor','explorer','velise') else 5 if ID=='c208b' or KOD else 4 if CAR else 3 if ID=='c206' else 2
     for n in range(seat_rows):
         s=S+.17+.772*n if UTILITY else S+.37+.75*n
         if s+.20>E:continue
@@ -349,6 +361,9 @@ if SLEEK:
     door_end=S+(.81 if SR else .947 if ID=='rv10' else .93)
     def crown(s):
         t=(s-F)/(E-F)
+        if SL2:
+            return c.profile([(F,upper),(F+.214,upper+.119),(S+.029,roof-.084),
+                       (S+.42,roof),(S+.725,roof-.051),(E-.161,aftroof+.093),(E,aftroof)],s)[0]
         if s<S:
             v=(s-F)/(S-F)
             return upper+(roof-upper)*sin(v*pi/2)**1.035
@@ -356,8 +371,8 @@ if SLEEK:
     def cab(s,t,side,off=0):
         # Same endpoints as the lower half and aft loft.
         ang=t*pi/2
-        y=W*cos(ang)**.71
-        z=(crown(s)-sill)*sin(ang)**.85
+        y=W*cos(ang)**(.938 if SL2 else .71)
+        z=(crown(s)-sill)*sin(ang)**(.975 if SL2 else .85)
         return P(s,side*(y+off*cos(ang)),sill+z+off*sin(ang))
     def patch(n,lo,hi,bot,top,mat,part,key=None,off=0):
         def strip(x):
@@ -376,7 +391,7 @@ if SLEEK:
     if not GULL:
         tilt=ID=='rv14'
         joint('canopy',P(F+.112,0,upper+.086),(0,1,0),rad(49 if tilt else 0),'cabin_doors','cockpit')
-        if not tilt:translate('canopy',(-.61,0,.055))
+        if not tilt:translate('canopy',(-.72,0,.087) if SL2 else (-.61,0,.055))
     for side,tag in SIDES:
         if GULL:
             # Cirrus uses a front-biased hinge. The RV and Sling doors
@@ -406,7 +421,7 @@ if SLEEK:
                     bar('Step tread',P(S+.89,side*(W+.08),floor+.04+idx*.013),P(S+1.18,side*(W+.08),floor+.04+idx*.013),.009,'rim','fuselage')
         else:
             # RV-14A tips forward. P-Mentor slides aft over the fixed spine.
-            stop=S+.596
+            stop=S+(.867 if SL2 else .596)
             for begin,end,k,part in [(F,S,'canopy' if tilt else None,'windshield'),(S,stop,'canopy','cockpit'),(stop,E,None,'fuselage')]:
                 patch('Canopy glazing' if k else 'Fixed glazing',begin+.012,end-.012,.032,1,'white' if begin==stop and not tilt else 'glass',part,k)
                 for s in [begin+.013,end-.013]:
@@ -429,7 +444,7 @@ elif UTILITY:
     # A compound, swept windscreen. Each side finishes on the sloping
     # leading edge of the pilot door, not on a vertical triangular pane.
     hinge=F+(.57 if KOD else .528)
-    end=4.32 if KOD else 3.96
+    end=3.97 if ID=='kodiak100' else 4.32 if KOD else 3.96
     def screen(t):
         out=[]
         for i,(x,y,z) in enumerate(deck(F,upper)):
@@ -469,7 +484,7 @@ elif UTILITY:
         def slab(n,lo,hi,b,t,mat='white',j=None,off=0,part='fuselage'):
             panel(n,[(lo,b),(hi,b),(hi,t),(lo,t)],mat,j,off,part)
         def window(corners,part,j):
-            path=round_path(corners,.083 if KOD else .072)
+            path=round_path(corners,.104 if K100 else .083 if KOD else .072)
             center=sum(path,Vector((0,0)))/len(path)
             panel('Cabin gasket',path,'ink',j,.012,part)
             panel('Side window',[center+(v-center)*.923 for v in path],'glass',j,.020,part)
@@ -506,12 +521,12 @@ elif UTILITY:
             for i in range(n):
                 pitch=(hi-lo)/n
                 x=lo+pitch*(i+.5)
-                w=min(.193 if KOD else .249,pitch*.397)
-                h=.337 if KOD else .364
+                w=min(.215 if K100 else .193 if KOD else .249,pitch*.397)
+                h=.389 if K100 else .337 if KOD else .364
                 window([(x-w,belt),(x+w,belt),(x+w,belt+h),(x-w,belt+h)],'fuselage',j)
         if KOD:
             bay(end,4.80,0)
-            bay(4.80,cut,3)
+            bay(4.80,cut,2 if K100 else 3)
         else:bay(end,cut,4 if EX else 2)
         if KOD and side<0:
             bay(cut,E,2)
@@ -536,6 +551,37 @@ elif UTILITY:
         bay(cut,stop,0,dn,t=mid)
         latch((cut+stop)/2,mid+.071,up)
     bar('VHF antenna',P(S+.124,0,roof),P(S+.258,0,roof+.178),.017,'white','fuselage')
+elif EXP:
+    # A single compound bubble from the firewall to the tapered shell.
+    # Moving doors and rails use identical stations and angular cuts.
+    from airframe_parts import pane,patch
+    for side,tag in SIDES:
+        def bubble(s,t,off=0):
+            u=min(1,(s-F)/(S-F))
+            height=upper+(roof-upper)*sin(pi*u/2)**1.32
+            height-=(roof-explorer_aft)*max(0,(s-2.265)/(E-2.265))**2
+            return Vector(P(s,side*(W+off)*cos(t),sill+(height-sill+off)*sin(t)**.93))
+        left=S-.102
+        right=E-.261
+        post=.855
+        def cshape(u,t,off=0):
+            return bubble(u+.319*sin(t)**2*(1-(u-left)/(right-left)),t,off)
+        def bow(u,t,off=0):
+            return bubble(u+.319*sin(t)**2*((u-F)/(left-F)),t,off)
+        key='entry_'+tag
+        joint(key,cshape(left,post,.04),cshape(left,post,.04)-cshape(right,post,.04),side*rad(63),'cabin_doors','cockpit')
+        patch('Windscreen',bow,F,left,0,pi/2,'white','windshield',ns=24,nt=22)
+        pane('Front glass',bow,[(F+.026,1.56),(F+.127,.487),(left-.027,.285),(left-.015,1.56)],
+             'windshield',radius=.092,off=.011)
+        patch('Door skin',cshape,left+.008,right-.008,.009,post-.019,'white','cockpit',key,ns=25,nt=26)
+        patch('Crown',cshape,left,right,post,pi/2,'white','cockpit',ns=23)
+        patch('Rear post',bubble,right,E,0,pi/2,'white','fuselage',nt=24)
+        pane('Side window',cshape,[(left+.052,.155),(left+.059,.797),(right-.087,.794),
+            (right-.045,.344),(right-.098,.116)],'cockpit',key,radius=.208,off=.019)
+        bar('Door grip',cshape(right-.171,.088,.019),cshape(right-.074,.094,.018),.012,'chrome','cockpit',key)
+        for u in (left+.048,right-.074):
+            bar('Hinge',cshape(u,post,.016),cshape(u+.057,post,.016),.012,'rim','cockpit',key)
+        patch('Livery',cshape,left+.009,right-.009,.046,.102,color,'cockpit',key,.006)
 elif DIA:
     kat=ID=='da20'
     cut=E if kat else 2.94
@@ -624,7 +670,7 @@ else:
                                 else:
                                     z-=.224*q*(ds/span)**2
                                     ds-=.153*q*(ds/span)**3
-                            elif s1==E and ID!='c206':ds-=((z-belt)/(h-belt))*.18*(ds/span)**2
+                            elif s1==E and ID not in ('c206','kodiak100'):ds-=((z-belt)/(h-belt))*.18*(ds/span)**2
                             pts.append(P(x+ds,side*(W+.015+m*.5),z))
                     return pts
                 hatch('Cabin gasket',pane(0),'ink',part,j)
@@ -672,7 +718,7 @@ else:
         for i in (0,.41):
             bar('VHF antenna',P(S+.26+i,0,roof),P(S+.327+i,0,roof+.129),.012,'white','fuselage')
 
-if KOD or EX:
+if ID=='kodiak900' or EX:
     # Datum of the integral Kodiak belly and the optional deeper EX pod.
     fore,back=(4.83,6.81) if KOD else (3.26,6.78)
     width=.557 if KOD else .594
@@ -731,6 +777,7 @@ def surfpos(side,y,t,face):
     return P(lead+t*chord,side*y,z+dz*face+.025*chord*sin(pi*t)-.024*chord*t)
 bent_tip=VEL or ID in ('slingtsi','p2010')
 def tip_profile(t):
+    if EXP:return -.115*t*t,1-.37*t**2.4,.174*t*t
     if VEL:return -.157*t*t,1-.28*t*t,.147*t*t
     if ID=='slingtsi':return .279*t*t,1-.913*t**1.66,.984*t**1.81
     return .071*t**2,1-.129*t**3,.096*t**3
@@ -783,7 +830,26 @@ for side,tag in SIDES:
     f=.715 if CAR else .735
     wing_panel('Wing root',side,Y0,start,0,1)
     if VEL:
-        wing_panel('Front spar',side,start,cap,0,.713)
+        if EXP:
+            u,v=1.251,2.501
+            wing_panel('Front spar',side,start,cap,0,.30)
+            wing_panel('Rear box',side,start,cap,.419,.713)
+            wing_panel('Inner panel',side,start,u,.30,.419)
+            wing_panel('Outer panel',side,v,cap,.30,.419)
+            wing_panel('Brake well',side,u,v,.30,.419,cut=True,mat='rim')
+            key='speedbrake_'+tag
+            joint(key,P(0,0,0),(1,0,0),0,'spoilers','wing')
+            translate(key,(0,0,.137))
+            for name,f0,f1,z0,z1,col in [('Brake cover',.311,.408,.78,.989,'pearl'),
+                     ('Lift plate',.342,.361,-.48,.78,'red')]:
+                loft(name,[[surfpos(side,y,t,z) for t,z in ((f0,z0),(f0,z1),(f1,z1),(f1,z0))]
+                     for y in [u+.019,kink,v-.019]],col,'wing',key)
+            for n,y in enumerate([1.341,2.216]):
+                x=Vector(surfpos(side,y,.377,-.306))
+                k='pushrod_'+tag+str(n)
+                joint(k,x,(1,0,0),side*rad(72),'spoilers','wing')
+                bar('Airbrake link',x,x+Vector((0,side*.167,0)),.008,'chrome','wing',k)
+        else:wing_panel('Front spar',side,start,cap,0,.713)
         p=surfpos(side,start,.755,0)
         q=surfpos(side,cap,.755,0)
         j='flap_'+tag
@@ -917,7 +983,7 @@ for side,tag in SIDES:
         joint(tab,P(root+.31,0,z),(0,1,0),rad(12),'trim','hstab',j)
         foil('Anti-servo tab',[(root+.31,side*.315,z,.161,.017),(root+.31,side*w,z,.161,.014)],color,'hstab',tab)
     else:
-        y0=.338 if GULL or ID=='rv14' else .349 if CAR or KOD else .245 if TTAIL else .13
+        y0=.338 if GULL or ID in ('rv14','sling2') else .349 if CAR or KOD else .245 if TTAIL else .13
         if UTILITY:
             chords=(.82,.741) if KOD else (.935,.647)
             rows=[]
@@ -967,7 +1033,7 @@ for side,tag in (*SIDES,(0,'N')):
             bar('Axle leg',bend,foot,.047,'pearl','gear')
         bar('Stub axle',foot,p,.044,'rim','gear')
         oval('Leg root',base,(.147,.107,.095),'pearl','gear')
-    if REFINED and not CAR and not VEL:
+    if REFINED and not CAR and (not VEL or EXP) and not K100:
         # U-shaped, hollow wheel spats. Cross sections reduce toward the
         # nose and trailing tip independently. Keep the tyre swept volume.
         rows=[]
@@ -975,7 +1041,7 @@ for side,tag in (*SIDES,(0,'N')):
             u=-cos(k*pi/36)
             width=.681*(1-.93*abs(u)**3)**.5
             depth=1.526*(1-.968*abs(u)**2.5)**.5
-            pant_s=s+r*(1.86*u+.29*u*u)
+            pant_s=s+r*((2.18 if EXP else 1.86)*u+.29*u*u)
             baseline=.828-.132*u+.206*u*u
             rows.append([P(pant_s,y+r*width*cos(t*pi/24),
                        r*(baseline+depth*sin(t*pi/24)**.61)) for t in range(25)])
@@ -987,7 +1053,7 @@ for side,tag in (*SIDES,(0,'N')):
             sheet('Spat flash',[[(row[i][0],y+(row[i][1]-y)*1.018,row[i][2]) for i in (k,1 if k==0 else -2)] for row in rows],'pearl' if KOD else color,'gear',j)
         for row in (rows[0],rows[-1]):
             mesh('Spat end',row,[tuple(range(len(row)))],'slate' if KOD else 'white','gear',j)
-    elif not CAR and not VEL and ID!='c206':
+    elif not CAR and not VEL and ID not in ('c206','kodiak100'):
         # Inverted U fairing with a hollow well.
         rows=[]
         for t in range(25):
@@ -1042,18 +1108,24 @@ labels=dict(flaps=('襟翼','Flaps','フラップ'),ailerons=('副翼與滾轉�
             wheels=('機輪旋轉','Wheel rotation','車輪の回転'),pitch=('槳距','Blade pitch','プロペラピッチ'),
             reverse=('螺旋槳反推','Reverse pitch','逆ピッチ'),
             engine_access=('引擎檢查蓋','Inspection hatch','点検ハッチ'),
-            cabin_doors=('座艙罩','Canopy','キャノピー') if DIA or ID in ('rv14','pmentor') else ('客艙門','Cabin door','乗降口'),
+            cabin_doors=('座艙罩','Canopy','キャノピー') if DIA or ID in ('rv14','sling2','pmentor') else ('客艙門','Cabin door','乗降口'),
             service_door=('後座艙門','Rear door','後部ドア'),crew_door=('駕駛艙門','Crew doors','操縦席ドア'),
             cargo_fwd=('機腹行李艙','Belly lockers','床下収納扉'),
             cargo_aft=('貨艙門','Cargo doors','貨物扉') if CAR or KOD or ID=='c206' else ('行李艙門','Baggage hatch','手荷物扉'))
-if VEL:
+if EXP:
+    labels.update(spoilers=('翼面減速板','Air brakes','エアブレーキ'),flaps=('襟副翼下偏','Flaperon droop','フラッペロン下げ'),ailerons=('襟副翼滾轉','Flaperon roll','フラッペロン操舵'))
+if ID=='velise':
     labels.update(flaps=('襟副翼下偏','Flaperon droop','フラッペロン下げ'),ailerons=('襟副翼滾轉','Flaperon roll','フラッペロン操舵'),
                   engine_access=('馬達檢查蓋','Motor inspection cover','モーター点検口'))
 controls=[(k,tr(*v),-1 if k in ('ailerons','elevators','trim','rudder','steer') else 0) for k,v in labels.items() if any(r['channel']==k for r in d.RIG.values())]
 anchors=dict(engine=P(lip,0,axis),wing=surfpos(1,B*.51,.73,1),wingtip=surfpos(1,B-.11,.24,1),fuselage=P(E-.28,W,belt),
  cockpit=P(S+.28,W,belt+.27),windshield=P((F+S)/2,0,(roof+belt)/2),gear=P(a.main,a.track/2,a.tyre),
  vstab=P((u0+u1)/2-.16,0,(zf+zt)/2),hstab=P(root,w*.65,z))
-d.recalc_normals()
+if EXP or SL2 or K100:
+    from airframe_parts import prepare_skin
+    prepare_skin()
+else:
+    d.recalc_normals()
 meta=dict(wheelRadius=a.tyre*c.SCALE,wheelCycleTurns=5,fixedGear=True,takeoffFlaps=(9/19 if VEL else .625 if KOD else .33 if HIGH else 0 if PA else .36),
           propellerBlades=a.blades,flapDoorLock=ID=='c206',betaProp=CAR or KOD,
           rollSpoilers=CAR,flaperons=VEL)

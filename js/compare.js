@@ -11,7 +11,7 @@ let selected = [];      // 目前比較的機型 id 陣列
 const $ = id => document.getElementById(id);
 
 (async () => {
-  fleet = await (await fetch("data/fleet.json?v=302")).json();
+  fleet = await (await fetch("data/fleet.json?v=306")).json();
   fleet.aircraft.sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true, sensitivity: "base" }));
 
   // 初始：網址帶 ?ids=a320,b738 或預設兩架
@@ -175,13 +175,13 @@ function silMeasure(file){
 async function renderTopCompare(){
   const host = $("cmp-top");
   if (!host) return;
-  if (!silData){ try { silData = await (await fetch("data/silhouettes.json?v=302")).json(); } catch { silData = {}; } }
+  if (!silData){ try { silData = await (await fetch("data/silhouettes.json?v=306")).json(); } catch { silData = {}; } }
   const COLORS = ["#3d95ff", "#ffb547", "#3fcf9a", "#a98bff"];
   const want = selected.slice();
   const items = (await Promise.all(want.map(async (id, i) => {
     const s = silData[id];
     if (!s || !s.span) return null;
-    const file = `assets/silhouettes/${s.s}.png?v=1`, b = await silMeasure(file);
+    const file = `assets/silhouettes/${s.s}.png?v=308`, b = await silMeasure(file);
     if (!b) return null;
     const mpp = s.span / (b.x1 - b.x0 + 1);   // 每個 PNG 像素代表幾公尺
     return { id, name: craftMeta(id).name, color: COLORS[i % COLORS.length], file, b, mpp, span: s.span, len: (b.y1 - b.y0 + 1) * mpp };

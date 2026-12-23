@@ -7,10 +7,10 @@ from math import cos, sin, tau
 from mathutils import Vector
 import build_dreamlifter_blender as d
 
-PT6 = {"m500", "c208", "c208b", "kodiak900"}
+PT6 = {"kodiak100","tbm910","tbm960","pc12pro","denali","m700","m500", "c208", "c208b", "kodiak900"}
 DIESEL = {"archerdx", "da40", "p2010"}
 SIX = {"m350", "bonanza", "c182", "c182t", "c206", "sr22", "sr22t", "rv10"}
-FOUR = {"pilot100i", "c172", "archerlx", "da20", "sr20", "rv14", "pmentor", "slingtsi"}
+FOUR = {"explorer","sling2","pilot100i", "c172", "archerlx", "da20", "sr20", "rv14", "pmentor", "slingtsi"}
 
 
 def powerplant(model, x, start, end, width, axis):
@@ -28,7 +28,7 @@ def powerplant(model, x, start, end, width, axis):
 
     def point(t, y, z):
         # The aft accessory section sits above the M500's stowed nose tyre.
-        lift = .048 * max(0, (t-.5)/.45) if model == "m500" else 0
+        lift = .048 * max(0, (t-.5)/.45) if model in PT6 and model not in {"kodiak100","kodiak900","c208","c208b"} else 0
         return Vector((x(start + length*t), y*r, axis + z*r + lift))
 
     def solid(mat, rows):
@@ -67,7 +67,7 @@ def powerplant(model, x, start, end, width, axis):
             y,z = (w-.024)*cos(a), (w-.024)*sin(a)
             tube("gasket", (t-.013,y,z),(t+.013,y,z), .013, 6)
 
-    shaft = 0 if model in {"m500","m350","bonanza","pilot100i"} else -.022/length
+    shaft = 0 if model in {"m700","tbm910","tbm960","pc12pro","denali","da50","m500","m350","bonanza","pilot100i"} else -.022/length
     tube("flange", (shaft,0,0),(.16,0,0),.146,20)
     if model in PT6:
         # PT6A reverse flow: reduction gear and exhaust forward, intake
@@ -98,6 +98,17 @@ def powerplant(model, x, start, end, width, axis):
                      (.64+.03*j,y,z),(.76,.25*sign,.2))
             for t in (.44,.616):
                 tube("gasket",(t,.27*sign,.48),(t,.534*sign,.19),.023)
+    elif model == 'da50':
+        # Two banks of three cylinders below the cam covers.
+        casing("gearbox",[(.035,.203),(.15,.31),(.24,.216),(.88,.197)])
+        for sign in (-1,1):
+            for t in (.319,.519,.719):
+                tube("casing",(t,sign*.128,-.016),(t,sign*.434,.277),.145,16)
+                pipe("bronze",.021,(t,0,.395),(t,sign*.168,.432),(t,sign*.342,.321))
+                pipe("hot",.058,(t,sign*.468,.169),(t,sign*.591,.148),(t,sign*.56,-.061))
+            tube("hot",(.315,sign*.56,-.061),(.86,sign*.56,-.061),.082)
+            box("gasket",.529,sign*.419,.31,.64,.284,.095)
+            box("flange",.529,sign*.419,.387,.635,.259,.081)
     elif model in DIESEL:
         # Liquid cooled inline four. Fuel rail, four feeds and charge duct.
         casing("gearbox",[(.012,.22),(.14,.365),(.20,.28)])
@@ -125,7 +136,7 @@ def powerplant(model, x, start, end, width, axis):
     else:
         assert model in SIX | FOUR, model
         count = 3 if model in SIX else 2
-        rotax = model in ("pmentor","slingtsi")
+        rotax = model in ("pmentor","slingtsi","sling2","explorer")
         casing("gearbox",[(.02,.14),(.112,.27),(.785,.296),(.895,.227)])
         box("casing",.467,0,.087,.676,.457,.56)
         box("flange",.46,0,.37,.637,.09,.034)

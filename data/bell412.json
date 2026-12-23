@@ -6,7 +6,8 @@
     "ja": "伝動系と最大重量を強化したBell 412系列の最新重搭載型です。"
   },
   "sources": [
-    "https://www.bellflight.com/products/bell-412"
+    "https://www.bellflight.com/products/bell-412",
+    "https://de.bellflight.com/products/-/media/site-specific/bell-flight/documents/products/412/subaru-bell-412epx-product-specifications.pdf?hash=BC3192BDF8BE3B20017194D7CEC7BBD5&la=en#page=10"
   ],
   "specifications": {
     "機組員與載客": [
@@ -22,7 +23,7 @@
     "尺寸": [
       [
         "主旋翼直徑",
-        "14.0 m"
+        "14.02 m"
       ]
     ],
     "性能": [
@@ -37,5 +38,249 @@
         "2 × Pratt & Whitney Canada PT6T-9 Twin-Pac"
       ]
     ]
-  }
+  },
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "外觀",
+        "en": "Exterior",
+        "ja": "外観"
+      },
+      "en": "Exterior",
+      "summary": {
+        "zh": "Bell 412 家族最新重載版本，強化傳動與最大起飛重量。",
+        "en": "The latest heavy-lift Bell 412 evolution with upgraded transmission and gross weight.",
+        "ja": "伝動系と最大重量を強化したBell 412系列の最新重搭載型です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/bell412/overview.jpg?v=cca725d05236",
+          "caption": {
+            "zh": "Subaru Bell 412EPX · 外觀（實拍裁切）",
+            "en": "Subaru Bell 412EPX · Exterior (crop)",
+            "ja": "Subaru Bell 412EPX · 外観（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:%281%29Police_Helicopter_039.jpg",
+          "author": "Sardaka",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "Subaru Bell 412EPX 以尾樑銜接客艙與尾槳。從側面可觀察艙門和尾樑根部的高度差。",
+        "en": "The tail boom of the Subaru Bell 412EPX connects the cabin to the tail rotor. Compare its height with the door sill.",
+        "ja": "Subaru Bell 412EPX のテールブームは客室とテールローターを結びます。乗降口との高さの差に注目してください。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/bell412/fuselage.jpg?v=61cdcef79c10",
+          "caption": {
+            "zh": "Subaru Bell 412EPX · 機身（實拍裁切）",
+            "en": "Subaru Bell 412EPX · Fuselage (crop)",
+            "ja": "Subaru Bell 412EPX · 胴体（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:%281%29Police_Helicopter_039.jpg",
+          "author": "Sardaka",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "操縦席"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "駕駛由總距桿控制主旋翼總距，週期變距桿改變旋翼盤傾斜方向，腳蹬則控制偏航。",
+        "en": "The collective changes blade pitch together. The cyclic tilts the rotor disc and the pedals control yaw.",
+        "ja": "コレクティブで全ブレードのピッチを変え、サイクリックでローター面を傾け、ペダルで機首の向きを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windshield",
+        "ja": "風防"
+      },
+      "en": "Windshield",
+      "summary": {
+        "zh": "前風擋包覆機鼻，側窗隨前艙門開啟，方便觀察駕駛席的側向視野。",
+        "en": "The windshield curves around the nose. Open the cockpit doors to see how the side glazing moves with them.",
+        "ja": "風防は機首に沿って回り込みます。操縦席のドアを開けると側窓も一緒に動きます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/bell412/windshield.jpg?v=109afdbe654f",
+          "caption": {
+            "zh": "Subaru Bell 412EPX · 駕駛艙風擋（實拍裁切）",
+            "en": "Subaru Bell 412EPX · Windshield (crop)",
+            "ja": "Subaru Bell 412EPX · 風防（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:%281%29Police_Helicopter_039.jpg",
+          "author": "Sardaka",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "動力系統",
+        "en": "Powerplant",
+        "ja": "動力装置"
+      },
+      "en": "Powerplant",
+      "summary": {
+        "zh": "2 × Pratt & Whitney Canada PT6T-9 Twin-Pac · 發動機經傳動系統驅動主旋翼與尾槳。",
+        "en": "2 × Pratt & Whitney Canada PT6T-9 Twin-Pac · The transmission drives both main and tail rotors.",
+        "ja": "2 × Pratt & Whitney Canada PT6T-9 Twin-Pac · トランスミッションを介して主・尾部ローターを駆動します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/bell412/engine.jpg?v=dcf39f4ab8c5",
+          "caption": {
+            "zh": "Subaru Bell 412EPX · 動力系統（實拍裁切）",
+            "en": "Subaru Bell 412EPX · Powerplant (crop)",
+            "ja": "Subaru Bell 412EPX · 動力装置（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:%281%29Police_Helicopter_039.jpg",
+          "author": "Sardaka",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主旋翼",
+        "en": "Main rotor",
+        "ja": "メインローター"
+      },
+      "en": "Main rotor",
+      "summary": {
+        "zh": "4 片主旋翼槳葉，直徑 14.02 m。調整總距時，各槳葉繞自身長軸同步變距。",
+        "en": "The 4-blade rotor spans 14.02 m. Changing collective rotates all blades about their spanwise axes together.",
+        "ja": "直径 14.02 m、4 枚ブレード。コレクティブを動かすと全ブレードの取付角が同時に変わります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/bell412/wing.jpg?v=3dc5048535dd",
+          "caption": {
+            "zh": "Subaru Bell 412EPX · 主旋翼（實拍裁切）",
+            "en": "Subaru Bell 412EPX · Main rotor (crop)",
+            "ja": "Subaru Bell 412EPX · メインローター（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:%281%29Police_Helicopter_039.jpg",
+          "author": "Sardaka",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "尾槳與垂尾",
+        "en": "Tail rotor and fin",
+        "ja": "テールローターと垂直尾翼"
+      },
+      "en": "Tail rotor and fin",
+      "summary": {
+        "zh": "外露尾槳藉由變距改變側向推力，用以平衡主旋翼反扭矩並控制偏航。",
+        "en": "Varying exposed tail rotor pitch changes side thrust to balance torque and control yaw.",
+        "ja": "露出型テールローターのピッチを変えて反トルクを打ち消し、ヨーを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal tail",
+        "ja": "水平尾翼"
+      },
+      "en": "Horizontal tail",
+      "summary": {
+        "zh": "尾樑上的水平安定面可在前飛時提供俯仰穩定性。",
+        "en": "The horizontal stabilizer contributes to pitch stability in forward flight.",
+        "ja": "水平安定板は前進飛行中のピッチ安定性に寄与します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "兩側固定滑橇由橫管連接，落地時以滑橇支撐機體。",
+        "en": "Fixed skids joined by cross tubes carry the aircraft on the ground.",
+        "ja": "横パイプで結ばれた固定スキッドで機体を支えます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/bell412/gear.jpg?v=58cf7d8df568",
+          "caption": {
+            "zh": "Subaru Bell 412EPX · 起落架（實拍裁切）",
+            "en": "Subaru Bell 412EPX · Landing gear (crop)",
+            "ja": "Subaru Bell 412EPX · 降着装置（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:%281%29Police_Helicopter_039.jpg",
+          "author": "Sardaka",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    }
+  },
+  "partOrder": [
+    "overview",
+    "fuselage",
+    "cockpit",
+    "windshield",
+    "engine",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }

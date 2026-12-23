@@ -6,7 +6,8 @@
     "ja": "Robinsonの簡潔で低運航費志向の設計を受け継ぐ5座ターボシャフト機です。"
   },
   "sources": [
-    "https://www.robinsonheli.com/r66"
+    "https://www.robinsonheli.com/r66",
+    "https://www.robinsonheli.com/api/files/791/r66-turbine-brochure.pdf#page=6"
   ],
   "specifications": {
     "機組員與載客": [
@@ -22,7 +23,7 @@
     "尺寸": [
       [
         "主旋翼直徑",
-        "10.1 m"
+        "10.06 m"
       ]
     ],
     "性能": [
@@ -37,5 +38,249 @@
         "1 × Rolls-Royce RR300"
       ]
     ]
-  }
+  },
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "外觀",
+        "en": "Exterior",
+        "ja": "外観"
+      },
+      "en": "Exterior",
+      "summary": {
+        "zh": "五座渦輪軸直升機，保留 Robinson 簡潔機體與低營運成本取向。",
+        "en": "A five-seat turboshaft helicopter retaining Robinson's simple, cost-conscious design philosophy.",
+        "ja": "Robinsonの簡潔で低運航費志向の設計を受け継ぐ5座ターボシャフト機です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/r66/overview.jpg?v=445e34afdeef",
+          "caption": {
+            "zh": "Robinson R66 NxG · 外觀（實拍裁切）",
+            "en": "Robinson R66 NxG · Exterior (crop)",
+            "ja": "Robinson R66 NxG · 外観（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Robinson_R66_G-CIZG.jpg",
+          "author": "Alan Wilson",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "Robinson R66 NxG 以尾樑銜接客艙與尾槳。從側面可觀察艙門和尾樑根部的高度差。",
+        "en": "The tail boom of the Robinson R66 NxG connects the cabin to the tail rotor. Compare its height with the door sill.",
+        "ja": "Robinson R66 NxG のテールブームは客室とテールローターを結びます。乗降口との高さの差に注目してください。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/r66/fuselage.jpg?v=40145834381c",
+          "caption": {
+            "zh": "Robinson R66 NxG · 機身（實拍裁切）",
+            "en": "Robinson R66 NxG · Fuselage (crop)",
+            "ja": "Robinson R66 NxG · 胴体（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Robinson_R66_G-CIZG.jpg",
+          "author": "Alan Wilson",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "操縦席"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "駕駛由總距桿控制主旋翼總距，週期變距桿改變旋翼盤傾斜方向，腳蹬則控制偏航。",
+        "en": "The collective changes blade pitch together. The cyclic tilts the rotor disc and the pedals control yaw.",
+        "ja": "コレクティブで全ブレードのピッチを変え、サイクリックでローター面を傾け、ペダルで機首の向きを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windshield",
+        "ja": "風防"
+      },
+      "en": "Windshield",
+      "summary": {
+        "zh": "前風擋包覆機鼻，側窗隨前艙門開啟，方便觀察駕駛席的側向視野。",
+        "en": "The windshield curves around the nose. Open the cockpit doors to see how the side glazing moves with them.",
+        "ja": "風防は機首に沿って回り込みます。操縦席のドアを開けると側窓も一緒に動きます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/r66/windshield.jpg?v=8b88c31d5bf8",
+          "caption": {
+            "zh": "Robinson R66 NxG · 駕駛艙風擋（實拍裁切）",
+            "en": "Robinson R66 NxG · Windshield (crop)",
+            "ja": "Robinson R66 NxG · 風防（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Robinson_R66_G-CIZG.jpg",
+          "author": "Alan Wilson",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "動力系統",
+        "en": "Powerplant",
+        "ja": "動力装置"
+      },
+      "en": "Powerplant",
+      "summary": {
+        "zh": "1 × Rolls-Royce RR300 · 發動機經傳動系統驅動主旋翼與尾槳。",
+        "en": "1 × Rolls-Royce RR300 · The transmission drives both main and tail rotors.",
+        "ja": "1 × Rolls-Royce RR300 · トランスミッションを介して主・尾部ローターを駆動します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wing": {
+      "name": {
+        "zh": "主旋翼",
+        "en": "Main rotor",
+        "ja": "メインローター"
+      },
+      "en": "Main rotor",
+      "summary": {
+        "zh": "2 片主旋翼槳葉，直徑 10.06 m。調整總距時，各槳葉繞自身長軸同步變距。",
+        "en": "The 2-blade rotor spans 10.06 m. Changing collective rotates all blades about their spanwise axes together.",
+        "ja": "直径 10.06 m、2 枚ブレード。コレクティブを動かすと全ブレードの取付角が同時に変わります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/r66/wing.jpg?v=3ca6105f658c",
+          "caption": {
+            "zh": "Robinson R66 NxG · 主旋翼（實拍裁切）",
+            "en": "Robinson R66 NxG · Main rotor (crop)",
+            "ja": "Robinson R66 NxG · メインローター（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Robinson_R66_G-CIZG.jpg",
+          "author": "Alan Wilson",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "尾槳與垂尾",
+        "en": "Tail rotor and fin",
+        "ja": "テールローターと垂直尾翼"
+      },
+      "en": "Tail rotor and fin",
+      "summary": {
+        "zh": "外露尾槳藉由變距改變側向推力，用以平衡主旋翼反扭矩並控制偏航。",
+        "en": "Varying exposed tail rotor pitch changes side thrust to balance torque and control yaw.",
+        "ja": "露出型テールローターのピッチを変えて反トルクを打ち消し、ヨーを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/r66/vstab.jpg?v=784bae461f08",
+          "caption": {
+            "zh": "Robinson R66 NxG · 尾槳與垂尾（實拍裁切）",
+            "en": "Robinson R66 NxG · Tail rotor and fin (crop)",
+            "ja": "Robinson R66 NxG · テールローターと垂直尾翼（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Robinson_R66_G-CIZG.jpg",
+          "author": "Alan Wilson",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal tail",
+        "ja": "水平尾翼"
+      },
+      "en": "Horizontal tail",
+      "summary": {
+        "zh": "尾樑上的水平安定面可在前飛時提供俯仰穩定性。",
+        "en": "The horizontal stabilizer contributes to pitch stability in forward flight.",
+        "ja": "水平安定板は前進飛行中のピッチ安定性に寄与します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "兩側固定滑橇由橫管連接，落地時以滑橇支撐機體。",
+        "en": "Fixed skids joined by cross tubes carry the aircraft on the ground.",
+        "ja": "横パイプで結ばれた固定スキッドで機体を支えます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/r66/gear.jpg?v=9a51d6db9299",
+          "caption": {
+            "zh": "Robinson R66 NxG · 起落架（實拍裁切）",
+            "en": "Robinson R66 NxG · Landing gear (crop)",
+            "ja": "Robinson R66 NxG · 降着装置（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Robinson_R66_G-CIZG.jpg",
+          "author": "Alan Wilson",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
+    }
+  },
+  "partOrder": [
+    "overview",
+    "fuselage",
+    "cockpit",
+    "windshield",
+    "engine",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }

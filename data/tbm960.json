@@ -6,7 +6,8 @@
     "ja": "デジタル式エンジン・プロペラ制御とAutolandを備えるTBM旗艦です。"
   },
   "sources": [
-    "https://www.daher.com/en/aircraft-manufacturer-turboprop-business-aircraft/"
+    "https://www.daher.com/en/aircraft-manufacturer-turboprop-business-aircraft/",
+    "https://www.tbm.aero/documents/file/123#page=12"
   ],
   "specifications": {
     "機組員與載客": [
@@ -22,7 +23,15 @@
     "尺寸": [
       [
         "翼展",
-        "12.8 m"
+        "12.833 m"
+      ],
+      [
+        "機長",
+        "10.736 m"
+      ],
+      [
+        "機高",
+        "4.355 m"
       ]
     ],
     "性能": [
@@ -37,5 +46,215 @@
         "1 × Pratt & Whitney Canada PT6E-66XT"
       ]
     ]
-  }
+  },
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "外觀",
+        "en": "Exterior",
+        "ja": "外観"
+      },
+      "en": "Exterior",
+      "summary": {
+        "zh": "具數位引擎與螺旋槳控制、Autoland 的 TBM 旗艦。",
+        "en": "The TBM flagship with digital engine/propeller control and Autoland.",
+        "ja": "デジタル式エンジン・プロペラ制御とAutolandを備えるTBM旗艦です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "Daher TBM 960 機長 10.736 m。沿窗列往後看，可以找到客艙段轉入尾錐的位置。",
+        "en": "The Daher TBM 960 measures 10.736 m. Follow the windows aft to see where the cabin tapers into the tail cone.",
+        "ja": "Daher TBM 960 の全長は 10.736 m。窓の列から後方に向かうと、尾部にかけて胴体が細くなる様子が分かります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "操縦席"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "機鼻上方的駕駛艙提供前方與側方視野，從機外可辨認風擋和兩側窗柱的位置。",
+        "en": "The flight deck sits above the nose. Look for the front glazing and the posts separating the side windows.",
+        "ja": "機首の上に操縦席があり、外から前面ガラスと側窓の間の柱が確認できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windshield",
+        "ja": "風防"
+      },
+      "en": "Windshield",
+      "summary": {
+        "zh": "比較前風擋下緣與機鼻的接合線，以及左右外側窗框轉折，可辨認不同機型的機頭輪廓。",
+        "en": "Compare the lower edge of the windscreen and the angles of the outer posts to distinguish nose shapes.",
+        "ja": "風防下端と機首のつながり、外側の窓枠の角度が機種を見分ける手掛かりです。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "engine": {
+      "name": {
+        "zh": "動力系統",
+        "en": "Powerplant",
+        "ja": "動力装置"
+      },
+      "en": "Powerplant",
+      "summary": {
+        "zh": "1 × Pratt & Whitney Canada PT6E-66XT · 機鼻帶動 5 葉螺旋槳。",
+        "en": "1 × Pratt & Whitney Canada PT6E-66XT · The nose engine drives a 5-blade propeller.",
+        "ja": "1 × Pratt & Whitney Canada PT6E-66XT · 機首で 5 枚羽根のプロペラを駆動します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "翼展 12.833 m。內側襟翼放下可增加升力，外側副翼以差動控制滾轉。",
+        "en": "Span 12.833 m. Inboard flaps increase lift and outboard ailerons move differentially to control roll.",
+        "ja": "翼幅 12.833 m。内側フラップで揚力を増し、外側の補助翼でロールを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "從正面觀察翼端的上反角與末端曲線。翼尖形狀會影響渦流和誘導阻力。",
+        "en": "Look head-on at the dihedral and tip profile. Tip geometry affects vortices and induced drag.",
+        "ja": "正面から上反角と翼端の曲線を比較できます。翼端形状は渦と誘導抵抗に影響します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical tail",
+        "ja": "垂直尾翼"
+      },
+      "en": "Vertical tail",
+      "summary": {
+        "zh": "固定的垂直安定面提供方向穩定性，後緣方向舵控制偏航。",
+        "en": "The fin provides directional stability. The hinged rudder controls yaw.",
+        "ja": "垂直安定板で方向安定性を保ち、後縁の方向舵でヨーを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/tbm960/vstab.jpg?v=cd7f692476f4",
+          "caption": {
+            "zh": "Daher TBM 960 · 垂直尾翼（實拍裁切）",
+            "en": "Daher TBM 960 · Vertical tail (crop)",
+            "ja": "Daher TBM 960 · 垂直尾翼（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:AERO_2025,_Friedrichshafen_(P1046833).jpg",
+          "author": "Matti Blume",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en"
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal tail",
+        "ja": "水平尾翼"
+      },
+      "en": "Horizontal tail",
+      "summary": {
+        "zh": "水平安定面負責縱向穩定，升降舵變動時可從側面觀察後緣偏角。",
+        "en": "The stabilizer provides pitch stability. Observe elevator deflection from the side.",
+        "ja": "水平安定板は縦の安定を保ちます。側面から昇降舵の動きを確認できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/tbm960/hstab.jpg?v=52a5b824ee7b",
+          "caption": {
+            "zh": "Daher TBM 960 · 水平尾翼（實拍裁切）",
+            "en": "Daher TBM 960 · Horizontal tail (crop)",
+            "ja": "Daher TBM 960 · 水平尾翼（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:AERO_2025,_Friedrichshafen_(P1046833).jpg",
+          "author": "Matti Blume",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en"
+        }
+      ]
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "飛行時將機輪收進輪艙，減少外露部件造成的阻力。可用滑桿檢視收放順序。",
+        "en": "The wheels retract to reduce drag. Use the slider to inspect the extension sequence.",
+        "ja": "飛行中は車輪を収納して抵抗を減らします。スライダーで展開順序を確認できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    }
+  },
+  "partOrder": [
+    "overview",
+    "fuselage",
+    "cockpit",
+    "windshield",
+    "engine",
+    "wing",
+    "wingtip",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }

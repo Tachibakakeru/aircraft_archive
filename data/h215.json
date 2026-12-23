@@ -6,7 +6,8 @@
     "ja": "大型客室と外部吊下げ能力を持つSuper Puma系列の重多用途型です。"
   },
   "sources": [
-    "https://www.airbus.com/en/products-services/helicopters/civil-helicopters/h215"
+    "https://www.airbus.com/en/products-services/helicopters/civil-helicopters/h215",
+    "https://mediaassets.airbus.com/pm_38_379_379537-bi15bmaais.pdf?fileName=brochure-h215.pdf#page=7"
   ],
   "specifications": {
     "機組員與載客": [
@@ -37,5 +38,262 @@
         "2 × Safran Makila 1A1"
       ]
     ]
-  }
+  },
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "外觀",
+        "en": "Exterior",
+        "ja": "外観"
+      },
+      "en": "Exterior",
+      "summary": {
+        "zh": "Super Puma 家族的重型多用途型，保留寬大客艙與外吊能力。",
+        "en": "A heavy multi-role Super Puma retaining a large cabin and external-lift capability.",
+        "ja": "大型客室と外部吊下げ能力を持つSuper Puma系列の重多用途型です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/h215/overview.jpg?v=4510a2acf364",
+          "caption": {
+            "zh": "參考機 AS332 L1 · 外觀（實拍裁切，構型可能不同）",
+            "en": "AS332 L1 reference · Exterior (crop, configuration may differ)",
+            "ja": "参考機 AS332 L1 · 外観（実写切り抜き、仕様差あり）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:OsakaPrefPolice_AS332L1_JA9679_RJOY_20091023-001.jpg",
+          "author": "J o",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "Airbus H215 以尾樑銜接客艙與尾槳。從側面可觀察艙門和尾樑根部的高度差。",
+        "en": "The tail boom of the Airbus H215 connects the cabin to the tail rotor. Compare its height with the door sill.",
+        "ja": "Airbus H215 のテールブームは客室とテールローターを結びます。乗降口との高さの差に注目してください。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/h215/fuselage.jpg?v=8c2798191f1b",
+          "caption": {
+            "zh": "參考機 AS332 L1 · 機身（實拍裁切，構型可能不同）",
+            "en": "AS332 L1 reference · Fuselage (crop, configuration may differ)",
+            "ja": "参考機 AS332 L1 · 胴体（実写切り抜き、仕様差あり）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:OsakaPrefPolice_AS332L1_JA9679_RJOY_20091023-001.jpg",
+          "author": "J o",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "操縦席"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "駕駛由總距桿控制主旋翼總距，週期變距桿改變旋翼盤傾斜方向，腳蹬則控制偏航。",
+        "en": "The collective changes blade pitch together. The cyclic tilts the rotor disc and the pedals control yaw.",
+        "ja": "コレクティブで全ブレードのピッチを変え、サイクリックでローター面を傾け、ペダルで機首の向きを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windshield",
+        "ja": "風防"
+      },
+      "en": "Windshield",
+      "summary": {
+        "zh": "前風擋包覆機鼻，側窗隨前艙門開啟，方便觀察駕駛席的側向視野。",
+        "en": "The windshield curves around the nose. Open the cockpit doors to see how the side glazing moves with them.",
+        "ja": "風防は機首に沿って回り込みます。操縦席のドアを開けると側窓も一緒に動きます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/h215/windshield.jpg?v=d18ae6135a41",
+          "caption": {
+            "zh": "參考機 AS332 L1 · 駕駛艙風擋（實拍裁切，構型可能不同）",
+            "en": "AS332 L1 reference · Windshield (crop, configuration may differ)",
+            "ja": "参考機 AS332 L1 · 風防（実写切り抜き、仕様差あり）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:OsakaPrefPolice_AS332L1_JA9679_RJOY_20091023-001.jpg",
+          "author": "J o",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "動力系統",
+        "en": "Powerplant",
+        "ja": "動力装置"
+      },
+      "en": "Powerplant",
+      "summary": {
+        "zh": "2 × Safran Makila 1A1 · 發動機經傳動系統驅動主旋翼與尾槳。",
+        "en": "2 × Safran Makila 1A1 · The transmission drives both main and tail rotors.",
+        "ja": "2 × Safran Makila 1A1 · トランスミッションを介して主・尾部ローターを駆動します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/h215/engine.jpg?v=8137d484430d",
+          "caption": {
+            "zh": "參考機 AS332 L1 · 動力系統（實拍裁切，構型可能不同）",
+            "en": "AS332 L1 reference · Powerplant (crop, configuration may differ)",
+            "ja": "参考機 AS332 L1 · 動力装置（実写切り抜き、仕様差あり）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:OsakaPrefPolice_AS332L1_JA9679_RJOY_20091023-001.jpg",
+          "author": "J o",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主旋翼",
+        "en": "Main rotor",
+        "ja": "メインローター"
+      },
+      "en": "Main rotor",
+      "summary": {
+        "zh": "4 片主旋翼槳葉，直徑 16.2 m。調整總距時，各槳葉繞自身長軸同步變距。",
+        "en": "The 4-blade rotor spans 16.2 m. Changing collective rotates all blades about their spanwise axes together.",
+        "ja": "直径 16.2 m、4 枚ブレード。コレクティブを動かすと全ブレードの取付角が同時に変わります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/h215/wing.jpg?v=19039749e69b",
+          "caption": {
+            "zh": "參考機 AS332 L1 · 主旋翼（實拍裁切，構型可能不同）",
+            "en": "AS332 L1 reference · Main rotor (crop, configuration may differ)",
+            "ja": "参考機 AS332 L1 · メインローター（実写切り抜き、仕様差あり）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:OsakaPrefPolice_AS332L1_JA9679_RJOY_20091023-001.jpg",
+          "author": "J o",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "尾槳與垂尾",
+        "en": "Tail rotor and fin",
+        "ja": "テールローターと垂直尾翼"
+      },
+      "en": "Tail rotor and fin",
+      "summary": {
+        "zh": "外露尾槳藉由變距改變側向推力，用以平衡主旋翼反扭矩並控制偏航。",
+        "en": "Varying exposed tail rotor pitch changes side thrust to balance torque and control yaw.",
+        "ja": "露出型テールローターのピッチを変えて反トルクを打ち消し、ヨーを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/h215/vstab.jpg?v=d3625f651067",
+          "caption": {
+            "zh": "參考機 AS332 L1 · 尾槳與垂尾（實拍裁切，構型可能不同）",
+            "en": "AS332 L1 reference · Tail rotor and fin (crop, configuration may differ)",
+            "ja": "参考機 AS332 L1 · テールローターと垂直尾翼（実写切り抜き、仕様差あり）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:OsakaPrefPolice_AS332L1_JA9679_RJOY_20091023-001.jpg",
+          "author": "J o",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal tail",
+        "ja": "水平尾翼"
+      },
+      "en": "Horizontal tail",
+      "summary": {
+        "zh": "尾樑上的水平安定面可在前飛時提供俯仰穩定性。",
+        "en": "The horizontal stabilizer contributes to pitch stability in forward flight.",
+        "ja": "水平安定板は前進飛行中のピッチ安定性に寄与します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "飛行時將機輪收進輪艙，減少外露部件造成的阻力。可用滑桿檢視收放順序。",
+        "en": "The wheels retract to reduce drag. Use the slider to inspect the extension sequence.",
+        "ja": "飛行中は車輪を収納して抵抗を減らします。スライダーで展開順序を確認できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/h215/gear.jpg?v=1476155ed5d3",
+          "caption": {
+            "zh": "參考機 AS332 L1 · 起落架（實拍裁切，構型可能不同）",
+            "en": "AS332 L1 reference · Landing gear (crop, configuration may differ)",
+            "ja": "参考機 AS332 L1 · 降着装置（実写切り抜き、仕様差あり）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:OsakaPrefPolice_AS332L1_JA9679_RJOY_20091023-001.jpg",
+          "author": "J o",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ]
+    }
+  },
+  "partOrder": [
+    "overview",
+    "fuselage",
+    "cockpit",
+    "windshield",
+    "engine",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }

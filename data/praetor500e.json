@@ -6,7 +6,8 @@
     "ja": "フライ・バイ・ワイヤと能動乱気流低減を備える中型ビジネスジェットです。"
   },
   "sources": [
-    "https://embraer.com/executive-jets/praetor-500e/en/"
+    "https://embraer.com/executive-jets/praetor-500e/en/",
+    "https://www.embraer.com/media/a1ubdore/brochure-praetor-500e-electronic.pdf#page=28"
   ],
   "specifications": {
     "機組員與載客": [
@@ -22,7 +23,15 @@
     "尺寸": [
       [
         "翼展",
-        "20.7 m"
+        "21.5 m"
+      ],
+      [
+        "機長",
+        "19.69 m"
+      ],
+      [
+        "機高",
+        "6.43 m"
       ]
     ],
     "性能": [
@@ -37,5 +46,254 @@
         "2 × Honeywell HTF7500E"
       ]
     ]
-  }
+  },
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "外觀",
+        "en": "Exterior",
+        "ja": "外観"
+      },
+      "en": "Exterior",
+      "summary": {
+        "zh": "具線傳飛控與主動亂流抑制的中型公務機。",
+        "en": "A midsize business jet with fly-by-wire controls and active turbulence reduction.",
+        "ja": "フライ・バイ・ワイヤと能動乱気流低減を備える中型ビジネスジェットです。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/praetor500e/overview.jpg?v=d992af7b07d0",
+          "caption": {
+            "zh": "參考機 Praetor 500 · 外觀（實拍裁切，構型可能不同）",
+            "en": "Praetor 500 reference · Exterior (crop, configuration may differ)",
+            "ja": "参考機 Praetor 500 · 外観（実写切り抜き、仕様差あり）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:AS-KPSP-57-66_52454715491_4d9f8fc82f_o_CCD_CloseCrop.jpg",
+          "author": "Highway-99",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "Embraer Praetor 500E 機長 19.69 m。沿窗列往後看，可以找到客艙段轉入尾錐的位置。",
+        "en": "The Embraer Praetor 500E measures 19.69 m. Follow the windows aft to see where the cabin tapers into the tail cone.",
+        "ja": "Embraer Praetor 500E の全長は 19.69 m。窓の列から後方に向かうと、尾部にかけて胴体が細くなる様子が分かります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/praetor500e/fuselage.jpg?v=937401e9405e",
+          "caption": {
+            "zh": "參考機 Praetor 500 · 機身（實拍裁切，構型可能不同）",
+            "en": "Praetor 500 reference · Fuselage (crop, configuration may differ)",
+            "ja": "参考機 Praetor 500 · 胴体（実写切り抜き、仕様差あり）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:AS-KPSP-57-66_52454715491_4d9f8fc82f_o_CCD_CloseCrop.jpg",
+          "author": "Highway-99",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "操縦席"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "機鼻上方的駕駛艙提供前方與側方視野，從機外可辨認風擋和兩側窗柱的位置。",
+        "en": "The flight deck sits above the nose. Look for the front glazing and the posts separating the side windows.",
+        "ja": "機首の上に操縦席があり、外から前面ガラスと側窓の間の柱が確認できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windshield",
+        "ja": "風防"
+      },
+      "en": "Windshield",
+      "summary": {
+        "zh": "比較前風擋下緣與機鼻的接合線，以及左右外側窗框轉折，可辨認不同機型的機頭輪廓。",
+        "en": "Compare the lower edge of the windscreen and the angles of the outer posts to distinguish nose shapes.",
+        "ja": "風防下端と機首のつながり、外側の窓枠の角度が機種を見分ける手掛かりです。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/praetor500e/windshield.jpg?v=e49a8f1da245",
+          "caption": {
+            "zh": "參考機 Praetor 500 · 駕駛艙風擋（實拍裁切，構型可能不同）",
+            "en": "Praetor 500 reference · Windshield (crop, configuration may differ)",
+            "ja": "参考機 Praetor 500 · 風防（実写切り抜き、仕様差あり）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:AS-KPSP-57-66_52454715491_4d9f8fc82f_o_CCD_CloseCrop.jpg",
+          "author": "Highway-99",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "動力系統",
+        "en": "Powerplant",
+        "ja": "動力装置"
+      },
+      "en": "Powerplant",
+      "summary": {
+        "zh": "2 × Honeywell HTF7500E · 發動機裝在後機身兩側，可打開外側風扇整流罩。",
+        "en": "2 × Honeywell HTF7500E · The engines mount on the aft fuselage. The outer fan cowls open for access.",
+        "ja": "2 × Honeywell HTF7500E · 後部胴体の左右に取り付けられ、外側のファンカウルが開きます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "翼展 21.5 m。內側襟翼放下可增加升力，外側副翼以差動控制滾轉。",
+        "en": "Span 21.5 m. Inboard flaps increase lift and outboard ailerons move differentially to control roll.",
+        "ja": "翼幅 21.5 m。内側フラップで揚力を増し、外側の補助翼でロールを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/praetor500e/wing.jpg?v=27533bcca319",
+          "caption": {
+            "zh": "參考機 Praetor 500 · 主翼（實拍裁切，構型可能不同）",
+            "en": "Praetor 500 reference · Wing (crop, configuration may differ)",
+            "ja": "参考機 Praetor 500 · 主翼（実写切り抜き、仕様差あり）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:AS-KPSP-57-66_52454715491_4d9f8fc82f_o_CCD_CloseCrop.jpg",
+          "author": "Highway-99",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "從正面觀察翼端的上反角與末端曲線。翼尖形狀會影響渦流和誘導阻力。",
+        "en": "Look head-on at the dihedral and tip profile. Tip geometry affects vortices and induced drag.",
+        "ja": "正面から上反角と翼端の曲線を比較できます。翼端形状は渦と誘導抵抗に影響します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical tail",
+        "ja": "垂直尾翼"
+      },
+      "en": "Vertical tail",
+      "summary": {
+        "zh": "固定的垂直安定面提供方向穩定性，後緣方向舵控制偏航。",
+        "en": "The fin provides directional stability. The hinged rudder controls yaw.",
+        "ja": "垂直安定板で方向安定性を保ち、後縁の方向舵でヨーを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal tail",
+        "ja": "水平尾翼"
+      },
+      "en": "Horizontal tail",
+      "summary": {
+        "zh": "水平安定面負責縱向穩定，升降舵變動時可從側面觀察後緣偏角。",
+        "en": "The stabilizer provides pitch stability. Observe elevator deflection from the side.",
+        "ja": "水平安定板は縦の安定を保ちます。側面から昇降舵の動きを確認できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "飛行時將機輪收進輪艙，減少外露部件造成的阻力。可用滑桿檢視收放順序。",
+        "en": "The wheels retract to reduce drag. Use the slider to inspect the extension sequence.",
+        "ja": "飛行中は車輪を収納して抵抗を減らします。スライダーで展開順序を確認できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/praetor500e/gear.jpg?v=e1466a93ff8c",
+          "caption": {
+            "zh": "參考機 Praetor 500 · 起落架（實拍裁切，構型可能不同）",
+            "en": "Praetor 500 reference · Landing gear (crop, configuration may differ)",
+            "ja": "参考機 Praetor 500 · 降着装置（実写切り抜き、仕様差あり）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:AS-KPSP-57-66_52454715491_4d9f8fc82f_o_CCD_CloseCrop.jpg",
+          "author": "Highway-99",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    }
+  },
+  "partOrder": [
+    "overview",
+    "fuselage",
+    "cockpit",
+    "windshield",
+    "engine",
+    "wing",
+    "wingtip",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }

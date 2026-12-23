@@ -6,7 +6,8 @@
     "ja": "広い客室、IFRアビオニクス、高出力を備える軽単発ヘリコプターです。"
   },
   "sources": [
-    "https://helicopters.leonardo.com/en/products/aw119kx"
+    "https://helicopters.leonardo.com/en/products/aw119kx",
+    "https://helicopters.leonardo.com/documents/16114711/0/Commercial%2BProduct%2BRange.pdf?t=1677662230829#page=3"
   ],
   "specifications": {
     "機組員與載客": [
@@ -22,7 +23,7 @@
     "尺寸": [
       [
         "主旋翼直徑",
-        "10.8 m"
+        "10.83 m"
       ]
     ],
     "性能": [
@@ -37,5 +38,262 @@
         "1 × Pratt & Whitney Canada PT6B-37A"
       ]
     ]
-  }
+  },
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "外觀",
+        "en": "Exterior",
+        "ja": "外観"
+      },
+      "en": "Exterior",
+      "summary": {
+        "zh": "具寬客艙、IFR 航電與高功率的輕型單發直升機。",
+        "en": "A light single combining a spacious cabin, IFR avionics, and strong power.",
+        "ja": "広い客室、IFRアビオニクス、高出力を備える軽単発ヘリコプターです。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/aw119/overview.jpg?v=1ca70fd7f777",
+          "caption": {
+            "zh": "Leonardo AW119Kx · 外觀（實拍裁切）",
+            "en": "Leonardo AW119Kx · Exterior (crop)",
+            "ja": "Leonardo AW119Kx · 外観（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:NYPD_helicopter_N319PD_%28cropped%29.jpg",
+          "author": "Refueled Dot Net cropped by FOX 52",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "Leonardo AW119Kx 以尾樑銜接客艙與尾槳。從側面可觀察艙門和尾樑根部的高度差。",
+        "en": "The tail boom of the Leonardo AW119Kx connects the cabin to the tail rotor. Compare its height with the door sill.",
+        "ja": "Leonardo AW119Kx のテールブームは客室とテールローターを結びます。乗降口との高さの差に注目してください。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/aw119/fuselage.jpg?v=9b3b1c90fbd7",
+          "caption": {
+            "zh": "Leonardo AW119Kx · 機身（實拍裁切）",
+            "en": "Leonardo AW119Kx · Fuselage (crop)",
+            "ja": "Leonardo AW119Kx · 胴体（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:NYPD_helicopter_N319PD_%28cropped%29.jpg",
+          "author": "Refueled Dot Net cropped by FOX 52",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "操縦席"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "駕駛由總距桿控制主旋翼總距，週期變距桿改變旋翼盤傾斜方向，腳蹬則控制偏航。",
+        "en": "The collective changes blade pitch together. The cyclic tilts the rotor disc and the pedals control yaw.",
+        "ja": "コレクティブで全ブレードのピッチを変え、サイクリックでローター面を傾け、ペダルで機首の向きを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windshield",
+        "ja": "風防"
+      },
+      "en": "Windshield",
+      "summary": {
+        "zh": "前風擋包覆機鼻，側窗隨前艙門開啟，方便觀察駕駛席的側向視野。",
+        "en": "The windshield curves around the nose. Open the cockpit doors to see how the side glazing moves with them.",
+        "ja": "風防は機首に沿って回り込みます。操縦席のドアを開けると側窓も一緒に動きます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/aw119/windshield.jpg?v=8f3862930f35",
+          "caption": {
+            "zh": "Leonardo AW119Kx · 駕駛艙風擋（實拍裁切）",
+            "en": "Leonardo AW119Kx · Windshield (crop)",
+            "ja": "Leonardo AW119Kx · 風防（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:NYPD_helicopter_N319PD_%28cropped%29.jpg",
+          "author": "Refueled Dot Net cropped by FOX 52",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "動力系統",
+        "en": "Powerplant",
+        "ja": "動力装置"
+      },
+      "en": "Powerplant",
+      "summary": {
+        "zh": "1 × Pratt & Whitney Canada PT6B-37A · 發動機經傳動系統驅動主旋翼與尾槳。",
+        "en": "1 × Pratt & Whitney Canada PT6B-37A · The transmission drives both main and tail rotors.",
+        "ja": "1 × Pratt & Whitney Canada PT6B-37A · トランスミッションを介して主・尾部ローターを駆動します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/aw119/engine.jpg?v=18a072241be1",
+          "caption": {
+            "zh": "Leonardo AW119Kx · 動力系統（實拍裁切）",
+            "en": "Leonardo AW119Kx · Powerplant (crop)",
+            "ja": "Leonardo AW119Kx · 動力装置（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:NYPD_helicopter_N319PD_%28cropped%29.jpg",
+          "author": "Refueled Dot Net cropped by FOX 52",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主旋翼",
+        "en": "Main rotor",
+        "ja": "メインローター"
+      },
+      "en": "Main rotor",
+      "summary": {
+        "zh": "4 片主旋翼槳葉，直徑 10.83 m。調整總距時，各槳葉繞自身長軸同步變距。",
+        "en": "The 4-blade rotor spans 10.83 m. Changing collective rotates all blades about their spanwise axes together.",
+        "ja": "直径 10.83 m、4 枚ブレード。コレクティブを動かすと全ブレードの取付角が同時に変わります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/aw119/wing.jpg?v=74b13194a195",
+          "caption": {
+            "zh": "Leonardo AW119Kx · 主旋翼（實拍裁切）",
+            "en": "Leonardo AW119Kx · Main rotor (crop)",
+            "ja": "Leonardo AW119Kx · メインローター（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:NYPD_helicopter_N319PD_%28cropped%29.jpg",
+          "author": "Refueled Dot Net cropped by FOX 52",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "尾槳與垂尾",
+        "en": "Tail rotor and fin",
+        "ja": "テールローターと垂直尾翼"
+      },
+      "en": "Tail rotor and fin",
+      "summary": {
+        "zh": "外露尾槳藉由變距改變側向推力，用以平衡主旋翼反扭矩並控制偏航。",
+        "en": "Varying exposed tail rotor pitch changes side thrust to balance torque and control yaw.",
+        "ja": "露出型テールローターのピッチを変えて反トルクを打ち消し、ヨーを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/aw119/vstab.jpg?v=2cbcd7b7c75f",
+          "caption": {
+            "zh": "Leonardo AW119Kx · 尾槳與垂尾（實拍裁切）",
+            "en": "Leonardo AW119Kx · Tail rotor and fin (crop)",
+            "ja": "Leonardo AW119Kx · テールローターと垂直尾翼（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:NYPD_helicopter_N319PD_%28cropped%29.jpg",
+          "author": "Refueled Dot Net cropped by FOX 52",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal tail",
+        "ja": "水平尾翼"
+      },
+      "en": "Horizontal tail",
+      "summary": {
+        "zh": "尾樑上的水平安定面可在前飛時提供俯仰穩定性。",
+        "en": "The horizontal stabilizer contributes to pitch stability in forward flight.",
+        "ja": "水平安定板は前進飛行中のピッチ安定性に寄与します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "兩側固定滑橇由橫管連接，落地時以滑橇支撐機體。",
+        "en": "Fixed skids joined by cross tubes carry the aircraft on the ground.",
+        "ja": "横パイプで結ばれた固定スキッドで機体を支えます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/aw119/gear.jpg?v=f6f3b95271bf",
+          "caption": {
+            "zh": "Leonardo AW119Kx · 起落架（實拍裁切）",
+            "en": "Leonardo AW119Kx · Landing gear (crop)",
+            "ja": "Leonardo AW119Kx · 降着装置（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:NYPD_helicopter_N319PD_%28cropped%29.jpg",
+          "author": "Refueled Dot Net cropped by FOX 52",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    }
+  },
+  "partOrder": [
+    "overview",
+    "fuselage",
+    "cockpit",
+    "windshield",
+    "engine",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }

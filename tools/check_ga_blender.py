@@ -56,6 +56,10 @@ check(find('Locker cover'),find('Spring leg','Leg fillet','Wheel pant','Keel','L
 check(find('Spat end'),find('Tyre','Nose fork','Spring leg'))
 check(find('Door skin','Airstair'),find('Side skin','Leg fillet','Locker cover','A pillar','Cantrail','Ventral pod','Floor spar'))
 check(find('Blade tip','Twisted blade','Blade marking'),find('Cowl','Cooling inlet','Induction opening','Intake bezel','Lower air scoop','Oil inspection'))
+if path.stem=='explorer':
+    assert len(find('Brake cover'))==2 and len(find('Wheel pant crown'))==3
+    check(find('Brake cover','Lift plate','Airbrake link'),find('Brake well','Inner panel','Outer panel','Rear box','Front spar','Flaperon','Side window','Door skin'))
+    check(find('Side window','Door grip'),find('Wing root','Front spar','Flaperon','Rear box'))
 fixed={o for p in pairs for o in p if 'joint' not in o}
 bb={o:bounds(o) for o in fixed}
 geo={o:tree(o) for o in fixed}

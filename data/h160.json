@@ -6,7 +6,8 @@
     "ja": "Blue Edgeブレード、傾斜フェネストロン、Helionixを備える中型双発機です。"
   },
   "sources": [
-    "https://www.airbus.com/en/products-services/helicopters/civil-helicopters/h160"
+    "https://www.airbus.com/en/products-services/helicopters/civil-helicopters/h160",
+    "https://www.airbus.com/sites/default/files/2025-01/h160_ground_rescue_booklet_original-issue-february-2021.pdf#page=3"
   ],
   "specifications": {
     "機組員與載客": [
@@ -37,5 +38,262 @@
         "2 × Safran Arrano 1A"
       ]
     ]
-  }
+  },
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "外觀",
+        "en": "Exterior",
+        "ja": "外観"
+      },
+      "en": "Exterior",
+      "summary": {
+        "zh": "採 Blue Edge 槳葉、傾斜 Fenestron 與 Helionix 的中型雙發直升機。",
+        "en": "A medium twin with Blue Edge blades, a canted Fenestron, and Helionix avionics.",
+        "ja": "Blue Edgeブレード、傾斜フェネストロン、Helionixを備える中型双発機です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/h160/overview.jpg?v=648d7aaec3b1",
+          "caption": {
+            "zh": "Airbus H160 · 外觀（實拍裁切）",
+            "en": "Airbus H160 · Exterior (crop)",
+            "ja": "Airbus H160 · 外観（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Airbus_Helicopters_H160_%28cropped%29.jpg",
+          "author": "Berg2",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "Airbus H160 以尾樑銜接客艙與尾槳。從側面可觀察艙門和尾樑根部的高度差。",
+        "en": "The tail boom of the Airbus H160 connects the cabin to the tail rotor. Compare its height with the door sill.",
+        "ja": "Airbus H160 のテールブームは客室とテールローターを結びます。乗降口との高さの差に注目してください。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/h160/fuselage.jpg?v=f1b6f3f1007c",
+          "caption": {
+            "zh": "Airbus H160 · 機身（實拍裁切）",
+            "en": "Airbus H160 · Fuselage (crop)",
+            "ja": "Airbus H160 · 胴体（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Airbus_Helicopters_H160_%28cropped%29.jpg",
+          "author": "Berg2",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "操縦席"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "駕駛由總距桿控制主旋翼總距，週期變距桿改變旋翼盤傾斜方向，腳蹬則控制偏航。",
+        "en": "The collective changes blade pitch together. The cyclic tilts the rotor disc and the pedals control yaw.",
+        "ja": "コレクティブで全ブレードのピッチを変え、サイクリックでローター面を傾け、ペダルで機首の向きを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windshield",
+        "ja": "風防"
+      },
+      "en": "Windshield",
+      "summary": {
+        "zh": "前風擋包覆機鼻，側窗隨前艙門開啟，方便觀察駕駛席的側向視野。",
+        "en": "The windshield curves around the nose. Open the cockpit doors to see how the side glazing moves with them.",
+        "ja": "風防は機首に沿って回り込みます。操縦席のドアを開けると側窓も一緒に動きます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/h160/windshield.jpg?v=ab0c05a8ffde",
+          "caption": {
+            "zh": "Airbus H160 · 駕駛艙風擋（實拍裁切）",
+            "en": "Airbus H160 · Windshield (crop)",
+            "ja": "Airbus H160 · 風防（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Airbus_Helicopters_H160_%28cropped%29.jpg",
+          "author": "Berg2",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "動力系統",
+        "en": "Powerplant",
+        "ja": "動力装置"
+      },
+      "en": "Powerplant",
+      "summary": {
+        "zh": "2 × Safran Arrano 1A · 發動機經傳動系統驅動主旋翼與尾槳。",
+        "en": "2 × Safran Arrano 1A · The transmission drives both main and tail rotors.",
+        "ja": "2 × Safran Arrano 1A · トランスミッションを介して主・尾部ローターを駆動します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/h160/engine.jpg?v=abeb2aae794a",
+          "caption": {
+            "zh": "Airbus H160 · 動力系統（實拍裁切）",
+            "en": "Airbus H160 · Powerplant (crop)",
+            "ja": "Airbus H160 · 動力装置（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Airbus_Helicopters_H160_%28cropped%29.jpg",
+          "author": "Berg2",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主旋翼",
+        "en": "Main rotor",
+        "ja": "メインローター"
+      },
+      "en": "Main rotor",
+      "summary": {
+        "zh": "5 片主旋翼槳葉，直徑 13.4 m。調整總距時，各槳葉繞自身長軸同步變距。",
+        "en": "The 5-blade rotor spans 13.4 m. Changing collective rotates all blades about their spanwise axes together.",
+        "ja": "直径 13.4 m、5 枚ブレード。コレクティブを動かすと全ブレードの取付角が同時に変わります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/h160/wing.jpg?v=161fa888f6ac",
+          "caption": {
+            "zh": "Airbus H160 · 主旋翼（實拍裁切）",
+            "en": "Airbus H160 · Main rotor (crop)",
+            "ja": "Airbus H160 · メインローター（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Airbus_Helicopters_H160_%28cropped%29.jpg",
+          "author": "Berg2",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "尾槳與垂尾",
+        "en": "Tail rotor and fin",
+        "ja": "テールローターと垂直尾翼"
+      },
+      "en": "Tail rotor and fin",
+      "summary": {
+        "zh": "涵道包圍尾槳，開口內可看見旋轉的槳葉和固定的支撐結構。",
+        "en": "The shroud surrounds the tail rotor. Look through the duct for the rotating blades and fixed supports.",
+        "ja": "ダクトの中に回転するブレードと固定された支柱が見えます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/h160/vstab.jpg?v=892a4cc7622f",
+          "caption": {
+            "zh": "Airbus H160 · 尾槳與垂尾（實拍裁切）",
+            "en": "Airbus H160 · Tail rotor and fin (crop)",
+            "ja": "Airbus H160 · テールローターと垂直尾翼（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Airbus_Helicopters_H160_%28cropped%29.jpg",
+          "author": "Berg2",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal tail",
+        "ja": "水平尾翼"
+      },
+      "en": "Horizontal tail",
+      "summary": {
+        "zh": "尾樑上的水平安定面可在前飛時提供俯仰穩定性。",
+        "en": "The horizontal stabilizer contributes to pitch stability in forward flight.",
+        "ja": "水平安定板は前進飛行中のピッチ安定性に寄与します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "飛行時將機輪收進輪艙，減少外露部件造成的阻力。可用滑桿檢視收放順序。",
+        "en": "The wheels retract to reduce drag. Use the slider to inspect the extension sequence.",
+        "ja": "飛行中は車輪を収納して抵抗を減らします。スライダーで展開順序を確認できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/h160/gear.jpg?v=7d0b10e82c1c",
+          "caption": {
+            "zh": "Airbus H160 · 起落架（實拍裁切）",
+            "en": "Airbus H160 · Landing gear (crop)",
+            "ja": "Airbus H160 · 降着装置（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Airbus_Helicopters_H160_%28cropped%29.jpg",
+          "author": "Berg2",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ]
+    }
+  },
+  "partOrder": [
+    "overview",
+    "fuselage",
+    "cockpit",
+    "windshield",
+    "engine",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }

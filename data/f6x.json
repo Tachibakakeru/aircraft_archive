@@ -6,7 +6,8 @@
     "ja": "超広幅客室とデジタル飛行制御を備える新世代双発Falconです。"
   },
   "sources": [
-    "https://www.dassaultfalcon.com/aircraft/falcon-6x/"
+    "https://www.dassaultfalcon.com/aircraft/falcon-6x/",
+    "https://www.dassaultfalcon.com/app/uploads/2023/02/Falcon-6X-backgrounder_July-2022.pdf#page=8"
   ],
   "specifications": {
     "機組員與載客": [
@@ -22,7 +23,15 @@
     "尺寸": [
       [
         "翼展",
-        "25.9 m"
+        "25.94 m"
+      ],
+      [
+        "機長",
+        "25.546 m"
+      ],
+      [
+        "機高",
+        "7.856 m"
       ]
     ],
     "性能": [
@@ -37,5 +46,267 @@
         "2 × Pratt & Whitney Canada PW812D"
       ]
     ]
-  }
+  },
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "外觀",
+        "en": "Exterior",
+        "ja": "外観"
+      },
+      "en": "Exterior",
+      "summary": {
+        "zh": "具有超寬客艙與數位飛控的新世代雙發 Falcon。",
+        "en": "A new-generation twin-engine Falcon with an extra-wide cabin and digital flight controls.",
+        "ja": "超広幅客室とデジタル飛行制御を備える新世代双発Falconです。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/f6x/overview.jpg?v=97435bea8687",
+          "caption": {
+            "zh": "Dassault Falcon 6X · 外觀（實拍裁切）",
+            "en": "Dassault Falcon 6X · Exterior (crop)",
+            "ja": "Dassault Falcon 6X · 外観（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:F-WSIX_-_Dassault_Falcon_6X.jpg",
+          "author": "dylan3300",
+          "license": "CC0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "Dassault Falcon 6X 機長 25.546 m。沿窗列往後看，可以找到客艙段轉入尾錐的位置。",
+        "en": "The Dassault Falcon 6X measures 25.546 m. Follow the windows aft to see where the cabin tapers into the tail cone.",
+        "ja": "Dassault Falcon 6X の全長は 25.546 m。窓の列から後方に向かうと、尾部にかけて胴体が細くなる様子が分かります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/f6x/fuselage.jpg?v=592d56031ef3",
+          "caption": {
+            "zh": "Dassault Falcon 6X · 機身（實拍裁切）",
+            "en": "Dassault Falcon 6X · Fuselage (crop)",
+            "ja": "Dassault Falcon 6X · 胴体（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:F-WSIX_-_Dassault_Falcon_6X.jpg",
+          "author": "dylan3300",
+          "license": "CC0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "操縦席"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "機鼻上方的駕駛艙提供前方與側方視野，從機外可辨認風擋和兩側窗柱的位置。",
+        "en": "The flight deck sits above the nose. Look for the front glazing and the posts separating the side windows.",
+        "ja": "機首の上に操縦席があり、外から前面ガラスと側窓の間の柱が確認できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windshield",
+        "ja": "風防"
+      },
+      "en": "Windshield",
+      "summary": {
+        "zh": "比較前風擋下緣與機鼻的接合線，以及左右外側窗框轉折，可辨認不同機型的機頭輪廓。",
+        "en": "Compare the lower edge of the windscreen and the angles of the outer posts to distinguish nose shapes.",
+        "ja": "風防下端と機首のつながり、外側の窓枠の角度が機種を見分ける手掛かりです。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/f6x/windshield.jpg?v=2952299a8cfe",
+          "caption": {
+            "zh": "Dassault Falcon 6X · 駕駛艙風擋（實拍裁切）",
+            "en": "Dassault Falcon 6X · Windshield (crop)",
+            "ja": "Dassault Falcon 6X · 風防（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:F-WSIX_-_Dassault_Falcon_6X.jpg",
+          "author": "dylan3300",
+          "license": "CC0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "動力系統",
+        "en": "Powerplant",
+        "ja": "動力装置"
+      },
+      "en": "Powerplant",
+      "summary": {
+        "zh": "2 × Pratt & Whitney Canada PW812D · 發動機裝在後機身兩側，可打開外側風扇整流罩。",
+        "en": "2 × Pratt & Whitney Canada PW812D · The engines mount on the aft fuselage. The outer fan cowls open for access.",
+        "ja": "2 × Pratt & Whitney Canada PW812D · 後部胴体の左右に取り付けられ、外側のファンカウルが開きます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/f6x/engine.jpg?v=748040393245",
+          "caption": {
+            "zh": "Dassault Falcon 6X · 動力系統（實拍裁切）",
+            "en": "Dassault Falcon 6X · Powerplant (crop)",
+            "ja": "Dassault Falcon 6X · 動力装置（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:F-WSIX_-_Dassault_Falcon_6X.jpg",
+          "author": "dylan3300",
+          "license": "CC0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "翼展 25.94 m。內側襟翼放下可增加升力，外側副翼以差動控制滾轉。",
+        "en": "Span 25.94 m. Inboard flaps increase lift and outboard ailerons move differentially to control roll.",
+        "ja": "翼幅 25.94 m。内側フラップで揚力を増し、外側の補助翼でロールを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "從正面觀察翼端的上反角與末端曲線。翼尖形狀會影響渦流和誘導阻力。",
+        "en": "Look head-on at the dihedral and tip profile. Tip geometry affects vortices and induced drag.",
+        "ja": "正面から上反角と翼端の曲線を比較できます。翼端形状は渦と誘導抵抗に影響します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical tail",
+        "ja": "垂直尾翼"
+      },
+      "en": "Vertical tail",
+      "summary": {
+        "zh": "固定的垂直安定面提供方向穩定性，後緣方向舵控制偏航。",
+        "en": "The fin provides directional stability. The hinged rudder controls yaw.",
+        "ja": "垂直安定板で方向安定性を保ち、後縁の方向舵でヨーを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/f6x/vstab.jpg?v=1786648eaf99",
+          "caption": {
+            "zh": "Dassault Falcon 6X · 垂直尾翼（實拍裁切）",
+            "en": "Dassault Falcon 6X · Vertical tail (crop)",
+            "ja": "Dassault Falcon 6X · 垂直尾翼（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:F-WSIX_-_Dassault_Falcon_6X.jpg",
+          "author": "dylan3300",
+          "license": "CC0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal tail",
+        "ja": "水平尾翼"
+      },
+      "en": "Horizontal tail",
+      "summary": {
+        "zh": "水平安定面負責縱向穩定，升降舵變動時可從側面觀察後緣偏角。",
+        "en": "The stabilizer provides pitch stability. Observe elevator deflection from the side.",
+        "ja": "水平安定板は縦の安定を保ちます。側面から昇降舵の動きを確認できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "飛行時將機輪收進輪艙，減少外露部件造成的阻力。可用滑桿檢視收放順序。",
+        "en": "The wheels retract to reduce drag. Use the slider to inspect the extension sequence.",
+        "ja": "飛行中は車輪を収納して抵抗を減らします。スライダーで展開順序を確認できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/f6x/gear.jpg?v=1ab768aa66d4",
+          "caption": {
+            "zh": "Dassault Falcon 6X · 起落架（實拍裁切）",
+            "en": "Dassault Falcon 6X · Landing gear (crop)",
+            "ja": "Dassault Falcon 6X · 降着装置（実写切り抜き）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:F-WSIX_-_Dassault_Falcon_6X.jpg",
+          "author": "dylan3300",
+          "license": "CC0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      ]
+    }
+  },
+  "partOrder": [
+    "overview",
+    "fuselage",
+    "cockpit",
+    "windshield",
+    "engine",
+    "wing",
+    "wingtip",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }

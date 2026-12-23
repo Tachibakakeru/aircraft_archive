@@ -7,7 +7,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from light_specs import TYPES
 
 models = Path(__file__).resolve().parents[1] / "models"
-for model in TYPES:
+ids=sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else list(TYPES)
+for model in ids:
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=str(models / f"glb/{model}.glb"))
     scene = bpy.context.scene
@@ -19,8 +20,18 @@ for model in TYPES:
         return {r["id"]: scene.objects[r["id"]].matrix_local.to_quaternion().copy() for r in surfaces}
 
     neutral = angles(1)
-    keys = [angles(frame) for frame in [3, 9, 19, 31, 57, 76, 112, 142, 169, 181, 193, 230, 265]]
+    moving={s['id'] for s in surfaces if s.get("travel")}
+    initial={k:scene.objects[k].matrix_local.translation.copy() for k in moving}
+    travelled=set()
+    for frame in (22,54,75,194,211):
+        scene.frame_set(frame)
+        for k in moving:
+            if (initial[k]-scene.objects[k].matrix_local.translation).length>.001:
+                travelled.add(k)
+    assert travelled==moving,(model,moving-travelled)
+    keys = [angles(frame) for frame in [3, 9, 19, 31, 57, 76, 112, 142, 169, 181, 193, 211, 230, 265]]
     for name, q in neutral.items():
+        if name in moving: continue
         assert min(abs(q.dot(row[name])) for row in keys) < 0.9999, (model, name)
     for r in surfaces:
         if r.get("parent"):

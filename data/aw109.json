@@ -6,7 +6,8 @@
     "ja": "スキッド脚で野外任務能力を高めたAW109軽双発型です。"
   },
   "sources": [
-    "https://helicopters.leonardo.com/en/products/aw109-trekker"
+    "https://helicopters.leonardo.com/en/products/aw109-trekker",
+    "https://helicopters.leonardo.com/documents/16114711/0/AW109TrekkerM.pdf/7f347126-be89-33c5-0444-73e06ba59542?t=1738069613065#page=7"
   ],
   "specifications": {
     "機組員與載客": [
@@ -22,7 +23,7 @@
     "尺寸": [
       [
         "主旋翼直徑",
-        "10.8 m"
+        "10.83 m"
       ]
     ],
     "性能": [
@@ -37,5 +38,236 @@
         "2 × Pratt & Whitney Canada PW207C"
       ]
     ]
-  }
+  },
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "外觀",
+        "en": "Exterior",
+        "ja": "外観"
+      },
+      "en": "Exterior",
+      "summary": {
+        "zh": "以滑橇起落架強化野外任務能力的 AW109 輕型雙發型。",
+        "en": "A skid-equipped light-twin AW109 variant optimized for field operations.",
+        "ja": "スキッド脚で野外任務能力を高めたAW109軽双発型です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/aw109/overview.jpg?v=b82576d58764",
+          "caption": {
+            "zh": "參考機 AW109 G-DIDO · 外觀（實拍裁切，構型可能不同）",
+            "en": "AW109 G-DIDO reference · Exterior (crop, configuration may differ)",
+            "ja": "参考機 AW109 G-DIDO · 外観（実写切り抜き、仕様差あり）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:G-DIDO_-_AgustaWestland_AW109_%2827888205767%29.jpg",
+          "author": "Tony Hisgett from Birmingham, UK",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "Leonardo AW109 Trekker 以尾樑銜接客艙與尾槳。從側面可觀察艙門和尾樑根部的高度差。",
+        "en": "The tail boom of the Leonardo AW109 Trekker connects the cabin to the tail rotor. Compare its height with the door sill.",
+        "ja": "Leonardo AW109 Trekker のテールブームは客室とテールローターを結びます。乗降口との高さの差に注目してください。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/aw109/fuselage.jpg?v=5f4f74f38cfe",
+          "caption": {
+            "zh": "參考機 AW109 G-DIDO · 機身（實拍裁切，構型可能不同）",
+            "en": "AW109 G-DIDO reference · Fuselage (crop, configuration may differ)",
+            "ja": "参考機 AW109 G-DIDO · 胴体（実写切り抜き、仕様差あり）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:G-DIDO_-_AgustaWestland_AW109_%2827888205767%29.jpg",
+          "author": "Tony Hisgett from Birmingham, UK",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "操縦席"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "駕駛由總距桿控制主旋翼總距，週期變距桿改變旋翼盤傾斜方向，腳蹬則控制偏航。",
+        "en": "The collective changes blade pitch together. The cyclic tilts the rotor disc and the pedals control yaw.",
+        "ja": "コレクティブで全ブレードのピッチを変え、サイクリックでローター面を傾け、ペダルで機首の向きを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windshield",
+        "ja": "風防"
+      },
+      "en": "Windshield",
+      "summary": {
+        "zh": "前風擋包覆機鼻，側窗隨前艙門開啟，方便觀察駕駛席的側向視野。",
+        "en": "The windshield curves around the nose. Open the cockpit doors to see how the side glazing moves with them.",
+        "ja": "風防は機首に沿って回り込みます。操縦席のドアを開けると側窓も一緒に動きます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/aw109/windshield.jpg?v=0087305a5d95",
+          "caption": {
+            "zh": "參考機 AW109 G-DIDO · 駕駛艙風擋（實拍裁切，構型可能不同）",
+            "en": "AW109 G-DIDO reference · Windshield (crop, configuration may differ)",
+            "ja": "参考機 AW109 G-DIDO · 風防（実写切り抜き、仕様差あり）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:G-DIDO_-_AgustaWestland_AW109_%2827888205767%29.jpg",
+          "author": "Tony Hisgett from Birmingham, UK",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "動力系統",
+        "en": "Powerplant",
+        "ja": "動力装置"
+      },
+      "en": "Powerplant",
+      "summary": {
+        "zh": "2 × Pratt & Whitney Canada PW207C · 發動機經傳動系統驅動主旋翼與尾槳。",
+        "en": "2 × Pratt & Whitney Canada PW207C · The transmission drives both main and tail rotors.",
+        "ja": "2 × Pratt & Whitney Canada PW207C · トランスミッションを介して主・尾部ローターを駆動します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wing": {
+      "name": {
+        "zh": "主旋翼",
+        "en": "Main rotor",
+        "ja": "メインローター"
+      },
+      "en": "Main rotor",
+      "summary": {
+        "zh": "4 片主旋翼槳葉，直徑 10.83 m。調整總距時，各槳葉繞自身長軸同步變距。",
+        "en": "The 4-blade rotor spans 10.83 m. Changing collective rotates all blades about their spanwise axes together.",
+        "ja": "直径 10.83 m、4 枚ブレード。コレクティブを動かすと全ブレードの取付角が同時に変わります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/aw109/wing.jpg?v=21fdc8a8fede",
+          "caption": {
+            "zh": "參考機 AW109 G-DIDO · 主旋翼（實拍裁切，構型可能不同）",
+            "en": "AW109 G-DIDO reference · Main rotor (crop, configuration may differ)",
+            "ja": "参考機 AW109 G-DIDO · メインローター（実写切り抜き、仕様差あり）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:G-DIDO_-_AgustaWestland_AW109_%2827888205767%29.jpg",
+          "author": "Tony Hisgett from Birmingham, UK",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "尾槳與垂尾",
+        "en": "Tail rotor and fin",
+        "ja": "テールローターと垂直尾翼"
+      },
+      "en": "Tail rotor and fin",
+      "summary": {
+        "zh": "外露尾槳藉由變距改變側向推力，用以平衡主旋翼反扭矩並控制偏航。",
+        "en": "Varying exposed tail rotor pitch changes side thrust to balance torque and control yaw.",
+        "ja": "露出型テールローターのピッチを変えて反トルクを打ち消し、ヨーを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/aw109/vstab.jpg?v=63fd38c6612a",
+          "caption": {
+            "zh": "參考機 AW109 G-DIDO · 尾槳與垂尾（實拍裁切，構型可能不同）",
+            "en": "AW109 G-DIDO reference · Tail rotor and fin (crop, configuration may differ)",
+            "ja": "参考機 AW109 G-DIDO · テールローターと垂直尾翼（実写切り抜き、仕様差あり）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:G-DIDO_-_AgustaWestland_AW109_%2827888205767%29.jpg",
+          "author": "Tony Hisgett from Birmingham, UK",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal tail",
+        "ja": "水平尾翼"
+      },
+      "en": "Horizontal tail",
+      "summary": {
+        "zh": "尾樑上的水平安定面可在前飛時提供俯仰穩定性。",
+        "en": "The horizontal stabilizer contributes to pitch stability in forward flight.",
+        "ja": "水平安定板は前進飛行中のピッチ安定性に寄与します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "兩側固定滑橇由橫管連接，落地時以滑橇支撐機體。",
+        "en": "Fixed skids joined by cross tubes carry the aircraft on the ground.",
+        "ja": "横パイプで結ばれた固定スキッドで機体を支えます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    }
+  },
+  "partOrder": [
+    "overview",
+    "fuselage",
+    "cockpit",
+    "windshield",
+    "engine",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }

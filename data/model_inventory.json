@@ -1,5 +1,5 @@
 {
-  "staticCount": 19,
+  "staticCount": 18,
   "staticModels": [
     {
       "id": "cs100",
@@ -74,11 +74,6 @@
     {
       "id": "bae146",
       "name": "BAe 146",
-      "source": "Flightradar24/fr24-3d-models (GPL-2.0)"
-    },
-    {
-      "id": "heli",
-      "name": "Leonardo AW139",
       "source": "Flightradar24/fr24-3d-models (GPL-2.0)"
     },
     {
@@ -200,10 +195,10 @@
       "name": "Schleicher ASK 21"
     }
   ],
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "fleetCount": 210,
-  "modelCount": 116,
-  "missingCount": 94,
+  "modelCount": 166,
+  "missingCount": 44,
   "missing": [
     {
       "id": "c929",
@@ -236,64 +231,9 @@
       "manufacturer": "Aircraft Industries"
     },
     {
-      "id": "f2000lxs",
-      "name": "Dassault Falcon 2000LXS",
-      "manufacturer": "Dassault"
-    },
-    {
-      "id": "f900lx",
-      "name": "Dassault Falcon 900LX",
-      "manufacturer": "Dassault"
-    },
-    {
-      "id": "f6x",
-      "name": "Dassault Falcon 6X",
-      "manufacturer": "Dassault"
-    },
-    {
-      "id": "f8x",
-      "name": "Dassault Falcon 8X",
-      "manufacturer": "Dassault"
-    },
-    {
-      "id": "f10x",
-      "name": "Dassault Falcon 10X",
-      "manufacturer": "Dassault"
-    },
-    {
-      "id": "phenom100ex",
-      "name": "Embraer Phenom 100EX",
-      "manufacturer": "Embraer"
-    },
-    {
-      "id": "phenom300ev",
-      "name": "Embraer Phenom 300EV",
-      "manufacturer": "Embraer"
-    },
-    {
-      "id": "praetor500e",
-      "name": "Embraer Praetor 500E",
-      "manufacturer": "Embraer"
-    },
-    {
-      "id": "praetor600e",
-      "name": "Embraer Praetor 600E",
-      "manufacturer": "Embraer"
-    },
-    {
-      "id": "hondajet",
-      "name": "HondaJet Elite II",
-      "manufacturer": "Honda Aircraft"
-    },
-    {
       "id": "visionjet",
       "name": "Cirrus Vision Jet G3",
       "manufacturer": "Cirrus Aircraft"
-    },
-    {
-      "id": "pc24",
-      "name": "Pilatus PC-24",
-      "manufacturer": "Pilatus"
     },
     {
       "id": "acj220",
@@ -321,16 +261,6 @@
       "manufacturer": "Beechcraft"
     },
     {
-      "id": "denali",
-      "name": "Beechcraft Denali",
-      "manufacturer": "Beechcraft"
-    },
-    {
-      "id": "m700",
-      "name": "Piper M700 Fury",
-      "manufacturer": "Piper"
-    },
-    {
       "id": "seminole",
       "name": "Piper Seminole",
       "manufacturer": "Piper"
@@ -341,34 +271,9 @@
       "manufacturer": "Diamond Aircraft"
     },
     {
-      "id": "da50",
-      "name": "Diamond DA50 RG",
-      "manufacturer": "Diamond Aircraft"
-    },
-    {
       "id": "da62",
       "name": "Diamond DA62",
       "manufacturer": "Diamond Aircraft"
-    },
-    {
-      "id": "tbm910",
-      "name": "Daher TBM 910",
-      "manufacturer": "Daher"
-    },
-    {
-      "id": "tbm960",
-      "name": "Daher TBM 960",
-      "manufacturer": "Daher"
-    },
-    {
-      "id": "kodiak100",
-      "name": "Daher Kodiak 100 Series III",
-      "manufacturer": "Daher"
-    },
-    {
-      "id": "pc12pro",
-      "name": "Pilatus PC-12 PRO",
-      "manufacturer": "Pilatus"
     },
     {
       "id": "p2006t",
@@ -386,136 +291,6 @@
       "manufacturer": "Tecnam"
     },
     {
-      "id": "h125",
-      "name": "Airbus H125",
-      "manufacturer": "Airbus Helicopters"
-    },
-    {
-      "id": "h130",
-      "name": "Airbus H130",
-      "manufacturer": "Airbus Helicopters"
-    },
-    {
-      "id": "h135",
-      "name": "Airbus H135",
-      "manufacturer": "Airbus Helicopters"
-    },
-    {
-      "id": "h140",
-      "name": "Airbus H140",
-      "manufacturer": "Airbus Helicopters"
-    },
-    {
-      "id": "h145",
-      "name": "Airbus H145",
-      "manufacturer": "Airbus Helicopters"
-    },
-    {
-      "id": "h160",
-      "name": "Airbus H160",
-      "manufacturer": "Airbus Helicopters"
-    },
-    {
-      "id": "h175",
-      "name": "Airbus H175",
-      "manufacturer": "Airbus Helicopters"
-    },
-    {
-      "id": "h215",
-      "name": "Airbus H215",
-      "manufacturer": "Airbus Helicopters"
-    },
-    {
-      "id": "h225",
-      "name": "Airbus H225",
-      "manufacturer": "Airbus Helicopters"
-    },
-    {
-      "id": "bell505",
-      "name": "Bell 505 Jet Ranger X",
-      "manufacturer": "Bell"
-    },
-    {
-      "id": "bell407",
-      "name": "Bell 407GXi",
-      "manufacturer": "Bell"
-    },
-    {
-      "id": "bell429",
-      "name": "Bell 429",
-      "manufacturer": "Bell"
-    },
-    {
-      "id": "bell412",
-      "name": "Subaru Bell 412EPX",
-      "manufacturer": "Bell / Subaru"
-    },
-    {
-      "id": "bell525",
-      "name": "Bell 525 Relentless",
-      "manufacturer": "Bell"
-    },
-    {
-      "id": "aw109",
-      "name": "Leonardo AW109 Trekker",
-      "manufacturer": "Leonardo"
-    },
-    {
-      "id": "aw119",
-      "name": "Leonardo AW119Kx",
-      "manufacturer": "Leonardo"
-    },
-    {
-      "id": "aw169",
-      "name": "Leonardo AW169",
-      "manufacturer": "Leonardo"
-    },
-    {
-      "id": "aw189",
-      "name": "Leonardo AW189",
-      "manufacturer": "Leonardo"
-    },
-    {
-      "id": "aw09",
-      "name": "Leonardo AW09",
-      "manufacturer": "Leonardo"
-    },
-    {
-      "id": "r22",
-      "name": "Robinson R22 Beta II",
-      "manufacturer": "Robinson"
-    },
-    {
-      "id": "r44",
-      "name": "Robinson R44 Raven II",
-      "manufacturer": "Robinson"
-    },
-    {
-      "id": "r44cadet",
-      "name": "Robinson R44 Cadet",
-      "manufacturer": "Robinson"
-    },
-    {
-      "id": "r66",
-      "name": "Robinson R66 NxG",
-      "manufacturer": "Robinson"
-    },
-    {
-      "id": "md500e",
-      "name": "MD Helicopters MD 500E",
-      "manufacturer": "MD Helicopters"
-    },
-    {
-      "id": "md530f",
-      "name": "MD Helicopters MD 530F",
-      "manufacturer": "MD Helicopters"
-    },
-    {
-      "id": "s92",
-      "name": "Sikorsky S-92A+",
-      "manufacturer": "Sikorsky"
-    },
-    {
       "id": "icona5",
       "name": "ICON A5",
       "manufacturer": "ICON Aircraft"
@@ -531,39 +306,9 @@
       "manufacturer": "CubCrafters"
     },
     {
-      "id": "sling2",
-      "name": "Sling 2",
-      "manufacturer": "Sling Aircraft"
-    },
-    {
-      "id": "explorer",
-      "name": "Pipistrel Explorer",
-      "manufacturer": "Pipistrel"
-    },
-    {
       "id": "extrang",
       "name": "Extra NG",
       "manufacturer": "Extra Aircraft"
-    },
-    {
-      "id": "ventus3",
-      "name": "Schempp-Hirth Ventus 3",
-      "manufacturer": "Schempp-Hirth"
-    },
-    {
-      "id": "arcus",
-      "name": "Schempp-Hirth Arcus",
-      "manufacturer": "Schempp-Hirth"
-    },
-    {
-      "id": "as33me",
-      "name": "Alexander Schleicher AS 33 Me",
-      "manufacturer": "Alexander Schleicher"
-    },
-    {
-      "id": "ask21b",
-      "name": "Alexander Schleicher ASK 21 B",
-      "manufacturer": "Alexander Schleicher"
     },
     {
       "id": "an2",
