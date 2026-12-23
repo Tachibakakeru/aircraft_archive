@@ -11,7 +11,7 @@ W, H = 640, 360
 BODY  = (174, 186, 199)   # 機體
 VSTAB = (255, 181, 71)    # 尾翼識別色
 
-def main(src, dst):
+def main(src, dst, solid=False):
     d = json.load(open(src))
     # 收集全部三角形（附部位標記）
     tris_all = []
@@ -26,7 +26,10 @@ def main(src, dst):
                 pos = np.frombuffer(base64.b64decode(e["p"]), np.float32).reshape(-1,3)
             idx = np.frombuffer(base64.b64decode(e["i"]),
                                 np.uint32 if e["iw"]==4 else np.uint16)
-            tris_all.append((pos[idx.astype(np.int64)].reshape(-1,3,3), rgb))
+            # Preserve the GA glass and tyre outlines in the two-tone card.
+            dark = solid and tuple(round(v,3) for v in e.get('c',[])[:3]) in {
+                (.035,.107,.169), (.026,.03,.034), (.011,.018,.026)}
+            tris_all.append((pos[idx.astype(np.int64)].reshape(-1,3,3), (65,86,110) if dark else rgb))
 
     # 依整體包圍盒決定縮放（側視：畫 x-y 平面）
     mn = np.min([t.reshape(-1,3).min(0) for t,_ in tris_all], axis=0)
@@ -34,6 +37,19 @@ def main(src, dst):
     span_x, span_y = mx[0]-mn[0], mx[1]-mn[1]
     S = min((W-60)/span_x, (H-60)/span_y)
     cx, cy = (mn[0]+mx[0])/2, (mn[1]+mx[1])/2
+
+    if solid:
+        # Rasterize full projected triangles at 4x resolution. A random
+        # point budget leaves holes in large low-poly cabin panels.
+        from PIL import Image, ImageDraw
+        img = Image.new('RGBA', (4*W, 4*H))
+        draw = ImageDraw.Draw(img)
+        for tris, rgb in sorted(tris_all, key=lambda item: item[0][:,:,2].mean()):
+            xy = ((tris[:,:,:2] - [cx,cy]) * [4*S,-4*S] + [2*W,2*H]).round().astype(int)
+            for tri in xy.reshape(-1,6).tolist():
+                draw.polygon(tri, fill=rgb)
+        img.resize((W,H), Image.Resampling.LANCZOS).save(dst)
+        return
 
     rgba  = np.zeros((H, W, 4), np.uint8)
     depth = np.full((H, W), -1e9, np.float32)
@@ -67,4 +83,4 @@ def main(src, dst):
     print(f"縮圖輸出: {dst}")
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(sys.argv[1], sys.argv[2], '--solid' in sys.argv[3:])

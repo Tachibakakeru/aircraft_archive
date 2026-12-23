@@ -6,6 +6,8 @@
     "ja": "金属主翼と複合材胴体を組み合わせた4座高翼旅行機です。"
   },
   "sources": [
+    "https://tecnam.com/aircraft/p2010-tdi/",
+    "https://www.tecnam.com/wp-content/uploads/2020/06/P2010TDI-200629-W.pdf",
     "https://tecnam.com/aircraft/p2010/"
   ],
   "specifications": {
@@ -21,21 +23,365 @@
     ],
     "尺寸": [
       [
+        "全長",
+        "7.92 m"
+      ],
+      [
         "翼展",
-        "10.3 m"
+        "10.30 m"
+      ],
+      [
+        "機高",
+        "2.64 m"
       ]
     ],
     "性能": [
       [
-        "飛行距離（滿載）",
+        "操作航程",
         "最多 2,408 km (1,300 nmi)"
       ]
     ],
     "發動機": [
       [
         "型號",
-        "1 × Continental CD-170 / Lycoming IO-360"
+        "1 × Continental CD-170 (TDI)"
       ]
     ]
-  }
+  },
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "en": "Overall profile",
+      "summary": {
+        "zh": "這是四座 P2010 的 TDI 型。右側後座門、支柱高翼和輪罩是側面辨識重點。",
+        "en": "The four-seat TDI has a separate right rear door, a braced high wing and wheel fairings.",
+        "ja": "4席のTDI型です。右側後席ドア、支柱付き高翼と車輪のフェアリングに注目してください。"
+      },
+      "specs": [
+        [
+          "全長",
+          "7.92 m"
+        ],
+        [
+          "翼展",
+          "10.30 m"
+        ],
+        [
+          "機高",
+          "2.64 m"
+        ]
+      ],
+      "fact": {
+        "zh": "本模型以 Tecnam P2010 TDI 為準，採 3 葉槳。照片用於外觀比對，個別實機的年份和選配可能不同。",
+        "en": "The model represents a Tecnam P2010 TDI with 3 blades. Reference photos may show different model years or equipment.",
+        "ja": "模型はTecnam P2010 TDIの3枚プロペラ仕様です。比較用写真は年式や装備が異なる場合があります。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/p2010/overview.jpg?v=d6791d40d21b",
+          "caption": {
+            "zh": "Tecnam P2010 TDI · 整體外型（裁切）",
+            "en": "Tecnam P2010 TDI · Overall profile (crop)",
+            "ja": "Tecnam P2010 TDI · 全体外観（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Tecnam_P2010_TDI_(N207US,_cn_207-US)_(7-29-2023).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "兩扇前門通往並排前座，第三扇門可直接進入後排。",
+        "en": "Two doors serve the front seats. A third gives direct access to the rear row.",
+        "ja": "前席用の左右ドアのほかに後席専用のドアがあります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/p2010/cockpit.jpg?v=3d09120fddbf",
+          "caption": {
+            "zh": "Tecnam P2010 TDI · 駕駛艙外觀（裁切）",
+            "en": "Tecnam P2010 TDI · Cockpit exterior (crop)",
+            "ja": "Tecnam P2010 TDI · 操縦室外観（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Tecnam_P2010_TDI_(N207US,_cn_207-US)_(4-10-2024).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "en": "Cockpit windows",
+      "summary": {
+        "zh": "前風擋在高翼前緣下方，側窗隨艙門移動。可從斜前方對照窗柱與翼根。",
+        "en": "The windshield meets the high wing. The side glazing moves with the doors. Compare the pillars and wing root from ahead.",
+        "ja": "前面風防は高翼の下にあります。側窓はドアと一緒に動きます。斜め前から翼根と窓枠を見比べてください。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/p2010/windshield.jpg?v=61a2b07baf5c",
+          "caption": {
+            "zh": "Tecnam P2010 TDI · 駕駛艙外窗（裁切）",
+            "en": "Tecnam P2010 TDI · Cockpit windows (crop)",
+            "ja": "Tecnam P2010 TDI · コックピット窓（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Tecnam_P2010_TDI_(N207US,_cn_207-US)_(7-29-2023).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "複合材料機身配金屬機翼，從上方看可辨認後座入口與對側行李門。",
+        "en": "A composite fuselage carries metal wings. View from above to compare the rear entry with the baggage hatch opposite.",
+        "ja": "複合材胴体と金属翼の組み合わせです。上から後席ドアと反対側の荷物扉を確認できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/p2010/fuselage.jpg?v=b35d86b07535",
+          "caption": {
+            "zh": "Tecnam P2010 TDI · 機身（裁切）",
+            "en": "Tecnam P2010 TDI · Fuselage (crop)",
+            "ja": "Tecnam P2010 TDI · 胴体（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Tecnam_P2010_TDI_(N207US,_cn_207-US)_(7-29-2023).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎與螺旋槳",
+        "en": "Engine and propeller",
+        "ja": "エンジンとプロペラ"
+      },
+      "en": "Engine and propeller",
+      "summary": {
+        "zh": "TDI 型使用可燃用航空煤油的 Continental CD-170 柴油引擎，機鼻裝三葉槳。",
+        "en": "The TDI uses a Jet-A-capable Continental CD-170 diesel driving three blades.",
+        "ja": "TDIはジェット燃料を使えるCD-170ディーゼルと3枚プロペラを装備します。"
+      },
+      "specs": [
+        [
+          "型號",
+          "1 × Continental CD-170 (TDI)"
+        ]
+      ],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/p2010/engine.jpg?v=a05308f20290",
+          "caption": {
+            "zh": "Tecnam P2010 TDI · 引擎與螺旋槳（裁切）",
+            "en": "Tecnam P2010 TDI · Engine and propeller (crop)",
+            "ja": "Tecnam P2010 TDI · エンジンとプロペラ（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Tecnam_P2010_TDI_(N228PM,_cn_160-US)_(07-29-2023).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "小型翼尖向上折起。從正面可看出它和主翼的上反角不同。",
+        "en": "The tip turns up more steeply than the rest of the wing. Look head-on to separate it from the dihedral.",
+        "ja": "正面から見ると、翼端が主翼の上反角よりも急に立ち上がります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/p2010/wingtip.jpg?v=194d393f81bf",
+          "caption": {
+            "zh": "Tecnam P2010 TDI · 翼尖（裁切）",
+            "en": "Tecnam P2010 TDI · Wingtip (crop)",
+            "ja": "Tecnam P2010 TDI · 翼端（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Tecnam_P2010_TDI_(N207US,_cn_207-US)_(4-10-2024).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "翼下支柱連接機身與機翼。右後門上方留有固定結構，襟翼從艙門外側開始。",
+        "en": "A lift strut braces each wing. The model leaves a fixed wing root over the right rear entry, outboard of which the flap begins.",
+        "ja": "左右の主翼を支柱で支えます。模型は右後席ドア上に固定部を残し、その外側からフラップを配置しました。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/p2010/wing.jpg?v=a6980a8e7027",
+          "caption": {
+            "zh": "Tecnam P2010 TDI · 主翼（裁切）",
+            "en": "Tecnam P2010 TDI · Wing (crop)",
+            "ja": "Tecnam P2010 TDI · 主翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Tecnam_P2010_TDI_(N207US,_cn_207-US)_(7-29-2023).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "Vertical stabilizer",
+      "summary": {
+        "zh": "從機尾看，前方垂直安定面保持固定，後方方向舵左右偏轉，控制機鼻偏航。",
+        "en": "From behind, the fin remains fixed as the rudder deflects left and right to control yaw.",
+        "ja": "後方から見ると、固定された垂直安定板の後ろで方向舵が左右に動き、機首の向きを変えます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/p2010/vstab.jpg?v=a71549b215c0",
+          "caption": {
+            "zh": "Tecnam P2010 TDI · 垂直尾翼（裁切）",
+            "en": "Tecnam P2010 TDI · Vertical stabilizer (crop)",
+            "ja": "Tecnam P2010 TDI · 垂直尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Tecnam_P2010_TDI_(N207US,_cn_207-US)_(4-10-2024).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "全動平尾",
+        "en": "Stabilator",
+        "ja": "全遊動式水平尾翼"
+      },
+      "en": "Stabilator",
+      "summary": {
+        "zh": "整片平尾繞橫軸轉動。後緣的小片是反伺服配平片，模型可單獨調整。",
+        "en": "The entire stabilator pivots. A smaller anti-servo trim tab on the trailing edge can be adjusted separately here.",
+        "ja": "水平尾翼全体が回転します。後縁の小さなアンチサーボタブは模型上で個別に動かせます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/p2010/hstab.jpg?v=36910a5ed860",
+          "caption": {
+            "zh": "Tecnam P2010 TDI · 全動平尾（裁切）",
+            "en": "Tecnam P2010 TDI · Stabilator (crop)",
+            "ja": "Tecnam P2010 TDI · 全遊動式水平尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Tecnam_P2010_TDI_(N207US,_cn_207-US)_(4-10-2024).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "三個輪罩包覆固定輪架上的機輪，降低外露輪胎的阻力。起飛後輪罩仍在原處。",
+        "en": "Fairings reduce drag around the three fixed wheels. All three remain visible in the climb.",
+        "ja": "固定脚の三つの車輪にフェアリングを付けて抵抗を減らします。上昇中も外から見えます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/p2010/gear.jpg?v=83552115131d",
+          "caption": {
+            "zh": "Tecnam P2010 TDI · 起落架（裁切）",
+            "en": "Tecnam P2010 TDI · Landing gear (crop)",
+            "ja": "Tecnam P2010 TDI · 着陸装置（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Tecnam_P2010_TDI_(N207US,_cn_207-US)_(7-29-2023).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    }
+  },
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }

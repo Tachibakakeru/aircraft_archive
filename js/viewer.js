@@ -142,7 +142,7 @@ function loadData(){
   if (local){
     try { return Promise.resolve(JSON.parse(local)); } catch {}
   }
-  return fetch(`data/${MODEL_ID}.json?v=${["a321xlr", "a321n", "e190e2", "atr72f", "b37m", "b38m", "b39m", "b3xm", "e175", "e195e2", "c919", "a35k", "a338", "a339", "b78x", "b779", "b77f", "b763f", "c909", "c5a", "c5b", "c5c", "g500", "g600", "g700", "global5500", "global6500", "global7500", "cl650", "g400", "g800", "cl3500", "global8000", "c172", "c182", "c182t", "c206", "c208", "c208b", "archerlx", "archerdx", "da20", "da40"].includes(MODEL_ID) ? 299 : MODEL_ID === "a319n" ? 274 : MODEL_ID === "a320n" ? 272 : MODEL_ID === "atr72" ? 260 : MODEL_ID === "c5m" ? 236 : 210}`).then(r => { if(!r.ok) throw 0; return r.json(); });
+  return fetch(`data/${MODEL_ID}.json?v=${["a321xlr", "a321n", "e190e2", "atr72f", "b37m", "b38m", "b39m", "b3xm", "e175", "e195e2", "c919", "a35k", "a338", "a339", "b78x", "b779", "b77f", "b763f", "c909", "c5a", "c5b", "c5c", "g500", "g600", "g700", "global5500", "global6500", "global7500", "cl650", "g400", "g800", "cl3500", "global8000", "c172", "c182", "c182t", "c206", "c208", "c208b", "archerlx", "archerdx", "da20", "da40", "kodiak900", "sr20", "sr22", "sr22t", "p2010", "pmentor", "velise", "slingtsi", "rv10", "rv14"].includes(MODEL_ID) ? 300 : MODEL_ID === "a319n" ? 274 : MODEL_ID === "a320n" ? 272 : MODEL_ID === "atr72" ? 260 : MODEL_ID === "c5m" ? 236 : 210}`).then(r => { if(!r.ok) throw 0; return r.json(); });
 }
 
 // 3D 模型是可選的（尚未建模的機型只有規格文案，
@@ -151,7 +151,7 @@ function loadData(){
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetch(`models/${MODEL_ID}.json?v=299`).then(r => r.ok ? r.json() : null).catch(() => null)
+  fetch(`models/${MODEL_ID}.json?v=301`).then(r => r.ok ? r.json() : null).catch(() => null)
 ]).then(([DATA, MODEL]) => init(DATA, MODEL || { parts: {}, anchors: {}, meta: {} }))
   .catch(() => fail(I18N.t("viewer.loaderror").replace("{id}", MODEL_ID)));
 
@@ -1436,10 +1436,11 @@ function init(DATA, MODEL){
     details.append(summary);
     const labels = [];
     const groups = new Map();
+    const electric = MODEL_ID === "velise";
     const categories = [
       [{zh:"操縱面", en:"Flight controls", ja:"操縦翼面"}, []],
       [{zh:"起落架", en:"Landing gear", ja:"降着装置"}, ["gear", "steer", "wheels"]],
-      [{zh:"引擎", en:"Engines", ja:"エンジン"}, ["engine-speed", "reverse", "fan_cowl", "engine_access", "pitch", "propbrake"]],
+      [electric ? {zh:"電動馬達",en:"Electric motor",ja:"電動モーター"} : {zh:"引擎", en:"Engines", ja:"エンジン"}, ["engine-speed", "reverse", "fan_cowl", "engine_access", "pitch", "propbrake"]],
       [{zh:"貨艙", en:"Cargo", ja:"貨物室"}, ["loading", "swingtail", "cargo", "tailprop", "main_cargo", "cargo_fwd", "cargo_aft", "bulk_door", "lower_hold"]],
       [{zh:"客艙", en:"Cabin", ja:"客室"}, ["cabin_doors","crew_door","service_door","stairs"]]
     ];
@@ -1485,8 +1486,12 @@ function init(DATA, MODEL){
       const heading = document.createElement("span");
       heading.className = "model-speed-field";
       const title = document.createElement("span");
-      title.dataset.i18n = "viewer.engine.speed";
-      title.textContent = I18N.t(title.dataset.i18n);
+      if (electric) {
+        labels.push([title, {zh:"馬達轉速",en:"Motor speed",ja:"モーター回転数"}]);
+      } else {
+        title.dataset.i18n = "viewer.engine.speed";
+        title.textContent = I18N.t(title.dataset.i18n);
+      }
       engineSpeedValue = document.createElement("span");
       engineSpeedValue.className = "model-speed-value";
       engineSpeedValue.textContent = "0%";

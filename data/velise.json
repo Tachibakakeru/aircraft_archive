@@ -6,7 +6,9 @@
     "ja": "世界初の型式証明を取得した電動航空機で、静かで低運航費の日中VFR訓練を主用途とします。"
   },
   "sources": [
-    "https://www.pipistrel-aircraft.com/products/velis-electro/"
+    "https://www.pipistrel-aircraft.com/products/velis-electro/",
+    "https://www.pipistrel-aircraft.com/wp-content/uploads/2026/09/Pipistrel_VelisElectro.pdf",
+    "https://www.domergue.aero/wp-content/uploads/Manuel-de-vol-Pipistrel%20-Velis-Electro.pdf#page=180"
   ],
   "partOrder": [
     "overview",
@@ -27,20 +29,46 @@
         "en": "Overall profile",
         "ja": "全体外観"
       },
-      "en": "OVERALL PROFILE",
+      "en": "Overall profile",
       "summary": {
-        "zh": "全球首款取得型別認證的電動飛機，主要用於安靜、低營運成本的日間目視飛行訓練。",
-        "en": "The world's first type-certified electric aircraft, aimed primarily at quiet, low-operating-cost day-VFR training.",
-        "ja": "世界初の型式証明を取得した電動航空機で、静かで低運航費の日中VFR訓練を主用途とします。"
+        "zh": "Velis Electro 是電動雙座教練機，採懸臂高翼、T 字尾和左右各一片襟副翼。",
+        "en": "The battery-powered trainer combines a cantilever high wing and T-tail with one flaperon on each side.",
+        "ja": "電動の複座練習機です。片持ち高翼とT字尾翼を持ち、左右に各1枚のフラッペロンを備えます。"
       },
-      "specs": [],
+      "specs": [
+        [
+          "全長",
+          "6.47 m"
+        ],
+        [
+          "翼展",
+          "10.70 m"
+        ],
+        [
+          "機高",
+          "2.06 m"
+        ]
+      ],
       "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
+        "zh": "本模型以 Pipistrel Velis Electro 為準，採 3 葉槳。照片用於外觀比對，個別實機的年份和選配可能不同。",
+        "en": "The model represents a Pipistrel Velis Electro with 3 blades. Reference photos may show different model years or equipment.",
+        "ja": "模型はPipistrel Velis Electroの3枚プロペラ仕様です。比較用写真は年式や装備が異なる場合があります。"
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/velise/overview.jpg?v=d9288073c67a",
+          "caption": {
+            "zh": "Pipistrel Velis Electro · 整體外型（裁切）",
+            "en": "Pipistrel Velis Electro · Overall profile (crop)",
+            "ja": "Pipistrel Velis Electro · 全体外観（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Pipistrel_Velis_Electro_sn003_LJAJ_right.jpg",
+          "author": "Andrejcheck",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     "cockpit": {
       "name": {
@@ -48,20 +76,29 @@
         "en": "Cockpit",
         "ja": "コックピット"
       },
-      "en": "COCKPIT",
+      "en": "Cockpit",
       "summary": {
-        "zh": "並排雙座訓練座艙沿用 Virus SW 121 架構，以數位顯示器監控電池、馬達與剩餘能量。",
-        "en": "The side-by-side training cockpit derives from the Virus SW 121 and digitally monitors battery, motor and remaining energy.",
-        "ja": "並列2座訓練操縦室はVirus SW 121を基に、電池、モーター、残存エネルギーをデジタル監視します。"
+        "zh": "教員與學員並排就座，儀表可顯示電池電量和馬達狀態。",
+        "en": "Two seats share a panel with battery and motor indications.",
+        "ja": "教官と訓練生は横並びに座り、電池残量やモーターの状態を確認します。"
       },
       "specs": [],
-      "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
-      },
+      "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/velise/cockpit.jpg?v=f709eef23da6",
+          "caption": {
+            "zh": "Pipistrel Velis Electro · 駕駛艙（裁切）",
+            "en": "Pipistrel Velis Electro · Cockpit (crop)",
+            "ja": "Pipistrel Velis Electro · コックピット（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Pipistrel_Velis_Electro_cockpit_AERO_Friedrichshafen_2025-0680.jpg",
+          "author": "New York-air",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     "windshield": {
       "name": {
@@ -69,62 +106,94 @@
         "en": "Cockpit windows",
         "ja": "コックピット窓"
       },
-      "en": "COCKPIT WINDOWS",
+      "en": "Cockpit windows",
       "summary": {
-        "zh": "大型前風擋與透明側門提供教練和學員良好視野，高翼不遮擋下方觀察。",
-        "en": "A large windshield and glazed side doors give instructor and student broad visibility, with the high wing aiding downward views.",
-        "ja": "大型前面窓と透明側ドアが教官・訓練生に広い視界を与え、高翼が下方視界を助けます。"
+        "zh": "前風擋在高翼前緣下方，側窗隨艙門移動。可從斜前方對照窗柱與翼根。",
+        "en": "The windshield meets the high wing. The side glazing moves with the doors. Compare the pillars and wing root from ahead.",
+        "ja": "前面風防は高翼の下にあります。側窓はドアと一緒に動きます。斜め前から翼根と窓枠を見比べてください。"
       },
       "specs": [],
-      "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
-      },
+      "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/velise/windshield.jpg?v=a32823b94870",
+          "caption": {
+            "zh": "Pipistrel Velis Electro · 駕駛艙外窗（裁切）",
+            "en": "Pipistrel Velis Electro · Cockpit windows (crop)",
+            "ja": "Pipistrel Velis Electro · コックピット窓（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Pipistrel_Velis_Electro_9992.jpg",
+          "author": "Airjuice Photography",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     "fuselage": {
       "name": {
-        "zh": "機身與艙門",
-        "en": "Fuselage and doors",
-        "ja": "胴体とドア"
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
       },
-      "en": "FUSELAGE AND DOORS",
+      "en": "Fuselage",
       "summary": {
-        "zh": "輕量複合材料雙座機身將電池分布於機鼻與座艙後方，維持重心並降低阻力。",
-        "en": "The lightweight composite fuselage distributes battery mass ahead of and behind the cabin to manage center of gravity and drag.",
-        "ja": "軽量複合材胴体は電池を機首と客室後方に分散し、重心と抵抗を管理します。"
+        "zh": "機首與座位後方分置電池，座艙後的機身很快收細，連到 T 字尾。",
+        "en": "The batteries sit forward and aft of the seats. The fuselage narrows quickly into a slim tail boom.",
+        "ja": "電池を座席の前後に分散し、後方の胴体はT字尾翼に向けて細くなります。"
       },
       "specs": [],
-      "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
-      },
+      "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/velise/fuselage.jpg?v=1f22fde01942",
+          "caption": {
+            "zh": "Pipistrel Velis Electro · 機身（裁切）",
+            "en": "Pipistrel Velis Electro · Fuselage (crop)",
+            "ja": "Pipistrel Velis Electro · 胴体（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Pipistrel_Velis_Electro_9992.jpg",
+          "author": "Airjuice Photography",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     "engine": {
       "name": {
-        "zh": "動力系統",
-        "en": "Powerplant",
-        "ja": "動力系統"
+        "zh": "馬達與螺旋槳",
+        "en": "Motor and propeller",
+        "ja": "モーターとプロペラ"
       },
-      "en": "POWERPLANT",
+      "en": "Motor and propeller",
       "summary": {
-        "zh": "液冷 E-811 電動馬達驅動機鼻螺旋槳；低噪音、即時扭力與較少活動零件適合反覆訓練架次。",
-        "en": "A liquid-cooled E-811 electric motor drives the nose propeller; low noise, instant torque and fewer moving parts suit repetitive training sorties.",
-        "ja": "液冷E-811電動モーターが機首プロペラを駆動し、低騒音、即時トルク、少ない可動部が反復訓練に適します。"
+        "zh": "E-811 電動馬達驅動直徑 1.64 公尺的三葉定距槳。調整轉速時，槳距保持不變。",
+        "en": "The E-811 electric motor drives a 1.64 m three-blade fixed-pitch propeller. Speed changes without a pitch change.",
+        "ja": "E-811モーターで直径1.64 mの3枚固定ピッチプロペラを回します。回転数を変えてもピッチは一定です。"
       },
-      "specs": [],
-      "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
-      },
+      "specs": [
+        [
+          "型號",
+          "1 × Pipistrel E-811 electric motor"
+        ]
+      ],
+      "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/velise/engine.jpg?v=5e1c76c65360",
+          "caption": {
+            "zh": "Pipistrel Velis Electro · 馬達與螺旋槳（裁切）",
+            "en": "Pipistrel Velis Electro · Motor and propeller (crop)",
+            "ja": "Pipistrel Velis Electro · モーターとプロペラ（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Pipistrel_Velis_Electro_9992.jpg",
+          "author": "Airjuice Photography",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     "wingtip": {
       "name": {
@@ -132,41 +201,59 @@
         "en": "Wingtip",
         "ja": "翼端"
       },
-      "en": "WINGTIP",
+      "en": "Wingtip",
       "summary": {
-        "zh": "翼尖外形配合該機的速度範圍與誘導阻力需求；部分滑翔機使用可更換翼尖或翼端小翼。",
-        "en": "The tip geometry suits the aircraft's speed range and induced-drag goals; some sailplanes use interchangeable tips or winglets.",
-        "ja": "翼端形状は速度域と誘導抵抗に合わせ、一部グライダーは交換翼端やウイングレットを使います。"
+        "zh": "長翼末端向下彎曲，與上方的 T 字尾形成對比。",
+        "en": "The tips of the long wing turn down, contrasting with the high T-tail.",
+        "ja": "長い翼の先端は下向きです。高いT字尾翼と見比べてください。"
       },
       "specs": [],
-      "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
-      },
+      "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/velise/wingtip.jpg?v=6ac0f2c7ef92",
+          "caption": {
+            "zh": "Pipistrel Velis Electro · 翼尖（裁切）",
+            "en": "Pipistrel Velis Electro · Wingtip (crop)",
+            "ja": "Pipistrel Velis Electro · 翼端（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Pipistrel_Velis_Electro_sn003_LJAJ_right.jpg",
+          "author": "Andrejcheck",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     "wing": {
       "name": {
-        "zh": "主翼",
-        "en": "Main wing",
-        "ja": "主翼"
+        "zh": "主翼與襟副翼",
+        "en": "Wing and flaperons",
+        "ja": "主翼とフラッペロン"
       },
-      "en": "MAIN WING",
+      "en": "Wing and flaperons",
       "summary": {
-        "zh": "長展弦比懸臂高翼配襟翼與擾流板，承襲 Pipistrel 高效率滑翔特性並降低能量消耗。",
-        "en": "The high-aspect-ratio cantilever wing uses flaps and spoilers, retaining Pipistrel's glider-like efficiency to reduce energy use.",
-        "ja": "高アスペクト比片持ち高翼はフラップとスポイラーを備え、Pipistrelの滑空的効率で消費電力を抑えます。"
+        "zh": "同一片翼面兼任襟翼和副翼。實機襟翼位置為 0°、9°、19°。試著先讓兩側下偏，再加入左右差動。",
+        "en": "The same surface serves as flap and aileron. Actual flap settings are 0°, 9° and 19°. Try adding roll to symmetric droop.",
+        "ja": "フラッペロンはフラップと補助翼を兼ねます。実機の位置は0°、9°、19°。両側を下げた状態で左右差を加えてみてください。"
       },
       "specs": [],
-      "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
-      },
+      "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/velise/wing.jpg?v=30856163f0db",
+          "caption": {
+            "zh": "Pipistrel Velis Electro · 主翼與襟副翼（裁切）",
+            "en": "Pipistrel Velis Electro · Wing and flaperons (crop)",
+            "ja": "Pipistrel Velis Electro · 主翼とフラッペロン（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Pipistrel_Velis_Electro_sn003_LJAJ_right.jpg",
+          "author": "Andrejcheck",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     "vstab": {
       "name": {
@@ -174,20 +261,29 @@
         "en": "Vertical stabilizer",
         "ja": "垂直尾翼"
       },
-      "en": "VERTICAL STABILIZER",
+      "en": "Vertical stabilizer",
       "summary": {
-        "zh": "單一垂直尾翼與方向舵提供航向穩定及側滑修正，尺寸配合低速控制需求。",
-        "en": "A single fin and rudder provide directional stability and sideslip correction, sized for low-speed authority.",
-        "ja": "単一垂直尾翼と方向舵が方向安定と横滑り修正を担い、低速操縦に合わせた面積を持ちます。"
+        "zh": "垂尾頂部承載水平尾翼，方向舵在下方左右偏轉。",
+        "en": "The fin carries the tailplane at its tip. The rudder swings below it.",
+        "ja": "垂直尾翼の上端に水平尾翼があり、その下で方向舵が左右に動きます。"
       },
       "specs": [],
-      "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
-      },
+      "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/velise/vstab.jpg?v=76e023727ce5",
+          "caption": {
+            "zh": "Pipistrel Velis Electro · 垂直尾翼（裁切）",
+            "en": "Pipistrel Velis Electro · Vertical stabilizer (crop)",
+            "ja": "Pipistrel Velis Electro · 垂直尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Pipistrel_Velis_Electro_9992.jpg",
+          "author": "Airjuice Photography",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     "hstab": {
       "name": {
@@ -195,20 +291,29 @@
         "en": "Horizontal stabilizer",
         "ja": "水平尾翼"
       },
-      "en": "HORIZONTAL STABILIZER",
+      "en": "Horizontal stabilizer",
       "summary": {
-        "zh": "T 型水平尾翼位於垂尾頂端，遠離主翼尾流，是 Velis／Virus 家族醒目的外觀線索。",
-        "en": "The T-tail places the tailplane atop the fin, away from wing wake, and is a strong Velis/Virus family cue.",
-        "ja": "T字尾翼は水平尾翼を垂直尾翼頂部に置き、主翼後流を避けるVelis／Virus系の特徴です。"
+        "zh": "水平安定面前段保持固定，後緣的左右升降舵同步偏轉，控制俯仰。",
+        "en": "The forward tailplane stays fixed. The two trailing elevators move together to control pitch.",
+        "ja": "前方の水平安定板は固定され、後縁の左右の昇降舵が一緒に動いてピッチを制御します。"
       },
       "specs": [],
-      "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
-      },
+      "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/velise/hstab.jpg?v=d982986cc940",
+          "caption": {
+            "zh": "Pipistrel Velis Electro · 水平尾翼（裁切）",
+            "en": "Pipistrel Velis Electro · Horizontal stabilizer (crop)",
+            "ja": "Pipistrel Velis Electro · 水平尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Pipistrel_Velis_Electro_9992.jpg",
+          "author": "Airjuice Photography",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     "gear": {
       "name": {
@@ -216,20 +321,29 @@
         "en": "Landing gear",
         "ja": "着陸装置"
       },
-      "en": "LANDING GEAR",
+      "en": "Landing gear",
       "summary": {
-        "zh": "固定前三點式起落架與輪罩結構簡單，適合飛行學校高頻率起降與低維護需求。",
-        "en": "Fixed faired tricycle gear is simple and suited to frequent flight-school takeoffs and landings.",
-        "ja": "固定前輪式脚とホイールカバーは簡潔で、飛行学校の高頻度離着陸に適します。"
+        "zh": "前三點固定式起落架。起飛後三輪留在機外，可觀察機輪減速和前輪偏轉。",
+        "en": "The fixed tricycle gear stays extended in flight. Observe wheel spin-down and nosewheel swivel.",
+        "ja": "固定式前輪配置で、離陸後も脚は出たままです。車輪の減速と前輪の向きを確認できます。"
       },
       "specs": [],
-      "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
-      },
+      "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/velise/gear.jpg?v=13f3f3471971",
+          "caption": {
+            "zh": "Pipistrel Velis Electro · 起落架（裁切）",
+            "en": "Pipistrel Velis Electro · Landing gear (crop)",
+            "ja": "Pipistrel Velis Electro · 着陸装置（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Pipistrel_Velis_Electro_sn003_LJAJ_right.jpg",
+          "author": "Andrejcheck",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     }
   },
   "specifications": {
@@ -245,8 +359,16 @@
     ],
     "尺寸": [
       [
+        "全長",
+        "6.47 m"
+      ],
+      [
         "翼展",
         "10.70 m"
+      ],
+      [
+        "機高",
+        "2.06 m"
       ]
     ],
     "性能": [

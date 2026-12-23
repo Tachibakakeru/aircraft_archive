@@ -11,7 +11,7 @@ let selected = [];      // 目前比較的機型 id 陣列
 const $ = id => document.getElementById(id);
 
 (async () => {
-  fleet = await (await fetch("data/fleet.json?v=299")).json();
+  fleet = await (await fetch("data/fleet.json?v=300")).json();
   fleet.aircraft.sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true, sensitivity: "base" }));
 
   // 初始：網址帶 ?ids=a320,b738 或預設兩架
@@ -89,7 +89,7 @@ let diffOnly = false;
 
 async function loadData(id){
   if (dataCache[id]) return dataCache[id];
-  const d = await (await fetch(`data/${id}.json?v=${["a321xlr", "a321n", "e190e2", "atr72f", "b37m", "b38m", "b39m", "b3xm", "e175", "e195e2", "c919", "a35k", "a338", "a339", "b78x", "b779", "b77f", "b763f", "c909", "c5a", "c5b", "c5c", "g500", "g600", "g700", "global5500", "global6500", "global7500", "cl650", "g400", "g800", "cl3500", "global8000", "c172", "c182", "c182t", "c206", "c208", "c208b", "archerlx", "archerdx", "da20", "da40"].includes(id) ? 299 : id === "a319n" ? 273 : id === "a320n" ? 271 : 183}`)).json();
+  const d = await (await fetch(`data/${id}.json?v=${["a321xlr", "a321n", "e190e2", "atr72f", "b37m", "b38m", "b39m", "b3xm", "e175", "e195e2", "c919", "a35k", "a338", "a339", "b78x", "b779", "b77f", "b763f", "c909", "c5a", "c5b", "c5c", "g500", "g600", "g700", "global5500", "global6500", "global7500", "cl650", "g400", "g800", "cl3500", "global8000", "c172", "c182", "c182t", "c206", "c208", "c208b", "archerlx", "archerdx", "da20", "da40", "kodiak900", "sr20", "sr22", "sr22t", "p2010", "pmentor", "velise", "slingtsi", "rv10", "rv14"].includes(id) ? 300 : id === "a319n" ? 273 : id === "a320n" ? 271 : 183}`)).json();
   dataCache[id] = d;
   return d;
 }
@@ -175,7 +175,7 @@ function silMeasure(file){
 async function renderTopCompare(){
   const host = $("cmp-top");
   if (!host) return;
-  if (!silData){ try { silData = await (await fetch("data/silhouettes.json?v=299")).json(); } catch { silData = {}; } }
+  if (!silData){ try { silData = await (await fetch("data/silhouettes.json?v=300")).json(); } catch { silData = {}; } }
   const COLORS = ["#3d95ff", "#ffb547", "#3fcf9a", "#a98bff"];
   const want = selected.slice();
   const items = (await Promise.all(want.map(async (id, i) => {

@@ -2606,17 +2606,16 @@
         "ja": "ピストン一般航空"
       },
       "firstFlight": "—",
-      "span": "11.7 m",
+      "span": "11.68 m",
       "seats": "最多 5",
       "tagline": {
         "zh": "具 CAPS 整機降落傘與 Safe Return 自動降落的入門 SR 系列。",
         "en": "The entry SR Series model with CAPS whole-aircraft parachute and Safe Return autoland.",
         "ja": "CAPS機体パラシュートとSafe Return自動着陸を備えるSRシリーズ入門型です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_sr20.png",
       "icao": "SR20",
-      "iata": "",
-      "has3d": false
+      "iata": ""
     },
     {
       "id": "sr22",
@@ -2628,17 +2627,16 @@
         "ja": "ピストン一般航空"
       },
       "firstFlight": "—",
-      "span": "11.7 m",
+      "span": "11.68 m",
       "seats": "最多 5",
       "tagline": {
         "zh": "高性能自然進氣 SR 系列，結合複合材料機體與整機降落傘。",
         "en": "The high-performance naturally aspirated SR model with a composite airframe and whole-aircraft parachute.",
         "ja": "複合材機体と機体パラシュートを備える高性能自然吸気SRモデルです。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_sr22.png",
       "icao": "SR22",
-      "iata": "",
-      "has3d": false
+      "iata": ""
     },
     {
       "id": "sr22t",
@@ -2650,17 +2648,16 @@
         "ja": "ピストン一般航空"
       },
       "firstFlight": "—",
-      "span": "11.7 m",
+      "span": "11.68 m",
       "seats": "最多 5",
       "tagline": {
         "zh": "SR22 的渦輪增壓高空型，可在高海拔維持較佳性能。",
         "en": "The turbocharged high-altitude SR22 variant for stronger performance at elevation.",
         "ja": "高高度で性能を維持しやすいSR22のターボ過給型です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_sr22t.png",
       "icao": "S22T",
-      "iata": "",
-      "has3d": false
+      "iata": ""
     },
     {
       "id": "da20",
@@ -2846,17 +2843,16 @@
         "ja": "汎用輸送機"
       },
       "firstFlight": "2020",
-      "span": "13.7 m",
+      "span": "13.72 m",
       "seats": "最多 10",
       "tagline": {
         "zh": "Kodiak 100 的加長高速型，保留短場與偏遠地區能力。",
         "en": "A stretched, faster Kodiak retaining short-field and remote-airstrip capability.",
         "ja": "短距離・僻地運用能力を保ちながら延長・高速化したKodiakです。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_kodiak900.png",
       "icao": "K900",
-      "iata": "",
-      "has3d": false
+      "iata": ""
     },
     {
       "id": "pc12pro",
@@ -2890,17 +2886,16 @@
         "ja": "飛行訓練機"
       },
       "firstFlight": "2022",
-      "span": "8.9 m",
+      "span": "9.00 m",
       "seats": "最多 2",
       "tagline": {
         "zh": "為初級、儀表與複雜飛行訓練設計的雙座機。",
         "en": "A two-seat aircraft designed for primary, instrument, and complex-aircraft training.",
         "ja": "初等・計器・複雑機訓練向けの2座機です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_pmentor.png",
       "icao": "PMEN",
-      "iata": "",
-      "has3d": false
+      "iata": ""
     },
     {
       "id": "p2010",
@@ -2912,17 +2907,16 @@
         "ja": "ピストン一般航空"
       },
       "firstFlight": "2012",
-      "span": "10.3 m",
+      "span": "10.30 m",
       "seats": "最多 4",
       "tagline": {
         "zh": "金屬機翼與複合材料機身結合的四座高翼旅行機。",
         "en": "A four-seat high-wing tourer combining metal wings with a composite fuselage.",
         "ja": "金属主翼と複合材胴体を組み合わせた4座高翼旅行機です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_p2010.png",
       "icao": "P201",
-      "iata": "",
-      "has3d": false
+      "iata": ""
     },
     {
       "id": "p2006t",
@@ -3667,10 +3661,9 @@
         "en": "A fast four-adult touring kit aircraft with a low wing and tricycle landing gear.",
         "ja": "大人4名を搭載できる低翼・前輪式の高速旅行用キット機です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_rv10.png",
       "icao": "RV10",
-      "iata": "",
-      "has3d": false
+      "iata": ""
     },
     {
       "id": "rv14",
@@ -3689,10 +3682,9 @@
         "en": "A roomy modern two-seat low-wing touring kit aircraft capable of basic aerobatics.",
         "ja": "広い2座キャビンを持ち、基本曲技飛行にも対応する現代的な低翼旅行用キット機です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_rv14.png",
       "icao": "RV14",
-      "iata": "",
-      "has3d": false
+      "iata": ""
     },
     {
       "id": "sling2",
@@ -3733,10 +3725,9 @@
         "en": "A high-performance all-metal four-seat kit aircraft with turbocharged power and long range.",
         "ja": "4座、ターボ過給動力、長航続距離を備える高性能全金属キット機です。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_slingtsi.png",
       "icao": "",
-      "iata": "",
-      "has3d": false
+      "iata": ""
     },
     {
       "id": "velise",
@@ -3755,10 +3746,9 @@
         "en": "The world's first type-certified electric aircraft, aimed primarily at quiet, low-operating-cost day-VFR training.",
         "ja": "世界初の型式証明を取得した電動航空機で、静かで低運航費の日中VFR訓練を主用途とします。"
       },
-      "thumb": "assets/thumb_nomodel.svg",
+      "thumb": "assets/thumb_velise.png",
       "icao": "",
-      "iata": "",
-      "has3d": false
+      "iata": ""
     },
     {
       "id": "explorer",

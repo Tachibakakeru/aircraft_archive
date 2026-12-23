@@ -6,7 +6,9 @@
     "ja": "広い2座キャビンを持ち、基本曲技飛行にも対応する現代的な低翼旅行用キット機です。"
   },
   "sources": [
-    "https://www.vansaircraft.com/rv-14/"
+    "https://www.vansaircraft.com/rv-14/",
+    "https://www.vansaircraft.com/wp-content/uploads/2019/01/14FLY-e-02012019.pdf",
+    "https://www.vansaircraft.com/wp-content/uploads/2019/10/3-VIEW-ALL-RV.pdf"
   ],
   "partOrder": [
     "overview",
@@ -27,20 +29,46 @@
         "en": "Overall profile",
         "ja": "全体外観"
       },
-      "en": "OVERALL PROFILE",
+      "en": "Overall profile",
       "summary": {
-        "zh": "寬敞雙座、可執行基礎特技飛行的現代低翼旅行套件機。",
-        "en": "A roomy modern two-seat low-wing touring kit aircraft capable of basic aerobatics.",
-        "ja": "広い2座キャビンを持ち、基本曲技飛行にも対応する現代的な低翼旅行用キット機です。"
+        "zh": "圖鑑合列 RV-14 和 14A。模型與照片均選用前三點式的 RV-14A，並保留前掀式艙罩。",
+        "en": "The entry groups both variants. Model and photos show the nosewheel RV-14A with a forward-tipping canopy.",
+        "ja": "掲載名は両型共通ですが、模型と写真は前輪式でキャノピーが前に開くRV-14Aです。"
       },
-      "specs": [],
+      "specs": [
+        [
+          "全長",
+          "6.43 m"
+        ],
+        [
+          "翼展",
+          "8.23 m"
+        ],
+        [
+          "機高",
+          "2.49 m"
+        ]
+      ],
       "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
+        "zh": "本模型以 Van’s RV-14A 為準，採 2 葉槳。照片用於外觀比對，個別實機的年份和選配可能不同。航程採 210 hp IO-390A、總重條件、8,000 英尺及 55% 功率的資料，原廠以英里列示。",
+        "en": "The model represents a Van’s RV-14A with 2 blades. Reference photos may show different model years or equipment. Range is for the 210 hp IO-390A installation at gross weight, 8,000 ft and 55% power, quoted in statute miles.",
+        "ja": "模型はVan’s RV-14Aの2枚プロペラ仕様です。比較用写真は年式や装備が異なる場合があります。航続距離は210 hp IO-390Aの総重量時、高度8,000 ft、出力55%での値で、原表は法定マイルです。"
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/rv14/overview.jpg?v=c8aed8a61b03",
+          "caption": {
+            "zh": "Van’s RV-14A · 整體外型（裁切）",
+            "en": "Van’s RV-14A · Overall profile (crop)",
+            "ja": "Van’s RV-14A · 全体外観（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Van%27s_RV-14A_(N814JT,_cn_140280)_(4-10-2024).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     "cockpit": {
       "name": {
@@ -48,20 +76,29 @@
         "en": "Cockpit",
         "ja": "コックピット"
       },
-      "en": "COCKPIT",
+      "en": "Cockpit",
       "summary": {
-        "zh": "寬敞並排雙座採雙操縱桿，座艙尺寸與進出便利性比早期雙座 RV 更佳。",
-        "en": "A roomy side-by-side cockpit with dual sticks improves space and access over earlier two-seat RV designs.",
-        "ja": "広い並列2座と複操縦桿を備え、初期2座RVより空間と乗降性を改善しています。"
+        "zh": "兩名乘員並排就座，從向前掀起的大型艙罩下進出。",
+        "en": "The two occupants enter side by side under a large forward-hinged canopy.",
+        "ja": "前に開く大型キャノピーから左右の座席に乗り込みます。"
       },
       "specs": [],
-      "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
-      },
+      "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/rv14/cockpit.jpg?v=d2efc72fdbce",
+          "caption": {
+            "zh": "Van’s RV-14A · 駕駛艙外觀（裁切）",
+            "en": "Van’s RV-14A · Cockpit exterior (crop)",
+            "ja": "Van’s RV-14A · 操縦室外観（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Van%27s_RV-14A_(N814JT,_cn_140280)_(4-10-2024).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     "windshield": {
       "name": {
@@ -69,62 +106,94 @@
         "en": "Cockpit windows",
         "ja": "コックピット窓"
       },
-      "en": "COCKPIT WINDOWS",
+      "en": "Cockpit windows",
       "summary": {
-        "zh": "大型一體式透明座艙罩提供良好全向視野；RV-14 常見向上翻起式罩，RV-14A 外觀相近。",
-        "en": "A large one-piece canopy gives broad visibility; the tip-up canopy is a prominent RV-14/14A feature.",
-        "ja": "大型一体キャノピーが広い視界を提供し、上方へ開く構造がRV-14／14Aの特徴です。"
+        "zh": "前風擋與活動艙罩之間有一道弧形框架。從側面觀察接縫的移動。",
+        "en": "A curved bow outlines the front screen. Watch the canopy seam from the side.",
+        "ja": "前面風防の縁に弓形の枠があります。側面から開閉時の継ぎ目を確認できます。"
       },
       "specs": [],
-      "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
-      },
+      "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/rv14/windshield.jpg?v=94c319098874",
+          "caption": {
+            "zh": "Van’s RV-14A · 駕駛艙外窗（裁切）",
+            "en": "Van’s RV-14A · Cockpit windows (crop)",
+            "ja": "Van’s RV-14A · コックピット窓（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Van%27s_RV-14A_(N814JT,_cn_140280)_(4-10-2024).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     "fuselage": {
       "name": {
-        "zh": "機身與艙門",
-        "en": "Fuselage and doors",
-        "ja": "胴体とドア"
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
       },
-      "en": "FUSELAGE AND DOORS",
+      "en": "Fuselage",
       "summary": {
-        "zh": "雙座機身在座艙後保留行李空間，金屬蒙皮與圓滑上機身兼顧套件製造與低阻力。",
-        "en": "The two-seat metal fuselage includes aft baggage space and a rounded upper deck for practical kit construction and low drag.",
-        "ja": "2座金属胴体は後部荷物室と丸い上部胴体を備え、組立性と低抵抗を両立します。"
+        "zh": "從上方可見並排座艙是機身較寬的區段，座位後方的截面逐漸縮小。",
+        "en": "The body is broad around the side-by-side seats and tapers behind the cockpit.",
+        "ja": "横並びの座席周辺が幅広く、後方に向かって胴体の断面が小さくなります。"
       },
       "specs": [],
-      "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
-      },
+      "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/rv14/fuselage.jpg?v=baea7bfd6b1d",
+          "caption": {
+            "zh": "Van’s RV-14A · 機身（裁切）",
+            "en": "Van’s RV-14A · Fuselage (crop)",
+            "ja": "Van’s RV-14A · 胴体（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Van%27s_RV-14A_(N814JT,_cn_140280)_(4-10-2024).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     "engine": {
       "name": {
-        "zh": "動力系統",
-        "en": "Powerplant",
-        "ja": "動力系統"
+        "zh": "引擎與螺旋槳",
+        "en": "Engine and propeller",
+        "ja": "エンジンとプロペラ"
       },
-      "en": "POWERPLANT",
+      "en": "Engine and propeller",
       "summary": {
-        "zh": "動力為 1 × Lycoming IO-390；安裝方式依機型用途在效率、冷卻、噪音與維護性之間取捨。",
-        "en": "Power comes from 1 × Lycoming IO-390; its installation balances efficiency, cooling, noise and maintainability.",
-        "ja": "動力は1 × Lycoming IO-390で、搭載方式は効率、冷却、騒音、整備性を両立します。"
+        "zh": "本機以 IO-390 與雙葉槳為例。實拍中機鼻下方的前輪支柱可用來辨識 14A。",
+        "en": "This example has an IO-390 and two blades. Look below the cowling for the nose strut that identifies a 14A.",
+        "ja": "IO-390と2枚プロペラの仕様です。機首下の前脚で14Aを識別できます。"
       },
-      "specs": [],
-      "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
-      },
+      "specs": [
+        [
+          "型號",
+          "1 × Lycoming IO-390"
+        ]
+      ],
+      "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/rv14/engine.jpg?v=32b413158a61",
+          "caption": {
+            "zh": "Van’s RV-14A · 引擎與螺旋槳（裁切）",
+            "en": "Van’s RV-14A · Engine and propeller (crop)",
+            "ja": "Van’s RV-14A · エンジンとプロペラ（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Van%27s_RV-14A_(N814JT,_cn_140280)_(4-10-2024).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     "wingtip": {
       "name": {
@@ -132,41 +201,59 @@
         "en": "Wingtip",
         "ja": "翼端"
       },
-      "en": "WINGTIP",
+      "en": "Wingtip",
       "summary": {
-        "zh": "翼尖外形配合該機的速度範圍與誘導阻力需求；部分滑翔機使用可更換翼尖或翼端小翼。",
-        "en": "The tip geometry suits the aircraft's speed range and induced-drag goals; some sailplanes use interchangeable tips or winglets.",
-        "ja": "翼端形状は速度域と誘導抵抗に合わせ、一部グライダーは交換翼端やウイングレットを使います。"
+        "zh": "副翼外側是固定翼尖，可從航行燈的位置分辨左右。左紅、右綠以駕駛面向前方為準。",
+        "en": "A fixed tip lies beyond the aileron. Position lights are red on the pilot’s left and green on the right.",
+        "ja": "補助翼の外に固定翼端があります。前を向いた操縦者から見て左が赤、右が緑の位置灯です。"
       },
       "specs": [],
-      "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
-      },
+      "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/rv14/wingtip.jpg?v=5993ea7da6af",
+          "caption": {
+            "zh": "Van’s RV-14A · 翼尖（裁切）",
+            "en": "Van’s RV-14A · Wingtip (crop)",
+            "ja": "Van’s RV-14A · 翼端（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Van%27s_RV-14A_(N814JT,_cn_140280)_(4-10-2024).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     "wing": {
       "name": {
         "zh": "主翼",
-        "en": "Main wing",
+        "en": "Wing",
         "ja": "主翼"
       },
-      "en": "MAIN WING",
+      "en": "Wing",
       "summary": {
-        "zh": "低翼採對稱性較高的翼型與全翼展操縱面配置，可兼顧旅行效率與核准範圍內的基礎特技。",
-        "en": "The low wing and control layout support efficient touring and approved basic aerobatics.",
-        "ja": "低翼と操縦面配置が効率的な旅行飛行と承認範囲内の基本曲技を両立します。"
+        "zh": "低翼後緣內段是襟翼，外段是副翼。從翼下觀察放下襟翼時露出的鉸鏈支架。",
+        "en": "Flaps are inboard and ailerons outboard on the low wing. Look underneath to see the brackets exposed as flaps lower.",
+        "ja": "低翼の後縁は内側がフラップ、外側が補助翼です。フラップを下げて下面のヒンジ金具を確認できます。"
       },
       "specs": [],
-      "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
-      },
+      "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/rv14/wing.jpg?v=e322115d5416",
+          "caption": {
+            "zh": "Van’s RV-14A · 主翼（裁切）",
+            "en": "Van’s RV-14A · Wing (crop)",
+            "ja": "Van’s RV-14A · 主翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Van%27s_RV-14A_(N814JT,_cn_140280)_(4-10-2024).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     "vstab": {
       "name": {
@@ -174,20 +261,29 @@
         "en": "Vertical stabilizer",
         "ja": "垂直尾翼"
       },
-      "en": "VERTICAL STABILIZER",
+      "en": "Vertical stabilizer",
       "summary": {
-        "zh": "單一垂直尾翼與方向舵提供航向穩定及側滑修正，尺寸配合低速控制需求。",
-        "en": "A single fin and rudder provide directional stability and sideslip correction, sized for low-speed authority.",
-        "ja": "単一垂直尾翼と方向舵が方向安定と横滑り修正を担い、低速操縦に合わせた面積を持ちます。"
+        "zh": "從機尾看，前方垂直安定面保持固定，後方方向舵左右偏轉，控制機鼻偏航。",
+        "en": "From behind, the fin remains fixed as the rudder deflects left and right to control yaw.",
+        "ja": "後方から見ると、固定された垂直安定板の後ろで方向舵が左右に動き、機首の向きを変えます。"
       },
       "specs": [],
-      "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
-      },
+      "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/rv14/vstab.jpg?v=2255ecf610a5",
+          "caption": {
+            "zh": "Van’s RV-14A · 垂直尾翼（裁切）",
+            "en": "Van’s RV-14A · Vertical stabilizer (crop)",
+            "ja": "Van’s RV-14A · 垂直尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Van%27s_RV-14A_(N814JT,_cn_140280)_(4-10-2024).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     "hstab": {
       "name": {
@@ -195,20 +291,29 @@
         "en": "Horizontal stabilizer",
         "ja": "水平尾翼"
       },
-      "en": "HORIZONTAL STABILIZER",
+      "en": "Horizontal stabilizer",
       "summary": {
-        "zh": "水平尾翼與升降舵負責俯仰穩定；其安裝高度與翼面形狀用來避開主翼或螺旋槳擾流。",
-        "en": "The tailplane and elevators provide pitch stability, positioned to manage wing or propeller wake.",
-        "ja": "水平尾翼と昇降舵がピッチ安定を担い、主翼やプロペラ後流を考慮して配置されます。"
+        "zh": "水平安定面前段保持固定，後緣的左右升降舵同步偏轉，控制俯仰。",
+        "en": "The forward tailplane stays fixed. The two trailing elevators move together to control pitch.",
+        "ja": "前方の水平安定板は固定され、後縁の左右の昇降舵が一緒に動いてピッチを制御します。"
       },
       "specs": [],
-      "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
-      },
+      "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/rv14/hstab.jpg?v=f90fbf93adc5",
+          "caption": {
+            "zh": "Van’s RV-14A · 水平尾翼（裁切）",
+            "en": "Van’s RV-14A · Horizontal stabilizer (crop)",
+            "ja": "Van’s RV-14A · 水平尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Van%27s_RV-14A_(N814JT,_cn_140280)_(4-10-2024).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     "gear": {
       "name": {
@@ -216,20 +321,29 @@
         "en": "Landing gear",
         "ja": "着陸装置"
       },
-      "en": "LANDING GEAR",
+      "en": "Landing gear",
       "summary": {
-        "zh": "RV-14 為固定尾輪式，RV-14A 為固定前三點式；兩者常配流線輪罩降低巡航阻力。",
-        "en": "RV-14 uses fixed tailwheel gear and RV-14A fixed tricycle gear; streamlined wheel pants reduce cruise drag.",
-        "ja": "RV-14は固定尾輪式、RV-14Aは固定前輪式で、流線形ホイールパンツが巡航抵抗を減らします。"
+        "zh": "14A 的前輪在引擎下方。另一款 RV-14 在機尾裝小輪，兩種排列不能混用。",
+        "en": "The 14A carries a nosewheel under the engine. The RV-14 has a small tailwheel instead.",
+        "ja": "14Aにはエンジン下に前輪があります。RV-14は尾輪式です。"
       },
       "specs": [],
-      "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
-      },
+      "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/rv14/gear.jpg?v=3000107d704c",
+          "caption": {
+            "zh": "Van’s RV-14A · 起落架（裁切）",
+            "en": "Van’s RV-14A · Landing gear (crop)",
+            "ja": "Van’s RV-14A · 着陸装置（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Van%27s_RV-14A_(N814JT,_cn_140280)_(4-10-2024).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     }
   },
   "specifications": {
@@ -245,14 +359,22 @@
     ],
     "尺寸": [
       [
+        "全長",
+        "6.43 m"
+      ],
+      [
         "翼展",
         "8.23 m"
+      ],
+      [
+        "機高",
+        "2.49 m"
       ]
     ],
     "性能": [
       [
-        "航程／續航",
-        "—"
+        "操作航程",
+        "1,642 km (1,020 mi)"
       ]
     ],
     "發動機": [

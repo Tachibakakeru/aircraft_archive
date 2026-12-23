@@ -21,14 +21,22 @@
     ],
     "尺寸": [
       [
+        "全長",
+        "6.74 m"
+      ],
+      [
         "翼展",
-        "8.9 m"
+        "9.00 m"
+      ],
+      [
+        "機高",
+        "2.50 m"
       ]
     ],
     "性能": [
       [
-        "飛行距離（滿載）",
-        "約 1,352 km (730 nmi)"
+        "操作航程",
+        "1,760 km (950 nmi)"
       ]
     ],
     "發動機": [
@@ -37,5 +45,341 @@
         "1 × Rotax 912 iS3c"
       ]
     ]
-  }
+  },
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "en": "Overall profile",
+      "summary": {
+        "zh": "並排雙座 P-Mentor 採下單翼和滑動式艙罩。與 P2010 對照時，可留意兩款全動平尾的動作。",
+        "en": "This two-seat low-wing trainer has a sliding canopy. Compare the stabilator with that on the high-wing P2010.",
+        "ja": "横並び複座の低翼練習機です。スライド式キャノピーと、P2010にもある全遊動式水平尾翼が特徴です。"
+      },
+      "specs": [
+        [
+          "全長",
+          "6.74 m"
+        ],
+        [
+          "翼展",
+          "9.00 m"
+        ],
+        [
+          "機高",
+          "2.50 m"
+        ]
+      ],
+      "fact": {
+        "zh": "本模型以 Tecnam P-Mentor 為準，採 2 葉槳。照片用於外觀比對，個別實機的年份和選配可能不同。",
+        "en": "The model represents a Tecnam P-Mentor with 2 blades. Reference photos may show different model years or equipment.",
+        "ja": "模型はTecnam P-Mentorの2枚プロペラ仕様です。比較用写真は年式や装備が異なる場合があります。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/pmentor/overview.jpg?v=f1daa972a1ae",
+          "caption": {
+            "zh": "Tecnam P-Mentor · 整體外型（裁切）",
+            "en": "Tecnam P-Mentor · Overall profile (crop)",
+            "ja": "Tecnam P-Mentor · 全体外観（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Keiheuvel_Tecnam_P-Mentor_OO-KYM_02.jpg",
+          "author": "[[User:Ad Meskens| Ad Meskens You are free to use this picture for any purpose as long as you credit its author, Ad Meskens . Example: © Ad Meskens / Wikimedia Commons If you use this work outside of the Wikimedia projects, a message or a copy is very much appreciated. This image is not in the public domain. A statement such as \"From Wikimedia Commons\" or similar is not by itself sufficient. If you do not provide clear attribution to the author you do not comply with the terms of the file's license and you may not use this file. If you are unable or unwilling to provide attribution you should contact Ad Meskens to negotiate a different license. ]]",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "兩人並排乘坐。操作艙罩滑桿時，中段沿機背向後滑，前風擋留在原位。",
+        "en": "Instructor and student sit side by side. Slide the canopy back and watch the fixed windshield stay in place.",
+        "ja": "横並びの座席です。中央部を後ろにスライドしても、前面風防は固定されています。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/pmentor/cockpit.jpg?v=8748e8238d61",
+          "caption": {
+            "zh": "Tecnam P-Mentor · 駕駛艙外觀（裁切）",
+            "en": "Tecnam P-Mentor · Cockpit exterior (crop)",
+            "ja": "Tecnam P-Mentor · 操縦室外観（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Tecnam_P-Mentor_(LV-KJX,_cn_1009)_(07-29-2023).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "en": "Cockpit windows",
+      "summary": {
+        "zh": "前風擋與活動艙罩之間有一道弧形框架。從側面觀察接縫的移動。",
+        "en": "A curved bow outlines the front screen. Watch the canopy seam from the side.",
+        "ja": "前面風防の縁に弓形の枠があります。側面から開閉時の継ぎ目を確認できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/pmentor/windshield.jpg?v=46e89c84fe0c",
+          "caption": {
+            "zh": "Tecnam P-Mentor · 駕駛艙外窗（裁切）",
+            "en": "Tecnam P-Mentor · Cockpit windows (crop)",
+            "ja": "Tecnam P-Mentor · コックピット窓（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Keiheuvel_Tecnam_P-Mentor_OO-KYM_02.jpg",
+          "author": "[[User:Ad Meskens| Ad Meskens You are free to use this picture for any purpose as long as you credit its author, Ad Meskens . Example: © Ad Meskens / Wikimedia Commons If you use this work outside of the Wikimedia projects, a message or a copy is very much appreciated. This image is not in the public domain. A statement such as \"From Wikimedia Commons\" or similar is not by itself sufficient. If you do not provide clear attribution to the author you do not comply with the terms of the file's license and you may not use this file. If you are unable or unwilling to provide attribution you should contact Ad Meskens to negotiate a different license. ]]",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "從上方可見並排座艙是機身較寬的區段，座位後方的截面逐漸縮小。",
+        "en": "The body is broad around the side-by-side seats and tapers behind the cockpit.",
+        "ja": "横並びの座席周辺が幅広く、後方に向かって胴体の断面が小さくなります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/pmentor/fuselage.jpg?v=792c5bc9137d",
+          "caption": {
+            "zh": "Tecnam P-Mentor · 機身（裁切）",
+            "en": "Tecnam P-Mentor · Fuselage (crop)",
+            "ja": "Tecnam P-Mentor · 胴体（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Keiheuvel_Tecnam_P-Mentor_OO-KYM_02.jpg",
+          "author": "[[User:Ad Meskens| Ad Meskens You are free to use this picture for any purpose as long as you credit its author, Ad Meskens . Example: © Ad Meskens / Wikimedia Commons If you use this work outside of the Wikimedia projects, a message or a copy is very much appreciated. This image is not in the public domain. A statement such as \"From Wikimedia Commons\" or similar is not by itself sufficient. If you do not provide clear attribution to the author you do not comply with the terms of the file's license and you may not use this file. If you are unable or unwilling to provide attribution you should contact Ad Meskens to negotiate a different license. ]]",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎與螺旋槳",
+        "en": "Engine and propeller",
+        "ja": "エンジンとプロペラ"
+      },
+      "en": "Engine and propeller",
+      "summary": {
+        "zh": "Rotax 912 iS 搭配雙葉可變槳距螺旋槳。停轉後可單獨觀察槳葉沿長軸轉動。",
+        "en": "The Rotax 912 iS drives two variable-pitch blades. Stop the propeller to inspect rotation about each blade axis.",
+        "ja": "912 iSに2枚の可変ピッチプロペラを組み合わせます。停止して各ブレードの軸周りの動きを確認できます。"
+      },
+      "specs": [
+        [
+          "型號",
+          "1 × Rotax 912 iS3c"
+        ]
+      ],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/pmentor/engine.jpg?v=4c3fe0e47a8e",
+          "caption": {
+            "zh": "Tecnam P-Mentor · 引擎與螺旋槳（裁切）",
+            "en": "Tecnam P-Mentor · Engine and propeller (crop)",
+            "ja": "Tecnam P-Mentor · エンジンとプロペラ（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Keiheuvel_Tecnam_P-Mentor_OO-KYM_02.jpg",
+          "author": "[[User:Ad Meskens| Ad Meskens You are free to use this picture for any purpose as long as you credit its author, Ad Meskens . Example: © Ad Meskens / Wikimedia Commons If you use this work outside of the Wikimedia projects, a message or a copy is very much appreciated. This image is not in the public domain. A statement such as \"From Wikimedia Commons\" or similar is not by itself sufficient. If you do not provide clear attribution to the author you do not comply with the terms of the file's license and you may not use this file. If you are unable or unwilling to provide attribution you should contact Ad Meskens to negotiate a different license. ]]",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "副翼外側是固定翼尖，可從航行燈的位置分辨左右。左紅、右綠以駕駛面向前方為準。",
+        "en": "A fixed tip lies beyond the aileron. Position lights are red on the pilot’s left and green on the right.",
+        "ja": "補助翼の外に固定翼端があります。前を向いた操縦者から見て左が赤、右が緑の位置灯です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/pmentor/wingtip.jpg?v=809ed83a5c17",
+          "caption": {
+            "zh": "Tecnam P-Mentor · 翼尖（裁切）",
+            "en": "Tecnam P-Mentor · Wingtip (crop)",
+            "ja": "Tecnam P-Mentor · 翼端（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Keiheuvel_Tecnam_P-Mentor_OO-KYM_01.jpg",
+          "author": "[[User:Ad Meskens| Ad Meskens You are free to use this picture for any purpose as long as you credit its author, Ad Meskens . Example: © Ad Meskens / Wikimedia Commons If you use this work outside of the Wikimedia projects, a message or a copy is very much appreciated. This image is not in the public domain. A statement such as \"From Wikimedia Commons\" or similar is not by itself sufficient. If you do not provide clear attribution to the author you do not comply with the terms of the file's license and you may not use this file. If you are unable or unwilling to provide attribution you should contact Ad Meskens to negotiate a different license. ]]",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "開縫襟翼區延伸到約四分之三翼展處。剩餘外翼後緣由副翼負責滾轉。",
+        "en": "The slotted flaps reach about 75% of the span. The ailerons occupy the trailing edge farther out.",
+        "ja": "スロット付きフラップは翼幅の約75%まで延び、その外側に補助翼があります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/pmentor/wing.jpg?v=872042c7e68f",
+          "caption": {
+            "zh": "Tecnam P-Mentor · 主翼（裁切）",
+            "en": "Tecnam P-Mentor · Wing (crop)",
+            "ja": "Tecnam P-Mentor · 主翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Keiheuvel_Tecnam_P-Mentor_OO-KYM_01.jpg",
+          "author": "[[User:Ad Meskens| Ad Meskens You are free to use this picture for any purpose as long as you credit its author, Ad Meskens . Example: © Ad Meskens / Wikimedia Commons If you use this work outside of the Wikimedia projects, a message or a copy is very much appreciated. This image is not in the public domain. A statement such as \"From Wikimedia Commons\" or similar is not by itself sufficient. If you do not provide clear attribution to the author you do not comply with the terms of the file's license and you may not use this file. If you are unable or unwilling to provide attribution you should contact Ad Meskens to negotiate a different license. ]]",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "Vertical stabilizer",
+      "summary": {
+        "zh": "從機尾看，前方垂直安定面保持固定，後方方向舵左右偏轉，控制機鼻偏航。",
+        "en": "From behind, the fin remains fixed as the rudder deflects left and right to control yaw.",
+        "ja": "後方から見ると、固定された垂直安定板の後ろで方向舵が左右に動き、機首の向きを変えます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/pmentor/vstab.jpg?v=89f48323fa5a",
+          "caption": {
+            "zh": "Tecnam P-Mentor · 垂直尾翼（裁切）",
+            "en": "Tecnam P-Mentor · Vertical stabilizer (crop)",
+            "ja": "Tecnam P-Mentor · 垂直尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Keiheuvel_Tecnam_P-Mentor_OO-KYM_02.jpg",
+          "author": "[[User:Ad Meskens| Ad Meskens You are free to use this picture for any purpose as long as you credit its author, Ad Meskens . Example: © Ad Meskens / Wikimedia Commons If you use this work outside of the Wikimedia projects, a message or a copy is very much appreciated. This image is not in the public domain. A statement such as \"From Wikimedia Commons\" or similar is not by itself sufficient. If you do not provide clear attribution to the author you do not comply with the terms of the file's license and you may not use this file. If you are unable or unwilling to provide attribution you should contact Ad Meskens to negotiate a different license. ]]",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "全動平尾",
+        "en": "Stabilator",
+        "ja": "全遊動式水平尾翼"
+      },
+      "en": "Stabilator",
+      "summary": {
+        "zh": "整片平尾繞橫軸轉動。後緣的小片是反伺服配平片，模型可單獨調整。",
+        "en": "The entire stabilator pivots. A smaller anti-servo trim tab on the trailing edge can be adjusted separately here.",
+        "ja": "水平尾翼全体が回転します。後縁の小さなアンチサーボタブは模型上で個別に動かせます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/pmentor/hstab.jpg?v=08651b6e5a34",
+          "caption": {
+            "zh": "Tecnam P-Mentor · 全動平尾（裁切）",
+            "en": "Tecnam P-Mentor · Stabilator (crop)",
+            "ja": "Tecnam P-Mentor · 全遊動式水平尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Keiheuvel_Tecnam_P-Mentor_OO-KYM_01.jpg",
+          "author": "[[User:Ad Meskens| Ad Meskens You are free to use this picture for any purpose as long as you credit its author, Ad Meskens . Example: © Ad Meskens / Wikimedia Commons If you use this work outside of the Wikimedia projects, a message or a copy is very much appreciated. This image is not in the public domain. A statement such as \"From Wikimedia Commons\" or similar is not by itself sufficient. If you do not provide clear attribution to the author you do not comply with the terms of the file's license and you may not use this file. If you are unable or unwilling to provide attribution you should contact Ad Meskens to negotiate a different license. ]]",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "三個輪罩包覆固定輪架上的機輪，降低外露輪胎的阻力。起飛後輪罩仍在原處。",
+        "en": "Fairings reduce drag around the three fixed wheels. All three remain visible in the climb.",
+        "ja": "固定脚の三つの車輪にフェアリングを付けて抵抗を減らします。上昇中も外から見えます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/pmentor/gear.jpg?v=5b7fcc480a2d",
+          "caption": {
+            "zh": "Tecnam P-Mentor · 起落架（裁切）",
+            "en": "Tecnam P-Mentor · Landing gear (crop)",
+            "ja": "Tecnam P-Mentor · 着陸装置（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Keiheuvel_Tecnam_P-Mentor_OO-KYM_02.jpg",
+          "author": "[[User:Ad Meskens| Ad Meskens You are free to use this picture for any purpose as long as you credit its author, Ad Meskens . Example: © Ad Meskens / Wikimedia Commons If you use this work outside of the Wikimedia projects, a message or a copy is very much appreciated. This image is not in the public domain. A statement such as \"From Wikimedia Commons\" or similar is not by itself sufficient. If you do not provide clear attribution to the author you do not comply with the terms of the file's license and you may not use this file. If you are unable or unwilling to provide attribution you should contact Ad Meskens to negotiate a different license. ]]",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    }
+  },
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }

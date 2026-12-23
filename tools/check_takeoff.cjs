@@ -76,14 +76,14 @@ for (const {id} of JSON.parse(fs.readFileSync("data/fleet.json")).aircraft){
   if (model.meta.fixedGear){
     fixed++;
     assert(!articulation.gear && axles.length===3 && main.length===2 && engineRotors.length===1,id);
-    const expected=id==="c206"?["flaps","cargo_aft"]:["c208","c208b"].includes(id)?["pitch","reverse"]:[];
+    const expected=id==="c206"?["flaps","cargo_aft"]:["c208","c208b","kodiak900"].includes(id)?["pitch","reverse"]:[];
     for(const [k,v] of [expected,expected.slice().reverse()]){
       if(k) assert.equal(coupledControl(model.meta,k),v);
     }
     for(const amount of [-1,0,1]){
       articulation.ailerons.now=amount;
       applyDeploy();
-      if (model.meta.betaProp) {
+      if (model.meta.rollSpoilers || ["c208","c208b"].includes(id)) {
         for(const tag of ["L","R"]){
           const up=tag==="L"?amount<0:amount>0;
           assert.equal(pivotById['spoiler_'+tag].quaternion.angleTo(new THREE.Quaternion())>.001,up,id);
@@ -91,6 +91,21 @@ for (const {id} of JSON.parse(fs.readFileSync("data/fleet.json")).aircraft){
       }
     }
     articulation.ailerons.now=0;
+    if(id==="velise"){
+      assert(!articulation.pitch && !articulation.reverse && model.meta.flaperons);
+      for(const side of ["L","R"])
+        assert.equal(pivotById["aileron_"+side].parent,pivotById["flap_"+side]);
+    }
+    if(id==="pmentor" || id==="kodiak900"){
+      const key=id==="pmentor"?"cabin_doors":"flaps";
+      const p=pivotById[id==="pmentor"?"canopy":"flap_L"];
+      articulation[key].now=1;
+      applyDeploy();
+      assert(p.position.x < p.userData.travel.base.x-.1);
+      articulation[key].now=0;
+      applyDeploy();
+      assert(p.position.distanceTo(p.userData.travel.base)<1e-6);
+    }
   }
   if (articulation.gear) { assert(main.length>0, id); wheels++; }
   if (["global5500","global6500","global7500","g500","g600","g700","cl650","g400","g800","global8000","cl3500"].includes(id)) {

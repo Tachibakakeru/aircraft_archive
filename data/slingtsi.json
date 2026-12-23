@@ -6,7 +6,8 @@
     "ja": "4座、ターボ過給動力、長航続距離を備える高性能全金属キット機です。"
   },
   "sources": [
-    "https://slingaircraft.com/aircraft/sling-tsi/"
+    "https://slingaircraft.com/aircraft/sling-tsi/",
+    "https://slingaircraft.com/wp-content/uploads/2026/12/Sling-TSi-Brochure-December-2026.pdf"
   ],
   "partOrder": [
     "overview",
@@ -27,20 +28,46 @@
         "en": "Overall profile",
         "ja": "全体外観"
       },
-      "en": "OVERALL PROFILE",
+      "en": "Overall profile",
       "summary": {
-        "zh": "具四座、渦輪增壓動力與長航程的高性能全金屬套件機。",
-        "en": "A high-performance all-metal four-seat kit aircraft with turbocharged power and long range.",
-        "ja": "4座、ターボ過給動力、長航続距離を備える高性能全金属キット機です。"
+        "zh": "這架四座 Sling TSi 採 916 iS 配置，低翼末端上翹，兩側艙門向上打開。",
+        "en": "This four-seat 916 iS version has upswept tips and a pair of upward-opening doors.",
+        "ja": "916 iS搭載の4席仕様です。上向きの翼端と、両側の上開きドアが見分ける手掛かりです。"
       },
-      "specs": [],
+      "specs": [
+        [
+          "全長",
+          "7.20 m"
+        ],
+        [
+          "翼展",
+          "9.54 m"
+        ],
+        [
+          "機高",
+          "2.40 m"
+        ]
+      ],
       "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
+        "zh": "本模型以 Sling TSi 為準，採 4 葉槳。照片用於外觀比對，個別實機的年份和選配可能不同。",
+        "en": "The model represents a Sling TSi with 4 blades. Reference photos may show different model years or equipment.",
+        "ja": "模型はSling TSiの4枚プロペラ仕様です。比較用写真は年式や装備が異なる場合があります。"
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/slingtsi/overview.jpg?v=a2267ed16d23",
+          "caption": {
+            "zh": "Sling TSi N73TY · 整體外型（裁切）",
+            "en": "Sling TSi N73TY · Overall profile (crop)",
+            "ja": "Sling TSi N73TY · 全体外観（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Sling_TSi_(N73TY,_cn_436SK)_(4-12-2024).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     "cockpit": {
       "name": {
@@ -48,20 +75,29 @@
         "en": "Cockpit",
         "ja": "コックピット"
       },
-      "en": "COCKPIT",
+      "en": "Cockpit",
       "summary": {
-        "zh": "四座並排雙排座艙採大型玻璃航電與雙操縱裝置，定位為快速跨國旅行機。",
-        "en": "The four-seat two-row cockpit combines large glass displays and dual controls for fast cross-country touring.",
-        "ja": "4座2列の操縦室は大型グラス表示と複操縦装置を備え、高速長距離旅行向けです。"
+        "zh": "前後兩排各有兩個座位。兩側艙門繞著頂部鉸鏈向上翻開。",
+        "en": "Two rows of two sit beneath a pair of roof-hinged doors.",
+        "ja": "2席ずつの2列配置です。左右のドアは天井側のヒンジで上に開きます。"
       },
       "specs": [],
-      "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
-      },
+      "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/slingtsi/cockpit.jpg?v=1e6738eec200",
+          "caption": {
+            "zh": "Sling TSi HB-STU · 駕駛艙外觀（裁切）",
+            "en": "Sling TSi HB-STU · Cockpit exterior (crop)",
+            "ja": "Sling TSi HB-STU · 操縦室外観（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Sling_Aircraft_Sling_TSi_%E2%80%98HB-STU%E2%80%99_(54492213026).jpg",
+          "author": "Alan Wilson from Peterborough, Cambs, UK",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
     },
     "windshield": {
       "name": {
@@ -69,62 +105,94 @@
         "en": "Cockpit windows",
         "ja": "コックピット窓"
       },
-      "en": "COCKPIT WINDOWS",
+      "en": "Cockpit windows",
       "summary": {
-        "zh": "寬大風擋、側窗與左右鷗翼門形成明亮座艙；後排另有獨立側窗。",
-        "en": "A broad windshield, side glazing and twin gull-wing doors create a bright cabin, with separate windows for rear occupants.",
-        "ja": "広い前面・側面窓と左右ガルウイングドアが明るい客室を作り、後席にも独立窓があります。"
+        "zh": "斜向後上方的前風擋與兩側門窗分開。開門後可看見固定的前窗柱。",
+        "en": "The swept windscreen stays attached to the fuselage. Raise the doors to isolate its side pillars.",
+        "ja": "後ろへ傾斜した前面風防は固定式です。ドアを開くと左右の柱が分かります。"
       },
       "specs": [],
-      "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
-      },
+      "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/slingtsi/windshield.jpg?v=d67a6ccd18bd",
+          "caption": {
+            "zh": "Sling TSi G-OTSI · 駕駛艙外窗（裁切）",
+            "en": "Sling TSi G-OTSI · Cockpit windows (crop)",
+            "ja": "Sling TSi G-OTSI · コックピット窓（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Sling_Aircraft_Sling_4_TSI_%E2%80%98G-OTSI%E2%80%99_(51532897393).jpg",
+          "author": "Alan Wilson from Peterborough, Cambs, UK",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
     },
     "fuselage": {
       "name": {
-        "zh": "機身與艙門",
-        "en": "Fuselage and doors",
-        "ja": "胴体とドア"
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
       },
-      "en": "FUSELAGE AND DOORS",
+      "en": "Fuselage",
       "summary": {
-        "zh": "全金屬四座機身比 Sling 2 更長更深，容納後排、行李與渦輪增壓動力系統。",
-        "en": "The all-metal four-seat fuselage is longer and deeper than the Sling 2, accommodating rear seats, baggage and turbocharged systems.",
-        "ja": "全金属4座胴体はSling 2より長く深く、後席、荷物、ターボ系統を収容します。"
+        "zh": "後窗沿機背線條收窄。從左後方看可找到行李艙口，套件機細節依實機而異。",
+        "en": "Aft glazing follows the roof taper. Look for the baggage door on the left. Details vary between builds.",
+        "ja": "後席の窓は機体に沿って細くなります。荷物扉は左後方にあり、細部は製作者により異なります。"
       },
       "specs": [],
-      "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
-      },
+      "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/slingtsi/fuselage.jpg?v=ec25aa1d6c07",
+          "caption": {
+            "zh": "Sling TSi N73TY · 機身（裁切）",
+            "en": "Sling TSi N73TY · Fuselage (crop)",
+            "ja": "Sling TSi N73TY · 胴体（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Sling_TSi_(N73TY,_cn_436SK)_(4-12-2024).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     "engine": {
       "name": {
-        "zh": "動力系統",
-        "en": "Powerplant",
-        "ja": "動力系統"
+        "zh": "引擎與螺旋槳",
+        "en": "Engine and propeller",
+        "ja": "エンジンとプロペラ"
       },
-      "en": "POWERPLANT",
+      "en": "Engine and propeller",
       "summary": {
-        "zh": "動力為 1 × Rotax 916 iS；安裝方式依機型用途在效率、冷卻、噪音與維護性之間取捨。",
-        "en": "Power comes from 1 × Rotax 916 iS; its installation balances efficiency, cooling, noise and maintainability.",
-        "ja": "動力は1 × Rotax 916 iSで、搭載方式は効率、冷却、騒音、整備性を両立します。"
+        "zh": "模型採 Rotax 916 iS 和 DUC 四葉槳。實拍可見其他裝機配置，包含三葉槳。",
+        "en": "This model pairs the Rotax 916 iS with a four-blade DUC. The reference aircraft include three-blade installations.",
+        "ja": "模型は916 iSとDUCの4枚プロペラです。実機写真には3枚の仕様も含まれます。"
       },
-      "specs": [],
-      "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
-      },
+      "specs": [
+        [
+          "型號",
+          "1 × Rotax 916 iS"
+        ]
+      ],
+      "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/slingtsi/engine.jpg?v=e77aea7527d1",
+          "caption": {
+            "zh": "Sling TSi G-OTSI · 引擎與螺旋槳（裁切）",
+            "en": "Sling TSi G-OTSI · Engine and propeller (crop)",
+            "ja": "Sling TSi G-OTSI · エンジンとプロペラ（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Sling_Aircraft_Sling_4_TSI_%E2%80%98G-OTSI%E2%80%99_(51532897393).jpg",
+          "author": "Alan Wilson from Peterborough, Cambs, UK",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
     },
     "wingtip": {
       "name": {
@@ -132,41 +200,59 @@
         "en": "Wingtip",
         "ja": "翼端"
       },
-      "en": "WINGTIP",
+      "en": "Wingtip",
       "summary": {
-        "zh": "翼尖外形配合該機的速度範圍與誘導阻力需求；部分滑翔機使用可更換翼尖或翼端小翼。",
-        "en": "The tip geometry suits the aircraft's speed range and induced-drag goals; some sailplanes use interchangeable tips or winglets.",
-        "ja": "翼端形状は速度域と誘導抵抗に合わせ、一部グライダーは交換翼端やウイングレットを使います。"
+        "zh": "小型翼尖向上折起。從正面可看出它和主翼的上反角不同。",
+        "en": "The tip turns up more steeply than the rest of the wing. Look head-on to separate it from the dihedral.",
+        "ja": "正面から見ると、翼端が主翼の上反角よりも急に立ち上がります。"
       },
       "specs": [],
-      "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
-      },
+      "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/slingtsi/wingtip.jpg?v=054012cc0d12",
+          "caption": {
+            "zh": "Sling TSi HB-STU · 翼尖（裁切）",
+            "en": "Sling TSi HB-STU · Wingtip (crop)",
+            "ja": "Sling TSi HB-STU · 翼端（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Sling_Aircraft_Sling_TSi_%E2%80%98HB-STU%E2%80%99_(54492213026).jpg",
+          "author": "Alan Wilson from Peterborough, Cambs, UK",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
     },
     "wing": {
       "name": {
         "zh": "主翼",
-        "en": "Main wing",
+        "en": "Wing",
         "ja": "主翼"
       },
-      "en": "MAIN WING",
+      "en": "Wing",
       "summary": {
-        "zh": "低翼油箱與襟翼兼顧較高巡航速度、四座載重及合理的起降性能。",
-        "en": "Low-wing fuel capacity and flaps balance higher cruise speed, four-seat payload and practical field performance.",
-        "ja": "低翼内燃料とフラップが高い巡航速度、4座搭載量、実用的な離着陸性能を両立します。"
+        "zh": "低翼後緣內段是襟翼，外段是副翼。從翼下觀察放下襟翼時露出的鉸鏈支架。",
+        "en": "Flaps are inboard and ailerons outboard on the low wing. Look underneath to see the brackets exposed as flaps lower.",
+        "ja": "低翼の後縁は内側がフラップ、外側が補助翼です。フラップを下げて下面のヒンジ金具を確認できます。"
       },
       "specs": [],
-      "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
-      },
+      "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/slingtsi/wing.jpg?v=202a675d0fac",
+          "caption": {
+            "zh": "Sling TSi HB-STU · 主翼（裁切）",
+            "en": "Sling TSi HB-STU · Wing (crop)",
+            "ja": "Sling TSi HB-STU · 主翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Sling_Aircraft_Sling_TSi_%E2%80%98HB-STU%E2%80%99_(54492213026).jpg",
+          "author": "Alan Wilson from Peterborough, Cambs, UK",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
     },
     "vstab": {
       "name": {
@@ -174,20 +260,29 @@
         "en": "Vertical stabilizer",
         "ja": "垂直尾翼"
       },
-      "en": "VERTICAL STABILIZER",
+      "en": "Vertical stabilizer",
       "summary": {
-        "zh": "單一垂直尾翼與方向舵提供航向穩定及側滑修正，尺寸配合低速控制需求。",
-        "en": "A single fin and rudder provide directional stability and sideslip correction, sized for low-speed authority.",
-        "ja": "単一垂直尾翼と方向舵が方向安定と横滑り修正を担い、低速操縦に合わせた面積を持ちます。"
+        "zh": "從機尾看，前方垂直安定面保持固定，後方方向舵左右偏轉，控制機鼻偏航。",
+        "en": "From behind, the fin remains fixed as the rudder deflects left and right to control yaw.",
+        "ja": "後方から見ると、固定された垂直安定板の後ろで方向舵が左右に動き、機首の向きを変えます。"
       },
       "specs": [],
-      "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
-      },
+      "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/slingtsi/vstab.jpg?v=9b1fc63fcb03",
+          "caption": {
+            "zh": "Sling TSi N73TY · 垂直尾翼（裁切）",
+            "en": "Sling TSi N73TY · Vertical stabilizer (crop)",
+            "ja": "Sling TSi N73TY · 垂直尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Sling_TSi_(N73TY,_cn_436SK)_(4-12-2024).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     "hstab": {
       "name": {
@@ -195,20 +290,29 @@
         "en": "Horizontal stabilizer",
         "ja": "水平尾翼"
       },
-      "en": "HORIZONTAL STABILIZER",
+      "en": "Horizontal stabilizer",
       "summary": {
-        "zh": "水平尾翼與升降舵負責俯仰穩定；其安裝高度與翼面形狀用來避開主翼或螺旋槳擾流。",
-        "en": "The tailplane and elevators provide pitch stability, positioned to manage wing or propeller wake.",
-        "ja": "水平尾翼と昇降舵がピッチ安定を担い、主翼やプロペラ後流を考慮して配置されます。"
+        "zh": "水平安定面前段保持固定，後緣的左右升降舵同步偏轉，控制俯仰。",
+        "en": "The forward tailplane stays fixed. The two trailing elevators move together to control pitch.",
+        "ja": "前方の水平安定板は固定され、後縁の左右の昇降舵が一緒に動いてピッチを制御します。"
       },
       "specs": [],
-      "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
-      },
+      "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/slingtsi/hstab.jpg?v=46de4f31ac51",
+          "caption": {
+            "zh": "Sling TSi N73TY · 水平尾翼（裁切）",
+            "en": "Sling TSi N73TY · Horizontal stabilizer (crop)",
+            "ja": "Sling TSi N73TY · 水平尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Sling_TSi_(N73TY,_cn_436SK)_(4-12-2024).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     "gear": {
       "name": {
@@ -216,20 +320,29 @@
         "en": "Landing gear",
         "ja": "着陸装置"
       },
-      "en": "LANDING GEAR",
+      "en": "Landing gear",
       "summary": {
-        "zh": "固定式前三點起落架使用流線輪罩，以較低複雜度換取可靠性，同時控制巡航阻力。",
-        "en": "Fixed tricycle gear uses streamlined fairings, trading retractable complexity for reliability while limiting cruise drag.",
-        "ja": "固定前輪式脚は流線形カバーを使い、引込機構の複雑さを避けながら巡航抵抗を抑えます。"
+        "zh": "三個輪罩包覆固定輪架上的機輪，降低外露輪胎的阻力。起飛後輪罩仍在原處。",
+        "en": "Fairings reduce drag around the three fixed wheels. All three remain visible in the climb.",
+        "ja": "固定脚の三つの車輪にフェアリングを付けて抵抗を減らします。上昇中も外から見えます。"
       },
       "specs": [],
-      "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
-      },
+      "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/slingtsi/gear.jpg?v=2ee706181cae",
+          "caption": {
+            "zh": "Sling TSi G-OTSI · 起落架（裁切）",
+            "en": "Sling TSi G-OTSI · Landing gear (crop)",
+            "ja": "Sling TSi G-OTSI · 着陸装置（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Sling_Aircraft_Sling_4_TSI_%E2%80%98G-OTSI%E2%80%99_(51532897393).jpg",
+          "author": "Alan Wilson from Peterborough, Cambs, UK",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
     }
   },
   "specifications": {
@@ -245,14 +358,22 @@
     ],
     "尺寸": [
       [
+        "全長",
+        "7.20 m"
+      ],
+      [
         "翼展",
         "9.54 m"
+      ],
+      [
+        "機高",
+        "2.40 m"
       ]
     ],
     "性能": [
       [
-        "航程／續航",
-        "1,852 km (1,000 nmi)"
+        "操作航程",
+        "1,666 km (900 nmi)"
       ]
     ],
     "發動機": [

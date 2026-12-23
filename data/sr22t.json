@@ -6,7 +6,8 @@
     "ja": "高高度で性能を維持しやすいSR22のターボ過給型です。"
   },
   "sources": [
-    "https://cirrusaircraft.com/aircraft/sr-series/"
+    "https://cirrusaircraft.com/aircraft/sr-series/",
+    "https://cirrusaircraft.com/wp-content/uploads/2024/02/SRSeries_G7_ProductBrochure_2026.pdf"
   ],
   "specifications": {
     "機組員與載客": [
@@ -21,13 +22,21 @@
     ],
     "尺寸": [
       [
+        "全長",
+        "7.92 m"
+      ],
+      [
         "翼展",
-        "11.7 m"
+        "11.68 m"
+      ],
+      [
+        "機高",
+        "2.70 m"
       ]
     ],
     "性能": [
       [
-        "飛行距離（滿載）",
+        "操作航程",
         "1,891 km (1,021 nmi)"
       ]
     ],
@@ -37,5 +46,341 @@
         "1 × Continental TSIO-550-K"
       ]
     ]
-  }
+  },
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "en": "Overall profile",
+      "summary": {
+        "zh": "SR22T 保留 SR 系列低翼與固定輪架，本模型呈現渦輪增壓與選配四葉槳的組合。",
+        "en": "This turbocharged SR retains the low wing and fixed gear. The model shows an optional four-blade fit.",
+        "ja": "低翼と固定脚を受け継ぐターボ型です。模型ではオプションの4枚プロペラを装備しています。"
+      },
+      "specs": [
+        [
+          "全長",
+          "7.92 m"
+        ],
+        [
+          "翼展",
+          "11.68 m"
+        ],
+        [
+          "機高",
+          "2.70 m"
+        ]
+      ],
+      "fact": {
+        "zh": "本模型以 Cirrus SR22T G7+ 為準，採 4 葉槳。照片用於外觀比對，個別實機的年份和選配可能不同。",
+        "en": "The model represents a Cirrus SR22T G7+ with 4 blades. Reference photos may show different model years or equipment.",
+        "ja": "模型はCirrus SR22T G7+の4枚プロペラ仕様です。比較用写真は年式や装備が異なる場合があります。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/sr22t/overview.jpg?v=0e0870342960",
+          "caption": {
+            "zh": "SR22T G7 N618LB · 整體外型（裁切）",
+            "en": "SR22T G7 N618LB · Overall profile (crop)",
+            "ja": "SR22T G7 N618LB · 全体外観（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cirrus_SR22T_G7_GTS_(N618LB,_cn_9754)_(4-10-2024).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "左右前門上掀，兩排乘員共用。G7+ 座艙配備 Safe Return 自動降落功能。",
+        "en": "Both rows use the two lifting doors. G7+ equipment includes Safe Return emergency autoland.",
+        "ja": "左右の上開きドアを前後席で共用します。G7+には緊急自動着陸機能Safe Returnがあります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/sr22t/cockpit.jpg?v=224ff4de6b70",
+          "caption": {
+            "zh": "SR22T G7 N410AS · 駕駛艙外觀（裁切）",
+            "en": "SR22T G7 N410AS · Cockpit exterior (crop)",
+            "ja": "SR22T G7 N410AS · 操縦室外観（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cirrus_SR22T_G7_GTS_(N410AS,_cn_9822)_(4-9-2024).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "en": "Cockpit windows",
+      "summary": {
+        "zh": "斜向後上方的前風擋與兩側門窗分開。開門後可看見固定的前窗柱。",
+        "en": "The swept windscreen stays attached to the fuselage. Raise the doors to isolate its side pillars.",
+        "ja": "後ろへ傾斜した前面風防は固定式です。ドアを開くと左右の柱が分かります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/sr22t/windshield.jpg?v=20ca5f134214",
+          "caption": {
+            "zh": "SR22T G7 N618LB · 駕駛艙外窗（裁切）",
+            "en": "SR22T G7 N618LB · Cockpit windows (crop)",
+            "ja": "SR22T G7 N618LB · コックピット窓（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cirrus_SR22T_G7_GTS_(N618LB,_cn_9754)_(4-10-2024).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "機背有 CAPS 整機降落傘收納區，左側後窗下方另有行李艙口。模型只呈現傘艙外蓋。",
+        "en": "The CAPS parachute is packed under the upper skin. Only the cover is shown. Look below the left rear window for the baggage hatch.",
+        "ja": "機体用パラシュートCAPSは背面に収納されます。模型では外蓋を再現。左後方の窓の下には荷物扉があります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/sr22t/fuselage.jpg?v=72a8d85872ab",
+          "caption": {
+            "zh": "SR22T G7 N410AS · 機身（裁切）",
+            "en": "SR22T G7 N410AS · Fuselage (crop)",
+            "ja": "SR22T G7 N410AS · 胴体（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cirrus_SR22T_G7_GTS_(N410AS,_cn_9822)_(4-9-2024).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎與螺旋槳",
+        "en": "Engine and propeller",
+        "ja": "エンジンとプロペラ"
+      },
+      "en": "Engine and propeller",
+      "summary": {
+        "zh": "Continental TSIO-550-K 採渦輪增壓。螺旋槳有不同選配，無法只靠槳葉數識別 T 型。",
+        "en": "The TSIO-550-K is turbocharged. Propeller options vary, so blade count alone cannot identify a T.",
+        "ja": "TSIO-550-Kはターボ過給式です。プロペラには選択肢があり、枚数だけではT型と断定できません。"
+      },
+      "specs": [
+        [
+          "型號",
+          "1 × Continental TSIO-550-K"
+        ]
+      ],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/sr22t/engine.jpg?v=30cc42410d38",
+          "caption": {
+            "zh": "SR22T G7 N410AS · 引擎與螺旋槳（裁切）",
+            "en": "SR22T G7 N410AS · Engine and propeller (crop)",
+            "ja": "SR22T G7 N410AS · エンジンとプロペラ（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cirrus_SR22T_G7_GTS_(N410AS,_cn_9822)_(4-9-2024).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "副翼外側是固定翼尖，可從航行燈的位置分辨左右。左紅、右綠以駕駛面向前方為準。",
+        "en": "A fixed tip lies beyond the aileron. Position lights are red on the pilot’s left and green on the right.",
+        "ja": "補助翼の外に固定翼端があります。前を向いた操縦者から見て左が赤、右が緑の位置灯です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/sr22t/wingtip.jpg?v=ed40ff120a3b",
+          "caption": {
+            "zh": "SR22T G7 VH-VWA · 翼尖（裁切）",
+            "en": "SR22T G7 VH-VWA · Wingtip (crop)",
+            "ja": "SR22T G7 VH-VWA · 翼端（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cirrus_SR22T_G7_GTS_(VH-VWA)_at_Wagga_Wagga_Airport.jpg",
+          "author": "Bidgee",
+          "license": "CC BY-SA 3.0 au",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/au/deed.en"
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "外翼前緣有一道階差，讓內外翼在大迎角下的氣流分離情形不同。副翼位於階差外側。",
+        "en": "The outboard leading-edge cuff changes how flow separates along the span at high angles of attack. Find the aileron outboard of the step.",
+        "ja": "外翼前縁の段差で、大迎角時の剥離の仕方が内翼と外翼で変わります。補助翼は外側です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/sr22t/wing.jpg?v=97750243e1be",
+          "caption": {
+            "zh": "SR22T G7 VH-VWA · 主翼（裁切）",
+            "en": "SR22T G7 VH-VWA · Wing (crop)",
+            "ja": "SR22T G7 VH-VWA · 主翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cirrus_SR22T_G7_GTS_(VH-VWA)_at_Wagga_Wagga_Airport.jpg",
+          "author": "Bidgee",
+          "license": "CC BY-SA 3.0 au",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/au/deed.en"
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "Vertical stabilizer",
+      "summary": {
+        "zh": "從機尾看，前方垂直安定面保持固定，後方方向舵左右偏轉，控制機鼻偏航。",
+        "en": "From behind, the fin remains fixed as the rudder deflects left and right to control yaw.",
+        "ja": "後方から見ると、固定された垂直安定板の後ろで方向舵が左右に動き、機首の向きを変えます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/sr22t/vstab.jpg?v=6ff4e0d271b4",
+          "caption": {
+            "zh": "SR22T G7 N618LB · 垂直尾翼（裁切）",
+            "en": "SR22T G7 N618LB · Vertical stabilizer (crop)",
+            "ja": "SR22T G7 N618LB · 垂直尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cirrus_SR22T_G7_GTS_(N618LB,_cn_9754)_(4-10-2024).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "Horizontal stabilizer",
+      "summary": {
+        "zh": "水平安定面前段保持固定，後緣的左右升降舵同步偏轉，控制俯仰。",
+        "en": "The forward tailplane stays fixed. The two trailing elevators move together to control pitch.",
+        "ja": "前方の水平安定板は固定され、後縁の左右の昇降舵が一緒に動いてピッチを制御します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/sr22t/hstab.jpg?v=fcf8a95fa16b",
+          "caption": {
+            "zh": "SR22T G7 N618LB · 水平尾翼（裁切）",
+            "en": "SR22T G7 N618LB · Horizontal stabilizer (crop)",
+            "ja": "SR22T G7 N618LB · 水平尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cirrus_SR22T_G7_GTS_(N618LB,_cn_9754)_(4-10-2024).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "三個輪罩包覆固定輪架上的機輪，降低外露輪胎的阻力。起飛後輪罩仍在原處。",
+        "en": "Fairings reduce drag around the three fixed wheels. All three remain visible in the climb.",
+        "ja": "固定脚の三つの車輪にフェアリングを付けて抵抗を減らします。上昇中も外から見えます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/sr22t/gear.jpg?v=613224dbe8e9",
+          "caption": {
+            "zh": "SR22T G7 N410AS · 起落架（裁切）",
+            "en": "SR22T G7 N410AS · Landing gear (crop)",
+            "ja": "SR22T G7 N410AS · 着陸装置（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cirrus_SR22T_G7_GTS_(N410AS,_cn_9822)_(4-9-2024).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
+    }
+  },
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }

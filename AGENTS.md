@@ -4,7 +4,7 @@
 
 「天空檔案 / SKY ARCHIVE」是部署在 Cloudflare Pages 的純靜態航空資料網站與 PWA。它有四個可獨立瀏覽、可經驗證後編輯並發布的資料庫：
 
-1. **飛行器圖鑑**：210 個機型的資料、規格、家族、比較與可互動的 Three.js 3D 檢視器；其中 96 型已有 3D，114 型待補。
+1. **飛行器圖鑑**：210 個機型的資料、規格、家族、比較與可互動的 Three.js 3D 檢視器；其中 106 型已有 3D，104 型待補。
 2. **機場與跑道**：85,587 座機場的搜尋、跑道、衛星圖、比較、收藏與資料編輯。
 3. **全球航空公司**：目前 594 家航空公司的公司資料、呼號、機隊、樞紐、航線、收藏與航線地圖。
 4. **航空小知識**：84 個三語航空知識條目，以座艙／飛航場景的可滑動互動 UI 呈現。
@@ -270,3 +270,14 @@ A320neo 與 A321neo 共用建模程式。使用 Blender 依序執行 `tools/buil
 - 210 型中 96 型有 3D，114 型待補。以 Blender 背景執行 `tools/build_ga_blender.py -- <id>` 重建 c172、c182、c182t、c206、c208、c208b、archerlx、archerdx、da20、da40。以對應的 .blend 執行 `tools/check_ga_blender.py` 後再執行 `tools/export_blender_glb.py`。詳見 models/blender/README.md。
 - `fixedGear` 保留三輪接地與旋轉，不建輪艙或輪架俯仰。`takeoffFlaps: 0` 略過放襟翼階段。定距槳只有轉速，可變距槳將葉片掛在轉軸下。Caravan 以 `betaProp` 連鎖正槳距、低轉速與反推，滾轉擾流板共用副翼通道，左右分別檢查。T206H 以 `flapDoorLock` 互鎖襟翼與貨門。再次修改時測試來回操作及切換途中的指令。
 - 這批每架配十個三語部位及十張有來源的局部實拍。DA20、DA40 的模型和規格分別採 C1 與 NG，系列索引仍保留。
+
+### v300｜第二批固定腳單發機（2026-12-23）
+
+- 圖鑑 210 型，106 型有模型，104 型待補。GA 管線再加入 kodiak900、sr20、sr22、sr22t、p2010、pmentor、velise、slingtsi、rv10、rv14。每型要同步生成 Blender、v2、動畫 GLB、縮圖與剪影，並檢查十個部位的三語說明與實拍授權。重建與選型依據見 models/blender/README.md。
+- P-Mentor 艙罩和 Kodiak 900 襟翼用 surfaces[].travel，分別測旋轉與平移，注意 Blender 到網站的軸序及縮放。Velis 左右襟副翼用父子樞紐疊加下偏和滾轉。betaProp 表示正反槳距連鎖，不代表有滾轉擾流板。機腹艙蓋、門框、支柱、主輪和襟翼要做中途淨空檢查。
+- 以 tools/check_ga_blender.py 檢查各 .blend，另以 tools/check_takeoff.cjs 驗證檢視器，試匯入動畫 GLB 並檢查 v2 解碼後的退化三角形。舊型號可能缺新旗標，保留既有行為。
+
+### v301｜GA 曲面與分扇艙門（2026-12-23）
+
+- 這批十型連同 c208、c208b 共十二型。重建與檢查見 models/blender/README.md。辨型先比對原廠三視圖與實拍的駕駛窗外形、窗數、輪軸、翼根與尾段。沿機身長度取足截面，保留尾錐、垂尾根、輪罩與翼尖的曲率，避免把連續彎曲的翼尖做成獨立直板。
+- 兩款 Caravan 的左貨門下扇繞垂直軸向前開 180°，和右側登機梯、Kodiak 900 左側踏階不同。改動時以 check_ga_blender.py 檢查門片、窗數、輪架根部、機腹蓋和襟翼軌罩。這十二型用 make_thumb.py 的 --solid 選項重建卡片。

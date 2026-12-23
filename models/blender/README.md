@@ -560,3 +560,40 @@ python tools/build_silhouettes.py
 ```
 
 每型取 301 個姿態檢查指定接觸對，包含槳尖對地、輪胎對輪罩、門對機翼與支柱、舵面與鄰件、襟翼與固定／活動支架。此為離散取樣，未窮舉所有控制組合。另用 `tools/check_takeoff.cjs` 檢查固定輪組、滾轉方向和互鎖映射。
+
+## v300｜高翼、低翼與電動單發（2026-12-23）
+
+這十架沿用上一段的 GA 重建指令，把 c208b 換為表列 ID。Blender 採公尺，表中尺寸按長、翼展、高排列，四捨五入。外形用原廠尺度、公開圖面與照片擬合。照片只供辨識，模型幾何和中性塗裝由腳本建立。每張裁圖的原圖、署名和授權在相應 data/<id>.json 的 parts[].images，應隨圖保留。SR 系列照片包含 G7 或較早期機體，Sling 和 RV 的實拍槳型、整流罩及設備依裝機而異。
+
+| ID | 基準外廓 m | 參考與取捨 |
+|---|---|---|
+| kodiak900 | 11.40 × 13.72 × 4.90 | [Daher 尺寸圖](https://www.ras.de/wp-content/uploads/2022/11/kodiak-900-spec-sheet.pdf)、[五葉槳](https://kodiak.aero/wp-content/uploads/2022/07/2022-K900-12x12-072222_2.pdf#page=12)。PT6A-140A、五葉變距反推、前緣階差、後移下偏襟翼、固定前罩與隨動後罩、兩扇駕駛艙門和左後分扇艙門。機腹分艙與踏階按展示需要簡化。 |
+| sr20 / sr22 / sr22t | 7.92 × 11.68 × 2.70 | [Cirrus 規格比較](https://cirrusaircraft.com/aircraft/sr-series/)、[G7+ 型錄](https://cirrusaircraft.com/wp-content/uploads/2024/02/SRSeries_G7_ProductBrochure_2026.pdf)。依序 IO-390、IO-550-N、TSIO-550-K，三、三、四葉。SR22T 為選配範例，辨型需同時核對進氣、排氣和機號。保留共同的翼型、前緣階差及尾翼，CAPS 僅表現外蓋。 |
+| p2010 | 7.92 × 10.30 × 2.64 | [Tecnam P2010 TDI](https://tecnam.com/aircraft/p2010-tdi/)。採 CD-170，右側第三門與左側行李口分開，另做翼根門楣與全動平尾。 |
+| pmentor | 6.74 × 9.00 × 2.50 | [Tecnam P-Mentor](https://tecnam.com/aircraft/p-mentor/)。兩葉變距、後滑艙罩、開縫襟翼至約 75% 翼展、全動平尾與配平片。 |
+| velise | 6.47 × 10.70 × 2.06 | [Pipistrel](https://www.pipistrel-aircraft.com/products/velis-electro/)、[飛行手冊 §7.3.5](https://www.domergue.aero/wp-content/uploads/Manuel-de-vol-Pipistrel%20-Velis-Electro.pdf#page=180)。E-811 電動定距三葉槳、無支柱高翼、T 尾、向下翼尖。實機下偏 0/9/19 度，網頁連續插值並疊加差動，沒有額外擾流板。 |
+| slingtsi | 7.20 × 9.54 × 2.40 | [Sling TSi](https://slingaircraft.com/aircraft/sling-tsi/)。取 916 iS 及 DUC 四葉配置，兩側上掀門、上翹翼尖、輪罩。航程採原廠網站 10,000 ft 最佳航程巡航條件。 |
+| rv10 / rv14 | 7.44 × 9.68 × 2.64 / 6.43 × 8.23 × 2.49 | [RV-10](https://www.vansaircraft.com/rv-10/)、[RV-14A](https://www.vansaircraft.com/rv-14/)、[系列三視圖](https://www.vansaircraft.com/wp-content/uploads/2019/10/3-VIEW-ALL-RV.pdf)。前者四座上掀雙門，後者雙座前掀艙罩，兩者都採前三點式。rv14 不代表尾輪版。官網航程表單位為 statute miles。 |
+
+這批都是固定輪架，不建立輪艙門、收放或多軸輪架俯仰。轉速是動畫百分比，反推降到 18% 為檢視器的低轉展示值。襟翼行程、舵角、艙罩位移、支架、檢查蓋、輪距與內裝均為近似。未據照片補畫客機渦扇的旋轉錐漩渦。網站以原生滑桿連續展示，GLB 以單段動畫示範，不模擬空氣動力或飛行操作程序。
+
+修改後逐型重跑 301 個姿態，包括獨立、連動與反向輸入。用檢視器的 takeoff 測試重驗有無滾轉擾流板、反推、平移、襟副翼上下層及三輪運動。檢查 JSON 解碼後所有三角面及 GLB 匯入後的局部矩陣。抽樣不涵蓋所有可能的操作組合。
+
+### v301｜三款高翼渦槳機與九款 GA 外形精修
+
+| 展示機型 | 原廠圖面與照片 | 模型取捨 |
+|---|---|---|
+| Kodiak 900 | [Daher 三視圖 p.3](https://www.ras.de/wp-content/uploads/2022/11/kodiak-900-spec-sheet.pdf#page=3) · [N830YB 左側](https://commons.wikimedia.org/wiki/File:Daher_Kodiak_900_N830YB_FDK_MD2.jpg) | 主輪距依圖示公制 3.48 m，尾翼展 6.19 m。左側駕駛門後三扇固定窗與上貨門兩窗，踏階隨下門，兩側高位排氣、輪罩和整合式腹艙。 |
+| Caravan 675 | [Textron 圖 1、§4](https://tadistributors.com/wp-content/uploads/2016/03/SD-675-Unit-0580-to-TBD-2016-Feb.pdf#page=6) · [N740TA](https://commons.wikimedia.org/wiki/File:Cessna_208_Caravan_675_%28N740TA,_cn_20800704%29_%284-9-2024%29.jpg) | 以未裝腹艙的三葉客運版為例，含駕駛窗每側六扇，輪軸距約 3.54 m。 |
+| Grand Caravan EX | [Textron 圖 1、§4](https://africair.com/wp-content/uploads/2016/03/SD-Grand-Caravan-EX-Unit-5265-to-TBD-2016-Feb.pdf#page=6) · [TI-BKW](https://commons.wikimedia.org/wiki/File:TI-BKW_-_Cessna_208B_Grand_Caravan_EX_-_Sansa_LIR_260225.jpg) | 示範選配腹艙的四葉配置，含駕駛窗每側八扇，輪軸距約 4.05 m。機高採上節新版產品卡，圖 1 是較早年式。 |
+
+兩型 Caravan 左後貨門上掀、下扇向前轉 180°，右客門下扇帶踏階。腹艙開口位置和分隔方式、把手、排氣、輪架、裝配間隙、舵角與鉸鏈時序均為外觀示意。尺寸依前兩節列示的公制規格，曲面依圖面與照片近似，未取得原廠 CAD。三視圖與照片僅用於比對。
+
+同批 sr20、sr22、sr22t、p2010、pmentor、velise、slingtsi、rv10、rv14 更新機鼻、尾段、垂尾根與翼尖，帶輪罩的型號重做輪罩弧面。SR22 與 SR22T 的座艙、機身、主翼、輪架及尾翼仍採相同外殼，分別依三、四葉範例配置動力組。P2010、Sling 和 Velis 依個別翼尖照片處理上翹或下彎。
+
+重建沿用 v299 指令。最後兩項改用下列命令，透過 --solid 保留兩色圖鑑樣式並填滿窗框與大面積薄板，剪影以實際幾何重新投影。替換機型 ID 即可逐架輸出。
+
+```powershell
+python tools/make_thumb.py models/kodiak900.json assets/thumb_kodiak900.png --solid
+python -c "from tools.build_silhouettes import silhouette; silhouette('kodiak900')"
+```

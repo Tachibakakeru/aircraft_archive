@@ -554,6 +554,8 @@ def export_model(model_id, blend_name, source, control_specs, anchor_points, con
             entry['motion'] = r['motion']
         if 'rpm' in r:
             entry['rpm'] = r['rpm']
+        if 'travel' in r:
+            entry['travel'] = world(r['travel'])
         surfaces.append(entry)
     assert all(s['e'] for s in surfaces), [s['id'] for s in surfaces if not s['e']]
     ids = [s['id'] for s in surfaces]

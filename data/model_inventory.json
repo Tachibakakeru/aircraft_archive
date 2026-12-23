@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-23",
   "fleetCount": 210,
-  "modelCount": 96,
-  "missingCount": 114,
+  "modelCount": 106,
+  "missingCount": 104,
   "missing": [
     {
       "id": "c929",
@@ -185,21 +185,6 @@
       "manufacturer": "Piper"
     },
     {
-      "id": "sr20",
-      "name": "Cirrus SR20 G7+",
-      "manufacturer": "Cirrus Aircraft"
-    },
-    {
-      "id": "sr22",
-      "name": "Cirrus SR22 G7+",
-      "manufacturer": "Cirrus Aircraft"
-    },
-    {
-      "id": "sr22t",
-      "name": "Cirrus SR22T G7+",
-      "manufacturer": "Cirrus Aircraft"
-    },
-    {
       "id": "da42",
       "name": "Diamond DA42-VI",
       "manufacturer": "Diamond Aircraft"
@@ -230,24 +215,9 @@
       "manufacturer": "Daher"
     },
     {
-      "id": "kodiak900",
-      "name": "Daher Kodiak 900",
-      "manufacturer": "Daher"
-    },
-    {
       "id": "pc12pro",
       "name": "Pilatus PC-12 PRO",
       "manufacturer": "Pilatus"
-    },
-    {
-      "id": "pmentor",
-      "name": "Tecnam P-Mentor",
-      "manufacturer": "Tecnam"
-    },
-    {
-      "id": "p2010",
-      "name": "Tecnam P2010",
-      "manufacturer": "Tecnam"
     },
     {
       "id": "p2006t",
@@ -410,29 +380,9 @@
       "manufacturer": "CubCrafters"
     },
     {
-      "id": "rv10",
-      "name": "Van's Aircraft RV-10",
-      "manufacturer": "Van's Aircraft"
-    },
-    {
-      "id": "rv14",
-      "name": "Van's Aircraft RV-14 / 14A",
-      "manufacturer": "Van's Aircraft"
-    },
-    {
       "id": "sling2",
       "name": "Sling 2",
       "manufacturer": "Sling Aircraft"
-    },
-    {
-      "id": "slingtsi",
-      "name": "Sling TSi",
-      "manufacturer": "Sling Aircraft"
-    },
-    {
-      "id": "velise",
-      "name": "Pipistrel Velis Electro",
-      "manufacturer": "Pipistrel"
     },
     {
       "id": "explorer",

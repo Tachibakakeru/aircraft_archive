@@ -6,7 +6,9 @@
     "ja": "大人4名を搭載できる低翼・前輪式の高速旅行用キット機です。"
   },
   "sources": [
-    "https://www.vansaircraft.com/rv-10/"
+    "https://www.vansaircraft.com/rv-10/",
+    "https://www.vansaircraft.com/wp-content/uploads/2019/01/10FLY-2-19-Screen.pdf",
+    "https://www.vansaircraft.com/wp-content/uploads/2019/10/3-VIEW-ALL-RV.pdf"
   ],
   "partOrder": [
     "overview",
@@ -27,20 +29,46 @@
         "en": "Overall profile",
         "ja": "全体外観"
       },
-      "en": "OVERALL PROFILE",
+      "en": "Overall profile",
       "summary": {
-        "zh": "可載四名成人、採低翼與前三點起落架的高速旅行套件機。",
-        "en": "A fast four-adult touring kit aircraft with a low wing and tricycle landing gear.",
-        "ja": "大人4名を搭載できる低翼・前輪式の高速旅行用キット機です。"
+        "zh": "RV-10 的兩排座椅位於低翼上方。從側面能看出前門後方另有一組後座側窗。",
+        "en": "Two rows sit over the low wing of the RV-10. Look for the second set of windows behind the doors.",
+        "ja": "低翼の上に2列の座席が並びます。ドアの後方に後席の窓があるのが特徴です。"
       },
-      "specs": [],
+      "specs": [
+        [
+          "全長",
+          "7.44 m"
+        ],
+        [
+          "翼展",
+          "9.68 m"
+        ],
+        [
+          "機高",
+          "2.64 m"
+        ]
+      ],
       "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
+        "zh": "本模型以 Van’s RV-10 為準，採 2 葉槳。照片用於外觀比對，個別實機的年份和選配可能不同。航程採 260 hp、總重條件、8,000 英尺及 55% 功率的資料，原廠以英里列示。",
+        "en": "The model represents a Van’s RV-10 with 2 blades. Reference photos may show different model years or equipment. Range is for the 260 hp installation at gross weight, 8,000 ft and 55% power, quoted in statute miles.",
+        "ja": "模型はVan’s RV-10の2枚プロペラ仕様です。比較用写真は年式や装備が異なる場合があります。航続距離は260 hpの総重量時、高度8,000 ft、出力55%での値で、原表は法定マイルです。"
       },
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/rv10/overview.jpg?v=2e3ed7cb5360",
+          "caption": {
+            "zh": "Van’s RV-10 · 整體外型（裁切）",
+            "en": "Van’s RV-10 · Overall profile (crop)",
+            "ja": "Van’s RV-10 · 全体外観（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Van%27s_RV-10_(N359FW,_cn_40319)_(5-27-2023).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     "cockpit": {
       "name": {
@@ -48,20 +76,29 @@
         "en": "Cockpit",
         "ja": "コックピット"
       },
-      "en": "COCKPIT",
+      "en": "Cockpit",
       "summary": {
-        "zh": "前排並排雙座、後排再容納兩名成人，採雙操縱桿與旅行機航電配置。",
-        "en": "Two side-by-side front seats and two adult rear seats use dual sticks and a touring-oriented avionics panel.",
-        "ja": "前席並列2座と成人用後席2座を備え、複操縦桿と旅行向け計器盤を採用します。"
+        "zh": "前後兩排各有兩個座位。兩側艙門繞著頂部鉸鏈向上翻開。",
+        "en": "Two rows of two sit beneath a pair of roof-hinged doors.",
+        "ja": "2席ずつの2列配置です。左右のドアは天井側のヒンジで上に開きます。"
       },
       "specs": [],
-      "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
-      },
+      "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/rv10/cockpit.jpg?v=0ef192187a61",
+          "caption": {
+            "zh": "Van’s RV-10 · 駕駛艙外觀（裁切）",
+            "en": "Van’s RV-10 · Cockpit exterior (crop)",
+            "ja": "Van’s RV-10 · 操縦室外観（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:G-XRVX_Vans_RV-10_(9682356826).jpg",
+          "author": "Aeroprints.com",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ]
     },
     "windshield": {
       "name": {
@@ -69,62 +106,94 @@
         "en": "Cockpit windows",
         "ja": "コックピット窓"
       },
-      "en": "COCKPIT WINDOWS",
+      "en": "Cockpit windows",
       "summary": {
-        "zh": "前風擋與側窗形成寬廣四座座艙視野，左右大型鷗翼門是 RV-10 的明顯特徵。",
-        "en": "Broad windshield and side glazing surround the four-seat cabin; large gull-wing doors are a clear RV-10 cue.",
-        "ja": "広い前面・側面窓が4座客室を囲み、大型ガルウイングドアがRV-10の特徴です。"
+        "zh": "斜向後上方的前風擋與兩側門窗分開。開門後可看見固定的前窗柱。",
+        "en": "The swept windscreen stays attached to the fuselage. Raise the doors to isolate its side pillars.",
+        "ja": "後ろへ傾斜した前面風防は固定式です。ドアを開くと左右の柱が分かります。"
       },
       "specs": [],
-      "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
-      },
+      "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/rv10/windshield.jpg?v=599bc8c5997d",
+          "caption": {
+            "zh": "Van’s RV-10 · 駕駛艙外窗（裁切）",
+            "en": "Van’s RV-10 · Cockpit windows (crop)",
+            "ja": "Van’s RV-10 · コックピット窓（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Van%27s_RV-10_(N359FW,_cn_40319)_(5-27-2023).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     "fuselage": {
       "name": {
-        "zh": "機身與艙門",
-        "en": "Fuselage and doors",
-        "ja": "胴体とドア"
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
       },
-      "en": "FUSELAGE AND DOORS",
+      "en": "Fuselage",
       "summary": {
-        "zh": "RV-10 的機身比雙座 RV 系列更深更長，提供四個成人座位與後方行李空間。",
-        "en": "The RV-10 fuselage is deeper and longer than two-seat RVs, providing four adult seats and aft baggage space.",
-        "ja": "RV-10の胴体は2座RVより深く長く、成人4席と後部荷物室を備えます。"
+        "zh": "後窗沿機背線條收窄。從左後方看可找到行李艙口，套件機細節依實機而異。",
+        "en": "Aft glazing follows the roof taper. Look for the baggage door on the left. Details vary between builds.",
+        "ja": "後席の窓は機体に沿って細くなります。荷物扉は左後方にあり、細部は製作者により異なります。"
       },
       "specs": [],
-      "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
-      },
+      "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/rv10/fuselage.jpg?v=462e9a1668b1",
+          "caption": {
+            "zh": "Van’s RV-10 · 機身（裁切）",
+            "en": "Van’s RV-10 · Fuselage (crop)",
+            "ja": "Van’s RV-10 · 胴体（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N104AZ_2014_Vans_RV-10_C-N_41226_(30501453253).jpg",
+          "author": "Tomás Del Coro from Las Vegas, Nevada, USA",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
     },
     "engine": {
       "name": {
-        "zh": "動力系統",
-        "en": "Powerplant",
-        "ja": "動力系統"
+        "zh": "引擎與螺旋槳",
+        "en": "Engine and propeller",
+        "ja": "エンジンとプロペラ"
       },
-      "en": "POWERPLANT",
+      "en": "Engine and propeller",
       "summary": {
-        "zh": "動力為 1 × Lycoming IO-540；安裝方式依機型用途在效率、冷卻、噪音與維護性之間取捨。",
-        "en": "Power comes from 1 × Lycoming IO-540; its installation balances efficiency, cooling, noise and maintainability.",
-        "ja": "動力は1 × Lycoming IO-540で、搭載方式は効率、冷却、騒音、整備性を両立します。"
+        "zh": "模型以 IO-540 六缸和雙葉槳為例。套件機的整流罩和螺旋槳會因製作者而異。",
+        "en": "An IO-540 six and a two-blade propeller illustrate one build. Cowl and propeller choices vary by builder.",
+        "ja": "IO-540と2枚プロペラの組み合わせを例にしています。カウリングとプロペラは製作者により異なります。"
       },
-      "specs": [],
-      "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
-      },
+      "specs": [
+        [
+          "型號",
+          "1 × Lycoming IO-540"
+        ]
+      ],
+      "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/rv10/engine.jpg?v=da3511a14c3a",
+          "caption": {
+            "zh": "Van’s RV-10 · 引擎與螺旋槳（裁切）",
+            "en": "Van’s RV-10 · Engine and propeller (crop)",
+            "ja": "Van’s RV-10 · エンジンとプロペラ（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:G-XRVX_Vans_RV-10_(9682356826).jpg",
+          "author": "Aeroprints.com",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ]
     },
     "wingtip": {
       "name": {
@@ -132,41 +201,59 @@
         "en": "Wingtip",
         "ja": "翼端"
       },
-      "en": "WINGTIP",
+      "en": "Wingtip",
       "summary": {
-        "zh": "翼尖外形配合該機的速度範圍與誘導阻力需求；部分滑翔機使用可更換翼尖或翼端小翼。",
-        "en": "The tip geometry suits the aircraft's speed range and induced-drag goals; some sailplanes use interchangeable tips or winglets.",
-        "ja": "翼端形状は速度域と誘導抵抗に合わせ、一部グライダーは交換翼端やウイングレットを使います。"
+        "zh": "副翼外側是固定翼尖，可從航行燈的位置分辨左右。左紅、右綠以駕駛面向前方為準。",
+        "en": "A fixed tip lies beyond the aileron. Position lights are red on the pilot’s left and green on the right.",
+        "ja": "補助翼の外に固定翼端があります。前を向いた操縦者から見て左が赤、右が緑の位置灯です。"
       },
       "specs": [],
-      "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
-      },
+      "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/rv10/wingtip.jpg?v=c9b5bae6f3a0",
+          "caption": {
+            "zh": "Van’s RV-10 · 翼尖（裁切）",
+            "en": "Van’s RV-10 · Wingtip (crop)",
+            "ja": "Van’s RV-10 · 翼端（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N104AZ_2014_Vans_RV-10_C-N_41226_(30501453253).jpg",
+          "author": "Tomás Del Coro from Las Vegas, Nevada, USA",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
     },
     "wing": {
       "name": {
         "zh": "主翼",
-        "en": "Main wing",
+        "en": "Wing",
         "ja": "主翼"
       },
-      "en": "MAIN WING",
+      "en": "Wing",
       "summary": {
-        "zh": "懸臂低翼採無支柱全金屬結構與大型襟翼，重點是高速巡航、穩定進場及旅行載重。",
-        "en": "The all-metal cantilever low wing and large flaps balance fast cruise, stable approaches and touring payload.",
-        "ja": "全金属片持ち低翼と大型フラップが高速巡航、安定進入、旅行搭載量を両立します。"
+        "zh": "低翼後緣內段是襟翼，外段是副翼。從翼下觀察放下襟翼時露出的鉸鏈支架。",
+        "en": "Flaps are inboard and ailerons outboard on the low wing. Look underneath to see the brackets exposed as flaps lower.",
+        "ja": "低翼の後縁は内側がフラップ、外側が補助翼です。フラップを下げて下面のヒンジ金具を確認できます。"
       },
       "specs": [],
-      "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
-      },
+      "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/rv10/wing.jpg?v=c0ad25e3600a",
+          "caption": {
+            "zh": "Van’s RV-10 · 主翼（裁切）",
+            "en": "Van’s RV-10 · Wing (crop)",
+            "ja": "Van’s RV-10 · 主翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Van%27s_RV-10_(N359FW,_cn_40319)_(5-27-2023).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     "vstab": {
       "name": {
@@ -174,20 +261,29 @@
         "en": "Vertical stabilizer",
         "ja": "垂直尾翼"
       },
-      "en": "VERTICAL STABILIZER",
+      "en": "Vertical stabilizer",
       "summary": {
-        "zh": "單一垂直尾翼與方向舵提供航向穩定及側滑修正，尺寸配合低速控制需求。",
-        "en": "A single fin and rudder provide directional stability and sideslip correction, sized for low-speed authority.",
-        "ja": "単一垂直尾翼と方向舵が方向安定と横滑り修正を担い、低速操縦に合わせた面積を持ちます。"
+        "zh": "從機尾看，前方垂直安定面保持固定，後方方向舵左右偏轉，控制機鼻偏航。",
+        "en": "From behind, the fin remains fixed as the rudder deflects left and right to control yaw.",
+        "ja": "後方から見ると、固定された垂直安定板の後ろで方向舵が左右に動き、機首の向きを変えます。"
       },
       "specs": [],
-      "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
-      },
+      "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/rv10/vstab.jpg?v=68ebbe05c2f4",
+          "caption": {
+            "zh": "Van’s RV-10 · 垂直尾翼（裁切）",
+            "en": "Van’s RV-10 · Vertical stabilizer (crop)",
+            "ja": "Van’s RV-10 · 垂直尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:N104AZ_2014_Vans_RV-10_C-N_41226_(30501453253).jpg",
+          "author": "Tomás Del Coro from Las Vegas, Nevada, USA",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ]
     },
     "hstab": {
       "name": {
@@ -195,20 +291,29 @@
         "en": "Horizontal stabilizer",
         "ja": "水平尾翼"
       },
-      "en": "HORIZONTAL STABILIZER",
+      "en": "Horizontal stabilizer",
       "summary": {
-        "zh": "水平尾翼與升降舵負責俯仰穩定；其安裝高度與翼面形狀用來避開主翼或螺旋槳擾流。",
-        "en": "The tailplane and elevators provide pitch stability, positioned to manage wing or propeller wake.",
-        "ja": "水平尾翼と昇降舵がピッチ安定を担い、主翼やプロペラ後流を考慮して配置されます。"
+        "zh": "水平安定面前段保持固定，後緣的左右升降舵同步偏轉，控制俯仰。",
+        "en": "The forward tailplane stays fixed. The two trailing elevators move together to control pitch.",
+        "ja": "前方の水平安定板は固定され、後縁の左右の昇降舵が一緒に動いてピッチを制御します。"
       },
       "specs": [],
-      "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
-      },
+      "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/rv10/hstab.jpg?v=dd4a36d2083e",
+          "caption": {
+            "zh": "Van’s RV-10 · 水平尾翼（裁切）",
+            "en": "Van’s RV-10 · Horizontal stabilizer (crop)",
+            "ja": "Van’s RV-10 · 水平尾翼（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Van%27s_RV-10_(N359FW,_cn_40319)_(5-27-2023).jpg",
+          "author": "ZLEA",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ]
     },
     "gear": {
       "name": {
@@ -216,20 +321,29 @@
         "en": "Landing gear",
         "ja": "着陸装置"
       },
-      "en": "LANDING GEAR",
+      "en": "Landing gear",
       "summary": {
-        "zh": "固定式前三點起落架配流線輪罩；它不像多數雙座 RV 提供尾輪版本。",
-        "en": "Fixed tricycle gear carries streamlined wheel fairings; unlike many two-seat RVs, the RV-10 is not offered as a taildragger.",
-        "ja": "固定前輪式脚に流線形ホイールフェアリングを備え、RV-10には多くの2座RVのような尾輪型はありません。"
+        "zh": "三個輪罩包覆固定輪架上的機輪，降低外露輪胎的阻力。起飛後輪罩仍在原處。",
+        "en": "Fairings reduce drag around the three fixed wheels. All three remain visible in the climb.",
+        "ja": "固定脚の三つの車輪にフェアリングを付けて抵抗を減らします。上昇中も外から見えます。"
       },
       "specs": [],
-      "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
-      },
+      "fact": {},
       "bullets": [],
-      "images": []
+      "images": [
+        {
+          "src": "assets/reference/rv10/gear.jpg?v=4a9bc5b9ace0",
+          "caption": {
+            "zh": "Van’s RV-10 · 起落架（裁切）",
+            "en": "Van’s RV-10 · Landing gear (crop)",
+            "ja": "Van’s RV-10 · 着陸装置（トリミング）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:G-XRVX_Vans_RV-10_(9682356826).jpg",
+          "author": "Aeroprints.com",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ]
     }
   },
   "specifications": {
@@ -245,14 +359,22 @@
     ],
     "尺寸": [
       [
+        "全長",
+        "7.44 m"
+      ],
+      [
         "翼展",
         "9.68 m"
+      ],
+      [
+        "機高",
+        "2.64 m"
       ]
     ],
     "性能": [
       [
-        "航程／續航",
-        "—"
+        "操作航程",
+        "1,609 km (1,000 mi)"
       ]
     ],
     "發動機": [
