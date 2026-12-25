@@ -59,8 +59,8 @@ AIRCRAFT = [
     ("pmentor", "Tecnam P-Mentor", "Tecnam", "trainer", "2022", "8.9 m", "最多 2", "約 1,352 km (730 nmi)", "1 × Rotax 912 iS3c", "PMEN", "為初級、儀表與複雜飛行訓練設計的雙座機。", "A two-seat aircraft designed for primary, instrument, and complex-aircraft training.", "初等・計器・複雑機訓練向けの2座機です。", "https://tecnam.com/aircraft/p-mentor/"),
     ("p2010", "Tecnam P2010", "Tecnam", "piston", "2012", "10.3 m", "最多 4", "最多 2,408 km (1,300 nmi)", "1 × Continental CD-170 / Lycoming IO-360", "P201", "金屬機翼與複合材料機身結合的四座高翼旅行機。", "A four-seat high-wing tourer combining metal wings with a composite fuselage.", "金属主翼と複合材胴体を組み合わせた4座高翼旅行機です。", "https://tecnam.com/aircraft/p2010/"),
     ("p2006t", "Tecnam P2006T NG", "Tecnam", "trainer", "2007", "11.4 m", "最多 4", "1,722 km (930 nmi)", "2 × Rotax 912 iS3c", "P200", "以低油耗 Rotax 引擎為特色的四座輕型雙發訓練機。", "A four-seat light twin trainer distinguished by fuel-efficient Rotax engines.", "低燃費Rotaxエンジンを特徴とする4座軽双発練習機です。", "https://tecnam.com/aircraft/p2006t-ng/"),
-    ("p2012", "Tecnam P2012 Traveller", "Tecnam", "utility", "2016", "14.0 m", "最多 11", "1,760 km (950 nmi)", "2 × Lycoming TEO-540-C1A", "P212", "供支線、包機與貨運任務使用的十一座高翼雙發機。", "An eleven-seat high-wing twin for commuter, charter, and cargo missions.", "コミューター、チャーター、貨物任務向けの11座高翼双発機です。", "https://tecnam.com/aircraft/p2012-traveller/"),
-    ("p2012stol", "Tecnam P2012 STOL", "Tecnam", "utility", "2022", "14.0 m", "最多 11", "—", "2 × Lycoming TEO-540-C1A", "P212", "針對短跑道與偏遠社區運輸強化的 P2012 衍生型。", "A P2012 derivative optimized for short runways and remote-community transport.", "短い滑走路と遠隔地域輸送向けに最適化したP2012派生型です。", "https://tecnam.com/aircraft/p2012-stol/"),
+    ("p2012", "Tecnam P2012 Traveller", "Tecnam", "utility", "2016", "14.0 m", "9", "1,852 km (1,000 nmi)", "2 × Lycoming TEO-540-C1A", "P212", "供支線、包機與貨運任務使用的十一座高翼雙發機。", "An eleven-seat high-wing twin for commuter, charter, and cargo missions.", "コミューター、チャーター、貨物任務向けの11座高翼双発機です。", "https://tecnam.com/aircraft/p2012-traveller/"),
+    ("p2012stol", "Tecnam P2012 STOL", "Tecnam", "utility", "2022", "16.6 m", "9", "2,037 km (1,100 nmi)", "2 × Continental GTSIO-520-S", "P212", "針對短跑道與偏遠社區運輸強化的 P2012 衍生型。", "A P2012 derivative optimized for short runways and remote-community transport.", "短い滑走路と遠隔地域輸送向けに最適化したP2012派生型です。", "https://tecnam.com/aircraft/p2012-stol/"),
 ]
 
 
@@ -68,7 +68,7 @@ def detail(row: tuple[str, ...]) -> dict:
     ident, name, _maker, _cat, first, span, occupants, range_, engine, _icao, zh, en, ja, source = row
     return {"title": name, "sub": tr(zh, en, ja), "sources": [source], "specifications": {
         "機組員與載客": [["典型載客量", occupants], ["首飛年份", first]],
-        "尺寸": [["翼展", span]], "性能": [["飛行距離（滿載）", range_]], "發動機": [["型號", engine]],
+        "尺寸": [["翼展", span]], "性能": [["最大航程（客機）" if ident in ("p2012","p2012stol") else "飛行距離（滿載）", range_]], "發動機": [["型號", engine]],
     }}
 
 

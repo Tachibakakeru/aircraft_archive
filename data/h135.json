@@ -7,7 +7,10 @@
   },
   "sources": [
     "https://www.airbus.com/en/products-services/helicopters/civil-helicopters/h135",
-    "https://www.airbus.com/en/products-services/helicopters/civil-helicopters/h135/h135-technical-information"
+    "https://www.airbus.com/en/products-services/helicopters/civil-helicopters/h135/h135-technical-information",
+    "https://www.airbus.com/sites/default/files/2025-01/2868-s-00_en-1.pdf",
+    "https://mediaassets.airbus.com/pm_38_379_379525-we7d9s71ws.pdf?fileName=brochure-h135.pdf",
+    "https://www.omnibrasil.com.br/assets/home/pdf/H135.pdf#page=21"
   ],
   "specifications": {
     "機組員與載客": [
@@ -78,9 +81,9 @@
       },
       "en": "Fuselage",
       "summary": {
-        "zh": "Airbus H135 以尾樑銜接客艙與尾槳。從側面可觀察艙門和尾樑根部的高度差。",
-        "en": "The tail boom of the Airbus H135 connects the cabin to the tail rotor. Compare its height with the door sill.",
-        "ja": "Airbus H135 のテールブームは客室とテールローターを結びます。乗降口との高さの差に注目してください。"
+        "zh": "這架高滑橇 H135 採救護艙配置。兩側滑門讓醫護人員上下機，機尾的對開式艙門則讓擔架沿機身縱向進出。",
+        "en": "On this high-skid H135 the crew use sliding cabin doors. Rear clamshells open a straight path for a stretcher.",
+        "ja": "ハイスキッドの救急仕様。側面のスライドドアから医療スタッフが乗降し、後部の観音開きの扉から担架を搬入します。"
       },
       "specs": [],
       "fact": {},
@@ -155,9 +158,9 @@
       },
       "en": "Powerplant",
       "summary": {
-        "zh": "2 × Safran Arrius 2B2 Plus / Pratt & Whitney PW206B3 · 發動機經傳動系統驅動主旋翼與尾槳。",
-        "en": "2 × Safran Arrius 2B2 Plus / Pratt & Whitney PW206B3 · The transmission drives both main and tail rotors.",
-        "ja": "2 × Safran Arrius 2B2 Plus / Pratt & Whitney PW206B3 · トランスミッションを介して主・尾部ローターを駆動します。"
+        "zh": "T3H 採用兩具 Safran Arrius 2B2 Plus 渦軸引擎。留意主旋翼桅杆兩側的維修口和朝斜後方伸出的排氣管。",
+        "en": "The T3H uses two Safran Arrius 2B2 Plus turboshafts. Look for the inspection panels beside the mast and the exhausts angled aft.",
+        "ja": "T3Hはサフラン製アリウス2B2 Plusを2基搭載。マスト両側に点検口があり、排気管は斜め後ろに伸びます。"
       },
       "specs": [],
       "fact": {},
@@ -185,9 +188,9 @@
       },
       "en": "Main rotor",
       "summary": {
-        "zh": "4 片主旋翼槳葉，直徑 10.4 m。調整總距時，各槳葉繞自身長軸同步變距。",
-        "en": "The 4-blade rotor spans 10.4 m. Changing collective rotates all blades about their spanwise axes together.",
-        "ja": "直径 10.4 m、4 枚ブレード。コレクティブを動かすと全ブレードの取付角が同時に変わります。"
+        "zh": "主旋翼直徑 10.40 公尺，採四葉無軸承設計。實機以複材的彈性變形取代部分機械鉸鏈，模型用轉軸示意總距變化。",
+        "en": "The 10.40 m four-blade rotor uses composite flexures in place of conventional bearings. The model illustrates collective with rigid pivots.",
+        "ja": "直径10.40 mの4枚ブレードには複合材の弾性を利用するベアリングレス方式を採用。模型では回転軸で総ピッチの変化を表します。"
       },
       "specs": [],
       "fact": {},
@@ -215,9 +218,9 @@
       },
       "en": "Tail rotor and fin",
       "summary": {
-        "zh": "涵道包圍尾槳，開口內可看見旋轉的槳葉和固定的支撐結構。",
-        "en": "The shroud surrounds the tail rotor. Look through the duct for the rotating blades and fixed supports.",
-        "ja": "ダクトの中に回転するブレードと固定された支柱が見えます。"
+        "zh": "從機身右側看，涵道內的十片尾槳可調整槳距，另一側的導流葉固定在涵道上。",
+        "en": "Viewed from the right, ten variable-pitch blades turn inside the Fenestron. The guide vanes remain fixed.",
+        "ja": "右側から見ると、フェネストロン内部の10枚の可変ピッチブレードが回転し、反対側の案内羽根は固定されています。"
       },
       "specs": [],
       "fact": {},

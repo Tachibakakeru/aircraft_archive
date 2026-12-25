@@ -7,13 +7,16 @@
   },
   "sources": [
     "https://helicopters.leonardo.com/en/products/aw109-trekker",
-    "https://helicopters.leonardo.com/documents/16114711/0/AW109TrekkerM.pdf/7f347126-be89-33c5-0444-73e06ba59542?t=1738069613065#page=7"
+    "https://helicopters.leonardo.com/documents/16114711/0/AW109TrekkerM.pdf/7f347126-be89-33c5-0444-73e06ba59542?t=1738069613065#page=7",
+    "https://www.easa.europa.eu/cs/downloads/7951/en#page=45",
+    "https://www.sloanehelicopters.com/_/uploads/body_BROCHURE_AW109Trekker.pdf#page=6",
+    "https://kaanair-depo.online/MANUALS/OPERATIONS/OM-B-AW109-Rev-9%202026-10.pdf#page=17"
   ],
   "specifications": {
     "機組員與載客": [
       [
         "典型載客量",
-        "2 + 最多 6"
+        "1–2 + ≤6"
       ],
       [
         "首飛年份",
@@ -22,6 +25,14 @@
     ],
     "尺寸": [
       [
+        "全長",
+        "12.96 m"
+      ],
+      [
+        "機高",
+        "3.60 m"
+      ],
+      [
         "主旋翼直徑",
         "10.83 m"
       ]
@@ -29,7 +40,7 @@
     "性能": [
       [
         "飛行距離（滿載）",
-        "約 828 km"
+        "828 km (447 NM) · 5,000 ft, ISA, MGW, AUX, 0 reserve"
       ]
     ],
     "發動機": [
@@ -78,9 +89,9 @@
       },
       "en": "Fuselage",
       "summary": {
-        "zh": "Leonardo AW109 Trekker 以尾樑銜接客艙與尾槳。從側面可觀察艙門和尾樑根部的高度差。",
-        "en": "The tail boom of the Leonardo AW109 Trekker connects the cabin to the tail rotor. Compare its height with the door sill.",
-        "ja": "Leonardo AW109 Trekker のテールブームは客室とテールローターを結びます。乗降口との高さの差に注目してください。"
+        "zh": "Trekker 沿用 A109S 的長客艙，兩側各有一扇雙窗滑門。行李門在機身左後方。這裡展示兩排面對面的後艙座椅。",
+        "en": "The Trekker uses the stretched A109S cabin with two panes per sliding door. A separate hatch on the left opens into the baggage bay. The two cabin rows here face one another.",
+        "ja": "Trekker は A109S の長い客室を受け継ぎ、左右のスライドドアに窓が 2 枚ずつある。荷物扉は左後方にあり、客室は向かい合わせの 2 列で示した。"
       },
       "specs": [],
       "fact": {},
@@ -155,9 +166,9 @@
       },
       "en": "Powerplant",
       "summary": {
-        "zh": "2 × Pratt & Whitney Canada PW207C · 發動機經傳動系統驅動主旋翼與尾槳。",
-        "en": "2 × Pratt & Whitney Canada PW207C · The transmission drives both main and tail rotors.",
-        "ja": "2 × Pratt & Whitney Canada PW207C · トランスミッションを介して主・尾部ローターを駆動します。"
+        "zh": "兩具 PW207C 並排裝在客艙上方，各有一個後向排氣口。掀開檢查罩可看見兩側引擎和管路的相對位置。",
+        "en": "Two PW207C engines sit side by side above the cabin. Each has an aft-facing exhaust. Open the inspection covers to see the arrangement of the engines and lines.",
+        "ja": "客室上部に PW207C を並列に搭載し、各エンジンに後ろ向きの排気口がある。点検カバーを開くとエンジンと配管の配置が見える。"
       },
       "specs": [],
       "fact": {},
@@ -249,9 +260,9 @@
       },
       "en": "Landing gear",
       "summary": {
-        "zh": "兩側固定滑橇由橫管連接，落地時以滑橇支撐機體。",
-        "en": "Fixed skids joined by cross tubes carry the aircraft on the ground.",
-        "ja": "横パイプで結ばれた固定スキッドで機体を支えます。"
+        "zh": "Trekker 的識別重點是兩支固定滑橇。由側面可見前後斜支柱和外側登機踏板。",
+        "en": "The fixed skids distinguish the Trekker. Look for the two angled legs and the outboard boarding step on each side.",
+        "ja": "固定式スキッドが Trekker の目印。左右に前後の傾いた支柱と乗降用ステップが見える。"
       },
       "specs": [],
       "fact": {},

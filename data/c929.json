@@ -1,6 +1,10 @@
 {
   "title": "COMAC C929",
-  "sub": "研發中機型，尚無 3D 模型；下列規格為官方公布目標值，量產前可能變動",
+  "sub": {
+    "zh": "概念示意｜以早期 CR929 方案為比例參考，現行設計可能變動。",
+    "en": "Concept study based on the earlier CR929 proposal. The design may change.",
+    "ja": "初期の CR929 案を参考にした概念図。現行設計とは異なる場合があります。"
+  },
   "specifications": {
     "機組員與載客": [
       [
@@ -11,17 +15,21 @@
     "尺寸": [
       [
         "全長",
-        "約 63.6 m（目標值，標準型）"
+        "63.3 m (CR929)"
       ],
       [
         "翼展",
-        "約 50.9 m（目標值）"
+        "61.2 m (CR929)"
+      ],
+      [
+        "機高",
+        "17.9 m (CR929)"
       ]
     ],
     "重量": [
       [
         "最大起飛重量（MTOW）",
-        "約 245,000 kg（目標值）"
+        "約 245,000 kg（早期 CR929 方案）"
       ]
     ],
     "性能": [
@@ -37,8 +45,200 @@
     "發動機": [
       [
         "型號",
-        "尚未定案（原規劃俄製 PD-35，俄方退出後改為西方或國產引擎，未正式公布）"
+        "待原廠確認"
       ]
     ]
-  }
+  },
+  "sources": [
+    "https://m.comac.cc/mt/202104/08/t20210408_7312816.shtml",
+    "https://english.comac.cc/news/latest/202607/24/t20260724_7405767.shtml",
+    "https://en.mai.ru/media/news/detail.php?ID=112832",
+    "https://commons.wikimedia.org/wiki/File:C929_model_at_2026_Singapore_Airshow_1.jpg",
+    "https://sadri.comac.cc/cpfw/c929/",
+    "https://www.comac.cc/fujian/2024_zerenbaogao.pdf#page=14"
+  ],
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "外觀",
+        "en": "Exterior",
+        "ja": "外観"
+      },
+      "en": "Exterior",
+      "summary": {
+        "zh": "這架概念機把早期 CR929 的 63.3 公尺機長、61.2 公尺翼展、17.9 公尺機高，與 2026 年航展模型的外觀合在一起。看見的活動機構由本站推演。",
+        "en": "This study combines the early CR929 envelope (63.3 m long, 61.2 m span, 17.9 m high) with details from the 2026 show models. The mechanisms are illustrative.",
+        "ja": "初期の CR929 案（全長63.3 m、全幅61.2 m、全高17.9 m）と2026年の展示模型を参考にしました。可動機構は推定です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "沿著舷窗往後看，深藍色帶從背部下彎，後方有窄紅帶。試著打開前後貨艙，觀察貨艙地板和客艙之間的高低差。",
+        "en": "Follow the blue band from the crown toward the aft windows. Open the lower holds to see how the cargo deck sits below the cabin.",
+        "ja": "青い帯が後部の窓に向かって下がり、その後ろに赤い帯が入ります。前後の貨物扉を開くと客室との高低差が分かります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Flight deck",
+        "ja": "操縦室"
+      },
+      "en": "Flight deck",
+      "summary": {
+        "zh": "展示模型的雷達鼻錐尖端低於機身中線。機鼻上緣經過風擋後，平滑過渡到客艙頂部。",
+        "en": "The tip of the show model’s radome sits below the fuselage centreline. The upper profile blends into the cabin crown behind the flight deck.",
+        "ja": "展示模型のレドーム先端は胴体中心より低く、風防の上から客室の天井に向かって滑らかにつながります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windscreen",
+        "ja": "風防"
+      },
+      "en": "Windscreen",
+      "summary": {
+        "zh": "從正前方看中央窗柱，再轉到側面看窗帶如何收窄。最後一片側窗的上緣向後下降。",
+        "en": "Look at the centre post head-on, then turn to the side to see the taper along the top of the last pane.",
+        "ja": "正面から中央の窓柱を見た後、側面に回ると最後の側窓が後ろほど細くなる様子を確認できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "2026 年新加坡航展模型的翼尖外段逐漸收細並向上彎。從正面看最容易分辨弧度。",
+        "en": "On the 2026 Singapore exhibit the outer wing narrows and curves upward. A head-on view shows the change of curvature.",
+        "ja": "2026年のシンガポール展示模型では、翼端ほど細くなり上に反っています。正面から見ると曲率の変化が分かります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "本模型假設左右各一組雙軸主輪。收輪時先開內門，輪架回平後往內折，最後關門。航展模型未展示這套機構。",
+        "en": "This model assumes twin-axle trucks. The inner doors open, the trucks level and swing inward, and the doors close. The exhibit does not establish these details.",
+        "ja": "左右に各2軸の主脚を仮定しました。内扉が開き、台車が水平に戻って内側へ折れ、最後に扉が閉じます。展示模型からは確認できない部分です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "航展模型有後掠低翼。打開擾流板看板下凹槽，再從翼下比較固定的滑軌和跟著襟翼移動的後段整流罩。分段與行程為示意。",
+        "en": "The exhibition model has swept low wings. Raise the spoilers to see the recesses, then compare the fixed rails with the moving aft fairings under the flaps. Panel layout and travel are estimates.",
+        "ja": "展示模型は後退低翼です。スポイラー下のくぼみ、フラップの固定レールと可動フェアリングを見比べてください。分割と作動量は仮定です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "engine": {
+      "name": {
+        "zh": "動力系統",
+        "en": "Powerplant",
+        "ja": "動力装置"
+      },
+      "en": "Powerplant",
+      "summary": {
+        "zh": "兩具翼下短艙參照航展模型。扇葉數量、整流罩開啟角度和反推套筒皆為運作示意，無法據此辨認量產引擎。",
+        "en": "Two underwing nacelles follow the exhibit. Blade count, cowl travel and reverser sleeves illustrate function and do not identify a production engine.",
+        "ja": "展示模型に合わせた翼下双発です。ブレード枚数、カウルの角度、逆推力装置は仕組みを説明するための仮定です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Fin",
+        "ja": "垂直尾翼"
+      },
+      "en": "Fin",
+      "summary": {
+        "zh": "紅色垂尾與白色 C929 字樣取自航展配色。左右移動方向舵可看見固定尾鰭與活動後緣的分界。",
+        "en": "The red fin and white C929 lettering follow the show livery. Move the rudder to locate its hinge line.",
+        "ja": "展示塗装を参考に、赤い垂直尾翼に白い C929 の文字を入れました。方向舵を動かすと境界が分かります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Tailplane",
+        "ja": "水平尾翼"
+      },
+      "en": "Tailplane",
+      "summary": {
+        "zh": "先調整水平安定面配平，再單獨移動升降舵。前者改變整片尾翼的安裝角，後者只轉動後緣。",
+        "en": "Try stabilizer trim, then the elevators. Trim changes the angle of the whole tailplane, while the elevators move only the trailing edge.",
+        "ja": "水平安定板のトリムと昇降舵を交互に操作して、翼全体の角度の変化と後縁だけの動きを比較できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    }
+  },
+  "partOrder": [
+    "overview",
+    "fuselage",
+    "cockpit",
+    "windshield",
+    "wing",
+    "wingtip",
+    "engine",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }

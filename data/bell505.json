@@ -7,7 +7,7 @@
   },
   "sources": [
     "https://www.bellflight.com/products/bell-505",
-    "https://www.bellflight.com/-/media/site-specific/bell-flight/documents/products/505/bell-505-product-specifications.pdf?hash=D295CEE8CDCBAB8ABC737B3C79056B6D&la=en#page=13"
+    "https://cdn.prod.website-files.com/69962e7c529fad1593d62066/69fb538ffc72fa88d62ad45c_bell-505-product-specifications.pdf#page=12"
   ],
   "specifications": {
     "機組員與載客": [
@@ -78,9 +78,9 @@
       },
       "en": "Fuselage",
       "summary": {
-        "zh": "Bell 505 Jet Ranger X 以尾樑銜接客艙與尾槳。從側面可觀察艙門和尾樑根部的高度差。",
-        "en": "The tail boom of the Bell 505 Jet Ranger X connects the cabin to the tail rotor. Compare its height with the door sill.",
-        "ja": "Bell 505 Jet Ranger X のテールブームは客室とテールローターを結びます。乗降口との高さの差に注目してください。"
+        "zh": "前排兩扇門加左後門。左側前後門對開，方便裝卸大件物品。右後窗固定，獨立的行李艙門設在右側。",
+        "en": "The two forward doors and a left rear door give the 505 a wide opening on the left. The right rear window is fixed, with a separate baggage door farther aft.",
+        "ja": "前席左右のドアと左後方のドアの計3枚。左側は観音開きで大きな荷物を積み込めます。右後方の窓は固定式で、荷物室の扉は右側にあります。"
       },
       "specs": [],
       "fact": {},
@@ -159,9 +159,9 @@
       },
       "en": "Main rotor",
       "summary": {
-        "zh": "2 片主旋翼槳葉，直徑 11.28 m。調整總距時，各槳葉繞自身長軸同步變距。",
-        "en": "The 2-blade rotor spans 11.28 m. Changing collective rotates all blades about their spanwise axes together.",
-        "ja": "直径 11.28 m、2 枚ブレード。コレクティブを動かすと全ブレードの取付角が同時に変わります。"
+        "zh": "雙葉主旋翼直徑 11.28 m，主軸向前傾 3.5°。觀察橫銷下方的槳轂，調整總距時兩片槳葉各繞自己的長軸轉動。",
+        "en": "The 11.28 m two-blade rotor has a 3.5° forward mast tilt. Look below the teeter pin to find the yoke. Both blades change pitch together.",
+        "ja": "直径11.28 mの2枚ブレードで、マストは前に3.5°傾きます。揺動ピンの下にヨークがあり、コレクティブ操作で両方のブレードの取付角が変わります。"
       },
       "specs": [],
       "fact": {},
@@ -236,9 +236,9 @@
       },
       "en": "Landing gear",
       "summary": {
-        "zh": "兩側固定滑橇由橫管連接，落地時以滑橇支撐機體。",
-        "en": "Fixed skids joined by cross tubes carry the aircraft on the ground.",
-        "ja": "横パイプで結ばれた固定スキッドで機体を支えます。"
+        "zh": "這架選用標準滑橇，外寬 1.98 m。前端上翹，下緣有耐磨護板。",
+        "en": "The standard skids measure 1.98 m across, with upturned toes and replaceable wear surfaces.",
+        "ja": "標準スキッドの外幅は1.98 m。先端は上向きで、底部には摩耗を抑えるシューが付きます。"
       },
       "specs": [],
       "fact": {},

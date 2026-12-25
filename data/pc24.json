@@ -7,7 +7,18 @@
   },
   "sources": [
     "https://www.pilatus-aircraft.com/en/fly/pc-24",
-    "https://www.pilatus-aircraft.com/assets/files/Brochures/PC-24/Pilatus-Aircraft-Ltd-PC-24-Factsheet.pdf#page=3"
+    "https://www.pilatus-aircraft.com/assets/files/Brochures/PC-24/Pilatus-Aircraft-Ltd-PC-24-Factsheet.pdf#page=3",
+    "https://www.pilatus-aircraft.com/assets/files/PC-24-Just-The-Facts_2026-05-22-083119_osoc.pdf#page=4",
+    "https://oldwww.pilatus-aircraft.com/data/news/BCA_PC-24_Flight_Review_2018_Non-Printable.pdf",
+    "https://oldwww.pilatus-aircraft.com/data/news/AIN-Article-PC-24-Pilatus-Aircraft-Ltd.pdf",
+    "https://oldwww.pilatus-aircraft.com/data/document/6253d442abb7c814236797.pdf#page=21",
+    "https://2.bp.blogspot.com/-iQWUIhzWoWA/WuDpwwSQqMI/AAAAAAAATx4/dz2KykLBDHw86cuYN1N6oEM5HvPp3pB6wCLcBGAs/s1600/MG_PC-24_3.%2BPrototyp_Pilatus%2BAircraft%2BLtd._HB-VSA_19.04.18_FDH_6589.JPG",
+    "https://cdn.jetphotos.com/full/6/15451_1574617827.jpg",
+    "https://www.flugzeug-bild.de/1200/cat-aviation-hb-vga-pilatus-pc-24-173717.jpg",
+    "https://airwar2.ru/image/idop/aliner/pc24/pc24-2.jpg",
+    "https://www.flugzeug-bild.de/1200/jetfly-aviation-sa-lx-pcc-pilatus-164917.jpg",
+    "https://cimg8.ibsrv.net/gimg/www.rcuniverse.com-vbulletin/1475x936/38471329_1890312204345028_5105148353096712192_o_c1cb1e01cd2c93a3478e51eab8728e6c788491c6.jpg",
+    "https://cdn.nur.kz/images/1200x675/38d4b7c082a2399d.jpeg?version=1"
   ],
   "specifications": {
     "機組員與載客": [
@@ -73,9 +84,9 @@
       },
       "en": "Fuselage",
       "summary": {
-        "zh": "Pilatus PC-24 機長 16.8 m。沿窗列往後看，可以找到客艙段轉入尾錐的位置。",
-        "en": "The Pilatus PC-24 measures 16.8 m. Follow the windows aft to see where the cabin tapers into the tail cone.",
-        "ja": "Pilatus PC-24 の全長は 16.8 m。窓の列から後方に向かうと、尾部にかけて胴体が細くなる様子が分かります。"
+        "zh": "這架以 HB-VSA 示範機為藍本。看向左側，先是下翻的登機梯，經過六扇客艙窗後便是向上打開、寬約 1.25 公尺、高約 1.30 公尺的貨門。右側多一扇客艙窗。",
+        "en": "On HB-VSA the left airstair leads to a row of six windows and a top-hinged cargo door about 1.25 m wide by 1.30 m high. The right side has a seventh cabin window.",
+        "ja": "HB-VSA の左側には下開きの乗降階段、6 枚の客室窓、その後ろに幅約 1.25 m、高さ約 1.30 m の上開き貨物扉があります。右側の客室窓は 7 枚です。"
       },
       "specs": [],
       "fact": {},
@@ -103,9 +114,9 @@
       },
       "en": "Cockpit",
       "summary": {
-        "zh": "機鼻上方的駕駛艙提供前方與側方視野，從機外可辨認風擋和兩側窗柱的位置。",
-        "en": "The flight deck sits above the nose. Look for the front glazing and the posts separating the side windows.",
-        "ja": "機首の上に操縦席があり、外から前面ガラスと側窓の間の柱が確認できます。"
+        "zh": "Pilatus 把這套以 Honeywell Primus Epic 為基礎的座艙稱為 ACE。主儀表板並排三面顯示器，第四面設在中央控制臺，兩位駕駛都能看到。",
+        "en": "Pilatus calls this Honeywell Primus Epic installation the Advanced Cockpit Environment (ACE). Three displays span the panel, with a fourth on the centre console.",
+        "ja": "Honeywell Primus Epic を基にした操縦室を Pilatus は ACE と呼びます。計器板にはディスプレイを 3 面並べ、中央コンソールに 4 面目を置いています。"
       },
       "specs": [],
       "fact": {},
@@ -120,9 +131,9 @@
       },
       "en": "Windshield",
       "summary": {
-        "zh": "比較前風擋下緣與機鼻的接合線，以及左右外側窗框轉折，可辨認不同機型的機頭輪廓。",
-        "en": "Compare the lower edge of the windscreen and the angles of the outer posts to distinguish nose shapes.",
-        "ja": "風防下端と機首のつながり、外側の窓枠の角度が機種を見分ける手掛かりです。"
+        "zh": "兩片前風擋在機鼻中線相接。從側面看，前風擋順著機鼻的斜度向上延伸，兩側各一扇側窗，側窗後緣接近垂直。",
+        "en": "The two forward windscreens meet at a narrow centre post and follow the rise of the nose. A separate side window on each side ends at a nearly vertical aft edge.",
+        "ja": "機首の傾斜に沿う左右の前面ガラスが細い中央の柱で接します。左右に 1 枚ずつある側窓は後縁がほぼ垂直です。"
       },
       "specs": [],
       "fact": {},
@@ -150,9 +161,9 @@
       },
       "en": "Powerplant",
       "summary": {
-        "zh": "2 × Williams FJ44-4A · 發動機裝在後機身兩側，可打開外側風扇整流罩。",
-        "en": "2 × Williams FJ44-4A · The engines mount on the aft fuselage. The outer fan cowls open for access.",
-        "ja": "2 × Williams FJ44-4A · 後部胴体の左右に取り付けられ、外側のファンカウルが開きます。"
+        "zh": "兩具 Williams FJ44-4A 位於後機身兩側，單具起飛推力約 3,420 磅。右發動機有地面安靜供電模式（QPM），可在停機坪為座艙供電。這型機沒有反推套筒。",
+        "en": "Two aft-mounted Williams FJ44-4As each deliver about 3,420 lbf at takeoff. Quiet Power Mode (QPM) on the right engine provides electricity on the ramp. The PC-24 has no thrust reversers.",
+        "ja": "後部の Williams FJ44-4A は 1 基あたり約 3,420 lbf の離陸推力を発生します。右エンジンには駐機中に給電する QPM があり、逆推力装置は装備していません。"
       },
       "specs": [],
       "fact": {},
@@ -167,9 +178,9 @@
       },
       "en": "Wing",
       "summary": {
-        "zh": "翼展 17 m。內側襟翼放下可增加升力，外側副翼以差動控制滾轉。",
-        "en": "Span 17 m. Inboard flaps increase lift and outboard ailerons move differentially to control roll.",
-        "ja": "翼幅 17 m。内側フラップで揚力を増し、外側の補助翼でロールを制御します。"
+        "zh": "雙縫福勒襟翼靠連桿向後、向下展開。每側三塊擾流板中，最內側供地面卸升力，外面兩塊兼作減速板。襟翼放到 8° 以上時，外面兩塊也會配合副翼協助滾轉。",
+        "en": "Links carry the double-slotted Fowler flaps aft and down. Each wing has an inboard ground spoiler and two multifunction panels that act as speed brakes and assist roll with 8° of flap or more.",
+        "ja": "リンクで二重隙間フラップを後下方へ動かします。各翼の最内側は地上用スポイラーで、外側 2 枚は減速用です。フラップが 8° 以上になるとロールも補助します。"
       },
       "specs": [],
       "fact": {},
@@ -184,9 +195,9 @@
       },
       "en": "Wingtip",
       "summary": {
-        "zh": "從正面觀察翼端的上反角與末端曲線。翼尖形狀會影響渦流和誘導阻力。",
-        "en": "Look head-on at the dihedral and tip profile. Tip geometry affects vortices and induced drag.",
-        "ja": "正面から上反角と翼端の曲線を比較できます。翼端形状は渦と誘導抵抗に影響します。"
+        "zh": "由機頭往外看，前緣在中段改變後掠角，外翼漸縮，副翼外端接一小段圓弧翼尖，沒有直立翼尖小翼。",
+        "en": "The leading edge changes sweep partway out. Beyond each aileron the tapered wing ends in a short rounded cap without a vertical winglet.",
+        "ja": "前縁の後退角が途中で変わり、外翼は先細りになります。補助翼の外側には丸い翼端があり、直立したウイングレットはありません。"
       },
       "specs": [],
       "fact": {},
@@ -201,9 +212,9 @@
       },
       "en": "Vertical tail",
       "summary": {
-        "zh": "固定的垂直安定面提供方向穩定性，後緣方向舵控制偏航。",
-        "en": "The fin provides directional stability. The hinged rudder controls yaw.",
-        "ja": "垂直安定板で方向安定性を保ち、後縁の方向舵でヨーを制御します。"
+        "zh": "垂直尾翼前方的長背鰭延伸至發動機上方，後緣方向舵另有窄長配平片。從後方也能看見尾段下方的兩片腹鰭。",
+        "en": "A long dorsal fairing blends the fin into the fuselage above the engines. The rudder has a narrow trim tab. Look below the tail for the paired ventral fins.",
+        "ja": "垂直尾翼前方の背びれはエンジンの上まで伸び、方向舵の後縁には細長いトリムタブがあります。尾部下面には一対の腹びれがあります。"
       },
       "specs": [],
       "fact": {},
@@ -218,9 +229,9 @@
       },
       "en": "Horizontal tail",
       "summary": {
-        "zh": "水平安定面負責縱向穩定，升降舵變動時可從側面觀察後緣偏角。",
-        "en": "The stabilizer provides pitch stability. Observe elevator deflection from the side.",
-        "ja": "水平安定板は縦の安定を保ちます。側面から昇降舵の動きを確認できます。"
+        "zh": "T 形尾翼頂部的水平安定面跨度 6.80 公尺。調整配平時，整片安定面改變角度，後緣的左右升降舵還可以相對安定面偏轉。",
+        "en": "The 6.80 m tailplane sits atop the fin. The stabilizer changes incidence for trim, while the left and right elevators deflect relative to it.",
+        "ja": "幅 6.80 m の水平尾翼は垂直尾翼の頂部にあります。トリムで安定板の取付角が変わり、左右の昇降舵はその後縁で動きます。"
       },
       "specs": [],
       "fact": {},
@@ -235,9 +246,9 @@
       },
       "en": "Landing gear",
       "summary": {
-        "zh": "飛行時將機輪收進輪艙，減少外露部件造成的阻力。可用滑桿檢視收放順序。",
-        "en": "The wheels retract to reduce drag. Use the slider to inspect the extension sequence.",
-        "ja": "飛行中は車輪を収納して抵抗を減らします。スライダーで展開順序を確認できます。"
+        "zh": "單前輪向前收，前門先打開讓輪子通過，收妥後又關上。兩側主輪各有兩條輪胎，支柱向機身中心折入。從下方看仍能看到左右各一個圓形輪面。",
+        "en": "The single nosewheel folds forward through doors that close again. Each main leg carries two tyres and folds inward. One circular wheel face per side remains visible from below.",
+        "ja": "単輪の前脚は前方へ格納し、通過後に前扉が閉じます。左右の主脚は各 2 輪で内側へ折れ、格納後も下から左右 1 輪ずつの側面が見えます。"
       },
       "specs": [],
       "fact": {},

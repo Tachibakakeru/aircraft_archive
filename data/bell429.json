@@ -7,7 +7,7 @@
   },
   "sources": [
     "https://www.bellflight.com/products/bell-429",
-    "https://de.bellflight.com/products/-/media/site-specific/bell-flight/documents/products/429/bell-429-product-specifications.pdf?hash=B4C85562BDA4F57876F7060C497754ED&la=en#page=12"
+    "https://cdn.prod.website-files.com/69962e7c529fad1593d62066/6a05b857633c289d7ecb2392_bell-429-product-specifications.pdf#page=12"
   ],
   "specifications": {
     "機組員與載客": [
@@ -65,9 +65,9 @@
       },
       "en": "Fuselage",
       "summary": {
-        "zh": "Bell 429 以尾樑銜接客艙與尾槳。從側面可觀察艙門和尾樑根部的高度差。",
-        "en": "The tail boom of the Bell 429 connects the cabin to the tail rotor. Compare its height with the door sill.",
-        "ja": "Bell 429 のテールブームは客室とテールローターを結びます。乗降口との高さの差に注目してください。"
+        "zh": "前排兩席，後艙兩排各三席相向。每側客艙的前門片向前打開，後門片滑向機尾。模型另加選配的帶窗後對開門。",
+        "en": "Behind the two crew seats, two rows of three seats face one another. The forward cabin leaves swing open and the larger leaves slide aft. This example has optional glazed rear clamshells.",
+        "ja": "前席の後ろに3席ずつ向かい合わせで配置。客室の前扉は前に開き、後扉は後方へスライドします。オプションの窓付き後部観音扉も再現しています。"
       },
       "specs": [],
       "fact": {},
@@ -146,9 +146,9 @@
       },
       "en": "Main rotor",
       "summary": {
-        "zh": "4 片主旋翼槳葉，直徑 10.97 m。調整總距時，各槳葉繞自身長軸同步變距。",
-        "en": "The 4-blade rotor spans 10.97 m. Changing collective rotates all blades about their spanwise axes together.",
-        "ja": "直径 10.97 m、4 枚ブレード。コレクティブを動かすと全ブレードの取付角が同時に変わります。"
+        "zh": "直徑 10.97 m 的四葉主旋翼，槳尖向後掠。主軸前傾 5°，槳葉預錐角 3°。",
+        "en": "Four swept-tip blades form a 10.97 m rotor with 3° of precone on a mast tilted 5° forward.",
+        "ja": "直径10.97 mの4枚ブレードで、先端は後退しています。プリコーンは3°、マストの前傾は5°です。"
       },
       "specs": [],
       "fact": {},
@@ -163,9 +163,9 @@
       },
       "en": "Tail rotor and fin",
       "summary": {
-        "zh": "外露尾槳藉由變距改變側向推力，用以平衡主旋翼反扭矩並控制偏航。",
-        "en": "Varying exposed tail rotor pitch changes side thrust to balance torque and control yaw.",
-        "ja": "露出型テールローターのピッチを変えて反トルクを打ち消し、ヨーを制御します。"
+        "zh": "直徑 1.65 m 的剪刀式尾槳由兩對雙葉槳錯開疊裝。從機尾看，可以分辨兩層槳轂的位置。",
+        "en": "Two offset pairs of blades form the 1.65 m scissor tail rotor. Look along the tail to see the two separate hub planes.",
+        "ja": "直径1.65 mのシザース式テールローターは、2枚ずつ位相をずらして取り付けます。後方から見ると2組のハブのずれが分かります。"
       },
       "specs": [],
       "fact": {},
@@ -197,9 +197,9 @@
       },
       "en": "Landing gear",
       "summary": {
-        "zh": "兩側固定滑橇由橫管連接，落地時以滑橇支撐機體。",
-        "en": "Fixed skids joined by cross tubes carry the aircraft on the ground.",
-        "ja": "横パイプで結ばれた固定スキッドで機体を支えます。"
+        "zh": "此處呈現外寬 2.67 m 的固定滑橇。另有採用可收放輪式起落架的 429WLG。",
+        "en": "This aircraft has fixed skids measuring 2.67 m across. The 429WLG variant has retractable wheels.",
+        "ja": "この機体は全幅2.67 mの固定スキッド仕様。429WLGは引込式の車輪を採用しています。"
       },
       "specs": [],
       "fact": {},

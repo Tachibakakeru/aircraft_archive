@@ -7,7 +7,9 @@
   },
   "sources": [
     "https://www.airbus.com/en/products-services/helicopters/civil-helicopters/h140",
-    "https://mediaassets.airbus.com/pm_38_688_688059-3629woq429.pdf#page=9"
+    "https://mediaassets.airbus.com/pm_38_688_688059-3629woq429.pdf#page=9",
+    "https://mediaassets.airbus.com/pm_38_688_688050-syo442m7bq.pdf#page=9",
+    "https://www.airbus.com/en/newsroom/press-releases/2025-03-airbus-introduces-the-light-twin-engined-h140-to-its-range"
   ],
   "specifications": {
     "機組員與載客": [
@@ -65,9 +67,9 @@
       },
       "en": "Fuselage",
       "summary": {
-        "zh": "Airbus H140 以尾樑銜接客艙與尾槳。從側面可觀察艙門和尾樑根部的高度差。",
-        "en": "The tail boom of the Airbus H140 connects the cabin to the tail rotor. Compare its height with the door sill.",
-        "ja": "Airbus H140 のテールブームは客室とテールローターを結びます。乗降口との高さの差に注目してください。"
+        "zh": "機尾採高尾樑與對開門，便於把擔架沿平坦的艙底送入。模型依 2025 年展示機與救護配置估製，量產細節仍可能變動。",
+        "en": "The high boom leaves room for a stretcher to pass through the rear clamshells onto the flat deck. This study represents the 2025 demonstrator and a medical fit. Production details may change.",
+        "ja": "高いテールブームの下で観音開きの扉を開け、平らな床に担架を搬入できます。2025年の展示機と救急仕様を参考にしており、量産仕様は変更される場合があります。"
       },
       "specs": [],
       "fact": {},
@@ -116,9 +118,9 @@
       },
       "en": "Powerplant",
       "summary": {
-        "zh": "2 × Safran Arrius 2E · 發動機經傳動系統驅動主旋翼與尾槳。",
-        "en": "2 × Safran Arrius 2E · The transmission drives both main and tail rotors.",
-        "ja": "2 × Safran Arrius 2E · トランスミッションを介して主・尾部ローターを駆動します。"
+        "zh": "兩具 Safran Arrius 2E 安裝在客艙上方，留意機身兩側朝外後方的排氣口。",
+        "en": "Two Safran Arrius 2E engines sit above the cabin. Their outlets point outboard and aft.",
+        "ja": "客室上部にサフラン製アリウス2Eを2基搭載。排気口は機体の両側から斜め後方を向いています。"
       },
       "specs": [],
       "fact": {},
@@ -133,9 +135,9 @@
       },
       "en": "Main rotor",
       "summary": {
-        "zh": "5 片主旋翼槳葉，直徑 10.8 m。調整總距時，各槳葉繞自身長軸同步變距。",
-        "en": "The 5-blade rotor spans 10.8 m. Changing collective rotates all blades about their spanwise axes together.",
-        "ja": "直径 10.8 m、5 枚ブレード。コレクティブを動かすと全ブレードの取付角が同時に変わります。"
+        "zh": "五葉無軸承主旋翼直徑 10.80 公尺。展示時，調整總距會同時改變五片槳葉的角度。",
+        "en": "The five-blade bearingless rotor spans 10.80 m. Changing collective in the viewer adjusts all five blades together.",
+        "ja": "直径10.80 mの5枚のベアリングレス主回転翼です。模型では総ピッチの操作で5枚の角度が一緒に変わります。"
       },
       "specs": [],
       "fact": {},
@@ -167,9 +169,9 @@
       },
       "en": "Horizontal tail",
       "summary": {
-        "zh": "尾樑上的水平安定面可在前飛時提供俯仰穩定性。",
-        "en": "The horizontal stabilizer contributes to pitch stability in forward flight.",
-        "ja": "水平安定板は前進飛行中のピッチ安定性に寄与します。"
+        "zh": "向上看，水平尾翼位在垂直尾翼頂端。與 H145 相比，H140 的尾樑兩側少了一對低置翼面。",
+        "en": "Look up for the horizontal stabilizer on top of the fin. The low horizontal surfaces on either side of the H145 boom are absent.",
+        "ja": "水平安定板は垂直尾翼の上端にあります。H145のようにテールブームの左右から低い位置に張り出していません。"
       },
       "specs": [],
       "fact": {},

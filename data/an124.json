@@ -9,7 +9,22 @@
     "https://www.antonov.com/en/history/an-124-ruslan",
     "https://www.antonov.com/en/file/V5hQc2hGrJGRs?inline=1",
     "https://antonov.com/en/upgrade",
-    "https://www.volga-dnepr.com/en/fleet/an-124/ts/"
+    "https://www.volga-dnepr.com/en/fleet/an-124/ts/",
+    "https://www.antonov.com/en/file/V5hQc2hGrJGRs?inline=1#page=3",
+    "https://janes.migavia.com/ukr/antonov/an-124.html",
+    "https://lib.ulstu.ru/venec/disk/2014/Behtir_6.pdf#page=10",
+    "https://www.captg.ca/docs/pdf/AircraftLoadTables.pdf#page=41",
+    "https://www.austrianwings.info/2011/05/fotobericht-an-124-in-linz/",
+    "https://www.volga-dnepr.com/files/com-vda-edition-4-en.pdf#page=59",
+    "https://antonov-airlines.aero/methods/ramps",
+    "https://tech.wikireading.ru/19579",
+    "https://www.antonov.com/en/file/V5hQc2hGrJGRs?inline=1#page=13",
+    "https://lib.ulstu.ru/venec/disk/2014/Behtir_6.pdf#page=9",
+    "https://lib.ulstu.ru/venec/disk/2014/Behtir_6.pdf#page=18",
+    "https://motorsich.com/files/92-D-18T.pdf",
+    "https://www.faqs.org/docs/air/v2003m09.html",
+    "https://en.wikipedia.org/wiki/Progress_D-18T",
+    "https://www.militaryaircraft.de/pictures/civilian/aircraft/An-124/index.html"
   ],
   "specifications": {
     "機組員與載客": [
@@ -29,11 +44,11 @@
     "尺寸": [
       [
         "全長",
-        "69.10 m"
+        "69.1 m"
       ],
       [
         "翼展",
-        "73.30 m"
+        "73.3 m"
       ],
       [
         "機高",
@@ -95,7 +110,11 @@
     "fuselage",
     "gear",
     "vstab",
-    "cockpit"
+    "cockpit",
+    "windshield",
+    "wing",
+    "wingtip",
+    "hstab"
   ],
   "parts": {
     "overview": {
@@ -128,7 +147,11 @@
           "73.30 m"
         ]
       ],
-      "fact": {},
+      "fact": {
+        "zh": "這架模型以 UR-82029 的藍尾塗裝為準。從機頭看，飛行甲板高於貨艙，裝載時只有下方的機鼻罩上掀。從機尾看，單垂尾和四具引擎是辨認 An-124 的線索。",
+        "en": "The model depicts UR-82029 in its blue-tail livery. The flight deck remains fixed above the nose visor as it swings up for loading. Look for a single fin and four engines to identify the Ruslan.",
+        "ja": "青い垂直尾翼を持つ時期の UR-82029 をモデルにした。前方から見ると、操縦室は固定されたまま、その下の機首扉だけが上がる。後方からは単垂直尾翼と4基のエンジンが目印になる。"
+      },
       "bullets": [],
       "images": []
     },
@@ -140,9 +163,9 @@
       },
       "en": "ENGINE",
       "summary": {
-        "zh": "四具 D-18T 掛在高置後掠翼下；An-225 採相同引擎系列，但增加至六具。",
-        "en": "Four D-18Ts hang beneath the swept high wing. The An-225 uses six engines from the same family.",
-        "ja": "高い後退翼の下にD-18Tを4基装備。An-225は同系統を6基装備する。"
+        "zh": "四具 D-18T 掛在高翼下。正面可見直徑 2.33 公尺的風扇和 33 片扭轉葉片。從側面開啟反推，可觀察外套筒後移，露出讓旁通氣流轉向的格柵。風扇罩則分左右開啟，供地面維修。",
+        "en": "Four D-18Ts hang beneath the high wing. Look into an inlet to see 33 twisted fan blades spanning 2.33 m. Viewed from the side, the reverser sleeve slides aft to uncover cascades that redirect bypass air. The two fan cowl halves open for maintenance.",
+        "ja": "高翼の下に D-18T を4基搭載。正面からは直径2.33 mのファンに並ぶ33枚のねじれたブレードが見える。逆噴射ではスリーブが後退し、バイパス流を曲げるカスケードが現れる。整備用のファンカウルは左右に開く。"
       },
       "specs": [
         [
@@ -162,9 +185,9 @@
       },
       "en": "FUSELAGE / DOORS",
       "summary": {
-        "zh": "抬高駕駛艙之下是機鼻貨門，機尾亦具裝卸口，民用機貨艙約 36.5 × 6.4 × 4.4 m。",
-        "en": "A nose cargo opening sits below the raised flight deck, with aft access as well. The civil hold is about 36.5 × 6.4 × 4.4 m.",
-        "ja": "高い操縦室の下に機首貨物扉があり、後部にも荷役口がある。民間型の貨物室は約36.5 × 6.4 × 4.4 m。"
+        "zh": "民用型貨艙約長 36.5、寬 6.4、高 4.4 公尺。開啟前艙裝載可看見機鼻上掀、前部支腳放下、機身前傾，最後四節貨橋伸到地面。切到機尾，可看見耐壓門折疊、兩側門打開、上門掀起與主坡道下降。",
+        "en": "The civil hold is about 36.5 m long, 6.4 m wide and 4.4 m high. Watch the visor rise, jacks deploy and airframe kneel before the four-section front ramp reaches the ground. At the rear, the pressure bulkhead folds, the side doors open and the upper door rises above the lowering ramp.",
+        "ja": "民間型の貨物室は長さ約36.5 m、幅6.4 m、高さ4.4 m。前方からの積み込みでは機首扉が上がり、支柱を下ろして機体を前傾させ、4分割のランプを地面まで展開する。後部では与圧隔壁が折り畳まれ、左右の扉が開き、上扉が上がってランプが下がる。"
       },
       "specs": [
         [
@@ -192,7 +215,11 @@
           "120 t (An-124-100) / 150 t (An-124-100M-150)"
         ]
       ],
-      "fact": {},
+      "fact": {
+        "zh": "為避免接地設備互相干涉，模型在前傾前會先收妥後坡道和登機梯。前傾角、液壓缸和開門時序依公開照片與裝載資料推估。",
+        "en": "The model stows the rear ramp and airstair before kneeling. The pitch angle, hydraulic mechanisms and opening sequence are approximations based on loading guides and photographs.",
+        "ja": "模型では地面に接する装備の干渉を防ぐため、前傾する前に後部ランプと搭乗はしごを格納する。前傾角、油圧機構、扉の作動順は荷役資料と写真からの推定。"
+      },
       "bullets": [],
       "images": []
     },
@@ -204,12 +231,16 @@
       },
       "en": "LANDING GEAR",
       "summary": {
-        "zh": "前起落架能降低機鼻以協助裝卸，單垂尾則是與 An-225 雙垂尾區分的重點。",
-        "en": "The nose gear can lower the loading height; the single fin distinguishes it from the twin-finned An-225.",
-        "ja": "前脚を下げて荷役高さを抑えられる。単垂直尾翼はAn-225との識別点。"
+        "zh": "兩組雙輪前起落架向前收起。主起落架左右各五排，每排各有兩輪，依序向內折入機身兩側的整流罩。全機共 24 輪。滑行轉彎時，兩組前輪和最前兩排主輪都參與轉向。",
+        "en": "Two twin-wheel nose legs fold forward. Five twin-wheel main legs on each side fold inboard into the side fairings, giving 24 wheels in all. The nose units and the first two rows of main gear assist steering on the ground.",
+        "ja": "左右の前脚は各2輪で前方へ収納する。主脚は片側5列、各脚2輪で、胴体側部のフェアリングへ内向きに折り畳む。合計24輪。地上では前脚と主脚前方2列が操向に加わる。"
       },
       "specs": [],
-      "fact": {},
+      "fact": {
+        "zh": "從側面觀察前傾裝載。模型以主輪第三排為支點，前兩排縮短、後兩排伸長，讓五排主輪保持接地。轉向角和支柱行程為示意。",
+        "en": "Watch from the side during kneeling. In the model, the third main row forms the pivot. The forward two rows shorten and the aft two extend, keeping all five rows on the ground. Steering angles and strokes are illustrative.",
+        "ja": "横から前傾動作を見ると、模型では主脚の3列目を支点として、前2列が縮み、後ろ2列が伸びて、5列すべてが接地した状態を保つ。操向角と支柱のストロークは模式的に表した。"
+      },
       "bullets": [],
       "images": []
     },
@@ -221,9 +252,9 @@
       },
       "en": "VERTICAL STABILIZER",
       "summary": {
-        "zh": "機尾採單垂尾；與 An-225 的雙垂尾輪廓不同。",
-        "en": "The Ruslan has a single fin, in contrast to the twin-finned An-225.",
-        "ja": "ルスランは単垂直尾翼を採用し、An-225の双垂直尾翼とは異なる。"
+        "zh": "藍色垂尾的後緣有上下兩段方向舵。從後方操作方向舵時，可看見兩段一起偏轉，向左或向右最多 25°。An-225 則有兩片垂尾。",
+        "en": "The blue fin carries upper and lower rudder sections. Watch both deflect together, up to 25° to either side. The An-225 has two fins.",
+        "ja": "青い垂直尾翼の後縁に上下2分割の方向舵がある。後方から見ると両方が連動して左右に最大25°動く。An-225 は垂直尾翼を2枚備える。"
       },
       "specs": [],
       "fact": {},
@@ -259,6 +290,74 @@
           "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
         }
       ]
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windscreen",
+        "ja": "風防"
+      },
+      "en": "Windscreen",
+      "summary": {
+        "zh": "從正面看，風擋沿機頭上層弧面向兩側展開。下方另有較小的下視窗。掀起機鼻時，注意風擋與機鼻罩之間的分界。",
+        "en": "The windshield wraps around the raised flight deck. Look below it for the smaller downward-view windows. Open the visor to see the boundary between the moving nose and the fixed glazing.",
+        "ja": "上段の操縦室を囲むように風防が左右に回り込み、その下には下方を見るための小窓がある。機首扉を開くと、動く機首と固定された窓の境界が分かる。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "翼尖沒有向上折起的翼梢小翼。從機頭正面看，可沿著下反的機翼找到紅色翼尖、航行燈和後緣的放電刷。",
+        "en": "There is no upturned winglet. From ahead, follow the downward slope of the wing out to the red tip. Inspect the navigation light and static wicks near the trailing edge.",
+        "ja": "上向きのウイングレットはない。正面から下反角の付いた主翼をたどると赤い翼端に行き着く。翼端灯と後縁の放電索も確認できる。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "主翼翼展 73.3 公尺。由後方沿單側機翼看，三段單縫襟翼會沿滑軌向後、向下伸出，外側是分段副翼。前緣另有六段縫翼。從上方打開擾流板，可以看見板下的凹槽與支承。",
+        "en": "The span is 73.3 m. From aft, watch three single-slotted flap sections per side extend aft and down along their tracks, inboard of the split ailerons. Each leading edge carries six slats. Viewed from above, the raised spoilers reveal recessed bays and supports.",
+        "ja": "翼幅は73.3 m。後方から見ると片翼3分割の一重隙間フラップがレールに沿って後下方に伸び、その外側に分割式補助翼がある。前縁スラットは片翼6枚。上からスポイラーを開くと収納部と支持構造が見える。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Tailplane",
+        "ja": "水平尾翼"
+      },
+      "en": "Tailplane",
+      "summary": {
+        "zh": "水平尾翼後緣共有四段升降舵，左右各兩段。從側面操作滑桿，可觀察後緣上偏 30° 與下偏 20° 的差異。",
+        "en": "Each half of the tailplane has two elevator sections. From the side, compare the upward limit of 30° with the downward limit of 20°.",
+        "ja": "水平尾翼の後縁に左右各2枚、計4枚の昇降舵がある。側面からスライダーを操作すると、上げ30°と下げ20°の違いを確認できる。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
     }
   }
 }

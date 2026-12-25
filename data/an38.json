@@ -6,7 +6,20 @@
     "ja": "An-28系統の胴体延長型。客室を広げ、簡易飛行場への適応を維持した。"
   },
   "sources": [
-    "https://www.antonov.com/en/history/an-38"
+    "https://www.antonov.com/en/history/an-38",
+    "https://www.antonov.com/media/airplanes/airplane-schema-18-406.jpg",
+    "https://www.antonov.com/media/airplanes/airplane-image-18-1100.jpg",
+    "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559655761766.jpg",
+    "https://ru.scribd.com/document/1100250963/samolet-an38100-rukovodstvo-po-tekhnicheskoi-ekspluatatsii-c-1-pdf",
+    "https://ru.scribd.com/document/1100256203/Samolet-An-38-100-rukovodstvo-po-tekhnicheskoi-ekspluatatsii-c-2",
+    "https://ru.scribd.com/document/1100261297/Samolet-An-38-100-Rukovodstvo-po-tekhnicheskoi-ekspluatatsii-c-3",
+    "https://ru.scribd.com/document/1100948913/Samolet-An-38-100-Rukovodstvo-po-tekhnicheskoi-ekspluatatsii-c-7",
+    "https://janes.migavia.com/ukr/antonov/an-38.html",
+    "https://hartzellprop.com/antonov-selects-hartzell-five-bladed-propellers-for-an-38/",
+    "https://www.airportal.go.kr/file/htmlOpen/upload/aircraft/Antonov%20An-38-100.pdf",
+    "https://intaerotechamt.com/Props/159.pdf#page=191",
+    "https://aerotur.aero/storage/app/media/uploaded-files/An-38-5.jpg",
+    "https://aerotur.aero/storage/app/media/uploaded-files/An-38-9.jpg"
   ],
   "specifications": {
     "機組員與載客": [
@@ -38,7 +51,7 @@
       ],
       [
         "機高",
-        "4.30 m"
+        "4.3 m"
       ],
       [
         "翼面積",
@@ -70,7 +83,13 @@
     "overview",
     "engine",
     "fuselage",
-    "vstab"
+    "vstab",
+    "cockpit",
+    "windshield",
+    "wing",
+    "wingtip",
+    "hstab",
+    "gear"
   ],
   "parts": {
     "overview": {
@@ -81,9 +100,9 @@
       },
       "en": "OVERALL AIRFRAME",
       "summary": {
-        "zh": "An-28 設計支系的加長型，提供較大的客艙並延續粗糙短場運輸需求。",
-        "en": "A stretched member of the An-28 lineage that adds cabin capacity while keeping a rough-field focus.",
-        "ja": "An-28系統の胴体延長型。客室を広げ、簡易飛行場への適応を維持した。"
+        "zh": "An-38 把 An-28 的高翼雙垂尾構型發展成較長的客貨運輸機。這架的機鼻、窗列、紅色斜帶和黑白相間的前緣取自 1994 年首飛的 An-38-100 外觀，編號 3810001。",
+        "en": "The An-38 stretches the high-wing, twin-fin An-28 layout for passengers and cargo. The nose, window arrangement, red diagonal bands and striped leading edges follow An-38-100 airframe 3810001. The type first flew in 1994.",
+        "ja": "An-28 の高翼と双垂直尾翼を受け継いで胴体を延長した旅客・貨物機。1994 年初飛行の An-38-100 から、3810001 号機の機首、窓配置、赤い斜線と白黒の前縁を再現した。"
       },
       "specs": [
         [
@@ -107,7 +126,11 @@
           "22.06 m"
         ]
       ],
-      "fact": {},
+      "fact": {
+        "zh": "尺寸表沿用 Antonov 歷史型錄。3D 模型按 An-38-100 維修手冊第 006 章，長 15.67 m、翼展 22.07 m、高 5.05 m。",
+        "en": "The table retains the Antonov historical catalogue figures. The model uses An-38-100 maintenance manual chapter 006, with a length of 15.67 m, span of 22.07 m and height of 5.05 m.",
+        "ja": "表の数値はアントノフの歴史資料による。模型は An-38-100 整備書 006 章の全長 15.67 m、全幅 22.07 m、全高 5.05 m を用いた。"
+      },
       "bullets": [],
       "images": []
     },
@@ -119,9 +142,9 @@
       },
       "en": "ENGINE",
       "summary": {
-        "zh": "An-38-100 採 Garrett TPE331，後續 -200 使用不同動力，因此不能用同一套引擎數據代表全系。",
-        "en": "The An-38-100 uses Garrett TPE331s; the -200 has different engines.",
-        "ja": "An-38-100はGarrett TPE331を搭載し、-200は異なるエンジンを用いる。"
+        "zh": "兩具 TPE331-14GR-801E 各帶動一副直徑 2.85 m 的 Hartzell 五葉螺旋槳。槳尖的白色環帶、長錐形槳轂罩和槳軸下方的進氣口，都是辨認這架飛機的線索。",
+        "en": "Two TPE331-14GR-801E engines drive five-bladed 2.85 m Hartzell propellers. Look for white blade-tip bands, long tapered spinners and the intake below each shaft.",
+        "ja": "TPE331-14GR-801E を 2 基搭載し、直径 2.85 m のハーツェル製 5 翅プロペラを駆動する。先端の白帯、細長いスピナーと軸の下の吸気口が目印。"
       },
       "specs": [
         [
@@ -129,7 +152,11 @@
           "2 × Garrett TPE331-14GR (An-38-100)"
         ]
       ],
-      "fact": {},
+      "fact": {
+        "zh": "Hartzell 159 的 1064 號資料以 42 吋半徑為基準，反槳 −15°、順槳 82°。初始槳距、拆罩動作及管路為展示示意。",
+        "en": "Hartzell 159, IDS 1064 gives −15° reverse and 82° feather at a 42-inch radius. Initial pitch, cover removal and plumbing are illustrative.",
+        "ja": "ハーツェル 159 の IDS 1064 では半径 42 インチでリバース −15°、フェザー 82°。初期ピッチ、カウルの取り外しと配管は模式的に示した。"
+      },
       "bullets": [],
       "images": []
     },
@@ -141,9 +168,9 @@
       },
       "en": "FUSELAGE / DOORS",
       "summary": {
-        "zh": "較長的方形客貨艙是最直觀的辨識點，短場任務仍可使用高翼和固定起落架。",
-        "en": "The longer boxy cabin is the clearest change, alongside the retained high wing and fixed gear.",
-        "ja": "最も分かりやすい違いは角張った長い客室。高翼と固定脚は引き継がれた。"
+        "zh": "左後登機門向機首開，右前勤務門向機尾開。尾貨門沿軌道滑到機腹下，開口從 1.40 m 收窄至 1.00 m。實機裝運大件時還能拆下後方小蓋板。",
+        "en": "The aft port door swings forward and the forward starboard door swings aft. The cargo hatch slides beneath the belly. Its opening tapers from 1.40 to 1.00 m. An extra aft panel can be removed on the aircraft for bulky loads.",
+        "ja": "左後部の乗降扉は前へ、右前部の乗員扉は後ろへ開く。幅が 1.40 m から 1.00 m に狭まる貨物口の扉は胴体下へスライドし、大型貨物を積むときは実機では後端のパネルも取り外せる。"
       },
       "specs": [
         [
@@ -163,9 +190,111 @@
       },
       "en": "VERTICAL STABILIZER",
       "summary": {
-        "zh": "支柱高翼與雙垂尾延續 An-28 輪廓，因此只看正面不易辨別兩者。",
-        "en": "A braced high wing and twin fins preserve the An-28 family resemblance head-on.",
-        "ja": "支柱付き高翼と双垂直尾翼はAn-28と似ており、正面だけでは判別しにくい。"
+        "zh": "兩片垂尾各高 2.87 m，中央線相距 5.14 m。方向舵向外偏 27°、向內偏 18°。從機尾看，兩舵同向轉動，外側舵偏得更多。",
+        "en": "The fins are 2.87 m tall and 5.14 m apart on centre. Each rudder travels 27° outboard and 18° inboard. Seen from behind, they move together but through different angles.",
+        "ja": "高さ 2.87 m の垂直尾翼が中心間隔 5.14 m で並ぶ。方向舵の舵角は外側 27°、内側 18°。後ろから見ると左右が同じ方向に異なる角度で動く。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Flight deck",
+        "ja": "操縦室"
+      },
+      "en": "Flight deck",
+      "summary": {
+        "zh": "兩名駕駛並排就座。從右前勤務門可看到駕駛艙隔板，客艙採 26 席示意配置，另有 27 席選項。",
+        "en": "Two pilots sit side by side. Look through the forward service door to see the flight deck partition. The model illustrates 26 passenger seats. A 27-seat layout was also offered.",
+        "ja": "操縦席は左右並列。前方の乗員扉から操縦室の仕切りが見える。模型は 26 席を例示し、実機には 27 席仕様もあった。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windscreen",
+        "ja": "風防"
+      },
+      "en": "Windscreen",
+      "summary": {
+        "zh": "左右兩片前風擋以白色中柱隔開。沿機首的深色防眩區向兩側看，側窗後緣接近直立，側窗內另有一片小窗。",
+        "en": "A white post separates the forward panes. Follow the dark anti-glare panel to the side windows, each with a nearly upright aft edge and a small inset pane.",
+        "ja": "前面窓は白い中央支柱で左右に分かれる。機首の防眩塗装をたどると、後縁がほぼ垂直な側面窓と、その中の小窓が見える。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "外翼前緣可見分段縫翼，後緣是副翼。外段擾流板升到 60°，比內段的 45° 更陡。",
+        "en": "Segmented slats run along the leading edge of the outer wing and the aileron follows the trailing edge. The outboard spoiler rises 60°, compared with 45° inboard.",
+        "ja": "外翼の前縁に分割スラット、後縁に補助翼がある。スポイラーは内側が 45°、翼端側が 60° まで開く。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "固定式前三點起落架，主輪輪距 3.434 m，軸距 6.21 至 6.29 m。機身兩側的短支臂支撐主輪，飛行時三個輪子仍留在外面。",
+        "en": "Fixed tricycle gear has a 3.434 m track and a 6.21–6.29 m wheelbase. The mains sit on short outriggers and all three wheels remain visible in flight.",
+        "ja": "固定式の前輪式三点脚。主輪間隔は 3.434 m、前後の車軸間隔は 6.21～6.29 m。主輪は胴体両側の短い張り出しに付き、飛行中も 3 輪とも見える。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "兩段雙縫襟翼伸出時，副翼也向下偏。襟翼 15°、25°、30° 分別對應副翼下垂 10°30′、15°30′、17°40′。此時副翼仍能控制滾轉。",
+        "en": "The two double-slotted flaps on each wing are linked to aileron droop. At 15°, 25° and 30° of flap, both ailerons lower 10°30′, 15°30′ and 17°40′ respectively while retaining roll control.",
+        "ja": "片翼 2 区画のダブルスロッテッドフラップと補助翼が連動する。フラップ 15°、25°、30° に対して補助翼は 10°30′、15°30′、17°40′ 下がり、ロール操縦もできる。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Tailplane",
+        "ja": "水平尾翼"
+      },
+      "en": "Tailplane",
+      "summary": {
+        "zh": "平尾兩端連接垂尾。左右升降舵的活動範圍是向上 30°、向下 23°，後緣各有配平片。",
+        "en": "The stabilizer joins the two fins. Each elevator has a trailing-edge trim tab and moves 30° up and 23° down.",
+        "ja": "水平尾翼の両端に垂直尾翼が付く。左右の昇降舵は上 30°、下 23° まで動き、後縁にトリムタブを備える。"
       },
       "specs": [],
       "fact": {},

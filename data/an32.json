@@ -7,7 +7,10 @@
   },
   "sources": [
     "https://www.antonov.com/en/history/an-32",
-    "https://antonov.com/en/upgrade"
+    "https://antonov.com/en/upgrade",
+    "https://airspot.ru/catalogue/item/antonov-an-32",
+    "https://armysymbol.ru/gP2x4s1rANM",
+    "https://uk.wikipedia.org/wiki/Ан-32"
   ],
   "specifications": {
     "機組員與載客": [
@@ -31,7 +34,7 @@
       ],
       [
         "翼展",
-        "29.20 m"
+        "29.2 m"
       ],
       [
         "機高",
@@ -77,7 +80,13 @@
     "overview",
     "engine",
     "fuselage",
-    "wing"
+    "wing",
+    "cockpit",
+    "windshield",
+    "wingtip",
+    "vstab",
+    "hstab",
+    "gear"
   ],
   "parts": {
     "overview": {
@@ -88,9 +97,9 @@
       },
       "en": "OVERALL AIRFRAME",
       "summary": {
-        "zh": "從 An-26 衍生，針對高溫、高海拔環境換用更大功率的渦槳。",
-        "en": "An An-26 derivative re-engined for hot-and-high airfield conditions.",
-        "ja": "An-26を基に、高温・高地の飛行場向けに高出力エンジンを採用した派生型。"
+        "zh": "An-32 從 An-26 發展而來，為高溫、高海拔機場提高可用動力。正面辨識時，最顯眼的差別是兩個槳轂升到了主翼前緣上方。",
+        "en": "The An-32 develops the An-26 for operations at hot, high airfields. In front view, the most striking change is that both propeller hubs sit above the wing leading edge.",
+        "ja": "An-26を基に高温・高地の飛行場での運用に合わせて出力を強化。正面から見ると両方のプロペラ軸が主翼前縁より高い。"
       },
       "specs": [
         [
@@ -122,9 +131,9 @@
       },
       "en": "ENGINE",
       "summary": {
-        "zh": "較大的螺旋槳需要更高地面間隔，因此短艙明顯抬到主翼前緣上方。",
-        "en": "The nacelles sit conspicuously high relative to the wing to provide clearance for larger propellers.",
-        "ja": "大型プロペラの地上間隔を確保するため、ナセルが主翼前縁より明らかに高い。"
+        "zh": "AI-20 系列渦槳帶動直徑約 4.7 公尺的四葉槳。引擎抬高使大槳保持離地間隙。從側面可以分辨上方的動力艙和下方容納主起落架的輪艙。",
+        "en": "The AI-20 series drives a four-blade propeller about 4.7 m across. The raised installation preserves tip clearance. In profile, separate the power section above from the main gear bay below.",
+        "ja": "AI-20系列のエンジンが直径約4.7 mの4枚羽根を駆動する。地上との間隔を確保する高い搭載位置と下側の主脚室を横から確認できる。"
       },
       "specs": [
         [
@@ -144,9 +153,9 @@
       },
       "en": "FUSELAGE / DOORS",
       "summary": {
-        "zh": "保留後部裝卸形式；原廠記錄也指出翼面增升系統及貨艙滾輪設備改良。",
-        "en": "Rear loading is retained, with improved high-lift devices and cargo rollers documented by Antonov.",
-        "ja": "後部荷役方式を維持し、高揚力装置と貨物室ローラーも改良された。"
+        "zh": "尾部坡道可以放到地面，也可以向前滑到機腹下，露出貨艙開口。從機尾看進去，可見地板上的貨物導軌。",
+        "en": "The rear ramp can lower to the ground or slide forward beneath the belly to clear the opening. Look in from aft to see the cargo rails in the floor.",
+        "ja": "後部ランプは地面に降ろすほか、胴体下に沿って前にスライドして開口部を空けられる。後方から貨物室の床レールが見える。"
       },
       "specs": [
         [
@@ -166,9 +175,111 @@
       },
       "en": "WING",
       "summary": {
-        "zh": "識別時先看螺旋槳中心相對主翼的位置，再以較大的短艙和尾坡道確認。",
-        "en": "Compare propeller-hub height to the wing, then check the enlarged nacelles and rear ramp.",
-        "ja": "識別にはプロペラ中心と主翼の高さを比べ、大きなナセルと後部ランプも確認する。"
+        "zh": "每側外翼前緣有兩段自動縫翼。後緣內段是雙縫襟翼，外段另加導流片形成三縫。從後下方操作襟翼，能看到各片間打開的氣流通道。",
+        "en": "Each outer wing carries two automatic slat sections. Inboard flaps are double-slotted and outboard flaps have an extra vane for a third slot. Deploy them viewed from behind and below to see the passages open.",
+        "ja": "左右の外翼前縁に各2分割の自動スラットを備える。内側は二重隙間、外側は小翼が加わる三重隙間フラップ。後ろ下方から展開すると流路が見える。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Flight deck",
+        "ja": "操縦室"
+      },
+      "en": "Flight deck",
+      "summary": {
+        "zh": "從左前方看，直徑約 70 公分的透明凸窗讓領航員能向側下方觀察。轉到右側，對應位置的窗較小，前艙門也在這一側。",
+        "en": "Seen from the front left, the navigator’s roughly 70 cm blister gives a view down the side. On the right is a smaller window and the forward entry door.",
+        "ja": "左前方から見える直径約70 cmの航法士用バブル窓は斜め下方を見渡せる。右側の窓は小さく、前部乗降扉も右側にある。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windscreen",
+        "ja": "風防"
+      },
+      "en": "Windscreen",
+      "summary": {
+        "zh": "多片式前風擋的下方有深色防眩區，斜側窗上方還有小片頂窗。左側突出機身的圓窗是領航員的觀測窗。",
+        "en": "A dark anti-glare panel sits below the divided windshield. Small upper panes continue above the angled side glass. The round bubble on the port side belongs to the navigator.",
+        "ja": "分割された風防の下は暗い防眩塗装で、傾斜した側窓の上には小さな天窓もある。左側に張り出した丸窓は航法士用。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "翼尖前方有航行燈，後方是兩段副翼。將滾轉操縱拉向一側，向上的副翼比另一側向下的偏角大。",
+        "en": "The navigation light is near the front of the tip. Behind it are two aileron sections. Roll input raises one aileron farther than it lowers its opposite number.",
+        "ja": "翼端の前方に航法灯、後ろに2分割の補助翼が並ぶ。ロール操作では上がる側の舵角が下がる側より大きい。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "前、主輪軸距 7.6 公尺，左右主輪輪距 7.9 公尺。每支腳架各有兩輪。從下方看，主輪向前轉進下短艙，斜撐則在膝部折疊。",
+        "en": "The wheelbase is 7.6 m and main gear track 7.9 m. Each leg carries two wheels. From underneath, watch the main wheels swing forward into the lower nacelles as the braces fold at their knees.",
+        "ja": "前脚と主脚の間隔は7.6 m、左右主脚間は7.9 m。各脚に車輪が2個ある。下から見ると主輪は前方へ回ってナセル下部に収まり、支柱の関節が折れる。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Fin",
+        "ja": "垂直尾翼"
+      },
+      "en": "Fin",
+      "summary": {
+        "zh": "垂尾根部的背鰭向前延伸。從尾部下方看，坡道兩旁另有一對腹鰭。方向舵轉動時，後緣較小的配平片也會跟著移動。",
+        "en": "A long dorsal fillet runs forward of the fin. Two ventral strakes flank the ramp below. The small trim tab on the trailing edge travels with the rudder.",
+        "ja": "垂直尾翼の付け根から背びれが前に伸び、下部ではランプの両側に腹びれがある。後縁の小さなトリムタブは方向舵と共に動く。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Tailplane",
+        "ja": "水平尾翼"
+      },
+      "en": "Tailplane",
+      "summary": {
+        "zh": "水平安定面前緣有固定狹縫，可以看到連接兩面的支架。操作升降舵時，移動的是後緣與配平片，前緣狹縫保持開啟。",
+        "en": "A permanent slot runs along the leading edge of the stabilizer, with visible bridges across it. The elevator and its trim tab move at the rear while the slot stays open.",
+        "ja": "水平安定板の前縁には固定スロットとその支持部が見える。昇降舵とトリムタブが動いても前縁の隙間は開いたまま。"
       },
       "specs": [],
       "fact": {},

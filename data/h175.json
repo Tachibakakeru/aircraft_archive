@@ -7,7 +7,10 @@
   },
   "sources": [
     "https://www.airbus.com/en/products-services/helicopters/civil-helicopters/h175",
-    "https://www.airbus.com/sites/g/files/jlcbta136/files/2025-01/master_ec175_ground_rescue_booklet.pdf#page=3"
+    "https://www.airbus.com/sites/g/files/jlcbta136/files/2025-01/master_ec175_ground_rescue_booklet.pdf#page=3",
+    "https://www.gov.br/anac/pt-br/assuntos/regulados/aeronaves/avaliacao-operacional/RelAvOp_EC_175_B.pdf",
+    "https://www.easa.europa.eu/en/downloads/16512/en",
+    "https://mediaassets.airbus.com/pm_38_379_379534-me2hgd9vsv.pdf?fileName=brochure-h175.pdf"
   ],
   "specifications": {
     "機組員與載客": [
@@ -78,9 +81,9 @@
       },
       "en": "Fuselage",
       "summary": {
-        "zh": "Airbus H175 以尾樑銜接客艙與尾槳。從側面可觀察艙門和尾樑根部的高度差。",
-        "en": "The tail boom of the Airbus H175 connects the cabin to the tail rotor. Compare its height with the door sill.",
-        "ja": "Airbus H175 のテールブームは客室とテールローターを結びます。乗降口との高さの差に注目してください。"
+        "zh": "本模型採離岸運輸配置，兩位飛行員後方設 16 個乘客座位。滑門上各有兩扇窗，沿機身向後滑開，行李另由側艙門裝卸。",
+        "en": "This offshore layout seats 16 passengers behind two pilots. Each twin-window cabin door slides aft. Separate side hatches give access to the baggage compartment.",
+        "ja": "洋上輸送仕様で、操縦席の後ろに乗客用の16席を配置。左右の客室ドアは窓を2枚ずつ備え、後方へスライドします。手荷物室には独立した側面扉があります。"
       },
       "specs": [],
       "fact": {},
@@ -185,9 +188,9 @@
       },
       "en": "Main rotor",
       "summary": {
-        "zh": "5 片主旋翼槳葉，直徑 14.8 m。調整總距時，各槳葉繞自身長軸同步變距。",
-        "en": "The 5-blade rotor spans 14.8 m. Changing collective rotates all blades about their spanwise axes together.",
-        "ja": "直径 14.8 m、5 枚ブレード。コレクティブを動かすと全ブレードの取付角が同時に変わります。"
+        "zh": "五片主旋翼槳葉接在 Spheriflex 槳轂上，直徑 14.80 公尺，從上方看順時針旋轉。調整總距時，五片槳葉一起改變槳距角。",
+        "en": "The 14.80 m Spheriflex main rotor has five blades and turns clockwise when viewed from above. Collective input changes the pitch of all five blades together.",
+        "ja": "直径14.80 m、5枚ブレードの Spheriflex 主回転翼は上から見て時計回りに回転します。コレクティブ操作で全ブレードのピッチが一緒に変わります。"
       },
       "specs": [],
       "fact": {},
@@ -215,9 +218,9 @@
       },
       "en": "Tail rotor and fin",
       "summary": {
-        "zh": "外露尾槳藉由變距改變側向推力，用以平衡主旋翼反扭矩並控制偏航。",
-        "en": "Varying exposed tail rotor pitch changes side thrust to balance torque and control yaw.",
-        "ja": "露出型テールローターのピッチを変えて反トルクを打ち消し、ヨーを制御します。"
+        "zh": "垂尾左側是直徑 3.20 公尺的三葉尾旋翼，可藉改變槳距調整反扭力及機頭朝向。",
+        "en": "A three-blade, 3.20 m tail rotor is mounted on the port side of the fin. Changing its pitch adjusts anti-torque thrust and yaw.",
+        "ja": "垂直尾翼の左側に直径3.20 mの3枚ブレード式テールローターを装備。ピッチを変えて反トルクと機首の向きを調整します。"
       },
       "specs": [],
       "fact": {},
@@ -262,9 +265,9 @@
       },
       "en": "Landing gear",
       "summary": {
-        "zh": "飛行時將機輪收進輪艙，減少外露部件造成的阻力。可用滑桿檢視收放順序。",
-        "en": "The wheels retract to reduce drag. Use the slider to inspect the extension sequence.",
-        "ja": "飛行中は車輪を収納して抵抗を減らします。スライダーで展開順序を確認できます。"
+        "zh": "可收放的前三點式起落架採雙前輪及左右各一只主輪。主輪輪距約 2.85 公尺，軸距約 4 公尺。模型以機械連桿示意收輪過程。",
+        "en": "The retractable tricycle gear has a twin-wheel nose unit and one wheel on each main leg. Track is about 2.85 m and wheelbase about 4 m. Linkage motion is illustrative.",
+        "ja": "引込式の前輪式降着装置で、前輪はダブル、左右の主輪はシングルです。主輪間隔は約2.85 m、軸距は約4 mで、引込機構は模式的に再現しています。"
       },
       "specs": [],
       "fact": {},

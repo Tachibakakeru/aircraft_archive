@@ -14,7 +14,12 @@ import build_dreamlifter_blender as d
 from build_dreamlifter_blender import mesh, joint, c, tr, grid_faces, extrude
 from light_specs import TYPES, LINES
 
+from build_bizjets import JETS
 ID = sys.argv[-1]
+if ID in JETS:
+    raise ValueError(f"Rebuild with tools/build_bizjets.py -- {ID}")
+if ID in ('da50','m700','tbm910','tbm960','denali','pc12pro'):
+    raise ValueError(f"Rebuild with tools/build_tourers.py -- {ID}")
 a = TYPES[ID]
 lines=LINES.get(ID)
 TBM=ID in ('tbm910','tbm960')

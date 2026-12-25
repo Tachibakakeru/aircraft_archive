@@ -6,7 +6,10 @@
     "ja": "機体全体用パラシュートとSafe Return緊急自動着陸を備える単発パーソナルジェットです。"
   },
   "sources": [
-    "https://cirrusaircraft.com/aircraft/vision-jet/"
+    "https://cirrusaircraft.com/aircraft/vision-jet/",
+    "https://cirrusaircraft.com/wp-content/uploads/2014/11/VisionJet_G3_ProductBrochure_2026_LOWRES.pdf",
+    "https://flightsimcoach.com/wp-content/uploads/2020/12/SF50-POH.pdf#page=20",
+    "https://www.scribd.com/document/924929203/SF50-Pilot-s-Information-Manual-Perspective-Touch-Revision-9"
   ],
   "specifications": {
     "機組員與載客": [
@@ -22,20 +25,224 @@
     "尺寸": [
       [
         "翼展",
-        "11.8 m"
+        "11.80 m (38.7 ft)"
+      ],
+      [
+        "全長",
+        "9.36 m (30.7 ft)"
+      ],
+      [
+        "機高",
+        "3.32 m (10.9 ft)"
       ]
     ],
     "性能": [
       [
-        "飛行距離（滿載）",
+        "最大航程",
         "2,361 km (1,275 nmi)"
+      ],
+      [
+        "最大巡航速度",
+        "317 KTAS"
+      ],
+      [
+        "最大操作高度",
+        "31,000 ft"
       ]
     ],
     "發動機": [
       [
         "型號",
-        "1 × Williams FJ33"
+        "1 × Williams FJ33-5A"
+      ],
+      [
+        "推力",
+        "1,846 lbf"
       ]
     ]
-  }
+  },
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "外觀",
+        "en": "Exterior",
+        "ja": "外観"
+      },
+      "en": "Exterior",
+      "summary": {
+        "zh": "單發個人噴射機，具整機降落傘與 Safe Return 緊急自動降落。",
+        "en": "A single-engine personal jet with a whole-aircraft parachute and Safe Return emergency autoland.",
+        "ja": "機体全体用パラシュートとSafe Return緊急自動着陸を備える単発パーソナルジェットです。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "左側的客艙門分為上下兩扇。上門連著第一扇側窗，下門向外翻並展開登機踏板。左翼後方的小門通往獨立行李艙。",
+        "en": "The port clamshell door carries a window in its upper half and folding steps in its lower half. A separate baggage hatch sits aft of the left wing.",
+        "ja": "左側の乗降扉は上下に分かれ、上扉には窓、下扉には折り畳み式のステップがあります。左主翼の後ろには独立した手荷物室の扉があります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Flight deck",
+        "ja": "操縦室"
+      },
+      "en": "Flight deck",
+      "summary": {
+        "zh": "並列前座面向 Cirrus Perspective Touch+ 航電系統。Safe Return 可在駕駛員失能時接手並自動降落。",
+        "en": "The two front seats face the Cirrus Perspective Touch+ flight deck. Safe Return can take over and land if the pilot is incapacitated.",
+        "ja": "並列の前席には Cirrus Perspective Touch+ を装備。操縦士が操縦できなくなった場合は Safe Return が自動着陸を実行できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windscreen",
+        "ja": "風防"
+      },
+      "en": "Windscreen",
+      "summary": {
+        "zh": "從機鼻看，左右兩片風擋在窄中柱會合，外緣一路包覆到側面。第一扇小側窗位於風擋後方，隨左側上門一起開啟。",
+        "en": "The two windscreen halves meet at a narrow centre post and wrap around the nose. The first small window behind the left windscreen lifts with the upper cabin door.",
+        "ja": "正面の二枚の窓は細い中央支柱を挟み、左右に回り込みます。左側の最初の小窓は客室上扉と一緒に開きます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "主翼從翼根往外變薄，碳纖維翼尖的前緣後掠並向上收起。從正面看，左右航行燈就靠近翼尖。",
+        "en": "The wing thins toward each carbon-fibre tip. The swept, upturned ends carry the navigation lights.",
+        "ja": "主翼は外側に向かって薄くなり、炭素繊維製の翼端は後退しながら上方へ反り、航法灯を備えます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "前輪向機鼻收起。兩支拖臂式主起落架向翼根內收，支柱蓋隨動，輪胎外側仍可從機腹下看見。前輪在地面自由偏轉，轉彎靠主輪差動煞車。",
+        "en": "The nose gear retracts forward. The trailing-link main legs fold inboard. Their doors cover the struts, leaving the wheel faces exposed in the wells. Differential braking steers the aircraft on its free-castering nosewheel.",
+        "ja": "前脚は前方へ、トレーリングリンク式主脚は内側へ格納されます。扉は支柱だけを覆うため、格納後も下から車輪が見えます。前輪は自由に向きを変え、主輪の左右のブレーキ差で旋回します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "每側主翼的後緣都有一片長襟翼和一片較短的外側副翼。襟翼向後下方展開，50% 位置為 15°，全放為 39°。",
+        "en": "Each wing carries a long flap and a shorter outboard aileron. The flaps move aft and down to 15° at the 50% setting and 39° at full extension.",
+        "ja": "各主翼の後縁には長いフラップと短い外側補助翼があります。フラップは後下方へ動き、50%で15°、全開で39°です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "engine": {
+      "name": {
+        "zh": "動力系統",
+        "en": "Powerplant",
+        "ja": "動力装置"
+      },
+      "en": "Powerplant",
+      "summary": {
+        "zh": "一具 Williams FJ33-5A 渦扇設於機背，額定推力 1,846 磅力。從後方看，噴口位於兩片 V 尾之間。",
+        "en": "A single Williams FJ33-5A turbofan rated at 1,846 lbf sits above the fuselage. From behind, the exhaust lies between the two V-tail panels.",
+        "ja": "胴体上に推力1,846ポンドの Williams FJ33-5A ターボファンを1基搭載。後方から見ると噴口はV尾翼の間にあります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "vstab": {
+      "name": {
+        "zh": "腹鰭",
+        "en": "Ventral fins",
+        "ja": "腹びれ"
+      },
+      "en": "Ventral fins",
+      "summary": {
+        "zh": "機尾下方另有兩片腹鰭，各自後緣有可動的偏航增穩面，與上方 V 尾的主舵面分開作動。",
+        "en": "Two ventral fins carry small movable yaw stability augmentation surfaces, separate from the main ruddervators above.",
+        "ja": "尾部下側の左右の腹びれには、上方のV尾翼とは独立して動くヨー安定増強用の舵面があります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "hstab": {
+      "name": {
+        "zh": "V 型尾翼",
+        "en": "V-tail",
+        "ja": "V字尾翼"
+      },
+      "en": "V-tail",
+      "summary": {
+        "zh": "V 尾兩側後緣的方向升降舵同向偏轉控制俯仰，差動偏轉控制偏航。各舵面內側後緣另有俯仰配平片。",
+        "en": "The two ruddervators move together for pitch and differentially for yaw. Each carries a pitch trim tab on its inboard trailing edge.",
+        "ja": "V尾翼のラダーベーターは左右同方向に動いてピッチを、差動でヨーを制御します。各舵面の内側後縁にはピッチトリムタブがあります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    }
+  },
+  "partOrder": [
+    "overview",
+    "fuselage",
+    "cockpit",
+    "windshield",
+    "wing",
+    "wingtip",
+    "engine",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }

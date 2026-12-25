@@ -7,7 +7,7 @@
   },
   "sources": [
     "https://www.bellflight.com/products/bell-407",
-    "https://www.bellflight.com/-/media/site-specific/bell-flight/documents/products/407-gxi/bell-407gxi-product-specifications.pdf?hash=D51F2D33A9C42618354EE89506B5BB89&la=en#page=11"
+    "https://cdn.prod.website-files.com/69962e7c529fad1593d62066/69fb30a60c9120b092852edf_bell-407gxi-product-specifications.pdf#page=10"
   ],
   "specifications": {
     "機組員與載客": [
@@ -78,9 +78,9 @@
       },
       "en": "Fuselage",
       "summary": {
-        "zh": "Bell 407GXi 以尾樑銜接客艙與尾槳。從側面可觀察艙門和尾樑根部的高度差。",
-        "en": "The tail boom of the Bell 407GXi connects the cabin to the tail rotor. Compare its height with the door sill.",
-        "ja": "Bell 407GXi のテールブームは客室とテールローターを結びます。乗降口との高さの差に注目してください。"
+        "zh": "七座配置的後艙有兩張後向座椅和三張前向座椅。左側後艙有一窄一寬兩扇門，右側僅後方的大門開啟，行李艙門另設在左側。",
+        "en": "In this seven-seat layout, two aft-facing passengers sit opposite three forward-facing passengers. A small forward leaf widens the main cabin opening on the left. The baggage door is also on the left.",
+        "ja": "7席仕様の後部客室には後ろ向きの2席と前向きの3席を配置。左側の客室ドアには小扉があり、右側は大扉だけが開きます。荷物室の扉も左側です。"
       },
       "specs": [],
       "fact": {},
@@ -172,9 +172,9 @@
       },
       "en": "Main rotor",
       "summary": {
-        "zh": "4 片主旋翼槳葉，直徑 10.67 m。調整總距時，各槳葉繞自身長軸同步變距。",
-        "en": "The 4-blade rotor spans 10.67 m. Changing collective rotates all blades about their spanwise axes together.",
-        "ja": "直径 10.67 m、4 枚ブレード。コレクティブを動かすと全ブレードの取付角が同時に変わります。"
+        "zh": "四葉主旋翼直徑 10.67 m。原廠側視圖標示主軸前傾 5°，槳葉預先上揚 2°。旋翼頭上方有扁圓形整流罩。",
+        "en": "The 10.67 m rotor has four blades. Bell’s drawing shows 5° of forward mast tilt and 2° of precone. A shallow circular fairing sits above the hub.",
+        "ja": "直径10.67 mの4枚ブレード。ベルの側面図ではマストが前に5°傾き、ブレードには2°のプリコーンが付きます。ハブ上部は薄い円盤状のカバーで覆われます。"
       },
       "specs": [],
       "fact": {},
@@ -219,9 +219,9 @@
       },
       "en": "Horizontal tail",
       "summary": {
-        "zh": "尾樑上的水平安定面可在前飛時提供俯仰穩定性。",
-        "en": "The horizontal stabilizer contributes to pitch stability in forward flight.",
-        "ja": "水平安定板は前進飛行中のピッチ安定性に寄与します。"
+        "zh": "水平安定面全寬 2.22 m，左右兩端的垂直端板都向上和向下延伸。",
+        "en": "Vertical endplates extend above and below both tips of the 2.22 m horizontal stabilizer.",
+        "ja": "幅2.22 mの水平安定板の両端で、垂直の端板が上下に張り出しています。"
       },
       "specs": [],
       "fact": {},
@@ -236,9 +236,9 @@
       },
       "en": "Landing gear",
       "summary": {
-        "zh": "兩側固定滑橇由橫管連接，落地時以滑橇支撐機體。",
-        "en": "Fixed skids joined by cross tubes carry the aircraft on the ground.",
-        "ja": "横パイプで結ばれた固定スキッドで機体を支えます。"
+        "zh": "這架採用外寬 2.64 m 的高滑橇，另有長條形登機踏板。",
+        "en": "The high skid gear shown spans 2.64 m. A long boarding step runs along each side.",
+        "ja": "この機体では外幅2.64 mのハイスキッドを装着し、左右に長い乗降ステップを設けています。"
       },
       "specs": [],
       "fact": {},

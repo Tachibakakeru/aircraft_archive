@@ -7,7 +7,10 @@
   },
   "sources": [
     "https://www.schempp-hirth.com/en/sailplanes/ventus/",
-    "https://www.schempp-hirth.com/fileadmin/schempp-hirth/Resources/Documents/Prospekte/Ventus-3_Prospekt_alle_Modelle_Doppelseiten.pdf#page=1"
+    "https://www.schempp-hirth.com/fileadmin/schempp-hirth/Resources/Documents/Prospekte/Ventus-3_Prospekt_alle_Modelle_Doppelseiten.pdf#page=1",
+    "https://www.schempp-hirth.com/fileadmin/user_upload/3Views-V3S-18m.png",
+    "https://www.schempp-hirth.com/fileadmin/schempp-hirth/Resources/Documents/Prospekte/Ventus-3_Prospekt_alle_Modelle_Einzelseiten.pdf",
+    "https://www.easa.europa.eu/en/downloads/47847/en#page=5"
   ],
   "partOrder": [
     "overview",
@@ -64,9 +67,9 @@
       },
       "en": "COCKPIT",
       "summary": {
-        "zh": "單座座艙採半躺姿勢與窄機身，大型一體式透明罩降低迎風面並提供良好上方視野。",
-        "en": "The single pilot reclines in a narrow fuselage beneath a large one-piece canopy, reducing frontal area while preserving upward visibility.",
-        "ja": "単座操縦者は細い胴体内で半仰臥し、大型一体キャノピーが前面面積を減らしつつ上方視界を確保します。"
+        "zh": "單座紅色椅墊、肩帶和操縱桿位在狹窄座艙內。側開時，儀表板仍固定在機身上。",
+        "en": "The single seat has a red cushion and shoulder belts. The instrument panel remains in place as the canopy opens sideways.",
+        "ja": "赤いクッションと肩ベルトを備えた単座機です。キャノピーを横に開いても計器盤は機体に残ります。"
       },
       "specs": [],
       "fact": {
@@ -85,9 +88,9 @@
       },
       "en": "COCKPIT WINDOWS",
       "summary": {
-        "zh": "大面積透明罩／風擋提供前方與側向視野，其窗框與座艙罩輪廓也是辨識該機型的重要線索。",
-        "en": "Large windshield or canopy glazing provides forward and side visibility; its framing is also a useful identification cue.",
-        "ja": "大型風防／キャノピーが前方・側方視界を提供し、窓枠形状も機種識別の手掛かりです。"
+        "zh": "Sport 版的一體式座艙罩向右掀開，左側設有小窗。Performance 版採用向前開啟的座艙罩。",
+        "en": "The Sport canopy hinges to the right and has a small window on the left. The Performance canopy opens forwards.",
+        "ja": "スポーツ仕様では一体型キャノピーが右側に開き、左側に小窓があります。パフォーマンス仕様は前開きです。"
       },
       "specs": [],
       "fact": {
@@ -106,9 +109,9 @@
       },
       "en": "FUSELAGE AND DOORS",
       "summary": {
-        "zh": "碳纖維機身前段容納座艙與收放主輪，細長尾樑將阻力與濕面積降至最低。",
-        "en": "The carbon fuselage houses cockpit and retractable main wheel forward, then tapers into a very low-drag tailboom.",
-        "ja": "炭素胴体前部に操縦室と引込主輪を収め、細い尾部で抵抗と濡れ面積を最小化します。"
+        "zh": "這架 Sport Edition 採用 6.63 m 的短機身。前機身最寬處在座艙附近，翼根後急速收成細長尾樑。",
+        "en": "The 6.63 m Sport fuselage is widest by the pilot, then tapers into a slim tail boom.",
+        "ja": "全長6.63 mのスポーツ仕様です。操縦席付近から主翼後方にかけて胴体を細く絞っています。"
       },
       "specs": [],
       "fact": {
@@ -140,9 +143,9 @@
       },
       "en": "POWERPLANT",
       "summary": {
-        "zh": "依版本可為純滑翔、Turbo 返航輔助、FES 前緣電動螺旋槳或 Solo 自力起飛系統。",
-        "en": "Versions include pure sailplane, Turbo sustainer, FES nose-mounted electric propeller, or Solo self-launch systems.",
-        "ja": "純滑空、Turboサステナー、FES機首電動プロペラ、Solo自力発航仕様があります。"
+        "zh": "模型採用 18 m 無動力配置，起飛示範可以看到拖曳繩及脫離過程。另有 Turbo 和 FES 選項。",
+        "en": "This is the unpowered 18 m Sport. The demonstration shows aerotow and release. Turbo and FES versions are also available.",
+        "ja": "18 mの無動力仕様です。離陸デモでは飛行機曳航から離脱までを示します。別にターボ仕様やFES仕様もあります。"
       },
       "specs": [],
       "fact": {
@@ -161,9 +164,9 @@
       },
       "en": "WINGTIP",
       "summary": {
-        "zh": "可交換 15 m 與 18 m 翼尖，均以向上彎曲翼端小翼控制翼尖渦與跨距效率。",
-        "en": "Interchangeable 15 m and 18 m tips use upturned winglets to manage tip vortices and span efficiency.",
-        "ja": "交換可能な15m／18m翼端は上向きウイングレットで翼端渦とスパン効率を管理します。"
+        "zh": "外翼有多處上反角變化，最外段向後掠，再平順轉入細長的上翹翼尖。",
+        "en": "Successive increases in dihedral and sweep lead into the narrow, upturned winglet.",
+        "ja": "外翼は折れ目ごとに上反角と後退角を増し、細長いウイングレットへ続きます。"
       },
       "specs": [],
       "fact": {
@@ -182,9 +185,9 @@
       },
       "en": "MAIN WING",
       "summary": {
-        "zh": "超高展弦比複合材料翼配全翼展襟副翼，可隨速度調整翼型彎度並兼顧熱氣流與高速滑翔。",
-        "en": "Very high-aspect-ratio composite wings use full-span flaperons to vary camber for thermalling and fast cruise.",
-        "ja": "超高アスペクト比複合材翼は全幅フラッペロンでキャンバーを変え、サーマルと高速滑空を両立します。"
+        "zh": "18 m 翼展，翼面積 10.84 m²。沿著後緣可看到分段的舵面。空中減速時，三片式減速板由翼面上方展開。",
+        "en": "The 18 m wing has an area of 10.84 m². Follow the segmented trailing edge and watch the three-panel airbrakes extend above the wing.",
+        "ja": "翼幅18 m、翼面積10.84 m²。後縁は複数の舵面に分かれています。主翼上面に3枚式のエアブレーキが立ち上がります。"
       },
       "specs": [],
       "fact": {
@@ -216,9 +219,9 @@
       },
       "en": "VERTICAL STABILIZER",
       "summary": {
-        "zh": "單一垂直尾翼與方向舵提供航向穩定及側滑修正，尺寸配合低速控制需求。",
-        "en": "A single fin and rudder provide directional stability and sideslip correction, sized for low-speed authority.",
-        "ja": "単一垂直尾翼と方向舵が方向安定と横滑り修正を担い、低速操縦に合わせた面積を持ちます。"
+        "zh": "垂尾前緣後掠，方向舵後緣較直。尾輪設在舵面前下方。",
+        "en": "A swept fin leads to a nearly straight rudder trailing edge, with the tailwheel forward of the rudder.",
+        "ja": "前縁の後退した垂直尾翼と、後縁のほぼ直線的な方向舵があります。尾輪は方向舵の手前にあります。"
       },
       "specs": [],
       "fact": {
@@ -237,9 +240,9 @@
       },
       "en": "HORIZONTAL STABILIZER",
       "summary": {
-        "zh": "小型 T 型水平尾翼位於垂尾頂端，遠離主翼尾流並降低尾翼與地面碰撞風險。",
-        "en": "A small T-tail sits atop the fin, clear of wing wake and less exposed to ground contact.",
-        "ja": "小型T字水平尾翼は垂直尾翼頂部にあり、主翼後流と地面接触を避けます。"
+        "zh": "固定平尾位於垂尾頂端。操縱升降舵時，左右後緣會同步偏轉。",
+        "en": "On this T-tail, the two elevator halves move together behind a fixed stabilizer.",
+        "ja": "T字尾翼の上端には固定水平安定板があり、その後縁にある左右の昇降舵が連動します。"
       },
       "specs": [],
       "fact": {
@@ -258,9 +261,9 @@
       },
       "en": "LANDING GEAR",
       "summary": {
-        "zh": "可收放單主輪降低飛行阻力，翼尖靠小滑橇保護；地面移動通常另接翼輪。",
-        "en": "A retractable monowheel cuts drag, with small tip skids for protection and detachable dollies for ground handling.",
-        "ja": "引込単輪が抵抗を減らし、翼端スキッドで保護し、地上移動には着脱式翼輪を使います。"
+        "zh": "主輪和輪叉一起向後旋轉收納，左右艙門接著關閉。尾樑下的固定尾輪不隨主輪收起。",
+        "en": "The main wheel and fork swing aft before the doors close. A fixed tailwheel remains below the boom.",
+        "ja": "主輪がフォークごと後方に収まると扉が閉じます。胴体後部の尾輪は固定式です。"
       },
       "specs": [],
       "fact": {

@@ -7,7 +7,12 @@
   },
   "sources": [
     "https://www.dassaultfalcon.com/aircraft/falcon-8x/",
-    "https://www.dassaultfalcon.com/app/uploads/2023/02/Falcon-8X-backgrounder_-Sept-2020.pdf#page=7"
+    "https://www.dassaultfalcon.com/app/uploads/2023/02/Falcon-8X-backgrounder_-Sept-2020.pdf#page=7",
+    "https://www.luxaviation.com/wp-content/uploads/2020/11/LXA_Ground_Handling_Manual_2.1_181120.pdf#page=90",
+    "https://openairdocs.org/tcds/A59NM",
+    "https://www.caa.co.uk/Documents/Download/3934/ca692457-336e-4190-840e-cd26cf498935/3875#page=17",
+    "https://www.safran-group.com/news/falcon-8x-business-jet-enters-service-nacelle-systems-safran-nacelles-2016-10-28",
+    "https://www.aviontourism.com/en/media/luxurypost/images/1920-900-fix/89cb05ac-1f76-4ed5-acca-27d3b3554e36"
   ],
   "specifications": {
     "機組員與載客": [
@@ -36,7 +41,7 @@
     ],
     "性能": [
       [
-        "飛行距離（滿載）",
+        "條件航程",
         "11,945 km (6,450 nmi)"
       ]
     ],
@@ -56,9 +61,9 @@
       },
       "en": "Exterior",
       "summary": {
-        "zh": "長客艙、三發與遠程能力兼具的 Falcon 旗艦之一。",
-        "en": "A long-cabin, three-engine Falcon combining range with flexible airport access.",
-        "ja": "長い客室、3発、長距離性能を併せ持つFalconの旗艦機です。"
+        "zh": "Falcon 8X 的第三具引擎藏在尾段，進氣口高於另外兩具。原廠公布的 6,450 海里航程以八名乘客、三名機組員、0.80 馬赫及 NBAA IFR 備用油為條件。",
+        "en": "The 8X hides a third engine in the tail, with its intake above the other two. The quoted 6,450 nm assumes eight passengers, three crew, Mach 0.80 and NBAA IFR reserves.",
+        "ja": "8X は尾部にもエンジンを搭載し、その吸気口は左右の2基より高い位置にあります。航続距離6,450海里は乗客8人、乗員3人、マッハ0.80、NBAA IFR 予備燃料を含む条件です。"
       },
       "specs": [],
       "fact": {},
@@ -86,9 +91,9 @@
       },
       "en": "Fuselage",
       "summary": {
-        "zh": "Dassault Falcon 8X 機長 24.46 m。沿窗列往後看，可以找到客艙段轉入尾錐的位置。",
-        "en": "The Dassault Falcon 8X measures 24.46 m. Follow the windows aft to see where the cabin tapers into the tail cone.",
-        "ja": "Dassault Falcon 8X の全長は 24.46 m。窓の列から後方に向かうと、尾部にかけて胴体が細くなる様子が分かります。"
+        "zh": "F-WWQA 的側面有十六扇客艙窗。前方有登機梯，左側行李艙開口位於機翼與短艙之間，內側帶伸縮踏梯。",
+        "en": "There are sixteen cabin windows per side on F-WWQA. The main steps are up front. A short extending ladder serves the left baggage hatch between the wing and engine.",
+        "ja": "F-WWQA は片側16枚の客室窓を備えます。タラップは前方、伸縮式のはしごを備えた手荷物扉は左主翼とエンジンの間です。"
       },
       "specs": [],
       "fact": {},
@@ -116,9 +121,9 @@
       },
       "en": "Cockpit",
       "summary": {
-        "zh": "機鼻上方的駕駛艙提供前方與側方視野，從機外可辨認風擋和兩側窗柱的位置。",
-        "en": "The flight deck sits above the nose. Look for the front glazing and the posts separating the side windows.",
-        "ja": "機首の上に操縦席があり、外から前面ガラスと側窓の間の柱が確認できます。"
+        "zh": "側桿將中央空間留給顯示器與三支推力桿。從風擋後方可辨認左右兩個駕駛席。",
+        "en": "Sidesticks leave the centre clear for the displays and three thrust levers. Both seats can be seen behind the windshield.",
+        "ja": "操縦はサイドスティックで行います。中央には画面と3本の推力レバーが並び、風防の後ろに左右の座席が見えます。"
       },
       "specs": [],
       "fact": {},
@@ -133,9 +138,9 @@
       },
       "en": "Windshield",
       "summary": {
-        "zh": "比較前風擋下緣與機鼻的接合線，以及左右外側窗框轉折，可辨認不同機型的機頭輪廓。",
-        "en": "Compare the lower edge of the windscreen and the angles of the outer posts to distinguish nose shapes.",
-        "ja": "風防下端と機首のつながり、外側の窓枠の角度が機種を見分ける手掛かりです。"
+        "zh": "兩片正面風擋以中央立柱為界，側窗下緣向後上揚。從前上方看，機鼻比 6X 窄。",
+        "en": "A slim post divides the front panes. The lower edges of the side windows rise aft. Viewed from above the nose is narrower than on the 6X.",
+        "ja": "正面の風防は中央の柱で左右に分かれ、側窓の下縁は後ろに向かって上がります。上から見ると6Xより機首が細く見えます。"
       },
       "specs": [],
       "fact": {},
@@ -150,9 +155,9 @@
       },
       "en": "Powerplant",
       "summary": {
-        "zh": "3 × Pratt & Whitney Canada PW307D · 第三具發動機的進氣口位於垂尾前方。",
-        "en": "3 × Pratt & Whitney Canada PW307D · The third inlet is at the base of the fin.",
-        "ja": "3 × Pratt & Whitney Canada PW307D · 中央エンジンの吸気口は垂直尾翼の前にあります。"
+        "zh": "三具 PW307D 當中，中央引擎經過 S 形進氣道吸氣，扇葉藏在彎道後。反推只裝在中央引擎，操作時可與兩側固定噴口對照。",
+        "en": "An S-duct feeds the centre PW307D and hides its fan behind the bend. Only the centre engine reverses thrust. Compare its deployed doors with the fixed outboard nozzles.",
+        "ja": "中央の PW307D はS字形の流路から吸気し、曲がりの先にファンがあります。逆推力装置は中央だけに装備され、両側は固定ノズルです。"
       },
       "specs": [],
       "fact": {},
@@ -180,9 +185,9 @@
       },
       "en": "Wing",
       "summary": {
-        "zh": "翼展 26.29 m。內側襟翼放下可增加升力，外側副翼以差動控制滾轉。",
-        "en": "Span 26.29 m. Inboard flaps increase lift and outboard ailerons move differentially to control roll.",
-        "ja": "翼幅 26.29 m。内側フラップで揚力を増し、外側の補助翼でロールを制御します。"
+        "zh": "每側有三段縫翼、兩段襟翼和外側副翼。翼上兩片減速板之間還有一片擾流板，模型將三者放在同一個滑桿，方便比較展開角度。",
+        "en": "Each side has three slats, two flaps and an outboard aileron. A spoiler sits between the two airbrakes. A shared slider shows their different limits.",
+        "ja": "片翼にスラット3枚、フラップ2枚と外側の補助翼があります。2枚のエアブレーキの間にあるスポイラーも同じスライダーで動き、開き角を比較できます。"
       },
       "specs": [],
       "fact": {},
@@ -210,9 +215,9 @@
       },
       "en": "Wingtip",
       "summary": {
-        "zh": "從正面觀察翼端的上反角與末端曲線。翼尖形狀會影響渦流和誘導阻力。",
-        "en": "Look head-on at the dihedral and tip profile. Tip geometry affects vortices and induced drag.",
-        "ja": "正面から上反角と翼端の曲線を比較できます。翼端形状は渦と誘導抵抗に影響します。"
+        "zh": "翼展 26.29 公尺。外翼逐漸變窄，到了末端才明顯上翹。從正面看最容易辨識。",
+        "en": "The 26.29 m wing narrows toward the tip, where the curve steepens abruptly. The change is clearest head-on.",
+        "ja": "翼幅は26.29 m。外翼は先に向かって細くなり、端で急に反り上がります。正面からよく分かります。"
       },
       "specs": [],
       "fact": {},
@@ -240,9 +245,9 @@
       },
       "en": "Vertical tail",
       "summary": {
-        "zh": "固定的垂直安定面提供方向穩定性，後緣方向舵控制偏航。",
-        "en": "The fin provides directional stability. The hinged rudder controls yaw.",
-        "ja": "垂直安定板で方向安定性を保ち、後縁の方向舵でヨーを制御します。"
+        "zh": "中央進氣道頂部向後延伸至垂尾根部。垂尾頂端是流線形罩，方向舵在後緣。",
+        "en": "The upper inlet fairing blends into the fin root. Look for the streamlined cap and the rudder along the trailing edge.",
+        "ja": "中央吸気口の上面は垂直尾翼の付け根につながります。頂部に流線形のカバー、後縁に方向舵があります。"
       },
       "specs": [],
       "fact": {},
@@ -270,9 +275,9 @@
       },
       "en": "Horizontal tail",
       "summary": {
-        "zh": "水平安定面負責縱向穩定，升降舵變動時可從側面觀察後緣偏角。",
-        "en": "The stabilizer provides pitch stability. Observe elevator deflection from the side.",
-        "ja": "水平安定板は縦の安定を保ちます。側面から昇降舵の動きを確認できます。"
+        "zh": "平尾跨過垂尾，翼尖略向下。從後面看，它位於中央排氣口上方。配平和升降舵可以分別操作。",
+        "en": "The tailplane crosses the fin above the central exhaust and slopes down to the tips. Trim and elevator travel can be inspected independently.",
+        "ja": "水平尾翼は中央排気口の上で垂直尾翼を横切り、先端が少し下がります。配平と昇降舵は個別に動かせます。"
       },
       "specs": [],
       "fact": {},
@@ -287,9 +292,9 @@
       },
       "en": "Landing gear",
       "summary": {
-        "zh": "飛行時將機輪收進輪艙，減少外露部件造成的阻力。可用滑桿檢視收放順序。",
-        "en": "The wheels retract to reduce drag. Use the slider to inspect the extension sequence.",
-        "ja": "飛行中は車輪を収納して抵抗を減らします。スライダーで展開順序を確認できます。"
+        "zh": "前後輪軸距 10.30 公尺，主輪距 4.32 公尺。三組起落架各有兩個輪胎。前輪向前收，兩側主輪向內收。注意主支柱外側的小整流板如何跟隨輪架轉入輪艙。",
+        "en": "The wheelbase is 10.30 m and the main gear track is 4.32 m. All three legs carry twin wheels. The nose gear folds forward and the mains fold inward. Watch the small outer fairings follow the main legs into their wells.",
+        "ja": "前後の脚間は10.30 m、主脚間は4.32 m。各脚に車輪が2個。前脚は前方へ、主脚は内側へ格納します。主脚の動きに合わせて外側の小さなフェアリングも収まります。"
       },
       "specs": [],
       "fact": {},

@@ -7,7 +7,11 @@
   },
   "sources": [
     "https://www.pilatus-aircraft.com/en/pc-12",
-    "https://www.pilatus-aircraft.com/assets/files/Brochures/PC-12-PRO/PC-12-PRO-Brochure-web.pdf#page=41"
+    "https://www.pilatus-aircraft.com/assets/files/Brochures/PC-12-PRO/PC-12-PRO-Brochure.pdf#page=41",
+    "https://www.easa.europa.eu/en/downloads/7348/en#page=34",
+    "https://www.aopa.org/news-and-media/all-news/2025/march/28/pilatus-moves-to-garmin-for-new-pc-12-pro",
+    "https://pilatusowners.org/wp-content/uploads/2014/09/POPA-FALL-2014.pdf#page=25",
+    "https://studylib.net/doc/27610947/pilatus-pc-12-ngx-pilot-s-information-manual"
   ],
   "specifications": {
     "機組員與載客": [
@@ -86,9 +90,9 @@
       },
       "en": "Fuselage",
       "summary": {
-        "zh": "Pilatus PC-12 PRO 機長 14.4 m。沿窗列往後看，可以找到客艙段轉入尾錐的位置。",
-        "en": "The Pilatus PC-12 PRO measures 14.4 m. Follow the windows aft to see where the cabin tapers into the tail cone.",
-        "ja": "Pilatus PC-12 PRO の全長は 14.4 m。窓の列から後方に向かうと、尾部にかけて胴体が細くなる様子が分かります。"
+        "zh": "從左側可以看到兩道用途不同的門。前門向下翻成登機梯，後方寬 1.35 公尺、高 1.32 公尺的貨門則連同一扇客艙窗向上掀起。",
+        "en": "On the left, the forward door folds down into a stairway. The 1.35 m wide, 1.32 m high cargo door farther aft lifts with one cabin window.",
+        "ja": "左側の前方ドアを下げると搭乗階段になります。後方の幅 1.35 m、高さ 1.32 m の貨物扉は客室窓を一つ含み、上へ開きます。"
       },
       "specs": [],
       "fact": {},
@@ -103,9 +107,9 @@
       },
       "en": "Cockpit",
       "summary": {
-        "zh": "機鼻上方的駕駛艙提供前方與側方視野，從機外可辨認風擋和兩側窗柱的位置。",
-        "en": "The flight deck sits above the nose. Look for the front glazing and the posts separating the side windows.",
-        "ja": "機首の上に操縦席があり、外から前面ガラスと側窓の間の柱が確認できます。"
+        "zh": "PRO 在雙操縱盤前採用 Garmin G3000 PRIME。由外往內看，可辨認前方三面主顯示器和中央兩面較小的觸控螢幕。",
+        "en": "Look through the windshield for three large displays and the two smaller central touchscreens of the Garmin G3000 PRIME flight deck.",
+        "ja": "操縦席には Garmin G3000 PRIME を採用。正面の大型画面が 3 面、中央には小さなタッチスクリーンが 2 面あります。"
       },
       "specs": [],
       "fact": {},
@@ -120,9 +124,9 @@
       },
       "en": "Windshield",
       "summary": {
-        "zh": "比較前風擋下緣與機鼻的接合線，以及左右外側窗框轉折，可辨認不同機型的機頭輪廓。",
-        "en": "Compare the lower edge of the windscreen and the angles of the outer posts to distinguish nose shapes.",
-        "ja": "風防下端と機首のつながり、外側の窓枠の角度が機種を見分ける手掛かりです。"
+        "zh": "從前方斜看，風擋下緣順著引擎罩向後抬升。PRO 取消了舊式側窗上的直接觀察小窗，注意玻璃和窗柱之間的輪廓。",
+        "en": "The lower windshield edge rises toward the side post. The PRO omits the small direct-vision opening in the earlier side window.",
+        "ja": "風防の下端は側面の支柱に向かって上がります。PRO では従来の側面窓にあった直視用の小窓がなくなりました。"
       },
       "specs": [],
       "fact": {},
@@ -150,9 +154,9 @@
       },
       "en": "Powerplant",
       "summary": {
-        "zh": "1 × Pratt & Whitney Canada PT6E-67XP · 機鼻帶動 5 葉螺旋槳。",
-        "en": "1 × Pratt & Whitney Canada PT6E-67XP · The nose engine drives a 5-blade propeller.",
-        "ja": "1 × Pratt & Whitney Canada PT6E-67XP · 機首で 5 枚羽根のプロペラを駆動します。"
+        "zh": "1,200 軸馬力的 PT6E-67XP 驅動直徑 105 吋的 Hartzell 五葉槳。從側面觀察順槳和反槳，可看出槳葉繞自身長軸改變角度。",
+        "en": "A 1,200 shp PT6E-67XP drives a 105-inch Hartzell five-blade propeller. Compare feather and reverse from the side to see each blade turn about its own axis.",
+        "ja": "1,200 軸馬力の PT6E-67XP が直径 105 インチのハーツェル製 5 翅プロペラを駆動します。真横から見るとフェザーと逆ピッチで各ブレードの向きが変わります。"
       },
       "specs": [],
       "fact": {},
@@ -167,9 +171,9 @@
       },
       "en": "Wing",
       "summary": {
-        "zh": "翼展 16.28 m。內側襟翼放下可增加升力，外側副翼以差動控制滾轉。",
-        "en": "Span 16.28 m. Inboard flaps increase lift and outboard ailerons move differentially to control roll.",
-        "ja": "翼幅 16.28 m。内側フラップで揚力を増し、外側の補助翼でロールを制御します。"
+        "zh": "機翼面積 25.81 平方公尺。每側的福勒襟翼沿三組支架後移、下偏，可對照 0°、15°、30° 和 40° 的位置。副翼後緣還有反向偏轉的助力片。",
+        "en": "The 25.81 m² wing carries Fowler flaps on three supports per side. Compare the aft travel at 0°, 15°, 30° and 40°, and watch the balance tabs deflect opposite to the ailerons.",
+        "ja": "主翼面積は 25.81 m²。左右各 3 か所で支持されたファウラーフラップが後退しながら下がります。0°、15°、30°、40° の位置と、補助翼と逆向きに動くバランスタブに注目してください。"
       },
       "specs": [],
       "fact": {},
@@ -197,9 +201,9 @@
       },
       "en": "Wingtip",
       "summary": {
-        "zh": "從正面觀察翼端的上反角與末端曲線。翼尖形狀會影響渦流和誘導阻力。",
-        "en": "Look head-on at the dihedral and tip profile. Tip geometry affects vortices and induced drag.",
-        "ja": "正面から上反角と翼端の曲線を比較できます。翼端形状は渦と誘導抵抗に影響します。"
+        "zh": "上翹的翼尖小翼與翼端整流罩相接。從正面看，右側外翼前緣還有容納天氣雷達的突出整流罩。",
+        "en": "Upturned winglets blend into the tips. Viewed head-on, the radar fairing breaks the leading-edge outline on the aircraft’s right wing.",
+        "ja": "翼端は上向きのウィングレットにつながります。正面からは機体の右主翼前縁に気象レーダーのフェアリングが見えます。"
       },
       "specs": [],
       "fact": {},
@@ -214,9 +218,9 @@
       },
       "en": "Vertical tail",
       "summary": {
-        "zh": "固定的垂直安定面提供方向穩定性，後緣方向舵控制偏航。",
-        "en": "The fin provides directional stability. The hinged rudder controls yaw.",
-        "ja": "垂直安定板で方向安定性を保ち、後縁の方向舵でヨーを制御します。"
+        "zh": "垂尾頂端承載水平尾翼。沿後緣往下看，可以分辨方向舵以及嵌入方向舵的配平片。",
+        "en": "The fin supports the high tailplane. Follow the trailing edge down to distinguish the rudder and its inset trim tab.",
+        "ja": "垂直尾翼の上端が水平尾翼を支えます。後縁には方向舵とその一部に組み込まれたトリムタブがあります。"
       },
       "specs": [],
       "fact": {},
@@ -231,9 +235,9 @@
       },
       "en": "Horizontal tail",
       "summary": {
-        "zh": "水平安定面負責縱向穩定，升降舵變動時可從側面觀察後緣偏角。",
-        "en": "The stabilizer provides pitch stability. Observe elevator deflection from the side.",
-        "ja": "水平安定板は縦の安定を保ちます。側面から昇降舵の動きを確認できます。"
+        "zh": "水平尾翼翼展 5.20 公尺。俯仰配平會改變整片安定面的安裝角，升降舵仍可繞後緣鉸鏈獨立偏轉。",
+        "en": "Pitch trim changes the incidence of the 5.20 m span stabilizer. The elevator can still move independently along its trailing edge.",
+        "ja": "幅 5.20 m の水平安定板はピッチトリムで取付角が変わります。後縁の昇降舵は独立して動きます。"
       },
       "specs": [],
       "fact": {},
@@ -248,9 +252,9 @@
       },
       "en": "Landing gear",
       "summary": {
-        "zh": "飛行時將機輪收進輪艙，減少外露部件造成的阻力。可用滑桿檢視收放順序。",
-        "en": "The wheels retract to reduce drag. Use the slider to inspect the extension sequence.",
-        "ja": "飛行中は車輪を収納して抵抗を減らします。スライダーで展開順序を確認できます。"
+        "zh": "前輪向後收進機鼻，艙門隨後閉合。後拖臂式主輪由左右向翼根收，支柱有護板，從下方仍能看見輪胎外側。",
+        "en": "The nose wheel folds aft behind closing doors. The trailing-link mains swing inboard, with fairings over the legs and the outer wheel faces still visible from below.",
+        "ja": "前輪は後ろへ格納され扉が閉じます。トレーリングリンク式の主脚は内側に畳まれ、下面からは支柱のカバーとタイヤの外側が見えます。"
       },
       "specs": [],
       "fact": {},

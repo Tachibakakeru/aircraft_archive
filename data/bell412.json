@@ -7,7 +7,7 @@
   },
   "sources": [
     "https://www.bellflight.com/products/bell-412",
-    "https://de.bellflight.com/products/-/media/site-specific/bell-flight/documents/products/412/subaru-bell-412epx-product-specifications.pdf?hash=BC3192BDF8BE3B20017194D7CEC7BBD5&la=en#page=10"
+    "https://cdn.prod.website-files.com/69962e7c529fad1593d62066/69fb552895598378b6a59070_subaru-bell-412epx-product-specifications.pdf#page=10"
   ],
   "specifications": {
     "機組員與載客": [
@@ -78,9 +78,9 @@
       },
       "en": "Fuselage",
       "summary": {
-        "zh": "Subaru Bell 412EPX 以尾樑銜接客艙與尾槳。從側面可觀察艙門和尾樑根部的高度差。",
-        "en": "The tail boom of the Subaru Bell 412EPX connects the cabin to the tail rotor. Compare its height with the door sill.",
-        "ja": "Subaru Bell 412EPX のテールブームは客室とテールローターを結びます。乗降口との高さの差に注目してください。"
+        "zh": "標準客艙有 13 個座位。兩排前向座椅各有四席和五席，傳動系統兩側各設兩席朝外的座椅。行李艙設在尾樑右側。",
+        "en": "The standard cabin seats 13. Rows of four and five face forward. Two more people sit facing out on each side of the transmission. Baggage loads through the right side of the tailboom.",
+        "ja": "標準客室は13席。前向きに4席と5席を配置し、トランスミッションの両側に外向き各2席を備えます。荷物はテールブーム右側から積み込みます。"
       },
       "specs": [],
       "fact": {},
@@ -215,9 +215,9 @@
       },
       "en": "Tail rotor and fin",
       "summary": {
-        "zh": "外露尾槳藉由變距改變側向推力，用以平衡主旋翼反扭矩並控制偏航。",
-        "en": "Varying exposed tail rotor pitch changes side thrust to balance torque and control yaw.",
-        "ja": "露出型テールローターのピッチを変えて反トルクを打ち消し、ヨーを制御します。"
+        "zh": "雙葉尾槳設在垂尾右側，直徑 2.61 m。尾樑左側可見兩條縱向的導流條。",
+        "en": "A two-bladed 2.61 m rotor sits on the right side of the fin. Look for two longitudinal strakes on the left side of the tailboom.",
+        "ja": "垂直尾翼の右側に直径2.61 mの2枚ブレード式テールローターがあり、テールブームの左側には2本のストレーキが走っています。"
       },
       "specs": [],
       "fact": {},
@@ -232,9 +232,9 @@
       },
       "en": "Horizontal tail",
       "summary": {
-        "zh": "尾樑上的水平安定面可在前飛時提供俯仰穩定性。",
-        "en": "The horizontal stabilizer contributes to pitch stability in forward flight.",
-        "ja": "水平安定板は前進飛行中のピッチ安定性に寄与します。"
+        "zh": "檢視器可示範整片水平尾翼繞軸轉動。實機透過空速與彈簧機構調節角度，滑桿用來觀察動作。",
+        "en": "Both elevator panels pivot as units. On the aircraft, airspeed and a spring cartridge determine their position. The slider illustrates the motion.",
+        "ja": "水平尾翼は左右とも面全体が回転します。実機では対気速度とスプリング機構で角度が決まり、スライダーでその動きを確認できます。"
       },
       "specs": [],
       "fact": {},
@@ -249,9 +249,9 @@
       },
       "en": "Landing gear",
       "summary": {
-        "zh": "兩側固定滑橇由橫管連接，落地時以滑橇支撐機體。",
-        "en": "Fixed skids joined by cross tubes carry the aircraft on the ground.",
-        "ja": "横パイプで結ばれた固定スキッドで機体を支えます。"
+        "zh": "這架選用低滑橇，兩側外寬 2.89 m。駕駛艙有固定踏板，客艙的可收放踏板在此與滑門連動展示。",
+        "en": "The low skids span 2.89 m. The flight deck has fixed steps. The model demonstrates the retractable cabin steps together with the sliding doors.",
+        "ja": "低型スキッドの外幅は2.89 m。操縦席には固定ステップがあります。模型では客室用格納式ステップをスライドドアと連動させています。"
       },
       "specs": [],
       "fact": {},

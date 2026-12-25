@@ -7,7 +7,13 @@
   },
   "sources": [
     "https://www.antonov.com/en/history/an-26",
-    "https://www.antonov.com/en/article/avialiniji-antonova-pripinyat-spivpracyu-zi-svojim-generalnim-torgovim-agentom-kompaniyeyu-dreamlifts-ltd"
+    "https://www.antonov.com/en/article/avialiniji-antonova-pripinyat-spivpracyu-zi-svojim-generalnim-torgovim-agentom-kompaniyeyu-dreamlifts-ltd",
+    "https://www.antonov.com/media/airplanes/airplane-schema-14-406.jpg",
+    "https://www.antonov.com/media/airplanes/airplane-image-14-1100.jpg",
+    "https://an-26.com/An-26/Chapter-1.php",
+    "https://an-26.com/An-26/Chapter-2.php",
+    "https://an-26.com/An-26/Chapter-5.php",
+    "https://an-26.com/An-26/Chapter-6.php"
   ],
   "specifications": {
     "機組員與載客": [
@@ -27,11 +33,11 @@
     "尺寸": [
       [
         "全長",
-        "23.80 m"
+        "23.8 m"
       ],
       [
         "翼展",
-        "29.20 m"
+        "29.2 m"
       ],
       [
         "機高",
@@ -77,7 +83,13 @@
     "overview",
     "engine",
     "fuselage",
-    "hstab"
+    "hstab",
+    "cockpit",
+    "windshield",
+    "wing",
+    "wingtip",
+    "vstab",
+    "gear"
   ],
   "parts": {
     "overview": {
@@ -88,9 +100,9 @@
       },
       "en": "OVERALL AIRFRAME",
       "summary": {
-        "zh": "從 An-24 平台發展的輕型運輸機，把旅客布局改成以後部貨艙與坡道為主。",
-        "en": "This An-24 derivative trades the passenger layout for a rear-loading cargo deck and ramp.",
-        "ja": "An-24を基に、旅客室に代えて後部荷役の貨物床とランプを備えた軽輸送機。"
+        "zh": "雙發高翼的 An-26 從 An-24 發展而來。短排圓窗、向上收起的後機身和寬尾坡道最容易辨認。塗裝參考安特諾夫留存的 CCCP-27205 側照。",
+        "en": "The An-26 developed from the high-wing An-24. A short row of circular ports, an upswept aft fuselage and a broad ramp identify the transport. The finish follows Antonov’s photograph of CCCP-27205.",
+        "ja": "An-24を基にした双発高翼輸送機。少数の丸窓、切り上がった後部胴体、幅広のランプが特徴。塗装はアントノフのCCCP-27205の写真を参考にした。"
       },
       "specs": [
         [
@@ -122,9 +134,9 @@
       },
       "en": "ENGINE",
       "summary": {
-        "zh": "雙具 AI-24VT 渦槳位於高翼，引擎配置與加高安裝的 An-32 有別。",
-        "en": "Two AI-24VTs sit on the high wing, below the much higher installation of the An-32’s engines.",
-        "ja": "高翼にAI-24VTを2基装備。An-32のように大きく持ち上げた配置ではない。"
+        "zh": "左右各有一具 AI-24VT 渦槳引擎，帶動直徑 3.90 公尺的四葉槳。從機尾看，只有右側短艙末端另有 RU19A-300 輔助渦噴引擎的排氣口。",
+        "en": "Each AI-24VT turboprop drives a 3.90 m four-blade propeller. Look from behind for the extra exhaust of the RU19A-300 auxiliary turbojet at the back of the starboard nacelle only.",
+        "ja": "左右のAI-24VTが直径3.90 mの4枚羽根プロペラを駆動する。後ろから見ると右ナセルだけに補助ターボジェットRU19A-300の排気口がある。"
       },
       "specs": [
         [
@@ -144,9 +156,9 @@
       },
       "en": "FUSELAGE / DOORS",
       "summary": {
-        "zh": "特殊尾坡道可放到地面，或滑入貨艙地板下以騰出裝卸開口。",
-        "en": "The rear ramp lowers to the ground or slides under the floor to clear the loading aperture.",
-        "ja": "後部ランプを地上まで下ろすほか、貨物床下に引き込んで開口部を広く使える。"
+        "zh": "尾坡道有兩種開法。滑桿往右，坡道後端連同兩側導軌後段降到地面。回到中央關門，再往左，坡道放平並向前滑到機腹下，讓出整個尾部開口。",
+        "en": "The rear ramp has two operating modes. Move the slider right to lower the ramp and the hinged sections of both rails to the ground. Centre it to close, then move left to level the ramp and roll it forwards under the fuselage, clearing the rear opening.",
+        "ja": "後部ランプには2通りの開き方がある。スライダーを右に動かすと左右のレール後部とランプが下がる。中央で閉め、左に動かすとランプが水平になり、胴体下を前へ滑って開口部が空く。"
       },
       "specs": [
         [
@@ -166,9 +178,111 @@
       },
       "en": "HORIZONTAL STABILIZER",
       "summary": {
-        "zh": "貨運型的尾段比 An-24 客機更直接地向上收束，可由側面辨認坡道輪廓。",
-        "en": "The aft fuselage sweeps up more distinctly than the An-24 airliner, making the ramp outline visible from the side.",
-        "ja": "後部胴体はAn-24旅客型より明確にせり上がり、側面からランプの輪郭が分かる。"
+        "zh": "平尾翼展約 10.14 公尺，比 An-24 客機的 9.09 公尺更寬。從後方看兩側都有上反角，升降舵後緣的小片是俯仰配平片。",
+        "en": "At about 10.14 m, the tailplane spans more than the An-24’s 9.09 m. Seen from aft the tips angle upwards. The small panels along the elevator trailing edges are pitch trim tabs.",
+        "ja": "水平尾翼の幅は約10.14 mで、An-24の9.09 mより大きい。後方から見ると上反角があり、昇降舵の後縁にはピッチトリム用のタブが付いている。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Flight deck",
+        "ja": "操縦室"
+      },
+      "en": "Flight deck",
+      "summary": {
+        "zh": "左前方突出的透明圓罩是領航員的觀察窗。相對的右側有一扇小圓窗，其後是向內開啟的登機門。機尾朝自己時，畫面左右與飛機的左右一致。",
+        "en": "The bubble on the port side is the navigator’s observation window. A smaller round port and an inward-opening entry door are on the starboard side. Look from the tail to keep left and right in the aircraft’s frame.",
+        "ja": "左前方に張り出す透明なドームは航法士の観測窓。右側には小さな丸窓と内開きの乗降扉がある。機尾から見ると機体の左右と画面の左右が一致する。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windscreen",
+        "ja": "風防"
+      },
+      "en": "Windscreen",
+      "summary": {
+        "zh": "主風擋被窗柱分成數片，外側窗格沿兩側向後延伸。從斜上方可辨認額窗，左側更後方的凸窗則屬於領航員席。",
+        "en": "Posts divide the main windscreens and the side panes wrap aft. From high on the port bow, distinguish the upper panes over the pilots from the navigator’s blister farther back.",
+        "ja": "前面窓は柱で区切られ、側面窓が後方へ回り込む。左斜め上から、操縦席の上部窓と、その後ろに張り出す航法士用の窓を見分けられる。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "從正面看，最外段機翼略向下傾。每邊的副翼分內外兩段，向上、向下的行程不同。左翼內段副翼還有一片小配平片。",
+        "en": "From the front, the outer panels droop slightly. Each two-section aileron moves farther up than down. Look for the trim tab on the inner section of the port aileron.",
+        "ja": "正面から見ると外翼にはわずかな下反角がある。補助翼は片側2分割で、上げ側の舵角が下げ側より大きい。左補助翼の内側にはトリムタブも付く。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "三組雙輪都往前收。前輪有三對艙門，主輪收進發動機短艙。停在地面時，長門板會關回去，支柱旁仍有小門片。主輪距 7.90 公尺，前後軸距 7.65 公尺。",
+        "en": "All three twin-wheel legs retract forwards. The nose bay has three pairs of doors and the mains stow in the nacelles. On the ground the long doors close again, leaving small panels beside the legs. Track is 7.90 m and wheelbase is 7.65 m.",
+        "ja": "3組の複車輪式脚はすべて前方へ格納する。前脚扉は3対で、主脚はナセル内に収まる。接地状態では長い扉が閉じ、支柱の脇に小扉が残る。主脚間隔7.90 m、軸距7.65 m。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "翼展 29.2 公尺。從機尾放下襟翼，短艙內側是單縫襟翼，外側是後移的雙縫襟翼。模型示範起飛時放到 15°，手動全放為 38°。",
+        "en": "Span is 29.2 m. Watch from behind as the single-slotted inner flaps lower and the double-slotted outer flaps extend aft. The animation uses 15° for takeoff and 38° at full extension.",
+        "ja": "翼幅29.2 m。後ろから展開を見ると、ナセル内側は単隙間、外側は後方へせり出す二重隙間フラップ。模型では離陸時15°、全開時38°を示す。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Fin",
+        "ja": "垂直尾翼"
+      },
+      "en": "Fin",
+      "summary": {
+        "zh": "垂直尾翼前方有延伸到機背的背鰭。往下看，坡道兩側導軌整流罩向後延伸成兩片腹鰭，用來減輕機尾氣流交會形成的渦流。",
+        "en": "A long dorsal fillet runs forward from the fin. Below it, the two ramp-rail fairings continue aft as strakes to reduce vortex formation where the flows meet behind the cargo opening.",
+        "ja": "垂直尾翼の前には長い背びれが伸びる。下側ではランプの左右のレール覆いが2枚の腹びれに続き、貨物口後方で上下の気流が合流する際の渦を抑える。"
       },
       "specs": [],
       "fact": {},

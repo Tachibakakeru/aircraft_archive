@@ -6,7 +6,10 @@
     "ja": "An-24系の航空測量機。操縦室を高くし、ガラス張りの機首観測席と改修した機体下面を備える。"
   },
   "sources": [
-    "https://www.antonov.com/en/history/an-30"
+    "https://www.antonov.com/en/history/an-30",
+    "https://airspot.ru/catalogue/item/antonov-an-30",
+    "https://rags.ru/documents/prod/akt_forma/3/rukov_72923.html",
+    "https://an-26.com/TU-24/25-27/TU-26.pdf#page=172"
   ],
   "specifications": {
     "機組員與載客": [
@@ -26,11 +29,11 @@
     "尺寸": [
       [
         "全長",
-        "23.80 m"
+        "23.8 m"
       ],
       [
         "翼展",
-        "29.20 m"
+        "29.2 m"
       ],
       [
         "機高",
@@ -66,7 +69,13 @@
     "overview",
     "engine",
     "windshield",
-    "fuselage"
+    "fuselage",
+    "cockpit",
+    "wing",
+    "wingtip",
+    "vstab",
+    "hstab",
+    "gear"
   ],
   "parts": {
     "overview": {
@@ -77,9 +86,9 @@
       },
       "en": "OVERALL AIRFRAME",
       "summary": {
-        "zh": "以 An-24 系為基礎的航空測繪機，抬高駕駛艙、增加機首觀測區並改造機腹。",
-        "en": "An An-24-family survey aircraft with a raised cockpit, a glazed nose observation station and a modified belly.",
-        "ja": "An-24系の航空測量機。操縦室を高くし、ガラス張りの機首観測席と改修した機体下面を備える。"
+        "zh": "An-30 把 An-24 系的高翼客機改成航測平台。從前方看上下兩層玻璃，再從下方找五扇有護蓋的光學窗口，便能認出這架測繪機。",
+        "en": "The An-30 adapts the high-wing An-24 family for aerial mapping. Look for two levels of glazing at the nose and five shuttered optical ports beneath the cabin.",
+        "ja": "An-24系列の高翼旅客機を航空測量用に改造した機体。前からは上下2段の機首ガラス、下からは保護蓋が付いた5か所の撮影窓が目印になる。"
       },
       "specs": [
         [
@@ -111,9 +120,9 @@
       },
       "en": "ENGINE",
       "summary": {
-        "zh": "兩具渦槳保留在高翼下方的原系列布局。",
-        "en": "The twin turboprops retain the parent family’s high-wing arrangement.",
-        "ja": "双発ターボプロップと高翼の配置は原型系列を引き継ぐ。"
+        "zh": "兩具 AI-24VT 各帶動四葉螺旋槳。從右後方看，右短艙尾端多出一個 RU19A-300 輔助渦噴排氣口。",
+        "en": "Each AI-24VT drives a four-blade propeller. Look behind the starboard nacelle for the extra outlet of the RU19A-300 auxiliary turbojet.",
+        "ja": "左右のAI-24VTが4枚羽根のプロペラを駆動する。右ナセル後端には補助ターボジェットRU19A-300の排気口もある。"
       },
       "specs": [
         [
@@ -133,9 +142,9 @@
       },
       "en": "COCKPIT WINDOWS / NOSE",
       "summary": {
-        "zh": "機首大面積透明窗供導航與地面觀測，照片上容易與 An-24、An-26 區分。",
-        "en": "Extensive nose glazing for navigation and observation makes it easy to distinguish from the An-24 and An-26.",
-        "ja": "航法・地上観測用の大きな機首窓により、An-24やAn-26と写真で見分けやすい。"
+        "zh": "機鼻正面由多片玻璃圍繞中央觀測窗，側方的三排窗延續到機身。這一層是領航員的觀測位置，上方另一排才是駕駛艙風擋。",
+        "en": "Faceted glazing surrounds the central sight and continues in three rows along the sides. This lower station is for the navigator. The pilots sit behind the separate windshield above.",
+        "ja": "中央の観測窓を囲むガラスは側面で3段に並ぶ。ここは航法士の席で、操縦席の風防はその上に独立している。"
       },
       "specs": [
         [
@@ -155,9 +164,111 @@
       },
       "en": "FUSELAGE / DOORS",
       "summary": {
-        "zh": "測繪相機向下透過機腹開口取像，機上空間用於設備及作業人員。",
-        "en": "Survey cameras look downward through belly ports, with workstations and equipment inside.",
-        "ja": "測量カメラは機体下面の開口を通して地表を撮影し、機内に機材と作業席を備える。"
+        "zh": "由機腹往上看，展開「空中攝影」的護蓋可看到五個光學開口。中線三窗淨尺寸依序為 810 × 785、370 × 390、390 × 390 mm，第二窗供控制儀使用。左右斜攝窗各 280 × 280 mm，玻璃與艙內地板夾角 28°。",
+        "en": "Open the aerial survey shutters and look up from below. The three central apertures measure 810 × 785, 370 × 390 and 390 × 390 mm. The middle one serves the optical controller. The two 280 × 280 mm oblique windows are inclined 28° to the floor.",
+        "ja": "機体下方から撮影窓の保護蓋を開くと、中心線に沿って810 × 785、370 × 390、390 × 390 mmの開口が見える。2番目は制御装置用。左右の斜め撮影窓は各280 × 280 mmで、床に対して28度傾く。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Flight deck",
+        "ja": "操縦室"
+      },
+      "en": "Flight deck",
+      "summary": {
+        "zh": "駕駛艙上移，容許領航員在更前、更低的位置向前下方觀察。從機身側面看，駕駛艙頂部略高於後方機背。",
+        "en": "A raised flight deck gives the navigator a forward and downward view from a lower station. In profile the cockpit crown rises above the main cabin roof.",
+        "ja": "操縦室を高くすることで、前方下段の航法士が前下方を見渡せる。真横からは操縦室の天井が胴体上面より少し高い。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "外翼往翼尖逐漸收窄，末端是圓弧翼尖。沿後緣由翼尖往內看，可分辨兩段副翼和短艙外側的襟翼。",
+        "en": "The outer wing tapers to a rounded tip. Follow the trailing edge inboard past both aileron sections to the flap beside the nacelle.",
+        "ja": "外翼は丸みのある翼端に向かって細くなる。後縁を内側にたどると、2分割の補助翼の先にナセル外側のフラップがある。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "前輪艙在玻璃機鼻後方，兩組主輪則收進引擎短艙。把起落架停在行程中段，可看見折疊斜撐和分段艙門。",
+        "en": "The nose bay sits aft of the glazing and the mains stow in the engine nacelles. Pause mid-travel to see the folding braces and segmented doors.",
+        "ja": "前輪室はガラス張りの機首の後方、主輪室はナセル内にある。途中で止めると折れ曲がる支柱と分割扉が見える。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "機翼展長 29.2 公尺。從機翼後下方放下襟翼，可以看到短艙外側的小翼片和主襟翼以不同角度伸出，前方的滑軌整流罩則留在翼下。",
+        "en": "The wing spans 29.2 m. From below and behind, watch the vane and main flap outboard of the nacelle extend at different angles while the forward track fairings stay under the wing.",
+        "ja": "翼幅は29.2 m。斜め後ろ下方からフラップを下げると、ナセル外側の小翼と主フラップは異なる角度で動き、前方のレール覆いは翼下に残る。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Fin",
+        "ja": "垂直尾翼"
+      },
+      "en": "Fin",
+      "summary": {
+        "zh": "留意垂尾前緣的長背鰭、後緣方向舵內的小配平片，以及尾錐下的一片腹鰭。單片腹鰭是與同系列尾門運輸機對照的線索。",
+        "en": "Look for the long dorsal fillet, the small tab in the rudder and the single fin underneath the tail cone. Compare that lower fin with the paired strakes on the ramp transports.",
+        "ja": "長い背びれ、方向舵後縁の小さなトリムタブ、尾部下の1枚の腹びれに注目。ランプ付き輸送機の左右一対の腹びれと見比べられる。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Tailplane",
+        "ja": "水平尾翼"
+      },
+      "en": "Tailplane",
+      "summary": {
+        "zh": "平尾位在尾錐兩側，向外略為上翹。從後方先動升降舵，再動俯仰配平，可看清配平片如何以升降舵為基座轉動。",
+        "en": "The tailplane rises gently towards each tip. Move the elevator and then pitch trim in rear view to see the smaller tab rotate with respect to the elevator.",
+        "ja": "水平尾翼は尾部の両側から外へ緩く上反する。後方から昇降舵、続いてピッチトリムを動かすと、昇降舵を基準にタブが動く様子が分かる。"
       },
       "specs": [],
       "fact": {},

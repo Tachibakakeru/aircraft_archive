@@ -1,12 +1,19 @@
 {
   "title": "Extra NG",
   "sub": {
-    "zh": "採全碳纖維硬殼機身、可承受正負 10 g 的雙座無限制級特技機。",
-    "en": "A two-seat unlimited-class aerobatic aircraft with a carbon monocoque airframe and ±10 g certification.",
-    "ja": "全炭素モノコック機体を採用し、±10 g認証を持つ2座アンリミテッド級曲技機です。"
+    "zh": "全碳纖維硬殼的串列雙座特技機。在 Acro I 類別、最大重量 820 kg 的條件下，可承受 ±10 g。",
+    "en": "A two-seat tandem aerobatic aircraft with a carbon monocoque. Its ±10 g rating applies in Acro I at up to 820 kg.",
+    "ja": "炭素繊維モノコックのタンデム複座曲技機。Acro I では最大重量 820 kg で ±10 g に対応する。"
   },
   "sources": [
-    "https://extraaircraft.com/ng/"
+    "https://extraaircraft.com/ng/",
+    "https://extraaircraft.com/wp-content/uploads/2023/11/NG.webp",
+    "https://extraaircraft.com/wp-content/uploads/2024/01/EXTRA-NG_Lookbook.pdf",
+    "https://www.easa.europa.eu/en/downloads/104842/en",
+    "https://extraaircraft.com/wp-content/uploads/2024/02/SB-NG-2-22A.pdf",
+    "https://pkbwl.gov.pl/wp-content/uploads/2023/01/2022_1097_RK_EN.pdf",
+    "https://aopa.org/news-and-media/all-news/2020/december/pilot/extra-ng-mild-to-wild",
+    "https://www.scribd.com/document/927336973/AMM-EXTRA-NG-2-6-20220516-BEH-1"
   ],
   "partOrder": [
     "overview",
@@ -29,15 +36,15 @@
       },
       "en": "OVERALL PROFILE",
       "summary": {
-        "zh": "採全碳纖維硬殼機身、可承受正負 10 g 的雙座無限制級特技機。",
-        "en": "A two-seat unlimited-class aerobatic aircraft with a carbon monocoque airframe and ±10 g certification.",
-        "ja": "全炭素モノコック機体を採用し、±10 g認証を持つ2座アンリミテッド級曲技機です。"
+        "zh": "全碳纖維硬殼的串列雙座特技機。在 Acro I 類別、最大重量 820 kg 的條件下，可承受 ±10 g。",
+        "en": "A two-seat tandem aerobatic aircraft with a carbon monocoque. Its ±10 g rating applies in Acro I at up to 820 kg.",
+        "ja": "炭素繊維モノコックのタンデム複座曲技機。Acro I では最大重量 820 kg で ±10 g に対応する。"
       },
       "specs": [],
       "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
+        "zh": "本模型依原廠 D-EXNG 的側視圖與三葉槳照片重建。型別證也列有可選的直徑 1.90 公尺四葉槳。",
+        "en": "Modelled on the factory side view and photos of D-EXNG with three blades. The type certificate also lists a four-blade propeller measuring 1.90 m.",
+        "ja": "原型はメーカーの D-EXNG 側面図と3枚プロペラ仕様の写真。型式証明には直径 1.90 m の4枚プロペラも記載されている。"
       },
       "bullets": [],
       "images": []
@@ -50,9 +57,9 @@
       },
       "en": "COCKPIT",
       "summary": {
-        "zh": "前後串列雙座位於機翼附近，飛行員以中央操縱桿與大型方向舵踏板進行精確特技操控。",
-        "en": "Tandem seats near the wing use center sticks and large rudder pedals for precise aerobatic control.",
-        "ja": "翼付近のタンデム2座は中央操縦桿と大型ラダーペダルで精密な曲技操縦を行います。"
+        "zh": "飛行員坐在後座，前方可搭載一名乘員。後座配備 Garmin G3X Touch 顯示器、備用空速表與高度表。",
+        "en": "The pilot sits aft with room for a passenger in front. The rear instrument panel includes a Garmin G3X Touch, an airspeed indicator and an altimeter.",
+        "ja": "操縦席は後席で、前席には同乗者が乗る。後席計器板には Garmin G3X Touch と速度計、高度計を装備する。"
       },
       "specs": [],
       "fact": {
@@ -71,9 +78,9 @@
       },
       "en": "COCKPIT WINDOWS",
       "summary": {
-        "zh": "大型泡形座艙罩幾乎無遮蔽地包覆兩席，提供編隊、倒飛與垂直機動所需的全向視野。",
-        "en": "A large bubble canopy surrounds both seats with near-unobstructed visibility for formation, inverted and vertical maneuvers.",
-        "ja": "大型バブルキャノピーが両席を包み、編隊、背面、垂直機動に必要な全周視界を提供します。"
+        "zh": "一體式透明座艙罩跨越前後兩席。左側有兩處鎖扣，開啟時座艙罩繞右側三個鉸鏈向右掀。",
+        "en": "A single transparent canopy covers both seats. Two latches on the left release it to swing out on three hinges on the right.",
+        "ja": "前後席を覆う一体式キャノピーは、左側の二つのロックを解除し、右側の三つのヒンジを軸に右へ開く。"
       },
       "specs": [],
       "fact": {
@@ -92,9 +99,9 @@
       },
       "en": "FUSELAGE AND DOORS",
       "summary": {
-        "zh": "全碳纖維硬殼機身以低重量與高剛性承受正負高 g 載荷，短機身也降低旋轉慣性。",
-        "en": "The carbon monocoque fuselage combines low mass and high stiffness for positive and negative g, while its compact length reduces rotational inertia.",
-        "ja": "全炭素モノコック胴体は軽量・高剛性で正負高gに耐え、短い機体が回転慣性を抑えます。"
+        "zh": "碳纖維硬殼承受機身載荷。發動機和座艙之間設有鈦合金防火牆。D-EXNG 展示機的紅色下機身延伸到尾舵。",
+        "en": "A carbon monocoque carries fuselage loads. A titanium firewall separates the engine from the cockpit. On D-EXNG the red belly stripe continues across the rudder.",
+        "ja": "胴体は炭素繊維モノコックで、エンジンと座席の間にチタン製防火壁を置く。D-EXNG の胴体下面の赤い帯は方向舵まで続く。"
       },
       "specs": [],
       "fact": {
@@ -113,9 +120,9 @@
       },
       "en": "POWERPLANT",
       "summary": {
-        "zh": "動力為 1 × Lycoming AEIO-580-B1A；安裝方式依機型用途在效率、冷卻、噪音與維護性之間取捨。",
-        "en": "Power comes from 1 × Lycoming AEIO-580-B1A; its installation balances efficiency, cooling, noise and maintainability.",
-        "ja": "動力は1 × Lycoming AEIO-580-B1Aで、搭載方式は効率、冷却、騒音、整備性を両立します。"
+        "zh": "315 hp 的 Lycoming AEIO-580-B1A 是水平對臥六缸活塞引擎，六路排氣匯入單一出口。這個版本裝直徑 1.98 公尺的 MT 三葉槳。",
+        "en": "The 315 hp Lycoming AEIO-580-B1A is a flat-six piston engine with a six-into-one exhaust. This installation uses a 1.98 m, three-blade MT propeller.",
+        "ja": "315 hp のライカミング AEIO-580-B1A は水平対向6気筒で、排気管を1本にまとめる。この機体は直径 1.98 m の MT 製3枚プロペラを装備する。"
       },
       "specs": [],
       "fact": {
@@ -134,9 +141,9 @@
       },
       "en": "WINGTIP",
       "summary": {
-        "zh": "翼尖外形配合該機的速度範圍與誘導阻力需求；部分滑翔機使用可更換翼尖或翼端小翼。",
-        "en": "The tip geometry suits the aircraft's speed range and induced-drag goals; some sailplanes use interchangeable tips or winglets.",
-        "ja": "翼端形状は速度域と誘導抵抗に合わせ、一部グライダーは交換翼端やウイングレットを使います。"
+        "zh": "從座艙往翼尖看，三角形瞄準架能和地平線對照，幫助飛行員判斷垂直或斜向航跡的姿態。",
+        "en": "The triangular wingtip sights give the pilot a reference against the horizon for vertical and diagonal lines.",
+        "ja": "翼端の三角形の照準枠を地平線と見比べて、垂直線や斜めの飛行時に機体の姿勢を判断する。"
       },
       "specs": [],
       "fact": {
@@ -155,9 +162,9 @@
       },
       "en": "MAIN WING",
       "summary": {
-        "zh": "低翼採近對稱翼型與大型副翼，使正飛、倒飛的操控反應接近並提高滾轉率。",
-        "en": "The low wing uses a near-symmetrical section and large ailerons for similar upright/inverted response and high roll rate.",
-        "ja": "低翼はほぼ対称翼型と大型補助翼を使い、正立・背面で似た応答と高ロール率を得ます。"
+        "zh": "對稱翼型沒有上反角。副翼上下各可偏轉 30°，下方的助力片利用氣流減輕操縱力。機翼沒有襟翼。",
+        "en": "The wing has a symmetric section and zero dihedral. The ailerons travel 30° each way. Spades beneath them use airflow to reduce stick forces. There are no flaps.",
+        "ja": "上反角のない対称翼で、補助翼の舵角は上下各 30°。下のスペードが空気力を利用して操舵力を軽減する。フラップはない。"
       },
       "specs": [],
       "fact": {
@@ -176,9 +183,9 @@
       },
       "en": "VERTICAL STABILIZER",
       "summary": {
-        "zh": "高大的垂尾與寬方向舵在低前進速度、側滑及旋轉動作中仍維持強大偏航控制。",
-        "en": "A tall fin and broad rudder preserve strong yaw control at low forward speed, in sideslip and during rotation maneuvers.",
-        "ja": "高い垂直尾翼と幅広い方向舵が低速、横滑り、回転演技中も強いヨー制御を保ちます。"
+        "zh": "方向舵左右各可偏轉 30°。機尾上方凸出在鉸鏈前的部分會隨方向舵轉動，協助減輕操縱力。",
+        "en": "The rudder travels 30° each way. Its upper horn extends ahead of the hinge line to reduce pedal forces.",
+        "ja": "方向舵の舵角は左右各 30°。上部のヒンジ軸よりも前に張り出すホーンも一緒に動き、操舵力を軽減する。"
       },
       "specs": [],
       "fact": {
@@ -197,9 +204,9 @@
       },
       "en": "HORIZONTAL STABILIZER",
       "summary": {
-        "zh": "水平尾翼與升降舵負責俯仰穩定；其安裝高度與翼面形狀用來避開主翼或螺旋槳擾流。",
-        "en": "The tailplane and elevators provide pitch stability, positioned to manage wing or propeller wake.",
-        "ja": "水平尾翼と昇降舵がピッチ安定を担い、主翼やプロペラ後流を考慮して配置されます。"
+        "zh": "水平尾翼翼展 3.30 公尺。左右升降舵同步上、下偏轉各 25°。右側後緣的配平片相對於升降舵還能上下各轉 35°。",
+        "en": "The horizontal tail spans 3.30 m. Both elevators move 25° up or down. The trim tab on the right elevator travels a further 35° either way relative to its parent.",
+        "ja": "水平尾翼幅は 3.30 m。左右の昇降舵が上下各 25° 動く。右昇降舵のトリムタブは昇降舵に対し上下各 35° 動く。"
       },
       "specs": [],
       "fact": {
@@ -218,9 +225,9 @@
       },
       "en": "LANDING GEAR",
       "summary": {
-        "zh": "固定式尾輪起落架短而堅固，主輪常加流線罩；配置也替大型螺旋槳保留地面淨空。",
-        "en": "Short robust fixed tailwheel gear often carries wheel pants and provides clearance for the large propeller.",
-        "ja": "短く強固な固定尾輪脚はホイールパンツを備え、大型プロペラの地上間隔も確保します。"
+        "zh": "玻璃纖維弧形支柱連接兩個帶整流罩的主輪，輪距 1.80 公尺。尾輪透過彈簧與方向舵聯動。滑跑時機尾先抬起，輪架不會收回。",
+        "en": "Curved fiberglass springs carry the faired main wheels, spaced 1.80 m apart. Springs link the tailwheel to the rudder. The tail comes up on the takeoff roll and the gear stays extended.",
+        "ja": "曲がったガラス繊維製の脚に、間隔 1.80 m の主輪とフェアリングを取り付ける。尾輪はばねで方向舵と連動し、離陸滑走では尾部が先に上がる。脚は固定式。"
       },
       "specs": [],
       "fact": {
@@ -247,6 +254,18 @@
       [
         "翼展",
         "8.30 m"
+      ],
+      [
+        "全長",
+        "7.11 m"
+      ],
+      [
+        "機高",
+        "2.52 m"
+      ],
+      [
+        "翼面積",
+        "10.94 m²"
       ]
     ],
     "性能": [
@@ -259,6 +278,18 @@
       [
         "型號",
         "1 × Lycoming AEIO-580-B1A"
+      ],
+      [
+        "單具功率",
+        "235 kW (315 hp)"
+      ],
+      [
+        "螺旋槳",
+        "MTV-9-B-C/C198-25"
+      ],
+      [
+        "螺旋槳直徑",
+        "1.98 m"
       ]
     ]
   }

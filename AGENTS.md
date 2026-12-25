@@ -4,7 +4,7 @@
 
 「天空檔案 / SKY ARCHIVE」是部署在 Cloudflare Pages 的純靜態航空資料網站與 PWA。它有四個可獨立瀏覽、可經驗證後編輯並發布的資料庫：
 
-1. **飛行器圖鑑**：210 個機型的資料、規格、家族、比較與可互動的 Three.js 3D 檢視器；其中 166 型已有 3D，44 型待補。
+1. **飛行器圖鑑**：210 個機型的資料、規格、家族、比較與可互動的 Three.js 3D 檢視器；本機 210 型可開啟 3D，含 208 型機體及 2 型標明限制的概念示意。
 2. **機場與跑道**：85,587 座機場的搜尋、跑道、衛星圖、比較、收藏與資料編輯。
 3. **全球航空公司**：目前 594 家航空公司的公司資料、呼號、機隊、樞紐、航線、收藏與航線地圖。
 4. **航空小知識**：84 個三語航空知識條目，以座艙／飛航場景的可滑動互動 UI 呈現。
@@ -319,3 +319,285 @@ A320neo 與 A321neo 共用建模程式。使用 Blender 依序執行 `tools/buil
 - 有幾何的機型都要提供「起飛示範」。檢視器讀取 `meta.rotorcraft` 啟用垂直離地、懸停、過渡與爬升。主、尾軸從各槳距樞紐取得槳數，WebGL 殘影跟著軸向及轉速變化。模型檔的低速展示值和檢視器的視覺轉速分開，勿當作實機操作限制。
 - 滑翔機用 `meta.sailplane` 記錄正規化翼展。無動力構型顯示拖纜、拖曳與脫鉤，有可收動力支架及馬達的構型先展槳再加速，停槳對正後才收回。舊 ASK 21 以機型代碼回退。轉換舊版 `heli` 後另執行 `python tools/rig_legacy_heli.py` 分離原網格的兩個轉軸。
 - 新增機型後執行 `node tools/check_takeoff.cjs <Three.js r128 模組絕對路徑>`，驗證起飛按鈕、動畫階段、接地、旋翼殘影與還原。另在原本機分頁檢查起飛時的鏡頭、機翼與進度面板。
+
+### 2026-12-24｜圖鑑最後 44 型的建模與檢查
+
+- 本機版 210／210 項有可載入的模型，含 42 型新實機外觀研究與 C929、C939 兩個例外。C929 取早期 CR929 比例，C939 為假想示意。兩者都保留概念標記，C939 的縮放參數不得匯入規格或同比例疊圖。18 型早期靜態模型與 25 型只有舊式聯動的機型仍待精修，清單見 `data/model_inventory.json`。
+- `tools/fleet44.py` 記錄各機型放樣站位，`tools/fleet44_references.json` 記錄參考範圍。用 Blender 背景執行 `tools/build_airframe_batch.py -- --export <機型 ID ...>` 產生 Blender、GLB 與站內模型，然後執行 `python tools/integrate_fleet44.py`、`python tools/check_model_inventory.py`。詳見 `models/blender/README.md`。
+- 往後新建機型同時檢查風擋、客艙玻璃與機身，尺寸座標只轉換一次。用 `tools/check_fleet44.py` 對封裝後的網格抽樣，比對左右襟翼與前後罩、引擎短艙、縫翼、輪胎與艙門等。每次變更同步驗證 GLB 的可動節點與時間取樣、檢視器的收輪及起飛。版本 v314 的檢視器讀取 `meta.viewExtent` 及 `meta.tailwheel`。
+
+### 2026-12-24｜44 型第二輪驗收
+
+- 對同系列先分開比對主機身、風擋、翼面、尾翼、短艙與輪組的實際網格。名稱、材質和分件數不能當作外形不同的依據。共用實機結構保留共用，差異要能指向特定部件。King Air 360／360ER 共用基本機身與翼面，ER 有獨立短艙油箱及輪組尺寸。Tecnam P2006T NG、P2012 Traveller、P2012 STOL 的翼尖各自設定。
+- Blender 背景執行 `tools/check_fleet44_motion.py`。要驗證固定件接合與活動件淨空，兩項缺一不可。尤其檢查 V 尾腹鰭、背負引擎支座與雙垂尾的尾樑，不能只看左右尾翼彼此相接。收輪後由輪組多方向投射射線檢查外露，另跑原本的門與輪組、滑軌罩與襟翼抽樣。修改後再匯出三種模型檔、重做縮圖和剪影。
+
+### 兩批 94 型逐架複核（2026-12-24）
+
+- L 410 NG 使用 `tools/build_l410ng.py`、`tools/transport_parts.py` 與 `tools/check_l410ng_motion.py`。主輪收進機身下側整流罩，兩側輪距 3.65 m、前後相距 3.67 m，五葉槳的兩條軸線間距 4.82 m。NG 取消舊型大型翼尖油箱。逐型換用專屬腳本時，`build_airframe_batch.py`、`check_fleet44.py` 與 `check_fleet44_motion.py` 一起更新，重跑批次前確認不會被共用外形覆蓋。
+- 以 `python tools/audit_fleet94.py models_src/qa317/current.json` 核對各輪組到根節點的父鉸鏈，與同一目錄中保留的 baseline.json 比較。初篩不能取代輪艙包覆、支柱位移、機構干涉或實機資料核對。收放式機型必須查明每根輪架的收放方向、輪艙開口和艙門時序，不可用隱藏或整組平移代替。
+- BelugaXL 獨立使用 `tools/paint_belugaxl.py`、`tools/build_belugaxl.py`。經 `tools/build_airframe_batch.py -- --export belugaxl` 重建，檢查 `tools/check_belugaxl_motion.py`。機頭以 A330-743L 為準，駕駛艙在主貨門下方。白鯨眼睛是塗裝，風擋另建。兩批逐型精修仍進行中，未經逐型驗證不得用總量代表完成數。
+- Vision Jet G3 使用 `tools/build_visionjet.py` 和 `tools/check_visionjet_motion.py`。前輪向前收入雙門內，兩側主輪向內旋入開放式輪窩。檢查前輪的十向遮蔽、主輪上方翼板以及下方開口。不可照搬有全罩門機型的遮蔽判定。V 尾的兩片舵面需同時驗俯仰、偏航與配平，襟翼的 50% 與 100% 對應 15° 與 39°。
+- ACJ TwoTwenty 為 BD-500-1A10（BCS1）。專用 `tools/build_acj220.py`、`tools/check_acj220_motion.py`。以 `tools/check_transport_motion.py` 同時套用母鉸鏈、分段旋轉、整組平移及各網格的滑移。獨立掃描各通道後還要在不同開度組合測試縫翼對反推套筒與維修罩、襟翼對相鄰控制面及輪架、方向舵對升降舵。貨艙門在剛離開門框的前 4% 行程另行加密取樣。ACJ 的前輪艙四扇門關閉時須完整遮蔽輪胎，主輪則保留下方開口。
+
+### Baron G58 · 逐型複核
+
+- `tools/build_airframe_batch.py -- --export baron` 會執行專屬 `tools/build_baron.py`。用 Blender 背景執行 `tools/check_baron_motion.py -- 230` 驗證尺寸、三輪鉸鏈、艙門、全收遮蔽及螺旋槳各槳距掃掠。原廠圖 1 的 2.92 m 為橫向主輪距，前後軸距以側視圖比例估計。依 G58 飛行員訓練手冊，起飛示範襟翼維持收起。
+- 有些輪艙門在滑桿為零時已打開。`tools/make_thumb.py` 的 `parked_groups` 按鉸鏈階層和 motion 零點繪製停機姿態。新的分件同時檢查右側窗戶、門框、雙側內門在輪架伸出及收妥時的閉合，禁用輪胎瞬間消失的作法。
+
+### King Air 260、360、360ER · 逐型複核
+
+- Blender 背景執行 `tools/build_airframe_batch.py -- --export kingair260 kingair360 kingair360er` 轉交 `tools/build_kingair.py`，然後執行 `tools/check_kingair_motion.py -- 190 kingair260 kingair360 kingair360er` 和 `tools/check_light_glb.py -- kingair260 kingair360 kingair360er`。前輪後收，雙輪主架前收入短艙。檢查輪門與支柱、檢修蓋與排氣管、槳盤、襟翼、行李艙與鉸鏈內襯。
+- 260、360 採選配翼上行李艙，360ER 後短艙為加油口與油箱隆起。ER 大貨門含下放式梯門。站內互鎖與外匯動畫須先歸零內門才可開外門，反向亦然。不可把兩扇獨立打開。三視圖適用範圍與近似值見 `models/blender/README.md`。
+
+### Piper PA-44-180 Seminole 與起飛時序（v335）
+
+- Blender 背景執行 `tools/build_airframe_batch.py -- --export seminole`，由 `tools/build_seminole.py` 建立雙發對轉、全動平尾及獨立冷卻襟翼。再執行 `tools/check_seminole_motion.py -- 241` 與 `tools/check_light_glb.py -- seminole`。前輪向後收進雙門，主架向內折，從機腹可見收妥主輪胎側，須按機型選用遮蔽檢驗。
+- 網頁收輪前等待轉向回中，收輪過程限制轉向，GLB 在放輪完成後才展示偏轉。起飛示範的輪架已由飛行時間曲線控制，不重疊使用手動滑桿緩動。修改後執行 `tools/check_takeoff.cjs` 複查，並比較起飛爬升與手動收放。
+
+### Diamond DA42-VI 與 DA62（v337）
+
+- 以 Blender 背景執行 `tools/build_airframe_batch.py -- --export da42 da62`，來源為 `tools/build_diamond.py`。前者為一體式前掀座艙罩與四座，後者為固定風擋、左右鷗翼門與七座，兩者都有左後門。主輪內折，前輪向前收進雙門。保留前行李艙與輪艙分界、主支柱護板對轉軸的空間。
+- `tools/check_diamond_motion.py -- 241 da42 da62` 驗收輪架弧線、門框、螺旋槳掃掠、襟翼和配平。`tools/check_light_glb.py -- da42 da62` 的角度基準取匯入後第 0 格。差動舵面按負極限、中立、正極限三點建模，同時檢查 JSON、GLB 與 `tools/check_takeoff.cjs`，不可將上下行程視作相同。實際尺寸來源與近似事項見 `models/blender/README.md`。
+
+### Tecnam P2006T NG 及跨格式收輪驗證（v341）
+
+- `tools/build_p2006t.py` 以 EASA.A.185 第 19 版 B 節與 Tecnam I-EASC 實照為準。三扇機門與一扇行李艙門分開，前門跟槳盤在檢視器中互鎖。主輪內折、下方可見，鼻輪前收、短門先閉、兩側後閉。重建與檢查見 `models/blender/README.md` 及 `tools/check_p2006t_motion.py`。在控制器和 GLB 中核對停槳相位、變距、轉向歸中、活塞與中空缸筒的對心。
+- 連動收輪需顯式將 Blender 已插入的關鍵格設為 LINEAR，沿用 `tools/transport_parts.py` 的 `linear_gear_motion()`。匯出後以 `python tools/check_gear_timing.py` 逐格比對 GLB 和模型的局部鉸鏈角度。新機型應按其展示時間增列時鐘和採樣範圍。檢驗收放端點時注意 GLB 第一格的 1/60 秒偏移與匯入幀率，不能只比較最接近的整數格。
+
+### ICON A5 三葉槳版（v344）
+
+- 以 Blender 背景執行 `tools/build_airframe_batch.py -- --export icona5`，接著執行 `tools/check_icona5_motion.py -- 241`、`tools/check_light_glb.py -- icona5` 及一般 Python 的 `tools/check_gear_timing.py icona5`。以 1,510 lb 版本為準，參考與限制見 models/blender/README.md。主輪收進 Seawings 後從下方仍可見，鼻輪要完全遮蔽。不可套用全封閉測試到三輪。
+- 折翼按拉出、前緣朝上、後轉、前推及翼尖就位分段。檢視器應先讓螺旋槳停轉、起落架放妥、襟副翼回中，回復動力前先展翼。翼尖跟隨原有機翼鉸鏈，網格用 detailPart 分辨可點部位，標記與燈光用 movingAnchors、movingLights 跟隨。修改後以 tools/check_takeoff.cjs 及預覽驗證。
+
+### Antonov An-8 量產型（v347）
+
+- An-8 由 `tools/build_an8.py` 獨立生成，以 CCCP-13361 為外觀參考。量產型後貨門分左右外翻及中央上收，另架卸貨軌道。十輪向後旋入三座輪艙，雙軸主輪台車反轉保持水平是展示近似。操作及來源見 models/blender/README.md。
+- 以 `python tools/check_antonov_geometry.py` 初篩 22 型的部件站位。型錄標示的尺寸和從線圖估量的站位分開處理，凡有缺角、不同次型等情形，需另找對應參考。不能用外接框或單一線圖通過取代實機核對。
+- 除逐段掃掠及收輪遮蔽檢驗，另查固定輪艙頂、拱架、軸承座、貨艙地板和地軌是否穿出機體。以側面、腹側、飛行中俯視確認模型沒有外露內構。測試見 `tools/check_an8_motion.py`，GLB 的前輪和兩側雙軸輪組須回讀世界座標。
+
+### Antonov An-10／An-12（v349）
+
+- 四發共用機鼻與前段站位，後機身、尾翼與艙門按外形分型。An-10 採早期端板、可收尾撐、兩道左客門與右側雙滑門。An-12 使用貨艙地板、三片尾門及較高的垂直尾翼。四葉槳盤直徑 4.50 m，內、外槳盤前後錯開。兩者主輪向機腹內轉、前輪向後，勿套用 An-8 全後收的機構。尺寸、角度來源和近似項目見 models/blender/README.md。
+- 由 `tools/build_airframe_batch.py -- --export an10 an12` 呼叫 `tools/build_an10_an12.py`。以 `tools/check_an10_an12_motion.py -- 241 an10 an12`、`tools/check_light_glb.py -- an10 an12`、`tools/check_gear_timing.py`、`tools/check_takeoff.cjs` 檢核。後續封閉式輪艙除掃掠外，從每組輪軸各頂點檢查正交、面對角及空間對角共 26 向射線，並檢查窄護板放下時有沒有擋住輪胎。圓弧護板避免以單一大凹面封邊。副翼與同側片狀擾流板的正、反向行程要在網頁與 GLB 兩種輸出核對。
+
+### Antonov An-24／An-26（v354）
+
+- 兩架共用前機身站位，分開建造翼根位置、平尾、垂尾、後機身、起落架門、機輪及艙內配置。An-24 採 46815，An-26 參照 CCCP-27205，詳見 models/blender/README.md。不要把兩架改成同一機體只換塗裝，也不要直接複製到 An-30、An-32 和 An-132。
+- 在 Blender 背景執行 `tools/build_airframe_batch.py -- --export an24 an26` 會呼叫 `tools/build_an24_an26.py`。用 `tools/check_an24_an26_motion.py -- 241 an24 an26` 檢查三組前收雙輪、各 26 向遮蔽、輪艙小門、連桿、飛控與艙門。再跑 `tools/check_light_glb.py -- an24 an26`、`tools/check_gear_timing.py`、`tools/check_antonov_geometry.py`、`tools/check_takeoff.cjs`。An-26 尾坡道須測兩個方向，正向連同導軌後段放至地面，負向放平、降低、向前收。網頁及 GLB 都要量連桿兩臂在關鍵格之間的接點，不能只驗關鍵格或目測。
+- 所有機型的襟翼除了全行程穿模，也要從機翼正上方確認收妥後沒有長條透空。新機型量測中立姿態的實際輸出網格，按翼型另訂容許縫寬。塗裝跨過艙門時，固定蒙皮和門板的色帶須分段銜接。機艙打開後應檢查門檻、隔艙及機腹從兩側與機尾看是否有不該透視的縫。
+
+### Antonov 航測機與高置雙發（2026-12-24 12:34 臺北，v358）
+
+- An-30 使用抬高的駕駛艙、多層觀測機鼻、五扇攝影窗外蓋、右側輔助排氣和獨立的鏡頭座。An-32 與 An-132D 的機翼、尾翼、風擋、艙門、引擎站位和塗裝分開。兩型由 `tools/antonov_power.py` 分別產生 4.7 m 四葉槳及 4.115 m 六葉槳和短艙。An-132D 依出廠照，公開資料無法確認的內構與時間均作近似。三視圖若裁切機鼻或省略輪組，改從其他視圖共同可見的軸線量相對距離，不能採圖邊為起點。資料與重建步驟見 models/blender/README.md。
+- Blender 背景跑 `tools/build_airframe_batch.py -- --export an30 an32 an132`、`tools/check_an24_an26_motion.py -- 241 an30 an32 an132`、`tools/check_light_glb.py -- an30 an32 an132`，再跑時間、站位與起飛檢查。網頁對有分葉變距的這批 Antonov 顯示轉速相關槳盤，停轉要恢復實體葉片。An-30 另測 photo_ports，An-132D 前輪門須驗固定軸與活動軸套的同軸度、軸向覆蓋及門板連接，兩端伸出量可不同。補遮縫內襯後重跑整個行程，特別看軸蓋通過輪艙口的瞬間。
+
+- 2026-12-24 12:46（臺北）輪軸篩檢。Blender 背景執行 `-P tools/check_fleet94_wheels.py -- models_src/qa317/wheelsfinal359.json` 可重測兩批 94 型。加機型 ID 時只測該組，需另給輸出檔名。使用實際輪軸樞紐，抽查收輪行程與胎面接觸，收妥後逐胎面頂點向 26 個方向驗遮蔽。接觸可能是預定安裝位置，開放輪井也會有通視，均須依實機與各機專用檢查判讀。收妥後從斜角看封邊，改完重跑輪架、門、前後緣及軸蓋全行程。不得用隱藏輪胎或整組垂直平移替代機械收放。
+
+- 2026-12-24 13:04（臺北）An-22A／An-70 的尾翼由 tools/antonov_tails.py 分型產生。重建後用 Blender 背景執行 `-P tools/check_antonov_tails.py -- 241`，檢查左右分段、雙鉸鏈的父子轉角、固定尾翼與機身接合、舵面極限與後艙坡道。另測 GLB、輪胎對機體與收妥遮蔽。尾翼或一般飛控通過均不能代替完整輪架試驗。前輪在兩型舊版機身內有干涉，未列整機通過。依據與推定見 models/blender/README.md。
+
+- 2026-12-24 13:53（臺北）An-22A 改用 tools/build_an22.py，經 tools/build_airframe_batch.py -- --export an22 重建。保留側艙通道、折疊支柱及前後相反的收輪方向。tools/check_an22_motion.py -- 240 搭配尾翼、引擎、GLB 及起落架時序檢查。新增 tools/check_fleet94_wings.py，在中立位對左右翼實際三角面做 96 道剖面，標記待複查的透縫，須確認周圍結構後再調整。詳見 models/blender/README.md。
+
+- 2026-12-24 14:16（臺北）BelugaXL 的 XLWing 由 tools/build_belugaxl.py 獨立重建。tools/check_belugaxl_motion.py -- 240 同時檢查襟翼、擾流板、副翼、起落架、縫翼與發動機鄰件的組合，以及每支伸縮滑軌的前後接合。其他有襟翼的機型也要檢查整流罩是否懸空，翼面中立時除了沿翼弦量透縫，斜縫另從垂直縫線的方向複量。
+
+### An-70 逐機建模 · 2026-12-24 14:44（臺北）
+
+- UR-NTK 由 `tools/build_an70.py` 專用圖版產生，透過 `tools/build_airframe_batch.py -- --export an70` 更新三種格式。與 An-22A 只共用必要的曲面、槳葉與尾翼工具，SV-27 的反推變距和雙列槳數必須獨立驗證。引用及限制見 models/blender/README.md。
+- `tools/check_an70_motion.py -- 120` 檢查七軸 14 輪、前輪轉向、雙鉸鏈襟翼及整流罩、艙門與連桿。確認輪胎和輪轂端蓋在實際輪艙斷面內，分別檢驗位移、遮蔽及接觸。關門重疊邊另抽樣每個時序節點（含 59/60），同步回讀 GLB。不可以終點遮蔽取代中途碰撞檢查。
+
+- 2026-12-24 14:58（臺北） An-70 的主襟翼、後段襟翼、前緣分別設 8、8、12 組支承。`tools/check_an70_motion.py` 逐組量 121 個位置，另查套筒咬合長度、接銷中心及軌道與翼盒蒙皮、擾流板槽的交錯。重建後同時回讀 GLB 及檢查收放時序。
+
+### 2026-12-24 15:33（臺北）｜An-124-100 輪架試件
+
+- `tools/ruslan_gear.py` 暫時只建本機試件，輸出 `models_src/qa317/ruslan/models/`。圖鑑整機尚未換版。合併時沿用前輪向前收、五排獨立內收主輪、上掀門帶動前艙井、放輪後閉合的前叉開口及主輪下門。參考及估測範圍見 models/blender/README.md。
+- `tools/check_ruslan_gear.py -- --fixture 180` 在 Blender 背景執行，檢查所有左右輪胎、輪轂、支腳、斜撐及艙門。不能只抽左側，右前輪曾在斜視方向漏出。裝載需連動全機俯仰、五排主支柱伸縮、前架折收與支腳高度，並在整機時加入收輪和裝載互鎖。需分開驗證整機外殼、坡道及 GLB。
+
+### 2026-12-24 17:03（臺北）｜An-124-100 圖鑑整機
+
+- 以 Blender 背景執行 `-P tools/build_airframe_batch.py -- --export an124`，由 `tools/build_an124.py`、`ruslan_gear.py`、`ruslan_wing.py`、`ruslan_d18.py` 重建 UR-82029 全機。獨立試裝可用 `-P tools/build_an124.py -- --stage`。依據、試件和估測限制見 models/blender/README.md。
+- `tools/check_an124_motion.py -- 144` 及 `-- --wing 145` 檢查整機、前後橋、四段油缸、12 組輪架遮蔽、主支柱與支腳貼地、兩舵極限與兩翼滑軌。GLB 用 `tools/check_light_glb.py -- an124` 及 `python tools/check_gear_timing.py an124` 核對。主輪第三排是支點，兩支 oleo_?2 自身在前傾時的設計伸縮量為零。
+- 站內 `kneelPivot` 以機身座標共用旋轉中心，和起飛、視角旋轉分層。切換前艙裝載與後橋、登機梯、轉向、反推或收輪，須等現有動件確實歸位。模型繪製只合併同一剛體內的不透明無貼圖網格，保留三角面、顏色、分件與拾取。重跑 `tools/check_takeoff.cjs` 及本機檢查前傾姿態下啟動及停止示範。
+
+### An-72 起落架獨立驗證（2026-12-24 17:40）
+
+- 先執行 Blender 背景模式 -P tools/coaler_gear.py -- --fixture，再以 -P tools/check_coaler_gear.py -- --fixture 180 驗證。models_src/qa317/coaler/models 只存輪架試件，不得當成全機。機身整合後重驗輪胎入艙、雙向裝載支腳、四個拖臂轉平與前輪左右極限回正的短門淨空。雙向的 Blender 時間軸要保留小數格，否則滑動與旋轉的連桿可能失配。
+
+### An-72 量產機身合裝（2026-12-24 18:11）
+
+- Blender 背景跑 tools/build_an72.py 及 tools/check_an72.py -- 180 --blend。暫存在 models_src/qa317/coaler/body/，完整合裝且檢查後才更換圖鑑整機。cargo_aft 正值下放，負值使坡道前滑，收輪需等裝卸及前門回零。核對 Blender 動畫時要包含輪胎自轉，除樞軸外也比對偏心點才能看出旋轉誤差。
+
+### An-72 T 形尾翼與主翼依據（2026-12-24 18:23）
+
+- tools/coaler_tail.py 隨 tools/build_an72.py 建立機身與尾翼，機長量到平尾中央整流罩尾端，尾錐較短。以 Blender 背景執行 tools/check_coaler_tail.py -- 130，檢查兩段方向舵、後段上下舵片、雙向配平、兩側升降舵與反向補償片、倒置前緣縫翼收放與導槽。示範的配平需包含兩端。更新主翼時保持尾翼縫翼與襟翼聯動，驗收滑軌與槽壁。
+- tools/coaler_planform.py 是主翼幾何與角度參數，尚未合裝。內段及外段襟翼參考 An-74 的不同連桿角度，須區分局部鉸鏈角度與相對機翼的絕對角度。次型號差異及來源衝突記在 models/blender/README.md。
+
+### An-72 長翼量產型 v370（2026-12-24 19:04）
+
+- 以 Blender 背景執行 `tools/build_airframe_batch.py -- --export an72`。主程式 `tools/build_an72.py` 整合 `coaler_gear`、`coaler_tail`、`coaler_planform`、`coaler_wing` 和 `coaler_d36`。主翼採長翼型，D-36 的 32 片前排風扇為估測，勿與 49 片導流葉混淆。前排葉片、反推斗、側罩各自有軸。站內 `rigidBatches` 僅合併同部位、同軸的不透明兄弟網格，獨立玻璃另繪。`slidingRamp` 把兩個方向的坡道、前門、維修罩與輪架互鎖。
+- 驗證用 Blender 背景執行 `tools/check_an72.py -- 192 --blend --site`、`tools/check_coaler_wing.py -- 100 --blend --site` 和 `tools/check_light_glb.py -- an72`，另跑 `python tools/check_gear_timing.py an72`、`node tools/check_takeoff.cjs <Three.js r128 路徑>`。曾在約 88% 行程發現弧蓋擦過固定折邊，後續保留每片 1,201 角度掃描與全機混合檢查。平移軸起點應減去父軸座標，無父軸時保留絕對起點。量產型和原型機照片、實測模型與參考估值的區別見 models/blender/README.md。
+
+### An-74 翼上極地型（2026-12-24 19:31）
+
+- 早期 An-74 的型錄頁混有翼下 TK-300 圖，須以同期三視圖與 CCCP-58642 的兩側實拍分辨。tools/build_an74.py 在 An-72 共用機構上另建機鼻截面、兩處左側通透觀察窗、工作台、分件紅帶與機號。規格差異及重建指令見 models/blender/README.md。
+- 輪艙整流罩還要從機內檢查。可動件之外，對照側艙內襯、甲板、貨艙折椅與支架，避免固定輪艙罩伸進客貨艙。改共用件後以 Blender 背景執行 tools/check_an72.py -- 192 an72 --site --blend 及同命令 an74，並驗證 GLB。極地凸窗須驗證兩側玻璃與通孔視線，活動塗裝和鉸鏈要一同移動。
+
+### An-71 第 03 號機（2026-12-24 19:58）
+
+- 以 tools/build_an71.py 重建 CCCP-780361。站位按短機身自機鼻量，參考低解析度線圖時分開翼根與進氣口。前掠垂尾、低置平尾、右側進氣道、機腹噴口及操作席獨立建模，沒有貨運型的尾門與裝載支腳。雷達盤罩的角度與主發轉速分離。兩台主發加尾部一具助推引擎，轉子通道只有兩具。
+- 共用輪架與高翼時，確認輪艙上側回折面與外殼相接，從機內外兩側檢視。額外抽查固定開口的射線視野，避免無動畫的外殼遮住噴口。組裝及驗證指令、原廠圖和估測限制見 models/blender/README.md。保留本機預覽，不操作使用者桌面。
+
+### Antonov An-140-100（2026-12-24 20:46 臺北）
+
+- `tools/build_an140.py` 使用專用的 `regional_gear.py`、`regional_wing.py`、`regional_power.py`。既有索引 ID `an140` 對應長翼型，參考 НАУ 圖 1.1 及表 1.1、Aviacor 和實機近照。原始型與長翼型翼展不同。前輪向前收，兩組主輪側向內折，收妥後外輪蓋仍可見。前輪轉正、五組地面設備及輪架要等實際動作完成才能互相切換。左右攔截板分別示範，左右翼襟翼各有兩段及附屬導流片。
+- 以 Blender 背景 `-P tools/build_airframe_batch.py -- --export an140` 重建。用 `-P tools/check_an140.py -- 100 --site --source`、`-P tools/check_engine_access.py -- --detail an140`、`-P tools/check_light_glb.py -- an140`、`python tools/check_gear_timing.py an140` 驗證。後續也檢查艙內地板對下機身曲面、進排氣口和減速箱、登機梯腳輪、支架前後罩及高轉速殘影。展示用轉速、角度及近似項目見 models/blender/README.md。
+
+### An-148-100｜2026-12-25 02:58（臺北）
+
+- `tools/build_an148.py` 組合 `an148_gear.py`、`an148_wing.py` 和 `an148_power.py`。以 Blender 背景執行 `tools/build_airframe_batch.py -- --export an148` 同步網站、Blender 與動畫 GLB，然後跑 `tools/check_an148.py -- 100 --site --source`、`tools/check_light_glb.py -- an148`、`tools/check_gear_timing.py an148` 和起飛回歸。限制與來源見 models/blender/README.md。
+- T 尾除了逐一測舵，必須交叉測左右升降舵和方向舵全行程。留意斜切上端的非平面封面，必要時依弦向分格，避免自動三角化跨過凹口。登機梯除踏板也測伸縮撐桿、扶手和銷軸擦框，主輪收回要依實機檢查可見護板與周圍開口。An-158、An-178 須另核對段長、舷窗、出口、翼端與起落架站位。
+
+### Antonov An-158 · UR-NTN
+
+- 由 Blender 背景執行 `tools/build_airframe_batch.py -- --export an158`。沿用 An-148 的機構，`tools/build_an158.py` 另定前後機身站位、99 席客艙、前後服務門、上下翼端板及隨方向舵偏轉的塗裝。機身按 29.13 + 1.15 + 0.55 = 30.83 m，與原廠歷史頁 31.63 m 並列，勿把整機等比縮放。更動 An-148 系列模組後兩型都須複驗。
+- 以 Blender 執行 `tools/check_an148.py -- 100 --an158 --site --source` 及 `tools/check_light_glb.py -- an158`。尾部塗裝必須裁到各自的三角面與樞軸，檢查正負極限時是否碰觸凹槽。收輪前關閉六個機身開口及引擎維修罩，保留原型機的雙片翼端外形。
+
+### Antonov An-178 UR-EXP（2026-12-25 03:48 臺北，本機 v377）
+- `tools/build_an178.py` 搭配 `an178_gear.py`、`an178_load.py`。重建使用 Blender 背景執行 `tools/build_airframe_batch.py -- --export an178`，完成量化清理後再跑 `tools/check_an178.py -- 100 --site --source`，另驗 GLB、起飛與反推。匯出尚未完成時不要同時測試寫入中的 JSON。
+- 四支獨立輪架向內折收。裝卸用 `loading` 讓機身繞前輪軸俯仰，兩排拖臂各自補償。上門、下坡道、延伸板同一行程。機翼加寬段須移動擾流板鉸鏈與縫翼根部，複查吊架位置。機組門白邊要留出下鉸鏈缺口，複查開門 99–100%。與 An-148／158 共用的參數需還原。
+
+### Antonov An-2 客貨運型（2026-12-25 04:13 臺北，本機 v379）
+- 由 Blender 背景執行 `tools/build_airframe_batch.py -- --export an2`。專用建模檔為 `tools/build_an2.py`、`an2_frame.py`、`an2_radial.py`、`an2_surfaces.py`。以 `tools/check_an2.py -- 100 --site --source` 驗證機身、艙門、引擎、飛控和匯出，再檢查 GLB、引擎維修及起飛。前後端同時使用 `tailRise` 和 `tailRotation`，量測三視圖站位及生成剪影前需還原飛行基準線。不要拿停機長度和含槳尖的完整投影混比。
+- `cargo_aft` 負值為內開客門，正值先上掀貨門再折下小門作撐板。自動縫翼不直接綁定襟翼。全襟翼時副翼下垂 16°，最大上偏 12°、下偏 30°。檢查母子轉軸時只插入對應通道的時序節點。拆卸式引擎罩檢查要同時套用 travel 和轉角。
+
+### Antonov An-14A（2026-12-25 04:42 臺北，本機 v380）
+- 原廠 An-14 型錄列 22.06 m，Aviaexport 量產圖另列 21.99 m。機體按後者和 81550 實照，新腳本 `tools/build_an14.py`、`an14_frame.py`、`an14_power.py`、`an14_surfaces.py`，用 Blender 背景執行 `tools/build_airframe_batch.py -- --export an14`。
+- 執行 `tools/check_an14.py -- 100 --site --source --engine --detail` 和 `tools/check_light_glb.py -- an14`。檢查斜軸雙門淨空、螺槳變距、側罩與短艙、獨立滑座、襟翼帶動副翼下垂與斜軸尾翼。展向位置不可由迴圈裡的橫向偏移量覆寫。尾翼端蓋分開邊緣，避免大平面封蓋的三角面干擾曲面法線。地板和客艙家具另查對外殼的穿模。
+
+### An-28（2026-12-25 05:06 臺北，本機 v382）
+- 以 `tools/build_an28.py`、`an28_frame.py`、`an28_surfaces.py`、`an28_power.py` 建置。執行 `tools/check_an28.py -- 100 --site --source --engine --detail` 及 `tools/check_light_glb.py -- an28`。尺寸差異見 models/blender/README.md。
+- 後艙門為雙向行程，正值為登機、負值為裝貨。反槳軸在每片槳距軸的上層，須啟用 betaProp。副翼的母軸依襟翼角度下垂，meta.rollTravel 分別限制兩個方向的相對偏轉。站內、GLB、Blender 和碰撞檢查的插值要同步。逐型精修後比對全庫反推型數，避免換模型時無意丟掉反槳。
+
+### An-38-100（2026-12-25 05:25 臺北，本機 v384）
+- 重建用 `tools/build_airframe_batch.py -- --export an38`，子模組為 `tools/build_an38.py`、`an38_frame.py`、`an38_power.py`、`an38_surfaces.py` 及共用的 `an28_surfaces.py`。Blender 執行 `tools/check_an38.py -- 100 --site --source --engine --detail` 及 `tools/check_light_glb.py -- an38`。兩側門反向開啟，尾貨門滑至機腹下，檢查下沉、放平、前移和三軌淨空。襟翼 25° 起副翼向上行程降至 19°40′。原廠型錄和 006 章尺寸差異見 models/blender/README.md。
+
+### DHC-6 Twin Otter Series 400（v385）
+
+- tools/build_otter.py、otter_frame.py、otter_power.py、otter_surfaces.py 按 Viking 原廠三視圖重建 C-GVKI 輪式長鼻型。可用 Blender 背景執行 tools/build_airframe_batch.py -- --export dhc6-400。驗收工具及來源見 models/blender/README.md。
+- 保留襟翼外段連動副翼、右升降舵配平片兩端 ±12°、左右客窗 7／8、左後登機梯與後折貨門共用開口。meta.aftDoorOverlap 只在後折貨門與後行李艙蓋共用開啟空間時使用，反向指令須等實際行程歸零，不能只改滑桿。同步驗證網頁、Blender 及 GLB 時序。
+
+### Cessna 408 貨機與裝載通道（2026-12-25 06:12，臺北）
+
+- SkyCourier 採有翼撐的 N408FE 貨機。以 Blender 背景執行 tools/build_airframe_batch.py -- --export c408、tools/check_courier.py -- 100 --site --source --engine --detail、tools/check_light_glb.py -- c408。數據依據和示意項目見 models/blender/README.md。
+- 貨機檢查須包含貨門開口、門框、艙內地板、機腹及主輪整流罩對裝載通道的淨空。C408 以 LD3 外包矩形查驗橫向進門、前推、三個停放站位。測試固定部件時也要檢查內部容積，外部看不出伸入艙內的干涉。
+
+### Tecnam P2012 兩版（2026-12-25 06:39，臺北）
+- Blender 背景執行 tools/build_airframe_batch.py -- --export p2012 p2012stol、tools/check_traveller.py -- 100 --site --source --engine --detail p2012 p2012stol、tools/check_light_glb.py -- p2012 p2012stol。重建保留不同翼型、螺旋槳、排氣、配平與 15°／30° 起飛襟翼，左後上下門須和相鄰行李門獨立及聯動驗證。來源與限制見 models/blender/README.md。
+
+### CubCrafters 尾輪雙機（2026-12-25 07:00，臺北）
+- Blender 背景執行 tools/build_airframe_batch.py -- --export xcub carboncub、tools/check_cubpair.py -- 100 --site --source --engine --detail xcub carboncub、tools/check_light_glb.py -- xcub carboncub。依水平基準驗證三向尺寸。維持鋁板／管架兩套主輪、恆速／定距槳區別，檢查窗扇與襟翼及尾舵交叉行程，從後方核對頂窗與背梁共邊。起飛先抬尾再抬頭。
+
+### Extra NG 與螺旋槳盤（2026-12-25 07:18，臺北）
+- D-EXNG 以原廠側視圖、AMM 06-10、EASA.A.620 為準。Blender 背景執行 tools/build_airframe_batch.py -- --export extrang、tools/check_extrang.py -- 100 --site --engine --source --detail extrang、tools/check_light_glb.py -- extrang。尾輪與方向舵連動、雙座右掀、右升降舵配平、無襟翼。特別檢查副翼下偏時助力片與翼盒。
+- js/viewer.js 對已複核附 propellerBlades 的 revision ≥ 3 模型啟用槳盤。定距槳須把槳葉與槳轂分批繪製，反轉雙排槳依每排實際片數。tools/check_takeoff.cjs 驗證停轉、部分模糊、全速及可動件互鎖。
+
+### COMAC 雙通道概念展示（2026-12-25 07:41）
+- C929 依早期 CR929 方案尺寸和 2026 新加坡航展模型分開註明依據。C939 是假想比例，不得將網站繪圖單位、輪架數或機構寫成原廠資料。兩型必須保留 concept 標示。
+- Blender 背景執行 tools/build_airframe_batch.py -- --export c929 c939、tools/check_comac_studies.py -- 100 --site --engine --source c929 c939 與 tools/check_light_glb.py -- c929 c939。注意主輪支座對側門、兩片門的接邊、不同軸距、兩側滑軌與後罩。滑動件只按相同滑動向量與起迄行程合批，勿將活塞與外筒、滑軌與固定翼盒焊死。
+
+### Airbus H125（2026-12-25 07:56）
+- 交付版用 tools/build_airframe_batch.py -- --export h125，獨立腳本 tools/build_h125.py、h125_frame.py、h125_drive.py，不用早期通用直升機外殼。背景驗收 tools/check_h125.py -- 100 --site --source、tools/check_light_glb.py -- h125、tools/check_airframe_batch.py -- --glb h125。H125 高滑橇版：左右前門寬度不同，左後滑門、右後延伸門與三個行李艙。baggageSliderLock 控制左滑門與行李艙互鎖，轉子須在行李艙與動力艙實際關妥後才能啟動。
+
+### H130 EC130 T2（2026-12-25 08:07）
+- 以 tools/build_airframe_batch.py -- --export h130 建立。tools/build_h125.py 依型號分派至 h130_frame.py 與 h130_drive.py，雙後滑門、左座配置、十葉涵道旋翼及固定導流葉。與 H125 共用主槳與引擎基礎組件。驗收 tools/check_h125.py -- 100 --site --source h130，再跑 check_airframe_batch.py -- --glb h125 h130、check_light_glb.py -- h125 h130 與 check_takeoff.cjs。切勿從艙門互鎖推定尾槳塗色。
+
+### Airbus H135（2026-12-25 08:20）
+- T3H 高滑橇救護版在 tools/h135_frame.py、h135_drive.py，與 H130 共用 fenestron.py 的一公尺涵道截面工具。tools/build_airframe_batch.py -- --export h135。以 check_h125.py -- 100 --site --source h135 驗關節與擔架通行，再以 check_light_glb.py -- h135、check_airframe_batch.py -- --glb h135 及 check_takeoff.cjs 驗收。早期 EC135 的 10.20 m 旋翼不可套到 T3H。
+
+### Airbus H140、H145 D-3（2026-12-25 08:32）
+- 用 tools/build_airframe_batch.py -- --export h140 h145。tools/light_twins.py 與 twin_drive.py 分開處理高尾門 T 尾救護艙及低滑橇八客座。檢查 tools/check_h125.py -- 100 --site --source h140（再執行 h145）、check_light_glb.py -- h140 h145、check_airframe_batch.py -- --glb h140 h145。重建涵道時保留各型直徑與底部外形，不得共用尾翼輪廓。
+
+### Airbus H160（2026-12-25 08:45）
+- tools/h160_frame.py、h160_drive.py。用 build_airframe_batch.py -- --export h160 重建，check_h125.py -- 100 --site --source h160 檢查機輪實際離地、槳軸傾角與收放軌跡。fenestron.py 的 cant 須同時旋轉導葉、軸線與整圈涵道。可收輪直升機高度用接地輪胎計算。
+
+### Airbus H175（2026-12-25 08:57）
+- tools/h175_frame.py、h175_drive.py。以 build_airframe_batch.py -- --export h175 重建，check_h125.py -- 100 --site --source h175 檢查。尾槳同時變距與旋轉時核對下方平尾，前輪全收要查甲板，動力艙開啟初段要查主軸座。
+
+### Airbus H215、H225（2026-12-25 09:12）
+- tools/puma_frame.py、puma_drive.py。AS332 L1 與 EC225 LP 的主槳和尾槳葉數恰好相反。前滑客艙門與右舷吊車分開，檢查罩向下展成平台，勿改回上掀。check_h125.py 量測尾槳掃掠範圍與側艙寬度，主輪全收仍允許部分胎面露出。
+
+### Bell 505、407GXi（2026-12-25 09:25）
+- tools/bell_singles.py 與 bell_drive.py 分開定義兩機站位與機構。check_h125.py 檢查三／五門、固定右窗、旋翼投影半徑、主軸傾角、滑橇外寬及前端到尾槳掃掠後緣。重建後複查門檻、槳距連桿和固定伺服桿。
+
+### Bell 429、SUBARU Bell 412EPX（2026-12-25 09:39）
+- tools/bell_utility.py 與 utility_drive.py。429 檢查後對開門與尾樑下緣、剪刀尾槳。412EPX 檢查全動平尾、右行李艙與門下伸縮踏板。build_h125.py 的動畫和 check_h125.py 讀回須同步驗證 elevators 的負行程。
+
+### Bell 525 Relentless（2026-12-25 09:50）
+- tools/relentless_frame.py、relentless_drive.py 與 bell_drive.py。check_h125.py -- 100 --all bell525 核對 3.05 m 尾槳和 3.58 m 平尾，注意艙門在 13% 附近的間距。
+
+### AW109 Trekker、AW119Kx（2026-12-25 10:01）
+- 以 tools/build_h125.py 和 check_h125.py -- 100 --all <id> 重建與檢查。Trekker 長客艙、雙窗、雙發和 Kx 的固定窄窗、單發與雙排氣口須分開驗收。前門鉸鏈前移，後滑門與左行李門互鎖。
+
+### AW169、AW189（2026-12-25 10:18）
+- tools/leonardo_medium.py 和 leonardo_drive.py 分開處理短鼻八席與海上運輸十六席構型。兩型尾槳皆在右側。獨立驗收機身、旋轉包絡、輪艙外寬與安定面翼幅。比對輪胎可見高度、檢修罩及加油口和舷窗。
+
+### Kopter AW09（2026-12-25 10:27）
+- 以 tools/kopter_frame.py、kopter_drive.py 重建。斜開後艙門 140°，檢查與後滑橇支架的中段淨空、離地高度、前門 70° 和兩側滑座。drive 的前後點檢罩須能露出減速箱及單發本體。
+
+### Robinson R22 Beta II、R44 Raven II、Cadet 與 R66 NxG（2026-12-25 10:47）
+- 用 tools/robinson_frame.py、robinson_drive.py，沿用 build_h125 / check_h125。擴充旋翼機時須測試無獨立行李門的機型，內部風扇不應出現外部槳盤。核對實拍是否符合指定次型號及新舊平尾。
+
+### MD Helicopters MD 500E 與 MD 530F（2026-12-25 11:01）
+- MD 500E 與 MD 530F 由 md500_frame.py、md500_drive.py 經 build_h125 / check_h125 建置及測試。尺寸表與圖面滑橇高度要分辨。測轉速含方向，驗證變距桿和伺服桿分處斜盤兩側。
+
+### Sikorsky S-92A+ 海上運輸（2026-12-25 11:19）
+- 以 s92_frame.py、s92_drive.py 經 build_h125 / check_h125 建置驗證。前輪向前、主輪向後。尾槳掃掠要檢查右平尾斜撐。check_light_glb 取樣須含 5.28 秒以涵蓋下坡道。
+
+### Schleicher ASK 21 B（2026-12-25 11:32）
+- 滑翔機經 build_sailplanes.py 建置，ASK 21 B 外型見 ask21b_frame.py，通用結構見 glider_structure.py。check_glider.py 驗證完整行程、輪胎、投影面積、偏角與減速板間隙。匯入 GLB 須抽查約 3.5 秒的後艙罩。
+
+### Alexander Schleicher AS 33 Me（2026-12-25 11:51）
+- as33me_frame.py＋racing_glider.py。check_glider.py 額外驗證收槳、收輪與彎度加副翼。check_takeoff.cjs 驗證低幀率時的停槳和收納時序。
+
+### Schempp-Hirth Ventus-3 Sport 與 Arcus（2026-12-25 11:57）
+- 各機型用獨立 *_frame.py。兩型共享 schempp_glider.py 的分段構造，不沿用同一幅翼面。check_glider.py 需驗證內裝對機腹、側開罩、襟副翼聯動與收輪後的外露。
+
+### Pipistrel Explorer（2026-12-25 12:14）
+- Explorer 採 build_tourers.py 分派，從 explorer_frame.py 與 tourer_parts.py 建立。先以 --stage explorer 試裝，再跑 check_tourers.py --stage --source 100 explorer。以 64 段胎面驗證滑跑接地，行李門初開 3–4% 和鷗翼門內緣必須納入試驗。
+
+### Sling 2 與 Explorer 翼根複驗（2026-12-25 12:22）
+- Sling 2 使用 sling2_frame.py，採 912 iS／DUC FLASH 地面調距。檢查 check_tourers.py 的主翼、平尾、垂尾及輪架接合，另跑聯動舵角和前輪轉向檢查。無變距關節的 Prop blade 隨轉速淡出，輪轂與槳帽保持可見。
+
+### Daher Kodiak 100 Series III（2026-12-25 12:40）
+- Kodiak 100 由 tools/kodiak100_frame.py 建模。以 build_tourers.py --stage kodiak100 試裝，check_tourers.py --stage --source 100 kodiak100 檢查六組雙槽滑軌、踏板水平、反槳和差動副翼，另驗 check_light_glb.py 的 2.86 秒反槳及 3.52 秒階梯。
+
+### Diamond DA50 RG（2026-12-25 13:03）
+- DA50 RG 改由 tools/da50_frame.py 建立。Blender 背景跑 tools/build_tourers.py --stage da50 及 tools/check_tourers.py --stage --source 100 da50。必驗收輪主輪下方外露、前輪六向封閉、雙縫襟翼與收輪全程，以及同一樞軸內的支柱與輪架整流罩。
+
+### Piper M700 Fury（2026-12-25 13:26）
+- tools/m700_frame.py 以 tools/turbine_single.py 的 PT6 與收放組件建模。背景執行 tools/build_tourers.py --stage m700 和 tools/check_tourers.py --stage --source 100 m700。檢查轉向回正、前輪平收和主輪底面外露、反槳、順槳，並核對 15° 起飛襟翼。
+
+### Daher TBM 910 與 960（2026-12-25 13:50）
+- tools/tbm_frame.py、turbine_single.py。Blender 背景模式執行 build_tourers.py --stage <id> 及 check_tourers.py --stage --source 100 <id>（tbm910、tbm960）。同時檢查前行李門、引擎側罩與駕駛艙門，塗裝切口須跟隨艙門。三組機輪收妥後應完全遮蔽。
+
+### Pilatus PC-12 PRO 與 Kodiak 100 複查（2026-12-25 14:17）
+- Blender 背景執行 build_tourers.py --stage <id> 與 check_tourers.py --stage --source 100 <id>。pc12pro 須檢查主輪護板閉合末段及翼下外露輪面；kodiak100 要交叉掃描貨門和襟翼的中間位置。Rig.sample 的 group 僅指定待檢查件，場景裡其餘部件必須依同一設定姿態更新，包括子鉸鏈。
+
+### Beechcraft Denali（2026-12-25 14:37）
+- Blender 以 build_tourers.py --stage denali 重建，check_tourers.py --stage --source 100 denali 驗證；貨門撐桿用兩端連接點計算伸縮量，檢查整段行程與 T 尾複合偏轉。
+
+### Pilatus PC-24（2026-12-25 15:08）
+- Blender 以 build_bizjets.py --stage pc24 重建，check_bizjets.py --stage --source 100 pc24 驗證。注意主輪外側胎面可見，前輪完全隱藏。修改滾轉輔助須同時驅動 panel、jack、ram。GLB 檢查須納入短時動作的全部關鍵時間。
+
+### HondaJet Elite II（2026-12-25 15:35）
+- tools/build_bizjets.py --stage hondajet 建立 HA-420，tools/check_bizjets.py --stage --source 100 hondajet 驗證。注意翼上吊架、尾錐與地面擾流板分開、固定導流片與四連桿。除了收輪六方向遮蔽，須驗證兩舵同時偏轉及連桿閉合偏差。
+
+### Embraer Phenom 100EX / 300EV（2026-12-25 16:17）
+- tools/build_bizjets.py 與 tools/check_bizjets.py 支援 phenom100ex 和 phenom300ev。驗收主輪面向下可見、前輪收妥、翼根門緣、平行拉桿、Fowler 連桿與雙舵組合。300EV 滾轉輔助由 rollSpoilerDeadband 設定，須驗證兩側方向、死區和手動展開上限。
+
+### Embraer Praetor 500E / 600E（2026-12-25 16:41）
+- tools/praetor_frame.py 由 tools/build_bizjets.py 重建。兩型均用 tools/check_bizjets.py 檢查雙輪六向遮蔽、前後輪側撐及襟翼連桿、內外翼襟翼和空中／地面擾流角度、反推與維修開口。每次修改連桿，除相交外也要核對兩個接點全程沒有分離。
+
+### Dassault Falcon 2000LXS / 900LX（2026-12-25 17:05）
+- tools/falcon_classic.py 配合 tools/build_bizjets.py 及 tools/check_bizjets.py。連桿平移先投影至垂直鉸鏈軸的平面，逐點驗證活塞和連桿的另一端。900LX 僅中央反推，兩側固定。2000LXS 兩側都能反推。用機腹、尾端及靠近左側短艙的畫面確認行李艙與輪艙。
+
+### Falcon 6X、8X、10X 與五型 Falcon 主輪艙（2026-12-25 17:48）
+- tools/falcon_x.py 與 tools/falcon_classic.py 共用主起落架機構，改輪艙時重驗 f2000lxs、f900lx、f6x、f8x、f10x。保留隨腿外板、獨立肩門、內門與遮縫邊條，檢查輪胎放下時的側面可見性、收妥後的六向遮蔽及全行程。6X 必測襟副翼混合，8X 僅中央反推，10X 為試飛構形。tools/audit_fleet94.py 的比對區分滑翔機固定輔輪與可收主輪，不能只靠輪組數量推定收放方式。

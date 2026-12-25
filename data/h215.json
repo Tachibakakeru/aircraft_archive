@@ -7,7 +7,11 @@
   },
   "sources": [
     "https://www.airbus.com/en/products-services/helicopters/civil-helicopters/h215",
-    "https://mediaassets.airbus.com/pm_38_379_379537-bi15bmaais.pdf?fileName=brochure-h215.pdf#page=7"
+    "https://mediaassets.airbus.com/pm_38_379_379537-bi15bmaais.pdf?fileName=brochure-h215.pdf#page=7",
+    "https://mediaassets.airbus.com/pm_38_379_379537-bi15bmaais.pdf?fileName=brochure-h215.pdf",
+    "https://www.easa.europa.eu/en/downloads/7955/en#page=10",
+    "https://www.aviatorsdatabase.com/wp-content/uploads/2013/07/AS332-L1.pdf#page=6",
+    "https://assets.publishing.service.gov.uk/media/5422f526ed915d1374000531/dft_avsafety_pdf_501962.pdf#page=2"
   ],
   "specifications": {
     "機組員與載客": [
@@ -23,7 +27,7 @@
     "尺寸": [
       [
         "主旋翼直徑",
-        "16.2 m"
+        "15.6 m"
       ]
     ],
     "性能": [
@@ -78,9 +82,9 @@
       },
       "en": "Fuselage",
       "summary": {
-        "zh": "Airbus H215 以尾樑銜接客艙與尾槳。從側面可觀察艙門和尾樑根部的高度差。",
-        "en": "The tail boom of the Airbus H215 connects the cabin to the tail rotor. Compare its height with the door sill.",
-        "ja": "Airbus H215 のテールブームは客室とテールローターを結びます。乗降口との高さの差に注目してください。"
+        "zh": "這架長機身 AS332 L1 採 19 席運輸配置，兩側雙窗客艙門先向外移，再往機頭滑開。尾樑前段另有行李空間。",
+        "en": "This long-cabin AS332 L1 has a 19-passenger layout. The two-window doors move out and slide forward. Baggage space is provided in the forward tail boom.",
+        "ja": "胴体を延長した AS332 L1 の19人乗り仕様。左右の客室ドアは外側に出てから機首方向へスライドします。テールブーム前部には手荷物室があります。"
       },
       "specs": [],
       "fact": {},
@@ -185,9 +189,9 @@
       },
       "en": "Main rotor",
       "summary": {
-        "zh": "4 片主旋翼槳葉，直徑 16.2 m。調整總距時，各槳葉繞自身長軸同步變距。",
-        "en": "The 4-blade rotor spans 16.2 m. Changing collective rotates all blades about their spanwise axes together.",
-        "ja": "直径 16.2 m、4 枚ブレード。コレクティブを動かすと全ブレードの取付角が同時に変わります。"
+        "zh": "4 片主旋翼槳葉，直徑 15.6 m。調整總距時，各槳葉繞自身長軸同步變距。",
+        "en": "The 4-blade rotor spans 15.6 m. Changing collective rotates all blades about their spanwise axes together.",
+        "ja": "直径 15.6 m、4 枚ブレード。コレクティブを動かすと全ブレードの取付角が同時に変わります。"
       },
       "specs": [],
       "fact": {},
@@ -215,9 +219,9 @@
       },
       "en": "Tail rotor and fin",
       "summary": {
-        "zh": "外露尾槳藉由變距改變側向推力，用以平衡主旋翼反扭矩並控制偏航。",
-        "en": "Varying exposed tail rotor pitch changes side thrust to balance torque and control yaw.",
-        "ja": "露出型テールローターのピッチを変えて反トルクを打ち消し、ヨーを制御します。"
+        "zh": "從機尾往前看，直徑 3.05 公尺的五葉尾旋翼裝在垂尾右側。變距會改變側向推力，控制偏航。",
+        "en": "Viewed from aft, the 5-blade, 3.05 m tail rotor is on the right side of the pylon. Varying blade pitch changes lateral thrust for yaw control.",
+        "ja": "後方から見て右側に直径3.05 m、5枚ブレードのテールローターを装備。ピッチを変えてヨーを制御します。"
       },
       "specs": [],
       "fact": {},
@@ -245,9 +249,9 @@
       },
       "en": "Horizontal tail",
       "summary": {
-        "zh": "尾樑上的水平安定面可在前飛時提供俯仰穩定性。",
-        "en": "The horizontal stabilizer contributes to pitch stability in forward flight.",
-        "ja": "水平安定板は前進飛行中のピッチ安定性に寄与します。"
+        "zh": "水平安定面只從尾槳傳動箱下方向左延伸，與右側尾旋翼錯開。尾樑下方還有腹鰭和防擦尾桿。",
+        "en": "A single stabilizer extends to port below the tail gearbox, opposite the starboard tail rotor. Look under the boom for the ventral fin and tail bumper.",
+        "ja": "水平安定板は尾部のギアボックスの下から左側だけに伸び、右舷のテールローターと向かい合います。下部には腹びれとテールスキッドがあります。"
       },
       "specs": [],
       "fact": {},
@@ -262,9 +266,9 @@
       },
       "en": "Landing gear",
       "summary": {
-        "zh": "飛行時將機輪收進輪艙，減少外露部件造成的阻力。可用滑桿檢視收放順序。",
-        "en": "The wheels retract to reduce drag. Use the slider to inspect the extension sequence.",
-        "ja": "飛行中は車輪を収納して抵抗を減らします。スライダーで展開順序を確認できます。"
+        "zh": "雙前輪搭配左右各一只主輪，主輪間距約 3 公尺，軸距約 5.25 公尺。收輪時主輪隨拖臂向上折入機身側艙，模型保留部分外露胎面。",
+        "en": "Twin nose wheels and two single main wheels give a track of about 3 m and a wheelbase of 5.25 m. The model shows the trailing arms folding up into the side fairings with part of the tread exposed.",
+        "ja": "前輪はダブル、左右の主輪はシングル。主輪間隔は約3 m、軸距は約5.25 mです。模型では主輪が側面のフェアリングに格納され、タイヤの一部が露出します。"
       },
       "specs": [],
       "fact": {},

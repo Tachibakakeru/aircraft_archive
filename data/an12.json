@@ -6,7 +6,11 @@
     "ja": "An-10旅客機と主翼の構成が近い4発貨物機。後部荷役で用途が分かれる。"
   },
   "sources": [
-    "https://www.antonov.com/en/history/an-12"
+    "https://www.antonov.com/en/history/an-12",
+    "https://ru.wikipedia.org/wiki/%D0%90%D0%BD-12",
+    "https://military.wikireading.ru/h9Rlr8Zpnf",
+    "https://djvu.online/file/YDfR4BMn1Kcyp",
+    "https://ru.scribd.com/document/1096117431/An-12-RLYE-pdf"
   ],
   "specifications": {
     "機組員與載客": [
@@ -72,7 +76,13 @@
     "overview",
     "engine",
     "fuselage",
-    "gear"
+    "gear",
+    "cockpit",
+    "windshield",
+    "wing",
+    "wingtip",
+    "vstab",
+    "hstab"
   ],
   "parts": {
     "overview": {
@@ -83,9 +93,9 @@
       },
       "en": "OVERALL AIRFRAME",
       "summary": {
-        "zh": "四發渦槳貨運平台，後部裝卸設計使它與使用相似主翼的 An-10 客機分道而行。",
-        "en": "A four-engine turboprop freighter whose rear-loading layout distinguishes it from the similarly winged An-10 airliner.",
-        "ja": "An-10旅客機と主翼の構成が近い4発貨物機。後部荷役で用途が分かれる。"
+        "zh": "這架 An-12 以安特諾夫公開的 CCCP-11935 民用貨機照片為外觀參考。與同時期的 An-10 客機並排時，最容易分辨的是上翹的後機腹、尾貨門和較高的垂直尾翼。",
+        "en": "This An-12 follows Antonov’s photographs of civil freighter CCCP-11935. Compare its upswept aft belly, rear cargo opening and taller fin with the contemporary An-10 airliner.",
+        "ja": "メーカーが公開した民間貨物機CCCP-11935の写真を参考にした。同時期の旅客機An-10と比べると、跳ね上がった後部胴体、大きな貨物扉、高い垂直尾翼が目印になる。"
       },
       "specs": [
         [
@@ -117,14 +127,18 @@
       },
       "en": "ENGINE",
       "summary": {
-        "zh": "四具 AI-20 分布於高置主翼，從機首方向可數到四副螺旋槳。",
-        "en": "Four AI-20s line the high wing, with four propellers clearly visible head-on.",
-        "ja": "高翼にAI-20を4基搭載し、正面から4組のプロペラが見える。"
+        "zh": "四具 AI-20 的槳盤並不排在同一條直線上，外側兩具的位置稍靠後。停槳時改變槳距，可以看見每一片槳葉繞自己的長軸轉向順槳位置。",
+        "en": "The four AI-20 propeller discs are staggered, with the outboard pair farther aft. Stop the propellers and change pitch to see each blade turn about its own long axis toward feather.",
+        "ja": "4基のAI-20のうち、外側のプロペラは内側より少し後ろにある。回転を止めてピッチを調整すると、各ブレードが長手方向の軸を中心にフェザー位置へ回る。"
       },
       "specs": [
         [
           "型號",
           "4 × Ivchenko AI-20"
+        ],
+        [
+          "螺旋槳",
+          "AV-68I · Ø 4.50 m"
         ]
       ],
       "fact": {},
@@ -139,9 +153,9 @@
       },
       "en": "FUSELAGE / DOORS",
       "summary": {
-        "zh": "貨艙側壁沒有 An-10 的連續客窗，尾段設大型貨門；民用貨運與各改型的尾端外形有差異。",
-        "en": "The hold lacks the An-10’s window row and has a large rear opening. The extremity of the tail varies by version.",
-        "ja": "貨物室にAn-10のような連続窓はなく、後部に大型貨物扉がある。尾端形状は型式で異なる。"
+        "zh": "從正後方稍低處打開尾貨艙，觀察三片門如何讓出裝卸空間。後片往艙頂抬起，前方左右兩片向艙內兩側折起。開口前端可以看到貨艙地板、繫留點和導軌。",
+        "en": "Open the hatch from a low rear view. The aft leaf rises toward the ceiling and the two forward leaves fold inside toward the sidewalls. Look ahead of the opening for the deck, tie-downs and cargo tracks.",
+        "ja": "機尾のやや下から貨物扉を開くと、後ろの1枚が天井へ上がり、前の2枚が左右の内壁側へ折り畳まれる。開口部の奥には床や固定金具、貨物レールが見える。"
       },
       "specs": [
         [
@@ -161,9 +175,120 @@
       },
       "en": "LANDING GEAR",
       "summary": {
-        "zh": "主輪位於機身下側整流罩區，與四具引擎短艙的位置分開。",
-        "en": "Main gear sits at the lower fuselage fairings, separate from the four engine nacelles.",
-        "ja": "主脚は胴体下部側面のフェアリング付近にあり、エンジンナセルから分離している。"
+        "zh": "主起落架的四輪台車向機身中心線收折，前輪向後收起。從前方看，兩邊主輪裝在機身兩側的整流罩下，與機翼上四具引擎的短艙相隔一段距離。兩側主輪的輪距為 4.92 公尺，前後輪軸距為 9.58 公尺。",
+        "en": "The four-wheel main bogies swing in toward the centreline and the nose gear folds aft. From ahead, the main wheels sit below fuselage sponsons, well inboard of the four engine nacelles. Main gear track is 4.92 m and wheelbase is 9.58 m.",
+        "ja": "片側4輪の主脚は機体中心線へ、前脚は後方へ格納される。正面から見ると、主脚の収納部は胴体の両脇で、4基のエンジンナセルよりも内側にある。主脚のトレッドは4.92 m、前脚から主脚までの距離は9.58 m。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Flight deck",
+        "ja": "操縦室"
+      },
+      "en": "Flight deck",
+      "summary": {
+        "zh": "從右前方看，駕駛員坐在上層風擋後面。下方領航員的工作位置更靠近機鼻，領航窗後下方還有一個突出的雷達罩。",
+        "en": "From the right front, the pilots sit behind the upper windshield. The navigator’s station is lower and farther forward. A radar fairing projects below and behind the navigator’s windows.",
+        "ja": "右前方から見ると操縦席は上の風防の奥、航法士席はそれより前方の低い位置にある。航法士用の窓の斜め下にはレドームが張り出している。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windscreen",
+        "ja": "風防"
+      },
+      "en": "Windscreen",
+      "summary": {
+        "zh": "深色防眩區把兩組玻璃隔開。上方是中央風擋、斜角窗和側窗，下方是由弧形窗柱分隔的領航窗。最前端的玻璃延伸至機鼻下緣。",
+        "en": "A dark anti-glare panel separates the two sets of glazing. The pilots have front, corner and side panes. Curved frames divide the navigator’s windows, which wrap under the nose.",
+        "ja": "防眩塗装を挟んで上側に操縦席の前面・角・側面の窓、下側に航法士席の窓が並ぶ。曲線の枠で区切られた前端の窓は機首下面まで回り込む。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "正面看，外側引擎以外的翼段略向下傾。翼尖附近的兩段副翼一起動作，內段另有小型配平片可以單獨調整。",
+        "en": "From ahead, the outer panels slope down beyond the outboard engines. Two aileron sections move together on each wing. A small trim tab on the inner section can be adjusted separately.",
+        "ja": "正面から見ると、外側のエンジンより先の主翼には下反角がある。翼端側の補助翼は2分割で連動し、内側の小さなトリムタブは別に調整できる。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "兩具引擎之間的上翼面有一條窄縫。副翼向上偏時，同側的片狀擾流板會從縫中伸出。切到機翼後下方，還可觀察雙縫襟翼與滑軌的位置。",
+        "en": "Look for the narrow slot between each pair of engines. A plate rises through the upper skin on the side of the upgoing aileron. From below and behind, follow the tracks of the double-slotted flaps.",
+        "ja": "左右それぞれのエンジンの間に細い溝がある。補助翼が上がる側ではそこから板状のスポイラーが出る。後方下からは二重隙間フラップとレールの位置関係も確認できる。"
+      },
+      "specs": [
+        [
+          "翼展",
+          "38.02 m"
+        ],
+        [
+          "翼面積",
+          "121.73 m²"
+        ]
+      ],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Fin",
+        "ja": "垂直尾翼"
+      },
+      "en": "Fin",
+      "summary": {
+        "zh": "單垂尾從後機身上方升起，前緣向前延伸成背鰭。方向舵後緣的小型配平片有自己的轉軸，會跟著方向舵一起轉動。",
+        "en": "A dorsal fillet extends forward from the tall single fin. The trim tab has its own hinge on the rudder trailing edge and moves with the rudder.",
+        "ja": "高い垂直尾翼の前縁から胴体上面へ背びれが延びる。方向舵の後縁には独立したヒンジを持つトリムタブがあり、方向舵と一緒に動く。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Tailplane",
+        "ja": "水平尾翼"
+      },
+      "en": "Tailplane",
+      "summary": {
+        "zh": "從後方比較，這架 An-12 的水平尾翼兩端平滑收尾，和早期 An-10 的端板外形不同。升降舵與配平片在貨艙開口的上方。",
+        "en": "From behind, compare these smooth tailplane tips with the upright plates on the early An-10. The elevators and their trim tabs sit above the cargo opening.",
+        "ja": "後方から見ると水平尾翼の両端は滑らかに丸まり、初期An-10の垂直板と区別できる。昇降舵とそのトリムタブは貨物開口部の上に位置する。"
       },
       "specs": [],
       "fact": {},

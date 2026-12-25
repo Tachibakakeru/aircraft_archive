@@ -6,8 +6,17 @@
     "ja": "高速性能、単独操縦、自動推力制御を特徴とするライトジェットです。"
   },
   "sources": [
-    "https://embraer.com/executive-jets/phenom-300ev/en/",
-    "https://embraer.com/media/prehi32t/114-2025-brochure-phenom-300e-18-fb-eletronic.pdf#page=10"
+    "https://www.embraer.com/executive-jets-our-aircraft/phenom-300ev/en/",
+    "https://embraer.com/media/prehi32t/114-2025-brochure-phenom-300e-18-fb-eletronic.pdf#page=10",
+    "https://www.embraer.com/media-center/en?detail=28160&mediatype=NEWS",
+    "https://www.embraer.com/media/zccbi4pw/p300ev-sideview-01-cr-02.png",
+    "https://www.liebherr.com/fi-fi/n/liebherr-supplies-electromechanical-rudder-actuator-for-phenom-300ev-%E2%80%93-a-milestone-in-civil-aviation-295040-4121348",
+    "https://aeromagazine.uol.com.br/media/_versions/embraer-phenom-300ev-n373ee_widelg.jpg",
+    "https://www.rynek-lotniczy.pl/img/20260825230327Phenom300EVTripleCertification7.jpg",
+    "https://www.scribd.com/document/858967976/Phenom-300-EPTM-Rev-3",
+    "https://www.scribd.com/document/702659796/27",
+    "https://www.jetaviva.com/wp-content/uploads/2022/07/IMG_2855_suxuom.jpg",
+    "https://media.sandhills.com/img.axd?c=True&checksum=cLoSq03nLLyN%2FaukhYBzfZmeeMQSqhVNcG9RPSvV3Mc%3D&ext=&h=460&id=11042412830&lp=&p=&rt=0&rwl=False&sz=Max&t=&w=614&wid=4326165471&wt=False"
   ],
   "specifications": {
     "機組員與載客": [
@@ -36,8 +45,8 @@
     ],
     "性能": [
       [
-        "飛行距離（滿載）",
-        "3,723 km (2,010 nmi)"
+        "條件航程",
+        "3,806 km (2,055 nmi · 5 POB)"
       ]
     ],
     "發動機": [
@@ -61,7 +70,11 @@
         "ja": "高速性能、単独操縦、自動推力制御を特徴とするライトジェットです。"
       },
       "specs": [],
-      "fact": {},
+      "fact": {
+        "zh": "原廠航程以機上共 5 人、每人 91 公斤估算，採長程巡航，並按 NBAA 儀器飛航條件預留飛往 100 海里外備降場的燃油。",
+        "en": "The published range assumes 5 people aboard at 91 kg each, long-range cruise and NBAA IFR reserves for an alternate 100 nautical miles away.",
+        "ja": "公表航続距離は搭乗者 5 人（1 人 91 kg）での長距離巡航を想定し、NBAA の IFR 基準で 100 海里先の代替空港に向かうための燃料を確保した値です。"
+      },
       "bullets": [],
       "images": [
         {
@@ -86,9 +99,9 @@
       },
       "en": "Fuselage",
       "summary": {
-        "zh": "Embraer Phenom 300EV 機長 15.64 m。沿窗列往後看，可以找到客艙段轉入尾錐的位置。",
-        "en": "The Embraer Phenom 300EV measures 15.64 m. Follow the windows aft to see where the cabin tapers into the tail cone.",
-        "ja": "Embraer Phenom 300EV の全長は 15.64 m。窓の列から後方に向かうと、尾部にかけて胴体が細くなる様子が分かります。"
+        "zh": "300EV 的五扇客艙窗中，最末一扇與前四扇之間留有較大的間隔。右側第四扇兼作逃生出口的一部分。此機的深色機腹與後置引擎塗裝參考 N373EE。",
+        "en": "The last of the five windows is farther aft than the others. The fourth on the right belongs to the emergency exit. The dark belly and engine paint follow N373EE.",
+        "ja": "5枚の客室窓のうち最後の1枚は間隔が広く、右の4枚目が非常口の一部です。濃色の胴体下面とエンジンはN373EEを参考にしました。"
       },
       "specs": [],
       "fact": {},
@@ -116,9 +129,9 @@
       },
       "en": "Cockpit",
       "summary": {
-        "zh": "機鼻上方的駕駛艙提供前方與側方視野，從機外可辨認風擋和兩側窗柱的位置。",
-        "en": "The flight deck sits above the nose. Look for the front glazing and the posts separating the side windows.",
-        "ja": "機首の上に操縦席があり、外から前面ガラスと側窓の間の柱が確認できます。"
+        "zh": "300EV 的 Garmin G3000 Prodigy Touch 整合緊急自動降落功能。座艙內可見橫排的三面顯示器，模型未模擬自動降落系統。",
+        "en": "The Garmin G3000 Prodigy Touch flight deck integrates Emergency Autoland. Look for three displays across the cockpit. Autoland itself is not simulated.",
+        "ja": "Garmin G3000 Prodigy Touchに緊急自動着陸機能を統合。横並びの3面の画面を表現しており、自動着陸の作動は再現していません。"
       },
       "specs": [],
       "fact": {},
@@ -133,9 +146,9 @@
       },
       "en": "Windshield",
       "summary": {
-        "zh": "比較前風擋下緣與機鼻的接合線，以及左右外側窗框轉折，可辨認不同機型的機頭輪廓。",
-        "en": "Compare the lower edge of the windscreen and the angles of the outer posts to distinguish nose shapes.",
-        "ja": "風防下端と機首のつながり、外側の窓枠の角度が機種を見分ける手掛かりです。"
+        "zh": "沿著機鼻上緣往後看，風擋斜向後上方，接到左右圓角側窗。辨認 300EV 時，再核對客艙窗數和上折翼尖。",
+        "en": "Follow the nose line up to the swept windscreens and rounded side panes. Cross-check the window count and the upturned winglets to distinguish the 300 series.",
+        "ja": "機首から後方に風防が傾斜し、角の丸い側窓に続きます。客室窓の枚数と立ち上がった翼端も300シリーズの見分け方です。"
       },
       "specs": [],
       "fact": {},
@@ -163,9 +176,9 @@
       },
       "en": "Powerplant",
       "summary": {
-        "zh": "2 × Pratt & Whitney Canada PW535E1 · 發動機裝在後機身兩側，可打開外側風扇整流罩。",
-        "en": "2 × Pratt & Whitney Canada PW535E1 · The engines mount on the aft fuselage. The outer fan cowls open for access.",
-        "ja": "2 × Pratt & Whitney Canada PW535E1 · 後部胴体の左右に取り付けられ、外側のファンカウルが開きます。"
+        "zh": "後機身兩側各裝一具 PW535E1。從斜前方看，金屬進氣唇口下方的小開口偏扁，與 100EX 的橢圓口形狀不同。",
+        "en": "A PW535E1 sits on each side of the rear fuselage. The small opening below the bright inlet lip is flatter than its oval counterpart on the 100EX.",
+        "ja": "後部胴体の両側にPW535E1を装備。金属製吸気口の下にある小さな開口は、100EXの楕円より扁平です。"
       },
       "specs": [],
       "fact": {},
@@ -193,9 +206,9 @@
       },
       "en": "Wing",
       "summary": {
-        "zh": "翼展 15.91 m。內側襟翼放下可增加升力，外側副翼以差動控制滾轉。",
-        "en": "Span 15.91 m. Inboard flaps increase lift and outboard ailerons move differentially to control roll.",
-        "ja": "翼幅 15.91 m。内側フラップで揚力を増し、外側の補助翼でロールを制御します。"
+        "zh": "從後上方能看到每翼各有兩片襟翼與兩片多功能擾流板。模型的滾轉控制超過一半時，同側擾流板跟著上偏的副翼升起。行程依 EMB-505 系列資料估製。",
+        "en": "Each wing carries two flap panels and two multifunction spoilers. Beyond half roll input in the model, the spoiler pair rises on the side with the raised aileron. Travel is based on EMB-505 family data.",
+        "ja": "片翼にフラップと多機能スポイラーが各2枚あります。模型ではロール入力が半分を超えると上がる補助翼側のスポイラーも立ち上がります。舵角はEMB-505系の資料に基づく推定です。"
       },
       "specs": [],
       "fact": {},
@@ -223,9 +236,9 @@
       },
       "en": "Wingtip",
       "summary": {
-        "zh": "從正面觀察翼端的上反角與末端曲線。翼尖形狀會影響渦流和誘導阻力。",
-        "en": "Look head-on at the dihedral and tip profile. Tip geometry affects vortices and induced drag.",
-        "ja": "正面から上反角と翼端の曲線を比較できます。翼端形状は渦と誘導抵抗に影響します。"
+        "zh": "後掠主翼末端沿弧線向上、向外彎曲。正面看翼梢小翼的外傾角，俯視則能看到翼端往後延伸。",
+        "en": "The swept wing curves upward and outward into a winglet. Look head on for its cant and from above for its aft sweep.",
+        "ja": "後退翼の先端が上方かつ外側へ湾曲し、ウイングレットにつながります。正面で外傾、上面で後退角を確認できます。"
       },
       "specs": [],
       "fact": {},
@@ -240,9 +253,9 @@
       },
       "en": "Vertical tail",
       "summary": {
-        "zh": "固定的垂直安定面提供方向穩定性，後緣方向舵控制偏航。",
-        "en": "The fin provides directional stability. The hinged rudder controls yaw.",
-        "ja": "垂直安定板で方向安定性を保ち、後縁の方向舵でヨーを制御します。"
+        "zh": "300EV 採用電傳方向舵，由機電致動器帶動。模型以整片方向舵示意偏航動作，沒有推定致動器內部構造。",
+        "en": "The 300EV uses a rudder-by-wire system with electromechanical actuation. A full rudder illustrates yaw without modelling the actuator internals.",
+        "ja": "300EVは電気機械式アクチュエーターで方向舵を操作します。模型では方向舵全体を動かしてヨーを示し、アクチュエーター内部は省略しました。"
       },
       "specs": [],
       "fact": {},
@@ -270,9 +283,9 @@
       },
       "en": "Horizontal tail",
       "summary": {
-        "zh": "水平安定面負責縱向穩定，升降舵變動時可從側面觀察後緣偏角。",
-        "en": "The stabilizer provides pitch stability. Observe elevator deflection from the side.",
-        "ja": "水平安定板は縦の安定を保ちます。側面から昇降舵の動きを確認できます。"
+        "zh": "試著分別調整配平和升降舵。前者改變整片水平安定面的安裝角，後者帶動後緣小片自動舵面。角度沿用系列技術資料。",
+        "en": "Adjust pitch trim to change the angle of the stabilizer. Move the elevators to see the smaller automatic tabs follow. Angles are approximated from series documentation.",
+        "ja": "ピッチトリムで水平安定板の角度が変わり、昇降舵を動かすと後縁の小さなタブが連動します。角度は同系列の資料から推定しています。"
       },
       "specs": [],
       "fact": {},
@@ -287,9 +300,9 @@
       },
       "en": "Landing gear",
       "summary": {
-        "zh": "飛行時將機輪收進輪艙，減少外露部件造成的阻力。可用滑桿檢視收放順序。",
-        "en": "The wheels retract to reduce drag. Use the slider to inspect the extension sequence.",
-        "ja": "飛行中は車輪を収納して抵抗を減らします。スライダーで展開順序を確認できます。"
+        "zh": "前輪向前收進雙門輪艙。每側主輪以拖臂支承，側向轉入翼根，短艙門隨輪架連動。從機腹看仍能看到輪圈與胎側。",
+        "en": "The nose gear folds forward behind paired doors. Each trailing-link main leg swings inward with its door. The rim and tyre sidewall remain visible from below.",
+        "ja": "前脚は前方へ格納され、左右の扉が閉じます。トレーリングリンク式の主脚は扉と連動して内側へ回転し、格納後も下からホイールとタイヤ側面が見えます。"
       },
       "specs": [],
       "fact": {},

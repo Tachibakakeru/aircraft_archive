@@ -1,18 +1,34 @@
 {
   "title": "Antonov An-140",
   "sub": {
-    "zh": "用於 52 席級區域客運及客貨混合任務，設計上可由設備較少的機場運作。",
-    "en": "A 52-seat-class regional turboprop for passenger or mixed use, designed to operate from lightly equipped airfields.",
-    "ja": "52席級の地域路線用ターボプロップ機。旅客・客貨混載用途に対応し、設備の少ない飛行場でも運用できる設計。"
+    "zh": "這架 An-140-100 採 52 席客艙。高翼下方有兩具六葉螺旋槳，主輪則向機腹兩側的整流罩內收折。",
+    "en": "This An-140-100 seats 52. Two six-bladed propellers sit below the high wing, and the main wheels fold inward into belly fairings.",
+    "ja": "52 席仕様の An-140-100。高翼の下に 6 枚羽根のプロペラが 2 基あり、主脚は胴体下部のフェアリングへ内側に折り畳まれる。"
   },
   "sources": [
-    "https://www.antonov.com/en/history/an-140"
+    "https://www.antonov.com/en/history/an-140",
+    "https://www.aviacor.ru/services/samolety/an-140/",
+    "https://er.nau.edu.ua/bitstream/NAU/31759/1/An-140.pdf#page=8",
+    "https://yuzhmash.com/products/agregaty-shassi/komplekt-agregatov-shassi-an-140/",
+    "https://studfile.net/preview/10032429/",
+    "https://commons.wikimedia.org/wiki/File:Antonov_An-140-100._Propeller.jpg",
+    "https://commons.wikimedia.org/wiki/File:Antonov_An-140-100._Forward_chassis.jpg",
+    "https://commons.wikimedia.org/wiki/File:Feather-of-AV-140-propeller-on-Antonov-140-100-plane.jpg",
+    "https://commons.wikimedia.org/wiki/File:An-140_(3861847470).jpg"
   ],
   "specifications": {
     "機組員與載客": [
       [
+        "型號",
+        "An-140-100"
+      ],
+      [
         "首飛日期",
-        "1997-12-26"
+        {
+          "zh": "1997-12-26（An-140 原型機）",
+          "en": "1997-12-26 (An-140 prototype)",
+          "ja": "1997-12-26（An-140 原型機）"
+        }
       ],
       [
         "用途",
@@ -30,25 +46,53 @@
     "尺寸": [
       [
         "全長",
-        "22.60 m"
+        "22.605 m"
       ],
       [
         "翼展",
-        "25.50 m"
+        "25.505 m"
       ],
       [
         "機高",
-        "8.23 m"
+        {
+          "zh": "8.232 m（三視圖）／8.225 m（空機表列）",
+          "en": "8.232 m (drawing) / 8.225 m (empty, tabulated)",
+          "ja": "8.232 m（三面図）／8.225 m（空虚時の表記）"
+        }
+      ],
+      [
+        "翼面積",
+        "56.36 m²"
+      ],
+      [
+        "機身直徑",
+        "2.82 m"
       ]
     ],
     "性能": [
       [
         "巡航速度",
-        "460–540 km/h"
+        {
+          "zh": "最高 537 km/h",
+          "en": "Up to 537 km/h",
+          "ja": "最大 537 km/h"
+        }
       ],
       [
         "操作航程",
-        "1380 km"
+        {
+          "zh": "1300 km（最大商載）",
+          "en": "1300 km (maximum payload)",
+          "ja": "1300 km（最大商用搭載量）"
+        }
+      ],
+      [
+        "條件航程",
+        {
+          "zh": "2320 km（52 人，商載 4580 kg）",
+          "en": "2320 km (52 passengers, 4580 kg payload)",
+          "ja": "2320 km（乗客 52 名、搭載量 4580 kg）"
+        }
       ],
       [
         "飛行高度上限",
@@ -58,14 +102,51 @@
     "發動機": [
       [
         "型號",
-        "2 × Klimov TV3-117VMA-SBM1"
+        "2 × TV3-117VMA-SBM1"
+      ],
+      [
+        "單具功率",
+        "1,838 kW"
+      ],
+      [
+        "螺旋槳",
+        {
+          "zh": "AV-140-100 六葉可反槳",
+          "en": "AV-140-100, six reversible blades",
+          "ja": "AV-140-100、6 枚羽根、逆ピッチ対応"
+        }
+      ],
+      [
+        "螺旋槳直徑",
+        "3.72 m"
+      ]
+    ],
+    "重量": [
+      [
+        "最大起飛重量（MTOW）",
+        "21,500 kg"
+      ],
+      [
+        "最大落地重量（MLW）",
+        "21,000 kg"
+      ],
+      [
+        "最大酬載",
+        "6,000 kg"
       ]
     ]
   },
   "partOrder": [
     "overview",
     "engine",
-    "fuselage"
+    "fuselage",
+    "cockpit",
+    "windshield",
+    "wing",
+    "wingtip",
+    "vstab",
+    "hstab",
+    "gear"
   ],
   "parts": {
     "overview": {
@@ -76,9 +157,9 @@
       },
       "en": "OVERALL AIRFRAME",
       "summary": {
-        "zh": "用於 52 席級區域客運及客貨混合任務，設計上可由設備較少的機場運作。",
-        "en": "A 52-seat-class regional turboprop for passenger or mixed use, designed to operate from lightly equipped airfields.",
-        "ja": "52席級の地域路線用ターボプロップ機。旅客・客貨混載用途に対応し、設備の少ない飛行場でも運用できる設計。"
+        "zh": "這架 An-140-100 採 52 席客艙。高翼下方有兩具六葉螺旋槳，主輪則向機腹兩側的整流罩內收折。",
+        "en": "This An-140-100 seats 52. Two six-bladed propellers sit below the high wing, and the main wheels fold inward into belly fairings.",
+        "ja": "52 席仕様の An-140-100。高翼の下に 6 枚羽根のプロペラが 2 基あり、主脚は胴体下部のフェアリングへ内側に折り畳まれる。"
       },
       "specs": [
         [
@@ -103,9 +184,9 @@
         ]
       ],
       "fact": {
-        "zh": "An-140 與 An-140-100 在 2000 年獲原廠記載的型別證書；伊朗生產型稱 IrAN-140。",
-        "en": "Antonov records type certificates for the An-140 and -140-100 in 2000. Iranian-built examples were called IrAN-140.",
-        "ja": "An-140とAn-140-100は2000年に型式証明を取得したとメーカーが記録している。イラン生産型はIrAN-140。"
+        "zh": "兩型全長都是 22.605 公尺。辨認長翼型可看翼展，An-140 是 24.505 公尺，An-140-100 增至 25.505 公尺。",
+        "en": "Both versions measure 22.605 m long. The span grew from 24.505 m on the An-140 to 25.505 m on the An-140-100.",
+        "ja": "全長は両型とも 22.605 m。翼幅は An-140 の 24.505 m から An-140-100 では 25.505 m に伸びた。"
       },
       "bullets": [],
       "images": []
@@ -118,9 +199,9 @@
       },
       "en": "ENGINE",
       "summary": {
-        "zh": "雙渦槳掛在高翼，推進構型與後來的區域噴射機 An-148 明顯不同。",
-        "en": "Twin turboprops sit on the high wing, unlike the later An-148 regional jet.",
-        "ja": "高翼にターボプロップを2基搭載し、後のリージョナルジェットAn-148とは異なる。"
+        "zh": "兩具 TV3-117VMA-SBM1 各輸出 1,838 kW，帶動直徑 3.72 公尺的 AV-140-100 六葉槳。",
+        "en": "Each 1,838 kW TV3-117VMA-SBM1 drives a six-bladed AV-140-100 propeller 3.72 m in diameter.",
+        "ja": "出力各 1,838 kW の TV3-117VMA-SBM1 が、直径 3.72 m の 6 枚羽根プロペラ AV-140-100 を駆動する。"
       },
       "specs": [
         [
@@ -128,7 +209,11 @@
           "2 × Klimov TV3-117VMA-SBM1"
         ]
       ],
-      "fact": {},
+      "fact": {
+        "zh": "從正面看順槳，槳葉會轉到接近側緣朝前，以減少引擎停轉時的氣流阻力。反槳會把槳距轉向另一側。示範的轉速和槳距供觀察動作。",
+        "en": "Viewed head-on, feathered blades present a narrow edge to reduce drag with the engine stopped. Reverse turns them the other way. Pitch and RPM in this model are illustrative.",
+        "ja": "フェザーにすると正面からは羽根の縁が見え、エンジン停止時の抵抗が減る。逆ピッチは反対方向に回す。表示回転数とピッチ角は動きの説明用。"
+      },
       "bullets": [],
       "images": []
     },
@@ -140,9 +225,9 @@
       },
       "en": "FUSELAGE / DOORS",
       "summary": {
-        "zh": "客艙使用連續舷窗，機身較短，可布局純客運或客貨混合。",
-        "en": "Cabin windows span the short fuselage, which accommodates passenger or mixed layouts.",
-        "ja": "短い胴体に客室窓を並べ、旅客専用または客貨混載に対応する。"
+        "zh": "後方左側的登機門本身就是舷梯，門板向下翻，踏板展平，扶手豎起。右前方貨門與右後方服務門向外開。",
+        "en": "The port rear door folds down into an airstair with levelling treads and rising rails. On the right, the forward cargo door and aft service door swing out.",
+        "ja": "左後部の乗降扉を倒すと踏み板が水平になり、手すりが立ち上がる。右前方の貨物扉と右後方のサービス扉は外開き。"
       },
       "specs": [
         [
@@ -150,7 +235,158 @@
           "22.60 m"
         ]
       ],
-      "fact": {},
+      "fact": {
+        "zh": "登機門開口為 914 × 1680 mm。52 席版本採每排四席、椅距 780 mm。另有地板下行李艙口。",
+        "en": "The entrance measures 914 × 1680 mm. The 52-seat layout is four abreast at a 780 mm pitch. A separate hatch accesses baggage below the floor.",
+        "ja": "乗降口は 914 × 1680 mm。52 席仕様は横 4 席、座席間隔 780 mm。床下手荷物室に専用ハッチがある。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Flight deck",
+        "ja": "操縦室"
+      },
+      "en": "Flight deck",
+      "summary": {
+        "zh": "兩名飛行員並排而坐，前方主儀表板下有左右兩組操縱盤，中央操縱臺位在兩席之間。",
+        "en": "The pilots sit side by side with two control wheels at the instrument panel and a pedestal between the seats.",
+        "ja": "操縦席は左右に並び、正面には 2 組の操縦輪、座席の間にはセンターペデスタルがある。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "從斜前方透過玻璃可看見操縱盤和雙桿。座艙內的儀表排列為外觀示意。",
+        "en": "Look through the glass from a front quarter to see the wheels and paired levers. Instrument positions are illustrative.",
+        "ja": "斜め前方から操縦輪と 2 本のレバーが見える。計器配置は概略を示す。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windscreen",
+        "ja": "風防"
+      },
+      "en": "Windscreen",
+      "summary": {
+        "zh": "中央窗柱兩側各有一片寬前窗，接著是斜置轉角窗和側窗。六片玻璃繞過短而低的機鼻。",
+        "en": "A broad pane flanks each side of the centre post. A corner pane and side window on each side complete the six-pane wraparound above the low nose.",
+        "ja": "中央の柱の左右に広い前面窓があり、その外側に斜めの窓と側面窓が続く。低い機首を 6 枚の窓が囲む。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "先找前窗下方的雨刷，再沿外側窗柱看玻璃如何轉向機身側面。",
+        "en": "Locate the front wipers, then follow the posts around to the side glazing.",
+        "ja": "前面のワイパーを目印に、外側の柱から側面窓までの角度の変化を見てみよう。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "翼端向外逐漸變窄。航行燈裝在翼端整流罩內，左紅右綠。",
+        "en": "The wing tapers outboard. The tip fairings carry the navigation lights, red to port and green to starboard.",
+        "ja": "主翼は外側ほど細くなる。翼端フェアリング内には左に赤、右に緑の航法灯がある。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "翼端的燈罩固定不動，內側緊鄰的副翼則會隨滾轉操縱上下偏轉。",
+        "en": "The tip stays fixed while the adjacent aileron moves up or down for roll control.",
+        "ja": "翼端は固定され、そのすぐ内側で補助翼が上下に動きロールを制御する。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "前輪向前收入機鼻。左右主輪組各有兩輪，繞機身縱向軸向內折。軸距 8.125 公尺，主輪距 3.18 公尺。",
+        "en": "The nose gear folds forward. Each twin-wheel main unit swings inward around a longitudinal hinge. Wheelbase is 8.125 m and track is 3.18 m.",
+        "ja": "前脚は前方に格納され、左右各 2 輪の主脚は前後方向の軸を中心に内側へ回る。軸距 8.125 m、主脚間隔 3.18 m。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "從機腹看，主輪收妥後外側輪蓋仍可見。前輪的長門在輪組通過後合起，放輪時後方小門留在支柱兩側。",
+        "en": "From below, the outboard hub covers remain visible after retraction. The long nose doors close after the wheels pass. The small aft doors flank the extended strut.",
+        "ja": "格納後も下から主脚外側のホイールカバーが見える。前脚の長い扉は車輪の通過後に閉じ、脚を下ろすと後方の小扉が支柱の両側に残る。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "高置主翼面積 56.36 平方公尺。每側有兩段雙縫襟翼，前方的導流片跟著主襟翼移動，支架整流罩也分為固定與活動段。",
+        "en": "The high wing has an area of 56.36 m². Each side has two double-slotted flap sections. The deflector moves with the flap. The bracket fairing has a fixed nose and a moving tail.",
+        "ja": "高翼の面積は 56.36 m²。各翼に二分割の二重隙間フラップがある。導流板はフラップとともに動き、支持部のフェアリングは前部が固定、後部が可動。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "特定襟翼條件下單發失效時，正常引擎一側的擾流板可升起 30° 抑制滾轉。滑桿左右分別展示兩側，未模擬失效判斷。",
+        "en": "In certain flap configurations after an engine failure, the interceptor on the live-engine side can rise 30° to counter roll. The slider demonstrates each side manually.",
+        "ja": "エンジンが片方停止した際、フラップ角などの条件に応じて正常側のインターセプターが 30° 立ち上がりロールを抑える。ここでは左右を手動で表示する。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Fin",
+        "ja": "垂直尾翼"
+      },
+      "en": "Fin",
+      "summary": {
+        "zh": "垂直安定面向右偏裝 1.5°，用來抵銷螺旋槳旋轉造成的偏航力矩。前緣透過長背鰭平順接入機背。",
+        "en": "The fin is set 1.5° to the right to offset the yawing moment from the propellers. A long dorsal fillet blends it into the fuselage.",
+        "ja": "プロペラの回転による偏揺れモーメントを抑えるため、垂直安定板は右へ 1.5° 振って取り付けられる。前縁は背びれ状に胴体へつながる。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "這是固定安裝角。操縱方向舵時，轉動的是垂尾後緣及其小片配平舵。",
+        "en": "This setting is fixed. Rudder input moves the trailing surface, which carries a smaller trim tab.",
+        "ja": "この取付角は固定。操縦時に動くのは後縁の方向舵とその小さなトリムタブ。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Tailplane",
+        "ja": "水平尾翼"
+      },
+      "en": "Tailplane",
+      "summary": {
+        "zh": "水平尾翼固定在後機身兩側，翼展 9.126 公尺。升降舵位在安定面後緣。",
+        "en": "The 9.126 m tailplane attaches to the aft fuselage. The elevators run along its trailing edge.",
+        "ja": "水平尾翼は後部胴体の左右に取り付けられ、幅は 9.126 m。後縁に昇降舵がある。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "從機尾斜上方看，升降舵上下轉動時會帶著後緣小翼片，俯仰配平可再改變翼片相對角度。",
+        "en": "From above and behind, watch the tabs follow the elevators. Pitch trim changes the angle of the trim tabs relative to the elevators.",
+        "ja": "斜め後方から見ると、昇降舵の動きに後縁の小さなタブがついていく。ピッチトリムで昇降舵に対するタブの角度が変わる。"
+      },
       "bullets": [],
       "images": []
     }

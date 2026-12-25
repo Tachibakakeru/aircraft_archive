@@ -1,12 +1,16 @@
 {
   "title": "Antonov An-71",
   "sub": {
-    "zh": "以 An-72 平台改造的空中預警試驗機，完成試飛但未量產。",
-    "en": "A prototype airborne early-warning derivative of the An-72 that flew but did not enter series production.",
-    "ja": "An-72を基にした早期警戒試験機。試験飛行を行ったが量産には至らなかった。"
+    "zh": "An-71 是由 An-72 發展的空中預警試驗機。這架模型取材自基輔保存的第 03 號機 CCCP-780361，最醒目的特徵是前掠垂尾上的圓盤。",
+    "en": "The An-71 was an experimental airborne early warning aircraft based on the An-72. This model follows No. 03, CCCP-780361, preserved in Kyiv with a large disc atop a forward-swept fin.",
+    "ja": "An-72 を基にした早期警戒試験機。キーウに保存されている 03 号機 CCCP-780361 を参考に、前進角のある垂直尾翼とその上の円盤を再現した。"
   },
   "sources": [
-    "https://www.antonov.com/en/history/an-71"
+    "https://www.antonov.com/en/history/an-71",
+    "https://aviamuseum.com.ua/en/news/museum-news/1502-40-years-ago-the-an-71-took-to-the-skies",
+    "https://aviamuseum.com.ua/ru/exposition/exposition/kb-antonova/124-an-71",
+    "https://commons.wikimedia.org/wiki/Category:An-71_at_Ukraine_State_Aviation_Museum",
+    "https://testpilot.ru/rossiya/antonov/an-71/"
   ],
   "specifications": {
     "機組員與載客": [
@@ -17,16 +21,16 @@
       [
         "用途",
         {
-          "zh": "特種用途機",
-          "en": "Special-mission aircraft",
-          "ja": "特殊任務機"
+          "zh": "空中預警試驗機",
+          "en": "Airborne early warning prototype",
+          "ja": "早期警戒試験機"
         }
       ]
     ],
     "尺寸": [
       [
         "全長",
-        "23.50 m"
+        "23.5 m"
       ],
       [
         "翼展",
@@ -34,7 +38,7 @@
       ],
       [
         "機高",
-        "9.20 m"
+        "9.2 m"
       ],
       [
         "翼面積",
@@ -50,18 +54,21 @@
     "發動機": [
       [
         "型號",
-        {
-          "zh": "2 具翼上渦扇＋輔助推進引擎",
-          "en": "Two overwing turbofans and a booster engine",
-          "ja": "翼上ターボファン2基と補助推進エンジン"
-        }
+        "2 × D-436K + 1 × RD-38A"
       ]
     ]
   },
   "partOrder": [
     "overview",
     "engine",
-    "vstab"
+    "vstab",
+    "fuselage",
+    "cockpit",
+    "windshield",
+    "wing",
+    "wingtip",
+    "hstab",
+    "gear"
   ],
   "parts": {
     "overview": {
@@ -72,9 +79,9 @@
       },
       "en": "OVERALL AIRFRAME",
       "summary": {
-        "zh": "以 An-72 平台改造的空中預警試驗機，完成試飛但未量產。",
-        "en": "A prototype airborne early-warning derivative of the An-72 that flew but did not enter series production.",
-        "ja": "An-72を基にした早期警戒試験機。試験飛行を行ったが量産には至らなかった。"
+        "zh": "從正側面看，平尾裝在後機身兩側，方向舵上方則是扁圓盤。這種布局替雷達保留了機尾最高的位置。",
+        "en": "In profile, the horizontal stabilizers sit on the rear fuselage. This leaves the highest point on the fin for the radar fairing.",
+        "ja": "真横から見ると、水平尾翼は後部胴体の左右にある。垂直尾翼の最上部には円盤状のレーダー覆いを載せた。"
       },
       "specs": [
         [
@@ -95,9 +102,9 @@
         ]
       ],
       "fact": {
-        "zh": "原廠將它與 An-72 分列，這裡以獨立試驗條目保存紀錄。",
-        "en": "Antonov lists it separately from the An-72, so this catalogue records it as its own prototype entry.",
-        "ja": "メーカー資料でもAn-72とは別に記録されており、本図鑑も独立した試験機として掲載する。"
+        "zh": "An-71 於 1985 年 7 月 12 日首飛。模型所示的 03 號機是第二架飛行原型機，首飛日期為 1986 年 2 月 28 日。",
+        "en": "The first An-71 flew on 12 July 1985. No. 03, the second flying prototype shown here, first flew on 28 February 1986.",
+        "ja": "初号機の初飛行は 1985 年 7 月 12 日。模型の参考にした 03 号機は飛行試験用の 2 機目で、1986 年 2 月 28 日に初飛行した。"
       },
       "bullets": [],
       "images": []
@@ -110,9 +117,9 @@
       },
       "en": "ENGINE",
       "summary": {
-        "zh": "主推進引擎仍放在高翼上方；另有一具輔助推進引擎。",
-        "en": "The main engines remain above the high wing, with a separate booster engine.",
-        "ja": "主エンジンは高翼の上に残り、補助推進用エンジンも備える。"
+        "zh": "主翼上方有兩具 D-436K 渦扇引擎。沿右翼下的主輪艙向前看，可見整流罩側面凹入的進氣道。",
+        "en": "Two D-436K turbofans sit above the wing. Look forward of the right main wheels for the recessed inlet on the side of the fairing.",
+        "ja": "主翼上に D-436K ターボファンが 2 基ある。右主脚の前方には、フェアリング側面に埋め込まれた空気取入口も見える。"
       },
       "specs": [
         [
@@ -124,7 +131,11 @@
           }
         ]
       ],
-      "fact": {},
+      "fact": {
+        "zh": "第三具引擎是 RD-38A 助推渦噴。從機尾下方看，圓形出口位在後機身下方，與上方的深色尾錐分開。轉速滑桿只驅動兩具主風扇。",
+        "en": "A third engine, an RD-38A booster turbojet, exhausts through the circular opening below the aft fuselage, separate from the dark tail cone. The speed slider turns the two main fans.",
+        "ja": "3 基目は補助推進用の RD-38A ターボジェット。後方下から見ると、丸い排気口が濃い色のテールコーンの下にある。回転数の操作は主エンジンのファン 2 基に対応する。"
+      },
       "bullets": [],
       "images": []
     },
@@ -136,9 +147,9 @@
       },
       "en": "VERTICAL STABILIZER",
       "summary": {
-        "zh": "大型圓盤架在前掠垂尾頂端，和 An-72 的普通 T 尾輪廓一眼可分。",
-        "en": "The disc atop the forward-swept fin gives it a markedly different silhouette from the An-72’s conventional T-tail.",
-        "ja": "前進角のある垂直尾翼上の大型円盤で、An-72の通常のT尾翼と見分けられる。"
+        "zh": "垂直尾翼的前緣向機鼻方向傾斜。上方的雷達盤罩透過底座與垂尾相接。試著調整盤罩旋轉，觀察圓盤上的長條面板。",
+        "en": "The fin leans forward. A short pedestal carries the rotodome. Move the rotodome control and watch the central strip of panels change direction.",
+        "ja": "垂直尾翼の前縁は機首側へ傾き、上端の台座が円盤を支える。レドームの回転角を変えると中央の帯状のパネルが向きを変える。"
       },
       "specs": [
         [
@@ -146,7 +157,158 @@
           "31.89 m"
         ]
       ],
-      "fact": {},
+      "fact": {
+        "zh": "從斜後方可看到上下兩段方向舵和下段的小型配平片。盤罩的轉角和方向舵可分開調整。",
+        "en": "From behind, look for the upper and lower rudder panels and the small trim tab on the lower one. Rudder and rotodome have independent controls.",
+        "ja": "斜め後方からは上下の方向舵と下側のトリムタブが見える。方向舵と円盤の角度は別々に操作できる。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "運輸型的尾門和裝載坡道在這架飛機上都看不到。打開左前門，可以看到機艙內的操作席。",
+        "en": "The transport’s loading ramp and rear doors are absent. Open the forward port door to see the operator stations inside.",
+        "ja": "輸送型にあった後部扉と積載ランプはない。左前方の乗降扉を開けると機内の操作席が見える。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "操作席在右側，另一側放置設備架。模型內的螢幕外形、面板與座椅尺寸依用途示意。",
+        "en": "Operator stations are on the right, facing equipment racks across the aisle. The display shapes, panels and seat dimensions are illustrative.",
+        "ja": "操作席は右側、機器ラックは通路を挟んだ反対側にある。画面の形状やパネル、座席の寸法は展示用の推定。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Flight deck",
+        "ja": "操縦室"
+      },
+      "en": "Flight deck",
+      "summary": {
+        "zh": "從駕駛座前方可以看見遮光板、儀表、操縱盤和中央操縱台。駕駛艙與後方任務操作席是分開的空間。",
+        "en": "Look for the glare shield, instruments, yokes and centre pedestal. The flight deck is separate from the mission stations farther aft.",
+        "ja": "操縦席にはグレアシールド、計器、操縦輪、中央の操作台がある。後方の任務操作席とは区別されている。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "前方灰色機鼻罩和機尾上方的旋轉盤罩是兩個獨立部位。",
+        "en": "The grey nose fairing and the rotating disc above the tail are separate assemblies.",
+        "ja": "灰色の機首覆いと尾翼上の回転する円盤は別の部品。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windscreen",
+        "ja": "風防"
+      },
+      "en": "Windscreen",
+      "summary": {
+        "zh": "從正面看兩片主風擋，再沿窗框往外看。前窗和較直立的側窗之間有一片窄小的三角窗。",
+        "en": "Start with the two front panes, then follow the frames outwards. A narrow triangular pane bridges each windscreen and the more upright side window.",
+        "ja": "正面の 2 枚から外側へ窓枠をたどると、風防と側窓の間に小さな三角窓が見える。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "雨刷位於前風擋下緣，藍色帶狀塗裝則沿著窗下向後延伸。",
+        "en": "The wipers sit along the bottom of the front panes. The blue stripe runs aft below the windows.",
+        "ja": "ワイパーは正面窓の下縁にあり、窓の下から青い帯が後方へ延びる。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "翼展 31.89 公尺。從正前方看，主翼外段往下傾斜，與後方略向上揚的平尾形成對比。",
+        "en": "The wing spans 31.89 m. Seen head-on, the outer wing slopes downward while the horizontal tail rises outward.",
+        "ja": "翼幅は 31.89 m。正面からは下がった外翼と、外側へ上がる水平尾翼を見比べられる。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "調整副翼時兩側偏轉方向相反。固定翼尖和副翼之間保留了分界。",
+        "en": "Move the ailerons to see them deflect in opposite directions beside the fixed tips.",
+        "ja": "補助翼を操作すると、固定された翼端の隣で左右の舵面が逆向きに動く。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "左右主輪各有前後兩支單輪支柱。收輪時，輪艙下蓋先開，主輪向內翻平，雙前輪往後收。",
+        "en": "Each side has two single-wheel main legs in tandem. As the lower doors open, the mains fold inward and the twin nose wheels swing aft.",
+        "ja": "左右の主脚はそれぞれ単輪の脚柱を前後に 2 本備える。下面の扉が開き、主輪は内側へ倒れ、前輪は後ろへ格納される。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "停在收輪一半時，從機腹可以看見主輪的輪面已轉向下方。連桿、艙門及作動時序依同系機構重建。",
+        "en": "Pause halfway and look up to see the main wheels turning flat. The links, doors and timing are reconstructed from the related family.",
+        "ja": "途中で止めて下から見ると、主輪が水平へ向きを変える様子を確認できる。リンクや扉、動作順序は同系列機から推定した。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "翼上短艙的圓形進氣口和後方壓扁的出口形狀不同。放下襟翼時，可觀察內翼襟翼如何接續上翼面的氣流。",
+        "en": "Compare the round inlets with the flattened exhausts behind them. Extend the flaps to see how the inboard elements continue the path of the flow over the upper wing.",
+        "ja": "主翼上の丸い吸気口と後ろの扁平な排気口を比べてみよう。フラップを下げると内側部分が翼上面の流れを受ける形が分かる。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "從後下方看滑軌和整流罩。模型的襟縫翼分段及運動參考同系列資料，未取得 03 號機的原廠行程表。",
+        "en": "Look up from behind for the tracks and fairings. The high-lift system follows related aircraft. Exact travel schedules for No. 03 were unavailable.",
+        "ja": "後方下からレールとフェアリングを観察できる。高揚力装置の分割と動きは同系列機を参考にした。03 号機の作動量は未確認。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Tailplane",
+        "ja": "水平尾翼"
+      },
+      "en": "Tailplane",
+      "summary": {
+        "zh": "平尾移到後機身兩側，翼尖略微上揚。可從機尾觀察升降舵的偏轉和後緣小片的相對動作。",
+        "en": "The horizontal tail is mounted low on the aft fuselage, with raised tips. Look from behind as the elevators and their tabs move.",
+        "ja": "水平尾翼は後部胴体の両側にあり、翼端が少し上がっている。後ろから昇降舵と後縁の小さなタブの動きを観察できる。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "和 An-72 的 T 形尾翼比較，兩機平尾的安裝高度差異尤其明顯。",
+        "en": "Compare its mounting height with the T-tail on the An-72.",
+        "ja": "An-72 の T 字尾翼と比較すると水平尾翼の取り付け高さの違いがよく分かる。"
+      },
       "bullets": [],
       "images": []
     }

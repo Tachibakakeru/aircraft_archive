@@ -7,7 +7,7 @@ from light_specs import TYPES
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
-METRES = dict(kodiak100=(10.30,13.72,4.65),sling2=(6.675,9.165,2.5),explorer=(6.42,10.7,2.08),
+METRES = dict(m700=(9.05,13.15,3.44),kodiak100=(10.30,13.72,4.48),sling2=(6.675,9.165,2.5),explorer=(6.42,10.7,2.08),
               ventus3=(6.63,18,None),arcus=(8.73,20,None),as33me=(6.50,18,None),ask21b=(8.35,17,None))
 
 def read(p):

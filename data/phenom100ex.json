@@ -6,8 +6,15 @@
     "ja": "単独操縦に対応するエントリー級双発ビジネスジェットです。"
   },
   "sources": [
-    "https://embraer.com/executive-jets/phenom-100ex/en/",
-    "https://embraer.com/media/03xjembo/114-2024-brochure-phenom-100ex-40-fb-digital.pdf#page=21"
+    "https://www.embraer.com/executive-jets-our-aircraft/phenom-100ex/en/",
+    "https://embraer.com/media/03xjembo/114-2024-brochure-phenom-100ex-40-fb-digital.pdf#page=21",
+    "https://www.scribd.com/document/853621020/FAA-2018-0088-0011-attachment-6",
+    "https://www.easa.europa.eu/sites/default/files/dfu/20131017%20EMB%20500_505%20OEB%20Report.pdf",
+    "https://www.scribd.com/document/1036035675/MTM-VOL4",
+    "https://www.embraer.com/media/nskpj2xy/phenom-100ex_exterior_1.jpg?v=1dbaf9f72212fc0",
+    "https://pbs.twimg.com/media/GptOtuwaAAAAJI1.jpg",
+    "https://9d34f34766b82f91ce87-fa905c8c11750b1ef1f5c9ae1c86dbf6.ssl.cf2.rackcdn.com/6598/DVeCYNSjO2z5Z29QwOILsLL0b79ED6u14oWEJcaiYS6nI.jpg",
+    "https://9d34f34766b82f91ce87-fa905c8c11750b1ef1f5c9ae1c86dbf6.ssl.cf2.rackcdn.com/9154/jvRC12peTtRKC6h9jPWkDSeDksufn1rRFxRUtzBTAwMM0.jpg"
   ],
   "specifications": {
     "機組員與載客": [
@@ -36,8 +43,8 @@
     ],
     "性能": [
       [
-        "飛行距離（滿載）",
-        "2,182 km (1,178 nmi)"
+        "條件航程",
+        "2,182 km (1,178 nmi · 4 POB)"
       ]
     ],
     "發動機": [
@@ -61,7 +68,11 @@
         "ja": "単独操縦に対応するエントリー級双発ビジネスジェットです。"
       },
       "specs": [],
-      "fact": {},
+      "fact": {
+        "zh": "原廠航程以機上共 4 人、每人 91 公斤估算，採長程巡航，並按 NBAA 儀器飛航條件預留飛往 100 海里外備降場的燃油。",
+        "en": "The published range assumes 4 people aboard at 91 kg each, long-range cruise and NBAA IFR reserves for an alternate 100 nautical miles away.",
+        "ja": "公表航続距離は搭乗者 4 人（1 人 91 kg）での長距離巡航を想定し、NBAA の IFR 基準で 100 海里先の代替空港に向かうための燃料を確保した値です。"
+      },
       "bullets": [],
       "images": [
         {
@@ -86,9 +97,9 @@
       },
       "en": "Fuselage",
       "summary": {
-        "zh": "Embraer Phenom 100EX 機長 12.82 m。沿窗列往後看，可以找到客艙段轉入尾錐的位置。",
-        "en": "The Embraer Phenom 100EX measures 12.82 m. Follow the windows aft to see where the cabin tapers into the tail cone.",
-        "ja": "Embraer Phenom 100EX の全長は 12.82 m。窓の列から後方に向かうと、尾部にかけて胴体が細くなる様子が分かります。"
+        "zh": "100EX 從駕駛艙往後數有三扇主要客艙窗。登機梯在左前方，對側的逃生出口把第一扇舷窗一起帶走。機鼻和左引擎下方各有一個行李艙。",
+        "en": "Three main windows mark the 100EX cabin. The forward left door carries the stairs. Opposite it, the first right window comes out with the emergency exit. Baggage goes in the nose and under the left engine.",
+        "ja": "100EXの客室窓は片側3枚。左前の扉には階段が付き、右側最前部の窓は非常口と一緒に外れます。荷物室は機首と左エンジンの下にあります。"
       },
       "specs": [],
       "fact": {},
@@ -103,9 +114,9 @@
       },
       "en": "Cockpit",
       "summary": {
-        "zh": "機鼻上方的駕駛艙提供前方與側方視野，從機外可辨認風擋和兩側窗柱的位置。",
-        "en": "The flight deck sits above the nose. Look for the front glazing and the posts separating the side windows.",
-        "ja": "機首の上に操縦席があり、外から前面ガラスと側窓の間の柱が確認できます。"
+        "zh": "Prodigy Touch 以 Garmin G3000 為基礎，三面主螢幕橫排。單人就能駕駛，右座仍有操縱盤。",
+        "en": "The Prodigy Touch suite uses Garmin G3000 avionics. Three displays span the panel. Both seats have a yoke even though the jet can be flown by one pilot.",
+        "ja": "Garmin G3000をベースとするProdigy Touchを搭載。横に並ぶ3面の画面が特徴です。単独操縦が可能で、右席にも操縦輪があります。"
       },
       "specs": [],
       "fact": {},
@@ -120,9 +131,9 @@
       },
       "en": "Windshield",
       "summary": {
-        "zh": "比較前風擋下緣與機鼻的接合線，以及左右外側窗框轉折，可辨認不同機型的機頭輪廓。",
-        "en": "Compare the lower edge of the windscreen and the angles of the outer posts to distinguish nose shapes.",
-        "ja": "風防下端と機首のつながり、外側の窓枠の角度が機種を見分ける手掛かりです。"
+        "zh": "從正前方看，兩扇前風擋在細窄中柱相接。側窗比正面玻璃短，後上角順著艙頂收圓。",
+        "en": "From head on, a slender central post separates the front windscreens. The shorter side panes curve at their upper aft corners.",
+        "ja": "正面の2枚の風防の間には細い柱があります。側窓は短く、後方の上隅が屋根に沿って丸くなっています。"
       },
       "specs": [],
       "fact": {},
@@ -137,9 +148,9 @@
       },
       "en": "Powerplant",
       "summary": {
-        "zh": "2 × Pratt & Whitney Canada PW617F1-E · 發動機裝在後機身兩側，可打開外側風扇整流罩。",
-        "en": "2 × Pratt & Whitney Canada PW617F1-E · The engines mount on the aft fuselage. The outer fan cowls open for access.",
-        "ja": "2 × Pratt & Whitney Canada PW617F1-E · 後部胴体の左右に取り付けられ、外側のファンカウルが開きます。"
+        "zh": "兩具 PW617F1-E 掛在後機身兩側。亮色唇口下方還有一個小橢圓開口。轉動風扇時，短艙與吊架固定不動。",
+        "en": "Two PW617F1-E engines sit aft. Look for a small oval opening below each polished inlet. The nacelles and pylons stay still when the fans spin.",
+        "ja": "後部胴体の両側にPW617F1-Eを装備。光沢のある吸気口の下には小さな楕円形の開口があります。ファンが回ってもナセルとパイロンは動きません。"
       },
       "specs": [],
       "fact": {},
@@ -167,9 +178,9 @@
       },
       "en": "Wing",
       "summary": {
-        "zh": "翼展 12.3 m。內側襟翼放下可增加升力，外側副翼以差動控制滾轉。",
-        "en": "Span 12.3 m. Inboard flaps increase lift and outboard ailerons move differentially to control roll.",
-        "ja": "翼幅 12.3 m。内側フラップで揚力を増し、外側の補助翼でロールを制御します。"
+        "zh": "每翼一片 Fowler 襟翼。放下時先向後伸展並向下偏轉，起飛檔為 10°，另有 26° 和 36°。試著從後方看滑軌下的小連桿。",
+        "en": "One Fowler flap on each wing extends aft as it rotates down. Look under the trailing edge to see the links at the 10° takeoff setting, then at 26° and 36°.",
+        "ja": "各主翼に1枚のファウラーフラップがあり、後方にせり出しながら下がります。離陸用の10°から26°、36°まで、後縁の下で動くリンクを観察できます。"
       },
       "specs": [],
       "fact": {},
@@ -197,9 +208,9 @@
       },
       "en": "Wingtip",
       "summary": {
-        "zh": "從正面觀察翼端的上反角與末端曲線。翼尖形狀會影響渦流和誘導阻力。",
-        "en": "Look head-on at the dihedral and tip profile. Tip geometry affects vortices and induced drag.",
-        "ja": "正面から上反角と翼端の曲線を比較できます。翼端形状は渦と誘導抵抗に影響します。"
+        "zh": "100EX 的翼端平順收窄，位置燈與閃光燈在末端。300EV 翼端向上折起，從正面容易辨別。",
+        "en": "The 100EX wing tapers into a low tip carrying the position light and strobe. Compare it head on with the upright winglets of the 300EV.",
+        "ja": "100EXは翼端が低く、先端に位置灯とストロボを備えます。正面から見ると、ウイングレットが立ち上がる300EVとの違いが分かります。"
       },
       "specs": [],
       "fact": {},
@@ -214,9 +225,9 @@
       },
       "en": "Vertical tail",
       "summary": {
-        "zh": "固定的垂直安定面提供方向穩定性，後緣方向舵控制偏航。",
-        "en": "The fin provides directional stability. The hinged rudder controls yaw.",
-        "ja": "垂直安定板で方向安定性を保ち、後縁の方向舵でヨーを制御します。"
+        "zh": "垂尾後緣的方向舵左右各可偏轉 27°。再看活動面後緣，還有一片更窄的方向舵配平片。",
+        "en": "The rudder swings 27° either side of centre. Look for a much narrower rudder trim tab on its trailing edge.",
+        "ja": "方向舵は左右に各27°動きます。可動面の後縁にさらに細い方向舵トリムタブがあります。"
       },
       "specs": [],
       "fact": {},
@@ -244,9 +255,9 @@
       },
       "en": "Horizontal tail",
       "summary": {
-        "zh": "水平安定面負責縱向穩定，升降舵變動時可從側面觀察後緣偏角。",
-        "en": "The stabilizer provides pitch stability. Observe elevator deflection from the side.",
-        "ja": "水平安定板は縦の安定を保ちます。側面から昇降舵の動きを確認できます。"
+        "zh": "水平尾翼架在垂尾頂部。升降舵上偏 27°、下偏 19°，配平時另有小片舵面獨立偏轉。",
+        "en": "The tailplane sits on top of the fin. Elevator travel is 27° up and 19° down. Separate trim tabs move at the trailing edge.",
+        "ja": "水平尾翼は垂直尾翼の上端にあります。昇降舵は上へ27°、下へ19°動き、後縁のトリムタブも独立に動きます。"
       },
       "specs": [],
       "fact": {},
@@ -261,9 +272,9 @@
       },
       "en": "Landing gear",
       "summary": {
-        "zh": "飛行時將機輪收進輪艙，減少外露部件造成的阻力。可用滑桿檢視收放順序。",
-        "en": "The wheels retract to reduce drag. Use the slider to inspect the extension sequence.",
-        "ja": "飛行中は車輪を収納して抵抗を減らします。スライダーで展開順序を確認できます。"
+        "zh": "前輪向前收進雙門輪艙。每側主輪以拖臂支承，側向轉入翼根，短艙門隨輪架連動。從機腹看仍能看到輪圈與胎側。",
+        "en": "The nose gear folds forward behind paired doors. Each trailing-link main leg swings inward with its door. The rim and tyre sidewall remain visible from below.",
+        "ja": "前脚は前方へ格納され、左右の扉が閉じます。トレーリングリンク式の主脚は扉と連動して内側へ回転し、格納後も下からホイールとタイヤ側面が見えます。"
       },
       "specs": [],
       "fact": {},

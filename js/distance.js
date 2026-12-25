@@ -107,7 +107,7 @@ function fmtHours(h){
   try {
     const [aRes, fRes] = await Promise.all([
       fetch("data/airports.json?v=128"),
-      fetch("data/fleet.json?v=306"),
+      fetch("data/fleet.json?v=428"),
     ]);
     AIRPORTS = (await aRes.json()).airports;
     FLEET = (await fRes.json()).aircraft;
@@ -212,7 +212,7 @@ let routeMap = null, mapKey = "", mapState = null, silhouettes = null;
 // 機型剪影：tools/build_silhouettes.py 產生；沒有 3D 模型的機型對應同家族或同類別的剪影
 async function loadSilhouettes(){
   if (silhouettes) return silhouettes;
-  try { silhouettes = await (await fetch("data/silhouettes.json?v=306")).json(); } catch { silhouettes = {}; }
+  try { silhouettes = await (await fetch("data/silhouettes.json?v=312")).json(); } catch { silhouettes = {}; }
   return silhouettes;
 }
 // 圖示大小依翼展：約 10 m（小飛機）→ 28 px，80 m（A380）→ 56 px
@@ -266,7 +266,7 @@ async function updateMap(){
   routeMap.setRhumb($("dist-rhumb").checked);
   $("dist-rhumb-legend").hidden = !$("dist-rhumb").checked;
   const sv = aircraftId && sil[aircraftId];
-  routeMap.setPlane(sv ? `assets/silhouettes/${sv.s}.png?v=308` : null, sv ? planeSize(sv.span) : 40);
+  routeMap.setPlane(sv ? `assets/silhouettes/${sv.s}.png?v=428` : null, sv ? planeSize(sv.span) : 40);
   renderSpeedButtons();
   playMap();
 }

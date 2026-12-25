@@ -6,7 +6,11 @@
     "ja": "設計局最初の機体。農業、僻地輸送、巡回などに広く使われた。"
   },
   "sources": [
-    "https://www.antonov.com/en/history/an-2"
+    "https://www.antonov.com/en/history/an-2",
+    "https://aeroklub-czestochowa.org.pl/wp-content/uploads/2017/04/Strony-od-An-2_Instrukcja_uzytkowania_w_locie_SP-AOU_-cz1.pdf#page=22",
+    "https://djvu.online/file/Wos4ElaMcW95P",
+    "https://studylib.net/doc/28386223/an-2",
+    "https://aviatus.ru/aircraft/an_2/flight_manual/data/"
   ],
   "specifications": {
     "機組員與載客": [
@@ -30,7 +34,7 @@
     "尺寸": [
       [
         "全長",
-        "12.40 m"
+        "12.4 m"
       ],
       [
         "翼展",
@@ -66,7 +70,13 @@
     "overview",
     "engine",
     "wing",
-    "gear"
+    "gear",
+    "fuselage",
+    "cockpit",
+    "windshield",
+    "wingtip",
+    "vstab",
+    "hstab"
   ],
   "parts": {
     "overview": {
@@ -77,9 +87,9 @@
       },
       "en": "OVERALL AIRFRAME",
       "summary": {
-        "zh": "安特諾夫設計局的首款飛機，後來用於農業、偏遠地區客貨運與巡查。",
-        "en": "Antonov’s first aircraft became a workhorse for farming, remote transport and patrol.",
-        "ja": "設計局最初の機体。農業、僻地輸送、巡回などに広く使われた。"
+        "zh": "這架 An-2 以後期水平尾翼、固定輪架及左側雙層艙門的客貨運型為參考。停機時機鼻上仰，滑跑時先抬起尾輪，再抬頭離地。",
+        "en": "This An-2 represents a utility transport with the later tail, fixed gear and a two-in-one port door. The nose sits high at rest. On the takeoff roll the tail rises first, then the nose rotates for liftoff.",
+        "ja": "後期型の水平尾翼と固定脚、左側の親子扉を備えた輸送型を参考にした。駐機中は機首が高く、離陸滑走で尾輪が先に浮き、その後に機首を上げて離陸する。"
       },
       "specs": [
         [
@@ -103,7 +113,11 @@
           "18.17 m"
         ]
       ],
-      "fact": {},
+      "fact": {
+        "zh": "飛行手冊以停機狀態列出機長 12.4 公尺，PZL 三視圖沿飛行基準線標示 12.735 公尺。量測模型時要先確認姿態和端點，旋轉的槳尖可能超出槳轂。",
+        "en": "The flight manual lists a parked length of 12.4 m. The PZL drawing shows 12.735 m along the flight datum. Check attitude and endpoints before measuring. Rotating blade tips may project beyond the hub.",
+        "ja": "飛行規程の駐機時全長は12.4 mで、PZL 三面図の飛行基準線方向では12.735 m。計測時は姿勢と端点を確認したい。プロペラの回転位置によっては先端がハブより前に出る。"
+      },
       "bullets": [],
       "images": []
     },
@@ -115,9 +129,9 @@
       },
       "en": "ENGINE",
       "summary": {
-        "zh": "上下兩層機翼以支柱相連；前緣縫翼與大面積增升裝置有利低速起降。",
-        "en": "Struts connect the two wings; leading-edge slats and generous high-lift surfaces aid low-speed flight.",
-        "ja": "支柱で結ばれた複葉翼に前縁スラットと高揚力装置を備える。"
+        "zh": "ASh-62IR 的九個汽缸呈星形排列。從機首可以看到推桿與散熱片。將側罩移開，後方的環形排氣集管和右側排氣口也會露出來。",
+        "en": "Nine cylinders surround the ASh-62IR crankcase. Look through the nose for pushrod tubes and cooling fins. Removing the side panels reveals the exhaust collector and its starboard outlet.",
+        "ja": "ASh-62IR は星形9気筒。機首からプッシュロッドの管と冷却フィンが見える。左右のカウルを外すと後方の環状排気集合管と右側の排気口も確認できる。"
       },
       "specs": [
         [
@@ -125,7 +139,11 @@
           "1 × Shvetsov ASh-62IR"
         ]
       ],
-      "fact": {},
+      "fact": {
+        "zh": "AV-2 四葉螺旋槳直徑 3.6 公尺。槳距角是以距離槳軸 1 公尺處量測，這裡展示 17° 至 32° 的變化。",
+        "en": "The four-bladed AV-2 has a diameter of 3.6 m. The pitch control shows 17° to 32° at the specified 1 m radius.",
+        "ja": "直径3.6 mの4枚羽根AV-2を装備。ピッチ角は回転軸から1 mの位置を基準に17°から32°まで変化する。"
+      },
       "bullets": [],
       "images": []
     },
@@ -137,9 +155,9 @@
       },
       "en": "WING",
       "summary": {
-        "zh": "機鼻的九缸星形活塞引擎驅動單具螺旋槳。",
-        "en": "A nine-cylinder radial piston engine drives the single nose propeller.",
-        "ja": "機首の9気筒星形ピストンエンジンで1基のプロペラを駆動する。"
+        "zh": "每側上翼有兩片自動縫翼、一片襟翼和一片可下垂的副翼。下翼每側另有兩片襟翼。從翼後看，全襟翼時六片襟翼下偏 40°，兩側副翼也會一起下垂 16°。",
+        "en": "Each upper wing panel carries two automatic slats, one flap and a drooping aileron. Each lower panel has two flaps. From behind, watch the six flaps move to 40° and both ailerons droop 16° at full flap.",
+        "ja": "上翼の片側に自動スラット2枚、フラップ1枚、下げ機能付きの補助翼1枚を備える。下翼は片側にフラップ2枚。全下げでは計6枚のフラップが40°、左右の補助翼が16°下がる。"
       },
       "specs": [
         [
@@ -147,7 +165,11 @@
           "18.17 m"
         ]
       ],
-      "fact": {},
+      "fact": {
+        "zh": "自動縫翼受氣流和迎角影響。起飛示範以抬尾時收回來呈現原理，並未計算實際氣動載荷。",
+        "en": "The automatic slats respond to airflow and angle of attack. Their retraction during tail rise illustrates the sequence without simulating aerodynamic loads.",
+        "ja": "自動スラットは気流と迎角に応じて動く。離陸デモでは尾が上がると閉じる様子を示し、空力荷重の計算は行っていない。"
+      },
       "bullets": [],
       "images": []
     },
@@ -159,9 +181,111 @@
       },
       "en": "LANDING GEAR",
       "summary": {
-        "zh": "基本型採固定式尾輪起落架；可視任務換用滑雪板或浮筒。",
-        "en": "The fixed tailwheel undercarriage could give way to skis or floats.",
-        "ja": "固定尾輪式が基本で、スキーやフロートに交換できる。"
+        "zh": "主輪尺寸為 800 × 260 mm，尾輪為 470 × 210 mm。從正面看，每側都有斜置減震支柱與兩支通往腹部的支桿。起飛後整組輪架仍露在外面。",
+        "en": "Main tyres measure 800 × 260 mm and the tail tyre 470 × 210 mm. From in front, trace each inclined shock strut and its two lower braces to the fuselage. All three wheels stay exposed in flight.",
+        "ja": "主輪は800 × 260 mm、尾輪は470 × 210 mm。正面からは左右の緩衝支柱と、車軸から胴体下部へ延びる2本の支柱が見える。飛行中も脚は格納されない。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "左側貨門寬 1.53 公尺、高 1.46 公尺，內嵌一扇寬 0.81 公尺、高 1.42 公尺的客門。滑桿往左，小門向內開。往右，大門先上掀，小門再轉下來作為支撐。",
+        "en": "The 1.53 m wide, 1.46 m high port freight door contains a 0.81 × 1.42 m entry door. Move the slider left to swing the small door inwards. Move it right to lift the entire assembly and fold the small leaf down as a prop.",
+        "ja": "左側の貨物扉は幅1.53 m、高さ1.46 m。中に幅0.81 m、高さ1.42 mの乗降扉がある。スライダーを左に動かすと小扉が内開きになり、右では貨物扉が上がってから小扉が支えになる。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Flight deck",
+        "ja": "操縦室"
+      },
+      "en": "Flight deck",
+      "summary": {
+        "zh": "駕駛艙位於引擎後方、上翼前緣之前。左右座並排。機身停在尾輪上時，機鼻遮住部分正前方視野，可從兩側凸出的玻璃向下看。",
+        "en": "The pilots sit side by side behind the radial engine, ahead of the upper wing. The nose obstructs part of the forward view in the three-point attitude. Projecting side glazing helps the crew look down.",
+        "ja": "操縦席はエンジンの後ろ、上翼前縁の手前に並ぶ。尾輪を接地させた状態では機首が前方視界を一部遮るため、外に張り出した側窓から下方を確認できる。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windscreen",
+        "ja": "風防"
+      },
+      "en": "Windscreen",
+      "summary": {
+        "zh": "正面風擋往後傾，兩側窗框向外折出，下面接著一排斜向內收的觀察窗。從左前方轉到側面，最容易看出窗框上下兩次轉折。",
+        "en": "The windscreen slopes back and the side panes project beyond the fuselage. The lower observation panes slope back inwards. Turn from a front quarter view to the side to follow both changes in angle.",
+        "ja": "前面風防は後ろへ傾き、側窓は胴体の外に張り出す。下段の観測窓は内側に戻る。斜め前方から真横に回すと窓枠の二つの折れが分かる。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "上翼展約 18.18 公尺，下翼展約 14.24 公尺。從機首看，上翼比下翼每側多伸出約 1.97 公尺。翼間支柱向外傾，張線在兩翼間交叉。",
+        "en": "The upper span is about 18.18 m and the lower span 14.24 m. Each upper tip extends about 1.97 m beyond the lower one. The interplane struts lean outwards and the wires cross between the wings.",
+        "ja": "上翼幅は約18.18 m、下翼幅は約14.24 m。上翼端は下翼端より片側約1.97 m外へ伸びる。翼間支柱は外側へ傾き、張線が上下翼の間で交差する。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Fin",
+        "ja": "垂直尾翼"
+      },
+      "en": "Fin",
+      "summary": {
+        "zh": "方向舵可向左右各偏轉 28°，後緣另有配平片。轉到機尾，觀察藍色條紋如何分別隨方向舵和配平片轉動。",
+        "en": "The rudder travels 28° to either side and has a separate trailing-edge trim tab. From the rear, follow the blue stripes across the fixed fin, rudder and tab as they move.",
+        "ja": "方向舵は左右に各28°動き、後縁に独立したトリムタブを備える。後方から青い帯を見ると、垂直安定板、方向舵、タブの境界が分かる。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Tailplane",
+        "ja": "水平尾翼"
+      },
+      "en": "Tailplane",
+      "summary": {
+        "zh": "早期水平尾翼翼展 6.6 公尺，這裡採用後期的 7.2 公尺版本。兩側有下斜撐桿，升降舵向上可偏 42°、向下 22.5°。",
+        "en": "Early aircraft had a 6.6 m tailplane. This model has the later 7.2 m span with a brace below each side. Elevator travel is 42° up and 22.5° down.",
+        "ja": "初期型の水平尾翼幅は6.6 m。ここでは後期の7.2 m型を採用し、左右の下面に支柱がある。昇降舵は上42°、下22.5°まで動く。"
       },
       "specs": [],
       "fact": {},

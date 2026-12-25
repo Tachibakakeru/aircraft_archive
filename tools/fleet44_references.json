@@ -1,0 +1,751 @@
+{
+  "c929": {
+    "name": "COMAC C929",
+    "basis": "早期 CR929 尺寸與商飛公開展示資料，非定型機。",
+    "source": "https://m.comac.cc/mt/202104/08/t20210408_7312816.shtml",
+    "references": [
+      "https://english.comac.cc/news/latest/202607/24/t20260724_7405767.shtml",
+      "https://english.comac.cc/news/latest/202607/24/W020260724350325800880.png",
+      "https://english.comac.cc/news/latest/202607/24/W020260724350325855147.png",
+      "https://en.mai.ru/media/news/detail.php?ID=112832",
+      "https://commons.wikimedia.org/wiki/File:C929_model_at_2026_Singapore_Airshow_1.jpg",
+      "https://sadri.comac.cc/cpfw/c929/",
+      "https://www.comac.cc/fujian/2024_zerenbaogao.pdf#page=14"
+    ]
+  },
+  "c939": {
+    "name": "COMAC C939",
+    "basis": "純假想示意，無可核對的實機、原廠三視圖或已公布尺寸。",
+    "source": "https://www.cenr.com.cn/qyyw/gyqy/2024/12/20/201533.html",
+    "references": [
+      "https://www.scmp.com/economy/china-economy/article/3262476/china-begins-work-new-c939-widebody-jet-going-bigger-and-bolder-after-c919s-success"
+    ]
+  },
+  "belugaxl": {
+    "name": "Airbus BelugaXL",
+    "basis": "A330-743L。Airbus AC A330-700L 2025-12 的 2-2-0、2-3-0、2-6-2、2-7-0 與 7-2-0。F-GXLH 二號機實拍核對塗裝，F-WBXL 比較機首和短艙輪廓。",
+    "source": "https://www.airbus.com/en/products-services/commercial-aircraft/beluga",
+    "references": [
+      "https://www.aircraft.airbus.com/sites/default/files/2025-12/AC_A330-700L_20251201.pdf",
+      "https://upload.wikimedia.org/wikipedia/commons/1/19/Hamburg-Finkenwerder_Airport_Airbus_Transport_International_Airbus_A330-743L_Beluga_XL_F-GXLH_%28DSC09365%29.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/6/6b/F-WBXL_-_Airbus_A330-743L_Beluga_XL_%2848928991596%29.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/c/c2/Airbus_A330-743L_Beluga_XL_F-WBXL_5D4_8634_%2852256763679%29.jpg",
+      "https://www.airbus.com/en/newsroom/news/2018-07-putting-a-smile-on-the-belugaxls-face",
+      "https://www.safran-group.com/products-services/airbus-a330ceo-thrust-reversers",
+      "https://www.rolls-royce.com/~/media/Files/R/Rolls-Royce/documents/civil-aerospace-downloads/High-Res-posters/High-Res-poster-Trent-700.pdf"
+    ]
+  },
+  "dhc6-400": {
+    "name": "De Havilland Canada DHC-6 Twin Otter Series 400",
+    "basis": "Viking Series 400 原廠三視圖與結構第 3–9 頁、A9EA 第 14–16 頁、PSM 1-64-POH 第 7 章。長鼻陸上型 C-GVKI（2015 年）左右側及 9N-AKL 前視。",
+    "source": "https://dehavilland.com/twin-otter/",
+    "references": [
+      "https://dh0f9za0kua5m.cloudfront.net/uploads/2019/07/Fixed-wing-Viking-DHC6-400.pdf#page=3",
+      "https://paracleteaviation.com/wp-content/uploads/2017/10/Twin-Otter-DHC-6.pdf#page=14",
+      "https://www.scribd.com/document/686379921/Dhc-6-400-Rev-3-Poh",
+      "https://twinotterarchive.com/897_C-GVKI_TIM_MARTIN_VICTORIA_26-JUN-2015_EJC_1024a.jpg",
+      "https://www.ainonline.com/cdn-cgi/image/width%3D1200%2Cformat%3Dwebp%2Cquality%3D85/https%3A/backend.ainonline.com/sites/default/files/styles/original/public/uploads/2015/11/324_ain324-93-15-076.jpg?itok=M4pNNQ-d",
+      "https://twinotterarchive.com/921_9N-AKL_TARA-AIR_KATHMANDU_17-SEP-2015_1024a.jpg"
+    ]
+  },
+  "c408": {
+    "name": "Cessna 408 SkyCourier",
+    "basis": "Textron SkyCourier Freighter 機身側視、正視、貨艙俯視與首架 N408FE 交付照片；FAA A00016WI 第 2–3 頁規格與控制面偏角。",
+    "source": "https://cessna.txtav.com/en/turboprop/skycourier-freighter",
+    "references": [
+      "https://cessna.txtav.com/en/turboprop/skycourier-passenger",
+      "https://media.txtav.com/214172-textron-aviation-celebrates-first-delivery-of-the-new-cessna-skycourier-to-launch-customer-fedex-express/",
+      "https://openairdocs.org/files/sha256/39/5f/395fb11926b51a3d393d2da84a43495d3f3d7a33d564009b0cfc4e987781ed13#page=3",
+      "https://absoluteaviation.co.za/wp-content/uploads/2023/02/skycourier_freighter_brochure.pdf#page=5",
+      "https://cessna.txtav.com/-/media/cessna/images/aircraft/turboprop/skycourier-freight/specs/skycourier_freight_length.png",
+      "https://cessna.txtav.com/-/media/cessna/images/aircraft/turboprop/skycourier-freight/specs/skycourier_freight_wingspan.png",
+      "https://cessna.txtav.com/-/media/cessna/images/aircraft/turboprop/skycourier-freight/exterior-gallery/skycourier-freighter-ext-gear.jpg",
+      "https://cessna.txtav.com/-/media/cessna/images/aircraft/turboprop/skycourier-freight/main-gallery/option-roller-system.jpg",
+      "https://d21buns5ku92am.cloudfront.net/69280/images/429069-_1KS8187-b38813-original-1652106909.jpg"
+    ]
+  },
+  "l410ng": {
+    "name": "Aircraft Industries L 410 NG",
+    "basis": "Aircraft Industries 原廠手冊中機身截面、立面及外觀。",
+    "source": "https://www.let.cz/en/l410ng",
+    "references": [
+      "https://www.let.cz/documents/katalog-L410-NG_nahled.pdf"
+    ]
+  },
+  "visionjet": {
+    "name": "Cirrus Vision Jet G3",
+    "basis": "G3 原廠型錄與機門實拍，SF50 飛行手冊圖 1-1、1-2 及飛行員資訊手冊第 2、6 節。",
+    "source": "https://cirrusaircraft.com/aircraft/vision-jet/",
+    "references": [
+      "https://cirrusaircraft.com/wp-content/uploads/2026/07/jet-side.png",
+      "https://cirrusaircraft.com/wp-content/uploads/2026/02/exterior-03.jpg",
+      "https://cirrusaircraft.com/wp-content/uploads/2014/11/VisionJet_G3_ProductBrochure_2026_LOWRES.pdf",
+      "https://upload.wikimedia.org/wikipedia/commons/2/2b/Cirrus_Vision_SF50_N124MW_cn_0009_%2828664083278%29.jpg",
+      "https://flightsimcoach.com/wp-content/uploads/2020/12/SF50-POH.pdf#page=20",
+      "https://www.scribd.com/document/924929203/SF50-Pilot-s-Information-Manual-Perspective-Touch-Revision-9"
+    ]
+  },
+  "acj220": {
+    "name": "Airbus ACJ TwoTwenty",
+    "basis": "ACJ 官網實機照片、A220-100 ACP 圖 1 與輪距表、EASA 輪胎尺寸、ACJ 型錄及首飛公告。機構參考同系列的公開技術資料。",
+    "source": "https://www.acj.airbus.com/en/exclusive-aircraft/acj-twotwenty",
+    "references": [
+      "https://www.acj.airbus.com/sites/default/files/styles/w1920h960/public/2021-11/ACJ%20TwoTwenty%20on%20ground-21.webp?h=5190e139&itok=WabSauki",
+      "https://www.acj.airbus.com/sites/default/files/styles/w1024h555/public/2021-11/ACJ%20TwoTwenty%20on%20ground-21.webp?h=5190e139&itok=flX5g1Fm",
+      "https://mediaassets.airbus.com/pm_38_945_945825-4xwkn1oo4y.pdf?fileName=a220-aircraft-characteristics-publication-acp-oct-2026.pdf",
+      "https://www.airbus.com/en/newsroom/press-releases/2021-12-newly-launched-acj-twotwenty-completes-first-flight",
+      "https://www.acj.airbus.com/sites/g/files/jlcbta131/files/2021-11/20210720_ACJ%20TwoTwenty%20Brochure%20update_234x165mm_06%20%281%29%20%281%29.pdf#page=19",
+      "https://mediaassets.airbus.com/pm_38_945_945825-4xwkn1oo4y.pdf?fileName=a220-aircraft-characteristics-publication-acp-oct-2026.pdf#page=152",
+      "https://www.easa.europa.eu/en/downloads/20964/en#page=13",
+      "https://www.faa.gov/documentLibrary/media/Order/2021-10-07_Order_JO_7360.1F_Aircraft_Type_Designators.pdf#page=146",
+      "https://prd-sc102-cdn.rtx.com/-/media/pw/products/commercial-jet-engines/pratt-and-whitney-gtf/family/files/pw_gtf_pc_pw1500g_2021_web.pdf#page=2",
+      "https://www.scribd.com/document/492445630/Airbus-A220-Technical-Training-Manual-General-Familiarization-Bombardier-CSeries-CS300",
+      "https://www.aircraft.airbus.com/sites/g/files/jlcbta126/files/2025-12/A220-300ARP-Issue106-00-27Nov2025.pdf#page=542"
+    ]
+  },
+  "baron": {
+    "name": "Beechcraft Baron G58",
+    "basis": "Textron G58 TH-2538+ 圖 1 至 2、§4–12。機輪收放參考 TH-2453+ 版及 G58 訓練手冊。側門依 2014 G58 右側實拍。",
+    "source": "https://txtav.com/-/media/textron-aviation/images/demo-downloads/baron/baron-g58-specification-and-description.pdf",
+    "references": [
+      "https://africair.com/wp-content/uploads/2016/03/Baron-G58-Specification-Description-TH-2453-to-TBD-Revision-A.pdf#page=12",
+      "https://www.abul.org.br/biblioteca-digital/182/download#page=125",
+      "https://www.carolinajet.com/aircraft-1/2014-beechcraft-g58baron-n592wt-ke98l-5pht2-bm5yl-e7ps6-jxsnw",
+      "https://manualzz.com/doc/54716267/beechcraft-baron-g58-pilot-operating-handbook"
+    ]
+  },
+  "kingair260": {
+    "name": "Beechcraft King Air 260",
+    "basis": "Textron 260 照片及尺寸、FlightSafety B200 圖 1-23，含選配 Crown 翼上行李艙。",
+    "source": "https://beechcraft.txtav.com/en/king-air-260",
+    "references": [
+      "https://beechcraft.txtav.com/-/media/beechcraft/files/brochures/txtav_beechcraft_kingair260_brochure.pdf",
+      "https://beechcraft.txtav.com/-/media/beechcraft/files/product-card/king_air_260_product_card.pdf",
+      "https://beechcraft.txtav.com/-/media/beechcraft/images/aircraft/king-air/260/exterior/ka250_exterior_thumb.jpg?w=400&hash=A0BBB7781C1053564A7FD4A26D218BE6",
+      "https://beechcraft.txtav.com/-/media/beechcraft/images/aircraft/king-air/260/exterior-360/kingair_260_360_new0030.png",
+      "https://www.pilot18.com/wp-content/uploads/2018/01/Beechcraft-King-air-BE200.pdf#page=25",
+      "https://ipsl.aero/Documents/Raisbeck/Brochures/Raisbeck_Crown_Wing_Lockers_Brochure.pdf",
+      "https://raisbeck.com/wp-content/uploads/2022/02/Raisbeck_King_Air_260-250_EPIC_Platinum.pdf#page=2"
+    ]
+  },
+  "kingair360": {
+    "name": "Beechcraft King Air 360",
+    "basis": "Textron 360 機身與 Crimson 外觀、350i 共通三視圖、McCauley C780 與翼上行李艙。",
+    "source": "https://beechcraft.txtav.com/en/king-air-360",
+    "references": [
+      "https://beechcraft.txtav.com/-/media/beechcraft/files/brochures/txtav_beechcraft_kingair360_brochure.pdf",
+      "https://beechcraft.txtav.com/-/media/beechcraft/files/product-card/king_air_360_product_card.pdf",
+      "https://beechcraft.txtav.com/-/media/beechcraft/images/aircraft/king-air/360/exterior/360_exterior_thumb.jpg?w=400&hash=14D9EBC841A5BCB678BD094612A74FB9",
+      "https://beechcraft.txtav.com/-/media/beechcraft/images/aircraft/king-air/360/exterior-360/crimson-edition-with-mac-props/ka360stripecrimsonmacprop0053png.png",
+      "https://www.sfsaviation.ch/files/177/King%20Air%20350i%20Specification%20and%20Description%20%28FL-1161%20and%20on%29.pdf#page=11",
+      "https://media.mccauley.txtav.com/230837-mccauley-s-new-high-performance-propeller-for-beechcraft-king-air-b300-series-achieves-faa-certification/",
+      "https://ipsl.aero/Documents/Raisbeck/Brochures/Raisbeck_Crown_Wing_Lockers_Brochure.pdf"
+    ]
+  },
+  "kingair360er": {
+    "name": "Beechcraft King Air 360ER",
+    "basis": "360ER 官方型錄及外觀、350i 共通尺寸、延伸油箱和加強主輪、選配上掀大貨門。",
+    "source": "https://beechcraft.txtav.com/en/king-air-360er",
+    "references": [
+      "https://www.aircraftrecognitionguide.com/beech-king-air-with-t-tail",
+      "https://beechcraft.txtav.com/-/media/beechcraft/images/aircraft/king-air/350er/internal-nav-ext.jpg?w=400&hash=74343E59504EC2EC7941FA618763A629",
+      "https://beechcraft.txtav.com/-/media/beechcraft/images/aircraft/king-air/360er/exterior-360/ka360er_new0022.png",
+      "https://specialmissions.txtav.com/-/media/special-missions/brochures/special_missions_king_air_360er_brochure.pdf#page=4",
+      "https://www.sfsaviation.ch/files/177/King%20Air%20350i%20Specification%20and%20Description%20%28FL-1161%20and%20on%29.pdf#page=11",
+      "https://www.ekab.gr/files/2024/12/APA-Agreement-SNF-FJC-FM-120-12-10-24-FINAL-With-Exhibits-v1-1.pdf#page=43",
+      "https://www.sps-aviation.com/story/?id=877"
+    ]
+  },
+  "seminole": {
+    "name": "Piper Seminole",
+    "basis": "PA-44-180，Piper VB-2636 圖 1-1、§1、§7，2023 型錄及原廠照片。參照零件圖 14、29、46 和機腹照片。收起可見主輪外側、全動平尾、反向雙葉槳。",
+    "source": "https://www.piper.com/model/seminole/",
+    "references": [
+      "https://www.thrustflight.com/wp-content/uploads/2026/04/PA44-2023-seminole-poh.pdf#page=18",
+      "https://www.piper.com/wp-content/uploads/2023/03/2023_Seminole-Single-Spec-Sheet_no_price.pdf",
+      "https://www.piper.com/wp-content/uploads/2019/01/Seminole-scheme.png",
+      "https://www.piper.com/wp-content/uploads/2019/01/Seminole-Trainer-Class-Piper-Aircraft-1-1-e1559309238916.jpg",
+      "https://mxdocs.thrustinstitute.com/wp-content/uploads/2025/06/Piper-PA-44-IPC.pdf#page=120",
+      "https://mxdocs.thrustinstitute.com/wp-content/uploads/2025/06/Piper-PA-44-IPC.pdf#page=201",
+      "https://www.australianflying.com.au/news/a-seminole-moment",
+      "https://commons.wikimedia.org/wiki/File:Piper_PA-44_Seminole_(8736186034).jpg",
+      "https://www.piper.com/wp-content/uploads/2019/01/B07I6838_Small_Web-e1559673395429-1650x926.jpg",
+      "https://www.piper.com/wp-content/uploads/2019/01/Seminole-Trainer-Class-Piper-Aircraft-1-1-e1559309238916-1024x376.jpg",
+      "https://www.piper.com/wp-content/uploads/2019/01/2026_Trainer_Brochure_V2.pdf",
+      "https://www.piper.com/wp-content/uploads/2019/01/Seminole-scheme-300x96.png"
+    ]
+  },
+  "da42": {
+    "name": "Diamond DA42-VI",
+    "basis": "DA42-VI 原廠尺寸與實拍、DA42 NG AFM 修訂 5 圖 1.7 及 EASA A.005，採 APP 短場示範。",
+    "source": "https://www.diamondaircraft.com/en/private-owners/aircraft/da42/overview/",
+    "references": [
+      "https://www.diamondaircraft.com/fileadmin/_processed_/2/1/csm_DA42-VI_DSC_1521-g2_50d569bc31.jpg",
+      "https://www.diamondaircraft.com/fileadmin/_processed_/2/1/csm_DA42-VI_DSC_1521-g2_4b17ff4d7d.jpg",
+      "https://www.diamondaircraft.com/fileadmin/diamondaircraft/documents/da42/DA42_DiamondAircraft_4pager_2026_digital.pdf",
+      "https://www.diamondaircraft.com/fileadmin/diamondaircraft/products/da42/DA42-tech-specs-dimensions.png",
+      "https://www.diamondaircraft.com/en/private-owners/aircraft/da42/tech-specs/",
+      "https://www.diamondaircraft.com/fileadmin/diamondaircraft/documents/da42/DA42-VI_Product_Folder_2025_SCREEN.pdf",
+      "https://clearflight.co.uk/wp-content/uploads/2024/01/DA42VI_AFM.pdf#page=38",
+      "https://www.ikaros.dk/wp-content/uploads/Filer/Diverse/OYJNK/TCDS_EASA_A_005_DA42-Series-issue_43_page19topage26.pdf#page=6",
+      "https://www.diamondaircraft.com/fileadmin/_processed_/e/a/csm_DA42-VI_Highlight_2_Airframe_Bild_3_47c6087a03.jpg",
+      "https://www.diamondaircraft.com/fileadmin/_processed_/f/7/csm_DA42-VI_DSC8712b_4d8cd58d38.jpg",
+      "https://www.diamondaircraft.com/fileadmin/_processed_/9/1/csm_DA42_VI_beringer-brakes_DSC_3837_169d73be46.jpg",
+      "https://www.diamondaircraft.com/fileadmin/_processed_/4/1/csm_DA42-VI_Highlight_2_Airframe_Bild_2_fa0787146b.jpg",
+      "https://www.diamondaircraft.com/fileadmin/_processed_/e/0/csm_DA42-VI_landing-taxi-lights_DSC_3789_40948885b0.jpg",
+      "https://www.diamondaircraft.com/fileadmin/_processed_/e/4/csm_DA42-VI_ret_a027709534.jpg",
+      "https://www.diamondaircraft.com/fileadmin/_processed_/9/2/csm_DA42-VI-airframe-DSC_1954_b743454127.jpg",
+      "https://www.diamondaircraft.com/fileadmin/_processed_/9/2/csm_DA42-VI_Highlight-3_Propulsion-and-Avionics_Bild-4_AE-300-propulsion-transp_d6cfab1256.jpg"
+    ]
+  },
+  "da62": {
+    "name": "Diamond DA62",
+    "basis": "DA62 原廠現行尺寸、正側視圖、空拍及艙門與引擎實照、早期 AFM 和 EASA IM.A.629，採七座。",
+    "source": "https://www.diamondaircraft.com/en/private-owners/aircraft/da62/overview/",
+    "references": [
+      "https://www.diamondaircraft.com/fileadmin/_processed_/8/8/csm_DA62_design-overview_8c348348a1.jpg",
+      "https://www.diamondaircraft.com/fileadmin/_processed_/8/8/csm_DA62_design-overview_60cc294f24.jpg",
+      "https://www.diamondaircraft.com/fileadmin/diamondaircraft/documents/da62/DA62_Exterior_and_Interior_Design_2024_SCREEN.pdf",
+      "https://www.diamondaircraft.com/fileadmin/diamondaircraft/products/da62/DA62-tech-specs-dimensions.png",
+      "https://www.diamondaircraft.com/en/private-owners/aircraft/da62/tech-specs/",
+      "https://manuals.plus/m/d055fa0269eeb5d80ed5c7f31ad5ad30e431c874649aa5cb0267d82c1533e3d2.pdf#page=37",
+      "https://www.easa.europa.eu/sites/default/files/dfu/TCDS_EASA_IM.A.629_DA62_Iss-8.pdf#page=8",
+      "https://www.diamondaircraft.com/fileadmin/_processed_/2/2/csm_DA62-mt-propeller-airframe_DSC4254_a7d873640d.jpg",
+      "https://www.diamondaircraft.com/fileadmin/_processed_/d/b/csm_DA62_nose-compartment-DSC_9437_7d88c8ecd9.jpg",
+      "https://www.diamondaircraft.com/fileadmin/_processed_/f/e/csm_DA62_customized-luggage_c7069904af.jpg",
+      "https://www.diamondaircraft.com/fileadmin/_processed_/7/e/csm_DA62-engine_DSC7981_fb23e41304.jpg",
+      "https://www.diamondaircraft.com/fileadmin/_processed_/3/7/csm_DA62-gallery_DSC1123_a_8a8ce90855.jpg",
+      "https://www.diamondaircraft.com/fileadmin/_processed_/1/d/csm_DA62-gallery_DSC9057_af93e6cccc.jpg",
+      "https://www.diamondaircraft.com/fileadmin/_processed_/4/3/csm_DA62-gallery_DSC6825_206264f700.jpg",
+      "https://generalaviationnews.com/2016/11/13/pilot-report-diamond-da62/"
+    ]
+  },
+  "p2006t": {
+    "name": "Tecnam P2006T NG",
+    "basis": "P2006T NG 採 EASA.A.185 第 19 版 B 節尺寸及舵角，Tecnam I-EASC 正側面、俯視、機腹及開門實拍。原型 AFM 圖 1 與 IN-008/2020 只輔助判讀站位與主輪內折方向。",
+    "source": "https://tecnam.com/aircraft/p2006t-ng/",
+    "references": [
+      "https://tecnam.com/wp-content/uploads/2024/04/P2006T-NG-EXTERIOR-36-scaled-2.jpg",
+      "https://tecnam.com/wp-content/uploads/2024/04/P2006T-NG-EXTERIOR-2-scaled-1.jpg",
+      "https://tecnam.com/wp-content/uploads/2020/11/p2006T-sizes.jpg",
+      "https://tecnam.com/aircraft/p2006t-ng/",
+      "https://www.easa.europa.eu/sites/default/files/dfu/EASA_TCDS_P2006T_issue_19__1__0.pdf#page=11",
+      "https://tecnam.com/tecnams-game-changing-p2006t-ng-achieves-easa-certification/",
+      "https://c3p.pf/wp-content/uploads/2023/11/P2006T-AFM-4ed-Rev9.pdf#page=16",
+      "https://tm.lrv.lt/uploads/tm/documents/files/dokumentai/TAITS%20dokumentai/in-008-2020_final_report_nm.pdf#page=31",
+      "https://tecnam.com/wp-content/uploads/2024/04/P2006T-NG-EXTERIOR-42-scaled-1.jpg",
+      "https://tecnam.com/wp-content/uploads/2024/04/P2006T-NG-EXTERIOR-1-scaled-1.jpg",
+      "https://tecnam.com/wp-content/uploads/2024/04/P2006T-NG-EXTERIOR-38-scaled-1.jpg",
+      "https://tecnam.com/wp-content/uploads/2024/04/P2006T-NG-EXTERIOR-23-scaled-1.jpg",
+      "https://tecnam.com/wp-content/uploads/2024/04/P2006T-NG-EXTERIOR-27-scaled-1.jpg",
+      "https://tecnam.com/wp-content/uploads/2024/04/P2006T-NG-EXTERIOR-29-scaled-1.jpg",
+      "https://tecnam.com/wp-content/uploads/2024/04/P2006T-NG-EXTERIOR-30-scaled-1.jpg",
+      "https://tecnam.com/wp-content/uploads/2024/04/P2006T-NG-EXTERIOR-22-scaled-1.jpg",
+      "https://tecnam.com/wp-content/uploads/2024/04/P2006T-NG-EXTERIOR-2-scaled-2.jpg",
+      "https://tecnam.com/wp-content/uploads/2024/04/P2006T-NG-EXTERIOR-18-scaled-1.jpg"
+    ]
+  },
+  "p2012": {
+    "name": "Tecnam P2012 Traveller",
+    "basis": "EASA.A.637 Issue 14、AFM 1-1 與 7-16、Tecnam 原廠圖。依 I-PDVD 四葉槳與 Lycoming 基本型。",
+    "source": "https://tecnam.com/aircraft/p2012-traveller/",
+    "references": [
+      "https://www.easa.europa.eu/en/downloads/69841/en",
+      "https://www.capeair.com/flying_with_us/p2012config.pdf",
+      "https://tecnam.com/wp-content/uploads/2020/11/Brochure-P2012-series-250327-w.pdf",
+      "https://tecnam.com/wp-content/uploads/2020/11/P2012-exterior-1.png",
+      "https://tecnam.com/wp-content/uploads/2020/11/2012-exterior-4.jpg",
+      "https://tecnam.com/wp-content/uploads/2020/11/2012-exterior-9.jpg"
+    ]
+  },
+  "p2012stol": {
+    "name": "Tecnam P2012 STOL",
+    "basis": "EASA.A.637 Issue 14、AFM 1-1 與 7-16、Tecnam 原廠圖。短場翼與 GTSIO-520-S（MOD2012/250，未採加長配平片）。",
+    "source": "https://tecnam.com/aircraft/p2012-stol/",
+    "references": [
+      "https://www.easa.europa.eu/en/downloads/69841/en",
+      "https://www.capeair.com/flying_with_us/p2012config.pdf",
+      "https://tecnam.com/wp-content/uploads/2020/11/Brochure-P2012-series-250327-w.pdf",
+      "https://tecnam.com/wp-content/uploads/2022/09/P2012-dimensions-w230307.jpg",
+      "https://tecnam.com/wp-content/uploads/2022/09/P2012-STOL-TOP-w-1.png",
+      "https://tecnam.com/wp-content/uploads/2022/09/P2012-STOL-1B8A8171.jpg",
+      "https://tecnam.com/wp-content/uploads/2020/11/2012-exterior-9.jpg",
+      "https://tecnam.com/p2012-stol-achieves-easa-certification/"
+    ]
+  },
+  "icona5": {
+    "name": "ICON A5",
+    "basis": "S-LSA 三葉槳、1,510 lb。ICA013115 B 圖 1-1 與第 7、8 章，原廠 Astra Red、折翼、登機踏面和座艙照片，N924BA 地面與 N538BA 飛行照輔助。依三視圖放樣，內部、舵系及伸縮滑座為外觀示意。",
+    "source": "https://www.iconaircraft.com/design-and-specs",
+    "references": [
+      "https://www.iconaircraft.com/pilot-documents",
+      "https://iconaircraft.com/wp-content/uploads/2021/06/ICA013115-C_POH-A5-ALL-CHAPTERS-ISSUE-B.pdf#page=15",
+      "https://iconaircraft.com/wp-content/uploads/2021/06/ICA013115-C_POH-A5-ALL-CHAPTERS-ISSUE-B.pdf#page=103",
+      "https://iconaircraft.com/wp-content/uploads/2021/06/ICA013115-C_POH-A5-ALL-CHAPTERS-ISSUE-B.pdf#page=133",
+      "https://www.iconaircraft.com/wp-content/uploads/2020/02/ICA014502-B_CHECKLIST-PILOT-A5-ISSUE-B.pdf#page=11",
+      "https://www.iconaircraft.com/wp-content/uploads/2019/08/ICA000833-P_Maintenance-Manual-A5-ISSUE-C3.pdf#page=262",
+      "https://www.iconaircraft.com/maintenance-manual-A5/ICON%20A5%20MM/ControlSurface_Rudder.html",
+      "https://www.iconaircraft.com/maintenance-manual-A5/ICON%20A5%20MM/ElevatorRigging.html",
+      "https://www.iconaircraft.com/maintenance-manual-A5/ICON%20A5%20MM/LandingGearDescription.html",
+      "https://upload.wikimedia.org/wikipedia/commons/2/2b/Icon_A5_N538BA_FDK_MD1.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/5/58/Icon_A5_in_the_water.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/9/99/ICON_A5_N924BA_at_Felts_Field.jpg"
+    ]
+  },
+  "xcub": {
+    "name": "CubCrafters XCub / NXCub",
+    "basis": "CC19-180，EASA.IM.A.638 A.III，原廠白紅灰尾輪型實拍。",
+    "source": "https://cubcrafters.com/xcub",
+    "references": [
+      "https://www.easa.europa.eu/en/downloads/44663/en",
+      "https://cubcrafters.com/assets/xcub/xcub-lighter-faster-stronger-960-3cfa4c5877ecaf79268a380e69628a0d0332f787e244f28508772ce418d07dce.jpg",
+      "https://cubcrafters.com/assets/xcub_slides/xcub-design-960-83e5636714b1af7a4cc0f30b44bd2892520c32cac648da60bef4f9fbec8712de.jpg",
+      "https://cubcrafters.com/assets/xcub_slides/push-rod-ailerons-960-e6f4a480431409e75f95d3c7feeac8a230cae56fd0b0443d1c40b5d216cc2221.jpg",
+      "https://cubcrafters.com/assets/xcub_gallery/preview/cubcrafters-xcub-small-10-6e23029071845249e3c6186dbd59439a7865686978221a842e9906e190c90ae4.jpg"
+    ]
+  },
+  "carboncub": {
+    "name": "CubCrafters Carbon Cub SS",
+    "basis": "CC11-160 AFM 1-1、AMM 5.2、IPC 52/56/57/71、SS 產品頁與實拍。",
+    "source": "https://cubcrafters.com/carboncub/ss",
+    "references": [
+      "https://cubcrafters.com/c/wp-content/uploads/2018/11/SSC10000AFM-Rev-H-Statement.pdf",
+      "https://cubcrafters.com/c/wp-content/uploads/2018/11/SSC10000AMM-Rev-E-1.pdf",
+      "https://cubcrafters.com/c/wp-content/uploads/2018/11/CC11-160_IPC_-_Rev_NC.pdf",
+      "https://cubcrafters.com/assets/ss/carbon-cub-ss-lsa-960-673013f39d62952a0c80499ce34ceba4ad47d40fa72e31004eb404147dca433f.jpg",
+      "https://cubcrafters.com/assets/ss_slides/carbon-cub-ss-features-960-509e76faea6cd982f00218823d5804ba03a99177d4cedfb33bd8422d264a605e.jpg",
+      "https://cubcrafters.com/assets/ss_slides/lsa-180hp-960-cd2659e6fe56ffc0ff563f6f7cd4d179a2382bcdf41abf2c67b80deb4f89884e.jpg"
+    ]
+  },
+  "extrang": {
+    "name": "Extra NG",
+    "basis": "原廠 D-EXNG 側視圖、座艙及外觀，維修手冊 06-10，EASA.A.620 Issue 04，PKBWL 2022/1097 圖 4、5。",
+    "source": "https://extraaircraft.com/ng/",
+    "references": [
+      "https://extraaircraft.com/wp-content/uploads/2023/11/NG.webp",
+      "https://extraaircraft.com/wp-content/uploads/2024/01/EXTRA-NG_Lookbook.pdf",
+      "https://www.easa.europa.eu/en/downloads/104842/en",
+      "https://extraaircraft.com/wp-content/uploads/2024/02/SB-NG-2-22A.pdf",
+      "https://pkbwl.gov.pl/wp-content/uploads/2023/01/2022_1097_RK_EN.pdf",
+      "https://aopa.org/news-and-media/all-news/2020/december/pilot/extra-ng-mild-to-wild",
+      "https://www.scribd.com/document/927336973/AMM-EXTRA-NG-2-6-20220516-BEH-1"
+    ]
+  },
+  "an2": {
+    "name": "Antonov An-2",
+    "basis": "安托諾夫線圖與照片、PZL 飛行手冊圖 1.1、An-2 技術教材第 2、3、5、8 章及實機照片。後期平尾客貨型，塗裝參考藍帶實機。",
+    "source": "https://www.antonov.com/en/history/an-2",
+    "references": [
+      "https://www.antonov.com/media/airplanes/airplane-schema-1-406.jpg",
+      "https://www.antonov.com/media/airplanes/airplane-image-1-1100.jpg",
+      "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559654775425.jpg",
+      "https://aeroklub-czestochowa.org.pl/wp-content/uploads/2017/04/Strony-od-An-2_Instrukcja_uzytkowania_w_locie_SP-AOU_-cz1.pdf#page=22",
+      "https://djvu.online/file/Wos4ElaMcW95P",
+      "https://studylib.net/doc/28386223/an-2",
+      "https://aviatus.ru/aircraft/an_2/flight_manual/data/",
+      "https://www.aex.ru/images/ii/3b0/cad/3b0cad30b0539cf357a26c58cdd2d350_900.jpg",
+      "https://cdn.seeandgo.sk/images/photoarchive/sized/700/2024/06/04/antonov-vyhliadkove-lety-spis-5.jpeg",
+      "https://static.wixstatic.com/media/3aa5b4_62001b5822fe4aa186c2b7cd863df701~mv2.jpg/v1/fill/w_1200%2Ch_800%2Cal_c/3aa5b4_62001b5822fe4aa186c2b7cd863df701~mv2.jpg"
+    ]
+  },
+  "an8": {
+    "name": "Antonov An-8",
+    "basis": "安特諾夫歷史型錄尺寸、三視圖與 CCCP-13361 側照。量產型 AI-20D、AV-68D 槳、十輪後收與後部三片門。機身截面、門縫、連桿、內裝及動作時序為展示重建。",
+    "source": "https://www.antonov.com/en/history/an-8",
+    "references": [
+      "https://www.antonov.com/media/airplanes/airplane-schema-2-406.jpg",
+      "https://www.antonov.com/media/airplanes/airplane-image-2-1100.jpg",
+      "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559654678349.jpg",
+      "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559654736831.jpg",
+      "https://wofmd.com/2019/01/09/antonov-an-8/",
+      "https://ru.wikipedia.org/wiki/%D0%90%D0%BD-8",
+      "https://www.answorld.net/index.php/samolety-an/an-8",
+      "https://gvgoebel.nekoweb.org/av/avan12.html"
+    ]
+  },
+  "an10": {
+    "name": "Antonov An-10 Ukraina",
+    "basis": "原廠歷史型錄及三視圖。早期 An-10A CCCP-11172 外形、1962 年說明書機門。水平尾端板、腹鰭與可收尾撐。參考 4.50 m 槳、9.58 m 軸距與 4.92 m 輪距。曲面、配色、艙內配置、門片輪廓和機構行程為展示估計。",
+    "source": "https://www.antonov.com/en/history/an-10",
+    "references": [
+      "https://www.antonov.com/media/airplanes/airplane-schema-4-406.gif",
+      "https://www.antonov.com/media/airplanes/airplane-image-4-1100.jpg",
+      "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559657678755.jpg",
+      "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559657688277.jpg",
+      "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559657709446.jpg",
+      "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559657717040.jpg",
+      "https://ru.wikipedia.org/wiki/%D0%90%D0%BD-10",
+      "https://djvu.online/file/UBg0RkFEncTJR",
+      "https://www.biysk-liceum.ru/odarennie-deti/proekty/Bel_avia/aircraftbuilding/an/an10/an10.html"
+    ]
+  },
+  "an12": {
+    "name": "Antonov An-12",
+    "basis": "原廠歷史型錄及三視圖。民用貨運 CCCP-11935 側照，三片式尾門、貨艙圓窗與上翹的後機身。參考 4.50 m 槳、9.58 m 軸距與 4.92 m 輪距。曲面、配色、艙內配置、門片輪廓和機構行程為展示估計。",
+    "source": "https://www.antonov.com/en/history/an-12",
+    "references": [
+      "https://www.antonov.com/media/airplanes/airplane-schema-6-406.jpg",
+      "https://www.antonov.com/media/airplanes/airplane-image-6-1100.jpg",
+      "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559657594419.jpg",
+      "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559657604913.jpg",
+      "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559657612928.jpg",
+      "https://ru.wikipedia.org/wiki/%D0%90%D0%BD-12",
+      "https://military.wikireading.ru/h9Rlr8Zpnf",
+      "https://djvu.online/file/YDfR4BMn1Kcyp",
+      "https://ru.scribd.com/document/1096117431/An-12-RLYE-pdf"
+    ]
+  },
+  "an14": {
+    "name": "Antonov An-14 Pchelka",
+    "basis": "量產 An-14A 依 Aviaexport 三視圖與艙門尺寸，配色依原廠 СССР-81550，尾部對照烏里揚諾夫斯克實機。翼展 21.99 m，保留機型型錄的 22.06 m。",
+    "source": "https://www.antonov.com/en/history/an-14",
+    "references": [
+      "https://www.antonov.com/media/airplanes/airplane-schema-9-406.jpg",
+      "https://www.antonov.com/media/airplanes/airplane-image-9-1100.jpg",
+      "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559657549223.jpg",
+      "https://collectionerus.ru/media/items-large/h/hb/hb7vksg0a0vfrfnl.jpg",
+      "https://kpopov.ru/military/ulk_avia_museum_13/dsc_3102.jpg",
+      "https://aviadejavu.ru/Site/Arts/Art8916.htm",
+      "https://itexts.net/avtor-aleksandr-artemev/56820-krylya-sverhderzhavy-aleksandr-artemev/read/page-11.html",
+      "https://djvu.online/file/yvUeZsapZ5TPw",
+      "https://vipdossier.ru/an-14/",
+      "https://en.wikipedia.org/wiki/Antonov_An-14",
+      "https://bibimot.ru/uploads/posts/2022-07/1659026973_2022-07-28_19-46-44.png"
+    ]
+  },
+  "an22": {
+    "name": "Antonov An-22 Antei",
+    "basis": "Antonov 歷史型錄、貨艙圖及 UR-09307 實拍。參照 Stroud（1968）第 76 頁的收輪方向、Hostomel 與 Schiphol 登機通道照片。艙門連桿、梯架收納與文字塗裝為近似。",
+    "source": "https://www.antonov.com/en/history/an-22",
+    "references": [
+      "https://www.antonov.com/media/airplanes/airplane-schema-10-406.jpg",
+      "https://www.antonov.com/media/airplanes/airplane-image-10-1100.jpg",
+      "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559657246902.jpg",
+      "https://www.antonov.com/en/file/V5hQc2hGrJGRs?inline=1#page=7",
+      "https://www.antonov.com/en/file/V5hQc2hGrJGRs?inline=1#page=8",
+      "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559657418668.jpg",
+      "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559657424947.jpg",
+      "https://testpilot.ru/russia/antonov/22/index_1.php",
+      "https://igor113.wordpress.com/2010/10/27/%D0%B0%D0%B2%D0%B8%D0%B0%D1%81%D0%B2%D0%B8%D1%82-2010%D0%BA%D0%B8%D0%B5%D0%B2%D0%B3%D0%BE%D1%81%D1%82%D0%BE%D0%BC%D0%B5%D0%BB%D1%8C-%D1%87-3%D0%B0%D0%BD-22-%D0%BC%D0%B0%D0%BB%D0%B5%D0%BD%D1%8C/",
+      "https://www.ruudleeuw.com/an22-apr03.htm",
+      "https://www.flightradar24.com/blog/antonov-an-22-schedule-29-november-6-december/",
+      "https://ipms.nl/walkarounds/walkaround-vliegtuigen-props/walkaround-antonov-an22",
+      "https://gallery.plogmann.net/c/2x1x203x2167ximg.html",
+      "https://www.scribd.com/doc/177797965/1968-John-Stroud-Soviet-Transport-Aircraft-Since-1945"
+    ]
+  },
+  "an24": {
+    "name": "Antonov An-24",
+    "basis": "安特諾夫 An-24 型錄、三視圖與 46815 機身側照。交叉參考 An-24／An-24RV 飛行手冊。",
+    "source": "https://www.antonov.com/en/history/an-24",
+    "references": [
+      "https://www.antonov.com/media/airplanes/airplane-schema-11-406.jpg",
+      "https://www.antonov.com/media/airplanes/airplane-image-11-1100.jpg",
+      "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559656543392.jpg",
+      "https://www.airwar2.ru/other/bibl/an24rle.pdf"
+    ]
+  },
+  "an26": {
+    "name": "Antonov An-26",
+    "basis": "安特諾夫 An-26 型錄、三視圖及 CCCP-27205 側照。飛機結構與操作資料第 1、2、5、6 章。",
+    "source": "https://www.antonov.com/en/history/an-26",
+    "references": [
+      "https://www.antonov.com/media/airplanes/airplane-schema-14-406.jpg",
+      "https://www.antonov.com/media/airplanes/airplane-image-14-1100.jpg",
+      "https://an-26.com/An-26/Chapter-1.php",
+      "https://an-26.com/An-26/Chapter-2.php",
+      "https://an-26.com/An-26/Chapter-5.php",
+      "https://an-26.com/An-26/Chapter-6.php"
+    ]
+  },
+  "an28": {
+    "name": "Antonov An-28",
+    "basis": "An-28 量產規格採 Титков 1993 §§1–3，型錄保留原廠機型數據。以 UR-28768 比對機身、舷窗、垂尾與配色。",
+    "source": "https://www.antonov.com/en/history/an-28",
+    "references": [
+      "https://www.easa.europa.eu/sites/default/files/dfu/EASA%20SAS%20A%20091%20An-28%20Iss%202.pdf",
+      "https://www.antonov.com/media/airplanes/airplane-schema-15-406.gif",
+      "https://djvu.online/file/GI6ReXNfDAqUQ",
+      "https://aircrafttotal.nl/assets/images/UR-28768_Antonov_An.28_%287724173412%29.jpg",
+      "https://www.airandspaceforces.com/app/uploads/1985/08/August1985.pdf#page=99",
+      "https://www.redstar.gr/images/Aircraft/Antonov/An_28/28/DSC06549.jpg",
+      "https://www.airwar.ru/image/idop/aliner/an28/an28-14.jpg",
+      "https://www.wing.com.ua/images/stories/news/1120/korot101120.jpg",
+      "https://www.antonov.com/media/airplanes/airplane-image-15-1100.jpg",
+      "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559656343910.jpg"
+    ]
+  },
+  "an30": {
+    "name": "Antonov An-30",
+    "basis": "Antonov 歷史型錄、An-30B 三視圖與兩張原廠實拍。五扇機腹攝影窗的淨尺寸和 28° 側窗依航測作業手冊第 3.1 節表 2，滑蓋與導軌參考維修資料。中心位置、滑程及鉸鏈為估算。",
+    "source": "https://www.antonov.com/en/history/an-30",
+    "references": [
+      "https://www.antonov.com/media/airplanes/airplane-schema-16-406.gif",
+      "https://www.antonov.com/media/airplanes/airplane-image-16-1100.jpg",
+      "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559656232783.jpg",
+      "https://airspot.ru/catalogue/item/antonov-an-30",
+      "https://rags.ru/documents/prod/akt_forma/3/rukov_72923.html",
+      "https://an-26.com/TU-24/25-27/TU-26.pdf#page=172"
+    ]
+  },
+  "an32": {
+    "name": "Antonov An-32",
+    "basis": "Antonov 原廠三視圖、左前照和運輸型照片。依 An-32 技術說明校準輪距、軸距、氣泡窗、兩段縫翼、雙縫與三縫襟翼及水平安定面固定縫。機翼幾何、短艙內裝和連桿時序含估算。",
+    "source": "https://www.antonov.com/en/history/an-32",
+    "references": [
+      "https://www.antonov.com/media/airplanes/airplane-schema-17-406.gif",
+      "https://www.antonov.com/media/airplanes/airplane-image-17-1100.jpg",
+      "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559655912841.jpg",
+      "https://airspot.ru/catalogue/item/antonov-an-32",
+      "https://armysymbol.ru/gP2x4s1rANM",
+      "https://uk.wikipedia.org/wiki/Ан-32"
+    ]
+  },
+  "an38": {
+    "name": "Antonov An-38",
+    "basis": "An-38-100 手冊 006、027、052 及 Hartzell 159（IDS 1064）。外觀依 3810001，原廠歷史型錄另列。",
+    "source": "https://www.antonov.com/en/history/an-38",
+    "references": [
+      "https://www.antonov.com/media/airplanes/airplane-schema-18-406.jpg",
+      "https://www.antonov.com/media/airplanes/airplane-image-18-1100.jpg",
+      "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559655761766.jpg",
+      "https://ru.scribd.com/document/1100250963/samolet-an38100-rukovodstvo-po-tekhnicheskoi-ekspluatatsii-c-1-pdf",
+      "https://ru.scribd.com/document/1100256203/Samolet-An-38-100-rukovodstvo-po-tekhnicheskoi-ekspluatatsii-c-2",
+      "https://ru.scribd.com/document/1100261297/Samolet-An-38-100-Rukovodstvo-po-tekhnicheskoi-ekspluatatsii-c-3",
+      "https://ru.scribd.com/document/1100948913/Samolet-An-38-100-Rukovodstvo-po-tekhnicheskoi-ekspluatatsii-c-7",
+      "https://janes.migavia.com/ukr/antonov/an-38.html",
+      "https://hartzellprop.com/antonov-selects-hartzell-five-bladed-propellers-for-an-38/",
+      "https://www.airportal.go.kr/file/htmlOpen/upload/aircraft/Antonov%20An-38-100.pdf",
+      "https://intaerotechamt.com/Props/159.pdf#page=191",
+      "https://aerotur.aero/storage/app/media/uploaded-files/An-38-5.jpg",
+      "https://aerotur.aero/storage/app/media/uploaded-files/An-38-9.jpg"
+    ]
+  },
+  "an70": {
+    "name": "Antonov An-70",
+    "basis": "UR-NTK 原廠照片與三視圖。長寬高採原廠歷史資料，SV-27 葉片、翼面、機輪與貨艙配置另據 Jane’s 及機場道面技術表。收輪連桿、門鉸鏈與動作時序為外觀重建。",
+    "source": "https://www.antonov.com/en/history/an-70",
+    "references": [
+      "https://www.antonov.com/media/airplanes/airplane-schema-19-406.jpg",
+      "https://www.antonov.com/media/airplanes/airplane-image-19-1100.jpg",
+      "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559655718418.jpg",
+      "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559655724163.jpg",
+      "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559655730810.jpg",
+      "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559655737030.jpg",
+      "https://janes.migavia.com/ukr/antonov/an-70.html",
+      "https://aerosila.ru/products/vozdushnye-vinty-ivintoventilyatory-dlya-samoletov/vintoventilyatory-klass-tyagi-10000-kgs",
+      "https://kobza.com.ua/partnerstvo/3009-ukrajina-na-mizhnarodnomu-aviacijno-kosmichnomu-saloni-maks-2009.html",
+      "https://www.tehnorma.ru/normativbase/58/58195/index.htm",
+      "https://es.scribd.com/document/735970442/Group-1-Antonov-an-70",
+      "https://www.kommersant.ru/doc/517849",
+      "https://b-domke.de/AviationImages/Rarebird/3065.html"
+    ]
+  },
+  "an71": {
+    "name": "Antonov An-71",
+    "basis": "以基輔保存的第二架飛行原型機 03（CCCP-780361）為準。分開首架 01 首飛日期、03 機實拍及通用線圖。右前輪艙整流罩進氣口、主翼高架雙 D-436K、額外 RD-38A、前掠垂尾、背盤、低平尾、雙藍線均個別重建。主翼置於 y245-134，翼上進氣口 y197-134；盤罩直徑和輪架站位是讀圖估測。",
+    "source": "https://www.antonov.com/en/history/an-71",
+    "references": [
+      "https://www.antonov.com/media/airplanes/airplane-schema-20-406.gif",
+      "https://www.antonov.com/media/airplanes/airplane-image-20-1100.jpg",
+      "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559655623497.jpg",
+      "https://aviamuseum.com.ua/en/news/museum-news/1502-40-years-ago-the-an-71-took-to-the-skies",
+      "https://aviamuseum.com.ua/ru/exposition/exposition/kb-antonova/124-an-71",
+      "https://commons.wikimedia.org/wiki/Category:An-71_at_Ukraine_State_Aviation_Museum",
+      "https://testpilot.ru/rossiya/antonov/an-71/",
+      "https://www.airhistory.net/photo/315152/CCCP-780361"
+    ]
+  },
+  "an72": {
+    "name": "Antonov An-72",
+    "basis": "Antonov 歷史型錄、原廠線圖與照片。 原廠首頁所示 СССР-72002 為原型機，勿直接照搬到 31.89 m 量產翼。量產型的翼上噴流、雙／三縫襟翼、平尾前緣、前雙輪向後收、串列四支單輪向內折收參照 Jane’s。 量產運輸機停機照核對獨立輪架、駕駛艙、前門與外罩。An-72P 僅比對主輪艙底門，An-74 僅參照同系左艙內的斜撐、油缸與門鎖。軸距、輪距參照 An-74-200 手冊。 《Авиация и Время》2008-03 的起落架、外罩、滑門與坡道、引擎艙開啟及翼面照片，須分清早期雙門和量產單滑門。 左前門外翻與圓窗、前駕駛席、貨艙側座與輸送滾柱參看同刊近照。坡道八橫三縱參考 An-72 論文，密封板、滑門與左右各八鎖參考同系 An-74 手冊摘述，鉸點、轉角、收折及升降架是展示重建。 尾翼平面形取原廠俯視線圖校準，對照量產機側照及 Jane’s 方向舵和補償片說明。倒置剖面、前緣展開與尾端整流罩外形另借同系列 An-74 氣動資料第 11–12 頁。舵面角度與導槽為估測值。 主翼參考同書第 5–10 頁及量產型實拍，採 31.89 m 長翼，三段縫翼、二段吹氣襟翼、三段外襟翼、每翼四片擾流板。整流罩、作動筒、翼段接縫及展示行程為估測。 動力以 D-36-2A 外形重建，型錄中 An-72 適用 1A／2A，49 為後排導流葉，前排 32 片僅按實拍估算。反推斗上翻方向依實拍判讀。維修管件只借 D-36MV 圖片辨識相對區域，未套用不同型號的尺寸和細節。",
+    "source": "https://www.antonov.com/en/history/an-72",
+    "references": [
+      "https://www.antonov.com/media/airplanes/airplane-schema-21-406.jpg",
+      "https://www.antonov.com/media/airplanes/airplane-image-21-1100.jpg",
+      "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559655565248.jpg",
+      "https://janes.migavia.com/ukr/antonov/an-72.html",
+      "https://commons.wikimedia.org/wiki/File:Transaviaservice_Antonov_An-72-2.jpg",
+      "https://commons.wikimedia.org/wiki/File:Antonov_An-72_(21625305056).jpg",
+      "https://commons.wikimedia.org/wiki/File:An-74-main-landing-gear-bay.jpg",
+      "https://ru.scribd.com/document/923625540",
+      "https://aviadejavu.ru/Site/Arts/Art4945.htm",
+      "https://aviadejavu.ru/Images6/AV/AV08-3/8-2.jpg",
+      "https://aviadejavu.ru/Images6/AV/AV08-3/8-1.jpg",
+      "https://aviadejavu.ru/Images6/AV/AV08-3/9-1.jpg",
+      "https://aviadejavu.ru/Images6/AV/AV08-3/9-2.jpg",
+      "https://aviadejavu.ru/Images6/AV/AV08-3/7-1.jpg",
+      "https://aviadejavu.ru/Images6/AV/AV08-3/6-1.jpg",
+      "https://aviadejavu.ru/Images6/AV/AV08-3/7-2.jpg",
+      "https://aviadejavu.ru/Images6/AV/AV08-3/17-1.jpg",
+      "https://aviadejavu.ru/Images6/AV/AV08-3/9-3.jpg",
+      "https://aviadejavu.ru/Images6/AV/AV08-3/14-1.jpg",
+      "https://aviadejavu.ru/Images6/AV/AV08-3/9-4.jpg",
+      "https://aviadejavu.ru/Images6/AV/AV08-3/25-3.jpg",
+      "https://aviadejavu.ru/Images6/AV/AV08-3/o1-1.jpg",
+      "https://c-stud.ru/work_html/look_full.html?id=248408&razdel=170",
+      "https://poleznayamodel.ru/patent/220/2206474.html",
+      "https://procharter.com/aircraft/aircraft-guide/cargo-aircraft-guide/antonov-an-74/",
+      "https://djvu.online/file/rrdiPKsF9XXj6",
+      "https://aerospaceweb.org/aircraft/transport-m/an72/pics06.shtml",
+      "https://aerospaceweb.org/aircraft/transport-m/an72/pics07.shtml",
+      "https://progress.gov.ua/wp-content/uploads/2020/08/aviation-industry.pdf#page=25",
+      "https://aerotim.world/posts/braking-systems",
+      "https://en.wikipedia.org/wiki/Lotarev_D-36",
+      "https://dspace.kntu.kr.ua/bitstreams/39c029cf-b18c-4fbe-8313-97fab4827932/download#page=21",
+      "https://djvu.online/file/qCXEriwUphyEX",
+      "https://commons.wikimedia.org/wiki/File:Ivchenko_Progress_D-36MV.jpg"
+    ]
+  },
+  "an74": {
+    "name": "Antonov An-74",
+    "basis": "Antonov 歷史型錄、原廠線圖與照片。 原廠三視圖為翼下引擎 An-74TK-300，不可用來定位早期 D-36 翼上型。參照原廠早期紅腰線照片與 UR-74010 機腹照片。An-74-200 操作手冊 §1.2 為特定載重下的尺寸，與原始型分開記錄。 《Авиация и Время》2008-03 的起落架、外罩、滑門與坡道、引擎艙開啟及翼面照片，須分清早期雙門和量產單滑門。 早期極地型依 1987 年 2 月 Air Force Magazine 第 104 頁 Jane’s／Mike Keep 三視圖、Paul R. Duffy 左側圖與原廠右側圖，同期編號 CCCP-58642。左側兩處外凸觀察窗與右側應急艙口分開。機翼和尾翼參照 Ан-74 Практическая аэродинамика 第 5–14 頁。軸線間距由正面線圖和原廠機腹照片推估，未核實精確尺寸。",
+    "source": "https://www.antonov.com/en/history/an-74",
+    "references": [
+      "https://www.antonov.com/media/airplanes/airplane-schema-22-406.gif",
+      "https://www.antonov.com/media/airplanes/airplane-image-22-1100.jpg",
+      "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559655503249.jpg",
+      "https://janes.migavia.com/ukr/antonov/an-72.html",
+      "https://ru.scribd.com/document/923625540/%D0%A1%D0%B0%D0%BC%D0%BE%D0%BB%D0%B5%D1%82-%D0%90%D0%BD-74-200-%D0%A0%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE-%D0%9F%D0%BE-%D0%9B%D0%B5%D1%82%D0%BD%D0%BE%D0%B9-%D0%AD%D0%BA%D1%81%D0%BF%D0%BB%D1%83%D0%B0%D1%82%D0%B0%D1%86%D0%B8%D0%B8-%D0%A7%D0%B0%D1%81%D1%82%D1%8C-1-PDFDrive",
+      "https://commons.wikimedia.org/wiki/File:An-74-main-landing-gear-bay.jpg",
+      "https://aviadejavu.ru/Site/Arts/Art4945.htm",
+      "https://aviadejavu.ru/Images6/AV/AV08-3/8-2.jpg",
+      "https://aviadejavu.ru/Images6/AV/AV08-3/8-1.jpg",
+      "https://aviadejavu.ru/Images6/AV/AV08-3/9-1.jpg",
+      "https://aviadejavu.ru/Images6/AV/AV08-3/9-2.jpg",
+      "https://aviadejavu.ru/Images6/AV/AV08-3/7-1.jpg",
+      "https://aviadejavu.ru/Images6/AV/AV08-3/6-1.jpg",
+      "https://aviadejavu.ru/Images6/AV/AV08-3/7-2.jpg",
+      "https://aviadejavu.ru/Images6/AV/AV08-3/17-1.jpg",
+      "https://www.antonov.com/history/an-74",
+      "https://www.airandspaceforces.com/app/uploads/2024/09/AFmag_1987_02.pdf#page=106",
+      "https://www.universalinternetlibrary.ru/book/59379/chitat_knigu.shtml",
+      "https://aviadejavu.ru/Images6/AV/AV08-3/9-3.jpg",
+      "https://aviadejavu.ru/Images6/AV/AV08-3/14-1.jpg",
+      "https://aviadejavu.ru/Images6/AV/AV08-3/9-4.jpg",
+      "https://aviadejavu.ru/Images6/AV/AV08-3/25-3.jpg",
+      "https://aviadejavu.ru/Images6/AV/AV08-3/o1-1.jpg",
+      "https://c-stud.ru/work_html/look_full.html?id=248408&razdel=170",
+      "https://poleznayamodel.ru/patent/220/2206474.html",
+      "https://procharter.com/aircraft/aircraft-guide/cargo-aircraft-guide/antonov-an-74/",
+      "https://djvu.online/file/rrdiPKsF9XXj6",
+      "https://aerospaceweb.org/aircraft/transport-m/an72/pics06.shtml",
+      "https://aerospaceweb.org/aircraft/transport-m/an72/pics07.shtml",
+      "https://progress.gov.ua/wp-content/uploads/2020/08/aviation-industry.pdf#page=25",
+      "https://aerotim.world/posts/braking-systems",
+      "https://en.wikipedia.org/wiki/Lotarev_D-36",
+      "https://dspace.kntu.kr.ua/bitstreams/39c029cf-b18c-4fbe-8313-97fab4827932/download#page=21",
+      "https://djvu.online/file/qCXEriwUphyEX",
+      "https://commons.wikimedia.org/wiki/File:Ivchenko_Progress_D-36MV.jpg"
+    ]
+  },
+  "an124": {
+    "name": "Antonov An-124 Ruslan",
+    "basis": "Antonov 原廠線圖與實機照片。另以 An-124-100 試件核對前輪向前、主輪分排內折與裝載前傾。機身採 UR-82029 藍尾時期外形，機鼻與後門順序、前後坡道、登機梯及兩段式尾舵依飛行學校教材、裝載手冊及實拍重建。輪距、軸距用烏里揚諾夫斯克航校教材，主輪雙胎間距及列距參照加拿大道面輪載表。翼面分段、翼型厚度和偏角依航校教材，D-18T 參考原廠引擎說明及實機。鉸點、門板收放曲線、轉向角、支腳行程、滑軌和短艙內部為展示推估。",
+    "source": "https://www.antonov.com/en/history/an-124-ruslan",
+    "references": [
+      "https://www.antonov.com/media/airplanes/airplane-schema-23-406.png",
+      "https://www.antonov.com/media/airplanes/airplane-image-23-1100.jpg",
+      "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559655430247.jpg",
+      "https://www.antonov.com/en/file/V5hQc2hGrJGRs?inline=1#page=3",
+      "https://janes.migavia.com/ukr/antonov/an-124.html",
+      "https://lib.ulstu.ru/venec/disk/2014/Behtir_6.pdf#page=10",
+      "https://www.captg.ca/docs/pdf/AircraftLoadTables.pdf#page=41",
+      "https://www.austrianwings.info/2011/05/fotobericht-an-124-in-linz/",
+      "https://www.airplanes-online.com/images/contributors/edel/An-124-100%20UR-%2082029%20Antonov%20Design%20Bureau%20%20-%202016%20-%202.JPG",
+      "https://www.volga-dnepr.com/files/com-vda-edition-4-en.pdf#page=59",
+      "https://antonov-airlines.aero/methods/ramps",
+      "https://tech.wikireading.ru/19579",
+      "https://www.antonov.com/en/file/V5hQc2hGrJGRs?inline=1#page=13",
+      "https://lib.ulstu.ru/venec/disk/2014/Behtir_6.pdf#page=9",
+      "https://cdn.plnspttrs.net/40013/ur-82009-antonov-airlines-antonov-an-124-100m-150_PlanespottersNet_442125_4ac98b108b_o.jpg",
+      "https://lib.ulstu.ru/venec/disk/2014/Behtir_6.pdf#page=18",
+      "https://motorsich.com/files/92-D-18T.pdf",
+      "https://www.faqs.org/docs/air/v2003m09.html",
+      "https://en.wikipedia.org/wiki/Progress_D-18T",
+      "https://www.militaryaircraft.de/pictures/civilian/aircraft/An-124/index.html",
+      "https://www.militaryaircraft.de/pictures/civilian/aircraft/An-124/An-124_ILA2014_PG_1532_800.jpg"
+    ]
+  },
+  "an132": {
+    "name": "Antonov An-132D",
+    "basis": "以 Antonov An-132D 展示機出廠照為主，三視圖用側視定輪軸、正視定槳轂高度，俯視鼻端有裁切，由槳盤推算翼根。槳型與葉數依 Dowty，直徑以 R408 系列為參考。坡道、增升裝置與內部機構沿用 An-32 系構型推估。",
+    "source": "https://www.antonov.com/en/history/an-132d",
+    "references": [
+      "https://www.antonov.com/media/airplanes/airplane-schema-26-406.png",
+      "https://www.antonov.com/media/airplanes/airplane-image-26-1100.jpg",
+      "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559738695533.jpg",
+      "https://www.dowty.com/news/an-132d-debut-at-paris-air-show",
+      "https://www.caa.co.uk/Documents/Download/3940/77d2f18a-4292-443a-8980-607aade5d45a/3401#page=4"
+    ]
+  },
+  "an140": {
+    "name": "Antonov An-140",
+    "basis": "以 An-140-100 長翼客機為準。НАУ 圖 1.1 與表 1.1、章 2–5、8，Aviacor 製造廠技術資料，Antonov 及實機照片。原圖高 8.232 m，表中空機高 8.225 m。艙蓋轉角、管路、葉片剖面及示範時序為外觀推估。",
+    "source": "https://www.antonov.com/en/history/an-140",
+    "references": [
+      "https://www.aviacor.ru/services/samolety/an-140/",
+      "https://er.nau.edu.ua/bitstream/NAU/31759/1/An-140.pdf#page=8",
+      "https://yuzhmash.com/products/agregaty-shassi/komplekt-agregatov-shassi-an-140/",
+      "https://studfile.net/preview/10032429/",
+      "https://commons.wikimedia.org/wiki/File:Antonov_An-140-100._Propeller.jpg",
+      "https://commons.wikimedia.org/wiki/File:Antonov_An-140-100._Forward_chassis.jpg",
+      "https://commons.wikimedia.org/wiki/File:Feather-of-AV-140-propeller-on-Antonov-140-100-plane.jpg",
+      "https://commons.wikimedia.org/wiki/File:An-140_(3861847470).jpg",
+      "https://www.antonov.com/media/airplanes/airplane-image-25-1100.jpg",
+      "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559655375091.jpg",
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Antonov_An-140_3-view_line_drawing.webp/250px-Antonov_An-140_3-view_line_drawing.webp?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+    ]
+  },
+  "an148": {
+    "name": "Antonov An-148",
+    "basis": "An-148-100，Antonov 原廠線圖及 UR-NTA，標準規格書第 06、32、52、53、55–57、78 章，RLE 圖 1.1-1。兩側進氣口、發動機開罩與登機梯採多張實拍對照。內部作動、風扇葉數及座位配置為展示近似。",
+    "source": "https://www.antonov.com/en/history/an-148",
+    "references": [
+      "https://www.antonov.com/media/airplanes/airplane-schema-27-406.png",
+      "https://www.antonov.com/media/airplanes/airplane-image-27-1100.jpg",
+      "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559740227282.jpg",
+      "https://www.airwar.ru/other/bibl/an148.pdf",
+      "https://an148xp.ucoz.ru/RLE/R1.pdf",
+      "https://www.antonovjetsusa.com/powerplant.htm",
+      "https://www.antonovjetsusa.com/images/pic14.jpg",
+      "https://www.redstar.gr/images/Aero_Engines/D_436_148/DSC08174.jpg",
+      "https://www.wing.com.ua/images/stories/news/1021/an148_301021_03.jpg",
+      "https://tvd.im/uploads/posts/2020/04/antonov-an-148_6.jpg",
+      "https://topcor.ru/uploads/posts/2022-04/1650538203_an-148-100b_entrance.jpg"
+    ]
+  },
+  "an158": {
+    "name": "Antonov An-158",
+    "basis": "UR-NTN。原廠三視圖、型錄第 3、15 頁與實機照片。機身按 An-148-100 前段增加 1.15 m、後段增加 0.55 m，以 30.83 m 建模。歷史頁另列 31.63 m。起落架、動作角度及內裝以同系列資料估算。",
+    "source": "https://www.antonov.com/en/history/an-158",
+    "references": [
+      "https://www.antonov.com/media/airplanes/airplane-schema-28-406.png",
+      "https://www.antonov.com/media/airplanes/airplane-image-28-1100.jpg",
+      "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559742422306.jpg",
+      "https://www.antonov.com/en/file/G7YmHkcC8tbwk?inline=1",
+      "https://ruslet.webnode.cz/technika/ruska-technika/letecka-technika/o-k-antonov/an-158/",
+      "https://all-aero.com/2023/12/25/antonov-an-148-an-158/",
+      "https://www.airwar.ru/other/bibl/an148.pdf",
+      "https://upload.wikimedia.org/wikipedia/commons/6/6e/An-158_UR-NTN_%286086048444%29.jpg",
+      "https://cdn.plnspttrs.net/39221/ur-ntn-antonov-antonov-an-158-an-148-200_PlanespottersNet_423330_aaabea3f4c_o.jpg",
+      "https://kor.ill.in.ua/m/610x385/2692020.jpg"
+    ]
+  },
+  "an178": {
+    "name": "Antonov An-178",
+    "basis": "UR-EXP 灰色原型機。原廠型錄第 5、9 頁的坡道、三視圖及性能，另對照登機梯、機腹與裝卸實拍。",
+    "source": "https://www.antonov.com/en/history/an-178",
+    "references": [
+      "https://www.antonov.com/media/airplanes/airplane-schema-29-406.png",
+      "https://www.antonov.com/media/airplanes/airplane-image-29-1100.jpg",
+      "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559743336958.jpg",
+      "https://antonov.com/en/file/hADqQn7lEwEJs?inline=1",
+      "https://www.wing.com.ua/images/stories/news/0221/shassi_270221.jpg",
+      "https://www.wing.com.ua/images/stories/news/0921/an178_140921_01.jpg",
+      "https://www.antonov.com/media/aircraft/cargo-gallery-1100-1559735549804.jpeg",
+      "https://img-4.linternaute.com/sfWYE-H4XQA_k3ancA7PXtb3Gyo%3D/1240x/smart/aacf354ce7fa4f14a0a04949fdd278ff/ccmcms-linternaute/10106778-8.jpg",
+      "https://ruslet.webnode.cz/technika/ruska-technika/letecka-technika/o-k-antonov/an-178/"
+    ]
+  }
+}

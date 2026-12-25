@@ -6,7 +6,11 @@
     "ja": "A330-200Fを基礎とし、エアバスの大型部品輸送に使われる特殊貨物機です。"
   },
   "sources": [
-    "https://www.airbus.com/en/products-services/commercial-aircraft/beluga"
+    "https://www.airbus.com/en/products-services/commercial-aircraft/beluga",
+    "https://www.aircraft.airbus.com/sites/default/files/2025-12/AC_A330-700L_20251201.pdf",
+    "https://www.airbus.com/en/newsroom/news/2018-07-putting-a-smile-on-the-belugaxls-face",
+    "https://www.safran-group.com/products-services/airbus-a330ceo-thrust-reversers",
+    "https://www.rolls-royce.com/~/media/Files/R/Rolls-Royce/documents/civil-aerospace-downloads/High-Res-posters/High-Res-poster-Trent-700.pdf"
   ],
   "specifications": {
     "機組員與載客": [
@@ -23,6 +27,14 @@
       [
         "翼展",
         "60.3 m"
+      ],
+      [
+        "全長",
+        "63.1 m"
+      ],
+      [
+        "機高",
+        "18.9 m"
       ]
     ],
     "性能": [
@@ -93,9 +105,9 @@
       },
       "en": "COCKPIT",
       "summary": {
-        "zh": "駕駛艙位於巨大貨艙地板下方，使機組區不必隨前方貨門一起開啟。主要飛行控制與顯示承襲 A330 家族，有利於訓練與維修共通性。",
-        "en": "The flight deck sits below the oversized cargo floor, so the crew area does not move with the forward cargo door. Principal controls and displays retain A330-family commonality for training and maintenance.",
-        "ja": "操縦室は巨大貨物床の下にあり、前方貨物扉とともに動きません。主要な操縦・表示系はA330ファミリーとの共通性を保ち、訓練と整備を容易にします。"
+        "zh": "看白鯨的笑容，前端黑色帶狀區域裡才是駕駛艙風擋，兩側較高的眼睛是彩繪。主貨門向上掀開約 60° 時，駕駛艙和機鼻雷達罩留在貨艙地板下方。",
+        "en": "Look for the flight deck glazing in the black smile. The eyes higher on the fuselage are painted. When the main cargo door lifts through about 60°, the flight deck and radome remain in place below the cargo floor.",
+        "ja": "黒い笑顔の先端に操縦席の窓があります。その上にある目は塗装です。主貨物扉が上に約60度開いても、操縦室とレドームは貨物床の下に残ります。"
       },
       "specs": [],
       "fact": {
@@ -140,9 +152,9 @@
       },
       "en": "ENGINE",
       "summary": {
-        "zh": "BelugaXL 使用兩具 Rolls-Royce Trent 700 渦輪扇，安裝於 A330 型主翼下。它沒有採用 A330neo 的 Trent 7000，因此不能只因 BelugaXL 較新就視為 neo 動力。",
-        "en": "The BelugaXL uses two Rolls-Royce Trent 700 turbofans beneath its A330 wing. It does not use the A330neo's Trent 7000, so its newer service date must not be mistaken for neo propulsion.",
-        "ja": "BelugaXLはA330型主翼下に2基のRolls-Royce Trent 700を装備します。A330neoのTrent 7000ではなく、新しい就航時期だけでneo系動力と判断できません。"
+        "zh": "翼下各有一具 Rolls-Royce Trent 700。從前方可見 26 片寬弦風扇葉片，側面則有兩種可打開的外罩。維修時打開前段風扇整流罩，反推時由較後方的四扇反推門改變旁通氣流的方向。",
+        "en": "Each Rolls-Royce Trent 700 has a 26-blade wide-chord fan. The forward fan cowls open for servicing. Farther aft, four pivoting reverser doors redirect the bypass stream during reverse thrust.",
+        "ja": "左右の Rolls-Royce Trent 700 は各26枚の幅広いファンブレードを備えます。前方のファンカウルは整備のために開き、後方の4枚の逆噴射ドアはバイパス流の向きを変えます。"
       },
       "specs": [
         [
@@ -208,9 +220,9 @@
       },
       "en": "LANDING GEAR",
       "summary": {
-        "zh": "前三點式起落架沿用 A330 貨機基礎：雙輪前架與每側四輪主架。寬輪距支撐大型機體，外形不像 A350-1000 的六輪主架。",
-        "en": "The tricycle gear follows the A330 freighter basis: twin nose wheels and four-wheel main bogies on each side. Its wide track supports the large airframe and differs from the A350-1000's six-wheel bogies.",
-        "ja": "前輪式降着装置はA330貨物型を基礎とし、前脚2輪、左右各4輪の主脚台車です。広い輪距で大型機体を支え、A350-1000の6輪台車とは異なります。"
+        "zh": "雙輪前起落架向前收，左右主起落架各有兩根輪軸、四個輪胎，向內折進翼根。主輪距為 10.68 公尺，前後輪架相距 22.19 公尺。慢慢移動滑桿，可以看到艙門先讓出通道，輪架轉入後再關門。",
+        "en": "The twin-wheel nose leg swings forward. Each four-wheel main bogie folds inboard. The main gear track is 10.68 m and the wheelbase is 22.19 m. Move the slider slowly to watch the doors clear the wheels before closing over them.",
+        "ja": "前脚は複車輪で前方に、左右各4輪の主脚は内側に格納されます。主脚の間隔は10.68 m、前脚と主脚の間隔は22.19 mです。スライダーをゆっくり動かすと、脚扉が開き、車輪が格納された後に扉が閉まる様子が分かります。"
       },
       "specs": [
         [

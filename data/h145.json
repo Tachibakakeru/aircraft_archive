@@ -7,7 +7,10 @@
   },
   "sources": [
     "https://www.airbus.com/en/products-services/helicopters/civil-helicopters/h145",
-    "https://www.airbus.com/en/products-services/helicopters/civil-helicopters/h145/h145-technical-information"
+    "https://www.airbus.com/en/products-services/helicopters/civil-helicopters/h145/h145-technical-information",
+    "https://www.airbus.com/sites/default/files/2025-01/3061-s-00-rev1_2.pdf#page=6",
+    "https://mediaassets.airbus.com/pm_38_379_379528-yay86tech1.pdf?fileName=brochure-h145.pdf",
+    "https://global.kawasaki.com/en/corp/newsroom/news/detail/?f=20201008_2593"
   ],
   "specifications": {
     "機組員與載客": [
@@ -78,9 +81,9 @@
       },
       "en": "Fuselage",
       "summary": {
-        "zh": "Airbus H145 以尾樑銜接客艙與尾槳。從側面可觀察艙門和尾樑根部的高度差。",
-        "en": "The tail boom of the Airbus H145 connects the cabin to the tail rotor. Compare its height with the door sill.",
-        "ja": "Airbus H145 のテールブームは客室とテールローターを結びます。乗降口との高さの差に注目してください。"
+        "zh": "這是 BK117 D-3 八乘客配置。兩座駕駛艙後有三排客座，前排向後，中排兩座錯向排列。兩扇後艙門各有獨立窗戶。",
+        "en": "The BK117 D-3 shown here has eight passenger seats behind the two crew seats. The front row faces aft and the two centre seats face opposite ways. Each rear loading door has a window.",
+        "ja": "BK117 D-3の旅客8席仕様。操縦席の後ろには後ろ向きの前列、向きの違う中列2席、前向きの後列があります。左右の後部扉にも窓があります。"
       },
       "specs": [],
       "fact": {},
@@ -172,9 +175,9 @@
       },
       "en": "Main rotor",
       "summary": {
-        "zh": "5 片主旋翼槳葉，直徑 10.8 m。調整總距時，各槳葉繞自身長軸同步變距。",
-        "en": "The 5-blade rotor spans 10.8 m. Changing collective rotates all blades about their spanwise axes together.",
-        "ja": "直径 10.8 m、5 枚ブレード。コレクティブを動かすと全ブレードの取付角が同時に変わります。"
+        "zh": "D-3 採五葉無軸承主旋翼，直徑 10.80 公尺，可用來和前代四葉的 D-2 區分。",
+        "en": "The 10.80 m five-blade bearingless rotor distinguishes the D-3 from the four-blade D-2.",
+        "ja": "直径10.80 mの5枚ブレードのベアリングレス主回転翼が、4枚のD-2との識別点です。"
       },
       "specs": [],
       "fact": {},
@@ -232,9 +235,9 @@
       },
       "en": "Horizontal tail",
       "summary": {
-        "zh": "尾樑上的水平安定面可在前飛時提供俯仰穩定性。",
-        "en": "The horizontal stabilizer contributes to pitch stability in forward flight.",
-        "ja": "水平安定板は前進飛行中のピッチ安定性に寄与します。"
+        "zh": "水平尾翼位於尾樑末段、涵道尾槳之前。從後面看，翼端燈之間的寬度約為 2.71 公尺。",
+        "en": "The low stabilizer is mounted ahead of the Fenestron. Its span including tip lights is about 2.71 m.",
+        "ja": "水平安定板はフェネストロンの前の低い位置にあり、両端の灯火を含む幅は約2.71 mです。"
       },
       "specs": [],
       "fact": {},
@@ -249,9 +252,9 @@
       },
       "en": "Landing gear",
       "summary": {
-        "zh": "兩側固定滑橇由橫管連接，落地時以滑橇支撐機體。",
-        "en": "Fixed skids joined by cross tubes carry the aircraft on the ground.",
-        "ja": "横パイプで結ばれた固定スキッドで機体を支えます。"
+        "zh": "此處採標準低滑橇，兩側滑橇外緣相距 2.40 公尺。側門的踏板與承重的滑橇分開。",
+        "en": "The standard low skids measure 2.40 m across. The boarding steps are separate from the load-bearing runners.",
+        "ja": "標準のロースキッドの外幅は2.40 m。乗降用ステップと接地するスキッドは別部品です。"
       },
       "specs": [],
       "fact": {},

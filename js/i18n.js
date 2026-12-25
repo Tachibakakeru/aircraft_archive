@@ -2372,6 +2372,9 @@ const SPEC_LABELS = {
   "巡航速度": { en:"Cruise speed", ja:"巡航速度" },
   "最大操作速度（MMO）": { en:"Max operating (MMO)", ja:"最大運用速度 (MMO)" },
   "最大操作速度（VMO）": { en:"Max operating (VMO)", ja:"最大運用速度 (VMO)" },
+  "最大航程（貨機）": { en:"Maximum range (freighter)", ja:"最大航続距離（貨物型）" },
+  "最大航程（客機）": { en:"Maximum range (passenger)", ja:"最大航続距離（旅客型）" },
+  "最大航程（標準油箱、零酬載）": { en:"Maximum range (standard tanks, zero payload)", ja:"最大航続距離（標準タンク・ペイロードなし）" },
   "飛行距離（滿載）": { en:"Range (full load)", ja:"航続距離 (満載)" },
   "飛行高度上限": { en:"Service ceiling", ja:"実用上昇限度" },
   "起飛所需跑道長度": { en:"Takeoff distance", ja:"離陸滑走路長" },
@@ -2436,6 +2439,7 @@ const SPEC_LABELS = {
 
 /* ── 詳細規格「數值」中的中文註記翻譯（依長度由長至短替換） ── */
 const VALUE_PHRASES = [
+  ["固定輪式／浮筒／雪橇", "Fixed wheels / floats / skis", "固定車輪／フロート／スキー"],
   // 航程分類
   ["短／中程", "Short/medium-haul", "短・中距離"],
   ["中／長程", "Medium/long-haul", "中・長距離"],

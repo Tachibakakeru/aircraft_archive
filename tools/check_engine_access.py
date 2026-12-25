@@ -75,7 +75,8 @@ def inspect(path, model=None):
             axis = Vector(lid["ax"])
             for n in range(101):
                 rot = np.array(Matrix.Rotation(lid["angle"] * n / 100, 3, axis))
-                opened = tree((v - p) @ rot.T + p, f)
+                delta = np.array(lid.get('travel',(0,0,0))) * (n/100)
+                opened = tree((v - p) @ rot.T + p + delta, f)
                 if opened.overlap(equipment):
                     print("CONTACT", path.stem, lid["id"], n, flush=True)
                     errors.add(path.stem)

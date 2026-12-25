@@ -7,29 +7,41 @@
   },
   "sources": [
     "https://helicopters.leonardo.com/en/products/aw09",
-    "https://helicopters.leonardo.com/documents/16114711/0/BROCHURE%2BAW09.pdf/92a4e520-7cd7-fc11-9528-4fc4d3702265?t=1694165614584#page=4"
+    "https://helicopters.leonardo.com/documents/16114711/0/BROCHURE%2BAW09.pdf/92a4e520-7cd7-fc11-9528-4fc4d3702265?t=1694165614584#page=4",
+    "https://heliflite.com.au/wp-content/uploads/2025/07/BROCHURE.pdf#page=29",
+    "https://heliflite.com.au/wp-content/uploads/2025/07/BROCHURE.pdf#page=31",
+    "https://koptergroup.com/sh09/",
+    "https://www.airframer.com/news/release/marenco-s-skye-sh09-helicopter-has-first-flight"
   ],
   "specifications": {
     "機組員與載客": [
       [
         "典型載客量",
-        "1 + 最多 7"
+        "1 + 5–8"
       ],
       [
         "首飛年份",
-        "2020"
+        "2014 (SH09)"
       ]
     ],
     "尺寸": [
       [
         "主旋翼直徑",
         "10.96 m"
+      ],
+      [
+        "全長",
+        "13.10 m"
+      ],
+      [
+        "機高",
+        "3.74 m"
       ]
     ],
     "性能": [
       [
-        "飛行距離（滿載）",
-        "約 800 km"
+        "條件航程",
+        "877 km · 2,600 kg, 5,000 ft, ISA, 0 reserve"
       ]
     ],
     "發動機": [
@@ -48,9 +60,9 @@
       },
       "en": "Exterior",
       "summary": {
-        "zh": "已完成實體試飛、具複合材料機身與寬客艙的新世代輕型單發機。",
-        "en": "A flight-tested new-generation light single with a composite airframe and wide cabin.",
-        "ja": "実機飛行試験済みで、複合材機体と広い客室を備える新世代軽単発機です。"
+        "zh": "AW09 源自 2014 年首飛的 SKYe SH09。此處展示開發構型，採一名駕駛加五名乘客的配置。",
+        "en": "The AW09 grew out of the SKYe SH09, first flown in 2014. This development configuration carries a pilot and five passengers.",
+        "ja": "AW09 の原型は 2014 年初飛行の SKYe SH09 です。ここでは操縦士1名、乗客5名の開発仕様を展示しています。"
       },
       "specs": [],
       "fact": {},
@@ -78,9 +90,9 @@
       },
       "en": "Fuselage",
       "summary": {
-        "zh": "Leonardo AW09 以尾樑銜接客艙與尾槳。從側面可觀察艙門和尾樑根部的高度差。",
-        "en": "The tail boom of the Leonardo AW09 connects the cabin to the tail rotor. Compare its height with the door sill.",
-        "ja": "Leonardo AW09 のテールブームは客室とテールローターを結びます。乗降口との高さの差に注目してください。"
+        "zh": "兩側滑門與斜向後門共用平坦的客艙地板。後方對開門的開口寬 1.27 m、高 0.98 m，兩扇門沿斜邊向外翻開 140°。",
+        "en": "The side sliders and inclined rear doors lead to the same flat floor. Each rear leaf swings out 140° around a 1.27 m wide, 0.98 m high opening.",
+        "ja": "左右のスライドドアと後部の扉は平らな床面につながります。後部開口は幅 1.27 m、高さ 0.98 m で、左右の扉が斜めの軸に沿って 140° 開きます。"
       },
       "specs": [],
       "fact": {},
@@ -125,9 +137,9 @@
       },
       "en": "Windshield",
       "summary": {
-        "zh": "前風擋包覆機鼻，側窗隨前艙門開啟，方便觀察駕駛席的側向視野。",
-        "en": "The windshield curves around the nose. Open the cockpit doors to see how the side glazing moves with them.",
-        "ja": "風防は機首に沿って回り込みます。操縦席のドアを開けると側窓も一緒に動きます。"
+        "zh": "大面積前風擋延伸至機鼻，搭配下視窗與可選的透明側門下窗。前門向外打開 70°。",
+        "en": "The bubble windscreen wraps down to the nose. Chin glazing and optional lower door windows extend the view below. The cockpit doors open 70°.",
+        "ja": "大型の風防が機首を覆い、足元の窓とオプションのドア下部の窓で下方視界を確保します。操縦席の扉は 70° 開きます。"
       },
       "specs": [],
       "fact": {},
@@ -142,9 +154,9 @@
       },
       "en": "Powerplant",
       "summary": {
-        "zh": "1 × Safran Arriel 2K · 發動機經傳動系統驅動主旋翼與尾槳。",
-        "en": "1 × Safran Arriel 2K · The transmission drives both main and tail rotors.",
-        "ja": "1 × Safran Arriel 2K · トランスミッションを介して主・尾部ローターを駆動します。"
+        "zh": "一具 Safran Arriel 2K 渦軸引擎位於主減速箱後方。前後兩組檢修口分別對應傳動及動力系統。",
+        "en": "A single Safran Arriel 2K sits aft of the main gearbox. The forward inspection panels give access to the transmission and the rear panels to the engine.",
+        "ja": "主減速機の後ろに Safran Arriel 2K を1基搭載。前側の点検口から動力伝達系統、後側からエンジンにアクセスします。"
       },
       "specs": [],
       "fact": {},
@@ -189,9 +201,9 @@
       },
       "en": "Tail rotor and fin",
       "summary": {
-        "zh": "涵道包圍尾槳，開口內可看見旋轉的槳葉和固定的支撐結構。",
-        "en": "The shroud surrounds the tail rotor. Look through the duct for the rotating blades and fixed supports.",
-        "ja": "ダクトの中に回転するブレードと固定された支柱が見えます。"
+        "zh": "涵道內有十片不等間距的尾槳，直徑 1.21 m。轉動時可以分辨固定導流葉片和變距槳葉。",
+        "en": "Ten unevenly spaced blades turn inside the 1.21 m tail rotor duct. The guide vanes stay fixed as the blades turn and change pitch.",
+        "ja": "直径 1.21 m のテールローターは不等間隔の10枚の羽根を備えます。ダクト内で羽根が回転、変節しても案内羽根は固定されています。"
       },
       "specs": [],
       "fact": {},
@@ -236,9 +248,9 @@
       },
       "en": "Landing gear",
       "summary": {
-        "zh": "兩側固定滑橇由橫管連接，落地時以滑橇支撐機體。",
-        "en": "Fixed skids joined by cross tubes carry the aircraft on the ground.",
-        "ja": "横パイプで結ばれた固定スキッドで機体を支えます。"
+        "zh": "滑橇外寬 2.33 m。後支架有流線形罩，兩側登機踏板離地 0.46 m。",
+        "en": "The skids span 2.33 m. Fairings enclose the rear supports and the boarding steps sit 0.46 m above ground.",
+        "ja": "スキッド幅は 2.33 m。後部支柱には整流カバーが付き、搭乗ステップの地上高は 0.46 m です。"
       },
       "specs": [],
       "fact": {},

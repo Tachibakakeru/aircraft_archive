@@ -1,12 +1,16 @@
 {
   "title": "Antonov An-72",
   "sub": {
-    "zh": "翼上雙渦扇與後貨艙坡道組成短場噴射運輸機，亦是 An-74 與 An-71 的設計來源。",
-    "en": "A short-field jet transport with overwing turbofans and a rear ramp, forming the basis of the An-74 and An-71.",
-    "ja": "翼上の双発ターボファンと後部ランプを持つ短距離離着陸輸送機。An-74、An-71の基礎となった。"
+    "zh": "量產型 An-72 的兩具引擎架在高翼前方，噴流貼著翼面向後流。短而上翹的機尾下方留給裝卸坡道，上方則是後掠的 T 形尾翼。",
+    "en": "The production An-72 carries two engines ahead of its high wing. Their exhaust sweeps over the upper surface. The upswept rear fuselage makes room for a ramp below the swept T-tail.",
+    "ja": "量産型 An-72 は高翼の前方にエンジンを載せ、排気を主翼上面に沿わせる。切り上げた後部胴体の下にはランプ、上には後退した T 字尾翼がある。"
   },
   "sources": [
-    "https://www.antonov.com/en/history/an-72"
+    "https://www.antonov.com/en/history/an-72",
+    "https://janes.migavia.com/ukr/antonov/an-72.html",
+    "https://aviadejavu.ru/Site/Arts/Art4945.htm",
+    "https://aerospaceweb.org/aircraft/transport-m/an72/pics07.shtml",
+    "https://progress.gov.ua/wp-content/uploads/2020/08/aviation-industry.pdf#page=25"
   ],
   "specifications": {
     "機組員與載客": [
@@ -66,7 +70,13 @@
     "overview",
     "engine",
     "fuselage",
-    "wing"
+    "wing",
+    "cockpit",
+    "windshield",
+    "wingtip",
+    "vstab",
+    "hstab",
+    "gear"
   ],
   "parts": {
     "overview": {
@@ -77,9 +87,9 @@
       },
       "en": "OVERALL AIRFRAME",
       "summary": {
-        "zh": "翼上雙渦扇與後貨艙坡道組成短場噴射運輸機，亦是 An-74 與 An-71 的設計來源。",
-        "en": "A short-field jet transport with overwing turbofans and a rear ramp, forming the basis of the An-74 and An-71.",
-        "ja": "翼上の双発ターボファンと後部ランプを持つ短距離離着陸輸送機。An-74、An-71の基礎となった。"
+        "zh": "量產型 An-72 的兩具引擎架在高翼前方，噴流貼著翼面向後流。短而上翹的機尾下方留給裝卸坡道，上方則是後掠的 T 形尾翼。",
+        "en": "The production An-72 carries two engines ahead of its high wing. Their exhaust sweeps over the upper surface. The upswept rear fuselage makes room for a ramp below the swept T-tail.",
+        "ja": "量産型 An-72 は高翼の前方にエンジンを載せ、排気を主翼上面に沿わせる。切り上げた後部胴体の下にはランプ、上には後退した T 字尾翼がある。"
       },
       "specs": [
         [
@@ -99,7 +109,11 @@
           "31.89 m"
         ]
       ],
-      "fact": {},
+      "fact": {
+        "zh": "模型採翼展 31.89 公尺的量產構型。原型機照片的翼尖和後貨艙開口與量產機有別。",
+        "en": "This model uses the 31.89 m production wing. Prototype photos show different tips and a different rear opening.",
+        "ja": "模型は翼幅 31.89 m の量産型。試作機の写真とは翼端や後部貨物口の形状が異なる。"
+      },
       "bullets": [],
       "images": []
     },
@@ -111,9 +125,9 @@
       },
       "en": "ENGINE",
       "summary": {
-        "zh": "兩具 D-36 出流沿翼上表面與增升裝置流動，輔助低速時的升力。",
-        "en": "Exhaust from the two D-36s flows over the upper wing and high-lift surfaces to assist lift at low speed.",
-        "ja": "2基のD-36の排気を翼上面と高揚力装置に沿わせ、低速時の揚力を補う。"
+        "zh": "D-36 的圓形進氣口通往風扇，短艙後段漸變為扁平出口。襟翼下偏時，沿著上翼面的噴流也跟著轉向下方，增加低速升力。",
+        "en": "The D-36 has a round inlet and a flattened outlet. With the flaps down, the exhaust follows the upper wing surface and turns downward, augmenting lift at low speed.",
+        "ja": "D-36 は丸い吸気口から扁平な排気口へと形が変わる。フラップを下げると主翼上面に沿った排気が下向きに曲がり、低速時の揚力が増す。"
       },
       "specs": [
         [
@@ -121,7 +135,11 @@
           "2 × Progress D-36"
         ]
       ],
-      "fact": {},
+      "fact": {
+        "zh": "從後上方看反推斗向上翻起。關閉反推、停轉後再打開維修罩，可分辨風扇機匣和周圍管路。",
+        "en": "Watch the bucket rise from above and behind. Stow it and stop the fan, then open the service cowls to see the fan case and piping.",
+        "ja": "後方上空から逆噴射バケットが上がる様子を確認できる。収納してファンを止め、カウルを開くとファンケースと配管が見える。"
+      },
       "bullets": [],
       "images": []
     },
@@ -133,9 +151,9 @@
       },
       "en": "FUSELAGE / DOORS",
       "summary": {
-        "zh": "機尾設貨物坡道，前部駕駛艙與後部裝卸區分開。",
-        "en": "An aft cargo ramp separates loading operations from the forward flight deck.",
-        "ja": "後部貨物ランプから荷役し、前方の操縦室と分けている。"
+        "zh": "從尾端看，上方的門板沿導軌移開，下方的坡道則有兩種收放路徑。兩側支腳在地面裝卸時支撐後機身。",
+        "en": "Viewed from aft, the upper panel slides away on rails. The ramp below follows two different paths. Two props support the rear fuselage during ground loading.",
+        "ja": "後方から見ると、上扉がレールに沿って移動し、下のランプには二通りの動きがある。地上での積み降ろし時には左右の支柱が胴体後部を支える。"
       },
       "specs": [
         [
@@ -143,7 +161,11 @@
           "28.07 m"
         ]
       ],
-      "fact": {},
+      "fact": {
+        "zh": "尾門滑桿往右可放下坡道，往左可看坡道向前滑入腹下，讓出空投通道。",
+        "en": "Move the ramp slider right for ground loading or left to slide the ramp forward under the belly and clear the airdrop path.",
+        "ja": "ランプのスライダーを右へ動かすと地上用に下がる。左へ動かすと胴体下へ前進し、空中投下用の開口ができる。"
+      },
       "bullets": [],
       "images": []
     },
@@ -155,12 +177,151 @@
       },
       "en": "WING",
       "summary": {
-        "zh": "高置引擎、粗壯高翼和 T 尾是最鮮明的外型特徵。",
-        "en": "The high nacelles, substantial high wing and T-tail are the main silhouette cues.",
-        "ja": "高いナセル、厚みのある高翼、T尾翼が主な識別点。"
+        "zh": "靠近機身的兩段襟翼承接引擎噴流，外側的三段襟翼向後伸展並逐段下偏。每側前緣還有三段縫翼。",
+        "en": "Two inboard flap elements lie in the exhaust stream. Three outboard elements extend aft and deflect in stages. Each leading edge has three slat sections.",
+        "ja": "内側の二段フラップには排気が当たる。外側の三段フラップは後方に伸びながら段階的に下がる。前縁には片翼に三分割のスラットがある。"
+      },
+      "specs": [
+        [
+          "翼展",
+          "31.89 m"
+        ],
+        [
+          "翼面積",
+          "98.78 m²"
+        ]
+      ],
+      "fact": {
+        "zh": "試著同時放襟翼與擾流板，從斜後方看四片板下的作動筒，以及翼下滑軌整流罩如何讓開襟翼。",
+        "en": "Deploy flaps and spoilers together. From aft, look beneath the four spoiler panels on each wing for the actuators, then follow the moving track fairings underneath.",
+        "ja": "フラップとスポイラーを同時に展開し、斜め後方から片翼四枚のパネル下の作動筒と、フラップに合わせて動くフェアリングを確認できる。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Flight deck",
+        "ja": "操縦室"
+      },
+      "en": "Flight deck",
+      "summary": {
+        "zh": "低垂的機鼻後方設有並排的兩個駕駛席。透過前窗能辨認左右操縱盤、儀表台與兩席間的中央操縱台。",
+        "en": "Two pilots sit side by side behind the sloping nose. Through the forward glazing, look for both control wheels, the instrument panel and the centre console.",
+        "ja": "傾斜した機首の後ろに左右の操縦席が並ぶ。前面窓越しに左右の操縦輪、計器盤、中央コンソールを確認できる。"
       },
       "specs": [],
-      "fact": {},
+      "fact": {
+        "zh": "試著從側窗望向上方，可以看到兩名駕駛共用的頂板。模型的儀表配置供辨識位置，無法操作。",
+        "en": "Look up through a side pane for the shared overhead panel. Instruments illustrate the layout and are not operational.",
+        "ja": "側窓から上を見ると、左右の席で共用する天井パネルが見える。計器は配置を示す模型で、操作はできない。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windscreen",
+        "ja": "風防"
+      },
+      "en": "Windscreen",
+      "summary": {
+        "zh": "正面兩片風擋隔著窄窗柱，兩側斜窗再轉向機身側面。從機鼻略上方看，可以沿窗框看出每片玻璃的轉折。",
+        "en": "A narrow post separates the two front panes. Angled corner panes wrap into the side glazing. Look slightly down over the nose to follow each change in angle.",
+        "ja": "左右の前面窓を細い支柱で分け、斜めの隅窓から側窓へと続く。機首の斜め上から見ると、窓枠ごとの角度の違いが分かる。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "前窗外側各有一支雨刷，支點在窗框下方。",
+        "en": "Each front pane has its own exterior wiper, with a pivot below the frame.",
+        "ja": "左右の前面窓にはそれぞれワイパーがあり、支点は窓枠の下にある。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "從正面沿外翼向外看，左右翼尖均低於翼根。圓滑的翼端收在外側副翼之外。",
+        "en": "Viewed head-on, the outer panels slope down towards the tips. Each rounded tip extends beyond the outer aileron.",
+        "ja": "正面から見ると外翼は翼端へ向かって下がる。外側の補助翼よりさらに先で翼端が丸く閉じる。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "調整副翼時，從翼尖往內看，可分辨固定翼端、分段副翼和較小的後緣補償片。",
+        "en": "Move the ailerons and look inboard from the tip to distinguish the fixed tip, segmented ailerons and smaller tabs.",
+        "ja": "補助翼を動かして翼端から内側を見ると、固定翼端、分割された補助翼、小さなタブを見分けられる。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "前起落架有兩個輪胎，向後收入機鼻。每側兩具單輪主架前後排列，各自轉入機身兩側的整流罩。",
+        "en": "The twin nose wheels retract aft. Two independent single-wheel main legs on each side sit in tandem and swing into fuselage-side pods.",
+        "ja": "前脚は複輪で後方に格納される。左右の主脚は各二本の単輪式で前後に並び、それぞれ胴体側面のポッドに収まる。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "從下方慢慢收輪，可看到主架連桿折起，外側弧形蓋沿輪艙滑動，底門最後合攏。",
+        "en": "Retract the gear slowly from below. The main links fold, curved covers slide around the pods and the lower doors close last.",
+        "ja": "下面からゆっくり格納すると、主脚リンクが折れ、曲面カバーがポッドに沿って移動し、最後に下扉が閉じる。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Fin",
+        "ja": "垂直尾翼"
+      },
+      "en": "Fin",
+      "summary": {
+        "zh": "後掠垂尾托住高置平尾。方向舵沿前後兩條鉸鏈線偏轉，後段再分上、下兩片，下片帶有配平片。",
+        "en": "The swept fin carries the high tailplane. The rudder bends about two hinge lines. Its aft portion splits into upper and lower panels, with a trim tab on the lower panel.",
+        "ja": "後退した垂直尾翼が高い水平尾翼を支える。方向舵は二列のヒンジで曲がり、後段は上下に分かれ、下側にトリムタブが付く。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "同系列的 An-71 把平尾移到後機身，將垂尾頂端留給雷達盤罩。",
+        "en": "On the related An-71, the horizontal tail sits on the aft fuselage, leaving room for a rotodome on the fin.",
+        "ja": "同系列の An-71 は水平尾翼を後部胴体に移し、垂直尾翼の上にレドームを載せた。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Tailplane",
+        "ja": "水平尾翼"
+      },
+      "en": "Tailplane",
+      "summary": {
+        "zh": "調整襟翼時，也請留意 T 形尾翼頂部。平尾前緣的倒置縫翼會連動展開，與後緣升降舵各有不同的動作。",
+        "en": "Watch the top of the T-tail when deploying the wing flaps. The inverted leading-edge devices on the tailplane extend separately from the elevators on its trailing edge.",
+        "ja": "主翼フラップを下げると、T 字尾翼上部にある水平尾翼の逆向きスラットも展開する。後縁の昇降舵とは別の動きが見られる。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "把襟翼維持在放下的位置，再單獨調整升降舵。從機尾斜上方可以看見補償片和升降舵的相對運動。",
+        "en": "Leave the flaps deployed and move the elevators separately. Look down from behind to see how the tabs move relative to the elevators.",
+        "ja": "フラップを下げたまま昇降舵を動かし、斜め後ろの上方からタブと昇降舵の相対的な動きを観察できる。"
+      },
       "bullets": [],
       "images": []
     }

@@ -1,12 +1,19 @@
 {
   "title": "Antonov An-74",
   "sub": {
-    "zh": "由 An-72 發展而來，早期針對極地支援；後來發展出貨運與客貨混合等多種配置。",
-    "en": "An An-72 derivative developed for polar support and later offered in cargo and mixed layouts.",
-    "ja": "極地支援向けにAn-72から発展し、後に貨物・客貨混載などの型が生まれた。"
+    "zh": "An-74 從 An-72 發展而來，早期任務包括運送極地考察隊物資和觀測海冰。這架模型以 1986 年的 CCCP-58642 為外觀參考，兩具引擎高架在主翼前方。",
+    "en": "Developed from the An-72, the An-74 supported polar expeditions and sea ice surveys. This model follows the appearance of CCCP-58642 in 1986, with both engines ahead of and above the wing.",
+    "ja": "An-72 から発展した An-74 は、極地観測隊への補給や海氷観測に使われた。模型は 1986 年の CCCP-58642 を参考にした翼上エンジン型。"
   },
   "sources": [
-    "https://www.antonov.com/en/history/an-74"
+    "https://www.antonov.com/en/history/an-74",
+    "https://www.antonov.com/history/an-74",
+    "https://www.airandspaceforces.com/app/uploads/2024/09/AFmag_1987_02.pdf#page=106",
+    "https://www.universalinternetlibrary.ru/book/59379/chitat_knigu.shtml",
+    "https://www.antonov.com/media/airplanes/airplane-image-22-1100.jpg",
+    "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559655503249.jpg",
+    "https://ru.scribd.com/document/923625540/%D0%A1%D0%B0%D0%BC%D0%BE%D0%BB%D0%B5%D1%82-%D0%90%D0%BD-74-200-%D0%A0%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE-%D0%9F%D0%BE-%D0%9B%D0%B5%D1%82%D0%BD%D0%BE%D0%B9-%D0%AD%D0%BA%D1%81%D0%BF%D0%BB%D1%83%D0%B0%D1%82%D0%B0%D1%86%D0%B8%D0%B8-%D0%A7%D0%B0%D1%81%D1%82%D1%8C-1-PDFDrive",
+    "https://djvu.online/file/rrdiPKsF9XXj6"
   ],
   "specifications": {
     "機組員與載客": [
@@ -17,9 +24,9 @@
       [
         "用途",
         {
-          "zh": "軍用運輸機",
-          "en": "Military transport",
-          "ja": "軍用輸送機"
+          "zh": "極地支援、海冰觀測與運輸",
+          "en": "Polar support, sea ice surveys and transport",
+          "ja": "極地支援・海氷観測・輸送"
         }
       ]
     ],
@@ -65,7 +72,14 @@
   "partOrder": [
     "overview",
     "engine",
-    "fuselage"
+    "fuselage",
+    "cockpit",
+    "windshield",
+    "wing",
+    "wingtip",
+    "vstab",
+    "hstab",
+    "gear"
   ],
   "parts": {
     "overview": {
@@ -76,9 +90,9 @@
       },
       "en": "OVERALL AIRFRAME",
       "summary": {
-        "zh": "由 An-72 發展而來，早期針對極地支援；後來發展出貨運與客貨混合等多種配置。",
-        "en": "An An-72 derivative developed for polar support and later offered in cargo and mixed layouts.",
-        "ja": "極地支援向けにAn-72から発展し、後に貨物・客貨混載などの型が生まれた。"
+        "zh": "An-74 從 An-72 發展而來，早期任務包括運送極地考察隊物資和觀測海冰。這架模型以 1986 年的 CCCP-58642 為外觀參考，兩具引擎高架在主翼前方。",
+        "en": "Developed from the An-72, the An-74 supported polar expeditions and sea ice surveys. This model follows the appearance of CCCP-58642 in 1986, with both engines ahead of and above the wing.",
+        "ja": "An-72 から発展した An-74 は、極地観測隊への補給や海氷観測に使われた。模型は 1986 年の CCCP-58642 を参考にした翼上エンジン型。"
       },
       "specs": [
         [
@@ -88,9 +102,9 @@
         [
           "用途",
           {
-            "zh": "軍用運輸機",
-            "en": "Military transport",
-            "ja": "軍用輸送機"
+            "zh": "極地支援、海冰觀測與運輸",
+            "en": "Polar support, sea ice surveys and transport",
+            "ja": "極地支援・海氷観測・輸送"
           }
         ],
         [
@@ -99,9 +113,9 @@
         ]
       ],
       "fact": {
-        "zh": "標準型和 An-72 的外型非常接近，正面照片不宜憑引擎配置就判斷是哪一型。",
-        "en": "Standard An-74s closely resemble the An-72; the nacelles alone do not distinguish them in a head-on photograph.",
-        "ja": "標準型はAn-72に非常に似ており、正面写真でナセル配置だけを見ても区別できない。"
+        "zh": "沿左側紅帶找兩扇凸窗。第一扇在駕駛艙後方，第二扇在入口後的貨艙側壁。後期型不一定保留這對凸窗。",
+        "en": "Follow the red stripe on the left. One blister sits behind the pilots and another on the cargo wall aft of the entry. Later aircraft may lack this pair.",
+        "ja": "左側の赤い帯に沿って、操縦席の後ろと乗降口より後方の貨物室側壁にある二つの張り出し窓を探してみよう。後期の機体には両方とも残っているとは限らない。"
       },
       "bullets": [],
       "images": []
@@ -114,9 +128,9 @@
       },
       "en": "ENGINE",
       "summary": {
-        "zh": "標準系列保留翼上 D-36；An-74TK-300 改採翼下吊掛，辨識時應先確認次型。",
-        "en": "The standard series retains its overwing D-36s. The An-74TK-300 moves them under the wing.",
-        "ja": "標準系列は翼上のD-36を維持するが、An-74TK-300では翼下配置に変更された。"
+        "zh": "早期 An-74 的兩具 D-36 從圓形進氣口吸氣，排氣沿著扁平噴口和上翼面流向內側襟翼。An-74TK-300 把引擎移到翼下，從正面就能分辨。",
+        "en": "On early An-74s, the two D-36s draw air through round inlets and direct exhaust through flattened outlets over the inner flaps. The An-74TK-300 is easy to distinguish head-on by its underwing engines.",
+        "ja": "初期の An-74 は左右の D-36 の丸い吸気口と、内側フラップに排気を導く扁平な排気口が特徴。An-74TK-300 ではエンジンが主翼下に移った。"
       },
       "specs": [
         [
@@ -124,7 +138,11 @@
           "2 × Progress D-36"
         ]
       ],
-      "fact": {},
+      "fact": {
+        "zh": "從上方看反推斗抬起的方向。停轉後開啟左右兩片維修罩，紅線會隨罩殼分開，露出機匣與管線。",
+        "en": "Look down on the raised thrust reverser. With the fan stopped, open the two cowl halves and watch the red stripe split to reveal the casing and lines.",
+        "ja": "上から逆噴射バケットの動きを観察できる。ファンを止めてカウルを開くと赤い帯が上下の継ぎ目で分かれ、ケースや配管が見える。"
+      },
       "bullets": [],
       "images": []
     },
@@ -136,9 +154,9 @@
       },
       "en": "FUSELAGE / DOORS",
       "summary": {
-        "zh": "尾坡道可供貨物裝卸；不同 T／TK 次型的舷窗與艙內配置不盡相同。",
-        "en": "Cargo loads through a rear ramp; glazing and cabin arrangements vary across T and TK variants.",
-        "ja": "後部ランプで荷役を行う。T／TK各型では窓や機内配置が異なる。"
+        "zh": "前門向外打開後貼向前方機身。尾部上門斜向後上方滑動，下方坡道可放到地面，或向前收在機腹下方。",
+        "en": "The entry swings out and moves forward alongside the fuselage. At the tail, the upper door slides up and aft. The lower ramp can reach the ground or slide forward under the belly.",
+        "ja": "前方乗降扉は外へ開き、機体に沿って前へ移動する。尾部の上扉は後上方へスライドし、下のランプは地上に降ろすか胴体下へ引き込める。"
       },
       "specs": [
         [
@@ -146,7 +164,158 @@
           "28.01 m"
         ]
       ],
-      "fact": {},
+      "fact": {
+        "zh": "後艙滑桿向右放下坡道，向左把坡道收至機腹。地面展示時，兩側輪艙罩後段的支腳先放下。",
+        "en": "Move the cargo slider right to lower the ramp or left to stow it underneath. In this ground demonstration the supports at the back of the wheel pods extend first.",
+        "ja": "貨物扉のスライダーは右でランプを降ろし、左で胴体下へ格納する。地上展示では主脚ポッド後部の支柱が先に出る。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Flight deck",
+        "ja": "操縦室"
+      },
+      "en": "Flight deck",
+      "summary": {
+        "zh": "左座駕駛員身後是領航員的凸窗與圖桌。觀測海冰時，視線可沿凸窗往下延伸，較少受到機身側壁遮擋。",
+        "en": "A projecting observation window and chart shelf sit behind the captain. The blister lets the navigator look down past the fuselage when surveying sea ice.",
+        "ja": "機長席の後ろには航法士用の張り出し窓と図板台がある。海氷観測時には窓から機体の側面越しに下方を見渡せる。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "第二個觀察席屬於水文觀測員，位於左前門之後。模型的工作台和開關排列是依用途重建的示意。",
+        "en": "The second station aft of the port door was for the hydrologist. The desk and switch layout are illustrative reconstructions.",
+        "ja": "左前方の乗降扉より後ろには水文観測員の席がある。作業台やスイッチの配置は役割に基づく再現。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windscreen",
+        "ja": "風防"
+      },
+      "en": "Windscreen",
+      "summary": {
+        "zh": "從正面沿中央窗柱往兩側看，寬正面窗外接一片較窄的折角窗。側窗末端向後下方延伸，紅色腰線從窗台下繞過機鼻。",
+        "en": "Outboard of the wide front panes are narrower corner panes. The side glazing sweeps down and aft, with a red band wrapping around the nose below the sill.",
+        "ja": "正面の広い窓と側窓の間には幅の狭い隅窓がある。側窓の後端は斜め下に伸び、窓の下を通る赤い帯が機首を回り込む。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "駕駛艙風擋左右都有，從前門旁凸出機身的領航員觀察窗只在左側。",
+        "en": "The windshield wraps around both sides. Only the port side carries the navigator’s blister next to the door.",
+        "ja": "操縦室の窓は左右に回り込んでいる。乗降扉の横の航法士用の張り出し窓は左側だけにある。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "從正面沿外翼向外看，左右翼尖均低於翼根。圓滑的翼端收在外側副翼之外。",
+        "en": "Viewed head-on, the outer panels slope down towards the tips. Each rounded tip extends beyond the outer aileron.",
+        "ja": "正面から見ると外翼は翼端へ向かって下がる。外側の補助翼よりさらに先で翼端が丸く閉じる。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "紅色翼端內側是分段副翼。滾轉時兩邊副翼往相反方向偏轉，翼端的固定部分保持不動。",
+        "en": "Just inboard of each red tip are split ailerons. When the ailerons move in opposite directions, the tip caps stay fixed.",
+        "ja": "赤い翼端のすぐ内側に分割式補助翼がある。補助翼が左右逆に動くときも、赤い翼端は動かない。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "前起落架有兩個輪胎，向後收入機鼻。每側兩具單輪主架前後排列，各自轉入機身兩側的整流罩。",
+        "en": "The twin nose wheels retract aft. Two independent single-wheel main legs on each side sit in tandem and swing into fuselage-side pods.",
+        "ja": "前脚は複輪で後方に格納される。左右の主脚は各二本の単輪式で前後に並び、それぞれ胴体側面のポッドに収まる。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "從側面看，前後兩個主輪會各自旋轉，折進機身兩側。機腹視角能看到弧形外罩讓開，等輪胎翻平後底門才關閉。",
+        "en": "The two main wheels on each side pivot individually as they fold inward. From below you can see the curved covers move clear before the lower panels close over the wheels.",
+        "ja": "左右の二つの主輪がそれぞれ回転しながら胴体側へ折り畳まれる。下から見ると、曲面カバーが退き、タイヤが水平になってから下扉が閉じる。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "向下放襟翼，靠近機身的兩段襟翼會承接 D-36 的排氣，將氣流導向下方。再沿機翼往外看，可以數出外翼的三段襟翼。",
+        "en": "The two inboard flap elements deflect the D-36 exhaust downward when deployed. Look farther out along the wing for the three elements of the outboard flaps.",
+        "ja": "内側の二段フラップは下げると D-36 の排気を下向きに導く。そこから翼端へ目を移すと外翼の三段フラップが見える。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "試著同時放襟翼與擾流板，從斜後方看四片板下的作動筒，以及翼下滑軌整流罩如何讓開襟翼。",
+        "en": "Deploy flaps and spoilers together. From aft, look beneath the four spoiler panels on each wing for the actuators, then follow the moving track fairings underneath.",
+        "ja": "フラップとスポイラーを同時に展開し、斜め後方から片翼四枚のパネル下の作動筒と、フラップに合わせて動くフェアリングを確認できる。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Fin",
+        "ja": "垂直尾翼"
+      },
+      "en": "Fin",
+      "summary": {
+        "zh": "後掠垂尾托住高置平尾。方向舵沿前後兩條鉸鏈線偏轉，後段再分上、下兩片，下片帶有配平片。",
+        "en": "The swept fin carries the high tailplane. The rudder bends about two hinge lines. Its aft portion splits into upper and lower panels, with a trim tab on the lower panel.",
+        "ja": "後退した垂直尾翼が高い水平尾翼を支える。方向舵は二列のヒンジで曲がり、後段は上下に分かれ、下側にトリムタブが付く。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "觀察尾翼的紅白色帶，偏轉方向舵時，前方的紅帶固定，後方的紅帶隨舵面移動。",
+        "en": "Watch the red and white bands as the rudder turns. The forward portion stays fixed to the fin while the rear moves with the rudder.",
+        "ja": "方向舵を動かすと、赤と白の帯のうち垂直安定板側は固定されたまま、後ろだけが舵面とともに動く。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Tailplane",
+        "ja": "水平尾翼"
+      },
+      "en": "Tailplane",
+      "summary": {
+        "zh": "紅色水平尾翼位於垂尾頂端，遠離沿主翼上方流過的引擎噴流。側面可見平尾與垂尾交會處的長整流罩。",
+        "en": "The red tailplane sits above the exhaust flowing over the main wing. From the side, look for the long fairing at the top of the fin.",
+        "ja": "赤い水平尾翼は主翼上面を流れる排気を避けて垂直尾翼の上に配置されている。側面からは接合部の細長いフェアリングが見える。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "調整襟翼時，也請留意 T 形尾翼頂部。平尾前緣的倒置縫翼會連動展開，與後緣升降舵各有不同的動作。",
+        "en": "Watch the top of the T-tail when deploying the wing flaps. The inverted leading-edge devices on the tailplane extend separately from the elevators on its trailing edge.",
+        "ja": "主翼フラップを下げると、T 字尾翼上部にある水平尾翼の逆向きスラットも展開する。後縁の昇降舵とは別の動きが見られる。"
+      },
       "bullets": [],
       "images": []
     }

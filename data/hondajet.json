@@ -7,7 +7,22 @@
   },
   "sources": [
     "https://www.hondajet.com/en/Products/HondaJet-Elite-II",
-    "https://www.hondajet.com/-/media/HondaJet/Documents/Technical-Papers/Elite-II/HondaJet-Elite-II-Brochure_091126.pdf#page=12"
+    "https://www.hondajet.com/-/media/HondaJet/Documents/Technical-Papers/Elite-II/HondaJet-Elite-II-Brochure_091126.pdf#page=12",
+    "https://global.honda/en/technical-review/PDF/016-2/016-2_37e.pdf#page=7",
+    "https://hondanews.com/en-US/releases/release-5f4d29bb498c578206758b63b10b609d-honda-aircraft-company-reveals-latest-aircraft-the-hondajet-elite-ii",
+    "https://www.scribd.com/document/849495841/EASA-POM-Elite-compressed",
+    "https://studylib.net/doc/28056477/hondajet-model-ha-420-pilot%E2%80%99s-operating-manual-revision-b...",
+    "https://img.onespotter.com/v/Y455GZ/VZkzNY/4730dKWAYwvaOQmoNya.jpg",
+    "https://elasticbeanstalk-us-east-1-921481824325.s3.us-east-1.amazonaws.com/tailimages/N902TH_external.jpg",
+    "https://d2xgqyuql1olth.cloudfront.net/assets/Uploads/2023-10/HondaJet.jpeg",
+    "https://image.carnews.com/2025/11/image-20.jpg",
+    "https://doc8643.com/static/img/aircraft/3D/HDJT.jpg",
+    "https://dbr.bg/media/002/hoje1~1.l.webp",
+    "https://9d34f34766b82f91ce87-fa905c8c11750b1ef1f5c9ae1c86dbf6.ssl.cf2.rackcdn.com/6856/MhcPyPevA2lPnryEZtG9m4wx8DWIw6YwRoGGmj8grqUsE.jpg",
+    "https://static.wixstatic.com/media/90c2ac_eb091cf7fb2144c39619d5f41bb5cdfd~mv2.jpg/v1/fill/w_940%2Ch_519%2Cq_90/90c2ac_eb091cf7fb2144c39619d5f41bb5cdfd~mv2.jpg",
+    "https://c.flyradius.com/images/thumbnails/images-honda-hondajet-honda-hondajet-engine-hf120-h1a-fit-600x600.jpg",
+    "https://www.aopa.org/-/media/Images/Legacy/AOPA/Home/News/All/2013/October/NBAA/1021_hondajet_engine.jpg",
+    "https://cdn.shopify.com/s/files/1/0506/8010/3100/files/UAE.png?v=1752850553"
   ],
   "specifications": {
     "機組員與載客": [
@@ -86,9 +101,9 @@
       },
       "en": "Fuselage",
       "summary": {
-        "zh": "HondaJet Elite II 機長 12.99 m。沿窗列往後看，可以找到客艙段轉入尾錐的位置。",
-        "en": "The HondaJet Elite II measures 12.99 m. Follow the windows aft to see where the cabin tapers into the tail cone.",
-        "ja": "HondaJet Elite II の全長は 12.99 m。窓の列から後方に向かうと、尾部にかけて胴体が細くなる様子が分かります。"
+        "zh": "以 T7-VRF 黑色塗裝為對照。左側依序是機鼻行李艙、內建階梯的登機門及向前滑開的後行李艙，右側中間舷窗隨緊急出口開啟。後段洗手間有兩片天窗。",
+        "en": "The black T7-VRF has a nose baggage hatch, an airstair and a forward-sliding aft luggage door to port. The middle starboard window travels with the emergency exit. Two skylights light the aft lavatory.",
+        "ja": "黒い T7-VRF を参考に、左側に前部荷物扉、階段付き乗降扉、前方にスライドする後部荷物扉を配置。右の中央窓は非常口と一緒に動く。後部化粧室には天窓が二つある。"
       },
       "specs": [],
       "fact": {},
@@ -116,9 +131,9 @@
       },
       "en": "Cockpit",
       "summary": {
-        "zh": "機鼻上方的駕駛艙提供前方與側方視野，從機外可辨認風擋和兩側窗柱的位置。",
-        "en": "The flight deck sits above the nose. Look for the front glazing and the posts separating the side windows.",
-        "ja": "機首の上に操縦席があり、外から前面ガラスと側窓の間の柱が確認できます。"
+        "zh": "機鼻沿著風擋上方逐漸抬高，兩名飛行員共用三面大型顯示器，中央下方設有觸控控制器。",
+        "en": "The nose rises into a curved cockpit roof. Three large displays span the panel, with touchscreen controllers below the centre display.",
+        "ja": "機首から操縦室の屋根まで滑らかに立ち上がる。大型画面が三つ並び、中央の下にはタッチ式コントローラーがある。"
       },
       "specs": [],
       "fact": {},
@@ -133,9 +148,9 @@
       },
       "en": "Windshield",
       "summary": {
-        "zh": "比較前風擋下緣與機鼻的接合線，以及左右外側窗框轉折，可辨認不同機型的機頭輪廓。",
-        "en": "Compare the lower edge of the windscreen and the angles of the outer posts to distinguish nose shapes.",
-        "ja": "風防下端と機首のつながり、外側の窓枠の角度が機種を見分ける手掛かりです。"
+        "zh": "前風擋由細中央窗柱分隔，側窗下緣向後上揚，和客艙較直立的長圓角舷窗很容易區分。",
+        "en": "The two front panes meet at a slender central post. The side windows sweep up aft, contrasting with the upright cabin windows.",
+        "ja": "左右の前面窓は細い中央柱で分かれる。側窓の下縁は後ろほど上がり、縦長の客室窓と見分けやすい。"
       },
       "specs": [],
       "fact": {},
@@ -163,9 +178,9 @@
       },
       "en": "Powerplant",
       "summary": {
-        "zh": "2 × GE Honda HF120 · 兩具發動機由主翼上方的支架支撐。",
-        "en": "2 × GE Honda HF120 · The engines stand on pylons above the wings.",
-        "ja": "2 × GE Honda HF120 · 主翼上のパイロンにエンジンを装備しています。"
+        "zh": "兩具 GE Honda HF120 以後掠吊架固定在機翼上方，行李艙門沿機身和左短艙之間滑動。進氣扇會旋轉，後段的波瓣混合器則固定不動。",
+        "en": "Two GE Honda HF120s stand on swept overwing pylons. The baggage hatch slides between the fuselage and port nacelle. The fan rotates, while the lobed exhaust mixer stays fixed.",
+        "ja": "主翼上の後退したパイロンに GE Honda HF120 を二基搭載。荷物扉は左ナセルと胴体の間を移動する。ファンは回転し、排気側のミキサーは固定される。"
       },
       "specs": [],
       "fact": {},
@@ -193,9 +208,9 @@
       },
       "en": "Wing",
       "summary": {
-        "zh": "翼展 12.12 m。內側襟翼放下可增加升力，外側副翼以差動控制滾轉。",
-        "en": "Span 12.12 m. Inboard flaps increase lift and outboard ailerons move differentially to control roll.",
-        "ja": "翼幅 12.12 m。内側フラップで揚力を増し、外側の補助翼でロールを制御します。"
+        "zh": "雙縫富勒襟翼的導流片隨主片一起移動，放出時可從翼後看見連桿。Elite II 的地面擾流板位於主翼上表面，與尾錐減速板分開。副翼底面前方有一排渦流產生器。",
+        "en": "Each double-slotted Fowler flap carries its own vane. Look from behind for the exposed links. The Elite II’s ground spoilers are separate from the tailcone speed brake. Vortex generators sit ahead of each aileron underneath.",
+        "ja": "ダブルスロッテッド・ファウラーフラップはベーンとともに動き、後方からリンクが見える。Elite II の地上スポイラーと尾部のスピードブレーキは別。補助翼の手前の下面には渦流発生器が並ぶ。"
       },
       "specs": [],
       "fact": {},
@@ -223,9 +238,9 @@
       },
       "en": "Wingtip",
       "summary": {
-        "zh": "從正面觀察翼端的上反角與末端曲線。翼尖形狀會影響渦流和誘導阻力。",
-        "en": "Look head-on at the dihedral and tip profile. Tip geometry affects vortices and induced drag.",
-        "ja": "正面から上反角と翼端の曲線を比較できます。翼端形状は渦と誘導抵抗に影響します。"
+        "zh": "外端向上外傾，前緣後掠到窄尖端。T7-VRF 翼尖也有與尾翼呼應的橘紅色飾帶。",
+        "en": "The winglet cants outward and sweeps back to a narrow tip. T7-VRF carries an orange-red flash matching the fin.",
+        "ja": "外側に傾いたウィングレットは先端に向けて細く後退する。T7-VRF には尾翼に合わせた朱色の帯が入る。"
       },
       "specs": [],
       "fact": {},
@@ -253,9 +268,9 @@
       },
       "en": "Vertical tail",
       "summary": {
-        "zh": "固定的垂直安定面提供方向穩定性，後緣方向舵控制偏航。",
-        "en": "The fin provides directional stability. The hinged rudder controls yaw.",
-        "ja": "垂直安定板で方向安定性を保ち、後縁の方向舵でヨーを制御します。"
+        "zh": "後掠垂尾下方是向兩側展開的尾錐減速板，垂尾後緣的單片方向舵另有一片配平片。",
+        "en": "A paired speed brake opens on the sides of the tailcone below the swept fin. The single rudder has its own trim tab.",
+        "ja": "後退した垂直尾翼の下で左右一対のスピードブレーキが開く。方向舵にはトリムタブが一つある。"
       },
       "specs": [],
       "fact": {},
@@ -283,9 +298,9 @@
       },
       "en": "Horizontal tail",
       "summary": {
-        "zh": "水平安定面負責縱向穩定，升降舵變動時可從側面觀察後緣偏角。",
-        "en": "The stabilizer provides pitch stability. Observe elevator deflection from the side.",
-        "ja": "水平安定板は縦の安定を保ちます。側面から昇降舵の動きを確認できます。"
+        "zh": "水平安定面高置在垂尾上端附近，左右升降舵各帶一片同步動作的配平片。",
+        "en": "The stabilizer sits high on the fin. The two elevators each carry a trim tab and the two tabs move in sync.",
+        "ja": "水平安定板は垂直尾翼の上部に位置する。左右の昇降舵には同期して動くトリムタブが一枚ずつ付く。"
       },
       "specs": [],
       "fact": {},
@@ -313,9 +328,9 @@
       },
       "en": "Landing gear",
       "summary": {
-        "zh": "飛行時將機輪收進輪艙，減少外露部件造成的阻力。可用滑桿檢視收放順序。",
-        "en": "The wheels retract to reduce drag. Use the slider to inspect the extension sequence.",
-        "ja": "飛行中は車輪を収納して抵抗を減らします。スライダーで展開順序を確認できます。"
+        "zh": "三支起落架各一輪。前輪向前收，拖臂式主輪向內收。內側主輪艙門先打開讓輪胎通過，再關上。",
+        "en": "Each leg carries a single wheel. The nose gear folds forward and the trailing-link mains retract inward. The inboard doors open to clear the tyres and then close.",
+        "ja": "各脚は単輪式。前脚は前方へ、トレーリングリンク式の主脚は内側へ格納する。内側の扉はタイヤが通る間だけ開く。"
       },
       "specs": [],
       "fact": {},

@@ -7,7 +7,10 @@
   },
   "sources": [
     "https://www.mdhelicopters.com/models/md-530f/",
-    "https://www.mdhelicopters.com/wp-content/uploads/2023/04/MD_530F_Product_Spec-2023.pdf#page=15"
+    "https://www.mdhelicopters.com/wp-content/uploads/2023/04/MD_530F_Product_Spec-2023.pdf#page=15",
+    "https://www.mthuttaviation.co.nz/wp-content/uploads/2023/07/MD_530F_Product_Spec-2023.pdf",
+    "https://trinityaviation.com/wp-content/uploads/2017/02/MD530F_Tech_Desc.pdf",
+    "https://doczz.net/doc/6549588/md-helicopters-inc.--csp-ff-1-rotorcraft-flight-manual-530f"
   ],
   "specifications": {
     "機組員與載客": [
@@ -78,9 +81,9 @@
       },
       "en": "Fuselage",
       "summary": {
-        "zh": "MD Helicopters MD 530F 以尾樑銜接客艙與尾槳。從側面可觀察艙門和尾樑根部的高度差。",
-        "en": "The tail boom of the MD Helicopters MD 530F connects the cabin to the tail rotor. Compare its height with the door sill.",
-        "ja": "MD Helicopters MD 530F のテールブームは客室とテールローターを結びます。乗降口との高さの差に注目してください。"
+        "zh": "MD 530F 的座艙寬 1.40 公尺，兩側前後門各自向前鉸接。延長的尾樑與較大旋翼讓全長達 9.80 公尺。",
+        "en": "The 1.40 m cabin has two forward-hinged doors per side. An extended tail boom and larger rotors bring overall length to 9.80 m.",
+        "ja": "胴体幅は1.40 m。左右それぞれに前ヒンジのドアが2枚あります。テールブームを延長し、主・尾部ローターを大型化。ローター回転時の全長は9.80 mです。"
       },
       "specs": [],
       "fact": {},
@@ -125,9 +128,9 @@
       },
       "en": "Windshield",
       "summary": {
-        "zh": "前風擋包覆機鼻，側窗隨前艙門開啟，方便觀察駕駛席的側向視野。",
-        "en": "The windshield curves around the nose. Open the cockpit doors to see how the side glazing moves with them.",
-        "ja": "風防は機首に沿って回り込みます。操縦席のドアを開けると側窓も一緒に動きます。"
+        "zh": "尖鼻兩側的透明罩向下延伸到腳踏板旁。從正面可以看見中央支柱與橫向窗框，抬頭則是獨立的頂窗。",
+        "en": "Two framed halves of the pointed canopy extend down beside the pedals. Above the crossbar are the upper windscreen and separate roof lights.",
+        "ja": "尖った機首の風防はペダルの横まで広がります。中央の支柱と横枠の上に上部風防と独立した天窓があります。"
       },
       "specs": [],
       "fact": {},
@@ -155,9 +158,9 @@
       },
       "en": "Powerplant",
       "summary": {
-        "zh": "1 × Rolls-Royce 250-C30 · 發動機經傳動系統驅動主旋翼與尾槳。",
-        "en": "1 × Rolls-Royce 250-C30 · The transmission drives both main and tail rotors.",
-        "ja": "1 × Rolls-Royce 250-C30 · トランスミッションを介して主・尾部ローターを駆動します。"
+        "zh": "後艙後方的左右檢查罩包覆一具 Rolls-Royce 250-C30 渦軸發動機。可開罩查看引擎、管路與朝後的排氣口示意。",
+        "en": "Twin access panels behind the cabin open to show a schematic Rolls-Royce 250-C30, pipework and aft-facing exhaust.",
+        "ja": "客室後方の左右カバーを開くと、ロールス・ロイス250-C30の配置や配管、後方排気口の概略を確認できます。"
       },
       "specs": [],
       "fact": {},
@@ -172,9 +175,9 @@
       },
       "en": "Main rotor",
       "summary": {
-        "zh": "5 片主旋翼槳葉，直徑 8.38 m。調整總距時，各槳葉繞自身長軸同步變距。",
-        "en": "The 5-blade rotor spans 8.38 m. Changing collective rotates all blades about their spanwise axes together.",
-        "ja": "直径 8.38 m、5 枚ブレード。コレクティブを動かすと全ブレードの取付角が同時に変わります。"
+        "zh": "五葉主旋翼直徑 8.38 公尺。拉動總距時，五片槳葉一起繞各自的縱軸變距。",
+        "en": "The five-bladed main rotor measures 8.38 m across. Collective changes the pitch of all five blades together about their own spanwise axes.",
+        "ja": "直径8.38 mの5枚ブレードです。コレクティブを動かすと全ブレードがそれぞれの長手軸を中心に同時にピッチを変えます。"
       },
       "specs": [],
       "fact": {},
@@ -202,9 +205,9 @@
       },
       "en": "Tail rotor and fin",
       "summary": {
-        "zh": "外露尾槳藉由變距改變側向推力，用以平衡主旋翼反扭矩並控制偏航。",
-        "en": "Varying exposed tail rotor pitch changes side thrust to balance torque and control yaw.",
-        "ja": "露出型テールローターのピッチを変えて反トルクを打ち消し、ヨーを制御します。"
+        "zh": "尾樑末端的雙葉尾槳直徑 1.55 公尺。垂直尾翼上段向後斜，下段末端有尾部防擦滑橇。",
+        "en": "A 1.55 m two-bladed tail rotor sits at the end of the boom. The upper fin sweeps aft and a skid protects the lower fin.",
+        "ja": "尾部ローターは直径1.55 mの2枚ブレード。上部垂直尾翼には後退角があり、下部にはテールスキッドがあります。"
       },
       "specs": [],
       "fact": {},
@@ -232,9 +235,9 @@
       },
       "en": "Horizontal tail",
       "summary": {
-        "zh": "尾樑上的水平安定面可在前飛時提供俯仰穩定性。",
-        "en": "The horizontal stabilizer contributes to pitch stability in forward flight.",
-        "ja": "水平安定板は前進飛行中のピッチ安定性に寄与します。"
+        "zh": "T 形尾翼上方的水平安定面寬 1.66 公尺，兩側翼尖各有一片短小的垂直端板。",
+        "en": "The horizontal stabilizer spans 1.66 m at the top of the fin. A short vertical endplate caps each tip.",
+        "ja": "T字尾翼の水平安定板は幅1.66 m。左右の翼端には小さな垂直板があります。"
       },
       "specs": [],
       "fact": {},
@@ -249,9 +252,9 @@
       },
       "en": "Landing gear",
       "summary": {
-        "zh": "兩側固定滑橇由橫管連接，落地時以滑橇支撐機體。",
-        "en": "Fixed skids joined by cross tubes carry the aircraft on the ground.",
-        "ja": "横パイプで結ばれた固定スキッドで機体を支えます。"
+        "zh": "此模型採標準滑橇，兩側外寬 1.97 公尺，機腹離地約 0.54 公尺。可從側面找到支柱踏階和後門下方的登機踏板。",
+        "en": "The model shows standard skids with a 1.97 m overall width and about 0.54 m of belly clearance. Look for steps on the struts and below the rear doors.",
+        "ja": "モデルは標準スキッド仕様。外幅1.97 m、胴体下面の地上高は約0.54 mです。支柱と後部ドアの下にステップがあります。"
       },
       "specs": [],
       "fact": {},

@@ -7,7 +7,14 @@
   },
   "sources": [
     "https://www.dassaultfalcon.com/aircraft/falcon-2000lxs/",
-    "https://www.dassaultfalcon.com/businessjets/falcon-2000lxs/"
+    "https://www.dassaultfalcon.com/businessjets/falcon-2000lxs/",
+    "https://openairdocs.org/tcds/A50NM",
+    "https://www.jettairx.com.br/backup/wp-content/uploads/2015/07/DASSAULT_FALCON_000DX-EX-Landing_Gear_and_Braking_System.pdf#page=8",
+    "https://www.jettairx.com.br/backup/wp-content/uploads/2015/07/DASSAULT_FALCON_000DX-EX-Structure.pdf#page=21",
+    "https://www.dassaultfalcon.com/news/falcon-2000lxs/",
+    "https://images.dassault-aviation.com/f_auto%2Cq_auto%2Cg_center%2Cdpr_auto/wp-auto-upload/1/files/2017/05/DA00028574M.jpg",
+    "https://cdn.jetphotos.com/full/5/572017_1710252195.jpg",
+    "https://d1vz9u29ljbvc9.cloudfront.net/08/08a3/08a3dbd2-c4c3-4225-804a-048174dd6b49.jpg"
   ],
   "specifications": {
     "機組員與載客": [
@@ -36,7 +43,7 @@
     ],
     "性能": [
       [
-        "飛行距離（滿載）",
+        "條件航程",
         "7,408 km (4,000 nmi)"
       ]
     ],
@@ -56,9 +63,9 @@
       },
       "en": "Exterior",
       "summary": {
-        "zh": "雙發寬客艙 Falcon，兼顧短場性能與洲際航程。",
-        "en": "A wide-cabin twin-engine Falcon balancing short-field capability and intercontinental range.",
-        "ja": "短距離性能と大陸間航続距離を両立する広胴双発Falconです。"
+        "zh": "Falcon 2000LXS 在 2000LX 的翼尖小翼之外，加上可動的內段縫翼以改善低速性能。4,000 海里航程按 6 名乘客、2 名機組員與 NBAA IFR 備用油量計算。",
+        "en": "The LXS retains the LX winglets and adds moving inboard slats for low-speed performance. Its 4,000 nm range assumes six passengers, two crew and NBAA IFR reserves.",
+        "ja": "LXSはLXのウイングレットに加え、内翼にも可動スラットを装備し低速性能を向上。4,000海里は乗客6名、乗員2名、NBAA IFR予備燃料を含む値です。"
       },
       "specs": [],
       "fact": {},
@@ -86,9 +93,9 @@
       },
       "en": "Fuselage",
       "summary": {
-        "zh": "Dassault Falcon 2000LXS 機長 20.23 m。沿窗列往後看，可以找到客艙段轉入尾錐的位置。",
-        "en": "The Dassault Falcon 2000LXS measures 20.23 m. Follow the windows aft to see where the cabin tapers into the tail cone.",
-        "ja": "Dassault Falcon 2000LXS の全長は 20.23 m。窓の列から後方に向かうと、尾部にかけて胴体が細くなる様子が分かります。"
+        "zh": "機長 20.23 公尺，示範機每側有 9 扇客艙窗。從右側往後數，第 7 扇在緊急出口上。左前方是登機梯，左後方是下掀式行李艙門。",
+        "en": "Length 20.23 m. Count the 9 cabin windows on the right. Window 7 sits in the emergency hatch. The main airstair and lower-hinged baggage door are on the left.",
+        "ja": "全長20.23 m。この機体の客室窓は片側9枚。右側前から7枚目は非常口の窓です。乗降用階段と下開きの荷物扉は左側にあります。"
       },
       "specs": [],
       "fact": {},
@@ -116,9 +123,9 @@
       },
       "en": "Cockpit",
       "summary": {
-        "zh": "機鼻上方的駕駛艙提供前方與側方視野，從機外可辨認風擋和兩側窗柱的位置。",
-        "en": "The flight deck sits above the nose. Look for the front glazing and the posts separating the side windows.",
-        "ja": "機首の上に操縦席があり、外から前面ガラスと側窓の間の柱が確認できます。"
+        "zh": "從駕駛座中央往下看，油門桿的數目對應兩具引擎。模型呈現座艙配置，螢幕為示意。",
+        "en": "The central pedestal carries two thrust levers, one per engine. Flight displays are schematic.",
+        "ja": "操縦席中央にはエンジン数と同じ2本の推力レバーが並びます。計器表示は模式的です。"
       },
       "specs": [],
       "fact": {},
@@ -133,9 +140,9 @@
       },
       "en": "Windshield",
       "summary": {
-        "zh": "比較前風擋下緣與機鼻的接合線，以及左右外側窗框轉折，可辨認不同機型的機頭輪廓。",
-        "en": "Compare the lower edge of the windscreen and the angles of the outer posts to distinguish nose shapes.",
-        "ja": "風防下端と機首のつながり、外側の窓枠の角度が機種を見分ける手掛かりです。"
+        "zh": "從正面找中央一片較窄的風擋。往左右兩側依序可見較寬的前窗、中段與後側窗，合計七片。",
+        "en": "Find the slim central pane head-on. A broad front pane and two side panes on either side bring the total to seven.",
+        "ja": "正面の細い中央窓を基準に、左右に幅広の前面窓と側面の窓が2枚ずつ、合計7枚あります。"
       },
       "specs": [],
       "fact": {},
@@ -163,9 +170,9 @@
       },
       "en": "Powerplant",
       "summary": {
-        "zh": "2 × Pratt & Whitney Canada PW308C · 發動機裝在後機身兩側，可打開外側風扇整流罩。",
-        "en": "2 × Pratt & Whitney Canada PW308C · The engines mount on the aft fuselage. The outer fan cowls open for access.",
-        "ja": "2 × Pratt & Whitney Canada PW308C · 後部胴体の左右に取り付けられ、外側のファンカウルが開きます。"
+        "zh": "兩具 Pratt & Whitney Canada PW308C 安裝於後機身兩側。從後方看反推門轉向，從外側開啟維修罩可見風扇機匣和管線示意。",
+        "en": "Two Pratt & Whitney Canada PW308C turbofans flank the aft fuselage. Watch the reversers from behind, or open a side cowl to inspect the simplified casing and pipework.",
+        "ja": "後部胴体両側にPW308Cを装備。後ろからは逆推力装置の作動が、側面のカウルを開くと機構を簡略化したファンケースと配管が見えます。"
       },
       "specs": [],
       "fact": {},
@@ -193,9 +200,9 @@
       },
       "en": "Wing",
       "summary": {
-        "zh": "翼展 21.38 m。內側襟翼放下可增加升力，外側副翼以差動控制滾轉。",
-        "en": "Span 21.38 m. Inboard flaps increase lift and outboard ailerons move differentially to control roll.",
-        "ja": "翼幅 21.38 m。内側フラップで揚力を増し、外側の補助翼でロールを制御します。"
+        "zh": "每側有兩段前緣縫翼、三片減速板與兩段後緣襟翼。從翼後下方放下襟翼，可觀察前方小翼與主襟翼分離形成兩道縫，最大偏角 40°。",
+        "en": "Each wing has two slats, three airbrakes and two flap panels. Viewed from below and behind, each vane separates from its main flap to form two slots at full extension (40°).",
+        "ja": "片翼にスラット2枚、エアブレーキ3枚、後縁フラップ2枚を備えます。斜め後方から40°まで下げると、ベーンと主フラップの間を含む2本の隙間が見えます。"
       },
       "specs": [],
       "fact": {},
@@ -223,9 +230,9 @@
       },
       "en": "Wingtip",
       "summary": {
-        "zh": "從正面觀察翼端的上反角與末端曲線。翼尖形狀會影響渦流和誘導阻力。",
-        "en": "Look head-on at the dihedral and tip profile. Tip geometry affects vortices and induced drag.",
-        "ja": "正面から上反角と翼端の曲線を比較できます。翼端形状は渦と誘導抵抗に影響します。"
+        "zh": "翼展 21.38 公尺。由副翼外端沿前緣看，翼尖向外後掠，再平滑彎向上方。",
+        "en": "Span is 21.38 m. Follow the leading edge beyond the aileron as it sweeps back and curves upward into the winglet.",
+        "ja": "翼幅は21.38 m。補助翼の外側から前縁をたどると後退しながら上方へ滑らかに反り上がります。"
       },
       "specs": [],
       "fact": {},
@@ -240,9 +247,9 @@
       },
       "en": "Vertical tail",
       "summary": {
-        "zh": "固定的垂直安定面提供方向穩定性，後緣方向舵控制偏航。",
-        "en": "The fin provides directional stability. The hinged rudder controls yaw.",
-        "ja": "垂直安定板で方向安定性を保ち、後縁の方向舵でヨーを制御します。"
+        "zh": "方向舵最大偏角左右各 29°，頂端的流線形罩殼固定。",
+        "en": "The rudder travels 29° each way under a fixed, streamlined fin cap.",
+        "ja": "方向舵は左右各29°動き、垂直尾翼上部のフェアリングは固定されています。"
       },
       "specs": [],
       "fact": {},
@@ -270,9 +277,9 @@
       },
       "en": "Horizontal tail",
       "summary": {
-        "zh": "水平安定面負責縱向穩定，升降舵變動時可從側面觀察後緣偏角。",
-        "en": "The stabilizer provides pitch stability. Observe elevator deflection from the side.",
-        "ja": "水平安定板は縦の安定を保ちます。側面から昇降舵の動きを確認できます。"
+        "zh": "水平尾翼穿過垂尾中段。配平帶動安定面改變角度，後緣升降舵可相對上偏 20°、下偏 16°。",
+        "en": "The tailplane crosses the fin below its tip. Trim changes stabilizer incidence. The elevators travel 20° up or 16° down relative to it.",
+        "ja": "水平尾翼は垂直尾翼の途中にあります。トリムで安定板の角度が変わり、さらに昇降舵が上20°、下16°動きます。"
       },
       "specs": [],
       "fact": {},
@@ -287,9 +294,9 @@
       },
       "en": "Landing gear",
       "summary": {
-        "zh": "飛行時將機輪收進輪艙，減少外露部件造成的阻力。可用滑桿檢視收放順序。",
-        "en": "The wheels retract to reduce drag. Use the slider to inspect the extension sequence.",
-        "ja": "飛行中は車輪を収納して抵抗を減らします。スライダーで展開順序を確認できます。"
+        "zh": "前後輪距 7.39 公尺，左右主輪距 4.45 公尺。前輪向前收，兩側主輪向內折入翼根。試著在動作中途暫停，觀察主輪內側大門先開再關。",
+        "en": "Wheelbase 7.39 m, main track 4.45 m. The nose gear retracts forward and both main legs fold inward. Pause halfway to see the inner doors open before closing over the wheels.",
+        "ja": "前後脚間隔7.39 m、主脚間隔4.45 m。前脚は前方、主脚は内側に格納されます。途中で止めると内側扉が一度開き、再び閉じる様子を確認できます。"
       },
       "specs": [],
       "fact": {},

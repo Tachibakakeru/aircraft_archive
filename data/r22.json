@@ -7,7 +7,9 @@
   },
   "sources": [
     "https://www.robinsonheli.com/r22-beta-ii",
-    "https://www.robinsonheli.com/api/files/794/r22-brochure.pdf#page=6"
+    "https://www.robinsonheli.com/api/files/794/r22-brochure.pdf#page=6",
+    "https://robinsonstrapistorprod.blob.core.windows.net/uploads/assets/r22_poh_1_f2700c9508.pdf#page=5",
+    "https://www.heliczech.cz/wp-content/uploads/2025/09/R22_POH_09.2025.pdf#page=20"
   ],
   "specifications": {
     "機組員與載客": [
@@ -78,9 +80,9 @@
       },
       "en": "Fuselage",
       "summary": {
-        "zh": "Robinson R22 Beta II 以尾樑銜接客艙與尾槳。從側面可觀察艙門和尾樑根部的高度差。",
-        "en": "The tail boom of the Robinson R22 Beta II connects the cabin to the tail rotor. Compare its height with the door sill.",
-        "ja": "Robinson R22 Beta II のテールブームは客室とテールローターを結びます。乗降口との高さの差に注目してください。"
+        "zh": "雙座短艙後方可見鋼管機架與活塞引擎。右側檢查門位在引擎上方，打開後可觀察傳動機構。",
+        "en": "Behind the two seats, the steel-tube frame and piston engine are exposed. Open the upper right cowl to see the drive.",
+        "ja": "2 席の後ろに鋼管フレームとピストンエンジンが露出しています。右上の点検扉を開くと駆動系が見えます。"
       },
       "specs": [],
       "fact": {},
@@ -155,9 +157,9 @@
       },
       "en": "Powerplant",
       "summary": {
-        "zh": "1 × Lycoming O-360-J2A · 發動機經傳動系統驅動主旋翼與尾槳。",
-        "en": "1 × Lycoming O-360-J2A · The transmission drives both main and tail rotors.",
-        "ja": "1 × Lycoming O-360-J2A · トランスミッションを介して主・尾部ローターを駆動します。"
+        "zh": "Lycoming O-360-J2A 的四個汽缸水平對臥。從後方看，圓形導風罩內是冷卻風扇。",
+        "en": "A Lycoming O-360-J2A has four horizontally opposed cylinders. Look through the round shroud at the rear to see the cooling fan.",
+        "ja": "水平対向 4 気筒の Lycoming O-360-J2A を搭載。後方の丸いシュラウドから冷却ファンが見えます。"
       },
       "specs": [],
       "fact": {},
@@ -185,9 +187,9 @@
       },
       "en": "Main rotor",
       "summary": {
-        "zh": "2 片主旋翼槳葉，直徑 7.67 m。調整總距時，各槳葉繞自身長軸同步變距。",
-        "en": "The 2-blade rotor spans 7.67 m. Changing collective rotates all blades about their spanwise axes together.",
-        "ja": "直径 7.67 m、2 枚ブレード。コレクティブを動かすと全ブレードの取付角が同時に変わります。"
+        "zh": "主旋翼直徑 7.67 m，兩片槳葉從根部向尖端扭轉 −8°。調整總距，兩片槳葉會繞各自的長軸同步改變角度。",
+        "en": "The 7.67 m two-blade main rotor has −8° of blade twist. Moving the collective changes both blade angles together.",
+        "ja": "直径 7.67 m の 2 枚ブレードは先端に向かって −8° ねじれています。コレクティブを動かすと両方の取付角が同時に変わります。"
       },
       "specs": [],
       "fact": {},
@@ -215,9 +217,9 @@
       },
       "en": "Tail rotor and fin",
       "summary": {
-        "zh": "外露尾槳藉由變距改變側向推力，用以平衡主旋翼反扭矩並控制偏航。",
-        "en": "Varying exposed tail rotor pitch changes side thrust to balance torque and control yaw.",
-        "ja": "露出型テールローターのピッチを変えて反トルクを打ち消し、ヨーを制御します。"
+        "zh": "尾樑左側有直徑 42 吋的雙葉尾槳。改變槳距會改變側向推力，讓飛行員控制偏航。",
+        "en": "The two-blade, 42-inch tail rotor is on the left of the tailcone. Varying its pitch changes lateral thrust to control yaw.",
+        "ja": "テールコーン左側に直径 42 インチの 2 枚式テールローターがあります。ピッチを変えて横方向の推力を調節し、機首の向きを制御します。"
       },
       "specs": [],
       "fact": {},
@@ -245,9 +247,9 @@
       },
       "en": "Horizontal tail",
       "summary": {
-        "zh": "尾樑上的水平安定面可在前飛時提供俯仰穩定性。",
-        "en": "The horizontal stabilizer contributes to pitch stability in forward flight.",
-        "ja": "水平安定板は前進飛行中のピッチ安定性に寄与します。"
+        "zh": "此模型採用後期對稱式水平安定面，安裝在尾槳前方的尾樑上。早期照片中的平尾位置和形狀可能不同。",
+        "en": "The model shows the later symmetrical stabilizer on the tailcone ahead of the rotor. Earlier photos may show a different shape and location.",
+        "ja": "本モデルは後期型の左右対称の水平安定板をテールローター前方に装備。旧型の写真では位置と形状が異なります。"
       },
       "specs": [],
       "fact": {},

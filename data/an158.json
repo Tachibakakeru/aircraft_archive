@@ -7,7 +7,14 @@
   },
   "sources": [
     "https://www.antonov.com/en/history/an-158",
-    "https://www.antonov.com/en/file/G7YmHkcC8tbwk?inline=1"
+    "https://www.antonov.com/en/file/G7YmHkcC8tbwk?inline=1",
+    "https://ruslet.webnode.cz/technika/ruska-technika/letecka-technika/o-k-antonov/an-158/",
+    "https://all-aero.com/2023/12/25/antonov-an-148-an-158/",
+    "https://www.airwar.ru/other/bibl/an148.pdf",
+    "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559742422306.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/6/6e/An-158_UR-NTN_%286086048444%29.jpg",
+    "https://cdn.plnspttrs.net/39221/ur-ntn-antonov-antonov-an-158-an-148-200_PlanespottersNet_423330_aaabea3f4c_o.jpg",
+    "https://kor.ill.in.ua/m/610x385/2692020.jpg"
   ],
   "specifications": {
     "機組員與載客": [
@@ -31,7 +38,11 @@
     "尺寸": [
       [
         "全長",
-        "31.63 m"
+        {
+          "zh": "31.63 m（原廠歷史頁）／30.83 m（本模型）",
+          "en": "31.63 m (Antonov history) / 30.83 m (model)",
+          "ja": "31.63 m（メーカー歴史資料）／30.83 m（模型）"
+        }
       ],
       [
         "翼展",
@@ -39,7 +50,7 @@
       ],
       [
         "機高",
-        "8.20 m"
+        "8.2 m"
       ],
       [
         "翼面積",
@@ -59,7 +70,11 @@
       ],
       [
         "操作航程",
-        "3500 km"
+        {
+          "zh": "3,500 km（載重未註明）／2,500 km（99 人）",
+          "en": "3,500 km (payload unspecified) / 2,500 km (99 passengers)",
+          "ja": "3,500 km（搭載量記載なし）／2,500 km（99人搭乗時）"
+        }
       ]
     ],
     "發動機": [
@@ -74,7 +89,12 @@
     "engine",
     "fuselage",
     "cockpit",
-    "wing"
+    "wing",
+    "windshield",
+    "wingtip",
+    "vstab",
+    "hstab",
+    "gear"
   ],
   "parts": {
     "overview": {
@@ -85,9 +105,9 @@
       },
       "en": "OVERALL AIRFRAME",
       "summary": {
-        "zh": "原稱 An-148-200，是 An-148 的加長旅客型，設計載客 99 人。",
-        "en": "Originally the An-148-200, this stretched passenger version was designed for 99 passengers.",
-        "ja": "旧称An-148-200。客室を延長し、99人乗りとして設計された。"
+        "zh": "An-158 是 An-148 家族的加長型。翼展仍為 28.91 公尺。從側面看，可用後門位置、延長的客艙窗列與上下兩片翼尖小翼辨認。",
+        "en": "The An-158 is a stretch of the An-148 with the same 28.91 m span. Look for the aft door position, the longer row of windows and the paired wingtip fences.",
+        "ja": "An-158はAn-148の胴体延長型で、全幅は同じ28.91 mです。後部ドアの位置、長く並ぶ客室窓、上下に伸びる翼端板が見分ける手掛かりです。"
       },
       "specs": [
         [
@@ -112,9 +132,9 @@
         ]
       ],
       "fact": {
-        "zh": "原廠所列 1,500–4,500 km 為任務區間；規格欄採其表列 3,500 km，未指定載重。",
-        "en": "Antonov describes missions from 1,500 to 4,500 km; its table gives 3,500 km without a specified payload.",
-        "ja": "メーカーは1,500～4,500 kmの任務を想定。表の3,500 kmには搭載量条件の記載がない。"
+        "zh": "原廠型錄列出 99 席單艙等與 86 席雙艙等兩種配置。本模型採 99 席版，座椅間距 762 毫米。",
+        "en": "Antonov illustrates a 99-seat single-class layout and an 86-seat two-class option. This model uses 99 seats at 762 mm pitch.",
+        "ja": "メーカーの配置図には単一クラス99席と2クラス86席があり、模型ではシートピッチ762 mmの99席仕様を採用しました。"
       },
       "bullets": [],
       "images": []
@@ -127,9 +147,9 @@
       },
       "en": "ENGINE",
       "summary": {
-        "zh": "保持兩具 D-436-148 與高翼翼下布局，發動機型號本身不足以與 An-148 區分。",
-        "en": "It retains the two underwing D-436-148s; engine type alone does not distinguish it from the An-148.",
-        "ja": "翼下のD-436-148を2基搭載する方式を継承。エンジン型式だけではAn-148と区別できない。"
+        "zh": "兩具 D-436-148 渦扇發動機吊掛於高翼下方。原廠型錄所列的進氣口離地高度為 1.65 公尺。",
+        "en": "Two D-436-148 turbofans hang below the wing. Antonov lists 1.65 m of intake clearance.",
+        "ja": "高翼の下にD-436-148ターボファンを2基装備します。メーカー資料による吸気口の地上高は1.65 mです。"
       },
       "specs": [
         [
@@ -137,7 +157,11 @@
           "2 × Progress D-436-148"
         ]
       ],
-      "fact": {},
+      "fact": {
+        "zh": "開啟反推時，外套筒後移露出格柵，每具發動機的 12 片阻流門轉入旁通道。模型的扇葉數、套筒行程與速度為示意。",
+        "en": "As the sleeve moves aft to uncover the cascades, 12 blocker doors per engine turn into the bypass duct. Fan blade count, travel and timing are illustrative.",
+        "ja": "スリーブが後退してカスケードが露出し、各エンジンのブロッカードア12枚がバイパス流路へ回り込みます。ファンの枚数、移動量と速度は模式的な表現です。"
+      },
       "bullets": [],
       "images": []
     },
@@ -149,17 +173,25 @@
       },
       "en": "FUSELAGE / DOORS",
       "summary": {
-        "zh": "機身比同廠列出的 29.13 m An-148 長約 2.5 m，以客艙長度與窗列作主要辨識。",
-        "en": "The fuselage is about 2.5 m longer than Antonov’s 29.13 m An-148 figure, extending the cabin and its window row.",
-        "ja": "メーカー諸元の全長29.13 mのAn-148より約2.5 m長く、客室と窓列の長さが識別点。"
+        "zh": "模型按機翼前方加長 1.15 公尺、後方加長 0.55 公尺的資料製作。由 An-148-100 的 29.13 公尺計得 30.83 公尺，與安特諾夫歷史頁所列的 31.63 公尺有差異。",
+        "en": "The model adds 1.15 m ahead of the wing and 0.55 m behind. Applied to the 29.13 m An-148-100, these plugs give 30.83 m. Antonov’s history page lists 31.63 m.",
+        "ja": "模型では主翼前方を1.15 m、後方を0.55 m延長しています。全長29.13 mのAn-148-100に足すと30.83 mになり、メーカーの歴史ページにある31.63 mとは異なります。"
       },
       "specs": [
         [
           "全長",
-          "31.63 m"
+          {
+            "zh": "31.63 m（原廠歷史頁）／30.83 m（本模型）",
+            "en": "31.63 m (Antonov history) / 30.83 m (model)",
+            "ja": "31.63 m（メーカー歴史資料）／30.83 m（模型）"
+          }
         ]
       ],
-      "fact": {},
+      "fact": {
+        "zh": "打開左前門看七階登機梯，再轉到右側看兩扇服務門與兩個下層行李艙。藍黃條紋沿各自的門板一起移動。",
+        "en": "Lower the seven-step stairs on the left and turn to the right for the two service doors and two baggage hatches. The blue and yellow stripes move with each painted door.",
+        "ja": "左前方の7段の内蔵タラップを下ろし、右側に回るとサービスドア2枚と床下手荷物室の扉2枚が見えます。青と黄の帯はドアと一緒に動きます。"
+      },
       "bullets": [],
       "images": []
     },
@@ -171,12 +203,16 @@
       },
       "en": "COCKPIT",
       "summary": {
-        "zh": "原廠將數位航電、線傳飛控及引擎全權數位控制列為 An-148／158 系列共通設計。",
-        "en": "Antonov lists digital avionics, fly-by-wire controls and FADEC as common to the An-148/158 family.",
-        "ja": "デジタルアビオニクス、フライ・バイ・ワイヤ、FADECはAn-148／158系列の共通仕様。"
+        "zh": "從兩側斜前方看，儀表遮光罩下方有五面顯示器，兩個駕駛席之間是中央操縱台。",
+        "en": "Look in from either front quarter. Five displays sit under the glareshield, with a centre pedestal between the two pilot seats.",
+        "ja": "斜め前から見ると、グレアシールドの下に並んだ5面の表示器と、左右の操縦席の間にあるセンターペデスタルが見えます。"
       },
       "specs": [],
-      "fact": {},
+      "fact": {
+        "zh": "客艙加長集中在機翼前後，機鼻與駕駛艙保留同系列的外形。畫面只示意儀表布局。",
+        "en": "The extra cabin sections sit either side of the wing. The nose retains the family profile. The screens show the layout only.",
+        "ja": "客室の延長部分は主翼の前後にあり、機首には系列共通の輪郭が残ります。計器の表示は配置を示すためのものです。"
+      },
       "bullets": [],
       "images": []
     },
@@ -188,9 +224,9 @@
       },
       "en": "WING",
       "summary": {
-        "zh": "高翼兼顧發動機離地高度。原廠家族型錄列出的進氣口離地間隔為 1.65 m。",
-        "en": "The high wing gives the engines ground clearance, quoted at 1.65 m in the manufacturer’s family brochure.",
-        "ja": "高翼でエンジンの地上間隔を確保する。メーカーの系列資料では1.65 m。"
+        "zh": "前緣靠機身處向下偏轉，外側三段縫翼向前展開。後緣每側有兩段雙縫襟翼，起飛示範採 20°，全放為 40°。",
+        "en": "Inboard droop noses and three outboard slats per wing work with two double-slotted flaps. The demonstration uses 20° for takeoff and 40° at full travel.",
+        "ja": "各翼の前縁内側が下がり、外側のスラット3枚が前進します。後縁の二重隙間フラップは左右各2区画で、離陸実演は20°、全開は40°です。"
       },
       "specs": [
         [
@@ -198,7 +234,116 @@
           "28.91 m"
         ]
       ],
-      "fact": {},
+      "fact": {
+        "zh": "從翼後看，整流罩的前段固定、後段隨襟翼轉動。再從上方打開每側五片擾流板，可看見凹槽與作動筒。",
+        "en": "From behind, the forward sections of the track fairings stay fixed as the aft sections follow the flaps. Raise the five spoilers on either wing to see the actuator bays.",
+        "ja": "後方から見るとフェアリングの前部は固定され、後部がフラップと連動します。片翼5枚のスポイラーの下には作動筒があります。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windscreen",
+        "ja": "風防"
+      },
+      "en": "Windscreen",
+      "summary": {
+        "zh": "六片玻璃由兩片正面風擋、斜側窗與兩側後窗組成。從正面看中央窗柱，轉到側面再看下緣折線。",
+        "en": "Two forward panes and two side windows per pilot form the six-panel glazing. Compare the centre post head-on with the lower sill in profile.",
+        "ja": "正面の2枚と各操縦席の側窓2枚ずつで計6枚。正面から中央の柱を、横から窓の下端の折れ方を確認できます。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "玻璃嵌於機鼻的窗框開口中。從斜前方能看到窗柱、玻璃和後方儀表台的相對位置。",
+        "en": "The panes sit in openings in the nose. An oblique view shows the depth between the frames and the instrument panel.",
+        "ja": "機首に設けた開口にガラスをはめ込んでいます。斜め前から見ると窓枠と計器盤の奥行きが分かります。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "每側翼端各有上下兩片小翼。對照 UR-NTN 的照片，藍色上片高於主翼，黃色下片向下收窄。從側面看，上片尖端比下片更靠後。",
+        "en": "Each wing has two tip surfaces. In photographs of UR-NTN the blue blade rises above the wing and the yellow blade tapers below it. The upper tip extends farther aft.",
+        "ja": "左右の翼端には上下2枚の翼端板があります。UR-NTNでは青い上側の先端が、下へ細くなる黄色い下側よりも後ろに伸びています。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "從機翼下方往外看，可同時看到下翼片和前方的航行燈。翼尖的弧度與外傾角依照片估算。",
+        "en": "Look out along the underside to see the lower fence and the position light ahead of it. Tip curvature and cant are estimated from photographs.",
+        "ja": "主翼下面から外側を見ると、下側の翼端板とその前方の航法灯を確認できます。曲率と傾斜角は写真からの推定です。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "三支起落架各有兩輪。模型保留同系列的前輪位置，主起落架隨機翼後移，估算前後輪軸距約為 11.67 公尺。",
+        "en": "The three legs carry two wheels each. In the model the nose gear keeps its original station while the mains move aft with the wing, giving an estimated wheelbase of 11.67 m.",
+        "ja": "前脚と左右の主脚にそれぞれ2輪を装備。模型では前脚の位置を保ち、主脚を主翼とともに後方に移したため、推定ホイールベースは約11.67 mです。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "從下方緩慢收輪，可見主輪向內折入機腹，外輪上的圓形護板朝下。鼻輪收好後由前後兩對艙門遮住。",
+        "en": "Retract the gear slowly from below. The main wheels fold inwards, with the circular outer wheel shields facing down. Two pairs of doors cover the nose wheels.",
+        "ja": "下からゆっくり格納すると、主輪が内側に折れ、外輪の円形カバーが下を向きます。前輪は格納後に前後二対の扉で覆われます。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Fin",
+        "ja": "垂直尾翼"
+      },
+      "en": "Fin",
+      "summary": {
+        "zh": "垂直尾翼上方承托水平尾翼，前緣向前延伸至背鰭。後緣的方向舵繞傾斜的鉸鏈軸偏轉。",
+        "en": "The fin supports the tailplane at its top. Its leading edge blends into a dorsal fillet, while the rudder rotates about an inclined hinge line.",
+        "ja": "垂直尾翼の上部で水平尾翼を支え、前縁は背びれ状のフィレットにつながります。後縁の方向舵は傾いたヒンジ軸を中心に動きます。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "從後側觀察 UR-NTN 的藍黃交叉彩帶。向左右偏轉方向舵，色帶會沿鉸鏈線分開，能看出固定垂尾和活動舵面的分界。",
+        "en": "Watch the crossing blue and yellow bands on UR-NTN from behind. Move the rudder either way and follow the break in the bands along the hinge line.",
+        "ja": "斜め後ろからUR-NTNの青と黄の交差する帯に注目してください。方向舵を左右に動かすと、帯がヒンジに沿って分かれ、固定部と可動部の境界が見えます。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Tailplane",
+        "ja": "水平尾翼"
+      },
+      "en": "Tailplane",
+      "summary": {
+        "zh": "兩側水平尾翼在垂直尾翼頂端相接，總展長 9.40 公尺，升降舵分列在左右後緣。",
+        "en": "The 9.40 m tailplane spans the top of the fin, with an elevator on each trailing edge.",
+        "ja": "全幅9.40 mの水平尾翼は垂直尾翼の頂部にあり、左右の後縁には昇降舵があります。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "從後側斜上方看，升降舵的兩個半面同向移動。另試副翼，可看到左右主翼的外側舵面反向移動。",
+        "en": "Look down from behind to see both elevators moving together. Compare this with the opposite movements of the outboard ailerons.",
+        "ja": "後ろ斜め上から、左右の昇降舵が同じ向きに動く様子を確認できます。主翼外側の補助翼は互いに逆向きに動きます。"
+      },
       "bullets": [],
       "images": []
     }

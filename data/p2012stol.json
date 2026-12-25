@@ -1,18 +1,26 @@
 {
   "title": "Tecnam P2012 STOL",
   "sub": {
-    "zh": "針對短跑道與偏遠社區運輸強化的 P2012 衍生型。",
-    "en": "A P2012 derivative optimized for short runways and remote-community transport.",
-    "ja": "短い滑走路と遠隔地域輸送向けに最適化したP2012派生型です。"
+    "zh": "P2012 STOL 為短跑道加大機翼及襟翼面積。這架參考原廠實拍的白色短艙和紅金線條，可從長翼、三葉槳及上方排氣口辨認。",
+    "en": "The STOL version has more wing and flap area for short runways. This example follows the photographed white nacelles and red and gold stripes. Look for the longer wing, three-blade propellers and top exhausts.",
+    "ja": "短い滑走路に対応するため主翼とフラップを拡大した STOL 型。実機写真の白いナセルと赤と金の塗装を参考にした。長い主翼、3枚羽根、上側の排気管が目印。"
   },
   "sources": [
-    "https://tecnam.com/aircraft/p2012-stol/"
+    "https://tecnam.com/aircraft/p2012-stol/",
+    "https://www.easa.europa.eu/en/downloads/69841/en",
+    "https://www.capeair.com/flying_with_us/p2012config.pdf",
+    "https://tecnam.com/wp-content/uploads/2020/11/Brochure-P2012-series-250327-w.pdf",
+    "https://tecnam.com/wp-content/uploads/2022/09/P2012-dimensions-w230307.jpg",
+    "https://tecnam.com/wp-content/uploads/2022/09/P2012-STOL-TOP-w-1.png",
+    "https://tecnam.com/wp-content/uploads/2022/09/P2012-STOL-1B8A8171.jpg",
+    "https://tecnam.com/wp-content/uploads/2020/11/2012-exterior-9.jpg",
+    "https://tecnam.com/p2012-stol-achieves-easa-certification/"
   ],
   "specifications": {
     "機組員與載客": [
       [
-        "典型載客量",
-        "最多 11"
+        "最大載客量",
+        "9"
       ],
       [
         "首飛年份",
@@ -22,20 +30,244 @@
     "尺寸": [
       [
         "翼展",
-        "14.0 m"
+        "16.6 m"
+      ],
+      [
+        "全長",
+        "11.8 m"
+      ],
+      [
+        "機高",
+        "4.4 m"
+      ],
+      [
+        "翼面積",
+        "30.6 m²"
       ]
     ],
     "性能": [
       [
-        "飛行距離（滿載）",
-        "—"
+        "最大航程（客機）",
+        "2,037 km (1,100 nmi)"
+      ],
+      [
+        "油箱容量",
+        "720 L"
       ]
     ],
     "發動機": [
       [
         "型號",
-        "2 × Lycoming TEO-540-C1A"
+        "2 × Continental GTSIO-520-S"
+      ],
+      [
+        "單具功率",
+        "280 kW (375 hp)"
+      ],
+      [
+        "螺旋槳",
+        "MTV-9-E-C-F/CF226-37"
+      ],
+      [
+        "螺旋槳直徑",
+        "2.26 m"
       ]
     ]
-  }
+  },
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "外觀",
+        "en": "Exterior",
+        "ja": "外観"
+      },
+      "en": "Exterior",
+      "summary": {
+        "zh": "P2012 STOL 為短跑道加大機翼及襟翼面積。這架參考原廠實拍的白色短艙和紅金線條，可從長翼、三葉槳及上方排氣口辨認。",
+        "en": "The STOL version has more wing and flap area for short runways. This example follows the photographed white nacelles and red and gold stripes. Look for the longer wing, three-blade propellers and top exhausts.",
+        "ja": "短い滑走路に対応するため主翼とフラップを拡大した STOL 型。実機写真の白いナセルと赤と金の塗装を参考にした。長い主翼、3枚羽根、上側の排気管が目印。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "原廠產品頁列出 905 海里航程，系列型錄另列最大航程 1,100 海里。兩者的計算條件未完整列明，均不宜當成滿載航程。",
+        "en": "Tecnam lists 905 nmi on the product page and a maximum of 1,100 nmi in the series brochure. The published assumptions differ in detail. Neither value is presented here as full-load range.",
+        "ja": "製品ページの航続距離は905海里、シリーズのカタログでは最大1,100海里。算出条件は十分に公表されておらず、どちらも満載時の値としては扱っていない。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "機鼻左側有前行李艙。左後登機口分成上掀窗門和下翻梯，旁邊另有一扇向後開的行李艙門。兩者都打開時，門口中間沒有固定立柱。",
+        "en": "The nose locker opens on the left. Behind the wing, the upper window swings up and the lower door folds into steps. Open the adjacent baggage door for a wider clear opening.",
+        "ja": "機首左側に前方荷物室がある。左後方の乗降口は窓付きの上扉と階段になる下扉に分かれ、隣の荷物扉も開くと柱のない広い開口部になる。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Flight deck",
+        "ja": "操縦室"
+      },
+      "en": "Flight deck",
+      "summary": {
+        "zh": "兩位駕駛員各有側門。機上採用 Garmin G1000 NXi。往後看，客艙兩側各排一個座位，左後方留給登機口，右後方還有一席和緊急出口。",
+        "en": "Both flight deck seats have their own doors. The cockpit uses Garmin G1000 NXi avionics. Behind it, four pairs of single seats and a rear seat on the right leave room for boarding on the left.",
+        "ja": "左右の操縦席に専用扉があり、Garmin G1000 NXi を装備。客席は左右各1席を4列配置し、最後の1席は右側の非常口の横に置いて左の乗降口を空けている。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windscreen",
+        "ja": "風防"
+      },
+      "en": "Windscreen",
+      "summary": {
+        "zh": "從正前方看，風擋中央有一道窄窗柱。兩側下緣沿機鼻向後延伸，連到各自的斜邊側窗。開啟駕駛門，側窗會跟著門扇移動。",
+        "en": "A narrow central post divides the windscreen. Follow its curved lower corners to the sloping side windows, which move with the crew doors.",
+        "ja": "正面の風防を細い中央支柱が分ける。下縁のカーブを後ろへたどると、操縦席の扉と一緒に開く側窓の斜辺に続く。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "從上方沿長翼後緣向外看，襟翼以外是差動副翼，上偏 20°、下偏 15°。左副翼內側有獨立活動的配平片。",
+        "en": "Follow the long trailing edge outboard from the flaps to the differential ailerons. Travel is 20° up and 15° down. The inboard end of the left aileron has a separate trim tab.",
+        "ja": "長い主翼の後縁をフラップから外へたどると差動補助翼がある。上20°、下15°動き、左側の内端には独立したトリムタブがある。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "前三點固定式起落架，主輪距 2.50 m、軸距 4.80 m。主輪支座藏在短整流罩內，前輪可轉向。起飛後三輪依然外露。",
+        "en": "The fixed tricycle gear has a 2.50 m track and 4.80 m wheelbase. A short fairing blends each main leg into the fuselage. The nosewheel steers and all three wheels stay in view after takeoff.",
+        "ja": "固定式の前輪式降着装置で、主輪間隔は2.50 m、前後輪間隔は4.80 m。左右の主脚付け根は短いフェアリングに収まり、前輪は操向できる。離陸後も3輪が見える。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "前輪胎規格為 6.00-6，左右主輪胎為 6.50-10。",
+        "en": "Tyre sizes are 6.00-6 on the nose and 6.50-10 on both mains.",
+        "ja": "タイヤの呼びは前輪が6.00-6、左右主輪が6.50-10。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "STOL 翼展 16.60 m，比標準翼多 2.60 m，翼面積從 25.4 增到 30.6 m²。起飛示範用 30°，只比著陸設定 35° 少 5°。",
+        "en": "The 16.60 m STOL wing adds 2.60 m of span. Area increases from 25.4 to 30.6 m². Takeoff uses 30° of flap, just 5° less than the 35° landing setting.",
+        "ja": "STOL 型の翼幅は16.60 m で標準翼より2.60 m 長く、翼面積は25.4から30.6 m²に増えた。離陸位置は30°で、着陸位置の35°とは5°の差しかない。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "engine": {
+      "name": {
+        "zh": "動力系統",
+        "en": "Powerplant",
+        "ja": "動力装置"
+      },
+      "en": "Powerplant",
+      "summary": {
+        "zh": "兩具 Continental GTSIO-520-S 各 375 hp，透過減速齒輪帶動直徑 2.26 m 的三葉 MT 螺旋槳。從翼上方看，排氣管從罩頂伸出後向後彎。",
+        "en": "Two 375 hp Continental GTSIO-520-S engines drive 2.26 m three-blade MT propellers through reduction gearing. Seen from above, the exhausts rise through the cowlings and turn aft.",
+        "ja": "1基375 hp の Continental GTSIO-520-S を2基搭載。減速機を介して直径2.26 m の MT 製3枚羽根を回す。排気管はカウルの上に出て後ろへ曲がる。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "從駕駛席往前看，兩槳都順時針轉動。展示轉速已放慢，槳距可以調至順槳。",
+        "en": "Both propellers turn clockwise as seen from the cockpit. Their rotation is slowed in the viewer. Try adjusting blade pitch towards feather.",
+        "ja": "操縦席から見て左右とも時計回り。回転は見やすく減速してあり、フェザー方向へピッチを調整できる。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Fin",
+        "ja": "垂直尾翼"
+      },
+      "en": "Fin",
+      "summary": {
+        "zh": "短場型方向舵可左右各偏 26°，比標準型多 4°。後緣配平片的左右行程則維持各 6°。",
+        "en": "Rudder travel on the STOL is 26° each way, 4° more than on the standard aircraft. The tab retains 6° of travel either way.",
+        "ja": "短距離離着陸型の方向舵は左右各26°で、標準型より4°大きい。後縁のタブは左右各6°のまま。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Tailplane",
+        "ja": "水平尾翼"
+      },
+      "en": "Tailplane",
+      "summary": {
+        "zh": "升降舵上偏 24°、下偏 11°。模型採一般長度配平片，上偏 2°、下偏 38°。另有加長配平片改型，下偏限度為 24°。",
+        "en": "Elevator travel is 24° up and 11° down. The model uses the original STOL tab with 2° up and 38° down. An optional longer tab limits downward travel to 24°.",
+        "ja": "昇降舵は上24°、下11°。ここでは通常の長さのタブを採用し、上2°、下38°。長いタブを装着する別仕様は下24°まで。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    }
+  },
+  "partOrder": [
+    "overview",
+    "fuselage",
+    "cockpit",
+    "windshield",
+    "wing",
+    "wingtip",
+    "engine",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }

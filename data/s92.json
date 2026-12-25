@@ -7,7 +7,12 @@
   },
   "sources": [
     "https://www.lockheedmartin.com/en-us/products/sikorsky-s-92-helicopter.html",
-    "https://lockheedmartin.com/content/dam/lockheed-martin/rms/documents/s-92/9244_S-92%20MM_Brochure_2024_1.pdf#page=14"
+    "https://lockheedmartin.com/content/dam/lockheed-martin/rms/documents/s-92/9244_S-92%20MM_Brochure_2024_1.pdf#page=14",
+    "https://news.lockheedmartin.com/2026-03-06-Sikorsky-Ramps-Up-Production-of-New-Variant-S-92-Helicopter",
+    "https://www.offshorenorge.no/contentassets/8925fa2f287f498a9210f1204205bf45/074---recommended-guidelines---helideck-manual-rev.-05---01.10.26.pdf#page=87",
+    "https://www.aircraftrecognitionguide.com/sikorsky-s-92",
+    "https://www.aviastar.org/helicopters_eng/sik_s-92.php",
+    "https://www.easa.europa.eu/sites/default/files/dfu/TCDS_EASA_IM_R001_Sikorsky_S92A_Issue_09.pdf#page=5"
   ],
   "specifications": {
     "機組員與載客": [
@@ -78,9 +83,9 @@
       },
       "en": "Fuselage",
       "summary": {
-        "zh": "Sikorsky S-92A+ 以尾樑銜接客艙與尾槳。從側面可觀察艙門和尾樑根部的高度差。",
-        "en": "The tail boom of the Sikorsky S-92A+ connects the cabin to the tail rotor. Compare its height with the door sill.",
-        "ja": "Sikorsky S-92A+ のテールブームは客室とテールローターを結びます。乗降口との高さの差に注目してください。"
+        "zh": "海上運輸構型的高艙頂下有 19 個座位。右前門上翻後，下半扇向外展開成登機梯。後方行李艙由尾樑下的上下兩扇門進出。",
+        "en": "The offshore cabin seats 19. The right forward door opens in two stages, with a lower airstair. A pair of doors under the tail boom gives access to the aft baggage compartment.",
+        "ja": "洋上輸送仕様は19席。右前方の入口は上扉が開いた後、下扉がタラップになります。後部荷物室にはテールブーム下の上下扉からアクセスします。"
       },
       "specs": [],
       "fact": {},
@@ -108,9 +113,9 @@
       },
       "en": "Cockpit",
       "summary": {
-        "zh": "駕駛由總距桿控制主旋翼總距，週期變距桿改變旋翼盤傾斜方向，腳蹬則控制偏航。",
-        "en": "The collective changes blade pitch together. The cyclic tilts the rotor disc and the pedals control yaw.",
-        "ja": "コレクティブで全ブレードのピッチを変え、サイクリックでローター面を傾け、ペダルで機首の向きを制御します。"
+        "zh": "兩席駕駛艙的左右側窗兼作緊急出口。模型將拆卸式窗板向外移出，停在艙外以便看清開口。",
+        "en": "Each side of the two-seat cockpit has an emergency exit. The model holds the removable panels outboard to expose the openings.",
+        "ja": "複座操縦室の左右に非常脱出口があります。模型では開口部が見えるよう、取り外したパネルを機外に留めます。"
       },
       "specs": [],
       "fact": {},
@@ -125,9 +130,9 @@
       },
       "en": "Windshield",
       "summary": {
-        "zh": "前風擋包覆機鼻，側窗隨前艙門開啟，方便觀察駕駛席的側向視野。",
-        "en": "The windshield curves around the nose. Open the cockpit doors to see how the side glazing moves with them.",
-        "ja": "風防は機首に沿って回り込みます。操縦席のドアを開けると側窓も一緒に動きます。"
+        "zh": "中央立柱分隔左右兩片有雨刷的前風擋。下方另有朝向機鼻兩側的觀察窗，座位上方還有頂窗。",
+        "en": "A center post divides the two wiped windscreens. Two chin windows flank the nose, with skylights above the crew.",
+        "ja": "中央の支柱で区切られた左右の風防はワイパー付きです。機首両側に下方視認窓、操縦席の頭上に天窓があります。"
       },
       "specs": [],
       "fact": {},
@@ -155,9 +160,9 @@
       },
       "en": "Powerplant",
       "summary": {
-        "zh": "2 × General Electric CT7-8A6 · 發動機經傳動系統驅動主旋翼與尾槳。",
-        "en": "2 × General Electric CT7-8A6 · The transmission drives both main and tail rotors.",
-        "ja": "2 × General Electric CT7-8A6 · トランスミッションを介して主・尾部ローターを駆動します。"
+        "zh": "S-92A+ 的兩具 GE CT7-8A6 渦軸引擎與 Phase IV 主齒輪箱位於客艙上方。打開檢查罩可看見簡化的引擎與導管。",
+        "en": "The S-92A+ carries two GE CT7-8A6 turboshafts and a Phase IV main gearbox above the cabin. The inspection panels reveal a simplified engine and duct layout.",
+        "ja": "客室上部に GE CT7-8A6 ターボシャフト2基と Phase IV 主減速機を搭載。点検カバーの内部はエンジンと配管の概略を示しています。"
       },
       "specs": [],
       "fact": {},
@@ -185,9 +190,9 @@
       },
       "en": "Main rotor",
       "summary": {
-        "zh": "4 片主旋翼槳葉，直徑 17.17 m。調整總距時，各槳葉繞自身長軸同步變距。",
-        "en": "The 4-blade rotor spans 17.17 m. Changing collective rotates all blades about their spanwise axes together.",
-        "ja": "直径 17.17 m、4 枚ブレード。コレクティブを動かすと全ブレードの取付角が同時に変わります。"
+        "zh": "主旋翼直徑 17.17 公尺。沿著四片槳葉往外看，槳尖向後掠並向下彎折。調整總距可以看到四片槳葉同時改變安裝角。",
+        "en": "The 17.17 m four-blade main rotor has swept, downturned tips. The collective control changes the pitch of all four blades together.",
+        "ja": "直径17.17 m の4枚の主ローターは後退し下向きに曲がった翼端を持ちます。コレクティブを操作すると4枚のピッチ角が同時に変わります。"
       },
       "specs": [],
       "fact": {},
@@ -215,9 +220,9 @@
       },
       "en": "Tail rotor and fin",
       "summary": {
-        "zh": "外露尾槳藉由變距改變側向推力，用以平衡主旋翼反扭矩並控制偏航。",
-        "en": "Varying exposed tail rotor pitch changes side thrust to balance torque and control yaw.",
-        "ja": "露出型テールローターのピッチを変えて反トルクを打ち消し、ヨーを制御します。"
+        "zh": "尾樑末端的傾斜尾柱支撐四片式尾旋翼。改變尾槳槳距可以調整反扭力與偏航。",
+        "en": "The canted tail pylon carries a four-blade tail rotor. Varying its pitch controls anti-torque thrust and yaw.",
+        "ja": "傾斜したテールパイロンが4枚の尾部ローターを支えます。ピッチを変えることで反トルク推力とヨーを調整します。"
       },
       "specs": [],
       "fact": {},
@@ -245,9 +250,9 @@
       },
       "en": "Horizontal tail",
       "summary": {
-        "zh": "尾樑上的水平安定面可在前飛時提供俯仰穩定性。",
-        "en": "The horizontal stabilizer contributes to pitch stability in forward flight.",
-        "ja": "水平安定板は前進飛行中のピッチ安定性に寄与します。"
+        "zh": "水平安定面只從機身右側伸出，下方有一根連到尾樑的斜撐。",
+        "en": "A single horizontal stabilizer projects to starboard, with a diagonal brace linking its underside to the tail boom.",
+        "ja": "水平安定板は右側のみに張り出し、下面とテールブームを斜めの支柱が結びます。"
       },
       "specs": [],
       "fact": {},
@@ -262,9 +267,9 @@
       },
       "en": "Landing gear",
       "summary": {
-        "zh": "飛行時將機輪收進輪艙，減少外露部件造成的阻力。可用滑桿檢視收放順序。",
-        "en": "The wheels retract to reduce drag. Use the slider to inspect the extension sequence.",
-        "ja": "飛行中は車輪を収納して抵抗を減らします。スライダーで展開順序を確認できます。"
+        "zh": "三組雙輪可以收放。前輪向前收入機鼻下方，左右主輪向後收入兩側突出艙體。輪井內部與作動時序為示意。",
+        "en": "Three twin-wheel units retract. The nose gear swings forward and the main units fold aft into the sponsons. Bay internals and timing are illustrative.",
+        "ja": "前脚と左右主脚はいずれも複輪です。前脚は前方に、主脚は後方に回転して左右のスポンソンに収まります。脚室内部と作動順序は概略です。"
       },
       "specs": [],
       "fact": {},

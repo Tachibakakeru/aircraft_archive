@@ -6,7 +6,12 @@
     "ja": "最大7人を収容する大型複合材双発ピストン旅行機です。"
   },
   "sources": [
-    "https://www.diamondaircraft.com/en/private-owners/aircraft/da62/overview/"
+    "https://www.diamondaircraft.com/en/private-owners/aircraft/da62/overview/",
+    "https://www.diamondaircraft.com/en/private-owners/aircraft/da62/tech-specs/",
+    "https://www.diamondaircraft.com/fileadmin/diamondaircraft/products/da62/DA62-tech-specs-dimensions.png",
+    "https://www.diamondaircraft.com/fileadmin/diamondaircraft/documents/da62/DA62_Exterior_and_Interior_Design_2024_SCREEN.pdf",
+    "https://manuals.plus/m/d055fa0269eeb5d80ed5c7f31ad5ad30e431c874649aa5cb0267d82c1533e3d2.pdf#page=37",
+    "https://www.easa.europa.eu/sites/default/files/dfu/TCDS_EASA_IM.A.629_DA62_Iss-8.pdf#page=8"
   ],
   "specifications": {
     "機組員與載客": [
@@ -22,12 +27,28 @@
     "尺寸": [
       [
         "翼展",
-        "14.6 m"
+        "14.55 m"
+      ],
+      [
+        "全長",
+        "9.19 m"
+      ],
+      [
+        "機高",
+        "2.82 m"
       ]
     ],
     "性能": [
       [
-        "飛行距離（滿載）",
+        "巡航速度",
+        "333 km/h TAS (85%, 12,000 ft)"
+      ],
+      [
+        "失速速度",
+        "68 kt CAS (LDG)"
+      ],
+      [
+        "操作航程",
         "2,385 km (1,288 nmi)"
       ]
     ],
@@ -35,7 +56,213 @@
       [
         "型號",
         "2 × Austro AE330"
+      ],
+      [
+        "單具功率",
+        "180 hp"
+      ],
+      [
+        "螺旋槳直徑",
+        "1.94 m"
+      ]
+    ],
+    "重量": [
+      [
+        "空重",
+        "1,598 kg"
+      ],
+      [
+        "最大起飛重量（MTOW）",
+        "2,300 kg"
       ]
     ]
-  }
+  },
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "外觀",
+        "en": "Exterior",
+        "ja": "外観"
+      },
+      "en": "Exterior",
+      "summary": {
+        "zh": "DA62 有較寬的座艙。這裡重現的是七座配置，有兩張前座、三張中排座椅，以及後方兩個座位。最末排的小窗是辨認機型的線索。",
+        "en": "This DA62 represents the seven-seat layout, with two front seats, three middle seats and two at the back. Look for the small windows beside the last row.",
+        "ja": "このDA62は前から2・3・2席の7座仕様です。広い客室と最後列の脇にある小さな窓が見分ける手掛かりです。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "原廠航程以 FL160、50% 功率計算，含爬升，不含預備油。此數字不能當成滿載航程。",
+        "en": "Diamond quotes range at FL160 and 50% power, including climb, with no fuel reserve. This figure does not specify a full payload.",
+        "ja": "公表航続距離はFL160、出力50%で上昇分を含み、予備燃料を含みません。満載時の値とは限りません。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "長 9.19 公尺的機身在中排保持寬度，通過後側窗才明顯收窄。左右機鼻行李艙都有獨立上掀蓋，可與下方的前輪艙門一起觀察。",
+        "en": "The 9.19 m fuselage stays broad through the middle row and tapers behind the last windows. Open either nose locker and compare its position with the doors below.",
+        "ja": "全長9.19 mの胴体は中央列まで幅を保ち、後部窓の先で細くなります。機首の左右には独立した手荷物室があり、下側の前脚扉との位置関係を確認できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Flight deck",
+        "ja": "操縦室"
+      },
+      "en": "Flight deck",
+      "summary": {
+        "zh": "前排兩側各有一扇鷗翼門，左後另有乘客門。打開三扇門時，中央的頂樑和前方的風擋仍留在機身上。",
+        "en": "Each pilot has a gull-wing door. A separate passenger door opens on the left. The roof spine and windscreen stay on the airframe with all three doors open.",
+        "ja": "左右の前席にそれぞれガルウイングドアがあり、左後方には客室ドアがあります。3枚とも開けても中央の天井梁と風防は動きません。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windscreen",
+        "ja": "風防"
+      },
+      "en": "Windscreen",
+      "summary": {
+        "zh": "弧形前風擋固定在機鼻與頂樑之間。和 DA42-VI 對照時，可打開前門看側窗隨門上揚，前風擋仍留在原位。",
+        "en": "The curved windscreen is fixed between the nose and roof. Unlike the DA42-VI canopy, only the front side glass lifts with each door.",
+        "ja": "機首と屋根の間に湾曲した固定風防があります。DA42-VIのキャノピーと違い、前席ドアと一緒に持ち上がるのは側面の窓だけです。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "翼尖順著機翼往外延伸，最後才向後上方彎起。從機頭看一眼，再改成俯視，可分辨上彎與後掠的程度。",
+        "en": "The tapered tip reaches outboard and curves gently up and back. Compare head-on and overhead views to separate the upward bend from the sweep.",
+        "ja": "細くなる翼端は外側に伸び、緩やかに後上方へ曲がります。正面と真上から見ると、上向きの曲がりと後退角の違いが分かります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "兩支主起落架往翼根收，前起落架向前收入機鼻。前輪先回正，輪架通過開口後左右艙門才依序閉合。",
+        "en": "The main legs fold towards the wing roots and the nose leg folds forward. Watch the nosewheel centre and clear the opening before the two doors close in sequence.",
+        "ja": "主脚は翼の付け根に向かって、前脚は機首側に格納されます。前輪が直進位置に戻り、脚が収まった後に左右の扉が順に閉まります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "翼展 14.55 公尺。從翼後看，內外兩段襟翼同步下偏，外側副翼則朝相反方向偏轉。起飛示範採 20°，全放為 42°。",
+        "en": "The span is 14.55 m. Look from behind to compare the paired flap panels moving together with the opposing ailerons farther out. The demo uses 20° for takeoff and 42° at full extension.",
+        "ja": "翼幅は14.55 mです。後方から見ると、内外のフラップは連動し、外側の補助翼は左右逆に動きます。離陸デモは20度、全開は42度です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "engine": {
+      "name": {
+        "zh": "動力系統",
+        "en": "Powerplant",
+        "ja": "動力装置"
+      },
+      "en": "Powerplant",
+      "summary": {
+        "zh": "每具 Austro AE330 輸出 180 hp，帶動直徑 1.94 公尺的三葉恆速槳。升起引擎上罩可看見直列四缸、減速箱和排氣管的位置。",
+        "en": "Each 180 hp Austro AE330 turns a 1.94 m three-blade constant-speed propeller. Lift the top cowl to see the inline four, gearbox and exhaust layout.",
+        "ja": "180 hpのAE330が直径1.94 mの3枚羽根の定速プロペラを駆動します。上部カウルを外すと直列4気筒、減速機、排気管の配置が見えます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Fin",
+        "ja": "垂直尾翼"
+      },
+      "en": "Fin",
+      "summary": {
+        "zh": "垂直安定面頂端支撐平尾，下方是方向舵。模型的方向舵左右各可偏轉 30°，小型配平片有自己的鉸鏈。",
+        "en": "The fin supports the high tailplane. Below it the rudder travels 30° each way, with a separate hinge for its small trim tab.",
+        "ja": "垂直安定板が高い位置の水平尾翼を支えます。その下の方向舵は左右各30度動き、小さなタブには専用のヒンジがあります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Tailplane",
+        "ja": "水平尾翼"
+      },
+      "en": "Tailplane",
+      "summary": {
+        "zh": "水平尾翼位於 T 形尾端。從側面調整升降舵，可以看到固定的前段與活動的後緣，向上 18°、向下 15°。",
+        "en": "The tailplane forms the top of the T. In side view the front section stays fixed while the elevators move 18° up or 15° down.",
+        "ja": "水平尾翼がT字の上辺を形成します。側面から見ると前部は固定され、後縁の昇降舵が上に18度、下に15度動きます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    }
+  },
+  "partOrder": [
+    "overview",
+    "fuselage",
+    "cockpit",
+    "windshield",
+    "wing",
+    "wingtip",
+    "engine",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }

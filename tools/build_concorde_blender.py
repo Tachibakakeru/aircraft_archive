@@ -352,8 +352,10 @@ def encode(ob):
     idx=array('H',[i for t in ob.data.loop_triangles for i in t.vertices])
     entry=dict(q=b64encode(q.tobytes()).decode(),qo=lo,qs=step,
                 i=b64encode(idx.tobytes()).decode(),iw=2,c=list(ob.data.materials[0].diffuse_color),t=0)
-    if ob.name.startswith(('Spinner spiral ', 'Powerplant ')):
+    if ob.get('modelLabel') or ob.name.startswith(('Spinner spiral ', 'Powerplant ')):
         entry['name']=ob.name
+    if 'detailPart' in ob:
+        entry['detailPart']=ob['detailPart']
     if 'slide' in ob:
         entry.update(slide=world(ob['slide']),slideEnd=ob.get('slideEnd', 1.0))
     return entry

@@ -6,7 +6,15 @@
     "ja": "4発プロップファンの中型輸送機。短距離離着陸と巡航効率を重視した実飛行機を扱う。"
   },
   "sources": [
-    "https://www.antonov.com/en/history/an-70"
+    "https://www.antonov.com/en/history/an-70",
+    "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559655724163.jpg",
+    "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559655730810.jpg",
+    "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559655737030.jpg",
+    "https://janes.migavia.com/ukr/antonov/an-70.html",
+    "https://www.tehnorma.ru/normativbase/58/58195/index.htm",
+    "https://es.scribd.com/document/735970442/Group-1-Antonov-an-70",
+    "https://www.kommersant.ru/doc/517849",
+    "https://b-domke.de/AviationImages/Rarebird/3065.html"
   ],
   "specifications": {
     "機組員與載客": [
@@ -34,7 +42,7 @@
       ],
       [
         "機高",
-        "16.40 m"
+        "16.4 m"
       ]
     ],
     "重量": [
@@ -67,7 +75,14 @@
   "partOrder": [
     "overview",
     "engine",
-    "fuselage"
+    "fuselage",
+    "cockpit",
+    "windshield",
+    "wing",
+    "wingtip",
+    "vstab",
+    "hstab",
+    "gear"
   ],
   "parts": {
     "overview": {
@@ -78,9 +93,9 @@
       },
       "en": "OVERALL AIRFRAME",
       "summary": {
-        "zh": "四發槳扇式中型運輸機，原廠以短場與高效率巡航作為設計重點；本頁記錄實飛機型。",
-        "en": "A medium airlifter designed around four propfans, short-field access and efficient cruise. This entry covers the flown aircraft.",
-        "ja": "4発プロップファンの中型輸送機。短距離離着陸と巡航効率を重視した実飛行機を扱う。"
+        "zh": "安托諾夫 An-70 以四具槳扇配合高翼，讓槳流吹過襟翼，提升低速升力。模型取材自第二架原型機 UR-NTK，保留藍尾、紅翼尖和機鼻兩側的圓窗。",
+        "en": "Four propfans blow air over the high wing and flaps for lift at low speed. The model depicts the second prototype, UR-NTK, with its blue fin, red tips and round windows aft of the flight deck.",
+        "ja": "4基のプロップファンの後流を高翼のフラップに当て、低速時の揚力を高める。模型は試作2号機 UR-NTK をもとに、青い垂直尾翼、赤い翼端、操縦席後方の丸窓を再現した。"
       },
       "specs": [
         [
@@ -116,9 +131,9 @@
       },
       "en": "ENGINE",
       "summary": {
-        "zh": "D-27 槳扇驅動雙列反向轉動的槳葉；與有風扇涵道的渦扇引擎不同。",
-        "en": "Each D-27 drives two counter-rotating open blade rows, unlike a ducted turbofan.",
-        "ja": "D-27は2列の反転する露出ブレードを駆動し、ダクト付きターボファンとは異なる。"
+        "zh": "每具 D-27 帶動一組直徑 4.5 公尺的 SV-27 反轉槳扇。前排有 8 片彎刀形槳葉，後排有 6 片，兩排轉向相反。降低轉速後從側面看，可分辨兩排槳轂和變距動作。",
+        "en": "Each D-27 drives a 4.5 m SV-27 propfan. Eight curved blades in front turn opposite the six behind them. Slow the rotors and look from the side to see the two hubs and the blades changing pitch.",
+        "ja": "D-27 は直径 4.5 m の SV-27 を駆動する。前列8枚、後列6枚の湾曲したブレードが互いに逆方向に回る。回転を落として横から見ると、前後のハブとピッチの変化が分かる。"
       },
       "specs": [
         [
@@ -138,9 +153,9 @@
       },
       "en": "FUSELAGE / DOORS",
       "summary": {
-        "zh": "高翼與後部輸送坡道構成主貨艙；機身尾段為裝卸留出開口。",
-        "en": "A high wing and aft loading ramp define the cargo layout, leaving an opening beneath the rising tail.",
-        "ja": "高翼と後部ランプを備え、せり上がる尾部の下に荷役開口を配置する。"
+        "zh": "貨艙地板長 18.6 公尺，地板處寬 4 公尺，頂部設有四具電動吊具。將視角移到機尾，打開貨艙，觀察裝卸坡道和兩側尾門。模型的鉸鏈及開啟次序為示意。",
+        "en": "The hold has an 18.6 m floor, 4 m wide at deck level, with four electric hoists overhead. Watch the loading ramp and both side leaves from the rear. Hinge locations and opening sequence are approximate.",
+        "ja": "貨物室の床面は長さ18.6 m、幅4 m。天井に電動ホイスト4基を備える。後方から貨物扉を開き、ランプと左右の扉を見比べられる。ヒンジ位置と開閉順は推定。"
       },
       "specs": [
         [
@@ -148,6 +163,125 @@
           "40.65 m"
         ]
       ],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Flight deck",
+        "ja": "操縦室"
+      },
+      "en": "Flight deck",
+      "summary": {
+        "zh": "這架 UR-NTK 的駕駛艙設在短而下斜的機鼻上方。從側面看，風擋後方有一扇醒目的圓形舷窗，左側登機門則位在圓窗後下方。",
+        "en": "The flight deck sits above the short sloping nose. On UR-NTK a large round window lies behind the cockpit glazing. Look below and aft of it on the left for the crew door.",
+        "ja": "UR-NTK の操縦席は短く傾斜した機首の上にある。側面から見ると風防の後ろに大きな丸窓があり、左側ではその斜め後ろ下方に乗員用の扉が見える。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windscreen",
+        "ja": "風防"
+      },
+      "en": "Windscreen",
+      "summary": {
+        "zh": "從機首往後看，兩片前窗在中央窗柱相接，每側另有兩片側窗依機身弧度向後轉折。沿著下緣看，可以分辨前窗與靠近圓形舷窗的最後一片側窗。",
+        "en": "Two front windscreens meet at the centre post. Follow the lower edge aft through two more panes per side. The large round window farther back is separate from the windshield.",
+        "ja": "正面の2枚の風防は中央の支柱で接し、左右に各2枚の側窓が続く。下端の線を後方へたどると、独立した丸窓との違いを確認できる。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "UR-NTK 的白色機翼往外逐漸縮窄，翼端有紅色塗裝。從機頭看，可以比較左右翼尖的高度和航行燈位置，紅色塗裝兩邊都有，航行燈則為左紅右綠。",
+        "en": "The white wings taper to rounded tips, both painted red on UR-NTK. The position lights are different colours, red on the aircraft’s left and green on its right.",
+        "ja": "白い主翼は外側に向かって細くなり、UR-NTK の丸い翼端は左右とも赤く塗られている。航法灯は機体の左が赤、右が緑。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "從側面可見三排主輪。每排左右各一對，再加上兩個前輪，全機共有 14 個機輪。前輪滑行轉向範圍為左右各 55°。收輪時可從斜下方觀察支柱與兩側輪艙，內部連桿和關門順序為展示推估。",
+        "en": "Each side carries three tandem pairs of main wheels. With the twin nose wheels there are 14 tyres. Nose steering reaches 55° either way. Watch the main legs fold into the side fairings from below. Internal links and door timing are illustrative.",
+        "ja": "主脚は左右に各3組の複車輪を備え、前脚の2輪を合わせて計14輪。前輪は左右各55°まで操向できる。斜め下から見ると主脚が側部のフェアリングに収まる様子が分かる。内部リンクと扉の作動順は推定。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "每側機翼有內外兩組雙縫襟翼。將襟翼放到底，前段偏轉 60°，後段再多轉 20°，總偏轉達 80°。外側襟翼前方各有三片擾流板。從翼下可看見襟翼滑軌整流罩的活動後段。",
+        "en": "Two double-slotted flaps span each wing. At full extension the forward element turns 60° and the rear one adds 20°, reaching 80°. Three spoilers sit ahead of each outer flap. Look underneath for the moving rear fairings.",
+        "ja": "左右の主翼に内外2組ずつの二重隙間フラップを備える。最大時は前段が60°、後段はさらに20°曲がり計80°になる。外側フラップの前には各3枚のスポイラーがあり、翼下からはフェアリング後部の動きも見える。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Fin",
+        "ja": "垂直尾翼"
+      },
+      "en": "Fin",
+      "summary": {
+        "zh": "UR-NTK 的單片藍色垂尾向後傾斜，頂部有白色整流罩。方向舵沿高度分成三段，每段各有兩道鉸鏈。從斜上方轉動方向舵，能看見後緣多彎一道。",
+        "en": "UR-NTK has a single swept blue fin with a white tip fairing. Its rudder has three sections stacked vertically. Each has two hinges, so an overhead view reveals the extra bend in the trailing edge.",
+        "ja": "UR-NTKは後退した青い垂直尾翼を1枚持ち、頂部に白いフェアリングが付く。方向舵は上下3分割で、各段に二つのヒンジがある。斜め上から見ると後縁がさらに折れ曲がるのが分かる。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Tailplane",
+        "ja": "水平尾翼"
+      },
+      "en": "Tailplane",
+      "summary": {
+        "zh": "水平尾翼裝在後機身兩側。從後側操作升降舵，可以看到前段先帶動後段，後段再繞第二根鉸鏈偏轉。實機的平尾前緣另有自動縫翼，模型把它接到縫翼滑桿，方便觀察。",
+        "en": "The tailplane attaches to the sides of the aft fuselage. As the front elevator element rotates, the aft element deflects further on a second hinge. The real tailplane has automatic leading-edge slats. In this model the slat slider moves them for inspection.",
+        "ja": "水平尾翼は後部胴体の両側に付く。昇降舵の前段が後段を伴って動き、後段がもう一つのヒンジでさらに曲がる。実機の水平尾翼前縁には自動スラットがあり、模型ではスラットのスライダーで動きを確認できる。"
+      },
+      "specs": [],
       "fact": {},
       "bullets": [],
       "images": []

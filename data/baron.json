@@ -6,7 +6,11 @@
     "ja": "グラスコックピットと高い巡航性能を備える6座双発ピストン機です。"
   },
   "sources": [
-    "https://beechcraft.txtav.com/en/baron-g58"
+    "https://txtav.com/-/media/textron-aviation/images/demo-downloads/baron/baron-g58-specification-and-description.pdf",
+    "https://africair.com/wp-content/uploads/2016/03/Baron-G58-Specification-Description-TH-2453-to-TBD-Revision-A.pdf#page=12",
+    "https://www.abul.org.br/biblioteca-digital/182/download#page=125",
+    "https://www.carolinajet.com/aircraft-1/2014-beechcraft-g58baron-n592wt-ke98l-5pht2-bm5yl-e7ps6-jxsnw",
+    "https://manualzz.com/doc/54716267/beechcraft-baron-g58-pilot-operating-handbook"
   ],
   "specifications": {
     "機組員與載客": [
@@ -22,13 +26,33 @@
     "尺寸": [
       [
         "翼展",
-        "11.5 m"
+        "11.53 m"
+      ],
+      [
+        "全長",
+        "9.09 m"
+      ],
+      [
+        "機高",
+        "2.97 m"
+      ],
+      [
+        "翼面積",
+        "18.51 m²"
       ]
     ],
     "性能": [
       [
-        "飛行距離（滿載）",
+        "條件航程",
         "2,741 km (1,480 nmi)"
+      ],
+      [
+        "巡航速度",
+        "202 KTAS (374 km/h)"
+      ],
+      [
+        "最大起飛重量（MTOW）",
+        "2,495 kg"
       ]
     ],
     "發動機": [
@@ -37,5 +61,193 @@
         "2 × Continental IO-550-C"
       ]
     ]
-  }
+  },
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "外觀",
+        "en": "Exterior",
+        "ja": "外観"
+      },
+      "en": "Exterior",
+      "summary": {
+        "zh": "辨認 G58 時，可先看低翼上的兩具三葉槳、長機鼻和上揚的機尾。機身右側依序有行李門、前座艙門及後排對開門。",
+        "en": "Look for twin three-blade propellers on the low wing, a long nose and a rising underside aft. The right side carries a nose baggage door, the front cabin door and a pair of utility doors.",
+        "ja": "低翼の左右にある三枚羽根のプロペラ、長い機首、後方でせり上がる胴体下面が目印です。右側には機首荷物室扉、前方搭乗扉、後部の観音開き扉が並びます。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "原廠的 1,480 海里是最大轉場航程，條件包含單人駕駛與目視飛行備份燃油。",
+        "en": "The quoted 1,480 nautical miles is a maximum ferry range with one pilot and VFR fuel reserves.",
+        "ja": "公称1,480海里は、操縦士1名と有視界飛行の予備燃料を前提にした最大フェリー航続距離です。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "機鼻行李門向上掀，前座艙門向機首方向開啟。後排兩片門朝相反方向打開，中間沒有固定門柱，方便裝載。",
+        "en": "The nose baggage lid lifts up and the forward entry door swings toward the nose. The aft leaves swing apart without a fixed post between them for easier loading.",
+        "ja": "機首の荷物室扉は上へ、前方搭乗扉は機首側へ開きます。後部の扉は左右に開き、中央に固定の柱がないため荷物を積み込みやすくなっています。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Flight deck",
+        "ja": "操縦室"
+      },
+      "en": "Flight deck",
+      "summary": {
+        "zh": "兩具操縱盤前方是並列的電子儀表。由右前門進入前座，後方乘客可由機翼後緣旁的對開門進出。",
+        "en": "Two control wheels face the glass instrument panel. The flight deck is entered from the forward right side, while passengers can use the wide doors by the wing trailing edge.",
+        "ja": "左右の操縦輪の前にディスプレイが並びます。操縦席には右前方の扉から、後席には主翼後縁付近の大きな扉から乗り込みます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windscreen",
+        "ja": "風防"
+      },
+      "en": "Windscreen",
+      "summary": {
+        "zh": "正面是一整片弧形壓克力風擋，中央沒有分隔柱。從斜前方可看到風擋外緣與梯形側窗之間的斜柱。",
+        "en": "A single curved acrylic windscreen spans the nose without a centre post. From a front quarter view, note the sloping post between the screen and each trapezoidal side window.",
+        "ja": "正面は中央に支柱のない一枚もののアクリル製風防です。斜め前からは、風防と台形の側窓の間にある傾いた支柱が見えます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "平緩的圓弧翼尖內裝有航行燈、防撞燈和識別燈。從駕駛員向前看的方向辨認，左舷紅、右舷綠。",
+        "en": "The rounded tips house position, anti-collision and recognition lights. Looking forward from the cockpit, the left position light is red and the right one green.",
+        "ja": "丸みのある翼端に位置灯、衝突防止灯、識別灯を備えます。操縦席から前を見て左の位置灯は赤、右は緑です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "前輪向後收入機鼻，主輪向內折入主翼。外側輪艙門固定在支柱上，內側門在輪組通過時打開，放輪完成後再次關閉。",
+        "en": "The nosewheel folds aft and the main wheels swing inward into the wings. Each outer door rides on the strut. The inboard doors open for the wheels and close again after extension.",
+        "ja": "前脚は後方へ、主脚は内側へ折れて主翼に収まります。外側の扉は支柱と一緒に動き、内側の扉は車輪が通るときに開き、脚を下ろし終えると再び閉じます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "主翼沿四分之一翼弦線的後掠角為 0°。機翼由翼根向外逐漸變窄並上揚，後緣內段是電動襟翼，外段是副翼。",
+        "en": "Quarter-chord sweep is zero. Each wing tapers and rises toward the tip. The electrically driven flaps are inboard of the ailerons.",
+        "ja": "主翼の四分の一翼弦線の後退角は0度です。翼端に向かって細くなる上反角付きの翼で、後縁の内側には電動フラップ、外側には補助翼があります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "engine": {
+      "name": {
+        "zh": "動力系統",
+        "en": "Powerplant",
+        "ja": "動力装置"
+      },
+      "en": "Powerplant",
+      "summary": {
+        "zh": "左右各一具 300 hp 的 Continental IO-550-C，驅動 McCauley 三葉定速槳。打開檢修蓋可看到水平對臥汽缸與散熱鰭片的配置。",
+        "en": "Each 300 hp Continental IO-550-C turns a three-blade McCauley constant-speed propeller. Open the cowls to see the opposed cylinders and cooling fins.",
+        "ja": "左右のコンチネンタル IO-550-C は各300馬力で、マコーリー製の三枚羽根定速プロペラを駆動します。カウルを開けると水平対向シリンダーと冷却フィンが見えます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Fin",
+        "ja": "垂直尾翼"
+      },
+      "en": "Fin",
+      "summary": {
+        "zh": "單片垂直尾翼的前緣向後傾斜，根部平滑接入機背。方向舵後緣的小片舵面用於偏航配平。",
+        "en": "The swept leading edge of the single fin blends into the upper fuselage. The smaller surface on the rudder trailing edge provides yaw trim.",
+        "ja": "垂直尾翼の前縁は後退し、根元は胴体上面へ滑らかにつながります。方向舵の後縁にヨーのトリムタブがあります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Tailplane",
+        "ja": "水平尾翼"
+      },
+      "en": "Tailplane",
+      "summary": {
+        "zh": "水平尾翼跨距 4.85 公尺，安裝在垂直尾翼根部附近。升降舵後緣的配平片會隨主舵面移動，也可以另行調整。",
+        "en": "The 4.85 m horizontal tail is mounted near the fin root. Its trim tabs follow the elevators and can also be deflected separately.",
+        "ja": "幅4.85 mの水平尾翼は垂直尾翼の根元付近に取り付けられています。後縁のトリムタブは昇降舵に追従し、個別の調整もできます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    }
+  },
+  "partOrder": [
+    "overview",
+    "fuselage",
+    "cockpit",
+    "windshield",
+    "wing",
+    "wingtip",
+    "engine",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }

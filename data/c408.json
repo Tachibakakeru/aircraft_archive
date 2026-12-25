@@ -6,7 +6,16 @@
     "ja": "旅客・貨物任務に対応する高翼双発コミューター輸送機です。"
   },
   "sources": [
-    "https://cessna.txtav.com/en/turboprop/skycourier"
+    "https://cessna.txtav.com/en/turboprop/skycourier-freighter",
+    "https://cessna.txtav.com/en/turboprop/skycourier-passenger",
+    "https://media.txtav.com/214172-textron-aviation-celebrates-first-delivery-of-the-new-cessna-skycourier-to-launch-customer-fedex-express/",
+    "https://openairdocs.org/files/sha256/39/5f/395fb11926b51a3d393d2da84a43495d3f3d7a33d564009b0cfc4e987781ed13#page=3",
+    "https://absoluteaviation.co.za/wp-content/uploads/2023/02/skycourier_freighter_brochure.pdf#page=5",
+    "https://cessna.txtav.com/-/media/cessna/images/aircraft/turboprop/skycourier-freight/specs/skycourier_freight_length.png",
+    "https://cessna.txtav.com/-/media/cessna/images/aircraft/turboprop/skycourier-freight/specs/skycourier_freight_wingspan.png",
+    "https://cessna.txtav.com/-/media/cessna/images/aircraft/turboprop/skycourier-freight/exterior-gallery/skycourier-freighter-ext-gear.jpg",
+    "https://cessna.txtav.com/-/media/cessna/images/aircraft/turboprop/skycourier-freight/main-gallery/option-roller-system.jpg",
+    "https://d21buns5ku92am.cloudfront.net/69280/images/429069-_1KS8187-b38813-original-1652106909.jpg"
   ],
   "specifications": {
     "機組員與載客": [
@@ -22,12 +31,24 @@
     "尺寸": [
       [
         "翼展",
-        "22.0 m"
+        "22.02 m"
+      ],
+      [
+        "全長",
+        "16.8 m"
+      ],
+      [
+        "機高",
+        "6.3 m"
       ]
     ],
     "性能": [
       [
-        "飛行距離（滿載）",
+        "最大航程（貨機）",
+        "1,741 km (940 nmi)"
+      ],
+      [
+        "最大航程（客機）",
         "1,704 km (920 nmi)"
       ]
     ],
@@ -59,9 +80,9 @@
       },
       "en": "FUSELAGE",
       "summary": {
-        "zh": "方正非加壓機身提供平整貨艙截面，貨運型左側大型門可直接裝卸 LD3；客運型可設 19 席與大型側門。高機頂與垂直側壁強調實用性。",
-        "en": "The boxy unpressurised fuselage provides a regular cargo section. A large left door accepts LD3 containers on freighters, while passenger layouts carry 19 seats with a large side door. Tall, vertical sidewalls emphasise utility.",
-        "ja": "箱形非与圧胴体は規則的な貨物断面を持ち、貨物型左側大型扉からLD3を直接搭載できます。旅客型は19席と大型側扉を備え、高い機体と垂直側壁が実用性を示します。"
+        "zh": "機翼後方左側有一扇上掀式貨門，寬 2.20 公尺、高 1.75 公尺。門內可看到滾輪與導軌。貨機版可裝三個 LD3 貨櫃，客機版最多載 19 名旅客。",
+        "en": "An upward-opening door aft of the left wing measures 2.20 m wide by 1.75 m high. Open it to see the loading rollers and tracks. The freighter takes three LD3 containers. The passenger version seats up to 19.",
+        "ja": "左主翼後方に幅2.20 m、高さ1.75 mの上開き貨物扉があり、開くと床のローラーとレールが見える。貨物型はLD3コンテナ3個、旅客型は最大19人に対応する。"
       },
       "specs": [
         [
@@ -85,9 +106,9 @@
       },
       "en": "WING",
       "summary": {
-        "zh": "約 22 公尺的懸臂高翼讓發動機與螺旋槳遠離地面，並提供大型襟翼以支援短場操作。無支柱設計使貨門與機身側面保持暢通。",
-        "en": "The roughly 22-metre cantilever high wing keeps engines and propellers clear of the ground and uses large flaps for short-field performance. Its strutless design leaves the cargo door and fuselage sides unobstructed.",
-        "ja": "約22 mの片持ち高翼はエンジンとプロペラの地上高を確保し、大型フラップで短距離性能を得ます。支柱がなく貨物扉と胴体側面を妨げません。"
+        "zh": "翼展 22.02 公尺，翼面積 40.97 平方公尺。左右各一支斜撐從主輪上方接到短艙外側的翼底。內側襟翼落下時可看到下置鉸鏈，外側為副翼，右副翼帶配平片。",
+        "en": "The 22.02 m wing has an area of 40.97 m². Each strut runs from the main gear stub to the wing outboard of the nacelle. The inboard flaps ride on offset hinges. Only the right aileron carries a trim tab.",
+        "ja": "翼幅22.02 m、翼面積40.97 m²。主脚取付部からナセル外側の主翼下面へ支柱が伸びる。内翼フラップは下方のヒンジで動き、外翼の補助翼は右側にトリムタブが付く。"
       },
       "specs": [
         [
@@ -96,9 +117,9 @@
         ]
       ],
       "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
+        "zh": "型別認證列出四個襟翼位置，依序為收上、10°、20° 與全放 35°。左右副翼則各可上下偏轉 17.5°。",
+        "en": "The certified flap positions are up, 10°, 20° and full at 35°. Both ailerons have 17.5° of travel each way.",
+        "ja": "フラップは格納、10°、20°、全開35°の4位置。左右の補助翼は上下とも17.5°動く。"
       },
       "bullets": [],
       "images": []
@@ -111,9 +132,9 @@
       },
       "en": "ENGINE",
       "summary": {
-        "zh": "兩具 PT6A-65SC 驅動四葉 McCauley 螺旋槳，短艙位於高翼前緣。反推與低速推力協助縮短落地滑跑並提升貨運機場適應性。",
-        "en": "Two PT6A-65SC engines drive four-blade McCauley propellers from nacelles on the high wing. Reverse thrust and low-speed pull shorten landing roll and support cargo-airfield operations.",
-        "ja": "高翼ナセルの2基のPT6A-65SCが4枚McCauleyプロペラを駆動します。逆推力と低速推力が着陸滑走を短縮し貨物空港への適応性を高めます。"
+        "zh": "每具 PT6A-65SC 額定 1,110 軸馬力，驅動直徑 110 英吋的 McCauley 四葉鋁槳。從正面可見槳轂下方的進氣口，外側排氣管抬得比內側高。",
+        "en": "Each 1,110 shp PT6A-65SC drives a 110-inch McCauley four-blade aluminium propeller. From the front, compare the intake under each spinner and the higher outboard exhaust stack with the low inboard outlet.",
+        "ja": "各1,110軸馬力のPT6A-65SCが直径110インチのマッコーリー製アルミ4枚羽根を駆動。スピナー直下に吸気口があり、外側排気管は内側より高い。"
       },
       "specs": [
         [
@@ -122,9 +143,9 @@
         ]
       ],
       "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
+        "zh": "槳距展示以 15° 為基準，反槳和順槳端點取自型別證書。模型轉速已放慢，便於觀察。",
+        "en": "The pitch display starts at an illustrative 15° and uses the certified reverse and feather limits. Rotation is slowed for viewing.",
+        "ja": "表示上の基準ピッチは15°。リバースとフェザーの端点は型式証明資料に合わせ、回転を見やすく減速している。"
       },
       "bullets": [],
       "images": []
@@ -137,9 +158,9 @@
       },
       "en": "VERTICAL STABILIZER",
       "summary": {
-        "zh": "高大的單垂尾與方向舵控制雙發不對稱推力，前緣以圓滑背鰭連接機身。尾翼位於水平尾翼中央上方，但並非 T 尾。",
-        "en": "A tall single fin and rudder control asymmetric twin-engine thrust, with a smooth dorsal transition into the fuselage. The fin rises above the centrally mounted tailplane but does not form a T-tail.",
-        "ja": "高い単一垂直尾翼と方向舵が双発の非対称推力を制御し、前縁は滑らかなドーサル部で胴体へつながります。水平尾翼上に伸びますがT尾翼ではありません。"
+        "zh": "從機背的小背鰭向上延伸，後掠垂尾前緣可見黑色除冰套。方向舵止擋為左右各 30.5°，後緣配平片另可左右各偏 11°。",
+        "en": "The dorsal fairing blends into the swept fin with its black leading-edge boot. The rudder travels 30.5° either side of neutral, with a separate 11° trim tab in each direction.",
+        "ja": "背びれ状のフェアリングから後退した垂直尾翼につながり、前縁に黒いブーツがある。方向舵は左右各30.5°、トリムタブは左右各11°動く。"
       },
       "specs": [],
       "fact": {
@@ -158,9 +179,9 @@
       },
       "en": "HORIZONTAL STABILIZER",
       "summary": {
-        "zh": "水平尾翼裝在後機身中段，位置高於 Twin Otter 的低置尾翼但低於 T 尾頂端。傳統升降舵提供俯仰控制。",
-        "en": "The horizontal tail mounts midway up the aft fuselage, higher than the Twin Otter's low tailplane but below a T-tail position. Conventional elevators provide pitch control.",
-        "ja": "水平尾翼は後部胴体中段に付き、Twin Otterの低位置尾翼より高くT尾翼頂部より低い位置です。通常の昇降舵でピッチを制御します。"
+        "zh": "水平尾翼裝在垂尾頂端附近，垂尾尖端略高於平尾。後緣的升降舵上偏 24°、下偏 15°，配平片上偏 6.5°、下偏 13°。",
+        "en": "The horizontal stabilizer sits near the top of the fin, just below the fin cap. Elevator travel is 24° up and 15° down, with 6.5° up and 13° down for the trim tab.",
+        "ja": "水平尾翼は垂直尾翼上端の少し下にある。昇降舵は上24°・下15°、トリムタブは上6.5°・下13°まで動く。"
       },
       "specs": [],
       "fact": {
@@ -179,9 +200,9 @@
       },
       "en": "LANDING GEAR",
       "summary": {
-        "zh": "固定前三點式起落架採低壓輪胎與堅固支柱，不設收納艙門。這降低重量與維護複雜度，適合高頻貨運和條件較差跑道。",
-        "en": "Fixed tricycle landing gear uses robust struts and tyres without retraction doors. This reduces weight and maintenance complexity for frequent freight work and less-prepared runways.",
-        "ja": "固定前輪式降着装置は頑丈な支柱とタイヤを使い格納扉を持ちません。重量と整備複雑性を抑え、高頻度貨物運航と条件の悪い滑走路に適します。"
+        "zh": "固定式前三點起落架的軸距 6.07 公尺、主輪輪距 3.76 公尺。前輪可轉向，主輪支柱內側有煞車與扭力臂，離地後三輪保持外露。",
+        "en": "The fixed tricycle gear has a 6.07 m wheelbase and a 3.76 m track. The nosewheel steers. Look behind each main wheel for the brake and torque links. All three wheels stay exposed after takeoff.",
+        "ja": "前輪式の固定脚で、ホイールベース6.07 m、主輪間隔3.76 m。前輪は操向でき、主輪内側にブレーキとトルクリンクがある。離陸後も3輪が見える。"
       },
       "specs": [
         [
@@ -199,9 +220,9 @@
     },
     "overview": {
       "summary": {
-        "zh": "Cessna 408 SkyCourier 是 19 席或三個 LD3 貨櫃級的高翼雙發通勤運輸機，從設計初期即兼顧客運與貨運。固定起落架、巨大貨門與無翼支柱高翼是外觀重點。",
-        "en": "The Cessna 408 SkyCourier is a high-wing twin commuter for 19 passengers or three LD3 containers, designed from the outset for passenger and freight work. Fixed gear, a huge cargo door and an unbraced high wing define it.",
-        "ja": "Cessna 408 SkyCourierは19名またはLD3コンテナ3個を運ぶ高翼双発コミューターで、当初から旅客・貨物双方を想定しています。固定脚、大型貨物扉、支柱なし高翼が特徴です。"
+        "zh": "Cessna 408 SkyCourier 有客運與貨運等構型。這架採首架交付給 FedEx 的 N408FE 白紫配色，側面沒有客艙窗。找出主輪上方的斜撐、四葉槳和高置平尾，就能和單發 Caravan 區分。",
+        "en": "The SkyCourier family includes passenger and freight variants. This model depicts the windowless cargo cabin and purple tail of N408FE, the first aircraft delivered to FedEx. Look for the diagonal braces above the main wheels, twin four-bladed propellers and high tailplane.",
+        "ja": "旅客型と貨物型があるスカイクーリエのうち、フェデックスへの初号機 N408FE を再現。貨物室には側窓がない。主脚上から伸びる支柱、左右の4枚羽根プロペラ、高い水平尾翼が単発のキャラバンとの識別点。"
       },
       "fact": {
         "zh": "",
@@ -219,9 +240,9 @@
     },
     "cockpit": {
       "summary": {
-        "zh": "雙人座艙以短場與通勤任務為核心，配置現代化顯示器、導航與發動機監控。大型前窗提供進場、未鋪設跑道與地面操作所需視野。",
-        "en": "The two-crew cockpit is arranged around commuter and short-field work, with modern displays, navigation and engine monitoring. Large forward windows support approaches, unpaved-strip and ground operations.",
-        "ja": "2名乗務の操縦室は通勤・短距離滑走路任務を中心に、現代的表示、航法、エンジン監視を備えます。大型前窓が進入、未舗装滑走路、地上運用の視界を確保します。"
+        "zh": "兩位駕駛各有一扇向前鉸接的側門。從側門可看到並排座椅、駕駛盤和中央油門座，飛航資訊由 Garmin G1000 NXi 整合顯示。",
+        "en": "Each flight deck seat has its own forward-hinged door. The cockpit has two yokes, a central power quadrant and Garmin G1000 NXi avionics.",
+        "ja": "操縦席の左右には前側にヒンジのある専用扉が付く。操縦輪と中央のパワーレバーを備え、Garmin G1000 NXiに飛行情報を集約する。"
       },
       "fact": {
         "zh": "",
@@ -239,9 +260,9 @@
     },
     "windshield": {
       "summary": {
-        "zh": "寬大的多片式駕駛艙外窗兼顧前下方與側向視野，適合低高度、短場及偏遠地區操作。各型窗柱與機鼻比例不同，可配合發動機與起落架辨認。",
-        "en": "Large multi-pane flight-deck glazing provides forward-downward and side visibility for low-level, short-field and remote operations. Pillar and nose proportions vary by type and should be read with engines and landing gear.",
-        "ja": "大型の分割操縦室窓は前下方と側方視界を確保し、低高度・短距離・遠隔地運用に適します。窓柱と機首比率は型式ごとに異なり、エンジンや脚と併せて識別します。"
+        "zh": "兩片前風擋在機鼻中線相接，下緣往外側略降。梯形側窗跟著駕駛門開啟，前風擋和雨刷則留在機身。",
+        "en": "Two windscreens meet at the centre post. Their lower edges dip outboard. Each trapezoidal side window travels with its door while the windscreen and wipers stay fixed.",
+        "ja": "左右の前面窓は中央の柱で接し、下縁は外側で低くなる。台形の側窓は操縦室扉と一緒に動き、前面窓とワイパーは機体側に残る。"
       },
       "fact": {
         "zh": "",
@@ -259,9 +280,9 @@
     },
     "wingtip": {
       "summary": {
-        "zh": "懸臂高翼末端略為上翹且無獨立翼尖小翼，燈具整合於翼尖。與 Twin Otter 相比，SkyCourier 沒有外部翼支柱。",
-        "en": "The cantilever high wing ends in a mildly swept/upturned tip without a separate winglet, with lights integrated at the end. Unlike the Twin Otter, the SkyCourier has no external wing struts.",
-        "ja": "片持ち高翼は独立ウイングレットなしの緩い後退・上反翼端で灯火を統合します。Twin Otterと異なり外部翼支柱がありません。"
+        "zh": "外翼後緣向前收窄，前緣有一道短翼刀。黑色除冰套延伸到翼尖附近，末端是圓角燈罩，左紅右綠。",
+        "en": "The trailing edge sweeps forward as the outer wing tapers. A short fence wraps around the leading edge. A black de-icing boot ends near the rounded tip and its red port or green starboard light.",
+        "ja": "外翼は後縁が前進して細くなり、前縁を囲む短いフェンスがある。黒い防氷ブーツの先に丸い翼端灯があり、左は赤、右は緑。"
       },
       "fact": {
         "zh": "",

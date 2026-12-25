@@ -6,7 +6,10 @@
     "ja": "初等・クロスカントリー・曲技滑翔訓練に使われる、現行改良型の2座ASK 21です。"
   },
   "sources": [
-    "https://www.alexander-schleicher.de/en/flugzeuge/ask-21-b/"
+    "https://www.alexander-schleicher.de/en/flugzeuge/ask-21-b/",
+    "https://www.alexander-schleicher.de/wp-content/uploads/2019/02/21B-3SA.jpg",
+    "https://www.alexander-schleicher.de/wp-content/uploads/2019/04/AS-Einzelprosp-21-B-d-e-03-2019-u-k.pdf",
+    "https://ddsc.org.au/wp-content/uploads/2023/06/ASK-21B-Maintenance-Manual-2023-6-5.pdf#page=47"
   ],
   "partOrder": [
     "overview",
@@ -63,9 +66,9 @@
       },
       "en": "COCKPIT",
       "summary": {
-        "zh": "寬敞串列雙座配完整雙操縱系統，前席供學員、後席供教練，透明罩提供良好示範視野。",
-        "en": "A roomy tandem cockpit has full dual controls, with student forward and instructor aft beneath a broad training canopy.",
-        "ja": "広いタンデム2座は完全複操縦で、前席訓練生・後席教官を大型キャノピーが覆います。"
+        "zh": "雙座串列教練機。前座儀表板會隨前艙罩向上翻，讓出進出空間。後座儀表板另有支架，兩側設有握把。",
+        "en": "This tandem trainer lifts the front panel with the forward canopy for easier entry. A separate support with handholds carries the rear instrument panel.",
+        "ja": "縦列複座の練習機です。前席計器板は前席キャノピーと一緒に跳ね上がり、乗降スペースを確保します。後席計器板には専用の支柱と左右のグリップがあります。"
       },
       "specs": [],
       "fact": {
@@ -97,9 +100,9 @@
       },
       "en": "COCKPIT WINDOWS",
       "summary": {
-        "zh": "大面積透明罩／風擋提供前方與側向視野，其窗框與座艙罩輪廓也是辨識該機型的重要線索。",
-        "en": "Large windshield or canopy glazing provides forward and side visibility; its framing is also a useful identification cue.",
-        "ja": "大型風防／キャノピーが前方・側方視界を提供し、窓枠形状も機種識別の手掛かりです。"
+        "zh": "前後兩片座艙罩分別向機鼻及機尾方向開啟。透明罩側面可見小通風窗與滑軌。模型將開啟時間錯開，方便觀察兩道窗框。",
+        "en": "The two canopies open towards the nose and tail respectively. Look for the sliding vents on the sides. The model staggers the openings to show how the two bows clear each other.",
+        "ja": "前席のキャノピーは機首側、後席は機尾側へ開きます。側面にはスライド式の換気窓があります。模型では窓枠の動きが分かるように開くタイミングをずらしています。"
       },
       "specs": [],
       "fact": {
@@ -194,9 +197,9 @@
       },
       "en": "MAIN WING",
       "summary": {
-        "zh": "17 m 中置翼沒有襟翼，使用副翼與上翼面擾流板；簡化操控有利於基礎及特技訓練。",
-        "en": "The 17 m mid-wing has no flaps, using ailerons and upper-surface airbrakes for simple primary and aerobatic training.",
-        "ja": "17m中翼はフラップを持たず、補助翼と上面エアブレーキで初等・曲技訓練を簡潔にします。"
+        "zh": "翼展 17 公尺，翼面積 17.95 平方公尺，上反角 4°。每側 1.36 公尺長的減速板從上翼面升起。副翼採差動設計，標稱上偏 33.9°、下偏 12.4°。",
+        "en": "The 17 m wing has an area of 17.95 m² and 4° dihedral. A 1.36 m air brake rises from each upper wing surface. Differential aileron travel is nominally 33.9° up and 12.4° down.",
+        "ja": "翼幅17 m、翼面積17.95 m²、上反角4°。左右の上面から長さ1.36 m のエアブレーキが展開します。差動式補助翼の標準舵角は上33.9°、下12.4°です。"
       },
       "specs": [],
       "fact": {
@@ -228,9 +231,9 @@
       },
       "en": "VERTICAL STABILIZER",
       "summary": {
-        "zh": "單一垂直尾翼與方向舵提供航向穩定及側滑修正，尺寸配合低速控制需求。",
-        "en": "A single fin and rudder provide directional stability and sideslip correction, sized for low-speed authority.",
-        "ja": "単一垂直尾翼と方向舵が方向安定と横滑り修正を担い、低速操縦に合わせた面積を持ちます。"
+        "zh": "垂直尾翼根部較寬，方向舵左右標稱偏角各 27.8°。",
+        "en": "The fin broadens at the root. Nominal rudder travel is 27.8° to either side.",
+        "ja": "垂直尾翼は根元が広く、方向舵の標準舵角は左右各27.8°です。"
       },
       "specs": [],
       "fact": {
@@ -262,9 +265,9 @@
       },
       "en": "HORIZONTAL STABILIZER",
       "summary": {
-        "zh": "T 型水平尾翼高置於垂尾頂端，避開主翼尾流與地面碰撞，也是 ASK 21 家族辨識點。",
-        "en": "The high T-tail clears wing wake and ground contact and is a defining ASK 21 family feature.",
-        "ja": "高いT字水平尾翼は主翼後流と地面接触を避け、ASK 21系の特徴です。"
+        "zh": "T 形水平尾翼翼展 3.1 公尺。升降舵標稱上偏 22.6°、下偏 16.2°。",
+        "en": "The T-tail spans 3.1 m. Nominal elevator travel is 22.6° up and 16.2° down.",
+        "ja": "T字尾翼の水平尾翼幅は3.1 m。昇降舵の標準舵角は上22.6°、下16.2°です。"
       },
       "specs": [],
       "fact": {
@@ -283,9 +286,9 @@
       },
       "en": "LANDING GEAR",
       "summary": {
-        "zh": "固定主輪、機鼻輪與尾輪讓訓練起降更穩定；翼尖仍設滑橇以承受停止時的接地。",
-        "en": "Fixed main, nose and tail wheels improve training stability, while tip skids protect the wing when it settles after stopping.",
-        "ja": "固定主輪、前輪、尾輪が訓練着陸を安定させ、停止時は翼端スキッドが翼を保護します。"
+        "zh": "固定式起落架。地面靜置時由前輪與直徑 380 毫米的主輪支撐，尾輪離地。主輪開口周圍有柔性密封，降低泥沙進入的機會。",
+        "en": "The glider rests on its fixed nosewheel and 380 mm main wheel with the tailwheel clear. A flexible seal helps keep dirt out of the main-wheel opening.",
+        "ja": "前輪と直径380 mm の主輪で機体を支え、静止時は尾輪が浮きます。固定式主輪の開口部には泥や砂の侵入を抑える柔軟なシールがあります。"
       },
       "specs": [],
       "fact": {

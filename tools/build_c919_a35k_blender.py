@@ -367,6 +367,9 @@ def rolling_gear(tag,side,kit=None):
         bar('Axle'+suffix,centre-Vector((0,gap,0)),centre+Vector((0,gap,0)),.078,'steel',low)
         for sign in (1,-1):
             hub=centre+Vector((0,sign*gap,0))
+            if hasattr(kit,'wheel'):
+                kit.wheel(tag,hub,wheel,hub.z,width)
+                continue
             d.wheel(tag,hub,wheel,hub.z,width)
             face=hub+Vector((0,sign*(width/2+.007),0))
             c.rod('Brake cap '+tag,face,face+Vector((0,sign*.017,0)),.21*hub.z,d.M['trim'],'gear',wheel)

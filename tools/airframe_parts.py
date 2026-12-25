@@ -39,9 +39,9 @@ def tube(name,pts,r,mat,part,key=None):
     for a,b in zip(pts,pts[1:]):
         rod(name,a,b,r,mat,part,key)
 
-def tire(name,pt,r,w,key,part='gear'):
+def tire(name,pt,r,w,key,part='gear',sides=32):
     x,y,z=pt
-    strip(name,[[(x+r*s*cos(a),y+w*f,z+r*s*sin(a)) for a in span(0,tau,32)[:-1]]
+    strip(name,[[(x+r*s*cos(a),y+w*f,z+r*s*sin(a)) for a in span(0,tau,sides)[:-1]]
                 for s,f in [(1,0),(.987,.29),(.88,.49),(.61,.51),(.49,.47),
                             (.48,-.47),(.61,-.51),(.88,-.49),(.987,-.29),(1,0)]],
           'dark',part,key,True)

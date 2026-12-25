@@ -7,7 +7,10 @@
   },
   "sources": [
     "https://beechcraft.txtav.com/en/denali",
-    "https://beechcraft.txtav.com/-/media/beechcraft/files/product-card/denali_product_card.ashx#page=2"
+    "https://beechcraft.txtav.com/-/media/beechcraft/files/product-card/denali_product_card.ashx#page=2",
+    "https://cessna.txtav.com/-/media/beechcraft/files/brochures/txtav_beechcraft_denali_brochure.pdf",
+    "https://fly.txtav.com/2020_02_CN_TP-Denali-Insider-Landing-Page_Landing-Page.html?values=Denali",
+    "https://txtav.com/events/oshkosh"
   ],
   "specifications": {
     "機組員與載客": [
@@ -86,9 +89,9 @@
       },
       "en": "Fuselage",
       "summary": {
-        "zh": "Beechcraft Denali 機長 14.86 m。沿窗列往後看，可以找到客艙段轉入尾錐的位置。",
-        "en": "The Beechcraft Denali measures 14.86 m. Follow the windows aft to see where the cabin tapers into the tail cone.",
-        "ja": "Beechcraft Denali の全長は 14.86 m。窓の列から後方に向かうと、尾部にかけて胴体が細くなる様子が分かります。"
+        "zh": "以試飛機 N222NT 為參考。左前門向下展開成登機梯，左後方約 1.35 × 1.50 公尺的大貨門連同最後一扇客窗往上掀。可從側面觀察兩支撐桿在開門過程中的伸縮。",
+        "en": "The model follows test aircraft N222NT. The front left door folds down into stairs. Two stays extend as the 1.35 × 1.50 m cargo door and the aftmost left window lift together.",
+        "ja": "試験機 N222NT を参考にしています。左前方の扉は乗降階段になり、左後部の約 1.35 × 1.50 m の貨物扉は最後部の窓ごと上がります。両端の伸縮する支柱が見えます。"
       },
       "specs": [],
       "fact": {},
@@ -116,9 +119,9 @@
       },
       "en": "Cockpit",
       "summary": {
-        "zh": "機鼻上方的駕駛艙提供前方與側方視野，從機外可辨認風擋和兩側窗柱的位置。",
-        "en": "The flight deck sits above the nose. Look for the front glazing and the posts separating the side windows.",
-        "ja": "機首の上に操縦席があり、外から前面ガラスと側窓の間の柱が確認できます。"
+        "zh": "Garmin G3000 的三面 14 吋螢幕橫列在正前方。中央是兩面觸控面板和單支動力桿，這套設計把引擎與螺旋槳控制整合在一起。",
+        "en": "Three 14-inch displays span the Garmin G3000 panel. Two touch controllers sit above a single lever for engine and propeller control.",
+        "ja": "Garmin G3000 の 14 インチ画面が 3 面並び、中央にはタッチパネル 2 面と、エンジンとプロペラを一括操作するレバーがあります。"
       },
       "specs": [],
       "fact": {},
@@ -133,9 +136,9 @@
       },
       "en": "Windshield",
       "summary": {
-        "zh": "比較前風擋下緣與機鼻的接合線，以及左右外側窗框轉折，可辨認不同機型的機頭輪廓。",
-        "en": "Compare the lower edge of the windscreen and the angles of the outer posts to distinguish nose shapes.",
-        "ja": "風防下端と機首のつながり、外側の窓枠の角度が機種を見分ける手掛かりです。"
+        "zh": "兩片正面風擋在機鼻中線相接。轉到側面，能看到往後斜的粗窗柱和後端圓收的側窗。再往後是四扇橢圓形客窗。",
+        "en": "The front panes meet at the center post. From the side, look for the slanting pillar and the rounded trailing edge of the pilot’s window ahead of four oval cabin windows.",
+        "ja": "正面の風防は中央の支柱で左右に分かれます。後ろに傾く窓柱と後端が丸い操縦席の側窓に続き、客室には楕円形の窓が 4 枚並びます。"
       },
       "specs": [],
       "fact": {},
@@ -163,9 +166,9 @@
       },
       "en": "Powerplant",
       "summary": {
-        "zh": "1 × GE Aerospace Catalyst · 機鼻帶動 5 葉螺旋槳。",
-        "en": "1 × GE Aerospace Catalyst · The nose engine drives a 5-blade propeller.",
-        "ja": "1 × GE Aerospace Catalyst · 機首で 5 枚羽根のプロペラを駆動します。"
+        "zh": "GE Catalyst 的額定輸出為 1,300 軸馬力。前方是直徑 105 吋的 McCauley 五葉彎刀槳，排氣管從機鼻兩側向後伸出。模型可開啟側罩查看機芯示意。",
+        "en": "The 1,300 shp GE Catalyst drives a 105-inch McCauley propeller with five swept blades. Look for the exhaust stacks on either side. Open the panels to see a simplified engine core.",
+        "ja": "1,300 軸馬力の GE Catalyst が直径 105 インチのマッコーリー製 5 翅プロペラを駆動します。両側に排気管があり、点検カバーを開くと内部の概略が見えます。"
       },
       "specs": [],
       "fact": {},
@@ -193,9 +196,9 @@
       },
       "en": "Wing",
       "summary": {
-        "zh": "翼展 16.54 m。內側襟翼放下可增加升力，外側副翼以差動控制滾轉。",
-        "en": "Span 16.54 m. Inboard flaps increase lift and outboard ailerons move differentially to control roll.",
-        "ja": "翼幅 16.54 m。内側フラップで揚力を増し、外側の補助翼でロールを制御します。"
+        "zh": "主翼由寬翼根向外收窄，深色前緣接到彎起的翼尖。模型將內段襟翼與外段副翼分開，從後下方可觀察活動整流罩和滑軌的相對運動。",
+        "en": "The wing tapers toward a swept, upturned tip. In the model, view the wing from behind and below to compare the moving flap fairings with their fixed guides and the outboard ailerons.",
+        "ja": "主翼は外側へ細くなり、濃色の前縁が反り上がった翼端につながります。模型を後方下から見ると、フラップと連動するフェアリング、固定レール、外側の補助翼を見分けられます。"
       },
       "specs": [],
       "fact": {},
@@ -210,9 +213,9 @@
       },
       "en": "Wingtip",
       "summary": {
-        "zh": "從正面觀察翼端的上反角與末端曲線。翼尖形狀會影響渦流和誘導阻力。",
-        "en": "Look head-on at the dihedral and tip profile. Tip geometry affects vortices and induced drag.",
-        "ja": "正面から上反角と翼端の曲線を比較できます。翼端形状は渦と誘導抵抗に影響します。"
+        "zh": "翼尖向上、向後彎曲，左右位置燈位在外緣。試飛機右側翼尖附近還有向前突出、外形圓滑的整流罩。",
+        "en": "The tips curve upward and aft, with position lights at the edges. Look for the rounded fairing ahead of the right wingtip on the test aircraft.",
+        "ja": "翼端は上後方へ反り、両端に位置灯があります。試験機の右主翼の翼端付近には前方へ突き出した丸いフェアリングも見えます。"
       },
       "specs": [],
       "fact": {},
@@ -227,9 +230,9 @@
       },
       "en": "Vertical tail",
       "summary": {
-        "zh": "固定的垂直安定面提供方向穩定性，後緣方向舵控制偏航。",
-        "en": "The fin provides directional stability. The hinged rudder controls yaw.",
-        "ja": "垂直安定板で方向安定性を保ち、後縁の方向舵でヨーを制御します。"
+        "zh": "試飛機的深藍色垂直尾翼帶有 N222NT 註冊號。後緣為方向舵，模型把方向舵和配平片分開，便於對照兩者的偏轉。",
+        "en": "The dark fin carries the test aircraft’s N222NT registration. In the model the rudder and its trim tab can be moved separately.",
+        "ja": "濃紺の垂直尾翼に試験機の登録記号 N222NT が入ります。模型では方向舵とそのトリムタブを個別に動かせます。"
       },
       "specs": [],
       "fact": {},
@@ -257,9 +260,9 @@
       },
       "en": "Horizontal tail",
       "summary": {
-        "zh": "水平安定面負責縱向穩定，升降舵變動時可從側面觀察後緣偏角。",
-        "en": "The stabilizer provides pitch stability. Observe elevator deflection from the side.",
-        "ja": "水平安定板は縦の安定を保ちます。側面から昇降舵の動きを確認できます。"
+        "zh": "水平尾翼安裝在垂尾頂端，形成 T 字。從後方可見左右升降舵在中央整流罩兩側作動，後緣另有可動配平片示意。",
+        "en": "The horizontal stabilizer sits on top of the fin. From behind, watch the elevators on both sides of the central fairing and the illustrative trim tabs on their trailing edges.",
+        "ja": "水平尾翼を垂直尾翼の上端に置く T 尾翼です。後方から中央フェアリングの両脇で動く昇降舵と、後縁に設けたトリムタブの模型を確認できます。"
       },
       "specs": [],
       "fact": {},
@@ -274,9 +277,9 @@
       },
       "en": "Landing gear",
       "summary": {
-        "zh": "飛行時將機輪收進輪艙，減少外露部件造成的阻力。可用滑桿檢視收放順序。",
-        "en": "The wheels retract to reduce drag. Use the slider to inspect the extension sequence.",
-        "ja": "飛行中は車輪を収納して抵抗を減らします。スライダーで展開順序を確認できます。"
+        "zh": "前三點式起落架。模型的前輪向後收，兩片前艙門依序合上。主輪往翼根收，支柱護板跟著輪架移動。連桿幾何與收放時序為實拍估製。",
+        "en": "In the model the nosewheel folds aft before the paired doors close. The mains swing toward the roots with their strut covers. Linkage geometry and timing are estimates from photographs.",
+        "ja": "前輪式の 3 点支持です。模型では前脚が後方へ格納されてから左右の扉が閉じ、主脚は支柱カバーとともに翼根側へ移動します。リンク形状と動作順は写真からの推定です。"
       },
       "specs": [],
       "fact": {},

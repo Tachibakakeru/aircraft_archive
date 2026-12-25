@@ -7,7 +7,12 @@
   },
   "sources": [
     "https://www.airbus.com/en/products-services/helicopters/civil-helicopters/h130",
-    "https://www.airbus.com/sites/g/files/jlcbta136/files/2025-01/master-ground-rescue-booklet-h130.pdf#page=4"
+    "https://www.airbus.com/sites/g/files/jlcbta136/files/2025-01/master-ground-rescue-booklet-h130.pdf#page=4",
+    "https://www.airbus.com/en/products-services/helicopters/civil-helicopters/h130/h130-technical-information",
+    "https://www.airbus.com/sites/g/files/jlcbta136/files/2025-01/master-ground-rescue-booklet-h130.pdf#page=13",
+    "https://www.airbus.com/sites/g/files/jlcbta136/files/2025-01/master-ground-rescue-booklet-h130.pdf#page=16",
+    "https://mediaassets.airbus.com/pm_38_715_715258-rfh9v52r2m.pdf?fileName=airbus-h130-brochure.pdf#page=6",
+    "https://heliavion.com/H130-Base-Configuration-2026.pdf#page=1"
   ],
   "specifications": {
     "機組員與載客": [
@@ -78,9 +83,9 @@
       },
       "en": "Fuselage",
       "summary": {
-        "zh": "Airbus H130 以尾樑銜接客艙與尾槳。從側面可觀察艙門和尾樑根部的高度差。",
-        "en": "The tail boom of the Airbus H130 connects the cabin to the tail rotor. Compare its height with the door sill.",
-        "ja": "Airbus H130 のテールブームは客室とテールローターを結びます。乗降口との高さの差に注目してください。"
+        "zh": "這架 H130 依 EC130 T2 的寬座艙配置製作。前門向外開，左右後滑門沿導軌後移。側行李艙分布在兩側，後行李艙從左側開啟。模型會先關閉滑門，再打開行李艙。",
+        "en": "This H130 represents a wide-cabin EC130 T2. Hinged front doors and aft-sliding rear doors serve both sides. There are two lateral baggage bays and a left-access aft bay. The model closes the sliders before opening the holds.",
+        "ja": "この H130 は EC130 T2 の広いキャビンを再現しています。前扉は外開き、左右の後扉は後ろへスライドします。左右の荷物室と左から開く後方の荷物室があり、模型ではスライドドアを閉めてから開きます。"
       },
       "specs": [],
       "fact": {},
@@ -108,9 +113,9 @@
       },
       "en": "Cockpit",
       "summary": {
-        "zh": "駕駛由總距桿控制主旋翼總距，週期變距桿改變旋翼盤傾斜方向，腳蹬則控制偏航。",
-        "en": "The collective changes blade pitch together. The cyclic tilts the rotor disc and the pedals control yaw.",
-        "ja": "コレクティブで全ブレードのピッチを変え、サイクリックでローター面を傾け、ペダルで機首の向きを制御します。"
+        "zh": "H130 的標準駕駛席在左側。此模型採前排三席、後排四席，可供一名駕駛與六名乘客使用。另有一名駕駛加七名乘客的選配佈局。",
+        "en": "The H130 pilot normally sits on the left. The model has three front and four rear seats for one pilot and six passengers. An optional layout seats one pilot and seven passengers.",
+        "ja": "H130 の標準操縦席は左側です。模型は前列 3 席と後列 4 席で、操縦士 1 人と乗客 6 人が搭乗します。乗客 7 人用の配置も選べます。"
       },
       "specs": [],
       "fact": {},
@@ -125,9 +130,9 @@
       },
       "en": "Windshield",
       "summary": {
-        "zh": "前風擋包覆機鼻，側窗隨前艙門開啟，方便觀察駕駛席的側向視野。",
-        "en": "The windshield curves around the nose. Open the cockpit doors to see how the side glazing moves with them.",
-        "ja": "風防は機首に沿って回り込みます。操縦席のドアを開けると側窓も一緒に動きます。"
+        "zh": "大幅弧形風擋包覆機鼻，前方下視窗延伸至腳邊。沿側面向後看，後艙門窗的下緣向尾端上揚。",
+        "en": "A curved panoramic windscreen wraps around the nose, with lower windows at foot level. The lower edge of the rear door glazing rises towards the tail.",
+        "ja": "機首を包む大きな曲面風防の下には足元の窓があります。側面から見ると後部ドアの窓の下辺が後方へ向かって上がっています。"
       },
       "specs": [],
       "fact": {},
@@ -155,9 +160,9 @@
       },
       "en": "Powerplant",
       "summary": {
-        "zh": "1 × Safran Arriel 2D · 發動機經傳動系統驅動主旋翼與尾槳。",
-        "en": "1 × Safran Arriel 2D · The transmission drives both main and tail rotors.",
-        "ja": "1 × Safran Arriel 2D · トランスミッションを介して主・尾部ローターを駆動します。"
+        "zh": "Arriel 2D 渦輪軸發動機位於主旋翼桅桿後方，排氣口朝向尾樑上方。打開左右檢查罩可觀察機匣和管路的示意配置。",
+        "en": "The Arriel 2D turboshaft sits aft of the rotor mast and exhausts above the boom. Open the inspection covers for an illustrative view of the casing and lines.",
+        "ja": "Arriel 2D ターボシャフトは主ローターマストの後方にあり、排気口はテールブームの上にあります。左右の点検カバーを開けると、ケーシングと配管の概略が見えます。"
       },
       "specs": [],
       "fact": {},
@@ -215,9 +220,9 @@
       },
       "en": "Tail rotor and fin",
       "summary": {
-        "zh": "涵道包圍尾槳，開口內可看見旋轉的槳葉和固定的支撐結構。",
-        "en": "The shroud surrounds the tail rotor. Look through the duct for the rotating blades and fixed supports.",
-        "ja": "ダクトの中に回転するブレードと固定された支柱が見えます。"
+        "zh": "直徑 1 公尺的 Fenestron 將尾槳收在垂尾涵道內。從右側看可見十片不等間距的變距槳葉，另一側的導流片固定在涵道內。轉動尾槳時可比較兩層的差異。",
+        "en": "A 1 m Fenestron encloses the tail rotor in the fin. From the right, look for ten unevenly spaced, variable-pitch blades. The vanes on the other side stay fixed as the rotor turns.",
+        "ja": "直径 1 m のフェネストロンは垂直安定板の中にあります。右側には不等間隔の可変ピッチブレードが 10 枚あり、反対側の案内羽根はローターが回っても固定されたままです。"
       },
       "specs": [],
       "fact": {},
@@ -245,9 +250,9 @@
       },
       "en": "Horizontal tail",
       "summary": {
-        "zh": "尾樑上的水平安定面可在前飛時提供俯仰穩定性。",
-        "en": "The horizontal stabilizer contributes to pitch stability in forward flight.",
-        "ja": "水平安定板は前進飛行中のピッチ安定性に寄与します。"
+        "zh": "全寬 2.73 公尺的水平安定面位於涵道前方，與尾樑固定在一起，協助維持前飛時的俯仰穩定。",
+        "en": "The 2.73 m fixed stabiliser sits on the tail boom ahead of the duct and helps stabilise pitch in forward flight.",
+        "ja": "全幅 2.73 m の水平安定板はダクトの前に固定され、前進飛行中の縦安定に役立ちます。"
       },
       "specs": [],
       "fact": {},
@@ -262,9 +267,9 @@
       },
       "en": "Landing gear",
       "summary": {
-        "zh": "兩側固定滑橇由橫管連接，落地時以滑橇支撐機體。",
-        "en": "Fixed skids joined by cross tubes carry the aircraft on the ground.",
-        "ja": "横パイプで結ばれた固定スキッドで機体を支えます。"
+        "zh": "機身兩側的固定滑橇前端向上彎，後段以寬支柱連到機身。較高位置的長踏板方便乘客進出。",
+        "en": "The fixed skids turn up at the front and connect to broad aft supports. The raised longitudinal steps provide access to the cabin.",
+        "ja": "固定スキッドの前端は反り上がり、後部は幅広い支柱で胴体につながります。スキッドの上には乗降用の長いステップがあります。"
       },
       "specs": [],
       "fact": {},

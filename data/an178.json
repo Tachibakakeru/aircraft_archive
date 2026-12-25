@@ -7,7 +7,13 @@
   },
   "sources": [
     "https://www.antonov.com/en/history/an-178",
-    "https://www.antonov.com/aircraft/an-178"
+    "https://www.antonov.com/aircraft/an-178",
+    "https://antonov.com/en/file/hADqQn7lEwEJs?inline=1",
+    "https://www.wing.com.ua/images/stories/news/0221/shassi_270221.jpg",
+    "https://www.wing.com.ua/images/stories/news/0921/an178_140921_01.jpg",
+    "https://www.antonov.com/media/aircraft/cargo-gallery-1100-1559735549804.jpeg",
+    "https://img-4.linternaute.com/sfWYE-H4XQA_k3ancA7PXtb3Gyo%3D/1240x/smart/aacf354ce7fa4f14a0a04949fdd278ff/ccmcms-linternaute/10106778-8.jpg",
+    "https://ruslet.webnode.cz/technika/ruska-technika/letecka-technika/o-k-antonov/an-178/"
   ],
   "specifications": {
     "機組員與載客": [
@@ -42,16 +48,20 @@
       [
         "最大酬載",
         {
-          "zh": "18 t（設計值）",
-          "en": "18 t (design figure)",
-          "ja": "18 t（設計値）"
+          "zh": "15 t（標準）／18 t（超載構型）",
+          "en": "15 t standard / 18 t overload version",
+          "ja": "15 t（標準）／18 t（過荷重仕様）"
         }
       ]
     ],
     "性能": [
       [
         "巡航速度",
-        "825 km/h"
+        {
+          "zh": "825 km/h（最大巡航）",
+          "en": "825 km/h (maximum cruise)",
+          "ja": "825 km/h（最大巡航）"
+        }
       ],
       [
         "飛行高度上限",
@@ -61,14 +71,21 @@
     "發動機": [
       [
         "型號",
-        "2 × Progress D-436-148FM family"
+        "2 × Progress D-436-148FM"
       ]
     ]
   },
   "partOrder": [
     "overview",
     "engine",
-    "fuselage"
+    "fuselage",
+    "cockpit",
+    "windshield",
+    "wing",
+    "wingtip",
+    "vstab",
+    "hstab",
+    "gear"
   ],
   "parts": {
     "overview": {
@@ -79,9 +96,9 @@
       },
       "en": "OVERALL AIRFRAME",
       "summary": {
-        "zh": "以 An-148／158 的機體與設備為基礎發展的運輸機，寬貨艙配備機尾坡道，已實際試飛。",
-        "en": "A transport developed from the An-148/158 design, with a wider cargo cabin and rear ramp, demonstrated in flight.",
-        "ja": "An-148／158を基に開発された輸送機。幅広い貨物室と後部ランプを備え、飛行試験を行った。"
+        "zh": "原型機 UR-EXP 在 2015 年首飛。從側面看，駕駛艙後方向外擴成寬貨艙，機尾下方明顯上揚，留出坡道開口。",
+        "en": "Prototype UR-EXP first flew in 2015. Behind the flight deck the fuselage widens into a freighter barrel, then sweeps up under the tail for the ramp.",
+        "ja": "2015年初飛行の試作機UR-EXP。操縦室の後ろで貨物室が広がり、尾部下面が荷役ランプに合わせて大きくせり上がります。"
       },
       "specs": [
         [
@@ -99,12 +116,20 @@
         [
           "翼展",
           "30.57 m"
+        ],
+        [
+          "最大酬載",
+          {
+            "zh": "15 t（標準）／18 t（超載構型）",
+            "en": "15 t standard / 18 t overload version",
+            "ja": "15 t（標準）／18 t（過荷重仕様）"
+          }
         ]
       ],
       "fact": {
-        "zh": "18 t 是原廠公布的最大酬載設計值。飛行原型、後續構型和量產交付狀態應分開辨識。",
-        "en": "The 18 t figure is Antonov’s design maximum. The flown prototype, later configurations and production deliveries are separate milestones.",
-        "ja": "18 tはメーカー公表の設計最大ペイロード。試作機、後続仕様、量産引き渡しは区別する。"
+        "zh": "軍用標準型的酬載為 15 噸，超載構型為 18 噸。模型採灰色展示機外觀，未裝早期試飛用的長測試桿。",
+        "en": "The brochure gives 15 t for the standard military configuration and 18 t for the overload version. The grey display aircraft is shown without the early flight-test boom.",
+        "ja": "メーカー資料での軍用標準仕様の搭載量は15 t、過荷重仕様は18 tです。模型は初期の試験用ブームを外したグレーの展示仕様です。"
       },
       "bullets": [],
       "images": []
@@ -117,17 +142,21 @@
       },
       "en": "ENGINE",
       "summary": {
-        "zh": "兩具渦扇掛於高翼下方，與早期翼上引擎的 An-72 運輸系列外形不同。",
-        "en": "Both turbofans hang below the high wing, unlike the earlier overwing An-72 transport.",
-        "ja": "双発ターボファンは高翼の下にあり、翼上配置の旧型An-72と見分けられる。"
+        "zh": "兩具 D-436-148FM 渦扇吊掛於機翼下方。從前方看進氣道，風扇轉動時，外圈的整流罩和內側的固定葉片會留在原位。",
+        "en": "Two D-436-148FM turbofans hang below the high wing. Look into the intake as the fan turns. The cowl and the stator vanes behind the rotor stay still.",
+        "ja": "高翼の下にD-436-148FMターボファンを2基装備。正面からファンを回すと、外周のカウルとファン後方の静翼は動かないことが分かります。"
       },
       "specs": [
         [
           "型號",
-          "2 × Progress D-436-148FM family"
+          "2 × Progress D-436-148FM"
         ]
       ],
-      "fact": {},
+      "fact": {
+        "zh": "維修罩向兩側打開，可見管線與機匣。反推時，後段套筒向後滑，露出導流柵。內部配置與行程依同系列引擎示意。",
+        "en": "Open the split cowls to see the case and plumbing. Selecting reverse slides the sleeve aft to reveal the cascades. Internal layout and travel are illustrative, based on the engine family.",
+        "ja": "左右のカウルを開くと配管とケースが見えます。逆推力ではスリーブが後退し、カスケードが現れます。内部と作動量は同系列に基づく概略です。"
+      },
       "bullets": [],
       "images": []
     },
@@ -139,9 +168,9 @@
       },
       "en": "FUSELAGE / DOORS",
       "summary": {
-        "zh": "機尾裝卸開口與貨艙地板相接，貨運機身沒有 An-148、An-158 的連續客窗。",
-        "en": "The rear loading opening meets the cargo floor, and the freight fuselage lacks the An-148/158’s continuous cabin window row.",
-        "ja": "後部開口が貨物床につながる。胴体にAn-148／158のような連続した客室窓はない。"
+        "zh": "貨艙底板寬 2.73 公尺，艙高 2.73 公尺。平直段長 13.20 公尺，計入收起的坡道後為 16.54 公尺。地板上的滾輪軌道可協助移動貨盤。",
+        "en": "The cargo floor is 2.73 m wide, with 2.73 m of headroom. The straight section measures 13.20 m, rising to 16.54 m including the stowed ramp. Roller tracks help move pallets.",
+        "ja": "貨物室の床幅と室内高はともに2.73 m。平床部は13.20 mで、格納したランプを含めると16.54 mです。床のローラーでパレットを移動できます。"
       },
       "specs": [
         [
@@ -149,7 +178,158 @@
           "32.23 m"
         ]
       ],
-      "fact": {},
+      "fact": {
+        "zh": "從機尾看裝卸動作。上門往艙頂收，主坡道放下，最後才伸出兩條防滑板。機身側面的圓窗與客機連續的舷窗很好區分。",
+        "en": "Look forward from behind the aircraft. The upper hatch rises into the roof, the ramp lowers, then two grip tracks extend. The sparse round ports contrast with an airliner's rows of windows.",
+        "ja": "後方から見ると、上部扉は天井へ収まり、ランプが下がった後に滑り止め付きの板が2枚伸びます。客室窓の列に代わる少数の丸窓も特徴です。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Flight deck",
+        "ja": "操縦室"
+      },
+      "en": "Flight deck",
+      "summary": {
+        "zh": "機首保留 An-148 系列的輪廓。左側機組門的下緣就是登機梯的轉軸，門板放下時踏階與扶手會一起展開。",
+        "en": "The nose retains the An-148 family profile. The bottom of the port crew door forms the stair hinge. The treads and handrails deploy as the door lowers.",
+        "ja": "機首はAn-148系の輪郭を継承。左側の乗員用扉の下端が階段の支点で、扉を下げると踏み板と手すりが展開します。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "可從斜前方透過玻璃看駕駛座與儀表台。模型採同系列的五螢幕布局示意。",
+        "en": "Look through the glazing from a front quarter to see the seats and the illustrative five-screen panel based on the family layout.",
+        "ja": "斜め前から窓越しに座席や計器盤を確認できます。5面の画面は同系列の配置を参考にしています。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windscreen",
+        "ja": "風防"
+      },
+      "en": "Windscreen",
+      "summary": {
+        "zh": "從正前方找出中央窗柱，再往兩側看斜角前窗和側窗。模型將左右各三片玻璃、密封邊和窗柱分開製作。",
+        "en": "Find the centre post head-on, then follow the angled windscreens into the side glazing. The model separates the three panes on each side from the seals and posts.",
+        "ja": "正面の中央支柱から左右へ、傾斜した前面窓と側窓を見比べられます。片側3枚の窓、シール、支柱を分けて造形しました。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "機組門後方的圓形舷窗屬於貨艙，駕駛艙窗帶則集中在機首。",
+        "en": "The round ports farther aft belong to the hold. The flight deck glazing is concentrated at the nose.",
+        "ja": "後方の丸窓は貨物室の窓で、操縦室の窓は機首に集まっています。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "深色的翼尖端板向上、下兩側延伸。從正面看，下反角使翼尖低於翼根。",
+        "en": "Dark wingtip fences extend both above and below the wing. Seen head-on, the tips sit below the roots because of the wing's anhedral.",
+        "ja": "濃い色の翼端板が翼の上下に伸びます。正面から見ると、主翼の下反角により翼端が付け根より低くなっています。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "外側副翼止於翼尖端板之前，操作副翼時端板保持固定。",
+        "en": "The aileron ends short of the fence. The fence stays fixed as the aileron deflects.",
+        "ja": "補助翼は翼端板の手前までです。補助翼を操作しても翼端板は固定されています。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "前起落架有兩輪，每側主起落架各有前後排列的兩支單輪輪架。從機腹看收輪，四個主輪會轉向內側，輪轂朝下。",
+        "en": "The nose gear carries two wheels. Two independent single-wheel legs stand in tandem on each side. Viewed from below, all four mains fold inward, hubs facing down.",
+        "ja": "前脚は2輪。左右の主脚は1輪ずつの脚を前後に2本配置。機体下面から見ると主輪4輪が内側に畳まれ、ハブが下を向きます。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "裝卸時主起落架可以縮短，讓機尾更靠近地面。試著從側面比較前後拖臂的轉角。模型的下跪行程與收放時序是依公開資料估算。",
+        "en": "Kneeling the main gear lowers the tail for loading. Compare the angles of the front and rear trailing arms from the side. The model's stroke and timing are estimates.",
+        "ja": "荷役時には主脚を縮めて尾部を下げます。側面から前後のトレーリングアームの角度を比べてください。模型の作動量とタイミングは推定値です。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "高翼的翼展為 30.57 公尺。從翼後展開襟翼，可觀察雙縫襟翼的分段與滑軌整流罩後半部如何跟隨移動。",
+        "en": "The high wing spans 30.57 m. From behind, deploy the flaps to see the double slots and the rear portions of the track fairings move with the panels.",
+        "ja": "翼幅30.57 mの高翼です。後方からフラップを下げると、二重の隙間と、各パネルに連動するレールフェアリングの後部を観察できます。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "翼上擾流板掀起時，可看到致動筒伸出。從前方看，縫翼內端避開了引擎吊架。",
+        "en": "Raised spoilers expose the extending actuators. From ahead, notice how the inboard end of the slat stops clear of the pylon.",
+        "ja": "スポイラーを上げると伸びる作動筒が見えます。正面からはスラット内端とパイロンとの隙間を確認できます。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Fin",
+        "ja": "垂直尾翼"
+      },
+      "en": "Fin",
+      "summary": {
+        "zh": "垂直尾翼根部向前延伸，和貨艙上方的機背相接。方向舵上端在平尾下方逐漸收窄。",
+        "en": "The fin blends forward into the spine above the cargo hold. The upper rudder tapers beneath the tailplane.",
+        "ja": "垂直尾翼の付け根は貨物室上方の胴体背面へ続き、方向舵上端は水平尾翼の下で細くなります。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "從機尾轉動方向舵，比對活動後緣與固定背鰭的接縫。",
+        "en": "Deflect the rudder from a rear view and follow its hinge line against the fixed fin.",
+        "ja": "後方から方向舵を動かすと、固定された垂直安定板との境界を確認できます。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Tailplane",
+        "ja": "水平尾翼"
+      },
+      "en": "Tailplane",
+      "summary": {
+        "zh": "水平尾翼架在垂尾頂部，從機尾看呈 T 字形。兩側升降舵位於水平尾翼後緣。",
+        "en": "The tailplane sits atop the fin, forming a T when viewed from behind. The elevators occupy the trailing edges on either side.",
+        "ja": "水平尾翼は垂直尾翼の上に載り、後ろから見るとT字形です。左右の後縁に昇降舵があります。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "抬頭或低頭操作時，觀察升降舵內端與方向舵上端之間的空間。",
+        "en": "As you move the elevators, watch the clearance between their inner tips and the top of the rudder.",
+        "ja": "昇降舵を操作しながら内端と方向舵上端の間隔を観察できます。"
+      },
       "bullets": [],
       "images": []
     }

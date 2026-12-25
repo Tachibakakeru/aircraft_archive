@@ -6,7 +6,13 @@
     "ja": "車輪・フロート・スキーに対応する短距離離着陸用の双発多用途ターボプロップです。"
   },
   "sources": [
-    "https://dehavilland.com/twin-otter/"
+    "https://dehavilland.com/twin-otter/",
+    "https://dh0f9za0kua5m.cloudfront.net/uploads/2019/07/Fixed-wing-Viking-DHC6-400.pdf#page=3",
+    "https://paracleteaviation.com/wp-content/uploads/2017/10/Twin-Otter-DHC-6.pdf#page=14",
+    "https://www.scribd.com/document/686379921/Dhc-6-400-Rev-3-Poh",
+    "https://twinotterarchive.com/897_C-GVKI_TIM_MARTIN_VICTORIA_26-JUN-2015_EJC_1024a.jpg",
+    "https://www.ainonline.com/cdn-cgi/image/width%3D1200%2Cformat%3Dwebp%2Cquality%3D85/https%3A/backend.ainonline.com/sites/default/files/styles/original/public/uploads/2015/11/324_ain324-93-15-076.jpg?itok=M4pNNQ-d",
+    "https://twinotterarchive.com/921_9N-AKL_TARA-AIR_KATHMANDU_17-SEP-2015_1024a.jpg"
   ],
   "specifications": {
     "機組員與載客": [
@@ -22,12 +28,20 @@
     "尺寸": [
       [
         "翼展",
-        "19.8 m"
+        "19.81 m"
+      ],
+      [
+        "全長",
+        "15.77 m"
+      ],
+      [
+        "機高",
+        "5.94 m"
       ]
     ],
     "性能": [
       [
-        "飛行距離（滿載）",
+        "最大航程（標準油箱、零酬載）",
         "1,435 km (775 nmi)"
       ]
     ],
@@ -59,9 +73,9 @@
       },
       "en": "FUSELAGE",
       "summary": {
-        "zh": "近矩形截面的非加壓機身便於載客、貨運、跳傘與醫療任務快速改裝，右側大型雙扇門提供寬敞裝卸口。Series 400 最多搭載 19 名乘客。",
-        "en": "The near-rectangular unpressurised fuselage converts readily among passenger, cargo, parachute and medical missions. A large double door on the right eases loading, and Series 400 seats up to 19 passengers.",
-        "ja": "矩形に近い非与圧胴体は旅客、貨物、降下、医療任務へ容易に転換でき、右側大型二枚扉が積み降ろしを助けます。Series 400は最大19名です。"
+        "zh": "面向機首時，機身左側有七扇客艙窗，右側有八扇。左後雙扇門的前半扇向下放成登機梯，後半扇朝機尾折開，兩扇門之間沒有固定立柱。右側是單扇客門。",
+        "en": "Facing forward, count seven cabin windows on the left and eight on the right. The forward leaf of the left double door lowers into stairs. The rear leaf folds aft to clear the full cargo opening. The right side has a single cabin door.",
+        "ja": "進行方向に向かって左に客室窓が7枚、右に8枚ある。左後部の両開き扉は前半がタラップになり、後半が尾部側へ開く。中央に柱がないので大きな貨物を積める。右側は片開き。"
       },
       "specs": [
         [
@@ -70,9 +84,9 @@
         ]
       ],
       "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
+        "zh": "機鼻和後行李艙的艙蓋都向上開。模型將左後貨門與後行李艙蓋分開操作，避免在同一空間內相撞。此動畫不代表實機裝有自動聯鎖。",
+        "en": "The nose and aft baggage hatches hinge upwards. The animation closes the overlapping rear doors one at a time to prevent collisions. It does not imply an automatic interlock on the aircraft.",
+        "ja": "機首と後部の手荷物扉は上開き。モデルでは左後部の貨物扉と後部手荷物扉の干渉を防ぐため交互に開く。実機の自動インターロックを示すものではない。"
       },
       "bullets": [],
       "images": []
@@ -85,9 +99,9 @@
       },
       "en": "WING",
       "summary": {
-        "zh": "長直高翼以支柱連接下機身，提供低翼載與良好低速升力。全翼展約 19.8 公尺，搭配襟翼讓飛機能在偏遠短跑道操作。",
-        "en": "A long straight high wing is braced to the lower fuselage, providing low wing loading and strong low-speed lift. Its roughly 19.8-metre span and flaps support remote short-strip operation.",
-        "ja": "長い直線高翼は下部胴体へ支柱で結ばれ、低翼面荷重と良好な低速揚力を生みます。約19.8 mの翼幅とフラップが遠隔短滑走路運用を支えます。"
+        "zh": "支柱式高翼的每側後樑設五個鉸接支臂。內段襟翼分前後兩片，前片相對主翼下偏 40° 時，後片可達 62.5°。外側前片最大下偏 26°，連同副翼一起降低。",
+        "en": "Five hinge arms on each rear spar support the flap system. At full mechanical travel, the inboard fore flap reaches 40° and the trailing flap 62.5° relative to the wing. The outboard fore flap carries the aileron down through 26°.",
+        "ja": "支柱付き高翼の後桁には片側5か所のヒンジアームがある。内側は前段が40°、後段が主翼に対し62.5°まで下がる。外側の前段とそこに付く補助翼は一緒に26°まで下がる。"
       },
       "specs": [
         [
@@ -111,9 +125,9 @@
       },
       "en": "ENGINE",
       "summary": {
-        "zh": "兩具 PT6A-34 渦槳裝於高翼，採三葉可逆槳距螺旋槳。大直徑螺旋槳與低速推力是 Twin Otter 短距起降能力的重要來源。",
-        "en": "Two PT6A-34 turboprops on the high wing drive three-blade reversible-pitch propellers. Large propellers and strong low-speed thrust are central to Twin Otter STOL performance.",
-        "ja": "高翼の2基のPT6A-34が3枚可逆ピッチプロペラを駆動します。大径プロペラと強い低速推力がTwin OtterのSTOL性能を支えます。"
+        "zh": "兩具 PT6A-34 各限額至 620 shp，帶動直徑 2.59 m 的 Hartzell 三葉螺旋槳。槳轂下方是進氣口，兩側是朝後的排氣管。維修時可取下上罩，向下翻開下罩。",
+        "en": "Each PT6A-34 is flat-rated at 620 shp and turns a 2.59 m three-blade Hartzell propeller. The intake sits below the spinner, with an exhaust on each side. The top cowl lifts away and the lower one hinges down.",
+        "ja": "各620 shp に定格を制限した PT6A-34 を2基搭載。直径2.59 m のハーツェル製3翅プロペラを回す。スピナーの下に吸気口、左右に排気管があり、上部カウルは取り外し、下部は下に開く。"
       },
       "specs": [
         [
@@ -122,9 +136,9 @@
         ]
       ],
       "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
+        "zh": "型別認證表以半徑 30 英吋為量測點，列出起飛低槳角 17°、慢車 11°、順槳 87° 及反槳 −15°。動畫從 17° 開始，轉速僅供觀察。",
+        "en": "At a 30-inch radius, A9EA lists 17° take-off low pitch, 11° idle, 87° feather and −15° reverse. The animation starts at 17° and uses a display speed.",
+        "ja": "半径30インチで離陸時の低ピッチ17°、アイドル11°、フェザー87°、リバース−15°。アニメーションは17°から始まり、回転速度は表示用。"
       },
       "bullets": [],
       "images": []
@@ -137,9 +151,9 @@
       },
       "en": "VERTICAL STABILIZER",
       "summary": {
-        "zh": "單片垂直尾翼與大型方向舵位於傳統尾段，面積充足以應對單發失效時的不對稱推力。外形不像 ATR／Q400 的 T 尾。",
-        "en": "A single vertical fin and large rudder sit in a conventional tail and provide authority against asymmetric thrust after an engine failure. The arrangement is not a T-tail like the ATR or Q400.",
-        "ja": "単一垂直尾翼と大型方向舵を通常尾部に置き、片発停止時の非対称推力へ対応します。ATRやQ400のT尾翼とは異なります。"
+        "zh": "方向舵的上端向前伸出形成平衡角，後緣有上下兩片小舵面。上方是駕駛調整的配平片，下方則隨方向舵反向動作，減輕操縱力。方向舵最大左偏 17°、右偏 21°。",
+        "en": "The rudder has a projecting balance horn and two tabs. The upper tab provides manual trim. The lower geared tab moves opposite the rudder to reduce control force. Rudder limits are 17° left and 21° right.",
+        "ja": "方向舵上端には前に張り出すバランスホーンがある。後縁の上側は手動トリムタブ、下側は方向舵と逆に動いて操舵力を軽くするギヤードタブ。方向舵の限界は左17°、右21°。"
       },
       "specs": [],
       "fact": {
@@ -158,9 +172,9 @@
       },
       "en": "HORIZONTAL STABILIZER",
       "summary": {
-        "zh": "水平尾翼裝在後機身低處，並以小支柱加固。低置尾翼與高翼形成 Twin Otter 很容易辨認的傳統布局。",
-        "en": "The horizontal tail is mounted low on the aft fuselage and supported by small braces. Its low tailplane and high wing create the Twin Otter's recognisable conventional arrangement.",
-        "ja": "水平尾翼は後部胴体低位置に付き、小支柱で補強されます。低い尾翼と高翼の組合せがTwin Otterらしい通常配置です。"
+        "zh": "水平尾翼寬 6.29 m，左右升降舵一起上偏 25° 或下偏 16°。左側配平片由駕駛調整，右側與襟翼連動，從收襟翼時下偏 12° 變到著陸時上偏 12°。",
+        "en": "The 6.29 m horizontal tail carries coupled elevators moving 25° up and 16° down. The pilot trims the left tab. The flap linkage moves the right tab from 12° down with flaps up to 12° up at landing.",
+        "ja": "幅6.29 m の水平尾翼に連動式の昇降舵があり、上25°、下16°まで動く。左タブは手動。右タブはフラップに連動し、格納時の下12°から着陸時には上12°になる。"
       },
       "specs": [],
       "fact": {
@@ -179,9 +193,9 @@
       },
       "en": "LANDING GEAR",
       "summary": {
-        "zh": "起落架不收納；陸基型使用固定前三點式輪架，也可更換大型浮筒、兩棲浮筒或雪橇。外露輪架簡化維修並適合粗糙場地。",
-        "en": "The gear does not retract. Landplanes use fixed tricycle wheels, while large floats, amphibious floats or skis can be fitted. Exposed gear simplifies maintenance and suits rough fields.",
-        "ja": "脚は格納されず、陸上型は固定前輪式、ほかに大型フロート、水陸両用フロート、スキーを装着できます。露出脚は整備を簡略化し荒地に適します。"
+        "zh": "輪式陸上型採固定式前三點起落架，主輪輪距 3.70 m，前後軸距 4.53 m。前輪能轉向，離地後三輪仍在機外。標準輪式構型的槳尖離地 1.52 m。",
+        "en": "The landplane has fixed tricycle gear with a 3.70 m main-wheel track and 4.53 m wheelbase. The nosewheel steers, and all three wheels stay exposed after liftoff. Standard propeller ground clearance is 1.52 m.",
+        "ja": "陸上型は固定式の前輪式三点脚で、主輪間隔3.70 m、前後の車軸間隔4.53 m。前輪は操向でき、離陸後も3輪とも機外に残る。標準仕様でのプロペラ先端と地面の間隔は1.52 m。"
       },
       "specs": [
         [
@@ -199,14 +213,14 @@
     },
     "overview": {
       "summary": {
-        "zh": "DHC-6 Twin Otter Series 400 是 19 席級高翼雙發短場多用途機，可換裝輪式、浮筒或雪橇。固定起落架、翼支柱與方正機身是代表特徵。",
-        "en": "The DHC-6 Twin Otter Series 400 is a 19-seat high-wing twin-engine STOL utility aircraft available on wheels, floats or skis. Fixed gear, wing struts and a boxy fuselage define it.",
-        "ja": "DHC-6 Twin Otter Series 400は19席級高翼双発STOL多用途機で、車輪、フロート、スキーに対応します。固定脚、翼支柱、箱形胴体が代表的特徴です。"
+        "zh": "DHC-6 Twin Otter Series 400 是可載 19 名旅客的短場多用途雙發機。這裡選用長鼻、固定輪式起落架的構型，藍、金、白三色與楓葉尾翼取自 C-GVKI 在 2015 年的五十週年塗裝。",
+        "en": "The DHC-6 Twin Otter Series 400 is a 19-passenger short-field twin. The long-nose landplane here follows C-GVKI in its blue, gold and white 2015 anniversary colours with a maple leaf on the tail.",
+        "ja": "DHC-6 ツインオッター シリーズ400 は短い滑走路を使える旅客19席の双発多用途機。長い機首の陸上型に、2015年の C-GVKI の50周年塗装を採用した。尾翼のカエデと青・金・白の帯が目印。"
       },
       "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
+        "zh": "1,435 公里是標準油箱、零酬載時的最大航程。載客或載貨後可飛距離會縮短。",
+        "en": "The 1,435 km maximum range assumes standard tanks and zero payload. Adding passengers or cargo reduces the range.",
+        "ja": "1,435 km は標準タンクでペイロードがゼロのときの最大航続距離。乗客や貨物を載せると短くなる。"
       },
       "bullets": [],
       "name": {
@@ -219,9 +233,9 @@
     },
     "cockpit": {
       "summary": {
-        "zh": "雙人座艙以短場與通勤任務為核心，配置現代化顯示器、導航與發動機監控。大型前窗提供進場、未鋪設跑道與地面操作所需視野。",
-        "en": "The two-crew cockpit is arranged around commuter and short-field work, with modern displays, navigation and engine monitoring. Large forward windows support approaches, unpaved-strip and ground operations.",
-        "ja": "2名乗務の操縦室は通勤・短距離滑走路任務を中心に、現代的表示、航法、エンジン監視を備えます。大型前窓が進入、未舗装滑走路、地上運用の視界を確保します。"
+        "zh": "兩位駕駛各有一扇前緣鉸接的側門。從打開的門往裡看，可辨認 Honeywell Primus Apex 顯示器，以及頭頂並列的兩組功率、螺旋槳與燃油控制桿。",
+        "en": "Each pilot has a forward-hinged door. Look through it for the Honeywell Primus Apex displays and the pairs of overhead power, propeller and fuel levers.",
+        "ja": "左右の操縦席には前ヒンジ式のドアがある。中をのぞくと Honeywell Primus Apex の画面と、頭上に並ぶ左右エンジンの出力・プロペラ・燃料レバーが見える。"
       },
       "fact": {
         "zh": "",
@@ -239,9 +253,9 @@
     },
     "windshield": {
       "summary": {
-        "zh": "寬大的多片式駕駛艙外窗兼顧前下方與側向視野，適合低高度、短場及偏遠地區操作。各型窗柱與機鼻比例不同，可配合發動機與起落架辨認。",
-        "en": "Large multi-pane flight-deck glazing provides forward-downward and side visibility for low-level, short-field and remote operations. Pillar and nose proportions vary by type and should be read with engines and landing gear.",
-        "ja": "大型の分割操縦室窓は前下方と側方視界を確保し、低高度・短距離・遠隔地運用に適します。窓柱と機首比率は型式ごとに異なり、エンジンや脚と併せて識別します。"
+        "zh": "兩片前風擋向外延伸至狹窄的角窗，中央有分隔窗柱，左右各有雨刷。前窗留在機身，梯形側窗則隨駕駛門向前轉開。",
+        "en": "A centre post separates the two front panes, each with its own wiper. The narrow corner lights stay on the airframe while the trapezoidal side windows move with the cockpit doors.",
+        "ja": "正面の風防は中央の柱で左右に分かれ、それぞれにワイパーが付く。細いコーナー窓は胴体側に残り、台形の側窓は操縦室のドアと一緒に動く。"
       },
       "fact": {
         "zh": "",
@@ -259,9 +273,9 @@
     },
     "wingtip": {
       "summary": {
-        "zh": "翼尖簡潔圓鈍，沒有民航噴射機式翼尖小翼；Series 400 可見航行燈與燈罩。辨識重點應放在長直高翼和翼支柱。",
-        "en": "The tips are simple and rounded without airliner-style winglets; navigation-light fairings may be visible. Identification relies more on the long straight high wing and its struts.",
-        "ja": "翼端は簡潔な丸形で旅客ジェット式ウイングレットはなく、航法灯カバーが見られます。長い直線高翼と支柱の方が主要識別点です。"
+        "zh": "外翼有 3° 上反角，接近圓弧翼尖處有一道翼刀。副翼隨襟翼下垂後仍可操縱，收襟翼時行程為上 17.5°、下 16°，著陸構型為上 25°、下 17.5°。",
+        "en": "The outer wings have 3° of dihedral and a fence near each rounded tip. Aileron travel changes from 17.5° up and 16° down with flaps up to 25° up and 17.5° down about the drooped position at landing.",
+        "ja": "上反角3°の外翼には、丸い翼端の手前に境界層フェンスがある。補助翼の舵角はフラップ格納時に上17.5°、下16°。着陸時は下がった中立位置から上25°、下17.5°まで動く。"
       },
       "fact": {
         "zh": "",

@@ -4,6 +4,8 @@ from pathlib import Path
 import bpy
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
+from build_bizjets import JETS
+from fleet44 import TYPES as fleet44
 from rotorcraft_specs import TYPES as helicopters
 from export_blender_glb import export
 import build_dreamlifter_blender as d
@@ -31,13 +33,27 @@ def prune_quantized_faces(path):
         print('Omitted',removed,'collapsed faces',path.name)
 
 
-args=sys.argv[sys.argv.index('--')+1:]
+# Importing the mesh cleanup helper must never rerun a production build.
+args=sys.argv[sys.argv.index('--')+1:] if __name__=='__main__' else []
 failed=[]
 for id in args:
     if id.startswith('--'):continue
-    if id in helicopters:script='rotorcraft'
+    if id in ('belugaxl','l410ng','visionjet','acj220','baron','seminole','p2006t','icona5','an8','an22','an70','an71','an72','an74','an124','an140','an148','an158','an178','an2','an14','an28','an38','extrang'):script=id
+    elif id in ('c929','c939'):script='comac_studies'
+    elif id in ('p2012','p2012stol'):script='traveller'
+    elif id in ('xcub','carboncub'):script='cubpair'
+    elif id=='c408':script='courier'
+    elif id=='dhc6-400':script='otter'
+    elif id in ('an24','an26','an30','an32','an132'):script='an24_an26'
+    elif id in ('an10','an12'):script='an10_an12'
+    elif id in ('da42','da62'):script='diamond'
+    elif id in ('kingair260','kingair360','kingair360er'):script='kingair'
+    elif id in fleet44:script='fleet44'
+    elif id in ('h125','h130','h135','h140','h145','h160','h175','h215','h225','bell505','bell407','bell429','bell412','bell525','aw109','aw119','aw169','aw189','aw09','r22','r44','r44cadet','r66','md500e','md530f','s92'):script='h125'
+    elif id in helicopters:script='rotorcraft'
     elif id in ('ventus3','arcus','as33me','ask21b'):script='sailplanes'
-    elif id in ('kodiak100','explorer','sling2'):script='ga_blender'
+    elif id in ('explorer','sling2','kodiak100','da50','m700','tbm910','tbm960','denali','pc12pro'):script='tourers'
+    elif id in JETS:script='bizjets'
     else:script='light_aircraft'
     d.RIG.clear()
     d.OBJECTS.clear()

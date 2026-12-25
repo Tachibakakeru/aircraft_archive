@@ -7,7 +7,18 @@
   },
   "sources": [
     "https://www.antonov.com/en/history/an-22",
-    "https://www.antonov.com/en/article/avialiniji-antonova-za-odin-reys-dostavili-p-yat-gelikopteriv-s-70i-black-hawk-z-polshchi-do-filippin"
+    "https://www.antonov.com/en/article/avialiniji-antonova-za-odin-reys-dostavili-p-yat-gelikopteriv-s-70i-black-hawk-z-polshchi-do-filippin",
+    "https://www.antonov.com/en/file/V5hQc2hGrJGRs?inline=1#page=7",
+    "https://www.antonov.com/en/file/V5hQc2hGrJGRs?inline=1#page=8",
+    "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559657418668.jpg",
+    "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559657424947.jpg",
+    "https://testpilot.ru/russia/antonov/22/index_1.php",
+    "https://igor113.wordpress.com/2010/10/27/%D0%B0%D0%B2%D0%B8%D0%B0%D1%81%D0%B2%D0%B8%D1%82-2010%D0%BA%D0%B8%D0%B5%D0%B2%D0%B3%D0%BE%D1%81%D1%82%D0%BE%D0%BC%D0%B5%D0%BB%D1%8C-%D1%87-3%D0%B0%D0%BD-22-%D0%BC%D0%B0%D0%BB%D0%B5%D0%BD%D1%8C/",
+    "https://www.ruudleeuw.com/an22-apr03.htm",
+    "https://www.flightradar24.com/blog/antonov-an-22-schedule-29-november-6-december/",
+    "https://ipms.nl/walkarounds/walkaround-vliegtuigen-props/walkaround-antonov-an22",
+    "https://gallery.plogmann.net/c/2x1x203x2167ximg.html",
+    "https://www.scribd.com/doc/177797965/1968-John-Stroud-Soviet-Transport-Aircraft-Since-1945"
   ],
   "specifications": {
     "機組員與載客": [
@@ -31,7 +42,7 @@
       ],
       [
         "翼展",
-        "64.40 m"
+        "64.4 m"
       ],
       [
         "機高",
@@ -77,7 +88,13 @@
     "overview",
     "engine",
     "fuselage",
-    "vstab"
+    "vstab",
+    "cockpit",
+    "windshield",
+    "wing",
+    "wingtip",
+    "hstab",
+    "gear"
   ],
   "parts": {
     "overview": {
@@ -110,7 +127,11 @@
           "64.40 m"
         ]
       ],
-      "fact": {},
+      "fact": {
+        "zh": "模型參考安托諾夫航空的 An-22A（UR-09307）。可以從雙垂尾、四座對轉螺旋槳，以及機身兩側細長的主輪整流罩認出它。",
+        "en": "The model depicts Antonov Airlines’ An-22A UR-09307. Look for the twin fins, four pairs of contra-rotating propellers and the long main gear fairings on either side of the fuselage.",
+        "ja": "モデルはアントノフ航空の An-22A（UR-09307）。双垂直尾翼、4組の二重反転プロペラ、胴体両側の長い主脚フェアリングが目印です。"
+      },
       "bullets": [],
       "images": []
     },
@@ -132,7 +153,11 @@
           "4 × Kuznetsov NK-12MA"
         ]
       ],
-      "fact": {},
+      "fact": {
+        "zh": "每具 AV-90 的前、後排各有四片槳葉，槳盤直徑約 6.2 公尺。把轉速降到最低，再調整槳距，可以看出兩排槳葉的扭轉方向相反。",
+        "en": "Each AV-90 has four blades in each row and a disc diameter of about 6.2 m. Stop the propellers and change blade pitch to see the opposite twist of the two rows.",
+        "ja": "AV-90 は直径約6.2 mで、前後の列に各4枚のブレードがあります。回転を止めてピッチを変えると、前後でねじれの向きが逆なのが分かります。"
+      },
       "bullets": [],
       "images": []
     },
@@ -144,9 +169,9 @@
       },
       "en": "FUSELAGE / DOORS",
       "summary": {
-        "zh": "安特諾夫曾把其他機型的外翼段固定在 An-22 機背運送，利用其超尺寸輸送能力。",
-        "en": "Antonov used the An-22 to carry wing sections for other aircraft externally on its back.",
-        "ja": "アントノフはほかの機種の主翼部品をAn-22の胴体上に固定して輸送した。"
+        "zh": "機組員從主輪整流罩前段的側門，經過短通道與內門進入貨艙。大型貨物則從機尾裝卸，後段艙門上抬，前段坡道下降。",
+        "en": "Crew members enter through a door in the forward part of a main gear fairing, a short tunnel and an inner door. For large loads, the rear panel lifts while the loading ramp lowers.",
+        "ja": "乗員は主脚フェアリング前部の扉から、短い通路と内扉を抜けて貨物室に入ります。大型貨物を扱うときは、機尾の後部扉が上がり、前側のランプが下がります。"
       },
       "specs": [
         [
@@ -154,7 +179,11 @@
           "57.84 m"
         ]
       ],
-      "fact": {},
+      "fact": {
+        "zh": "營運商圖面標示貨艙寬 4.4 公尺、平直段長 26.4 公尺，另有 6.3 公尺長的坡道。模型中的登機梯收納方式及艙門開啟時序為示意。",
+        "en": "The operator’s drawing gives a width of 4.4 m, a level hold length of 26.4 m and a 6.3 m ramp. Ladder stowage and door timing are illustrative.",
+        "ja": "運航会社の図面では、貨物室の幅は4.4 m、水平部の長さは26.4 m、ランプは6.3 mです。搭乗用はしごの収納方法と扉の作動順序は模型での表現です。"
+      },
       "bullets": [],
       "images": []
     },
@@ -166,9 +195,115 @@
       },
       "en": "VERTICAL STABILIZER",
       "summary": {
-        "zh": "雙垂尾與高置平尾構成寬闊尾段；若只看到剪影，仍可利用四具螺旋槳與 An-225 區分。",
-        "en": "Twin fins and a broad tail define the outline. The four propeller stations distinguish it from the An-225.",
-        "ja": "双垂直尾翼と幅広い尾部が特徴。プロペラ4基の配置でAn-225と区別できる。"
+        "zh": "從後方看，兩片垂直尾翼都向水平尾翼的上、下方伸出。模型把每側方向舵分成上下兩片連動的舵面，讓中間的固定結構保有間隙。",
+        "en": "Seen from behind, each fin extends above and below the tailplane. The model couples the upper and lower rudder surfaces on each side, leaving space for the fixed tailplane junction.",
+        "ja": "後方から見ると、左右の垂直尾翼は水平尾翼の上下に張り出している。模型では水平尾翼との接合部を避けるよう、各方向舵の上下の舵面を連動させている。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Flight deck",
+        "ja": "操縦室"
+      },
+      "en": "Flight deck",
+      "summary": {
+        "zh": "駕駛艙高於領航員座位。從側面看，最前端圓鼻下的玻璃屬於領航席，後方較高、向兩側延伸的窗才是駕駛艙風擋。",
+        "en": "The flight deck sits above the navigator’s station. In profile, the glazing under the rounded nose belongs to the navigator. The higher row farther aft wraps around the pilots.",
+        "ja": "操縦室は航法士席より上にあります。側面から見ると丸い機首の下に航法士席の窓があり、その後方の高い位置に操縦室の窓が並びます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windscreen",
+        "ja": "風防"
+      },
+      "en": "Windscreen",
+      "summary": {
+        "zh": "從機鼻斜下方可看到兩組分開的玻璃。上層風擋沿駕駛艙向側後方延伸，下層小窗則環繞白色鼻罩下緣，中央下方還有細長的凸起整流罩。",
+        "en": "Look up from below the nose. The flight deck panes extend aft along the sides, while the smaller windows wrap around the underside of the white nose, above a narrow projecting fairing.",
+        "ja": "機首の斜め下から見ると、上段の操縦室窓は側面の後方まで続き、下段の小窓は白い機首下面を囲んでいます。中央下には細長いフェアリングが見えます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "An-22 的主翼外段向翼尖逐漸收窄，並略向下斜。從正面沿兩具同側引擎往外看，可看到翼尖圓弧與紅色端部。",
+        "en": "The outer wing tapers and slopes slightly down towards the tip. Look outboard past both engines on one side to see the rounded red tip.",
+        "ja": "外翼は翼端に向けて細くなり、わずかに下がります。正面から片側のエンジン2基の外側を見ると、赤く丸い翼端が分かります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "前起落架有兩輪，左右主起落架各有三支雙輪支柱，全機共 14 輪。收輪時前輪向機首折入，六組主輪分別向後折入機身兩側的整流罩。",
+        "en": "A twin-wheel nose leg and three twin-wheel legs on each side give 14 wheels in all. The nose wheels fold forward. The six main legs fold aft into the side fairings.",
+        "ja": "前脚は2輪、左右の主脚はそれぞれ2輪式の支柱が3本ずつで、合計14輪です。前脚は前方へ、6本の主脚は後方へ折れ、胴体両側のフェアリングに収まります。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "主輪直徑約 1.75 公尺，前輪約 1.45 公尺。放下起落架後，前輪艙只在支柱旁留下開口，主輪則外露。模型的門板導軌與折臂行程依照片推估。",
+        "en": "Main tyres are about 1.75 m in diameter and nose tyres about 1.45 m. With the gear down, the forward bay closes around the strut, while the main wheels remain exposed. Door guides and stay travel are estimated.",
+        "ja": "主輪の直径は約1.75 m、前輪は約1.45 mです。脚を下ろすと前脚扉は支柱の周囲を残して閉じ、主輪は露出します。扉の案内機構と折れ支柱の動きは推定です。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "每側主翼後緣的內側是三段雙縫襟翼，外側是分成三段的副翼。把襟翼放下後，從後下方看主翼、導流片與襟翼之間形成的兩道縫。",
+        "en": "Each wing has three double-slotted flap sections inboard and a three-section aileron outboard. With flaps down, look from behind and below to see the two slots between wing, vane and main flap.",
+        "ja": "左右の主翼後縁には、内側に3分割の二重隙間フラップ、外側に3分割の補助翼があります。フラップを下げて後ろ下から見ると、主翼とベーン、主フラップの間に2本の隙間ができます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Tailplane",
+        "ja": "水平尾翼"
+      },
+      "en": "Tailplane",
+      "summary": {
+        "zh": "從上方看，水平尾翼越過左右兩片垂尾，外側仍有一段翼面，末端帶紅色翼尖。試著轉動升降舵，觀察後緣在垂尾交會處如何分成內、外段。",
+        "en": "The tailplane extends outboard of the two fins and ends in red tips. Move the elevators to see how the inboard and outboard surfaces clear each fin.",
+        "ja": "水平尾翼は左右の垂直尾翼を越えて赤い翼端まで続く。昇降舵を動かすと、垂直尾翼を挟んで内側と外側の舵面が分かれている様子が見える。"
       },
       "specs": [],
       "fact": {},

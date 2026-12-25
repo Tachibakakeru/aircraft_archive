@@ -1,6 +1,10 @@
 {
   "title": "COMAC C939",
-  "sub": "概念規劃階段，尚無官方技術規格可供收錄",
+  "sub": {
+    "zh": "假想外形｜未公布定型三視圖，比例、配置及動作僅供示意。",
+    "en": "Speculative study. Proportions, layout and motion are illustrative.",
+    "ja": "想像図。寸法、配置、動作はいずれも仮のものです。"
+  },
   "specifications": {
     "概況": [
       [
@@ -12,5 +16,193 @@
         "本站不提供未經官方證實的推測數據，待正式規格公布後再補上"
       ]
     ]
-  }
+  },
+  "sources": [
+    "https://www.cenr.com.cn/qyyw/gyqy/2024/12/20/201533.html",
+    "https://www.scmp.com/economy/china-economy/article/3262476/china-begins-work-new-c939-widebody-jet-going-bigger-and-bolder-after-c919s-success"
+  ],
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "外觀",
+        "en": "Exterior",
+        "ja": "外観"
+      },
+      "en": "Exterior",
+      "summary": {
+        "zh": "公開報導提到較 C929 更大的寬體機預研。本頁輪廓是本站的假想方案，無法從模型推論實機尺寸或性能。",
+        "en": "Reports describe preliminary studies for a widebody larger than the C929. This fictional layout provides no evidence of production dimensions or performance.",
+        "ja": "C929 より大型のワイドボディ機の予備研究が報じられています。この想像図から実機の寸法や性能を推定することはできません。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "機身採長客艙與下層貨艙的假想配置。試著分別打開客艙門和前後貨艙門，觀察開口的位置。",
+        "en": "This study uses a long passenger deck above the holds. Open the cabin and cargo doors separately to locate the openings.",
+        "ja": "長い客室とその下の貨物室を仮定しました。客室扉と前後の貨物扉を別々に開くと位置関係が分かります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Flight deck",
+        "ja": "操縦室"
+      },
+      "en": "Flight deck",
+      "summary": {
+        "zh": "這個設計練習把駕駛艙設在機鼻上方，從側面可看到較長的弧形鼻段。",
+        "en": "The study places the flight deck above a long, curved forebody. Compare the profile from the side.",
+        "ja": "操縦室を機首の上部に置いた仮の設計です。側面から長い機首の曲線を観察できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windscreen",
+        "ja": "風防"
+      },
+      "en": "Windscreen",
+      "summary": {
+        "zh": "窗型尚未確認。此處用前窗、側窗與後方小窗示範不同方向的視野。",
+        "en": "The window geometry is unconfirmed. Front, side and quarter panels illustrate different sight lines.",
+        "ja": "窓の形は未確認です。正面、側面、後方の小窓で視線の向きの違いを示しています。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "這個版本用長弧線讓翼尖逐漸轉向上方，純粹用來觀察翼型過渡。",
+        "en": "A long, rising curve illustrates how the wing section can transition into a turned-up tip.",
+        "ja": "長い曲線で翼端を上に反らせ、断面の変化を観察できるようにしました。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "假設每側有一組三軸主輪。從機腹方向觀察，輪架先回平、再向內折收。軸數、輪徑和行程均未經原廠確認。",
+        "en": "The example uses a three-axle truck on each side. From below, watch each truck level before folding inboard. Axle count, wheel size and travel are hypothetical.",
+        "ja": "片側3軸の主脚を例に、台車が水平に戻ってから内側へ折り畳まれる動きを示します。軸数・車輪径・格納経路はいずれも仮定です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "假設採低翼布局。單獨操作縫翼、襟翼及擾流板，觀察前緣、後緣和上表面的不同動作。",
+        "en": "A low-wing layout is assumed. Operate the slats, flaps and spoilers separately to compare movement at the front, rear and upper surface.",
+        "ja": "低翼配置を仮定しました。スラット、フラップ、スポイラーを個別に操作して、前縁と後縁、上面の動きを比較できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "engine": {
+      "name": {
+        "zh": "動力系統",
+        "en": "Powerplant",
+        "ja": "動力装置"
+      },
+      "en": "Powerplant",
+      "summary": {
+        "zh": "本站用兩具短艙示範扇葉、風扇整流罩與反推套筒的相對動作。實際選型與數量均待確認。",
+        "en": "Two illustrative nacelles show how a fan, its cowl and a reverser sleeve move relative to each other. The engine type and count are unconfirmed.",
+        "ja": "仮の左右のナセルでファン、カウル、逆推力スリーブの動きを示します。実際のエンジン型式や数は未確認です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Fin",
+        "ja": "垂直尾翼"
+      },
+      "en": "Fin",
+      "summary": {
+        "zh": "本模型使用單垂尾，以深色尾鰭和可轉動的方向舵示範偏航控制。",
+        "en": "A single dark fin and a hinged rudder illustrate yaw control in this concept.",
+        "ja": "単垂直尾翼を仮定し、濃色の垂直安定板と方向舵でヨー制御を示します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Tailplane",
+        "ja": "水平尾翼"
+      },
+      "en": "Tailplane",
+      "summary": {
+        "zh": "以低置水平尾翼示範配平。轉動升降舵時，後緣的角度會相對安定面改變。",
+        "en": "A low tailplane demonstrates trim. The elevator changes angle relative to the stabilizer.",
+        "ja": "低い位置の水平尾翼でトリムを示します。昇降舵を動かすと安定板に対して後縁の角度が変わります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    }
+  },
+  "partOrder": [
+    "overview",
+    "fuselage",
+    "cockpit",
+    "windshield",
+    "wing",
+    "wingtip",
+    "engine",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }

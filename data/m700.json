@@ -7,7 +7,11 @@
   },
   "sources": [
     "https://www.piper.com/model/m700-fury/",
-    "https://www.piper.com/wp-content/uploads/2024/02/2026_M700_Brochure.pdf#page=5"
+    "https://www.piper.com/wp-content/uploads/2024/02/2026_M700_Brochure.pdf#page=5",
+    "https://www.easa.europa.eu/en/downloads/7370/en#page=46",
+    "https://openairdocs.org/tcds/A25SO",
+    "https://www.scribd.com/document/1091992664/AMM-1-767-120-PA-46-701TP-MM-20250919-Vol-1",
+    "https://www.aopa.org/news-and-media/all-news/2024/june/pilot/piper-m700-fury-unleashed"
   ],
   "specifications": {
     "機組員與載客": [
@@ -23,15 +27,15 @@
     "尺寸": [
       [
         "翼展",
-        "13.1 m"
+        "13.15 m"
       ],
       [
         "機長",
-        "9.1 m"
+        "9.05 m"
       ],
       [
         "機高",
-        "3.5 m"
+        "3.44 m"
       ]
     ],
     "性能": [
@@ -86,9 +90,9 @@
       },
       "en": "Fuselage",
       "summary": {
-        "zh": "Piper M700 Fury 機長 9.1 m。沿窗列往後看，可以找到客艙段轉入尾錐的位置。",
-        "en": "The Piper M700 Fury measures 9.1 m. Follow the windows aft to see where the cabin tapers into the tail cone.",
-        "ja": "Piper M700 Fury の全長は 9.1 m。窓の列から後方に向かうと、尾部にかけて胴体が細くなる様子が分かります。"
+        "zh": "加壓客艙採六座布局。左側登機門從中央分開，上半扇連同舷窗抬起，下半扇放下成為登機梯。右側前方另有緊急出口。",
+        "en": "The six-place pressure cabin has a split left entrance. The window lifts with the top half and the lower half forms the airstair. The emergency exit is on the right.",
+        "ja": "6席の与圧キャビン。左側乗降口は窓のある上扉が跳ね上がり、下扉がステップになる。右側前方には非常口がある。"
       },
       "specs": [],
       "fact": {},
@@ -116,9 +120,9 @@
       },
       "en": "Cockpit",
       "summary": {
-        "zh": "機鼻上方的駕駛艙提供前方與側方視野，從機外可辨認風擋和兩側窗柱的位置。",
-        "en": "The flight deck sits above the nose. Look for the front glazing and the posts separating the side windows.",
-        "ja": "機首の上に操縦席があり、外から前面ガラスと側窓の間の柱が確認できます。"
+        "zh": "Garmin G3000 的中央多功能顯示器位在兩具主飛行顯示器之間。駕駛座前方使用雙操縱盤，並配備緊急自動降落系統。",
+        "en": "A central multifunction display sits between the two primary flight displays of the Garmin G3000. The flight deck has dual yokes and Emergency Autoland.",
+        "ja": "Garmin G3000の左右の主飛行ディスプレイの間に多機能ディスプレイを配置。左右の操縦輪と緊急自動着陸システムを備える。"
       },
       "specs": [],
       "fact": {},
@@ -133,9 +137,9 @@
       },
       "en": "Windshield",
       "summary": {
-        "zh": "比較前風擋下緣與機鼻的接合線，以及左右外側窗框轉折，可辨認不同機型的機頭輪廓。",
-        "en": "Compare the lower edge of the windscreen and the angles of the outer posts to distinguish nose shapes.",
-        "ja": "風防下端と機首のつながり、外側の窓枠の角度が機種を見分ける手掛かりです。"
+        "zh": "從機鼻看，左右兩片風擋在中央窗柱相接。從側面可見向後傾斜的前窗柱，駕駛側窗後方接著三扇客艙窗。",
+        "en": "The windscreens meet at a centre post. In profile, look for the swept forward side-window frame and three cabin windows behind the pilot.",
+        "ja": "前面ガラスは中央の支柱で左右に分かれる。側面からは後傾した前枠と、操縦席の後方に並ぶ3枚の客室窓を確認できる。"
       },
       "specs": [],
       "fact": {},
@@ -163,9 +167,9 @@
       },
       "en": "Powerplant",
       "summary": {
-        "zh": "1 × Pratt & Whitney Canada PT6A-52 · 機鼻帶動 5 葉螺旋槳。",
-        "en": "1 × Pratt & Whitney Canada PT6A-52 · The nose engine drives a 5-blade propeller.",
-        "ja": "1 × Pratt & Whitney Canada PT6A-52 · 機首で 5 枚羽根のプロペラを駆動します。"
+        "zh": "PT6A-52 提供 700 軸馬力，驅動直徑約 2.10 公尺的 Hartzell 五葉槳。螺旋槳後方兩側是排氣口，下方另有進氣口。",
+        "en": "A 700 shp PT6A-52 drives a five-blade Hartzell propeller about 2.10 m in diameter. Look behind the propeller for the twin exhausts and below it for the intake.",
+        "ja": "700軸馬力のPT6A-52が直径約2.10 mのHartzell製5枚羽根プロペラを駆動。プロペラ後方の両側に排気口、下側に空気取入口がある。"
       },
       "specs": [],
       "fact": {},
@@ -180,9 +184,9 @@
       },
       "en": "Wing",
       "summary": {
-        "zh": "翼展 13.1 m。內側襟翼放下可增加升力，外側副翼以差動控制滾轉。",
-        "en": "Span 13.1 m. Inboard flaps increase lift and outboard ailerons move differentially to control roll.",
-        "ja": "翼幅 13.1 m。内側フラップで揚力を増し、外側の補助翼でロールを制御します。"
+        "zh": "低翼翼展 13.15 公尺，翼面積 19.42 平方公尺。內側襟翼有 0°、15°、35° 三個位置，外側副翼上偏行程大於下偏。",
+        "en": "The low wing spans 13.15 m and has an area of 19.42 m². Inboard flap settings are 0°, 15° and 35°. The outboard ailerons travel farther up than down.",
+        "ja": "翼幅13.15 m、翼面積19.42 m²の低翼機。内側フラップは0度・15度・35度の3位置で、外側の補助翼は下げより上げの舵角が大きい。"
       },
       "specs": [],
       "fact": {},
@@ -197,9 +201,9 @@
       },
       "en": "Wingtip",
       "summary": {
-        "zh": "從正面觀察翼端的上反角與末端曲線。翼尖形狀會影響渦流和誘導阻力。",
-        "en": "Look head-on at the dihedral and tip profile. Tip geometry affects vortices and induced drag.",
-        "ja": "正面から上反角と翼端の曲線を比較できます。翼端形状は渦と誘導抵抗に影響します。"
+        "zh": "主翼外段向翼尖收窄，尖端圓滑微微上翹。示範塗裝以橘色標出兩側翼端。",
+        "en": "The outer panels taper into gently upturned, rounded tips, picked out in orange on the demonstrator.",
+        "ja": "外翼は先端に向けて細くなり、丸みのある翼端はやや上向き。デモ機では両端がオレンジ色に塗られている。"
       },
       "specs": [],
       "fact": {},
@@ -214,9 +218,9 @@
       },
       "en": "Vertical tail",
       "summary": {
-        "zh": "固定的垂直安定面提供方向穩定性，後緣方向舵控制偏航。",
-        "en": "The fin provides directional stability. The hinged rudder controls yaw.",
-        "ja": "垂直安定板で方向安定性を保ち、後縁の方向舵でヨーを制御します。"
+        "zh": "方向舵後緣另有一片窄長的配平片。從機尾看，方向舵可向左偏 20°、向右偏 30°。",
+        "en": "A slender trim tab occupies part of the rudder trailing edge. Rudder travel is 20° left and 30° right.",
+        "ja": "方向舵の後縁には細長いトリムタブがある。方向舵の可動範囲は左20度、右30度。"
       },
       "specs": [],
       "fact": {},
@@ -244,9 +248,9 @@
       },
       "en": "Horizontal tail",
       "summary": {
-        "zh": "水平安定面負責縱向穩定，升降舵變動時可從側面觀察後緣偏角。",
-        "en": "The stabilizer provides pitch stability. Observe elevator deflection from the side.",
-        "ja": "水平安定板は縦の安定を保ちます。側面から昇降舵の動きを確認できます。"
+        "zh": "水平尾翼位在垂尾下方，後緣升降舵能上偏 13°、下偏 14°。可單獨觀察配平片相對升降舵的動作。",
+        "en": "The low-mounted elevator travels 13° up and 14° down. The separate trim control shows the tabs moving relative to the elevator.",
+        "ja": "低い位置にある水平尾翼の昇降舵は上13度、下14度まで動く。トリム操作でタブと昇降舵の相対的な動きを確認できる。"
       },
       "specs": [],
       "fact": {},
@@ -261,9 +265,9 @@
       },
       "en": "Landing gear",
       "summary": {
-        "zh": "飛行時將機輪收進輪艙，減少外露部件造成的阻力。可用滑桿檢視收放順序。",
-        "en": "The wheels retract to reduce drag. Use the slider to inspect the extension sequence.",
-        "ja": "飛行中は車輪を収納して抵抗を減らします。スライダーで展開順序を確認できます。"
+        "zh": "前輪向後收起時，輪叉同時轉過 90°，讓輪胎平放在機鼻內。兩側主輪往翼根方向收折，蓋板遮住支柱，從機腹仍能看到主輪側面。",
+        "en": "The nose gear folds aft and turns 90° to lie flat inside the nose. The mains fold inward. Covers fair the legs, leaving the tyre sidewalls visible from below.",
+        "ja": "前脚は後方へ引き込みながら90度回り、タイヤが水平に収まる。主脚は内側に折れ、脚柱をカバーが覆う。下からはタイヤの側面が見える。"
       },
       "specs": [],
       "fact": {},

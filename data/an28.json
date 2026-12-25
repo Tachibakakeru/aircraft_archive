@@ -6,7 +6,17 @@
     "ja": "An-14系統の双発ターボプロップ短距離離着陸機。ポーランドのPZLミェレツで量産された。"
   },
   "sources": [
-    "https://www.antonov.com/en/history/an-28"
+    "https://www.antonov.com/en/history/an-28",
+    "https://www.easa.europa.eu/sites/default/files/dfu/EASA%20SAS%20A%20091%20An-28%20Iss%202.pdf",
+    "https://www.antonov.com/media/airplanes/airplane-schema-15-406.gif",
+    "https://djvu.online/file/GI6ReXNfDAqUQ",
+    "https://aircrafttotal.nl/assets/images/UR-28768_Antonov_An.28_%287724173412%29.jpg",
+    "https://www.airandspaceforces.com/app/uploads/1985/08/August1985.pdf#page=99",
+    "https://www.redstar.gr/images/Aircraft/Antonov/An_28/28/DSC06549.jpg",
+    "https://www.airwar.ru/image/idop/aliner/an28/an28-14.jpg",
+    "https://www.wing.com.ua/images/stories/news/1120/korot101120.jpg",
+    "https://www.antonov.com/media/airplanes/airplane-image-15-1100.jpg",
+    "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559656343910.jpg"
   ],
   "specifications": {
     "機組員與載客": [
@@ -21,6 +31,10 @@
           "en": "Utility transport",
           "ja": "汎用輸送機"
         }
+      ],
+      [
+        "典型載客量",
+        "17"
       ]
     ],
     "尺寸": [
@@ -34,7 +48,7 @@
       ],
       [
         "機高",
-        "4.50 m"
+        "4.5 m"
       ],
       [
         "翼面積",
@@ -66,7 +80,13 @@
     "overview",
     "engine",
     "fuselage",
-    "gear"
+    "gear",
+    "cockpit",
+    "windshield",
+    "wing",
+    "wingtip",
+    "vstab",
+    "hstab"
   ],
   "parts": {
     "overview": {
@@ -77,9 +97,9 @@
       },
       "en": "OVERALL AIRFRAME",
       "summary": {
-        "zh": "承接 An-14 的小型雙垂尾短場機，改用雙渦槳；量產由波蘭 PZL Mielec 承接。",
-        "en": "A twin-turboprop successor in the An-14 lineage, with series production at PZL Mielec in Poland.",
-        "ja": "An-14系統の双発ターボプロップ短距離離着陸機。ポーランドのPZLミェレツで量産された。"
+        "zh": "An-28 承接 An-14 的短場運輸構想，把雙星形活塞引擎換成雙渦槳。原型機在 1973 年首飛，波蘭 PZL Mielec 負責量產。這架以 UR-28768 的外觀和 17 席客運配置為參考。",
+        "en": "Antonov developed the An-14 short-field idea into a twin turboprop. The prototype flew in 1973 and PZL Mielec in Poland built the production aircraft. This model combines the appearance of UR-28768 with a 17-seat layout.",
+        "ja": "An-14 の短距離離着陸という発想を双発ターボプロップ機に発展させた機体。1973 年に初飛行し、ポーランドの PZL ミェレツが量産した。外観は UR-28768、客室は 17 席仕様を参考にした。"
       },
       "specs": [
         [
@@ -99,7 +119,11 @@
           "22.06 m"
         ]
       ],
-      "fact": {},
+      "fact": {
+        "zh": "下方規格保留安托諾夫歷史型錄數值。量產型機體依 1993 年技術書採全長 13.10 m、空機高 4.90 m。",
+        "en": "The table keeps Antonov’s historical catalogue figures. The production model follows the 1993 technical manual for 13.10 m length and 4.90 m empty height.",
+        "ja": "諸元表はアントノフの歴史資料に準拠。模型は 1993 年の技術書に合わせ全長 13.10 m、空虚時の高さ 4.90 m とした。"
+      },
       "bullets": [],
       "images": []
     },
@@ -111,9 +135,9 @@
       },
       "en": "ENGINE",
       "summary": {
-        "zh": "兩具渦槳與支柱式高翼搭配；原型動力與後續 M28 的引擎配置須分開看。",
-        "en": "Twin turboprops sit on the strut-braced high wing; later M28 installations differ.",
-        "ja": "支柱付き高翼にターボプロップを2基搭載。後のM28とはエンジンの構成が異なる。"
+        "zh": "兩具 TVD-10B 各驅動一副直徑 2.80 m 的 AV-24AN 三葉變距槳。從正面可見高置槳軸，軸下是進氣口和更小的冷卻口。把槳葉轉向順槳位置，可看出槳葉迎風面變窄。",
+        "en": "Each TVD-10B drives a 2.80 m three-blade AV-24AN. The shaft sits above the intake and the smaller cooler opening. Move the pitch control toward feather to see less blade area facing the airflow.",
+        "ja": "左右の TVD-10B はそれぞれ直径 2.80 m の AV-24AN 三枚可変ピッチプロペラを駆動する。軸の下には吸気口と小さな冷却口が並ぶ。フェザー側に動かすと、正面から見える翼面が細くなる。"
       },
       "specs": [
         [
@@ -121,7 +145,11 @@
           "2 × Glushenkov TVD-10B (production)"
         ]
       ],
-      "fact": {},
+      "fact": {
+        "zh": "AV-24AN 在槳半徑 1 m 的參考截面，飛行小槳距止擋為 8°，順槳 83°，最大反槳 −16°。反槳時改變葉片角度，轉軸維持同方向。側罩與內部管路為展示近似。",
+        "en": "At the 1 m radius reference station, AV-24AN blade angles are 8° at the flight fine stop, 83° feathered and −16° in full reverse. The shaft keeps turning in the same direction. Covers and plumbing are illustrative.",
+        "ja": "AV-24AN の半径 1 m での基準角は飛行最小ピッチ 8°、フェザー 83°、最大リバース −16°。逆推力は軸を逆回転させず、ブレードの角度を変えて得る。カウルと配管は模式的な表現。"
+      },
       "bullets": [],
       "images": []
     },
@@ -133,9 +161,9 @@
       },
       "en": "FUSELAGE / DOORS",
       "summary": {
-        "zh": "短機身內可布置座椅或貨物，由後部貨門裝卸。",
-        "en": "The short cabin can be laid out for seats or freight, with rear loading access.",
-        "ja": "短い胴体内を座席または貨物用に構成でき、後部から荷役する。"
+        "zh": "機尾下方的開口長 2.40 m，寬度從門檻的 1.40 m 收至後端的 1.00 m。往正值拖動，較大的左門打開、登機梯從門檻放下。負值開啟雙門，騰出裝貨空間。",
+        "en": "The 2.40 m rear opening tapers from 1.40 m across the sill to 1.00 m aft. Positive travel opens the larger port leaf and lowers the boarding steps. Negative travel opens both doors for loading.",
+        "ja": "機尾下の開口部は長さ 2.40 m。幅は敷居の 1.40 m から後端の 1.00 m に絞られる。プラス側では左の大きな扉と乗降階段、マイナス側では荷役用に左右両方の扉が開く。"
       },
       "specs": [
         [
@@ -143,7 +171,11 @@
           "12.95 m"
         ]
       ],
-      "fact": {},
+      "fact": {
+        "zh": "實機裝貨前會拆梯。模型將梯子移到左門內側展示，未重現拆裝步驟。",
+        "en": "The steps are removed for real cargo operations. Here they ride inside the left door for clarity.",
+        "ja": "実機の荷役では階段を取り外す。模型では左扉の内側に寄せて示す。"
+      },
       "bullets": [],
       "images": []
     },
@@ -155,9 +187,111 @@
       },
       "en": "LANDING GEAR",
       "summary": {
-        "zh": "固定三點起落架與雙垂尾同為辨識重點，也是與 An-14 比較時保留的特徵。",
-        "en": "Fixed tricycle gear and twin fins are recognizable features inherited from the An-14 line.",
-        "ja": "固定式前輪配置と双垂直尾翼は、An-14系統から引き継いだ識別点。"
+        "zh": "前三點式起落架固定在機外，前後軸距 4.40 m，兩主輪中心相距 3.40 m。主輪 720 × 320 mm，比 595 × 185 mm 的前輪更寬。機翼斜支柱也落在主輪上方的短翼。",
+        "en": "The fixed tricycle gear has a 4.40 m wheelbase and 3.40 m track. Each main wheel is 720 × 320 mm versus 595 × 185 mm at the nose. The wing struts meet the stub wings above the main gear.",
+        "ja": "固定三車輪式でホイールベースは 4.40 m、主輪間隔は 3.40 m。主輪は 720 × 320 mm、前輪は 595 × 185 mm。主翼支柱の下端は主脚上の短翼につながる。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Flight deck",
+        "ja": "操縦室"
+      },
+      "en": "Flight deck",
+      "summary": {
+        "zh": "兩個駕駛座各有操縱盤，中央儀表區集中顯示發動機狀態。座艙與客艙隔板中央留有通道，從尾門朝前可看到駕駛座椅背。",
+        "en": "Both pilots have control wheels. Engine indications occupy the centre of the panel. A central passage in the partition connects the flight deck with the passenger cabin.",
+        "ja": "左右に操縦輪を備え、エンジン計器を計器盤の中央に集めた。客室との隔壁には中央に通路があり、尾部から操縦席の背もたれが見える。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windscreen",
+        "ja": "風防"
+      },
+      "en": "Windscreen",
+      "summary": {
+        "zh": "斜面雙前窗各有一支雨刷。側窗下緣較低、轉角較圓，前半部另有小窗。往下看還能分辨機首上方的深色防眩區。",
+        "en": "Each sloping front pane has its own wiper. The rounded side windows extend lower and contain small inset windows toward the front. A dark anti-glare panel follows the nose.",
+        "ja": "傾斜した正面の二枚窓にはそれぞれワイパーが付く。丸みのある側窓の下縁は低く、前側には小窓がある。機首上面は防眩塗装で暗くなっている。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "外翼向翼尖逐漸收窄，前緣後掠 4°。仔細看上表面，靠翼尖的擾流板最大立起 60°，內側兩片合成的一組則為 45°。左副翼後緣另有配平片。",
+        "en": "The outer panels taper with 4° leading-edge sweep. Tip spoilers rise to 60°, compared with 45° for the two-section inboard units. Look for the trim tab on the left aileron.",
+        "ja": "外翼は前縁後退角 4° で翼端へ絞られる。翼端付近のスポイラーは最大 60°、内側の二分割式は 45°。左補助翼後縁にはトリムタブがある。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "支柱式高翼外段有兩節自動前緣縫翼。每邊兩組雙縫襟翼向後下方伸出。襟翼在 15°、25° 和 40° 時，副翼也分別下垂約 11°、15.5° 和 22°，仍可左右差動控制滾轉。",
+        "en": "Each braced wing has two automatic slat sections outboard and two double-slotted flaps. At 15°, 25° and 40° of flap, the ailerons droop about 11°, 15.5° and 22° while retaining differential roll control.",
+        "ja": "支柱付き高翼の片側に自動前縁スラット二分割と二重隙間フラップ二組を備える。フラップが 15°、25°、40° のとき、補助翼も約 11°、15.5°、22° 下がり、差動してロールを制御する。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Fin",
+        "ja": "垂直尾翼"
+      },
+      "en": "Fin",
+      "summary": {
+        "zh": "兩片垂尾跨在平尾兩端，上半段前緣後掠。方向舵有差動量，朝外偏的舵面最大約 22°，另一側朝內約 16°。",
+        "en": "The fins straddle the tailplane tips and sweep back above it. The two rudders move differentially, about 22° outward on one side and 16° inward on the other at full travel.",
+        "ja": "水平尾翼の両端に垂直尾翼があり、上半部の前縁が後退している。方向舵は差動式で、一方が外側に最大約 22°、他方が内側に約 16° 動く。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Tailplane",
+        "ja": "水平尾翼"
+      },
+      "en": "Tailplane",
+      "summary": {
+        "zh": "平尾展長 5.14 m，升降舵向上可達 30°、向下 15°。升降舵後緣另有配平片，調整配平能減少維持姿態所需的操縱力。",
+        "en": "The tailplane spans 5.14 m. Elevator limits are 30° up and 15° down. Tabs in the trailing edge help relieve the force needed to hold a pitch attitude.",
+        "ja": "水平尾翼の幅は 5.14 m。昇降舵は上に 30°、下に 15° 動き、後縁のトリムタブは姿勢を保つための操舵力を軽くする。"
       },
       "specs": [],
       "fact": {},

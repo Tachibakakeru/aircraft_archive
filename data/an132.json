@@ -7,7 +7,9 @@
   },
   "sources": [
     "https://www.antonov.com/en/history/an-132d",
-    "https://www.antonov.com/en/aircraft/an-132"
+    "https://www.antonov.com/en/aircraft/an-132",
+    "https://www.dowty.com/news/an-132d-debut-at-paris-air-show",
+    "https://www.caa.co.uk/Documents/Download/3940/77d2f18a-4292-443a-8980-607aade5d45a/3401#page=4"
   ],
   "specifications": {
     "機組員與載客": [
@@ -31,11 +33,11 @@
       ],
       [
         "翼展",
-        "29.20 m"
+        "29.2 m"
       ],
       [
         "機高",
-        "8.80 m"
+        "8.8 m"
       ]
     ],
     "性能": [
@@ -66,7 +68,14 @@
   "partOrder": [
     "overview",
     "engine",
-    "fuselage"
+    "fuselage",
+    "cockpit",
+    "windshield",
+    "wing",
+    "wingtip",
+    "vstab",
+    "hstab",
+    "gear"
   ],
   "parts": {
     "overview": {
@@ -115,9 +124,9 @@
       },
       "en": "ENGINE",
       "summary": {
-        "zh": "改用 PW150A 與六葉螺旋槳，明顯區別於 An-32 的動力配置。",
-        "en": "PW150A engines turn six-blade propellers, distinct from the An-32 installation.",
-        "ja": "PW150Aと6枚ブレードのプロペラを採用し、An-32の動力構成と異なる。"
+        "zh": "兩具 PW150A 搭配 Dowty R408 六葉螺旋槳。從前方可以看到後掠的槳尖和槳轂下方的進氣口，從側面則能看到伸出短艙的排氣管。",
+        "en": "Each PW150A turns a six-blade Dowty R408. A front view reveals the swept blade tips and the intake below the spinner. From the side, look for the exhaust projecting from the nacelle.",
+        "ja": "PW150AにダウティR408の6枚羽根を組み合わせる。正面からは後退した翼端とスピナー下の吸気口、側面からはナセルから突き出る排気管が見える。"
       },
       "specs": [
         [
@@ -137,9 +146,9 @@
       },
       "en": "FUSELAGE / DOORS",
       "summary": {
-        "zh": "沿用高翼、後部貨門的基本構型；前段使用現代化航電。",
-        "en": "The high-wing, rear-loading layout is retained alongside a modernized avionics suite.",
-        "ja": "高翼と後部貨物扉を持つ基本構成を継承し、アビオニクスを近代化した。"
+        "zh": "模型重現出廠時的白色機身。前門外框是黃色，後方有藍黃和綠色標記，紅色虛線標示槳盤位置。尾坡道收放方式參照 An-32 系作示意。",
+        "en": "The model depicts the white rollout scheme. A yellow outline surrounds the forward door, followed by blue, yellow and green markings. A broken red line marks the propeller plane. Ramp motion is illustrated using the An-32 family as a guide.",
+        "ja": "白い機体に前扉の黄色い縁取り、その後ろに青・黄・緑の標識を配したロールアウト時の姿。赤い破線がプロペラ面を示す。後部ランプはAn-32系列の作動を参考にした例示。"
       },
       "specs": [
         [
@@ -147,6 +156,125 @@
           "24.53 m"
         ]
       ],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Flight deck",
+        "ja": "操縦室"
+      },
+      "en": "Flight deck",
+      "summary": {
+        "zh": "An-132D 展示機採用現代化航電。與 An-32 對照，左側機身不再有向外突出的圓形領航員觀測窗。",
+        "en": "The An-132D demonstrator introduced modern avionics. Compare its smooth port side with the projecting circular navigator’s window of the An-32.",
+        "ja": "An-132D実証機はアビオニクスを近代化した。An-32で左側に張り出していた円形の航法士用窓は見られない。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windscreen",
+        "ja": "風防"
+      },
+      "en": "Windscreen",
+      "summary": {
+        "zh": "正面兩片寬大的主風擋，兩側以狹長三角窗接到側窗。這架出廠展示機的機鼻是白色，風擋外框沿著機鼻曲面向後延伸。",
+        "en": "Two wide front panes meet narrow triangular panes and side windows. The rollout aircraft has a white radome. The windshield frames follow the curved nose aft.",
+        "ja": "幅広い正面風防の左右から細い三角窓を経て側窓につながる。ロールアウト時の白いレドームと、機首の曲面に沿った窓枠に注目。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "外翼逐漸變薄，翼尖收成圓角。翼尖燈靠近前緣，兩段副翼沿著外翼後緣延伸到翼尖附近。",
+        "en": "The outer wing thins towards the rounded tip. The navigation light sits near the front and two aileron sections reach almost to the tip along the trailing edge.",
+        "ja": "外翼は先に向かって薄くなり、端は丸い。航法灯は前縁寄りで、後縁には翼端近くまで2分割の補助翼がある。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "從前下方觀察前輪門，每片門由兩組鉸鏈支撐。輪組轉進機腹的過程中，短門和長門按不同時序開合。連桿長度和開合時序依外觀推估。",
+        "en": "Look up from ahead to see two hinges on each nose gear door. The short and long leaves open and close at different points as the wheels swing into the belly. Link lengths and timing are approximate.",
+        "ja": "斜め前下方から各前脚扉に2組のヒンジが見える。車輪が胴体に収まる間に、短い扉と長い扉が異なるタイミングで開閉する。リンク長さと作動時期は推定。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "翼展 29.2 公尺。俯視時兩個大型短艙跨過主翼前緣，內外段襟翼分居短艙兩側。縫翼和襟翼的動作參考 An-32 系配置。",
+        "en": "The wing spans 29.2 m. Seen from above, each large nacelle straddles the leading edge with flaps on either side. Slat and flap movement is based on the An-32 family layout.",
+        "ja": "翼幅は29.2 m。上から見ると大きなナセルが主翼前縁をまたぎ、両側に内外のフラップが並ぶ。スラットとフラップの作動はAn-32系列を参考にした。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Fin",
+        "ja": "垂直尾翼"
+      },
+      "en": "Fin",
+      "summary": {
+        "zh": "從側面看，垂尾前緣在機背上先緩緩升高，再轉為明顯後掠。方向舵的鉸鏈線從根部往上略向後傾。",
+        "en": "In profile the dorsal fillet rises gently before meeting the more steeply swept fin. The rudder hinge line angles slightly aft towards the top.",
+        "ja": "側面から見ると機背の付け根は緩やかに立ち上がり、後退した垂直尾翼に続く。方向舵のヒンジ線は上に向かってやや後方に傾く。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Tailplane",
+        "ja": "水平尾翼"
+      },
+      "en": "Tailplane",
+      "summary": {
+        "zh": "從尾門上方往前看，水平尾翼根部位於垂尾下方兩側，翼尖略高。升降舵後緣各有獨立的小配平片。",
+        "en": "Look forward from above the ramp. The horizontal tail extends from either side of the fin base with a slight upward slope. Each elevator has its own trim tab.",
+        "ja": "後部ランプの上から前方を見ると、垂直尾翼の基部から左右に水平尾翼がやや上向きに伸びる。左右の昇降舵後縁にそれぞれトリムタブがある。"
+      },
+      "specs": [],
       "fact": {},
       "bullets": [],
       "images": []

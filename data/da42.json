@@ -6,7 +6,12 @@
     "ja": "Jet A対応ディーゼルサイクルエンジンを搭載する4座複合材双発機です。"
   },
   "sources": [
-    "https://www.diamondaircraft.com/en/private-owners/aircraft/da42/overview/"
+    "https://www.diamondaircraft.com/en/private-owners/aircraft/da42/overview/",
+    "https://www.diamondaircraft.com/en/private-owners/aircraft/da42/tech-specs/",
+    "https://www.diamondaircraft.com/fileadmin/diamondaircraft/products/da42/DA42-tech-specs-dimensions.png",
+    "https://www.diamondaircraft.com/fileadmin/diamondaircraft/documents/da42/DA42-VI_Product_Folder_2025_SCREEN.pdf",
+    "https://clearflight.co.uk/wp-content/uploads/2024/01/DA42VI_AFM.pdf#page=38",
+    "https://www.ikaros.dk/wp-content/uploads/Filer/Diverse/OYJNK/TCDS_EASA_A_005_DA42-Series-issue_43_page19topage26.pdf#page=6"
   ],
   "specifications": {
     "機組員與載客": [
@@ -22,12 +27,28 @@
     "尺寸": [
       [
         "翼展",
-        "13.6 m"
+        "13.55 m"
+      ],
+      [
+        "全長",
+        "8.56 m"
+      ],
+      [
+        "機高",
+        "2.49 m"
       ]
     ],
     "性能": [
       [
-        "飛行距離（滿載）",
+        "巡航速度",
+        "324 km/h TAS (75%, 16,000 ft)"
+      ],
+      [
+        "失速速度",
+        "62 kt CAS (LDG)"
+      ],
+      [
+        "操作航程",
         "2,269 km (1,225 nmi)"
       ]
     ],
@@ -35,7 +56,213 @@
       [
         "型號",
         "2 × Austro AE300"
+      ],
+      [
+        "單具功率",
+        "168 hp"
+      ],
+      [
+        "螺旋槳直徑",
+        "1.90 m"
+      ]
+    ],
+    "重量": [
+      [
+        "空重",
+        "1,420 kg"
+      ],
+      [
+        "最大起飛重量（MTOW）",
+        "1,999 kg"
       ]
     ]
-  }
+  },
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "外觀",
+        "en": "Exterior",
+        "ja": "外観"
+      },
+      "en": "Exterior",
+      "summary": {
+        "zh": "DA42-VI 是四座複合材料雙發機。從遠處可先找細長機鼻、直立小翼與 T 形尾翼，再看前座是否共用一片座艙罩。",
+        "en": "The four-seat composite DA42-VI has a pointed nose, tall winglets and a T-tail. Both pilots share a single canopy.",
+        "ja": "複合材製の4座双発機です。細長い機首、立ち上がったウイングレットとT字尾翼に加え、前席を一体で覆うキャノピーが目印です。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "原廠航程以 FL180、50% 功率計算，含爬升，不含預備油。此數字不能當成滿載航程。",
+        "en": "Diamond quotes range at FL180 and 50% power, including climb, with no fuel reserve. This figure does not specify a full payload.",
+        "ja": "公表航続距離はFL180、出力50%で上昇分を含み、予備燃料を含みません。満載時の値とは限りません。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "兩具引擎都在翼上，機鼻兩側便能各設行李艙。試著單獨打開一側，觀察艙底和前輪艙如何分配空間。",
+        "en": "With the engines on the wings, both sides of the nose can house baggage. Open one lid to see how the locker fits beside the nose gear bay.",
+        "ja": "エンジンを主翼に載せ、機首の左右に手荷物室を設けています。片側のふたを開けると、前脚の格納部との位置関係が分かります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Flight deck",
+        "ja": "操縦室"
+      },
+      "en": "Flight deck",
+      "summary": {
+        "zh": "前後各兩席。前排從向前掀起的座艙罩進出，左後方另有一扇上掀門，後排乘客不必跨過前座。",
+        "en": "Two pairs of seats sit in tandem rows. The front canopy tips forward, while rear passengers board through a separate upward-opening door on the left.",
+        "ja": "前後に2席ずつ並びます。前席のキャノピーは前方へ開き、後席には左側の専用ドアから乗り込めます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windscreen",
+        "ja": "風防"
+      },
+      "en": "Windscreen",
+      "summary": {
+        "zh": "前風擋向後包覆至兩側，中央視野沒有粗窗柱。拉動座艙罩滑桿時，風擋、前排側窗與頂框會一起向前掀。",
+        "en": "The windscreen curves around the sides without a heavy centre post. Front and side glazing lift forward together with the canopy frame.",
+        "ja": "正面から左右まで回り込む風防には太い中央支柱がありません。前席の側面窓も枠と一緒に前方へ開きます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "翼端由接近水平逐漸轉向上方，末端明顯收窄。從正面比較 DA62，可見 DA42-VI 的小翼更接近直立。",
+        "en": "The tips curve sharply upward and taper towards their upper ends. Viewed head-on, the winglets stand more upright than those of the DA62.",
+        "ja": "翼端は上方に曲がり、先端に向かって細くなります。正面で比べると、DA62よりもウイングレットの立ち上がりが急です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "收輪時前輪向前轉入雙門之間，兩側主輪向機身內折。從機腹看，主輪胎側仍可見，連動護板只覆蓋支柱區。",
+        "en": "The nosewheel swings forward between two doors. Both mains fold inboard. Seen from below, each leg fairing covers the strut while the tyre sidewall remains visible.",
+        "ja": "前輪は左右の扉の間を前方に格納し、主脚は胴体側へ折り畳みます。下からは支柱カバーの横にタイヤの側面が見えます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "翼展 13.55 公尺。內、外兩段襟翼位在副翼內側。示範採短場起飛的 APP 位置，滑桿全放時則為 42°。",
+        "en": "The 13.55 m wing has two flap sections inboard of each aileron. The demo shows the short-field APP setting. Full flap travel represents 42°.",
+        "ja": "翼幅は13.55 mで、補助翼の内側に内外2分割のフラップがあります。デモは短距離離陸時のAPP位置で、全開時は42度です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "engine": {
+      "name": {
+        "zh": "動力系統",
+        "en": "Powerplant",
+        "ja": "動力装置"
+      },
+      "en": "Powerplant",
+      "summary": {
+        "zh": "兩具 168 hp 的 Austro AE300 使用噴射燃油，經減速裝置帶動直徑 1.90 公尺的三葉恆速槳。試著改變槳距，觀察葉片繞自身長軸轉動。",
+        "en": "Each 168 hp Austro AE300 runs on jet fuel and drives a 1.90 m three-blade constant-speed propeller through a gearbox. Changing pitch rotates each blade about its own axis.",
+        "ja": "ジェット燃料を使う168 hpのAE300が、減速機を介して直径1.90 mの3枚羽根の定速プロペラを駆動します。ピッチ操作で各ブレードが軸回りに動きます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Fin",
+        "ja": "垂直尾翼"
+      },
+      "en": "Fin",
+      "summary": {
+        "zh": "T 形尾翼的垂直安定面向後傾斜。方向舵後緣有一小片配平片，調整方向舵後再單獨調整配平，可看出兩條不同的轉軸。",
+        "en": "The swept fin carries the horizontal tail. Move the rudder, then the small tab on its trailing edge to see their separate hinge lines.",
+        "ja": "後退した垂直安定板の上に水平尾翼を載せています。方向舵と後縁のトリムタブは、それぞれ別の軸で動きます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Tailplane",
+        "ja": "水平尾翼"
+      },
+      "en": "Tailplane",
+      "summary": {
+        "zh": "機高 2.49 公尺，水平安定面在垂尾頂端。兩側升降舵一起動，後緣的配平片又能相對升降舵轉動。",
+        "en": "The tailplane sits at the top of the 2.49 m airframe. Both elevators move together and carry smaller trim tabs with their own pivots.",
+        "ja": "全高2.49 mの機体で水平尾翼は垂直尾翼の上端にあります。左右の昇降舵は連動し、後縁のタブは昇降舵に対して動きます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    }
+  },
+  "partOrder": [
+    "overview",
+    "fuselage",
+    "cockpit",
+    "windshield",
+    "wing",
+    "wingtip",
+    "engine",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }

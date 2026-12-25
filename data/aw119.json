@@ -7,13 +7,15 @@
   },
   "sources": [
     "https://helicopters.leonardo.com/en/products/aw119kx",
-    "https://helicopters.leonardo.com/documents/16114711/0/Commercial%2BProduct%2BRange.pdf?t=1677662230829#page=3"
+    "https://helicopters.leonardo.com/documents/16114711/0/Commercial%2BProduct%2BRange.pdf?t=1677662230829#page=3",
+    "https://www.easa.europa.eu/cs/downloads/7951/en#page=50",
+    "https://kaanair-depo.online/MANUALS/MAINTENANCE/RFMs__QRHs/RFM%20AW119%20MkII%20Rev-22%20%282024-06-21%29-unlo.pdf#page=22"
   ],
   "specifications": {
     "機組員與載客": [
       [
         "典型載客量",
-        "1 + 最多 7"
+        "1–2 + ≤6"
       ],
       [
         "首飛年份",
@@ -22,6 +24,14 @@
     ],
     "尺寸": [
       [
+        "全長",
+        "12.92 m"
+      ],
+      [
+        "機高",
+        "3.60 m"
+      ],
+      [
         "主旋翼直徑",
         "10.83 m"
       ]
@@ -29,7 +39,7 @@
     "性能": [
       [
         "飛行距離（滿載）",
-        "約 954 km"
+        "945 km (510 NM) · 5,000 ft, ISA, MGW, AUX, 0 reserve"
       ]
     ],
     "發動機": [
@@ -78,9 +88,9 @@
       },
       "en": "Fuselage",
       "summary": {
-        "zh": "Leonardo AW119Kx 以尾樑銜接客艙與尾槳。從側面可觀察艙門和尾樑根部的高度差。",
-        "en": "The tail boom of the Leonardo AW119Kx connects the cabin to the tail rotor. Compare its height with the door sill.",
-        "ja": "Leonardo AW119Kx のテールブームは客室とテールローターを結びます。乗降口との高さの差に注目してください。"
+        "zh": "雙側滑門各有一大片窗。開門時可以看見後方的窄窗留在機身上，左側更後方另有獨立行李門。",
+        "en": "Each sliding door carries one large window. The narrow window just aft of it stays with the fuselage. A separate baggage hatch is farther aft on the left.",
+        "ja": "左右のスライドドアには大きな窓が 1 枚ずつあり、すぐ後ろの細い窓は機体に固定されている。左後方には独立した荷物扉がある。"
       },
       "specs": [],
       "fact": {},
@@ -125,9 +135,9 @@
       },
       "en": "Windshield",
       "summary": {
-        "zh": "前風擋包覆機鼻，側窗隨前艙門開啟，方便觀察駕駛席的側向視野。",
-        "en": "The windshield curves around the nose. Open the cockpit doors to see how the side glazing moves with them.",
-        "ja": "風防は機首に沿って回り込みます。操縦席のドアを開けると側窓も一緒に動きます。"
+        "zh": "正面風擋兩側有下視窗，前門也各有一片靠近腳邊的透明窗。打開前門時，靠近機鼻的下視窗留在原位。",
+        "en": "A lower pane sits beside each windshield. Each crew door carries its own lower window, while the panes by the nose remain fixed.",
+        "ja": "左右の風防の下には固定窓があり、操縦席の扉にも足元の窓がある。扉を開くと機首側の窓は動かない。"
       },
       "specs": [],
       "fact": {},
@@ -155,9 +165,9 @@
       },
       "en": "Powerplant",
       "summary": {
-        "zh": "1 × Pratt & Whitney Canada PT6B-37A · 發動機經傳動系統驅動主旋翼與尾槳。",
-        "en": "1 × Pratt & Whitney Canada PT6B-37A · The transmission drives both main and tail rotors.",
-        "ja": "1 × Pratt & Whitney Canada PT6B-37A · トランスミッションを介して主・尾部ローターを駆動します。"
+        "zh": "AW119Kx 機背只有一具 PT6B-37A，排氣管則伸向兩側。可從檢查口看出它與雙發 AW109 的差別。",
+        "en": "A single PT6B-37A occupies the spine of the AW119Kx, with an exhaust on each side. Lift the covers to compare this layout with the twin-engine AW109.",
+        "ja": "機体上部の PT6B-37A は 1 基で、排気管は左右に延びる。点検カバーを開けると双発の AW109 との違いが分かる。"
       },
       "specs": [],
       "fact": {},

@@ -6,7 +6,15 @@
     "ja": "A220-100を基礎に複数の居住区画を備えた大型ビジネス機です。"
   },
   "sources": [
-    "https://www.acj.airbus.com/en/exclusive-aircraft/acj-twotwenty"
+    "https://www.acj.airbus.com/en/exclusive-aircraft/acj-twotwenty",
+    "https://www.airbus.com/en/newsroom/press-releases/2021-12-newly-launched-acj-twotwenty-completes-first-flight",
+    "https://www.acj.airbus.com/sites/g/files/jlcbta131/files/2021-11/20210720_ACJ%20TwoTwenty%20Brochure%20update_234x165mm_06%20%281%29%20%281%29.pdf#page=19",
+    "https://mediaassets.airbus.com/pm_38_945_945825-4xwkn1oo4y.pdf?fileName=a220-aircraft-characteristics-publication-acp-oct-2026.pdf#page=152",
+    "https://www.easa.europa.eu/en/downloads/20964/en#page=13",
+    "https://www.faa.gov/documentLibrary/media/Order/2021-10-07_Order_JO_7360.1F_Aircraft_Type_Designators.pdf#page=146",
+    "https://prd-sc102-cdn.rtx.com/-/media/pw/products/commercial-jet-engines/pratt-and-whitney-gtf/family/files/pw_gtf_pc_pw1500g_2021_web.pdf#page=2",
+    "https://www.scribd.com/document/492445630/Airbus-A220-Technical-Training-Manual-General-Familiarization-Bombardier-CSeries-CS300",
+    "https://www.aircraft.airbus.com/sites/g/files/jlcbta126/files/2025-12/A220-300ARP-Issue106-00-27Nov2025.pdf#page=542"
   ],
   "specifications": {
     "機組員與載客": [
@@ -16,19 +24,31 @@
       ],
       [
         "首飛年份",
-        "2020"
+        "2021"
       ]
     ],
     "尺寸": [
       [
         "翼展",
-        "35.1 m"
+        "35.09 m"
+      ],
+      [
+        "全長",
+        "34.98 m"
+      ],
+      [
+        "機高",
+        "11.50–11.78 m"
       ]
     ],
     "性能": [
       [
-        "飛行距離（滿載）",
-        "10,463 km (5,650 nmi)"
+        "條件航程",
+        "10,460 km (5,650 nmi · 8 pax)"
+      ],
+      [
+        "最大操作速度（MMO）",
+        "M 0.82"
       ]
     ],
     "發動機": [
@@ -37,5 +57,189 @@
         "2 × Pratt & Whitney PW1500G"
       ]
     ]
-  }
+  },
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "外觀",
+        "en": "Exterior",
+        "ja": "外観"
+      },
+      "en": "Exterior",
+      "summary": {
+        "zh": "ACJ TwoTwenty 以 A220-100 為基礎，於 2021 年 12 月 14 日在加拿大米拉貝爾首飛。原廠列出的 5,650 海里航程以 8 名乘客為條件。",
+        "en": "Based on the A220-100, the TwoTwenty first flew at Mirabel, Canada on 14 December 2021. Airbus quotes 5,650 nautical miles with eight passengers.",
+        "ja": "A220-100 をベースに、2021 年 12 月 14 日にカナダのミラベルで初飛行しました。公称航続距離 5,650 海里は乗客 8 人の場合です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "客艙地板面積約 73 平方公尺，可劃分為六個生活區。左側是登機門，右側是勤務門，行李與貨物經右側下方的前、後兩扇貨門裝卸。",
+        "en": "The 73 m² cabin can accommodate six living areas. Passengers board on the left, with service doors and two lower cargo doors on the right.",
+        "ja": "約 73 m² の客室を六つの生活空間に分けられます。左側に乗降口、右側にサービスドアと前後の床下貨物扉があります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Flight deck",
+        "ja": "操縦室"
+      },
+      "en": "Flight deck",
+      "summary": {
+        "zh": "機鼻下緣較平緩，從雷達罩往上過渡到風擋。駕駛艙頂部另有逃生口。",
+        "en": "The radome curves up towards the windscreen above a shallow lower contour. A flight deck escape hatch sits on top.",
+        "ja": "機首下側は緩やかな曲線で、レドームの上に風防があります。操縦室上部に脱出口があります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windscreen",
+        "ja": "風防"
+      },
+      "en": "Windscreen",
+      "summary": {
+        "zh": "左右各有一片大型前風擋與一片向後延伸的側窗。從正前方看，前風擋由窄中央窗柱分隔。",
+        "en": "Each side pairs a large forward pane with a separate side window. A narrow centre post divides the forward glazing.",
+        "ja": "左右それぞれに大きな前面窓と後方へ伸びる側窓があり、正面の二枚は細い中央支柱で仕切られます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "外翼末端往後、往上彎起，翼尖弦長逐漸縮短。原廠尺寸表的加油狀態翼展約為 35.09 公尺。",
+        "en": "The outer wing curves up and aft into a tapered tip. The published span with fuel aboard is about 35.09 m.",
+        "ja": "翼端に向かって翼弦が短くなり、先端は後方と上方へ反り上がります。燃料搭載時の全幅は約 35.09 m です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "前輪向前收進四扇艙門內，兩組主輪向內折。收妥後主輪仍有部分外露。主輪距約 6.73 公尺，前後輪距約 13.10 公尺。",
+        "en": "The nose gear folds forward behind four doors. The main legs retract inboard, leaving part of each tyre visible. Main gear track is 6.73 m and wheelbase is 13.10 m.",
+        "ja": "前脚は前方へ格納され、4 枚の扉で覆われます。主脚は内側へ格納され、タイヤの一部が見えます。主脚間隔は約 6.73 m、前後の車軸間隔は約 13.10 m です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "每側有四片前緣縫翼、兩片後緣襟翼、一片副翼和五片擾流板。抬起擾流板可見下方的凹槽與作動器。",
+        "en": "Each wing has four slats, two flaps, an aileron and five spoilers. Raising the spoilers reveals their recessed trays and actuators.",
+        "ja": "片翼にスラット 4 枚、フラップ 2 枚、補助翼 1 枚、スポイラー 5 枚があります。開くと格納部と作動筒が見えます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "engine": {
+      "name": {
+        "zh": "動力系統",
+        "en": "Powerplant",
+        "ja": "動力装置"
+      },
+      "en": "Powerplant",
+      "summary": {
+        "zh": "兩具 PW1500G 齒輪傳動渦扇引擎的風扇直徑約 1.85 公尺。打開維修罩可見風扇機匣，反推套筒則向後移動，露出導流柵。",
+        "en": "Both PW1500G geared turbofans have a 73-inch fan. Opening the cowls exposes the fan case. The translating reverser sleeve uncovers the cascade vanes.",
+        "ja": "PW1500G ギヤードターボファン 2 基を装備し、ファン直径は 73 インチです。カウルの内側にファンケースがあり、逆噴射スリーブを後退させるとカスケードが現れます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Fin",
+        "ja": "垂直尾翼"
+      },
+      "en": "Fin",
+      "summary": {
+        "zh": "垂直尾翼前緣的背鰭從後機身平順地向上延伸。機尾對地高度約 11.50 至 11.78 公尺，隨載重與停機姿態而變。",
+        "en": "The dorsal fillet blends the aft fuselage into the swept fin. Depending on loading and attitude, the tail stands about 11.50–11.78 m above the ground.",
+        "ja": "後部胴体から垂直尾翼の前縁へ滑らかにつながります。地上での尾翼の高さは重量と姿勢によって約 11.50～11.78 m の範囲で変わります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Tailplane",
+        "ja": "水平尾翼"
+      },
+      "en": "Tailplane",
+      "summary": {
+        "zh": "水平尾翼裝在後機身兩側，翼展約 12.26 公尺，後緣左右各有一片升降舵。",
+        "en": "The fuselage-mounted tailplane spans about 12.26 m. Each half has a trailing-edge elevator.",
+        "ja": "後部胴体の左右に水平尾翼があり、全幅は約 12.26 m です。後縁に左右の昇降舵を備えます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    }
+  },
+  "partOrder": [
+    "overview",
+    "fuselage",
+    "cockpit",
+    "windshield",
+    "wing",
+    "wingtip",
+    "engine",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }

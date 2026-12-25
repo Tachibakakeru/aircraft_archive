@@ -7,6 +7,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from check_engine_access import tree,geometry,ROOT
 from rotorcraft_specs import TYPES
 from light_specs import LINES
+from build_bizjets import JETS
 
 def inspect(id):
     m=json.loads((ROOT/(id+'.json')).read_bytes())
@@ -100,7 +101,25 @@ def inspect(id):
                        if node['id'].startswith(wheel['parent']+'bay')):
                     issues.add((wheel['id']+'-bay',v))
                     break
-    if id in LINES:
+    if id in ('da50','m700','tbm910','tbm960','denali','pc12pro'):
+        # Use the per-channel pose so caster, wheel spin and gear extension
+        # are independent. The older single-value transform cannot do this.
+        from check_tourers import Rig,diamond_metrics,turbine_metrics,mating
+        from da50_frame import DA50
+        r=Rig(m)
+        if id=='da50':diamond_metrics(r,DA50.__new__(DA50),m['meta']['overall']/12)
+        else:turbine_metrics(id,r,m['meta']['overall']/12)
+        for t in np.linspace(0,1,101):
+            r.sample(dict(gear=t),'gear',t,[k for k in r.s if r.follows(k,'gear')])
+        assert not r.report(mating)
+    elif id in JETS:
+        from check_bizjets import Rig,metrics,mating
+        r=Rig(m)
+        metrics(id,r,m)
+        for t in np.linspace(0,1,101):
+            r.sample(dict(gear=t),'gear',t,r.dependencies['gear'])
+        assert not r.report(mating)
+    elif id in LINES:
         # The viewer centres the steering linkage before retraction.
         rig['steer']['angle']=0
         assert {s['id'] for s in group('wheels')}=={'wheel_N','wheel_L','wheel_R'}
@@ -145,7 +164,12 @@ def inspect(id):
                     if any(tree0.overlap(other) for other in others):issues.add((label+'-lid',u))
                 if issues:break
         test('canopy-wing',group('canopy'),parts['wing'])
-        test('rudder-fin',group('rudder'),parts['vstab']+parts['fuselage'],True)
+        # The trainer has interlocking hinge pins. check_glider inspects
+        # pin contacts by pair. Keep the blade itself tested against them.
+        rudder=group('rudder')
+        if id=='ask21b':
+            rudder=[dict(r,e=[e for e in r['e'] if e['name'].split('.')[0]!='Rudder link']) for r in rudder]
+        test('rudder-fin',rudder,parts['vstab']+parts['fuselage'],True)
         test('aileron-wing',group('ailerons'),parts['wing'],True)
         test('flap-wing',group('flaps'),parts['wing'])
         test('elevator-stabilizer',group('elevators'),parts['hstab'],True)

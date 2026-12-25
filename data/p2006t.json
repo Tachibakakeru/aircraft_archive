@@ -6,36 +6,298 @@
     "ja": "低燃費Rotaxエンジンを特徴とする4座軽双発練習機です。"
   },
   "sources": [
-    "https://tecnam.com/aircraft/p2006t-ng/"
+    "https://tecnam.com/aircraft/p2006t-ng/",
+    "https://www.easa.europa.eu/sites/default/files/dfu/EASA_TCDS_P2006T_issue_19__1__0.pdf#page=11",
+    "https://tecnam.com/tecnams-game-changing-p2006t-ng-achieves-easa-certification/",
+    "https://c3p.pf/wp-content/uploads/2023/11/P2006T-AFM-4ed-Rev9.pdf#page=16",
+    "https://tm.lrv.lt/uploads/tm/documents/files/dokumentai/TAITS%20dokumentai/in-008-2020_final_report_nm.pdf#page=31"
   ],
   "specifications": {
     "機組員與載客": [
       [
-        "典型載客量",
-        "最多 4"
+        "典型座位數",
+        "4"
       ],
       [
-        "首飛年份",
-        "2007"
+        "基礎機型",
+        "P2006T (2007)"
       ]
     ],
     "尺寸": [
       [
         "翼展",
         "11.4 m"
+      ],
+      [
+        "全長",
+        "8.7 m"
+      ],
+      [
+        "機高",
+        "2.85 m"
+      ],
+      [
+        "翼面積",
+        "14.76 m²"
+      ]
+    ],
+    "重量": [
+      [
+        "空重",
+        "880 kg"
+      ],
+      [
+        "最大起飛重量（MTOW）",
+        "1,290 kg"
+      ],
+      [
+        "最大落地重量（MLW）",
+        "1,290 kg"
+      ],
+      [
+        "最大零燃油重量（MZFW）",
+        "1,255 kg"
+      ],
+      [
+        "行李／載重",
+        "80 kg"
+      ],
+      [
+        "油箱容量",
+        "200 L"
       ]
     ],
     "性能": [
       [
-        "飛行距離（滿載）",
+        "操作航程",
         "1,722 km (930 nmi)"
+      ],
+      [
+        "巡航速度",
+        "274 km/h (148 kt max)"
+      ],
+      [
+        "爬升率",
+        "920 ft/min (4.7 m/s)"
+      ],
+      [
+        "最大速度（VNE）",
+        "171 KIAS"
       ]
     ],
     "發動機": [
       [
         "型號",
-        "2 × Rotax 912 iS3c"
+        "2 × BRP-Rotax 912 iSc3 Sport"
+      ],
+      [
+        "單具功率",
+        "100 hp"
+      ],
+      [
+        "螺旋槳",
+        "MT-Propeller MTV-21-A-C-F/CF178-05"
+      ],
+      [
+        "螺旋槳直徑",
+        "1.78 m"
       ]
     ]
-  }
+  },
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "外觀",
+        "en": "Exterior",
+        "ja": "外観"
+      },
+      "en": "Exterior",
+      "summary": {
+        "zh": "從前方找高置機翼、兩個高懸的螺旋槳，再看機身兩側的小輪艙。這是四座的 P2006T NG，模型參考原廠拍攝的 I-EASC。",
+        "en": "Look for a high wing with two propellers above the cabin sill and a short wheel pod on each side of the fuselage. The four-seat NG here is based on Tecnam’s photographs of I-EASC.",
+        "ja": "高翼の双発機で、胴体の両側に小さな主脚格納部が張り出しています。この4座のNG型はテクナム社が撮影したI-EASCを参考にしています。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "2007 年是 P2006T 基本型首飛年份。NG 於 2025 年 2 月 19 日取得 EASA 型別認證。原廠產品頁列高 2.58 m，本模型依 EASA.A.185 第 19 版 NG 專節採用 2.85 m。",
+        "en": "The original P2006T first flew in 2007. EASA certified the NG on 19 February 2025. Tecnam’s product page shows a height of 2.58 m. This model uses the 2.85 m height in section B of EASA.A.185, Issue 19, specific to the NG.",
+        "ja": "2007年は原型P2006Tの初飛行年です。NG型のEASA型式証明取得日は2025年2月19日です。メーカーサイトの全高は2.58 mですが、模型ではEASA.A.185第19版のNG型専用のB節に従い2.85 mとしています。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "右側能依序找到前座門、後座門和最後一扇小行李艙門，左側只有一扇駕駛艙門。後窗下方的方形艙門通往座椅後方，行李上限為 80 kg。",
+        "en": "The right side has a front door, a rear passenger door and a small baggage hatch. Only the pilot door opens on the left. The luggage bay behind the seats is rated for 80 kg.",
+        "ja": "右側には前席ドア、後席ドア、その後方に小さな荷物室扉があります。左側は操縦席ドアだけです。最後列の後ろにある荷物室の搭載限度は80 kgです。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Flight deck",
+        "ja": "操縦室"
+      },
+      "en": "Flight deck",
+      "summary": {
+        "zh": "左右前座各有一組操縱盤。NG 在中控台預留 Garmin GCU 477 鍵盤的位置，方便輸入航路。這架模型用兩片顯示器、操縱盤與中央控制桿呈現前座布局。",
+        "en": "Both front seats have control wheels. The NG console has room for a Garmin GCU 477 keypad for flight plan entry. The model shows the two displays, yokes and centre levers.",
+        "ja": "前席には左右それぞれに操縦輪があります。NG型の中央コンソールには飛行計画を入力するGarmin GCU 477用のスペースがあります。模型では2面の画面、操縦輪と中央のレバーを再現しました。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windscreen",
+        "ja": "風防"
+      },
+      "en": "Windscreen",
+      "summary": {
+        "zh": "從正面可以看到一整片弧形風擋。左右前門的側窗前緣順著風擋後緣傾斜，向後逐漸加高。試著開門，風擋會留在機身上，側窗則跟著門轉動。",
+        "en": "The curved windscreen wraps around the nose. Each front side window follows the sloping edge of the screen and grows taller towards the rear. Open a front door to see which pane moves with it.",
+        "ja": "正面から見ると風防は機首を包む一枚の曲面です。前席の側窓は風防の傾斜に沿い、後ろに向かって高くなります。前席ドアを開くと側窓だけが一緒に動きます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "外翼在末端平順地向上彎成翼尖小翼。紅、綠航行燈和防撞閃光燈整合在小翼根部的燈罩裡，從駕駛員往前看是左紅、右綠。",
+        "en": "The outer wing sweeps up into a winglet. Look at its base for the integrated LED position and anti-collision lights. From the pilot’s seat, the left light is red and the right is green.",
+        "ja": "主翼端は滑らかに上に反り、ウィングレットに続きます。付け根にLEDの位置灯と衝突防止灯が一体化されています。操縦席から見て左が赤、右が緑です。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "把視角轉到機腹，慢慢收輪。主輪繞兩側短艙內的支點向機腹內折約 90°，收妥後仍能從下方看到輪胎側面。鼻輪向前轉入機鼻，前方短門先閉合，左右兩扇側門再關上。",
+        "en": "Watch from below as the main legs pivot inwards about 90° from the side pods. The tyre sidewalls remain visible from below. The nosewheel swings forward before the short front panel closes, followed by the two side doors.",
+        "ja": "下から脚を格納すると、左右の主脚が胴体側面の張り出しを軸に約90°内側へ回ります。格納後も下からタイヤ側面が見えます。前脚は前方に格納され、前端の短い扉、左右の扉の順に閉じます。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "收放方向參考 P2006T 系列的公開結構資料。模型中的連桿長度、鉸鏈位置與艙門時序依照片及輪艙淨空推估。",
+        "en": "Retraction follows the published description of the P2006T family. Link lengths, pivots and door timing are estimated from photographs and clearances.",
+        "ja": "格納方向はP2006Tシリーズの公開資料に基づいています。リンク長、支点位置、扉の開閉タイミングは写真と格納部の隙間から推定したものです。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "內翼後緣是襟翼，全放時下偏 40°。外翼後緣是差動副翼，一側上偏 20° 時另一側下偏 17°。上方深色檢修板旁能看到加油口，全機油箱共 200 L，可用 194 L。",
+        "en": "The inboard flaps extend to 40°. The outboard ailerons are differential, moving 20° up on one wing and 17° down on the other. Look near the dark panels for the filler caps. Usable fuel is 194 L out of 200 L.",
+        "ja": "内翼のフラップは最大40°下がります。外翼の補助翼は片側が20°上がると反対側は17°下がります。黒いパネルの近くに給油口があり、燃料総量200 Lのうち194 Lを使用できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "engine": {
+      "name": {
+        "zh": "動力系統",
+        "en": "Powerplant",
+        "ja": "動力装置"
+      },
+      "en": "Powerplant",
+      "summary": {
+        "zh": "兩具 Rotax 912 iSc3 Sport 各有 100 hp，透過減速齒輪驅動直徑 1.78 m 的 MT 雙葉可變距螺旋槳。從駕駛座看，兩邊都順時針旋轉。打開上整流罩可以看到水平對臥汽缸。",
+        "en": "Each 100 hp Rotax 912 iSc3 Sport drives a 1.78 m, two-blade MT variable-pitch propeller through a reduction gearbox. Both turn clockwise from the pilot’s seat. Lift off the upper cowls to see the opposed cylinders.",
+        "ja": "各100 hpのRotax 912 iSc3 Sportが減速機を介して直径1.78 mのMT製2枚羽根可変ピッチプロペラを駆動します。操縦席から見ると両方とも時計回りです。上部カウルを外すと水平対向のシリンダーが見えます。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "模型中，開前門前兩具螺旋槳會先停在直立位置，避免槳葉與門相交。這是檢視器的動畫設計，並非實機自動停槳功能。",
+        "en": "Opening a front door in the viewer first parks both propellers vertically to clear its path. This is an animation aid, not an automatic propeller feature on the aircraft.",
+        "ja": "模型で前席ドアを開けると、扉と干渉しないようにプロペラが先に縦位置に止まります。これは表示上の工夫で、実機の自動停止機能ではありません。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Fin",
+        "ja": "垂直尾翼"
+      },
+      "en": "Fin",
+      "summary": {
+        "zh": "垂直尾翼前方的細長背鰭從後機身逐漸升起。方向舵可向左右各偏轉 26°，後緣中段另有一小片配平舵片，可向左右各偏轉 20°。",
+        "en": "A long dorsal fillet rises from the rear fuselage into the fin. The rudder swings 26° either way. A separate trim tab midway up its trailing edge has 20° of travel to either side.",
+        "ja": "胴体後部から背びれ状のフェアリングが垂直安定板へつながります。方向舵は左右各26°、その後縁中央のトリムタブは左右各20°動きます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Tailplane",
+        "ja": "水平尾翼"
+      },
+      "en": "Tailplane",
+      "summary": {
+        "zh": "調整俯仰時，整片平尾會繞橫軸轉動。後緣可向上 15°、向下 4°。沿後緣細看，還有會隨平尾偏轉、兼作配平用的反伺服片。",
+        "en": "The entire stabilator pivots for pitch control. Its trailing edge travels 15° up and 4° down. A narrow anti-servo tab follows the movement and also provides pitch trim.",
+        "ja": "ピッチ操作では水平尾翼全体が回転し、後縁は上に15°、下に4°動きます。後縁の細いアンチサーボタブは尾翼に連動し、トリムタブの役割も兼ねます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    }
+  },
+  "partOrder": [
+    "overview",
+    "fuselage",
+    "cockpit",
+    "windshield",
+    "wing",
+    "wingtip",
+    "engine",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }

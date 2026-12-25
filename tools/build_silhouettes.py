@@ -44,6 +44,9 @@ def silhouette(model_id):
     model = json.loads((ROOT / f"models/{model_id}.json").read_text(encoding="utf-8"))
     tris = triangles(model)
     xs, zs = tris[:, :, 0], tris[:, :, 2]
+    if angle := model.get("meta", {}).get("tailRise"):
+        # A taildragger is parked nose-high. Map views show level flight.
+        xs = xs * np.cos(angle) + tris[:, :, 1] * np.sin(angle)
     span = max(xs.max() - xs.min(), zs.max() - zs.min())
     big = SIZE * SS
     scale = big * (1 - 2 * PAD) / span
@@ -113,7 +116,7 @@ def main():
         if not sid:
             sid = CATEGORY.get(a["category"]["zh"], "a320")
             via["category"] += 1
-        out[a["id"]] = {"s": sid, "span": span_of(a) or round(model_span.get(sid, 30), 1)}
+        out[a["id"]] = {"s": sid, "span": None if a["id"] == "c939" else span_of(a) or round(model_span.get(sid, 30), 1)}
     (ROOT / "data/silhouettes.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     total = sum(p.stat().st_size for p in OUT.glob("*.png"))
     print(f"{len(models)} silhouettes ({total / 1024:.0f} KB), {len(out)} aircraft mapped: {via}")

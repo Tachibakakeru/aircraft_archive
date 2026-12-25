@@ -6,7 +6,15 @@
     "ja": "高翼と後部荷役を組み合わせたアントノフ初期の双発ターボプロップ輸送機。"
   },
   "sources": [
-    "https://www.antonov.com/en/history/an-8"
+    "https://www.antonov.com/en/history/an-8",
+    "https://www.antonov.com/media/airplanes/airplane-schema-2-406.jpg",
+    "https://www.antonov.com/media/airplanes/airplane-image-2-1100.jpg",
+    "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559654678349.jpg",
+    "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559654736831.jpg",
+    "https://wofmd.com/2019/01/09/antonov-an-8/",
+    "https://ru.wikipedia.org/wiki/%D0%90%D0%BD-8",
+    "https://www.answorld.net/index.php/samolety-an/an-8",
+    "https://gvgoebel.nekoweb.org/av/avan12.html"
   ],
   "specifications": {
     "機組員與載客": [
@@ -30,7 +38,7 @@
       ],
       [
         "翼展",
-        "37.00 m"
+        "37 m"
       ],
       [
         "機高",
@@ -66,7 +74,13 @@
     "overview",
     "engine",
     "windshield",
-    "wing"
+    "wing",
+    "fuselage",
+    "cockpit",
+    "wingtip",
+    "vstab",
+    "hstab",
+    "gear"
   ],
   "parts": {
     "overview": {
@@ -77,9 +91,9 @@
       },
       "en": "OVERALL AIRFRAME",
       "summary": {
-        "zh": "早期雙發渦槳專用運輸機，建立安特諾夫高翼與機尾裝卸的設計路線。",
-        "en": "An early purpose-built twin turboprop that established Antonov’s high-wing, rear-loading transport layout.",
-        "ja": "高翼と後部荷役を組み合わせたアントノフ初期の双発ターボプロップ輸送機。"
+        "zh": "An-8 把雙發動力、高翼和上翹的機尾組合在一起。從後方看，水平尾翼下保留了可供裝卸的大開口。這架模型參考原廠照片中的 CCCP-13361。",
+        "en": "The An-8 pairs two turboprops and a high wing with an upswept rear fuselage. From behind, look for the wide opening below the tailplane. This reconstruction follows Antonov’s photos of CCCP-13361.",
+        "ja": "An-8 は高翼の双発ターボプロップ機。後ろから見ると、跳ね上がった胴体と水平尾翼の下に広い荷役口がある。模型はアントノフが公開した CCCP-13361 の写真を参考にした。"
       },
       "specs": [
         [
@@ -111,9 +125,9 @@
       },
       "en": "ENGINE",
       "summary": {
-        "zh": "高置機翼讓翼樑遠離貨艙地板；量產機的兩具渦槳分置左右翼。",
-        "en": "The high wing keeps its structural carry-through away from the cargo floor, with a turboprop on each wing.",
-        "ja": "高翼で主翼の桁を貨物床から離し、左右の翼にターボプロップを1基ずつ配置する。"
+        "zh": "量產型的兩具 AI-20D 各帶動一副直徑 5 公尺的 AV-68D 四葉槳。可從斜前方觀察槳葉如何繞各自的長軸改變槳距，轉向順槳位置。",
+        "en": "Each production AI-20D drives a four-bladed, 5 m AV-68D propeller. From a front quarter view, watch each blade turn about its own long axis as it moves toward feather.",
+        "ja": "量産型は AI-20D を2基搭載し、それぞれ直径5 mの4枚羽根の AV-68D を回す。斜め前から見ると、フェザー位置に向かって各ブレードが自身の軸を中心に回る様子が分かる。"
       },
       "specs": [
         [
@@ -133,9 +147,9 @@
       },
       "en": "COCKPIT WINDOWS / NOSE",
       "summary": {
-        "zh": "封閉式機首下方可見導航員窗，後機身設貨艙開口。",
-        "en": "Navigator glazing is visible low on the nose; freight enters through the rear fuselage.",
-        "ja": "機首下に航法士用窓があり、後部胴体に貨物開口を備える。"
+        "zh": "正面有兩組不同高度的玻璃。機鼻最前端的多面窗屬於領航員，後上方跨過深色防眩區的才是駕駛員的風擋。",
+        "en": "Two sets of glazing are visible head-on. The faceted nose windows serve the navigator. The pilots look out over the dark anti-glare panel farther aft and higher up.",
+        "ja": "正面からは高さの違う2組の窓が見える。機首の多面窓は航法士用で、その後方上段にあるのが操縦士用の前面窓。両者の間には暗色の防眩塗装がある。"
       },
       "specs": [
         [
@@ -155,9 +169,124 @@
       },
       "en": "WING",
       "summary": {
-        "zh": "較後推出的 An-10／An-12 採四發布局，與 An-8 的兩具螺旋槳可明顯區分。",
-        "en": "Two propellers distinguish the An-8 from the later four-engine An-10 and An-12.",
-        "ja": "プロペラが2基のため、後発の4発機An-10／An-12と見分けやすい。"
+        "zh": "從機翼後方放下雙縫襟翼，可以看到分開的翼面之間形成兩道氣流通道。沿翼展向外，後緣換成分成兩段的副翼。",
+        "en": "Look along the trailing edge as the double-slotted flaps lower. Two flow passages open between the elements. Outboard, two aileron sections take over the trailing edge.",
+        "ja": "後方からフラップを下げると、翼面の間に空気が流れる2本の隙間が現れる。さらに外側では、後縁に沿って2分割の補助翼が並ぶ。"
+      },
+      "specs": [
+        [
+          "翼展",
+          "37.00 m"
+        ],
+        [
+          "翼面積",
+          "117.20 m²"
+        ]
+      ],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "後貨艙開口寬 2.95 公尺、長 7.4 公尺。兩側門向外打開，中央門往上收。量產機在地面另架裝卸軌道，中央門本身不充當斜坡。",
+        "en": "The rear hatch measures 2.95 m across and 7.4 m lengthwise. The side leaves swing out and the centre leaf rises. Ground crews fitted separate loading ramps on production aircraft.",
+        "ja": "後部の貨物開口部は幅2.95 m、長さ7.4 m。左右の扉が外に開き、中央の扉が上がる。量産型では地上で別体の積み込み用スロープを取り付けた。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Flight deck",
+        "ja": "操縦室"
+      },
+      "en": "Flight deck",
+      "summary": {
+        "zh": "從機身側面可見駕駛艙高於領航員座位。機鼻下方另有突出於外皮的雷達罩，和上方的領航員玻璃窗分開。",
+        "en": "The pilots sit above and behind the navigator. The fairing projecting below the glazed nose is the radar housing.",
+        "ja": "側面から見ると操縦席は航法士席の後方、一段高い位置にある。窓の下で機首から張り出す部分はレドーム。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "從正面沿著螺旋槳向外看，可以看出外翼略向下傾。側照中紅色的翼尖端蓋和左右翼不同顏色的航行燈是兩個部件。",
+        "en": "Sight outward from each propeller to see the outer wing slope down. The red tip caps in the reference photo are separate from the port and starboard navigation lights.",
+        "ja": "正面からプロペラの外側をたどると、外翼がわずかに下がっている。写真の赤い翼端キャップと、左右で色の違う航法灯は別の部品。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "前輪並列兩胎，左右主輪各用雙軸四輪台車，合計十輪。收起時三支輪架均向後轉，前輪進入機腹，主輪分別進入機身兩側的整流罩。",
+        "en": "A twin-wheel nose leg and two four-wheel main bogies give ten tyres. All three legs swing aft. The nose wheels enter the belly while the main wheels stow in the two fuselage sponsons.",
+        "ja": "前脚は並列2輪、左右の主脚はそれぞれ2軸4輪のボギーで合計10輪。3本の脚は後方に回り、前脚は胴体下面に、主脚は胴体両側のフェアリングに収まる。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "前輪輪胎規格為 900 × 300 mm，主輪為 950 × 350 mm。可在放輪後試轉前輪，模型把轉向範圍限制在左右各 35°。",
+        "en": "The nose tyres measure 900 × 300 mm and the main tyres 950 × 350 mm. With gear down, the model permits 35° of nose steering either side of centre.",
+        "ja": "前輪タイヤは900 × 300 mm、主輪は950 × 350 mm。脚を下ろすと前輪を左右それぞれ35°まで操向できる。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Fin",
+        "ja": "垂直尾翼"
+      },
+      "en": "Fin",
+      "summary": {
+        "zh": "沿機背向後看，背鰭逐漸抬升，接上高聳的單垂尾。轉動方向舵時，可以看到跨過鉸鏈的紅色標記跟著分開。",
+        "en": "A long dorsal fillet rises into a single fin. Move the rudder and notice how the two halves of the red marking separate at the hinge line.",
+        "ja": "長いドーサルフィンが垂直尾翼の前縁につながる。方向舵を動かすと、ヒンジ線をまたぐ赤い塗り分けの一部が動く。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Tailplane",
+        "ja": "水平尾翼"
+      },
+      "en": "Tailplane",
+      "summary": {
+        "zh": "水平尾翼位於垂尾根部，從側面看正好在後貨門上方。升降舵後緣另有小型配平片，可在模型中分別調整。",
+        "en": "The tailplane sits at the base of the fin above the cargo hatch. Try adjusting the small trim tabs separately from the elevators along the trailing edge.",
+        "ja": "水平尾翼は垂直尾翼の付け根にあり、側面からは貨物扉の上に見える。昇降舵後縁の小さなトリムタブは模型でも個別に動かせる。"
       },
       "specs": [],
       "fact": {},

@@ -68,9 +68,9 @@ AIRCRAFT = [
      "ATR 家族的高容量渦輪螺旋槳支線客機。", "The higher-capacity turboprop regional airliner in the ATR family.", "ATRファミリーの大容量ターボプロップ・リージョナル機です。", "https://www.atr-aircraft.com/our-aircraft/atr-72-600/"),
     ("atr72f", "ATR 72-600F", "ATR", "cargo", "2020", "27.1 m", "最大酬載約 9.2 t", "1,528 km (825 nmi)", "2 × Pratt & Whitney Canada PW127M", "AT76", "",
      "原廠新造、配備大型貨門的 ATR 72 專用貨機。", "A purpose-built ATR 72 freighter with a large main-deck cargo door.", "大型貨物扉を備える新造ATR 72専用貨物機です。", "https://www.atr-aircraft.com/our-aircraft/atr-72-600f-freighter/"),
-    ("dhc6-400", "De Havilland Canada DHC-6 Twin Otter Series 400", "De Havilland Canada", "utility", "2008", "19.8 m", "最多 19", "1,435 km (775 nmi)", "2 × Pratt & Whitney Canada PT6A-34", "DHC6", "DHT",
+    ("dhc6-400", "De Havilland Canada DHC-6 Twin Otter Series 400", "De Havilland Canada", "utility", "2008", "19.81 m", "最多 19", "1,435 km (775 nmi)", "2 × Pratt & Whitney Canada PT6A-34", "DHC6", "DHT",
      "可裝輪式、浮筒或雪橇起落架的短場多用途雙發渦槳機。", "A short-field twin turboprop utility aircraft available with wheels, floats, or skis.", "車輪・フロート・スキーに対応する短距離離着陸用の双発多用途ターボプロップです。", "https://dehavilland.com/twin-otter/"),
-    ("c408", "Cessna 408 SkyCourier", "Cessna", "utility", "2020", "22.0 m", "19 或 3 個 LD3 貨櫃", "1,704 km (920 nmi)", "2 × Pratt & Whitney Canada PT6A-65SC", "C408", "",
+    ("c408", "Cessna 408 SkyCourier", "Cessna", "utility", "2020", "22.02 m", "19 或 3 個 LD3 貨櫃", "1,704 km (920 nmi)", "2 × Pratt & Whitney Canada PT6A-65SC", "C408", "",
      "可快速切換客運與貨運任務的高翼雙發通勤運輸機。", "A high-wing twin turboprop commuter designed for passenger and freighter missions.", "旅客・貨物任務に対応する高翼双発コミューター輸送機です。", "https://cessna.txtav.com/en/turboprop/skycourier"),
     ("l410ng", "Aircraft Industries L 410 NG", "Aircraft Industries", "utility", "2015", "20.0 m", "最多 19", "2,570 km", "2 × GE Aerospace H85-200", "L410", "L4T",
      "L 410 家族的現代化短場通勤機，採新翼、玻璃座艙與 H85 引擎。", "The modernized short-field L 410 with a new wing, glass cockpit, and H85 engines.", "新主翼、グラスコックピット、H85エンジンを備えるL 410の近代化型です。", "https://www.let.cz/en/l410ng"),
@@ -87,7 +87,7 @@ def detail(row: tuple[str, ...]) -> dict:
         "specifications": {
             "機組員與載客": [["典型載客量", seats], ["首飛年份", first_flight]],
             "尺寸": [["翼展", span]],
-            "性能": [["飛行距離（滿載）", range_]],
+            "性能": [["最大航程（貨機）", "1,741 km (940 nmi)"], ["最大航程（客機）", range_]] if ident == "c408" else [["最大航程（標準油箱、零酬載）" if ident == "dhc6-400" else "飛行距離（滿載）", range_]],
             "發動機": [["型號", engine]],
         },
     }

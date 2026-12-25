@@ -7,7 +7,11 @@
   },
   "sources": [
     "https://www.airbus.com/en/products-services/helicopters/civil-helicopters/h125",
-    "https://www.airbus.com/sites/default/files/2025-01/master-ground-rescue-booklet-h125.pdf#page=3"
+    "https://www.airbus.com/sites/default/files/2025-01/master-ground-rescue-booklet-h125.pdf#page=3",
+    "https://www.airbus.com/en/products-services/helicopters/civil-helicopters/h125/h125-technical-information",
+    "https://mediaassets.airbus.com/pm_38_379_379561-fmldw2vvut.pdf?fileName=airbus-h125-technical-description.pdf#page=3",
+    "https://mediaassets.airbus.com/pm_38_715_715255-0j0kby2y0k.pdf?fileName=airbus-h125-brochure.pdf#page=5",
+    "https://www.airbus.com/sites/default/files/2025-01/master-ground-rescue-booklet-h125.pdf#page=12"
   ],
   "specifications": {
     "機組員與載客": [
@@ -78,9 +82,9 @@
       },
       "en": "Fuselage",
       "summary": {
-        "zh": "Airbus H125 以尾樑銜接客艙與尾槳。從側面可觀察艙門和尾樑根部的高度差。",
-        "en": "The tail boom of the Airbus H125 connects the cabin to the tail rotor. Compare its height with the door sill.",
-        "ja": "Airbus H125 のテールブームは客室とテールローターを結びます。乗降口との高さの差に注目してください。"
+        "zh": "本機採左後滑門和右後鉸接延伸門，右前門也比左前門寬。兩側各有一個行李艙，尾樑根部的後行李艙從左側開啟。模型會先關妥滑門再開行李艙。",
+        "en": "This configuration has a sliding left rear door, a hinged right extension and a wider right front door. There are two side baggage bays and an aft hold accessed from the left. The model closes the slider before opening the holds.",
+        "ja": "左後席はスライドドア、右側はヒンジ式の補助扉で、右前扉の方が幅広です。左右の荷物室に加え、尾部の荷物室は左側から開きます。模型ではスライドドアを閉じてから荷物室を開きます。"
       },
       "specs": [],
       "fact": {},
@@ -125,9 +129,9 @@
       },
       "en": "Windshield",
       "summary": {
-        "zh": "前風擋包覆機鼻，側窗隨前艙門開啟，方便觀察駕駛席的側向視野。",
-        "en": "The windshield curves around the nose. Open the cockpit doors to see how the side glazing moves with them.",
-        "ja": "風防は機首に沿って回り込みます。操縦席のドアを開けると側窓も一緒に動きます。"
+        "zh": "左右風擋中間有一根窄柱。機鼻兩側的下視窗、前門下半部的透明窗與頂窗，讓駕駛能從不同方向觀察地面及周圍。",
+        "en": "A narrow centre post separates the two windscreens. Lower nose glazing, lower crew-door windows and skylights extend the view around and below the helicopter.",
+        "ja": "左右の風防の間に細い支柱があります。機首下部と前扉下部の窓、天窓から周囲や足元を見渡せます。"
       },
       "specs": [],
       "fact": {},
@@ -155,9 +159,9 @@
       },
       "en": "Powerplant",
       "summary": {
-        "zh": "1 × Safran Arriel 2D · 發動機經傳動系統驅動主旋翼與尾槳。",
-        "en": "1 × Safran Arriel 2D · The transmission drives both main and tail rotors.",
-        "ja": "1 × Safran Arriel 2D · トランスミッションを介して主・尾部ローターを駆動します。"
+        "zh": "一具 Safran Arriel 2D 渦輪軸發動機裝在主減速箱後方。排氣管向後伸出，尾樑上方的長罩內是尾槳傳動軸。開罩可看示意的機匣與管路，轉速及檢修角度僅供展示。",
+        "en": "A single Safran Arriel 2D turboshaft sits aft of the main gearbox. The exhaust points aft, and the long fairing on the boom covers the tail drive shaft. The model illustrates casings and lines with approximate speeds and opening angles.",
+        "ja": "主減速機の後方に Safran Arriel 2D ターボシャフトを 1 基搭載します。排気管は後ろ向きで、尾部上面の長いカバーにはテールローターの駆動軸が通ります。内部配管、回転数、カバーの開度は展示用の概略です。"
       },
       "specs": [],
       "fact": {},
@@ -185,9 +189,9 @@
       },
       "en": "Main rotor",
       "summary": {
-        "zh": "3 片主旋翼槳葉，直徑 10.69 m。調整總距時，各槳葉繞自身長軸同步變距。",
-        "en": "The 3-blade rotor spans 10.69 m. Changing collective rotates all blades about their spanwise axes together.",
-        "ja": "直径 10.69 m、3 枚ブレード。コレクティブを動かすと全ブレードの取付角が同時に変わります。"
+        "zh": "直徑 10.69 公尺的主旋翼有三片複合材料槳葉，連在 Starflex 旋翼頭上。調整總距時，三片槳葉同時繞各自的縱軸變距。",
+        "en": "Three composite blades form the 10.69 m main rotor on a Starflex head. Collective pitch rotates all three blades about their own lengthwise axes together.",
+        "ja": "直径 10.69 m の主ローターは、スターフレックス・ヘッドと複合材製のブレード 3 枚で構成されます。総ピッチを変えると、各ブレードが同時に長手方向の軸を中心に回ります。"
       },
       "specs": [],
       "fact": {},
@@ -215,9 +219,9 @@
       },
       "en": "Tail rotor and fin",
       "summary": {
-        "zh": "外露尾槳藉由變距改變側向推力，用以平衡主旋翼反扭矩並控制偏航。",
-        "en": "Varying exposed tail rotor pitch changes side thrust to balance torque and control yaw.",
-        "ja": "露出型テールローターのピッチを変えて反トルクを打ち消し、ヨーを制御します。"
+        "zh": "垂直尾翼前方的外露式雙葉尾槳直徑 1.86 公尺。腳蹬改變尾槳槳距，調節側向推力以平衡主旋翼的反扭矩或改變航向。",
+        "en": "The exposed two-bladed tail rotor measures 1.86 m across. Pedal inputs change its pitch and lateral thrust to balance main-rotor torque or change heading.",
+        "ja": "垂直安定板の前に直径 1.86 m の露出型 2 枚羽根テールローターがあります。ペダルでピッチと横向きの推力を調節し、主ローターの反トルクを打ち消したり機首の向きを変えたりします。"
       },
       "specs": [],
       "fact": {},
@@ -232,9 +236,9 @@
       },
       "en": "Horizontal tail",
       "summary": {
-        "zh": "尾樑上的水平安定面可在前飛時提供俯仰穩定性。",
-        "en": "The horizontal stabilizer contributes to pitch stability in forward flight.",
-        "ja": "水平安定板は前進飛行中のピッチ安定性に寄与します。"
+        "zh": "尾樑兩側的固定水平安定面總寬 2.53 公尺。它位在尾槳前方，有助於前飛時維持俯仰穩定。",
+        "en": "The fixed stabiliser spans 2.53 m across the tail boom, ahead of the tail rotor. It helps stabilise pitch in forward flight.",
+        "ja": "テールローターの前にある固定式水平安定板の全幅は 2.53 m です。前進飛行時の縦安定に役立ちます。"
       },
       "specs": [],
       "fact": {},
@@ -249,9 +253,9 @@
       },
       "en": "Landing gear",
       "summary": {
-        "zh": "兩側固定滑橇由橫管連接，落地時以滑橇支撐機體。",
-        "en": "Fixed skids joined by cross tubes carry the aircraft on the ground.",
-        "ja": "横パイプで結ばれた固定スキッドで機体を支えます。"
+        "zh": "這架採高滑橇與長踏板。兩道彎曲的橫管支撐機身，滑橇前端向上彎，起飛後仍保持伸出。",
+        "en": "This example has high skids and long boarding steps. Two curved cross tubes support the fuselage. The skids sweep up at the front and remain fixed in flight.",
+        "ja": "この機体はハイスキッドと長いステップを備えます。湾曲した 2 本のクロスチューブが胴体を支え、前端が反り上がったスキッドは飛行中も固定されています。"
       },
       "specs": [],
       "fact": {},

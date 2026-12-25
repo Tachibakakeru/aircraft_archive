@@ -9,7 +9,16 @@ from mathutils.bvhtree import BVHTree
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from light_specs import TYPES, LINES
 
+from build_bizjets import JETS
 id = Path(bpy.data.filepath).stem
+if id in JETS:
+    from check_bizjets import check
+    check(id,100)
+    raise SystemExit(0)
+if id in ('da50','m700','tbm910','tbm960','denali','pc12pro'):
+    from check_tourers import check
+    check(id,100)
+    raise SystemExit(0)
 spec = TYPES[id]
 model = json.loads((Path(bpy.data.filepath).parents[1] / (id + ".json")).read_text("utf8"))
 rig = {s["id"]: s for s in model["surfaces"]}

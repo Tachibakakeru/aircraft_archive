@@ -6,13 +6,20 @@
     "ja": "多発・計器・事業用操縦士訓練に広く使われる双発ピストン機です。"
   },
   "sources": [
-    "https://www.piper.com/model/seminole/"
+    "https://www.piper.com/model/seminole/",
+    "https://www.thrustflight.com/wp-content/uploads/2026/04/PA44-2023-seminole-poh.pdf#page=18",
+    "https://www.piper.com/wp-content/uploads/2023/03/2023_Seminole-Single-Spec-Sheet_no_price.pdf",
+    "https://www.australianflying.com.au/news/a-seminole-moment"
   ],
   "specifications": {
     "機組員與載客": [
       [
-        "典型載客量",
-        "最多 4"
+        "最大載客量",
+        {
+          "zh": "4 人（含機組）",
+          "en": "4 occupants including crew",
+          "ja": "4 名（乗員を含む）"
+        }
       ],
       [
         "首飛年份",
@@ -22,20 +29,224 @@
     "尺寸": [
       [
         "翼展",
-        "11.8 m"
+        "11.75 m"
+      ],
+      [
+        "全長",
+        "8.41 m"
+      ],
+      [
+        "機高",
+        "2.59 m"
+      ],
+      [
+        "翼面積",
+        "17.08 m²"
       ]
     ],
     "性能": [
       [
-        "飛行距離（滿載）",
+        "條件航程",
         "1,296 km (700 nmi)"
+      ],
+      [
+        "巡航速度",
+        "162 KTAS (300 km/h)"
+      ],
+      [
+        "最大起飛重量（MTOW）",
+        "1,724 kg"
       ]
     ],
     "發動機": [
       [
         "型號",
-        "2 × Lycoming L/O-360-A1H6"
+        "Lycoming IO-360-B1G6 / LIO-360-B1G6 (2 × 180 hp)"
       ]
     ]
-  }
+  },
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "外觀",
+        "en": "Exterior",
+        "ja": "外観"
+      },
+      "en": "Exterior",
+      "summary": {
+        "zh": "這架 PA-44-180 採 Piper 的四座訓練機配置。低翼、並列雙發和高置 T 尾是辨識重點。從駕駛座往前看，左槳順時針、右槳逆時針旋轉。",
+        "en": "This four-seat PA-44-180 trainer has a low wing, twin engines and a T-tail. From the cockpit, the left propeller turns clockwise and the right propeller counterclockwise.",
+        "ja": "4 席の PA-44-180 練習機です。低翼、双発、T 字尾翼が特徴で、操縦席から前を見ると左のプロペラは時計回り、右は反時計回りに回転します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "從右翼根登上機身右側的前艙門。後座後方有獨立的行李艙，開口寬 22 英吋、高 20 英吋，艙內容積約 0.68 立方公尺。",
+        "en": "The right wing walk leads to the cabin door. The baggage bay aft of the rear seats has a 22 by 20 inch opening and a volume of 24 cubic feet.",
+        "ja": "右主翼の踏み板から右側の乗降扉に向かいます。後席の後ろにある荷物室は約 0.68 m³ で、専用の扉は幅 22 インチ、高さ 20 インチです。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Flight deck",
+        "ja": "操縦室"
+      },
+      "en": "Flight deck",
+      "summary": {
+        "zh": "前排左右座都能操縱飛機。座艙示意 Garmin G1000 NXi 雙螢幕與中央成對的油門、槳距和混合比手柄，後方另有兩個座位。",
+        "en": "The two front seats have dual flight controls. The model shows a twin-display Garmin G1000 NXi layout, paired throttle, propeller and mixture levers, and two rear seats.",
+        "ja": "前席は左右とも操縦可能です。Garmin G1000 NXi の 2 画面、左右のスロットル、プロペラ、ミクスチャーの各レバーと後席 2 席を再現しています。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windscreen",
+        "ja": "風防"
+      },
+      "en": "Windscreen",
+      "summary": {
+        "zh": "中央窗柱把前風擋分成左右兩片。側窗朝機尾逐漸縮小，右側第一片窗玻璃隨前艙門一起轉動。",
+        "en": "A narrow central post separates the two windscreen panes. The side windows taper toward the tail. The forward right window opens with the cabin door.",
+        "ja": "前面風防は中央の細い支柱で左右に分かれます。側窓は後方ほど小さく、右前の窓は乗降扉と一緒に開きます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "翼展依原廠三視圖約 11.75 公尺。翼尖是圓滑的端蓋，位置燈左紅右綠。從機頭看，兩側翼尖都比翼根高。",
+        "en": "The handbook gives a span of about 11.75 m. Rounded tips carry a red light on the left and green on the right. Seen head-on, the tips sit higher than the roots.",
+        "ja": "三面図の全幅は約 11.75 m です。丸みのある翼端の位置灯は左が赤、右が緑。正面からは主翼の上反角が分かります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "前輪向後收入機鼻，左右主輪向內折進機翼。收妥後可從下方看到主輪的外側胎壁。小門覆蓋支柱，輪面接近翼底，不會整顆消失。",
+        "en": "The nosewheel folds aft and the mains swing inward into the wings. Small doors cover the struts. The outer tyre sidewalls remain visible from below, nearly flush with the wing.",
+        "ja": "前脚は後方へ、左右の主脚は内側へ格納されます。扉が脚柱を覆い、タイヤ外側の側面は翼下面とほぼ同じ高さで下から見えます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "主翼靠根部的翼弦變化較小，兩側外翼向翼尖收窄。手動襟翼有收起、10°、25° 與 40° 四個位置。滑桿可連續觀察中間行程。",
+        "en": "The inner wing has a nearly constant chord and the outer wing tapers toward the tip. Manual flap positions are up, 10°, 25° and 40°. The slider also shows the motion between detents.",
+        "ja": "内翼はほぼ一定の翼弦で、外翼は翼端に向かって細くなります。手動フラップは上げ、10°、25°、40° の 4 位置で、スライダーでは途中の動きも観察できます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "engine": {
+      "name": {
+        "zh": "動力系統",
+        "en": "Powerplant",
+        "ja": "動力装置"
+      },
+      "en": "Powerplant",
+      "summary": {
+        "zh": "左右分別採 Lycoming IO-360-B1G6 與 LIO-360-B1G6，各 180 hp。兩葉 Hartzell 彎刀槳可順槳。拆下上蓋可觀察四缸配置，短艙底部另有獨立的冷卻襟翼。",
+        "en": "The left IO-360-B1G6 and right LIO-360-B1G6 each deliver 180 hp. The two-blade Hartzell Scimitar propellers can feather. Remove the top cowls to see the opposed four-cylinder layout, or operate the cooling flaps below.",
+        "ja": "左は IO-360-B1G6、右は LIO-360-B1G6 で各 180 馬力。Hartzell の 2 翅シミター型プロペラはフェザーにできます。上部カウルを外すと水平対向 4 気筒が見え、下部には左右独立の冷却フラップがあります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Fin",
+        "ja": "垂直尾翼"
+      },
+      "en": "Fin",
+      "summary": {
+        "zh": "垂尾上端支撐全動平尾。方向舵後緣有一片兼作配平的反伺服片，偏轉方向舵時可以觀察兩者的連動。",
+        "en": "The fin carries the stabilator at its top. A trailing-edge tab on the rudder combines anti-servo and trim functions. Move the rudder to see the linkage.",
+        "ja": "垂直尾翼の上端が全遊動式水平尾翼を支えます。方向舵後縁のタブはトリムを兼ねるアンチサーボタブで、方向舵と連動します。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Tailplane",
+        "ja": "水平尾翼"
+      },
+      "en": "Tailplane",
+      "summary": {
+        "zh": "俯仰控制會帶動整片平尾繞橫軸轉動。反伺服片隨平尾同向多轉一些，增加操縱力感，也可調整俯仰配平。",
+        "en": "The entire horizontal tail pivots for pitch control. The anti-servo tab travels farther in the same direction to increase control feel. It also provides pitch trim.",
+        "ja": "ピッチ操作で水平尾翼全体が回転します。アンチサーボタブは同じ方向にさらに動き、操縦力を増やすとともにトリムも担います。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    }
+  },
+  "partOrder": [
+    "overview",
+    "fuselage",
+    "cockpit",
+    "windshield",
+    "wing",
+    "wingtip",
+    "engine",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }

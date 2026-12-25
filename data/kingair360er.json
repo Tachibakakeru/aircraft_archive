@@ -6,13 +6,21 @@
     "ja": "燃料搭載量と航続距離を増やし、特殊任務にも使われるKing Air 360派生型です。"
   },
   "sources": [
-    "https://beechcraft.txtav.com/en/king-air-360er"
+    "https://beechcraft.txtav.com/en/king-air-360er",
+    "https://specialmissions.txtav.com/-/media/special-missions/brochures/special_missions_king_air_360er_brochure.pdf#page=4",
+    "https://www.sfsaviation.ch/files/177/King%20Air%20350i%20Specification%20and%20Description%20%28FL-1161%20and%20on%29.pdf#page=11",
+    "https://www.ekab.gr/files/2024/12/APA-Agreement-SNF-FJC-FM-120-12-10-24-FINAL-With-Exhibits-v1-1.pdf#page=43",
+    "https://www.sps-aviation.com/story/?id=877"
   ],
   "specifications": {
     "機組員與載客": [
       [
-        "典型載客量",
-        "最多 11"
+        "最大載客量",
+        {
+          "zh": "15 人（含機組）",
+          "en": "15 occupants including crew",
+          "ja": "15 名（乗員を含む）"
+        }
       ],
       [
         "首飛年份",
@@ -22,13 +30,37 @@
     "尺寸": [
       [
         "翼展",
-        "17.7 m"
+        "17.65 m"
+      ],
+      [
+        "全長",
+        "14.22 m"
+      ],
+      [
+        "機高",
+        "4.37 m"
+      ],
+      [
+        "翼面積",
+        "28.8 m²"
+      ],
+      [
+        "客艙長度",
+        "5.94 m"
       ]
     ],
     "性能": [
       [
-        "飛行距離（滿載）",
-        "4,985 km (2,692 nmi)"
+        "條件航程",
+        "4,982 km (2,690 nmi)"
+      ],
+      [
+        "巡航速度",
+        "303 KTAS (561 km/h)"
+      ],
+      [
+        "最大起飛重量（MTOW）",
+        "7,484 kg"
       ]
     ],
     "發動機": [
@@ -37,5 +69,198 @@
         "2 × Pratt & Whitney Canada PT6A-60A"
       ]
     ]
-  }
+  },
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "外觀",
+        "en": "Exterior",
+        "ja": "外観"
+      },
+      "en": "Exterior",
+      "summary": {
+        "zh": "360ER 和 360 的機長與翼展相同。從後上方看，ER 的短艙後段向上隆起，左右各有一具延程油箱。",
+        "en": "The 360ER shares the 360’s length and span. Look down from behind for the raised rear nacelle on each side, housing additional fuel.",
+        "ja": "360ERは360と同じ全長・翼幅です。後方上空から見ると、増槽を収めた左右のナセル後部が盛り上がっています。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "原廠規格頁列出最多 15 人，含機組。特種任務型錄的 2,692 海里為長程巡航轉場條件，本頁性能表採用規格頁的 2,690 海里。",
+        "en": "The specification page lists up to 15 occupants including crew and a maximum range of 2,690 nm. The special missions brochure quotes 2,692 nm for a long-range ferry flight.",
+        "ja": "メーカー仕様表は乗員込みで最大15名、最大航続距離2,690海里です。特殊任務用資料の2,692海里は長距離巡航でのフェリー条件です。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "這架示範機採用原廠選配大貨門。切換貨艙與客艙控制，分別觀察外框向上掀、內嵌登機梯向下翻。",
+        "en": "This model shows the optional cargo opening. Compare the upward motion of the entire door with the downward travel of its inset airstair.",
+        "ja": "この機体はオプションの大型貨物扉を再現しています。扉全体が上に開く動きと、組み込まれた乗降用の階段が下りる動きを見比べてください。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Flight deck",
+        "ja": "操縦室"
+      },
+      "en": "Flight deck",
+      "summary": {
+        "zh": "兩席前方配置三面 Pro Line Fusion 顯示器。自動油門和數位加壓控制是這一代 King Air 的升級項目。",
+        "en": "Three Pro Line Fusion displays face the two pilots. Autothrottle and digital pressurization control distinguish this generation.",
+        "ja": "左右の操縦席の前にPro Line Fusionの画面が3面並びます。この世代ではオートスロットルとデジタル与圧制御を採用しています。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windscreen",
+        "ja": "風防"
+      },
+      "en": "Windscreen",
+      "summary": {
+        "zh": "正面兩片風擋由中央窗柱分開。轉到斜側可看到前風擋、狹長角窗和圓角側窗之間的分界。",
+        "en": "A centre post separates the two forward panes. An oblique view reveals a narrow quarter light between each windscreen and the rounded side window.",
+        "ja": "正面風防は中央の柱で左右に分かれています。斜めから見ると、風防と角の丸い側窓の間に細い三角窓があります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "翼尖在外端轉為向上的小翼。左舷紅燈與右舷綠燈位於翼端轉折處，後緣另有白燈。",
+        "en": "Each outer panel curves up into a winglet. The red port light and green starboard light sit near the bend, with white lights aft.",
+        "ja": "主翼端は上に湾曲してウィングレットにつながります。曲がる部分に左舷の赤灯と右舷の緑灯があり、後縁には白灯があります。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "前輪往後收進機鼻，兩側雙輪主架往前折入短艙。前後軸距 4.95 公尺，左右主輪組中心相距 5.23 公尺。",
+        "en": "The nosewheel retracts aft. Each twin-wheel main gear folds forward into its engine nacelle. Wheelbase is 4.95 m and tread is 5.23 m.",
+        "ja": "前輪は後方へ、左右の複車輪式主脚はエンジンナセル内へ前方に格納されます。前後の軸距は4.95 m、主脚間隔は5.23 mです。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "從機翼上面觀察短艙油箱。原廠列出的可用燃油為 775 美制加侖，較 360 的 539 加侖多 236 加侖。",
+        "en": "Look down on the nacelle tanks. The published usable fuel capacity is 775 US gal, an increase of 236 US gal over the 360’s 539.",
+        "ja": "主翼の上からナセルの増槽を確認できます。使用可能燃料は775米ガロンで、360の539米ガロンより236米ガロン多くなっています。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "engine": {
+      "name": {
+        "zh": "動力系統",
+        "en": "Powerplant",
+        "ja": "動力装置"
+      },
+      "en": "Powerplant",
+      "summary": {
+        "zh": "ER 配置兩具 1,050 軸馬力 PT6A-60A。此處依原廠規格頁採用 Hartzell 四葉金屬槳，與圖鑑中 360 的後掠槳比較。",
+        "en": "Each PT6A-60A produces 1,050 shp. The Hartzell four-blade aluminium propeller shown here follows the ER specification. Compare it with the swept blades on the 360.",
+        "ja": "PT6A-60Aは各1,050軸馬力です。ERの仕様表に合わせたHartzell製アルミ4枚羽根と、360の後退角付きプロペラを比較できます。"
+      },
+      "specs": [
+        [
+          "型號",
+          "2 × PT6A-60A · 1,050 shp"
+        ]
+      ],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Fin",
+        "ja": "垂直尾翼"
+      },
+      "en": "Fin",
+      "summary": {
+        "zh": "機背的背鰭逐漸升高，接到後掠垂尾。方向舵後緣的配平片能相對於方向舵單獨偏轉。",
+        "en": "The dorsal fillet rises into the swept fin. A separate trim tab moves relative to the rudder along its trailing edge.",
+        "ja": "胴体上部の背びれが後退した垂直尾翼につながります。方向舵の後縁にあるトリムタブは方向舵とは別に動きます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Tailplane",
+        "ja": "水平尾翼"
+      },
+      "en": "Tailplane",
+      "summary": {
+        "zh": "水平尾翼裝在垂尾頂端，形成 T 字。左右升降舵均有配平片，可從機尾上方觀察兩層舵面的相對動作。",
+        "en": "The high-mounted tailplane forms a T. View it from above and behind to distinguish the two elevator halves from their trim tabs.",
+        "ja": "水平尾翼は垂直尾翼の頂部に取り付けられたT字型です。斜め後ろの上方から左右の昇降舵とトリムタブの相対的な動きが見えます。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    }
+  },
+  "partOrder": [
+    "overview",
+    "fuselage",
+    "cockpit",
+    "windshield",
+    "wing",
+    "wingtip",
+    "engine",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }

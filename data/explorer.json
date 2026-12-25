@@ -7,7 +7,9 @@
   },
   "sources": [
     "https://www.pipistrel-aircraft.com/products/explorer/",
-    "https://www.pipistrel-aircraft.com/wp-content/uploads/2026/09/Pipistrel_Explorer.pdf#page=4"
+    "https://www.pipistrel-aircraft.com/wp-content/uploads/2026/09/Pipistrel_Explorer.pdf#page=4",
+    "https://skymaster.com.pl/wp-content/uploads/2025/10/POH-121A-00-40-050_C01-Pilot-Operating-Handbook-1.pdf#page=12",
+    "https://www.easa.europa.eu/en/downloads/20704/en#page=18"
   ],
   "partOrder": [
     "overview",
@@ -64,9 +66,9 @@
       },
       "en": "COCKPIT",
       "summary": {
-        "zh": "並排雙座認證訓練座艙可配置 IFR 航電，操縱與顯示兼顧初學訓練及進階程序。",
-        "en": "The certified side-by-side trainer can carry IFR-ready avionics for both primary training and advanced procedures.",
-        "ja": "認証並列2座練習機はIFR対応アビオニクスを搭載でき、初等から高度手順訓練まで対応します。"
+        "zh": "兩席並排，各有操縱桿。兩座之間是襟翼手柄，減速板的拉柄則位在座艙頂部。",
+        "en": "Both occupants have a control stick. The shared flap lever sits between the seats and the airbrake handle is overhead.",
+        "ja": "並列の両席に操縦桿を装備。フラップレバーは座席の間、エアブレーキの操作レバーは天井にあります。"
       },
       "specs": [],
       "fact": {
@@ -85,9 +87,9 @@
       },
       "en": "COCKPIT WINDOWS",
       "summary": {
-        "zh": "寬大前風擋與透明側門提供廣角視野，適合目視訓練、航行與地面參考。",
-        "en": "Broad windshield and glazed side doors provide wide-angle visibility for visual training, navigation and ground reference.",
-        "ja": "広い前面窓と透明側ドアが目視訓練、航法、地上目標確認に広い視界を提供します。"
+        "zh": "前風擋、頂窗及兩側鷗翼門的透明窗採聚碳酸酯。側窗連同碳纖維門框向上掀開。",
+        "en": "The windscreen, roof light and door windows are polycarbonate. Each side window lifts with its carbon-fibre gull-wing door.",
+        "ja": "風防、天窓、左右のドア窓はポリカーボネート製。側窓は炭素繊維製のガルウィングドアとともに上がります。"
       },
       "specs": [],
       "fact": {
@@ -106,9 +108,9 @@
       },
       "en": "FUSELAGE AND DOORS",
       "summary": {
-        "zh": "碳纖維雙座機身整合整機降落傘，外形修長低阻，座艙後方保留行李空間。",
-        "en": "The carbon-fiber two-seat fuselage integrates a whole-aircraft parachute, low-drag contours and aft baggage capacity.",
-        "ja": "炭素繊維2座胴体は機体パラシュート、低抵抗外形、後部荷物室を統合します。"
+        "zh": "Virus SW 121A 的客艙後方有獨立行李區，最多裝載 25 kg。左側小門以前緣為鉸鏈，後端設鎖。",
+        "en": "A separate bay behind the seats holds up to 25 kg. Its port hatch hinges along the front edge and latches at the rear.",
+        "ja": "座席後方の手荷物室は最大25 kg。機体左側の小扉は前縁を軸に開き、後縁で施錠します。"
       },
       "specs": [],
       "fact": {
@@ -140,9 +142,9 @@
       },
       "en": "POWERPLANT",
       "summary": {
-        "zh": "動力為 1 × Rotax 912 S3；安裝方式依機型用途在效率、冷卻、噪音與維護性之間取捨。",
-        "en": "Power comes from 1 × Rotax 912 S3; its installation balances efficiency, cooling, noise and maintainability.",
-        "ja": "動力は1 × Rotax 912 S3で、搭載方式は効率、冷却、騒音、整備性を両立します。"
+        "zh": "Rotax 912 S3 透過減速齒輪帶動直徑 1.70 m 的 MT 雙葉恆速槳。汽缸頭採液冷，汽缸則利用迎面氣流冷卻。",
+        "en": "The Rotax 912 S3 drives a 1.70 m MT two-blade constant-speed propeller through reduction gearing. The heads are liquid-cooled, the cylinders air-cooled.",
+        "ja": "Rotax 912 S3は減速機を介して直径1.70 mのMT製2翅定速プロペラを駆動。シリンダーヘッドは液冷、シリンダーは空冷です。"
       },
       "specs": [],
       "fact": {
@@ -161,9 +163,9 @@
       },
       "en": "WINGTIP",
       "summary": {
-        "zh": "翼尖外形配合該機的速度範圍與誘導阻力需求；部分滑翔機使用可更換翼尖或翼端小翼。",
-        "en": "The tip geometry suits the aircraft's speed range and induced-drag goals; some sailplanes use interchangeable tips or winglets.",
-        "ja": "翼端形状は速度域と誘導抵抗に合わせ、一部グライダーは交換翼端やウイングレットを使います。"
+        "zh": "外翼前緣逐漸後掠，翼端向下彎曲，設有 LED 航行燈。",
+        "en": "The leading edge sweeps back outboard to a downturned tip with an LED navigation light.",
+        "ja": "外翼の前縁は後退し、下向きに曲がる翼端にLED航法灯があります。"
       },
       "specs": [],
       "fact": {
@@ -182,9 +184,9 @@
       },
       "en": "MAIN WING",
       "summary": {
-        "zh": "長展弦比高翼配襟翼與擾流板，可用於陡降控制並提供接近滑翔機的高效率。",
-        "en": "The high-aspect-ratio high wing uses flaps and spoilers for descent control and glider-like efficiency.",
-        "ja": "高アスペクト比高翼はフラップとスポイラーで降下を制御し、グライダーに近い効率を得ます。"
+        "zh": "左右襟副翼同步改變彎度，並差動控制滾轉。實機襟翼四個定位為 −5°、0°、+9.5°、+20°。另有上翼面升起的滑翔機式減速板。",
+        "en": "Flaperons change camber together and operate differentially for roll. The four detents are −5°, 0°, +9.5° and +20°. Separate glider-style airbrakes rise from the upper wing.",
+        "ja": "フラッペロンは左右同時にキャンバーを変え、差動でロールを制御。実機の位置は−5°、0°、+9.5°、+20°。主翼上面から独立したエアブレーキが出ます。"
       },
       "specs": [],
       "fact": {
@@ -216,9 +218,9 @@
       },
       "en": "VERTICAL STABILIZER",
       "summary": {
-        "zh": "單一垂直尾翼與方向舵提供航向穩定及側滑修正，尺寸配合低速控制需求。",
-        "en": "A single fin and rudder provide directional stability and sideslip correction, sized for low-speed authority.",
-        "ja": "単一垂直尾翼と方向舵が方向安定と横滑り修正を担い、低速操縦に合わせた面積を持ちます。"
+        "zh": "單垂尾與尾段連成一體，頂部支撐水平尾翼，方向舵位於後緣。",
+        "en": "The single fin is integral with the rear fuselage and carries the tailplane above the rudder.",
+        "ja": "胴体後部と一体の垂直安定板は頂部で水平尾翼を支え、後縁に方向舵を備えます。"
       },
       "specs": [],
       "fact": {
@@ -250,9 +252,9 @@
       },
       "en": "HORIZONTAL STABILIZER",
       "summary": {
-        "zh": "T 型尾翼使水平尾翼遠離主翼擾流，輪廓與同家族 Velis Electro 十分相近。",
-        "en": "A T-tail keeps the tailplane clear of wing wake and closely resembles the related Velis Electro profile.",
-        "ja": "T字尾翼が水平尾翼を主翼後流から離し、同系Velis Electroに近い外形です。"
+        "zh": "T 形平尾翼展 2.18 m。升降舵為一體式，操縱推桿經垂尾內的搖臂傳動。",
+        "en": "The 2.18 m T-tail has a one-piece elevator driven by pushrods and a bell crank in the fin.",
+        "ja": "幅2.18 mのT字尾翼。昇降舵は一体式で、プッシュロッドと垂直尾翼内のベルクランクで動きます。"
       },
       "specs": [],
       "fact": {
@@ -271,9 +273,9 @@
       },
       "en": "LANDING GEAR",
       "summary": {
-        "zh": "固定前三點式起落架配整流罩，維持訓練機可靠性並減少巡航阻力。",
-        "en": "Fixed faired tricycle gear preserves trainer reliability while reducing cruise drag.",
-        "ja": "整流カバー付き固定前輪式脚が練習機の信頼性を保ち、巡航抵抗を減らします。"
+        "zh": "固定前三點式，主輪輪距 1.60 m，前後軸距 1.58 m。前輪與方向舵踏板相連，最大轉向角為左右各 45°。",
+        "en": "Fixed tricycle gear has a 1.60 m track and 1.58 m wheelbase. The pedal-linked nosewheel steers up to 45° each way.",
+        "ja": "固定式前輪式降着装置で主脚間隔1.60 m、前後の軸距1.58 m。前輪は方向舵ペダルに連動し、左右に各45°まで動きます。"
       },
       "specs": [],
       "fact": {

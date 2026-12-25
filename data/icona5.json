@@ -6,7 +6,16 @@
     "ja": "折り畳み翼、機体パラシュート、耐スピン機体を備える2座軽量水陸両用機です。"
   },
   "sources": [
-    "https://www.iconaircraft.com/a5/"
+    "https://www.iconaircraft.com/design-and-specs",
+    "https://www.iconaircraft.com/pilot-documents",
+    "https://iconaircraft.com/wp-content/uploads/2021/06/ICA013115-C_POH-A5-ALL-CHAPTERS-ISSUE-B.pdf#page=15",
+    "https://iconaircraft.com/wp-content/uploads/2021/06/ICA013115-C_POH-A5-ALL-CHAPTERS-ISSUE-B.pdf#page=103",
+    "https://iconaircraft.com/wp-content/uploads/2021/06/ICA013115-C_POH-A5-ALL-CHAPTERS-ISSUE-B.pdf#page=133",
+    "https://www.iconaircraft.com/wp-content/uploads/2020/02/ICA014502-B_CHECKLIST-PILOT-A5-ISSUE-B.pdf#page=11",
+    "https://www.iconaircraft.com/wp-content/uploads/2019/08/ICA000833-P_Maintenance-Manual-A5-ISSUE-C3.pdf#page=262",
+    "https://www.iconaircraft.com/maintenance-manual-A5/ICON%20A5%20MM/ControlSurface_Rudder.html",
+    "https://www.iconaircraft.com/maintenance-manual-A5/ICON%20A5%20MM/ElevatorRigging.html",
+    "https://www.iconaircraft.com/maintenance-manual-A5/ICON%20A5%20MM/LandingGearDescription.html"
   ],
   "partOrder": [
     "overview",
@@ -29,15 +38,15 @@
       },
       "en": "OVERALL PROFILE",
       "summary": {
-        "zh": "A5 是雙座高翼水陸兩用機，以船形機身、翼尖浮筒、折疊翼與後置推進螺旋槳辨識。",
-        "en": "The A5 is a two-seat high-wing amphibian identified by its boat hull, tip floats, folding wings and pusher propeller.",
-        "ja": "A5は船形胴体、翼端フロート、折り畳み高翼、後置推進プロペラで識別できる2座水陸両用機です。"
+        "zh": "從側面看，A5 的機鼻像船頭，座艙上方是高翼，推進式螺旋槳裝在座艙後方。兩側靠近水面的短平台稱為 Seawings，與高處的翼尖相隔很遠。",
+        "en": "From the side, look for a boat bow, a high wing over two seats and a pusher propeller behind the cabin. The short Seawings platforms sit near the waterline, well below the wingtips.",
+        "ja": "横から見ると、船首のような機首、並列複座の上の高翼、客室後方の推進式プロペラが目印です。水面に近い左右の短い張り出しは Seawings と呼ばれ、主翼端とは離れています。"
       },
       "specs": [],
       "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
+        "zh": "此模型採用 1,510 磅、三葉槳版本。A5 另有四葉槳配置。外形按公開三視圖和照片重建，輪艙內部與鉸鏈行程為示意。",
+        "en": "The model depicts the 1,510 lb three-blade configuration. Other A5s use four blades. Public drawings and photographs guide the outline. Wheel wells and hinge paths are illustrative.",
+        "ja": "模型は総重量1,510ポンドの3枚プロペラ仕様です。4枚仕様もあります。外形は公表三面図と写真を参考にし、車輪格納部の内部やヒンジの軌跡は模式的に表現しました。"
       },
       "bullets": [],
       "images": []
@@ -50,15 +59,15 @@
       },
       "en": "COCKPIT",
       "summary": {
-        "zh": "並排雙座座艙採接近汽車的簡潔介面，降低休閒飛行員進入門檻，並整合 Angle of Attack 顯示。",
-        "en": "The side-by-side cockpit uses an automotive-style simplified interface and a prominent angle-of-attack display.",
-        "ja": "並列2座の操縦室は自動車的で簡潔な操作系と目立つ迎角表示を採用します。"
+        "zh": "兩個座位並排，各自有操縱桿。動力控制桿在兩席之間。儀表板上的迎角指示器讓飛行員觀察機翼與相對氣流的夾角變化。",
+        "en": "The pilot and passenger sit side by side, each with a stick. The power lever sits between them. The angle-of-attack indicator shows how the wing meets the relative airflow.",
+        "ja": "横並びの両席に操縦桿があり、出力レバーは中央にあります。迎角計は相対風に対する翼の角度の変化を示します。"
       },
       "specs": [],
       "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
+        "zh": "掀開座艙罩，可以從上方看雙操縱桿、中央控制台與儀表。儀表配置為外觀示意，實機依年份和選配而異。",
+        "en": "Open the canopy and look down at both sticks, the centre console and the illustrative instrument panel. Avionics vary by year and equipment package.",
+        "ja": "キャノピーを開けて上から見ると、左右の操縦桿と中央コンソールが見えます。計器盤は一例で、年式や装備によって異なります。"
       },
       "bullets": [],
       "images": []
@@ -71,15 +80,15 @@
       },
       "en": "COCKPIT WINDOWS",
       "summary": {
-        "zh": "大面積曲面透明罩提供前方與側向視野；前方窗框較少，適合水面進場與休閒觀景。",
-        "en": "A broad curved canopy provides generous forward and side visibility with minimal framing for water operations and touring.",
-        "ja": "大型曲面キャノピーは枠が少なく、水上進入や遊覧に広い前方・側方視界を提供します。"
+        "zh": "前擋風玻璃從短機鼻向上延伸至高翼前方，弧面向左右包覆。整片座艙罩從前端支點往上掀，後方另有固定側窗。",
+        "en": "The windscreen curves around both sides, rising from the short foredeck to just ahead of the high wing. The canopy pivots up from the front, leaving the aft quarter windows in place.",
+        "ja": "短い機首から高翼の手前まで立ち上がる風防が、左右に回り込みます。前端を支点にキャノピーを持ち上げると、後方の小窓は機体側に残ります。"
       },
       "specs": [],
       "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
+        "zh": "模型的透明罩、窗框和扣件一起轉動。前方甲板與座艙兩側的踏台固定。",
+        "en": "The glazing, frame and latch move together. The foredeck and boarding platforms remain fixed.",
+        "ja": "模型では透明部分、枠、ラッチが一緒に動きます。前部の甲板と左右の乗降用ステップは固定されています。"
       },
       "bullets": [],
       "images": []
@@ -92,15 +101,15 @@
       },
       "en": "FUSELAGE AND DOORS",
       "summary": {
-        "zh": "複合材料機身下半部形成船底與滑水面，左右翼根附近的突出結構協助水上穩定。",
-        "en": "The composite lower fuselage forms a planing boat hull, while lateral sponson-like forms help stability on water.",
-        "ja": "複合材胴体下部が滑走艇形状を作り、左右の張り出しが水上安定性を助けます。"
+        "zh": "由下往上看，船底前段呈 V 形，中間有一道橫向斷階。滑水時，斷階幫助水流脫離船底，減少後段接觸水面的面積。",
+        "en": "Look underneath for a V-shaped planing surface and a transverse step. As speed builds on water, the step lets the flow separate from the hull, reducing the wetted area aft.",
+        "ja": "下から見ると、前部のV字形の滑走面と船底を横切る段差が分かります。このステップで水流が離れ、滑走時に船底後部の水に触れる面積が小さくなります。"
       },
       "specs": [],
       "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
+        "zh": "機身兩側的 Seawings 提供水上橫向穩定性。上方有防滑踏面，下方容納收起的主輪。",
+        "en": "The Seawings contribute to lateral stability afloat. Their upper surfaces serve as boarding steps and their undersides house the retracted main wheels.",
+        "ja": "胴体両側の Seawings は水上での横安定に寄与します。上面に滑り止め付きの足場、下面に主輪の格納部があります。"
       },
       "bullets": [],
       "images": []
@@ -113,15 +122,15 @@
       },
       "en": "POWERPLANT",
       "summary": {
-        "zh": "Rotax 912 iS 安裝在座艙後上方，以三葉螺旋槳向後推進，讓機鼻保持開闊並遠離浪花。",
-        "en": "A Rotax 912 iS drives a rear-facing three-blade pusher propeller above and behind the cabin, clear of spray.",
-        "ja": "Rotax 912 iSが客室後上方の3翅プッシャープロペラを駆動し、飛沫から離して機首視界を確保します。"
+        "zh": "座艙後上方是一具 100 hp 的 Rotax 912 iS Sport，四缸水平對臥，引擎後面帶動直徑 68 英寸的 Sensenich 三葉槳。從側面可以看見槳葉掃過細窄的尾樑上方。",
+        "en": "A 100 hp, horizontally opposed four-cylinder Rotax 912 iS Sport drives a 68-inch three-blade Sensenich behind the cabin. From the side you can see the blades pass just above the tail boom.",
+        "ja": "客室後上方の水平対向4気筒、100馬力の Rotax 912 iS Sport が直径68インチの Sensenich 製3枚プロペラを回します。横から見るとブレードが細い尾部胴体の上を通ります。"
       },
       "specs": [],
       "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
+        "zh": "拆下模型上蓋，可看見左右汽缸及進排氣管的相對位置。動畫轉速為便於觀察而縮放，沒有飛行中變距或反推控制。",
+        "en": "Remove the model’s upper cowling to see the cylinder banks, intakes and exhausts. Rotation is slowed for viewing. There is no in-flight pitch or reverse control.",
+        "ja": "上部カウルを外すと左右のシリンダーと吸排気管の位置が分かります。回転は観察用に低速で表示し、飛行中のピッチ変更や逆推力の操作はありません。"
       },
       "bullets": [],
       "images": []
@@ -134,15 +143,15 @@
       },
       "en": "WINGTIP",
       "summary": {
-        "zh": "翼尖向下整合小型浮筒，水上時支撐機翼；翼面可向後折疊以縮小停放寬度。",
-        "en": "Downturned tip floats support the wings on water, and the wings fold aft to reduce storage width.",
-        "ja": "下向き翼端フロートが水上で翼を支え、主翼は後方へ折り畳めます。"
+        "zh": "主翼外段向翼尖收窄，末端略向下彎。翼尖有折翼用握把和航行燈，水上浮力平台則位於機身兩側。",
+        "en": "The outer panels taper into slightly downturned tips. Each tip carries a folding handle and navigation light. The flotation platforms are on the fuselage.",
+        "ja": "主翼の外側は先へ行くほど細くなり、先端はやや下を向きます。翼端には折り畳み用の取っ手と航法灯があり、浮力を担う張り出しは胴体側にあります。"
       },
       "specs": [],
       "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
+        "zh": "沿著翼尖看折翼過程，最後會靠近水平尾翼下方的定位銷。手冊列出的折翼後主翼寬約 7.8 英尺，保留端部的水平尾翼仍有約 11.2 英尺寬。",
+        "en": "Follow the tip towards the locating pin under the horizontal tail. The folded wings span about 7.8 ft. The horizontal tail with its tips fitted still spans about 11.2 ft.",
+        "ja": "折り畳むと翼端付近が水平尾翼下の固定ピンに近づきます。折り畳み後の主翼幅は約7.8フィートで、端部を装着した水平尾翼の幅は約11.2フィートです。"
       },
       "bullets": [],
       "images": []
@@ -155,15 +164,15 @@
       },
       "en": "MAIN WING",
       "summary": {
-        "zh": "高翼採無支柱懸臂布局並以抗尾旋設計為核心，兼顧低速操控、視野與水面淨空。",
-        "en": "The strutless high wing emphasizes spin resistance, low-speed handling, visibility and water clearance.",
-        "ja": "支柱なし高翼は耐スピン性、低速操縦、視界、水面クリアランスを重視します。"
+        "zh": "高翼內段有襟翼，外段有副翼和前緣外形轉折。收納時，外翼先向外拉出約 21 英寸，前緣向上轉 90°，再往機尾擺，前推後抬起翼尖定位。",
+        "en": "The high wing has inboard flaps, outboard ailerons and a distinct outboard leading-edge cuff. For storage the panel slides out about 21 inches, rolls leading edge up by 90°, swings aft, slides forward and lifts into the tail fitting.",
+        "ja": "高翼の内側にはフラップ、外側には補助翼と前縁の段差があります。収納時は翼を約21インチ引き出し、前縁を90度上に回して後方に振り、前へ押し込んで翼端を持ち上げて固定します。"
       },
       "specs": [],
       "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
+        "zh": "實機左右翼由人手分別折疊。模型為方便對照採左右同步，折翼時先停槳、放輪並收平襟翼和副翼。襟翼滑桿 0、50、100% 對應 0°、15°、30°。",
+        "en": "Each real wing folds manually. The viewer moves both together after stopping the prop, lowering the gear and neutralising the flaps and ailerons. The 0, 50 and 100% marks correspond to 0°, 15° and 30° of flap.",
+        "ja": "実機では片翼ずつ手動で折り畳みます。模型ではプロペラを止め、降着装置を下ろし、フラップと補助翼を中立に戻してから左右を同時に折ります。フラップの0、50、100%はそれぞれ0°、15°、30°です。"
       },
       "bullets": [],
       "images": []
@@ -176,15 +185,15 @@
       },
       "en": "VERTICAL STABILIZER",
       "summary": {
-        "zh": "單一垂尾位於推進螺旋槳後方，能直接利用螺旋槳滑流維持低速方向控制。",
-        "en": "The single fin sits behind the pusher propeller and benefits from propwash for low-speed directional control.",
-        "ja": "単一垂直尾翼はプッシャープロペラ後方にあり、低速時に後流を利用できます。"
+        "zh": "後掠垂直尾翼上端支承平尾，後緣的方向舵控制偏航。尾樑下方另有一片小水舵，在水面低速滑行時協助轉向。",
+        "en": "The swept fin supports the horizontal tail. Its rudder controls yaw. A separate small water rudder below the tail boom helps steer at low taxi speeds on water.",
+        "ja": "後退した垂直尾翼が水平尾翼を支え、後縁の方向舵が機首の向きを変えます。尾部胴体下には低速での水上滑走を助ける小さな水中舵もあります。"
       },
       "specs": [],
       "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
+        "zh": "在操縱面選單伸出水舵，再拖曳方向舵，可以看到兩者聯動。實機使用腳蹬轉向，水舵另有電動收放機構。",
+        "en": "Lower the water rudder in the viewer, then move the rudder control to see them turn together. In the aircraft the pedals steer both, while an electric actuator deploys the water rudder.",
+        "ja": "模型で水中舵を下げて方向舵を動かすと、両方が連動します。実機ではペダルで両舵を操作し、水中舵の出し入れには電動アクチュエーターを使います。"
       },
       "bullets": [],
       "images": []
@@ -197,15 +206,15 @@
       },
       "en": "HORIZONTAL STABILIZER",
       "summary": {
-        "zh": "低置水平尾翼安裝於尾端，避開高置螺旋槳並形成傳統尾翼布局。",
-        "en": "A low-mounted tailplane clears the elevated propeller and forms a conventional tail arrangement.",
-        "ja": "低位置の水平尾翼は高いプロペラを避け、通常尾翼配置を構成します。"
+        "zh": "從機尾看，水平尾翼架在垂直尾翼頂端，形成 T 字。較低位置還有兩條短邊條。升降舵位於高處平尾的後緣。",
+        "en": "From behind, the horizontal stabiliser caps the fin to form a T. Look below for two much shorter strakes. The elevator is at the trailing edge of the high tailplane.",
+        "ja": "後方から見ると、垂直尾翼の上端に水平尾翼が載るT字形です。下方の短い左右のストレーキとは別に、高い位置の水平尾翼後縁に昇降舵があります。"
       },
       "specs": [],
       "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
+        "zh": "升降舵中央後緣另有配平片。拖動升降舵，配平片會一起移動，單調俯仰配平時則只有小片偏轉。",
+        "en": "The centre trailing edge contains a pitch trim tab. It rides with the elevator and also pivots relative to it when you move the trim control.",
+        "ja": "昇降舵の後縁中央にはトリムタブがあります。昇降舵と共に動き、トリムだけを操作すると小さなタブだけが動きます。"
       },
       "bullets": [],
       "images": []
@@ -218,15 +227,15 @@
       },
       "en": "LANDING GEAR",
       "summary": {
-        "zh": "可收放前三點式起落架讓 A5 能在陸地與水面操作；收起後輪組貼合船形機身。",
-        "en": "Retractable tricycle gear permits land and water operations, stowing closely against the boat hull.",
-        "ja": "引込式前輪脚により陸上と水上の両方で運用でき、格納時は船形胴体に沿います。"
+        "zh": "前三點式起落架的前後輪軸距約 2.35 公尺，主輪輪距約 1.77 公尺。前輪收進船首，艙門合攏。主輪向兩側平台底部翻收，從下方仍能看到輪面。",
+        "en": "The tricycle gear has a 7.7 ft wheelbase and a 5.8 ft main track. Doors close over the nose wheel in the bow. The main wheels fold into recesses under the Seawings, leaving their faces visible from below.",
+        "ja": "前輪式の降着装置は前後輪の軸距が約2.35 m、主輪の輪距が約1.77 mです。前輪は船首に入り扉が閉じます。主輪は左右の張り出しの下面に収まり、下から車輪の側面が見えます。"
       },
       "specs": [],
       "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
+        "zh": "前輪可自由偏轉並自動回中，實機在陸地靠左右主輪差動煞車轉向。機上有前輪及主輪兩組電動致動器。原廠手冊所列收放時間約 7 秒，動畫有加速。",
+        "en": "The nosewheel casters and self-centres. Differential main-wheel braking steers the aircraft on land. The handbook gives about seven seconds for the two electromechanical actuators to cycle the gear. The animation is accelerated.",
+        "ja": "前輪は自由に首を振り、自動で中央に戻ります。陸上では左右主輪のブレーキ差で旋回します。前輪用と主輪用の電動アクチュエーターがあり、手順書の作動時間は約7秒です。模型では時間を短縮しています。"
       },
       "bullets": [],
       "images": []
@@ -235,7 +244,7 @@
   "specifications": {
     "機組員與載客": [
       [
-        "座位數",
+        "典型座位數",
         "2"
       ],
       [
@@ -247,18 +256,52 @@
       [
         "翼展",
         "10.61 m"
+      ],
+      [
+        "全長",
+        "7.01 m"
+      ],
+      [
+        "機高",
+        "2.29 m"
+      ],
+      [
+        "翼面積",
+        "12.54 m² (135 ft²)"
+      ]
+    ],
+    "重量": [
+      [
+        "最大起飛重量（MTOW）",
+        "685 kg (1,510 lb)"
       ]
     ],
     "性能": [
       [
-        "航程／續航",
+        "操作航程",
         "791 km (427 nmi)"
+      ],
+      [
+        "巡航速度",
+        "156 km/h (84 KTAS, 5,000 RPM, 8,000 ft)"
       ]
     ],
     "發動機": [
       [
         "型號",
         "1 × Rotax 912 iS Sport"
+      ],
+      [
+        "單具功率",
+        "100 hp"
+      ],
+      [
+        "螺旋槳",
+        "Sensenich × 3"
+      ],
+      [
+        "螺旋槳直徑",
+        "1.727 m (68 in)"
       ]
     ]
   }

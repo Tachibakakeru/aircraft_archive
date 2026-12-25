@@ -7,7 +7,9 @@
   },
   "sources": [
     "https://helicopters.leonardo.com/en/products/aw189",
-    "https://helicopters.leonardo.com/documents/16114711/18086843/AW189%2BRescue%2BServices.pdf#page=7"
+    "https://www.easa.europa.eu/en/downloads/16509/en#page=6",
+    "https://www.easa.europa.eu/sites/default/files/dfu/certification-experts-docs-oeb-reports-agusta-AW189-Draft-OEB-Report-10-01-14.pdf#page=16",
+    "https://helicopters.leonardo.com/documents/16114711/0/BROCHURE%2BAW189%2BEnergy%2BServices.pdf/52c92220-2d38-b9c6-460d-5ad57b19957c?t=1742377594180#page=7"
   ],
   "specifications": {
     "機組員與載客": [
@@ -24,12 +26,20 @@
       [
         "主旋翼直徑",
         "14.6 m"
+      ],
+      [
+        "全長",
+        "17.57 m"
+      ],
+      [
+        "機高",
+        "5.07 m"
       ]
     ],
     "性能": [
       [
         "飛行距離（滿載）",
-        "約 907 km"
+        "952 km (514 nmi) · ISA, SL, MGW"
       ]
     ],
     "發動機": [
@@ -78,9 +88,9 @@
       },
       "en": "Fuselage",
       "summary": {
-        "zh": "Leonardo AW189 以尾樑銜接客艙與尾槳。從側面可觀察艙門和尾樑根部的高度差。",
-        "en": "The tail boom of the Leonardo AW189 connects the cabin to the tail rotor. Compare its height with the door sill.",
-        "ja": "Leonardo AW189 のテールブームは客室とテールローターを結びます。乗降口との高さの差に注目してください。"
+        "zh": "此處採標準航程的海上人員運輸構型。16 張獨立客椅分成四排，每側有前固定窗、兩扇滑門窗和後固定窗。",
+        "en": "This standard-range offshore layout has four rows of four passenger seats. Each side has two sliding-door windows between two fixed windows.",
+        "ja": "標準航続型の洋上輸送仕様です。客席は4席ずつ4列。左右とも、スライドドアの窓2枚の前後に固定窓があります。"
       },
       "specs": [],
       "fact": {},
@@ -155,9 +165,9 @@
       },
       "en": "Powerplant",
       "summary": {
-        "zh": "2 × General Electric CT7-2E1 · 發動機經傳動系統驅動主旋翼與尾槳。",
-        "en": "2 × General Electric CT7-2E1 · The transmission drives both main and tail rotors.",
-        "ja": "2 × General Electric CT7-2E1 · トランスミッションを介して主・尾部ローターを駆動します。"
+        "zh": "海上運輸版的兩具 CT7-2E1 渦軸引擎配備全權數位引擎控制系統，另有 Safran 60 kW 輔助動力裝置。可掀起兩側檢修罩查看引擎配置。",
+        "en": "Two FADEC-controlled CT7-2E1 turboshafts and a Safran 60 kW auxiliary power unit equip this offshore variant. Lift the side panels to see the engine layout.",
+        "ja": "洋上輸送仕様は FADEC 付き CT7-2E1 を2基と Safran 製 60 kW の補助動力装置を備えます。左右の点検カバーを開けるとエンジンの配置が分かります。"
       },
       "specs": [],
       "fact": {},
@@ -215,9 +225,9 @@
       },
       "en": "Tail rotor and fin",
       "summary": {
-        "zh": "外露尾槳藉由變距改變側向推力，用以平衡主旋翼反扭矩並控制偏航。",
-        "en": "Varying exposed tail rotor pitch changes side thrust to balance torque and control yaw.",
-        "ja": "露出型テールローターのピッチを変えて反トルクを打ち消し、ヨーを制御します。"
+        "zh": "右側外露的四葉尾槳直徑 2.90 m。從右後方看，尾槳軸位於大幅後掠的尾樑末端上方。",
+        "en": "The four-blade, 2.90 m tail rotor is mounted on the starboard side near the top of the swept pylon.",
+        "ja": "後方に大きく傾いたパイロンの右上部に直径 2.90 m の4枚羽根のテールローターを備えます。"
       },
       "specs": [],
       "fact": {},
@@ -245,9 +255,9 @@
       },
       "en": "Horizontal tail",
       "summary": {
-        "zh": "尾樑上的水平安定面可在前飛時提供俯仰穩定性。",
-        "en": "The horizontal stabilizer contributes to pitch stability in forward flight.",
-        "ja": "水平安定板は前進飛行中のピッチ安定性に寄与します。"
+        "zh": "水平安定面翼幅 4 m，安裝在尾槳下方偏前，從正面可見上彎的翼尖。",
+        "en": "The 4 m stabilizer sits below and forward of the tail rotor. Its raised tips stand out in the front view.",
+        "ja": "幅 4 m の水平安定板はテールローターの下方、やや前寄りにあります。正面から見ると翼端が上に反っています。"
       },
       "specs": [],
       "fact": {},
@@ -262,9 +272,9 @@
       },
       "en": "Landing gear",
       "summary": {
-        "zh": "飛行時將機輪收進輪艙，減少外露部件造成的阻力。可用滑桿檢視收放順序。",
-        "en": "The wheels retract to reduce drag. Use the slider to inspect the extension sequence.",
-        "ja": "飛行中は車輪を収納して抵抗を減らします。スライダーで展開順序を確認できます。"
+        "zh": "主輪輪距 2.80 m，前後軸距 4.79 m。收輪後，從機腹仍能看到側面輪艙中一部分胎面。",
+        "en": "The main gear has a 2.80 m track and a 4.79 m wheelbase. Part of each main tyre remains visible from below after retraction.",
+        "ja": "主脚の間隔は 2.80 m、前後の軸距は 4.79 m です。格納時にも下から主輪の接地面の一部が見えます。"
       },
       "specs": [],
       "fact": {},

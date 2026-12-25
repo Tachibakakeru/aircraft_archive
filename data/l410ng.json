@@ -6,7 +6,8 @@
     "ja": "新主翼、グラスコックピット、H85エンジンを備えるL 410の近代化型です。"
   },
   "sources": [
-    "https://www.let.cz/en/l410ng"
+    "https://www.let.cz/en/l410ng",
+    "https://www.let.cz/documents/katalog-L410-NG_nahled.pdf"
   ],
   "specifications": {
     "機組員與載客": [
@@ -22,7 +23,15 @@
     "尺寸": [
       [
         "翼展",
-        "20.0 m"
+        "19.48 m"
+      ],
+      [
+        "全長",
+        "15.1 m"
+      ],
+      [
+        "機高",
+        "5.97 m"
       ]
     ],
     "性能": [
@@ -179,9 +188,9 @@
       },
       "en": "LANDING GEAR",
       "summary": {
-        "zh": "可收放前三點式起落架適合未鋪裝跑道，主輪向發動機短艙／翼根區收納。相較固定腳 Twin Otter 與 SkyCourier，這是重要辨識差異。",
-        "en": "Retractable tricycle gear is designed for unpaved strips, with the main wheels stowing around the nacelle/wing-root area. Retraction distinguishes it from fixed-gear Twin Otter and SkyCourier aircraft.",
-        "ja": "格納式前輪脚は未舗装滑走路向けで、主輪をナセル・翼根付近へ収めます。固定脚のTwin OtterやSkyCourierとの重要な違いです。"
+        "zh": "可收放的前三點式起落架適合未鋪裝跑道。由正面看，兩個主輪各向內折進機身下方兩側的整流罩。主輪輪距為 3.65 公尺，前後輪距為 3.67 公尺。",
+        "en": "The retractable tricycle gear is designed for unpaved strips. Seen from the front, the main wheels fold inward into fairings on either side of the lower fuselage. The track is 3.65 m and the wheelbase is 3.67 m.",
+        "ja": "未舗装滑走路にも対応する格納式の前輪式降着装置です。正面から見ると、左右の主輪は内側に折り畳まれ、胴体下部両側のフェアリングに収まります。主輪間隔は3.65 m、前後輪間隔は3.67 mです。"
       },
       "specs": [
         [

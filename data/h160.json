@@ -7,7 +7,12 @@
   },
   "sources": [
     "https://www.airbus.com/en/products-services/helicopters/civil-helicopters/h160",
-    "https://www.airbus.com/sites/default/files/2025-01/h160_ground_rescue_booklet_original-issue-february-2021.pdf#page=3"
+    "https://www.airbus.com/sites/default/files/2025-01/h160_ground_rescue_booklet_original-issue-february-2021.pdf#page=3",
+    "https://www.gov.br/anac/pt-br/assuntos/regulados/aeronaves/avaliacao-operacional/RelAvOp_H160_B.pdf",
+    "https://www.easa.europa.eu/sites/default/files/dfu/TCDS_EASA_R516_AH_H160_Issue_05.pdf",
+    "https://mediaassets.airbus.com/pm_38_379_379531-jleg6b4eug.pdf?fileName=brochure-h160.pdf",
+    "https://www.airbus.com/en/newsroom/stories/2022-07-safety-innovation-2-the-fenestron",
+    "https://aviationweek.com/business-aviation/aircraft-overview/aircraft-overview-airbus-helicopters-h160-0"
   ],
   "specifications": {
     "機組員與載客": [
@@ -78,9 +83,9 @@
       },
       "en": "Fuselage",
       "summary": {
-        "zh": "Airbus H160 以尾樑銜接客艙與尾槳。從側面可觀察艙門和尾樑根部的高度差。",
-        "en": "The tail boom of the Airbus H160 connects the cabin to the tail rotor. Compare its height with the door sill.",
-        "ja": "Airbus H160 のテールブームは客室とテールローターを結びます。乗降口との高さの差に注目してください。"
+        "zh": "離岸載客配置採三排四座，第一排朝後。乘客從兩側滑門進出，後方行李艙另有左右外開門。",
+        "en": "The offshore cabin seats twelve in three rows of four, the front row facing aft. Sliding passenger doors and separate side baggage hatches serve different compartments.",
+        "ja": "洋上輸送仕様では各列4席の3列配置で、最前列は後ろ向きです。左右の乗降用スライドドアの後方には独立した荷物室の扉があります。"
       },
       "specs": [],
       "fact": {},
@@ -185,9 +190,9 @@
       },
       "en": "Main rotor",
       "summary": {
-        "zh": "5 片主旋翼槳葉，直徑 13.4 m。調整總距時，各槳葉繞自身長軸同步變距。",
-        "en": "The 5-blade rotor spans 13.4 m. Changing collective rotates all blades about their spanwise axes together.",
-        "ja": "直径 13.4 m、5 枚ブレード。コレクティブを動かすと全ブレードの取付角が同時に変わります。"
+        "zh": "直徑 13.40 m 的五葉主旋翼採 Blue Edge 槳葉。從上方看，槳葉外段先向前彎，再向後掠。總距控制會一起改變五片槳葉的安裝角。",
+        "en": "The 13.40 m rotor has five Blue Edge blades. From above, look for the forward and then aft sweep of the outer blade. Collective changes the pitch of all five together.",
+        "ja": "直径13.40 mの主回転翼には5枚のBlue Edgeブレードを採用。上から見ると外側がいったん前進してから後退し、コレクティブ操作で5枚が同時に変角します。"
       },
       "specs": [],
       "fact": {},
@@ -215,9 +220,9 @@
       },
       "en": "Tail rotor and fin",
       "summary": {
-        "zh": "涵道包圍尾槳，開口內可看見旋轉的槳葉和固定的支撐結構。",
-        "en": "The shroud surrounds the tail rotor. Look through the duct for the rotating blades and fixed supports.",
-        "ja": "ダクトの中に回転するブレードと固定された支柱が見えます。"
+        "zh": "涵道尾槳直徑 1.20 m，十片槳葉，軸線傾斜 12°，尾槳推力也有向上的分量。從兩面對照，能分辨轉動的槳葉和固定導流葉片。",
+        "en": "The ten-blade 1.20 m Fenestron is canted 12°, giving the tail thrust an upward component. Compare its two faces to distinguish the moving blades from the stator.",
+        "ja": "直径1.20 mの10枚羽根のフェネストロンは12°傾き、推力の一部が上向きに働きます。両側から見ると回転翼と固定案内翼を見分けられます。"
       },
       "specs": [],
       "fact": {},
@@ -245,9 +250,9 @@
       },
       "en": "Horizontal tail",
       "summary": {
-        "zh": "尾樑上的水平安定面可在前飛時提供俯仰穩定性。",
-        "en": "The horizontal stabilizer contributes to pitch stability in forward flight.",
-        "ja": "水平安定板は前進飛行中のピッチ安定性に寄与します。"
+        "zh": "尾樑兩側各有一上一下兩片水平安定面，翼端以弧形端板連接。從側後方最容易看清這個雙層構造。",
+        "en": "Curved endplates join the upper and lower surfaces of the biplane stabiliser. The aft quarter gives a clear view of the gap between them.",
+        "ja": "水平安定板は上下二段で、先端を曲面の端板でつないでいます。斜め後方から上下の間隔がよく分かります。"
       },
       "specs": [],
       "fact": {},
@@ -262,9 +267,9 @@
       },
       "en": "Landing gear",
       "summary": {
-        "zh": "飛行時將機輪收進輪艙，減少外露部件造成的阻力。可用滑桿檢視收放順序。",
-        "en": "The wheels retract to reduce drag. Use the slider to inspect the extension sequence.",
-        "ja": "飛行中は車輪を収納して抵抗を減らします。スライダーで展開順序を確認できます。"
+        "zh": "可收式前三點起落架包含雙輪鼻架與兩支單輪主架。從機腹觀察輪軸、支柱和輪艙。模型的支點、收放角度與時間為示意。",
+        "en": "The retractable tricycle arrangement uses twin nose wheels and one wheel on each main leg. Inspect the axles and bays from below. Pivot positions, angles and timing are illustrative.",
+        "ja": "引込式の前輪式降着装置で、前脚は複輪、左右の主脚は単輪です。下面から車軸と脚室を確認できます。支点や格納角、動作時間は展示用の近似です。"
       },
       "specs": [],
       "fact": {},

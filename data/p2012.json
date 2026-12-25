@@ -1,18 +1,24 @@
 {
   "title": "Tecnam P2012 Traveller",
   "sub": {
-    "zh": "供支線、包機與貨運任務使用的十一座高翼雙發機。",
-    "en": "An eleven-seat high-wing twin for commuter, charter, and cargo missions.",
-    "ja": "コミューター、チャーター、貨物任務向けの11座高翼双発機です。"
+    "zh": "這架 P2012 Traveller 依 I-PDVD 的藍白塗裝還原。高翼沒有外撐桿，兩具 Lycoming 各帶一副四葉槳。最多 9 位乘客，另有兩個駕駛席。",
+    "en": "This P2012 Traveller wears the blue and white scheme of I-PDVD. Its cantilever high wing carries two Lycoming engines with four-blade propellers. The cabin seats nine passengers in addition to the two flight deck seats.",
+    "ja": "I-PDVD の青と白の塗装を再現した P2012 Traveller。支柱のない高翼にライカミング製エンジンと4枚羽根のプロペラを装備し、客席は最大9席、操縦席は2席。"
   },
   "sources": [
-    "https://tecnam.com/aircraft/p2012-traveller/"
+    "https://tecnam.com/aircraft/p2012-traveller/",
+    "https://www.easa.europa.eu/en/downloads/69841/en",
+    "https://www.capeair.com/flying_with_us/p2012config.pdf",
+    "https://tecnam.com/wp-content/uploads/2020/11/Brochure-P2012-series-250327-w.pdf",
+    "https://tecnam.com/wp-content/uploads/2020/11/P2012-exterior-1.png",
+    "https://tecnam.com/wp-content/uploads/2020/11/2012-exterior-4.jpg",
+    "https://tecnam.com/wp-content/uploads/2020/11/2012-exterior-9.jpg"
   ],
   "specifications": {
     "機組員與載客": [
       [
-        "典型載客量",
-        "最多 11"
+        "最大載客量",
+        "9"
       ],
       [
         "首飛年份",
@@ -22,20 +28,244 @@
     "尺寸": [
       [
         "翼展",
-        "14.0 m"
+        "14 m"
+      ],
+      [
+        "全長",
+        "11.8 m"
+      ],
+      [
+        "機高",
+        "4.4 m"
+      ],
+      [
+        "翼面積",
+        "25.4 m²"
       ]
     ],
     "性能": [
       [
-        "飛行距離（滿載）",
-        "1,760 km (950 nmi)"
+        "最大航程（客機）",
+        "1,852 km (1,000 nmi)"
+      ],
+      [
+        "油箱容量",
+        "750 L"
       ]
     ],
     "發動機": [
       [
         "型號",
         "2 × Lycoming TEO-540-C1A"
+      ],
+      [
+        "單具功率",
+        "280 kW (375 hp)"
+      ],
+      [
+        "螺旋槳",
+        "MTV-14-B-C-F/CF195-30"
+      ],
+      [
+        "螺旋槳直徑",
+        "1.95 m"
       ]
     ]
-  }
+  },
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "外觀",
+        "en": "Exterior",
+        "ja": "外観"
+      },
+      "en": "Exterior",
+      "summary": {
+        "zh": "這架 P2012 Traveller 依 I-PDVD 的藍白塗裝還原。高翼沒有外撐桿，兩具 Lycoming 各帶一副四葉槳。最多 9 位乘客，另有兩個駕駛席。",
+        "en": "This P2012 Traveller wears the blue and white scheme of I-PDVD. Its cantilever high wing carries two Lycoming engines with four-blade propellers. The cabin seats nine passengers in addition to the two flight deck seats.",
+        "ja": "I-PDVD の青と白の塗装を再現した P2012 Traveller。支柱のない高翼にライカミング製エンジンと4枚羽根のプロペラを装備し、客席は最大9席、操縦席は2席。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "同款也能選裝 Continental 三葉槳動力組。要分辨短場型，還要對照翼展和襟翼。機長依型別證書與飛行手冊採 11.8 m。",
+        "en": "The standard wing is also available with a three-blade Continental installation. Check span and flaps to identify a STOL. The 11.8 m length follows the type certificate and flight manual.",
+        "ja": "標準翼でも Continental エンジンと3枚羽根を選べる。STOL 型の識別には翼幅とフラップも見比べたい。全長は型式証明と飛行規程に合わせ11.8 m とした。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "機鼻左側有前行李艙。左後登機口分成上掀窗門和下翻梯，旁邊另有一扇向後開的行李艙門。兩者都打開時，門口中間沒有固定立柱。",
+        "en": "The nose locker opens on the left. Behind the wing, the upper window swings up and the lower door folds into steps. Open the adjacent baggage door for a wider clear opening.",
+        "ja": "機首左側に前方荷物室がある。左後方の乗降口は窓付きの上扉と階段になる下扉に分かれ、隣の荷物扉も開くと柱のない広い開口部になる。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Flight deck",
+        "ja": "操縦室"
+      },
+      "en": "Flight deck",
+      "summary": {
+        "zh": "兩位駕駛員各有側門。機上採用 Garmin G1000 NXi。往後看，客艙兩側各排一個座位，左後方留給登機口，右後方還有一席和緊急出口。",
+        "en": "Both flight deck seats have their own doors. The cockpit uses Garmin G1000 NXi avionics. Behind it, four pairs of single seats and a rear seat on the right leave room for boarding on the left.",
+        "ja": "左右の操縦席に専用扉があり、Garmin G1000 NXi を装備。客席は左右各1席を4列配置し、最後の1席は右側の非常口の横に置いて左の乗降口を空けている。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windscreen",
+        "ja": "風防"
+      },
+      "en": "Windscreen",
+      "summary": {
+        "zh": "從正前方看，風擋中央有一道窄窗柱。兩側下緣沿機鼻向後延伸，連到各自的斜邊側窗。開啟駕駛門，側窗會跟著門扇移動。",
+        "en": "A narrow central post divides the windscreen. Follow its curved lower corners to the sloping side windows, which move with the crew doors.",
+        "ja": "正面の風防を細い中央支柱が分ける。下縁のカーブを後ろへたどると、操縦席の扉と一緒に開く側窓の斜辺に続く。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "從短艙向外看，外翼逐漸收窄，翼尖圓滑上翹。副翼上偏 20°、下偏 15°，左副翼內端另有配平片。",
+        "en": "Outboard of the nacelles the wing tapers to rounded, upturned tips. Ailerons travel 20° up and 15° down. The inboard end of the left aileron carries a trim tab.",
+        "ja": "ナセルの外側から翼弦が短くなり、丸みのある翼端で上に反る。補助翼は上20°、下15°で、左補助翼の内端にトリムタブがある。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "前三點固定式起落架，主輪距 2.50 m、軸距 4.80 m。主輪支座藏在短整流罩內，前輪可轉向。起飛後三輪依然外露。",
+        "en": "The fixed tricycle gear has a 2.50 m track and 4.80 m wheelbase. A short fairing blends each main leg into the fuselage. The nosewheel steers and all three wheels stay in view after takeoff.",
+        "ja": "固定式の前輪式降着装置で、主輪間隔は2.50 m、前後輪間隔は4.80 m。左右の主脚付け根は短いフェアリングに収まり、前輪は操向できる。離陸後も3輪が見える。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "前輪胎規格為 6.00-6，左右主輪胎為 6.50-10。",
+        "en": "Tyre sizes are 6.00-6 on the nose and 6.50-10 on both mains.",
+        "ja": "タイヤの呼びは前輪が6.00-6、左右主輪が6.50-10。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "翼展 14 m、翼面積 25.4 m²。從翼後看，短艙內外都有開縫襟翼。標準型起飛位置 15°，著陸位置 30°。",
+        "en": "Span is 14 m and area is 25.4 m². The slotted flaps extend on both sides of the nacelle. The standard wing uses 15° for takeoff and 30° for landing.",
+        "ja": "翼幅14 m、翼面積25.4 m²。ナセルの内外に隙間フラップがあり、標準翼では離陸位置が15°、着陸位置が30°。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "engine": {
+      "name": {
+        "zh": "動力系統",
+        "en": "Powerplant",
+        "ja": "動力装置"
+      },
+      "en": "Powerplant",
+      "summary": {
+        "zh": "TEO-540-C1A 為水平對臥六缸活塞引擎，單具 375 hp。藍色槳轂兩側各有冷卻開口，正下方另有矩形進氣口。四葉 MT 螺旋槳直徑 1.95 m。",
+        "en": "Each 375 hp TEO-540-C1A is a horizontally opposed six-cylinder piston engine. Two cooling openings flank the blue spinner, with a rectangular inlet below. The four-blade MT propeller measures 1.95 m across.",
+        "ja": "TEO-540-C1A は水平対向6気筒で1基375 hp。青いスピナーの両側に冷却口があり、その下に長方形の吸気口がある。MT 製の4枚羽根は直径1.95 m。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "從駕駛席往前看，兩槳都順時針轉動。展示轉速已放慢，槳距可以調至順槳。",
+        "en": "Both propellers turn clockwise as seen from the cockpit. Their rotation is slowed in the viewer. Try adjusting blade pitch towards feather.",
+        "ja": "操縦席から見て左右とも時計回り。回転は見やすく減速してあり、フェザー方向へピッチを調整できる。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Fin",
+        "ja": "垂直尾翼"
+      },
+      "en": "Fin",
+      "summary": {
+        "zh": "垂尾前緣後掠。試著轉動後緣的方向舵，再單獨操作小型配平片。方向舵左右各 22°，配平片各 6°。",
+        "en": "The fin has a swept leading edge. Try moving the rudder and then the separate tab. The rudder has 22° of travel either way and the tab has 6°.",
+        "ja": "後退した垂直尾翼の後縁に方向舵と小さなトリムタブがある。方向舵は左右各22°、タブは各6°動く。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Tailplane",
+        "ja": "水平尾翼"
+      },
+      "en": "Tailplane",
+      "summary": {
+        "zh": "低置平尾翼展 5.65 m，外側前緣後掠，升降舵的外端有前伸的平衡角。基本型升降舵上偏 23°、下偏 13°。",
+        "en": "The 5.65 m low tailplane has a swept leading edge and elevator balance horns at its tips. Basic elevator travel is 23° up and 13° down.",
+        "ja": "低い位置にある水平尾翼は幅5.65 m。前縁には後退角があり、昇降舵の外端はヒンジより前に張り出す。基本型で上23°、下13°動く。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    }
+  },
+  "partOrder": [
+    "overview",
+    "fuselage",
+    "cockpit",
+    "windshield",
+    "wing",
+    "wingtip",
+    "engine",
+    "vstab",
+    "hstab",
+    "gear"
+  ]
 }

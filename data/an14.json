@@ -6,7 +6,15 @@
     "ja": "軽量双発STOL機「小さな蜂」。An-28、An-38につながる設計の出発点。"
   },
   "sources": [
-    "https://www.antonov.com/en/history/an-14"
+    "https://www.antonov.com/en/history/an-14",
+    "https://www.antonov.com/media/airplanes/airplane-schema-9-406.jpg",
+    "https://www.antonov.com/media/airplanes/airplane-image-9-1100.jpg",
+    "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559657549223.jpg",
+    "https://collectionerus.ru/media/items-large/h/hb/hb7vksg0a0vfrfnl.jpg",
+    "https://kpopov.ru/military/ulk_avia_museum_13/dsc_3102.jpg",
+    "https://aviadejavu.ru/Site/Arts/Art8916.htm",
+    "https://itexts.net/avtor-aleksandr-artemev/56820-krylya-sverhderzhavy-aleksandr-artemev/read/page-11.html",
+    "https://djvu.online/file/yvUeZsapZ5TPw"
   ],
   "specifications": {
     "機組員與載客": [
@@ -21,6 +29,18 @@
           "en": "Utility transport",
           "ja": "汎用輸送機"
         }
+      ],
+      [
+        "典型載客量",
+        {
+          "zh": "7 人（含前排右座）",
+          "en": "7 including the right front seat",
+          "ja": "7人（右前席を含む）"
+        }
+      ],
+      [
+        "最大酬載",
+        "760 kg"
       ]
     ],
     "尺寸": [
@@ -59,6 +79,14 @@
       [
         "型號",
         "2 × Ivchenko AI-14RF"
+      ],
+      [
+        "螺旋槳",
+        {
+          "zh": "AV-14 三葉變距，直徑 2.9 m",
+          "en": "AV-14, three blades, variable pitch, 2.9 m diameter",
+          "ja": "AV-14 可変ピッチ3枚、直径 2.9 m"
+        }
       ]
     ]
   },
@@ -66,7 +94,13 @@
     "overview",
     "engine",
     "wing",
-    "vstab"
+    "vstab",
+    "fuselage",
+    "cockpit",
+    "windshield",
+    "wingtip",
+    "hstab",
+    "gear"
   ],
   "parts": {
     "overview": {
@@ -77,9 +111,9 @@
       },
       "en": "OVERALL AIRFRAME",
       "summary": {
-        "zh": "「小蜜蜂」輕型雙發短場運輸機，開啟 An-28 與 An-38 這條設計支系。",
-        "en": "The Little Bee was a light twin-engine STOL transport and the starting point of the An-28 and An-38 lineage.",
-        "ja": "軽量双発STOL機「小さな蜂」。An-28、An-38につながる設計の出発点。"
+        "zh": "「小蜜蜂」是為短小、未鋪面的起降場設計的雙發運輸機。原型機於 1958 年首飛。此處展示 1965 年開始量產的 An-14A，可從加長的機鼻、三葉槳與上反平尾辨認。",
+        "en": "The Little Bee was designed for short, unpaved strips. The prototype flew in 1958. This model depicts the An-14A produced from 1965, with a lengthened nose, three-blade propellers and a tailplane with dihedral.",
+        "ja": "短い未舗装滑走路を想定した双発輸送機「小さな蜂」。原型機は1958年に初飛行した。ここでは1965年から量産されたAn-14Aを再現し、延長された機首、3枚羽根のプロペラ、上反角のある水平尾翼を確認できる。"
       },
       "specs": [
         [
@@ -99,7 +133,11 @@
           "22.06 m"
         ]
       ],
-      "fact": {},
+      "fact": {
+        "zh": "安托諾夫歷史頁列翼展 22.06 m。本模型依 Aviaexport 三視圖採 21.99 m。紅白配色參考 СССР-81550 的原廠照片。內部與各機構為展示近似。",
+        "en": "Antonov gives a 22.06 m span. The model uses 21.99 m from the Aviaexport drawing and a colour scheme inspired by factory photos of СССР-81550. Interior and mechanisms are illustrative.",
+        "ja": "アントノフの資料では翼幅22.06 m。本モデルはAviaexportの三面図にある21.99 mを採用し、СССР-81550の公式写真を配色の参考にした。内装と機構は展示用の近似。"
+      },
       "bullets": [],
       "images": []
     },
@@ -111,9 +149,9 @@
       },
       "en": "ENGINE",
       "summary": {
-        "zh": "高翼配外部支柱，寬翼與增升裝置適應短場低速飛行。",
-        "en": "The strut-braced high wing and high-lift devices support low-speed short-field work.",
-        "ja": "支柱付き高翼と高揚力装置で、短い飛行場での低速飛行に対応する。"
+        "zh": "左右短艙各裝一具 AI-14RF 氣冷九缸星形引擎，帶動直徑約 2.9 m 的 AV-14 三葉變距螺旋槳。停槳並移開整流罩，能看到環繞曲軸的汽缸、散熱片和推桿。",
+        "en": "Each nacelle houses an AI-14RF nine-cylinder air-cooled radial driving a three-blade AV-14 propeller about 2.9 m in diameter. Stop the propellers and move the cowls aside to see the cylinders, cooling fins and pushrods.",
+        "ja": "左右のナセルには空冷星型9気筒のAI-14RFを搭載。直径約2.9 mのAV-14可変ピッチ3枚プロペラを駆動する。回転を止めてカウルを外すと、シリンダー、冷却フィン、プッシュロッドが見える。"
       },
       "specs": [
         [
@@ -121,7 +159,11 @@
           "2 × Ivchenko AI-14RF"
         ]
       ],
-      "fact": {},
+      "fact": {
+        "zh": "本模型以向外移開側板的方式展示內部，實機的固定件與維修拆裝步驟未完整重建。",
+        "en": "The model slides panels outward to reveal the engine. Fasteners and removal steps are simplified.",
+        "ja": "内部を見るため側板を外側に移動させる。実機の留め具や整備手順は簡略化している。"
+      },
       "bullets": [],
       "images": []
     },
@@ -133,9 +175,9 @@
       },
       "en": "WING",
       "summary": {
-        "zh": "兩具活塞引擎裝在翼上，可用較短的引擎短艙與後來的渦槳衍生型區分。",
-        "en": "Twin piston engines sit on the wing; their short nacelles help distinguish it from later turboprop developments.",
-        "ja": "翼上にピストンエンジン2基を装備し、短いナセルが後のターボプロップ派生型との識別点。"
+        "zh": "主翼由斜撐桿支撐。放下襟翼時，觀察後緣較小的前片與主襟翼如何分開，形成兩道供氣流通過的縫隙。外側副翼也一起下垂，仍能左右差動。",
+        "en": "A diagonal strut braces each high wing. As the flaps extend, watch the small vane separate from the main flap to form two airflow slots. The outboard ailerons droop together and retain differential roll control.",
+        "ja": "高翼を左右の斜め支柱が支える。フラップを下げると小さな前部翼と主フラップが離れ、気流が通る二つの隙間が生まれる。外側の補助翼も下がり、左右の差動によるロール操作ができる。"
       },
       "specs": [
         [
@@ -155,9 +197,115 @@
       },
       "en": "VERTICAL STABILIZER",
       "summary": {
-        "zh": "雙垂尾分列於水平尾翼兩側，是小機身之外最醒目的輪廓。",
-        "en": "Twin fins at either end of the horizontal tail are the clearest silhouette feature.",
-        "ja": "水平尾翼の両端に並ぶ双垂直尾翼が、最も目立つ輪郭上の特徴。"
+        "zh": "兩片垂尾固定在平尾外端，延伸到平尾上下。從正後方觀察偏航操作，左右方向舵的後緣會一起偏向同一側。",
+        "en": "The endplate fins extend above and below the tailplane. From behind, watch both rudder trailing edges deflect to the same side when yaw is commanded.",
+        "ja": "水平尾翼の両端にある垂直尾翼は上下に張り出す。後方から見ると、ヨー操作で左右の方向舵後縁が同じ側に動く。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "機腹在主輪後向上收窄，客艙後方的雙扇門沿斜邊向外開。從尾樑下方往前看，兩列各三張座椅，中間留有通道。貨運時可從同一入口裝卸。",
+        "en": "The belly rises behind the main wheels. Two doors swing out on inclined hinges under the tail boom. Looking forward through the opening, an aisle separates two columns of three seats. Freight uses the same opening.",
+        "ja": "主輪の後ろから胴体下面がせり上がり、尾部の下で左右の扉が斜めの軸を中心に外へ開く。機尾から前を見ると通路の両側に3席ずつ並ぶ。貨物も同じ開口部から積み込む。"
+      },
+      "specs": [],
+      "fact": {
+        "zh": "門洞寬 0.85 m，沿傾斜的機腹長 1.90 m。把後艙門打開，轉到機尾稍低的位置便能看見通道。",
+        "en": "The door opening measures 0.85 m across and 1.90 m along the sloping underside. Open both doors and look in from slightly below the tail.",
+        "ja": "開口部は幅0.85 m、傾斜した胴体下面に沿って長さ1.90 m。後部扉を開き、機尾の少し下から通路をのぞいてみよう。"
+      },
+      "bullets": [],
+      "images": []
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Flight deck",
+        "ja": "操縦室"
+      },
+      "en": "Flight deck",
+      "summary": {
+        "zh": "前排左座供飛行員使用。單人駕駛的七客座配置把第七位乘客安排在前排右座。從後門沿走道看進去，可見隔板開口、儀表板與中央的雙發油門。",
+        "en": "The pilot sits on the left. In the seven-passenger layout a passenger takes the right front seat. Look through the partition from the rear to see the panel and the two central engine levers.",
+        "ja": "操縦士は前列左席に座る。乗客7人の配置では右前席も客席となる。機尾から通路をのぞくと、仕切りの奥に計器盤と左右エンジン用のレバーが見える。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windscreen",
+        "ja": "風防"
+      },
+      "en": "Windscreen",
+      "summary": {
+        "zh": "正面可見中央窗柱分隔的兩片斜風擋。移到斜前方，注意側窗向後收圓，前窗上方還有一對與機頂曲面相接的小窗。",
+        "en": "A centre post divides the sloping windscreen. From a front quarter view, follow the rounded rear edge of the side window and the two smaller panes above the windscreen.",
+        "ja": "中央の柱が傾斜した前面窓を左右に分ける。斜め前からは、後ろが丸い側面窓と前面窓の上で屋根に沿う左右の小窓が見える。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "從上方看，外翼逐漸變窄，翼尖呈短圓弧。前緣縫翼伸出時會在前方打開縫隙，幫助大迎角時的氣流貼附在翼面上，讓副翼附近維持控制效果。",
+        "en": "The outer panels narrow toward rounded tips. Extending the leading-edge slats opens a slot that helps the flow stay attached at high angles of attack, preserving control near the ailerons.",
+        "ja": "上から見ると外翼は丸みのある翼端へ向かって細くなる。前縁スラットが開くと隙間ができ、大迎角でも上面の流れが剥がれにくくなり、補助翼の効きが保たれる。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "三個同尺寸單輪構成固定前三點式起落架。兩個主輪分置在機身下方短翼的外端，前輪可以轉向。起飛後三輪仍留在機外。",
+        "en": "All three wheels are the same size. The main wheels sit at the ends of short stubs below the cabin. The nosewheel steers on the ground. This fixed tricycle gear remains exposed after liftoff.",
+        "ja": "同じ大きさの単輪3個を使う固定式前輪式降着装置。左右の主輪は胴体下部から張り出した短翼の先に付き、前輪は地上で操向できる。離陸しても3輪とも露出したまま。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Tailplane",
+        "ja": "水平尾翼"
+      },
+      "en": "Tailplane",
+      "summary": {
+        "zh": "從機尾看，平尾由中央向兩端上揚。左右升降舵各繞傾斜的鉸鏈轉動，升降舵後緣的小配平片可以另外調整。",
+        "en": "Seen from the rear, the horizontal tail rises toward both tips. Each elevator turns about its own inclined hinge line. The small trim tabs can be adjusted separately from the elevators.",
+        "ja": "後方から見ると水平尾翼は中央から両端へ向かって持ち上がっている。昇降舵は左右それぞれ傾いた軸のまわりに動き、後縁の小さなトリムタブは昇降舵と別に操作できる。"
       },
       "specs": [],
       "fact": {},

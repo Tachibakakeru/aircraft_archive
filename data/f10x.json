@@ -1,13 +1,18 @@
 {
   "title": "Dassault Falcon 10X",
   "sub": {
-    "zh": "已完成實體出廠展示、採超寬客艙與複合材料機翼的次世代 Falcon。",
-    "en": "A rolled-out next-generation Falcon with an exceptionally wide cabin and composite wing.",
-    "ja": "実機ロールアウト済みで、超広幅客室と複合材主翼を備える次世代Falconです。"
+    "zh": "2026 年首飛的超長程雙發 Falcon，採複合材料主翼與 T 形尾翼。",
+    "en": "An ultra-long-range Falcon twin with a composite wing and a T-tail, first flown in 2026.",
+    "ja": "2026年に初飛行した超長距離双発機。複合材主翼とT字尾翼を備えます。"
   },
   "sources": [
     "https://www.dassaultfalcon.com/aircraft/falcon-10x/",
-    "https://www.dassault-aviation.com/wp-content/blogs.dir/1/files/2026/06/Falcon-10X-backgrounder-information-19-June-26.pdf#page=8"
+    "https://www.dassault-aviation.com/wp-content/blogs.dir/1/files/2026/06/Falcon-10X-backgrounder-information-19-June-26.pdf#page=8",
+    "https://www.dassaultfalcon.com/news/falcon-10x-2/",
+    "https://www.dassaultfalcon.com/news/dassaults-falcon-10x-makes-maiden-flight/",
+    "https://www.rolls-royce.com/products-and-services/civil-aerospace/business-aviation/pearl-10x.aspx",
+    "https://www.liebherr.com/en-gb/aerospace-and-transportation-systems/markets/engines-and-nacelles/case-studies/pearl%C2%AE10x-engine-7172839",
+    "https://static.wixstatic.com/media/b7a7e5_5b05ff37c4eb42c1a99902e268c956cb~mv2.jpg/v1/fill/w_764%2Ch_430%2Cal_c%2Cq_80%2Cenc_avif%2Cquality_auto/b7a7e5_5b05ff37c4eb42c1a99902e268c956cb~mv2.jpg"
   ],
   "specifications": {
     "機組員與載客": [
@@ -17,7 +22,7 @@
       ],
       [
         "首飛年份",
-        "—"
+        "2026"
       ]
     ],
     "尺寸": [
@@ -36,7 +41,7 @@
     ],
     "性能": [
       [
-        "飛行距離（滿載）",
+        "條件航程",
         "13,890 km (7,500 nmi)"
       ]
     ],
@@ -56,9 +61,9 @@
       },
       "en": "Exterior",
       "summary": {
-        "zh": "已完成實體出廠展示、採超寬客艙與複合材料機翼的次世代 Falcon。",
-        "en": "A rolled-out next-generation Falcon with an exceptionally wide cabin and composite wing.",
-        "ja": "実機ロールアウト済みで、超広幅客室と複合材主翼を備える次世代Falconです。"
+        "zh": "2026 年 6 月 19 日首飛。10X 採後置雙發和高置 T 形尾翼，圖中以 F-WINS 試飛時的底漆外觀呈現。7,500 海里為原廠在 0.85 馬赫、八名乘客、四名機組員與 NBAA IFR 備用油條件下的數據。",
+        "en": "The 10X first flew on 19 June 2026. The model shows the F-WINS prototype in primer, with twin aft engines and a T-tail. The quoted 7,500 nm assumes Mach 0.85, eight passengers, four crew and NBAA IFR reserves.",
+        "ja": "2026年6月19日に初飛行。後部双発とT字尾翼を備え、モデルでは試験機 F-WINS の下塗りを再現しています。公称航続距離7,500海里はマッハ0.85、乗客8人、乗員4人、NBAA IFR 予備燃料を含む条件です。"
       },
       "specs": [],
       "fact": {},
@@ -73,9 +78,9 @@
       },
       "en": "Fuselage",
       "summary": {
-        "zh": "Dassault Falcon 10X 機長 33.4 m。沿窗列往後看，可以找到客艙段轉入尾錐的位置。",
-        "en": "The Dassault Falcon 10X measures 33.4 m. Follow the windows aft to see where the cabin tapers into the tail cone.",
-        "ja": "Dassault Falcon 10X の全長は 33.4 m。窓の列から後方に向かうと、尾部にかけて胴体が細くなる様子が分かります。"
+        "zh": "從側面看，機身上下分別是綠色與淺褐色底漆。大型舷窗沿機身排列，前方有折放式登機梯。原型機機鼻的臨時試飛探桿未計入機長，也未裝在本模型上。",
+        "en": "Look for the green and tan primer, large cabin windows and integral front steps. The removable nose boom used in testing is omitted to show the published airframe length.",
+        "ja": "緑と薄茶の下塗り、大きな客室窓、前方の一体式タラップが特徴です。公称全長に合わせ、試験用の機首ブームは省略しました。"
       },
       "specs": [],
       "fact": {},
@@ -90,9 +95,9 @@
       },
       "en": "Cockpit",
       "summary": {
-        "zh": "機鼻上方的駕駛艙提供前方與側方視野，從機外可辨認風擋和兩側窗柱的位置。",
-        "en": "The flight deck sits above the nose. Look for the front glazing and the posts separating the side windows.",
-        "ja": "機首の上に操縦席があり、外から前面ガラスと側窓の間の柱が確認できます。"
+        "zh": "10X 的雙發動機以單一智慧推力桿控制。從前窗看進去，可看到駕駛席間的一支推力桿與兩側的側桿。",
+        "en": "A single smart throttle controls both engines. Look between the pilots for the single lever and outboard for the two sidesticks.",
+        "ja": "両エンジンを1本のスマートスロットルで操作します。中央のレバーと両席外側のサイドスティックを見比べてください。"
       },
       "specs": [],
       "fact": {},
@@ -107,9 +112,9 @@
       },
       "en": "Windshield",
       "summary": {
-        "zh": "比較前風擋下緣與機鼻的接合線，以及左右外側窗框轉折，可辨認不同機型的機頭輪廓。",
-        "en": "Compare the lower edge of the windscreen and the angles of the outer posts to distinguish nose shapes.",
-        "ja": "風防下端と機首のつながり、外側の窓枠の角度が機種を見分ける手掛かりです。"
+        "zh": "前風擋由中央向左右展開，兩側玻璃順著機身向後收窄。從斜前方可觀察窗框上方至機背的曲面過渡。",
+        "en": "The front panes spread out from the centre post and the side panes narrow aft. The three-quarter view shows the curved transition above the windows.",
+        "ja": "前面の風防は中央から左右に広がり、側面は後方へ細くなります。斜め前方から上枠と胴体上面をつなぐ曲面が見えます。"
       },
       "specs": [],
       "fact": {},
@@ -124,9 +129,9 @@
       },
       "en": "Powerplant",
       "summary": {
-        "zh": "2 × Rolls-Royce Pearl 10X · 發動機裝在後機身兩側，可打開外側風扇整流罩。",
-        "en": "2 × Rolls-Royce Pearl 10X · The engines mount on the aft fuselage. The outer fan cowls open for access.",
-        "ja": "2 × Rolls-Royce Pearl 10X · 後部胴体の左右に取り付けられ、外側のファンカウルが開きます。"
+        "zh": "兩具 Rolls-Royce Pearl 10X 位於後機身。引擎外側有 F-WINS 標記。模型可開啟維修罩，反推門的細部結構與行程為示意。",
+        "en": "Two Rolls-Royce Pearl 10X engines flank the rear fuselage. Look for F-WINS on the opening cowls. Reverser geometry and travel are illustrative.",
+        "ja": "後部胴体の両側に Rolls-Royce Pearl 10X を搭載。開閉できるカウルに F-WINS の文字があります。逆推力装置の形状と作動量は模式的です。"
       },
       "specs": [],
       "fact": {},
@@ -141,9 +146,9 @@
       },
       "en": "Wing",
       "summary": {
-        "zh": "翼展 33.6 m。內側襟翼放下可增加升力，外側副翼以差動控制滾轉。",
-        "en": "Span 33.6 m. Inboard flaps increase lift and outboard ailerons move differentially to control roll.",
-        "ja": "翼幅 33.6 m。内側フラップで揚力を増し、外側の補助翼でロールを制御します。"
+        "zh": "每側複合材料主翼有四片前緣縫翼、六片擾流板與兩片襟翼。從翼上觀察擾流板升起後的作動筒，從翼下可看見襟翼支架。各舵面角度為展示估值。",
+        "en": "Each composite wing has four slats, six spoilers and two flaps. View the spoiler actuators from above and the flap supports from below. Deflections are illustrative.",
+        "ja": "複合材の主翼は片側にスラット4枚、スポイラー6枚、フラップ2枚を備えます。上面から作動筒、下面からフラップの支持部が見えます。舵角は推定値です。"
       },
       "specs": [],
       "fact": {},
@@ -158,9 +163,9 @@
       },
       "en": "Wingtip",
       "summary": {
-        "zh": "從正面觀察翼端的上反角與末端曲線。翼尖形狀會影響渦流和誘導阻力。",
-        "en": "Look head-on at the dihedral and tip profile. Tip geometry affects vortices and induced drag.",
-        "ja": "正面から上反角と翼端の曲線を比較できます。翼端形状は渦と誘導抵抗に影響します。"
+        "zh": "外翼向後收窄，翼端以連續曲面向上收攏。由上方可比較它與 8X 的後掠輪廓。",
+        "en": "The outer wing tapers aft into an upswept tip. Compare its swept outline with the 8X from above.",
+        "ja": "外翼は後方へ細くなりながら、翼端で上に反り上がります。上から8Xの後退形状と比較できます。"
       },
       "specs": [],
       "fact": {},
@@ -175,9 +180,9 @@
       },
       "en": "Vertical tail",
       "summary": {
-        "zh": "固定的垂直安定面提供方向穩定性，後緣方向舵控制偏航。",
-        "en": "The fin provides directional stability. The hinged rudder controls yaw.",
-        "ja": "垂直安定板で方向安定性を保ち、後縁の方向舵でヨーを制御します。"
+        "zh": "垂直尾翼一路延伸到頂端的平尾安裝座。方向舵在安裝座下方截止，作動時與頂部結構分離。",
+        "en": "The fin carries the tailplane mount at its tip. The rudder ends below the mount so it can swing clear.",
+        "ja": "垂直尾翼の頂部に水平尾翼の取付部があります。方向舵はその下で終わり、頂部とは独立して偏向します。"
       },
       "specs": [],
       "fact": {},
@@ -192,9 +197,9 @@
       },
       "en": "Horizontal tail",
       "summary": {
-        "zh": "水平安定面負責縱向穩定，升降舵變動時可從側面觀察後緣偏角。",
-        "en": "The stabilizer provides pitch stability. Observe elevator deflection from the side.",
-        "ja": "水平安定板は縦の安定を保ちます。側面から昇降舵の動きを確認できます。"
+        "zh": "10X 將平尾移到垂尾頂端。從後方對照 6X、8X 的十字尾，三者安裝高度的差別最清楚。",
+        "en": "The 10X carries its horizontal stabilizer at the very top of the fin. Compare the rear view with the cruciform tails of the 6X and 8X.",
+        "ja": "10X は垂直尾翼の最上部に水平尾翼を配置します。後方から6Xと8Xの十字尾翼と見比べると高さの違いが明瞭です。"
       },
       "specs": [],
       "fact": {},
@@ -209,9 +214,9 @@
       },
       "en": "Landing gear",
       "summary": {
-        "zh": "飛行時將機輪收進輪艙，減少外露部件造成的阻力。可用滑桿檢視收放順序。",
-        "en": "The wheels retract to reduce drag. Use the slider to inspect the extension sequence.",
-        "ja": "飛行中は車輪を収納して抵抗を減らします。スライダーで展開順序を確認できます。"
+        "zh": "主輪向內收入翼根，藍綠色內側輪艙門會在輪組通過後闔上。輪架尺寸、轉軸位置和開關時序依原型機影像估製。",
+        "en": "The main wheels fold inboard and the blue-green inner doors close behind them. Struts, pivots and door timing are estimates based on prototype imagery.",
+        "ja": "主脚は内側へ格納され、その後で青緑色の内側扉が閉じます。脚の寸法、回転軸、開閉順序は試作機の映像に基づく推定です。"
       },
       "specs": [],
       "fact": {},

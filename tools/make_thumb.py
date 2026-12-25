@@ -11,25 +11,58 @@ W, H = 640, 360
 BODY  = (174, 186, 199)   # 機體
 VSTAB = (255, 181, 71)    # 尾翼識別色
 
+def parked_groups(model):
+    """Show gear-down hinges at control zero, including normally open doors."""
+    for part, entries in model['parts'].items():
+        yield part, entries, None
+    transforms = {}
+    for s in model.get('surfaces', []):
+        parent = transforms.get(s.get('parent'))
+        t = next((v for f, v in s.get('motion', ()) if f == 0), 0)
+        matrix = parent
+        if t:
+            x, y, z = s['ax']
+            k = np.array([[0,-z,y],[z,0,-x],[-y,x,0]])
+            a = s['angle'] * t
+            local = np.eye(4)
+            rot = np.eye(3) + np.sin(a)*k + (1-np.cos(a))*(k@k)
+            local[:3,:3] = rot
+            pivot = np.array(s['pv'])
+            local[:3,3] = pivot - rot@pivot + t*np.asarray(s.get('travel', (0,0,0)))
+            matrix = local if parent is None else parent@local
+        if 'id' in s:
+            transforms[s['id']] = matrix
+        yield s.get('part','wing'), s['e'], matrix
+
+
 def main(src, dst, solid=False):
     d = json.load(open(src))
     # 收集全部三角形（附部位標記）
     tris_all = []
-    groups = list(d["parts"].items()) + [(s.get("part", "wing"), s["e"]) for s in d.get("surfaces", [])]
-    for pid, entries in groups:
-        rgb = VSTAB if pid == "vstab" else BODY
+    for pid, entries, matrix in parked_groups(d):
         for e in entries:
+            rgb = VSTAB if pid == "vstab" else BODY
             if "q" in e:   # v2 量化格式
                 q = np.frombuffer(base64.b64decode(e["q"]), np.uint16).reshape(-1,3).astype(np.float32)
                 pos = q * np.array(e["qs"], np.float32) + np.array(e["qo"], np.float32)
             else:          # v1 舊格式
                 pos = np.frombuffer(base64.b64decode(e["p"]), np.float32).reshape(-1,3)
+            if matrix is not None:
+                pos = pos @ matrix[:3,:3].T + matrix[:3,3]
             idx = np.frombuffer(base64.b64decode(e["i"]),
                                 np.uint32 if e["iw"]==4 else np.uint16)
             # Preserve the GA glass and tyre outlines in the two-tone card.
             dark = solid and tuple(round(v,3) for v in e.get('c',[])[:3]) in {
                 (.024,.078,.116), (.025,.115,.178), (.043,.081,.124), (.021,.025,.032),
                 (.012,.018,.024), (.035,.107,.169), (.026,.03,.034), (.011,.018,.026)}
+            if solid:
+                name = e.get("name","").lower()
+                if name.startswith(("cabin light", "aft pane pane", "av blade", "jet pipe")):
+                    dark = True
+                elif name.startswith(("engine nacelle", "access panel", "lower case", "av hub", "pod shield")):
+                    rgb = (135, 154, 174)
+                dark |= ("tyre" in name or "glazing pane" in name or
+                         (pid == "windshield" and "pane" in name))
             tris_all.append((pos[idx.astype(np.int64)].reshape(-1,3,3), (65,86,110) if dark else rgb))
 
     # 依整體包圍盒決定縮放（側視：畫 x-y 平面）

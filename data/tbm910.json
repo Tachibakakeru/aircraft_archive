@@ -7,7 +7,10 @@
   },
   "sources": [
     "https://www.daher.com/en/aircraft-manufacturer-turboprop-business-aircraft/",
-    "https://www.flythetbm.com/pims/pim_910.pdf#page=17"
+    "https://www.flythetbm.com/pims/pim_910.pdf#page=17",
+    "https://www.easa.europa.eu/en/downloads/16508/en#page=18",
+    "https://www.aopa.org/news-and-media/all-news/2017/october/pilot/turbine-panel-power-tbm-910",
+    "https://www.zupimages.net/up/24/12/8ix0.jpeg"
   ],
   "specifications": {
     "機組員與載客": [
@@ -86,9 +89,9 @@
       },
       "en": "Fuselage",
       "summary": {
-        "zh": "Daher TBM 910 機長 10.736 m。沿窗列往後看，可以找到客艙段轉入尾錐的位置。",
-        "en": "The Daher TBM 910 measures 10.736 m. Follow the windows aft to see where the cabin tapers into the tail cone.",
-        "ja": "Daher TBM 910 の全長は 10.736 m。窓の列から後方に向かうと、尾部にかけて胴体が細くなる様子が分かります。"
+        "zh": "長 10.736 m。左後方的大門連窗向上掀，三階登機梯另向下翻。機翼前方還有駕駛艙側門與較小的行李艙門。",
+        "en": "On the 10.736 m fuselage the left rear door lifts with its window. Three steps fold out separately. A pilot door and a smaller baggage hatch sit ahead of the wing.",
+        "ja": "全長10.736 m。左後部の大型扉は窓ごと上がり、三段の階段が別に展開する。主翼の前には操縦席扉と小さな手荷物扉がある。"
       },
       "specs": [],
       "fact": {},
@@ -116,9 +119,9 @@
       },
       "en": "Cockpit",
       "summary": {
-        "zh": "機鼻上方的駕駛艙提供前方與側方視野，從機外可辨認風擋和兩側窗柱的位置。",
-        "en": "The flight deck sits above the nose. Look for the front glazing and the posts separating the side windows.",
-        "ja": "機首の上に操縦席があり、外から前面ガラスと側窓の間の柱が確認できます。"
+        "zh": "TBM 910 採 Garmin G1000 NXi，中央多功能螢幕與兩側主飛行顯示器並列，使用按鍵與旋鈕操作。",
+        "en": "The TBM 910 uses Garmin G1000 NXi. Two primary flight displays flank the central multifunction display, with hard keys and knobs.",
+        "ja": "TBM 910 は Garmin G1000 NXi を搭載。中央の多機能表示器と左右の主飛行表示器をキーとノブで操作する。"
       },
       "specs": [],
       "fact": {},
@@ -133,9 +136,9 @@
       },
       "en": "Windshield",
       "summary": {
-        "zh": "比較前風擋下緣與機鼻的接合線，以及左右外側窗框轉折，可辨認不同機型的機頭輪廓。",
-        "en": "Compare the lower edge of the windscreen and the angles of the outer posts to distinguish nose shapes.",
-        "ja": "風防下端と機首のつながり、外側の窓枠の角度が機種を見分ける手掛かりです。"
+        "zh": "左右兩片前風擋由窄窗柱分隔。打開左側駕駛艙門時，側窗跟著門轉動，前風擋留在機身上。",
+        "en": "A slim centre post divides the two front panes. The left side window swings with the pilot door while the windscreen remains fixed.",
+        "ja": "前面の二枚の風防は細い中央柱で分かれる。左の側窓は操縦席扉とともに開き、前面風防は動かない。"
       },
       "specs": [],
       "fact": {},
@@ -163,9 +166,9 @@
       },
       "en": "Powerplant",
       "summary": {
-        "zh": "1 × Pratt & Whitney Canada PT6A-66D · 機鼻帶動 5 葉螺旋槳。",
-        "en": "1 × Pratt & Whitney Canada PT6A-66D · The nose engine drives a 5-blade propeller.",
-        "ja": "1 × Pratt & Whitney Canada PT6A-66D · 機首で 5 枚羽根のプロペラを駆動します。"
+        "zh": "PT6A-66D 配 Hartzell 五葉 NC8834K 槳葉。距軸心 30 吋處，低槳距 19.5°、順槳 85°、反槳 −9°。",
+        "en": "The PT6A-66D drives five Hartzell NC8834K blades. Pitch at 30 inches is 19.5° at low pitch, 85° in feather and −9° in reverse.",
+        "ja": "PT6A-66D と Hartzell NC8834K の五枚翼。半径30インチで低ピッチ19.5°、フェザー85°、リバース−9°。"
       },
       "specs": [],
       "fact": {},
@@ -193,9 +196,9 @@
       },
       "en": "Wing",
       "summary": {
-        "zh": "翼展 12.833 m。內側襟翼放下可增加升力，外側副翼以差動控制滾轉。",
-        "en": "Span 12.833 m. Inboard flaps increase lift and outboard ailerons move differentially to control roll.",
-        "ja": "翼幅 12.833 m。内側フラップで揚力を増し、外側の補助翼でロールを制御します。"
+        "zh": "主翼面積 18 m²，襟翼有 0°、10°、34° 三個位置。滾轉時，擾流板配合上偏的副翼升起，另一側貼齊翼面。",
+        "en": "Wing area is 18 m². Flap positions are 0°, 10° and 34°. The spoiler rises on the side of the up-going aileron while the opposite panel stays flush.",
+        "ja": "主翼面積は18 m²。フラップは0°、10°、34°の三位置。上がる補助翼と同じ側のスポイラーが開き、反対側は閉じたまま。"
       },
       "specs": [],
       "fact": {},
@@ -223,9 +226,9 @@
       },
       "en": "Wingtip",
       "summary": {
-        "zh": "從正面觀察翼端的上反角與末端曲線。翼尖形狀會影響渦流和誘導阻力。",
-        "en": "Look head-on at the dihedral and tip profile. Tip geometry affects vortices and induced drag.",
-        "ja": "正面から上反角と翼端の曲線を比較できます。翼端形状は渦と誘導抵抗に影響します。"
+        "zh": "含上翹翼尖的全翼展為 12.833 m。航行燈靠近翼尖小翼根部，左紅右綠。",
+        "en": "The span across the upturned tips is 12.833 m. Look for the red port and green starboard navigation lights at the winglet roots.",
+        "ja": "上反する翼端を含む全幅は12.833 m。ウイングレットの付け根には左が赤、右が緑の航法灯がある。"
       },
       "specs": [],
       "fact": {},
@@ -240,9 +243,9 @@
       },
       "en": "Vertical tail",
       "summary": {
-        "zh": "固定的垂直安定面提供方向穩定性，後緣方向舵控制偏航。",
-        "en": "The fin provides directional stability. The hinged rudder controls yaw.",
-        "ja": "垂直安定板で方向安定性を保ち、後縁の方向舵でヨーを制御します。"
+        "zh": "方向舵左右行程不對稱，向左 26°、向右 35°，後緣另有配平片。",
+        "en": "Rudder travel is asymmetric at 26° left and 35° right. A separate trim tab occupies part of the trailing edge.",
+        "ja": "方向舵は左26°、右35°と左右で舵角が異なる。後縁にはトリムタブがある。"
       },
       "specs": [],
       "fact": {},
@@ -270,9 +273,9 @@
       },
       "en": "Horizontal tail",
       "summary": {
-        "zh": "水平安定面負責縱向穩定，升降舵變動時可從側面觀察後緣偏角。",
-        "en": "The stabilizer provides pitch stability. Observe elevator deflection from the side.",
-        "ja": "水平安定板は縦の安定を保ちます。側面から昇降舵の動きを確認できます。"
+        "zh": "平尾全寬 4.988 m。升降舵向上 30°、向下 10°，左右後緣各有一片配平片。",
+        "en": "The horizontal tail spans 4.988 m. The elevator travels 30° up and 10° down, with a trim tab on each side.",
+        "ja": "水平尾翼の幅は4.988 m。昇降舵は上30°、下10°動き、左右の後縁にトリムタブがある。"
       },
       "specs": [],
       "fact": {},
@@ -287,9 +290,9 @@
       },
       "en": "Landing gear",
       "summary": {
-        "zh": "飛行時將機輪收進輪艙，減少外露部件造成的阻力。可用滑桿檢視收放順序。",
-        "en": "The wheels retract to reduce drag. Use the slider to inspect the extension sequence.",
-        "ja": "飛行中は車輪を収納して抵抗を減らします。スライダーで展開順序を確認できます。"
+        "zh": "前輪向後折，主輪向內收。從機腹觀察可分辨隨輪架移動的外側蓋板與獨立開合的輪艙門。",
+        "en": "The nose gear folds aft and the mains swing inward. From below, watch the outer panels travel with the main legs while the separate bay doors cycle.",
+        "ja": "前脚は後方へ、主脚は内側へ格納する。下からは主脚に追従する外側カバーと、別に開閉する脚扉を見分けられる。"
       },
       "specs": [],
       "fact": {},

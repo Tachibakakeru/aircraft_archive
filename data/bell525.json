@@ -7,7 +7,10 @@
   },
   "sources": [
     "https://www.bellflight.com/products/bell-525",
-    "https://www.bellflight.com/products/-/media/site-specific/bell-flight/documents/products/525/bell-525-product-specifications.pdf?hash=0F30293B79198F98DA62416967950EC8&hash=0F30293B79198F98DA62416967950EC8&la=en#page=13"
+    "https://cdn.prod.website-files.com/69962e7c529fad1593d62066/6a298485fab9449211e4f119_bell-525-fact-sheet.pdf#page=1",
+    "https://worldaviationtrader.com/wp-content/uploads/2021/04/525-SAR-.pdf#page=6",
+    "https://www.icaf.aero/icaf2023/proceedings/presentations/120-Beltempo.pdf#page=5",
+    "https://data.ntsb.gov/carol-repgen/api/Aviation/ReportMain/GenerateFactualReport/93553/pdf#page=6"
   ],
   "specifications": {
     "機組員與載客": [
@@ -29,7 +32,7 @@
     "性能": [
       [
         "飛行距離（滿載）",
-        "1,146 km (619 nmi)"
+        "1,074 km (580 nmi) · 145 kt, ISA, SL, 0 reserve"
       ]
     ],
     "發動機": [
@@ -78,9 +81,9 @@
       },
       "en": "Fuselage",
       "summary": {
-        "zh": "Bell 525 Relentless 以尾樑銜接客艙與尾槳。從側面可觀察艙門和尾樑根部的高度差。",
-        "en": "The tail boom of the Bell 525 Relentless connects the cabin to the tail rotor. Compare its height with the door sill.",
-        "ja": "Bell 525 Relentless のテールブームは客室とテールローターを結びます。乗降口との高さの差に注目してください。"
+        "zh": "離岸運輸版有 2 個駕駛席和 16 個客座。前段客門向外轉開，後段大門先外移再向後滑。行李艙位在最後一排座位後方。",
+        "en": "The offshore layout seats two pilots and sixteen passengers. The front cabin doors hinge out, while the larger doors slide aft. The baggage bay is behind the last row.",
+        "ja": "洋上輸送仕様は操縦席 2 席、客席 16 席。客室前方は外開き、後方の大型扉は外に出てから後ろにスライドする。荷物室は最後列の後ろにある。"
       },
       "specs": [],
       "fact": {},
@@ -108,9 +111,9 @@
       },
       "en": "Cockpit",
       "summary": {
-        "zh": "駕駛由總距桿控制主旋翼總距，週期變距桿改變旋翼盤傾斜方向，腳蹬則控制偏航。",
-        "en": "The collective changes blade pitch together. The cyclic tilts the rotor disc and the pedals control yaw.",
-        "ja": "コレクティブで全ブレードのピッチを変え、サイクリックでローター面を傾け、ペダルで機首の向きを制御します。"
+        "zh": "Bell 525 採線傳飛控。座椅兩側是側置操縱桿，前方配置 Garmin G5000H 顯示器，環繞式風擋延伸到機鼻兩側。",
+        "en": "The Bell 525 uses fly-by-wire controls with side sticks, Garmin G5000H displays and wraparound glazing.",
+        "ja": "Bell 525 はサイドスティック式のフライ・バイ・ワイヤを採用。前方に Garmin G5000H の画面を備え、風防は機首の両側まで回り込む。"
       },
       "specs": [],
       "fact": {},
@@ -202,9 +205,9 @@
       },
       "en": "Tail rotor and fin",
       "summary": {
-        "zh": "外露尾槳藉由變距改變側向推力，用以平衡主旋翼反扭矩並控制偏航。",
-        "en": "Varying exposed tail rotor pitch changes side thrust to balance torque and control yaw.",
-        "ja": "露出型テールローターのピッチを変えて反トルクを打ち消し、ヨーを制御します。"
+        "zh": "傾斜的四葉尾槳位於垂尾左側，直徑 3.05 公尺。改變槳距便能調整尾槳推力，控制偏航。",
+        "en": "The canted four-blade tail rotor on the port side of the fin measures 3.05 m across. Varying blade pitch adjusts thrust to control yaw.",
+        "ja": "垂直尾翼の左側には直径 3.05 m の傾斜した 4 枚羽根のテールローターがある。ピッチを変えて推力を調整し、機首の向きを制御する。"
       },
       "specs": [],
       "fact": {},
@@ -249,9 +252,9 @@
       },
       "en": "Landing gear",
       "summary": {
-        "zh": "飛行時將機輪收進輪艙，減少外露部件造成的阻力。可用滑桿檢視收放順序。",
-        "en": "The wheels retract to reduce drag. Use the slider to inspect the extension sequence.",
-        "ja": "飛行中は車輪を収納して抵抗を減らします。スライダーで展開順序を確認できます。"
+        "zh": "兩個鼻輪共用一支輪架，兩側主輪各有獨立輪架。前後軸距 5.72 公尺。可由機腹觀察輪胎與支柱轉入輪艙，艙內連桿和行程依外觀估製。",
+        "en": "The twin nose wheels share one leg. The two single main wheels retract on separate legs. Wheelbase is 5.72 m. Watch the stowage sequence from below. Internal linkages and travel are approximate.",
+        "ja": "前脚は複輪、左右の主脚は単輪。前後の車軸間は 5.72 m。下から見るとタイヤと支柱が格納される様子が分かる。内部のリンクと動作は推定。"
       },
       "specs": [],
       "fact": {},

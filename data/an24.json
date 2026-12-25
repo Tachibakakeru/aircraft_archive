@@ -6,7 +6,11 @@
     "ja": "地域路線用の双発ターボプロップ旅客機。An-26、An-30、An-32へと発展した。"
   },
   "sources": [
-    "https://www.antonov.com/en/history/an-24"
+    "https://www.antonov.com/en/history/an-24",
+    "https://www.antonov.com/media/airplanes/airplane-schema-11-406.jpg",
+    "https://www.antonov.com/media/airplanes/airplane-image-11-1100.jpg",
+    "https://www.antonov.com/media/airplanes/airplane-gallery-1100-1559656543392.jpg",
+    "https://www.airwar2.ru/other/bibl/an24rle.pdf"
   ],
   "specifications": {
     "機組員與載客": [
@@ -30,7 +34,7 @@
       ],
       [
         "翼展",
-        "29.20 m"
+        "29.2 m"
       ],
       [
         "機高",
@@ -65,7 +69,14 @@
   "partOrder": [
     "overview",
     "engine",
-    "fuselage"
+    "fuselage",
+    "cockpit",
+    "windshield",
+    "wing",
+    "wingtip",
+    "vstab",
+    "hstab",
+    "gear"
   ],
   "parts": {
     "overview": {
@@ -76,9 +87,9 @@
       },
       "en": "OVERALL AIRFRAME",
       "summary": {
-        "zh": "雙發渦槳支線客機，適應不同地區的機場，並衍生 An-26、An-30 與 An-32 設計支系。",
-        "en": "This twin-turboprop regional airliner led to the An-26, An-30 and An-32 branches.",
-        "ja": "地域路線用の双発ターボプロップ旅客機。An-26、An-30、An-32へと発展した。"
+        "zh": "兩具渦槳、上單翼和一整排圓窗，是 An-24 支線客機的辨識重點。這架按 46815 的側照配色，機尾向後收尖。An-26、An-30 和 An-32 都屬於這個設計家族。",
+        "en": "Twin turboprops, a high wing and a long row of round windows distinguish this regional airliner. The model follows the colours of 46815 and its tapered tail. The family includes the An-26, An-30 and An-32.",
+        "ja": "高翼に2基のターボプロップを備え、丸窓が連なる地域路線用旅客機。46815の塗装と細く絞った尾部を再現した。An-26、An-30、An-32も同じ設計系列に属する。"
       },
       "specs": [
         [
@@ -114,9 +125,9 @@
       },
       "en": "ENGINE",
       "summary": {
-        "zh": "每側高翼各配一具 AI-24，較高度的安裝位置讓螺旋槳遠離地面。",
-        "en": "One AI-24 on each high wing keeps its propeller well above the ground.",
-        "ja": "高翼の左右にAI-24を1基ずつ搭載し、プロペラと地面の間隔を確保する。"
+        "zh": "每具 AI-24 驅動一副直徑 3.90 公尺的四葉槳。調整槳距能看到每片槳葉繞自己的長軸轉動。打開上罩，能看到減速器、法蘭和管線。",
+        "en": "Each AI-24 drives a 3.90 m four-blade propeller. Change pitch to rotate each blade about its own axis. Lifting the upper cowl exposes the reduction case, flanges and piping.",
+        "ja": "各AI-24は直径3.90 mの4枚羽根プロペラを駆動する。ピッチを変えると各ブレードが自軸の周りを回る。上部カウルの内側には減速機と配管が見える。"
       },
       "specs": [
         [
@@ -136,9 +147,9 @@
       },
       "en": "FUSELAGE / DOORS",
       "summary": {
-        "zh": "連續客艙窗與一般收束尾段是基本客機外觀；An-24T 貨運衍生型應另行辨讀。",
-        "en": "A window row and tapering tail identify the basic passenger variant; An-24T freighters differ.",
-        "ja": "連続した客室窓と先細りの尾部が基本旅客型の特徴。貨物派生型のAn-24Tとは区別する。"
+        "zh": "從左側由前往後看，先是前行李艙門，再來是客窗與後方登機門。另一扇行李艙門在機身右後方。轉到機尾可見細長的尾錐和單片腹鰭。",
+        "en": "Follow the port side from the forward baggage hatch past the cabin windows to the aft entrance. A second hold opens on the starboard aft side. The tailcone carries a single ventral fin on this aircraft.",
+        "ja": "左側には前方手荷物扉、客室窓、後部乗降扉が順に並ぶ。右後方にも手荷物扉がある。この機体では細長い尾部の下に腹びれが1枚付く。"
       },
       "specs": [
         [
@@ -146,6 +157,125 @@
           "23.53 m"
         ]
       ],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Flight deck",
+        "ja": "操縦室"
+      },
+      "en": "Flight deck",
+      "summary": {
+        "zh": "機鼻頂部的深色防眩塗裝延伸到前風擋。駕駛艙地板比客艙高，兩個座位後方有隔艙門。切到側面，可比較風擋與客窗的高度。",
+        "en": "The dark anti-glare panel reaches back to the windscreens. The flight deck sits above the cabin floor, with a partition behind the two pilot seats. Compare windscreen and cabin window heights from the side.",
+        "ja": "機首上面の反射防止塗装は前面窓まで続く。操縦室の床は客室より高く、操縦席の後ろに仕切り扉がある。側面から前面窓と客室窓の高さを比べられる。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙風擋",
+        "en": "Windscreen",
+        "ja": "風防"
+      },
+      "en": "Windscreen",
+      "summary": {
+        "zh": "正面看，兩側窗格以中柱為界，沿機鼻向兩側展開。轉到斜上方，能看到主風擋上方的小窗和下緣的雨刷。",
+        "en": "The main panes meet at the centre post and wrap towards the sides. From above and ahead, look for the small upper panes and the wipers at the base of the windscreen.",
+        "ja": "正面中央の柱から窓が左右に回り込む。斜め上からは前面窓の上にある小窓と下端のワイパーが見える。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "外翼向翼尖收窄並略向下傾，後緣副翼分成兩段。前方看可辨認左紅、右綠航行燈，左右以駕駛員面向前方為準。",
+        "en": "The outer panels taper and slope slightly down towards the tips, with two aileron sections on each side. The port light is red and the starboard light is green, as seen from the cockpit.",
+        "ja": "外翼は先端に向かって細くなり、わずかに下反角が付く。補助翼は左右各2分割。操縦席から見て左が赤、右が緑の航法灯。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "降着装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "前後軸距 7.85 公尺、主輪距 7.90 公尺。三組起落架各有兩輪，均向前轉收。主輪收進發動機短艙，前輪則由機腹的兩對艙門包覆。",
+        "en": "Wheelbase is 7.85 m and main gear track is 7.90 m. All three twin-wheel legs swing forwards. The mains enter the nacelles and two pairs of doors cover the nose bay.",
+        "ja": "軸距7.85 m、主脚間隔7.90 m。3組の複車輪式脚が前方へ回転して収まる。主脚はナセル内、前脚は2対の扉がある機首下面に格納される。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "29.2 公尺的高翼在兩側短艙之間接近等弦。從後方放下襟翼，能看到內側單縫與外側雙縫結構。這是其中一種配置，各生產批次有差異。",
+        "en": "The 29.2 m high wing has a nearly constant chord between nacelles. Watch from behind as the inner single-slot and outer double-slot flaps deploy. Flap arrangements varied between production series.",
+        "ja": "翼幅29.2 m。左右のナセルの間は翼弦がほぼ一定で、後ろから見ると内側の単隙間と外側の二重隙間フラップが開く。この配置は製造時期によって異なる。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Fin",
+        "ja": "垂直尾翼"
+      },
+      "en": "Fin",
+      "summary": {
+        "zh": "從側面看，機背先緩緩升高，再接到大幅後掠的垂直安定面。觀察藍色斜帶與紅色橫帶，能分清固定的垂尾和可偏轉的方向舵。",
+        "en": "The low dorsal fillet blends into the swept fin. On 46815, the blue stripes stay on the fixed fin while the red band turns with the rudder.",
+        "ja": "背びれが後退角の大きい垂直安定板に滑らかにつながる。46815では青の斜線は固定側に残り、赤い帯が方向舵とともに動く。"
+      },
+      "specs": [],
+      "fact": {},
+      "bullets": [],
+      "images": []
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Tailplane",
+        "ja": "水平尾翼"
+      },
+      "en": "Tailplane",
+      "summary": {
+        "zh": "原廠線圖標示平尾翼展 9.09 公尺。從正後方看，兩側向上揚。先移動升降舵，再改變俯仰配平，可看見小片配平舵對主舵面的相對轉動。",
+        "en": "The drawing gives a 9.09 m tailplane span. Notice the dihedral from aft. Move the elevators, then change pitch trim to see the small tabs move relative to the elevators.",
+        "ja": "原図の水平尾翼幅は9.09 m。後ろから見ると左右に上反角がある。昇降舵を動かしてからトリムを変えると、タブが昇降舵に対して動く。"
+      },
+      "specs": [],
       "fact": {},
       "bullets": [],
       "images": []

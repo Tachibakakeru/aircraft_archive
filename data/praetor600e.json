@@ -6,8 +6,15 @@
     "ja": "大西洋横断に対応するPraetorファミリーのスーパー・ミッドサイズ長距離型です。"
   },
   "sources": [
-    "https://embraer.com/executive-jets/praetor-600e/en/",
-    "https://embraer.com/media/szcn4t4f/brochure-praetor-600e-electronic.pdf#page=20"
+    "https://www.embraer.com/executive-jets-our-aircraft/praetor-600e/en/",
+    "https://embraer.com/media/szcn4t4f/brochure-praetor-600e-electronic.pdf#page=20",
+    "https://openairdocs.org/tcds/TC00062IB",
+    "https://www.safran-group.com/products-services/embraer-praetor-500600-thrust-reversers",
+    "https://cfsjets.com/2021/12/02/pilot-report-embraer-praetor-600/",
+    "https://www.ainonline.com/cdn-cgi/image/width%3D3840%2Cformat%3Dwebp%2Cquality%3D95/https%3A/backend.ainonline.com/sites/default/files/styles/fpsc_1200x630/public/uploads/2013/06/htf7500e_withbackgroud_hr_web.jpg?h=265d952f&itok=tYhsAhsO",
+    "https://media.sandhills.com/img.axd?c=True&checksum=TVvZTwluYx0RH%2BT7MlU3G%2Fx5Xyh%2FAkuF12wgMOMzm7g%3D&ext=&h=460&id=8001089672&lp=&p=&rt=0&rwl=False&sz=Max&t=&w=614&wid=6072144879&wt=False",
+    "https://cdn.jetphotos.com/full/6/576060_1681159634.jpg",
+    "https://cdn.privatejetcardcomparisons.com/uploads/Praetor-600E-photo-Cleveland-OH.jpeg?fit=crop&h=628&w=1200"
   ],
   "specifications": {
     "機組員與載客": [
@@ -36,7 +43,7 @@
     ],
     "性能": [
       [
-        "飛行距離（滿載）",
+        "條件航程",
         "7,441 km (4,018 nmi)"
       ]
     ],
@@ -56,9 +63,9 @@
       },
       "en": "Exterior",
       "summary": {
-        "zh": "Praetor 家族的超中型長程型，可執行跨大西洋任務。",
-        "en": "The super-midsize, longer-range Praetor capable of transatlantic missions.",
-        "ja": "大西洋横断に対応するPraetorファミリーのスーパー・ミッドサイズ長距離型です。"
+        "zh": "600E 採用線傳飛控與主動亂流抑制。原廠所列 4,018 海里航程採 4 名乘客、標準大氣與長程巡航，預留 NBAA IFR 油量及 200 海里備降航程。",
+        "en": "600E uses fly-by-wire controls with active turbulence reduction. Its published 4,018 nm assumes four passengers, ISA and long-range cruise with NBAA IFR reserves and a 200 nm alternate.",
+        "ja": "600E はフライ・バイ・ワイヤと乱気流軽減機能を備えます。公称航続距離 4,018 海里は乗客4名、標準大気、長距離巡航、NBAA IFR 予備燃料と代替空港まで200海里の条件です。"
       },
       "specs": [],
       "fact": {},
@@ -86,9 +93,9 @@
       },
       "en": "Fuselage",
       "summary": {
-        "zh": "Embraer Praetor 600E 機長 20.74 m。沿窗列往後看，可以找到客艙段轉入尾錐的位置。",
-        "en": "The Embraer Praetor 600E measures 20.74 m. Follow the windows aft to see where the cabin tapers into the tail cone.",
-        "ja": "Embraer Praetor 600E の全長は 20.74 m。窓の列から後方に向かうと、尾部にかけて胴体が細くなる様子が分かります。"
+        "zh": "N645EE 全長 20.74 公尺。從左前登機梯往後數，這架展示機每側有 7 扇客艙窗。行李艙門在左側引擎吊架下方。",
+        "en": "N645EE measures 20.74 m. Count the 7 cabin windows per side on this demonstrator. The baggage hatch sits under the left engine pylon.",
+        "ja": "N645EE は全長 20.74 m。展示機の客室窓は片側7枚で、荷物扉は左エンジンのパイロン下にあります。"
       },
       "specs": [],
       "fact": {},
@@ -116,9 +123,9 @@
       },
       "en": "Cockpit",
       "summary": {
-        "zh": "機鼻上方的駕駛艙提供前方與側方視野，從機外可辨認風擋和兩側窗柱的位置。",
-        "en": "The flight deck sits above the nose. Look for the front glazing and the posts separating the side windows.",
-        "ja": "機首の上に操縦席があり、外から前面ガラスと側窓の間の柱が確認できます。"
+        "zh": "Pro Line Fusion 駕駛艙將操縱側桿放在左右外側，中央空間留給推力桿與下方顯示器。",
+        "en": "The Pro Line Fusion flight deck has outboard sidesticks, leaving the centre for the thrust levers and lower display.",
+        "ja": "Pro Line Fusion の操縦室はサイドスティックを左右の外側に置き、中央には推力レバーと下段ディスプレイを配置しています。"
       },
       "specs": [],
       "fact": {},
@@ -133,9 +140,9 @@
       },
       "en": "Windshield",
       "summary": {
-        "zh": "比較前風擋下緣與機鼻的接合線，以及左右外側窗框轉折，可辨認不同機型的機頭輪廓。",
-        "en": "Compare the lower edge of the windscreen and the angles of the outer posts to distinguish nose shapes.",
-        "ja": "風防下端と機首のつながり、外側の窓枠の角度が機種を見分ける手掛かりです。"
+        "zh": "低位雷達罩上方的兩片前風擋在中央合攏，外側的斜窗柱接到後角圓弧較大的側窗。",
+        "en": "Above the low radome the windscreens meet at the centre post. Look for the swept outer posts and rounded rear corners of the side windows.",
+        "ja": "低いレドーム上の左右の前面窓は中央の柱で合流し、傾斜した外側の柱から後ろの角が丸い側面窓へ続きます。"
       },
       "specs": [],
       "fact": {},
@@ -163,9 +170,9 @@
       },
       "en": "Powerplant",
       "summary": {
-        "zh": "2 × Honeywell HTF7500E · 發動機裝在後機身兩側，可打開外側風扇整流罩。",
-        "en": "2 × Honeywell HTF7500E · The engines mount on the aft fuselage. The outer fan cowls open for access.",
-        "ja": "2 × Honeywell HTF7500E · 後部胴体の左右に取り付けられ、外側のファンカウルが開きます。"
+        "zh": "兩具 Honeywell HTF7500E，每具額定推力 7,528 磅。打開維修罩看機匣與管路，再從後方觀察上下兩扇反推門如何偏轉噴流。",
+        "en": "Two Honeywell HTF7500E engines are rated at 7,528 lbf each. Open the cowls to inspect the casing and lines, then view the two pivoting targets from aft.",
+        "ja": "Honeywell HTF7500E を2基搭載し、推力は1基あたり 7,528 lbf。カウル内の配管と、排気を偏向する上下の反転扉を見比べられます。"
       },
       "specs": [],
       "fact": {},
@@ -193,9 +200,9 @@
       },
       "en": "Wing",
       "summary": {
-        "zh": "翼展 21.5 m。內側襟翼放下可增加升力，外側副翼以差動控制滾轉。",
-        "en": "Span 21.5 m. Inboard flaps increase lift and outboard ailerons move differentially to control roll.",
-        "ja": "翼幅 21.5 m。内側フラップで揚力を増し、外側の補助翼でロールを制御します。"
+        "zh": "兩段襟翼的全放角度不同，內側 35.72°、外側 36.58°。每側三片擾流板在空中最大 30°，地面卸升力時中片可達 43°，兩旁各為 40.5°。",
+        "en": "The inboard and outboard flaps reach 35.72° and 36.58°. Three spoilers on each wing reach 30° in flight. On the ground the middle panel reaches 43° and its neighbours 40.5°.",
+        "ja": "フラップの最大角は内側35.72°、外側36.58°です。片翼3枚のスポイラーは空中で30°、接地時には中央が43°、両隣が40.5°まで開きます。"
       },
       "specs": [],
       "fact": {},
@@ -210,9 +217,9 @@
       },
       "en": "Wingtip",
       "summary": {
-        "zh": "從正面觀察翼端的上反角與末端曲線。翼尖形狀會影響渦流和誘導阻力。",
-        "en": "Look head-on at the dihedral and tip profile. Tip geometry affects vortices and induced drag.",
-        "ja": "正面から上反角と翼端の曲線を比較できます。翼端形状は渦と誘導抵抗に影響します。"
+        "zh": "兩款翼展同為 21.50 公尺。沿著金屬色前緣往外看，外翼末端平滑過渡到向上、向後延伸的小翼。",
+        "en": "Both variants span 21.50 m. Trace the metallic leading edge to see the outer wing curve into the swept, upturned winglet.",
+        "ja": "両型とも翼幅は21.50 mです。金属色の前縁をたどると、外翼が滑らかに立ち上がり、後退したウイングレットに続きます。"
       },
       "specs": [],
       "fact": {},
@@ -227,9 +234,9 @@
       },
       "en": "Vertical tail",
       "summary": {
-        "zh": "固定的垂直安定面提供方向穩定性，後緣方向舵控制偏航。",
-        "en": "The fin provides directional stability. The hinged rudder controls yaw.",
-        "ja": "垂直安定板で方向安定性を保ち、後縁の方向舵でヨーを制御します。"
+        "zh": "方向舵左右各可偏轉 30°。觀察銀色箭頭後的細線，只有鉸鏈後面的一段會隨舵偏轉。",
+        "en": "The rudder travels 30° either way. Follow the silver stripe behind the arrow to see which section moves with the rudder.",
+        "ja": "方向舵は左右各30°まで動きます。銀色の矢印から伸びるラインは支点より後ろだけが方向舵と一緒に動きます。"
       },
       "specs": [],
       "fact": {},
@@ -257,9 +264,9 @@
       },
       "en": "Horizontal tail",
       "summary": {
-        "zh": "水平安定面負責縱向穩定，升降舵變動時可從側面觀察後緣偏角。",
-        "en": "The stabilizer provides pitch stability. Observe elevator deflection from the side.",
-        "ja": "水平安定板は縦の安定を保ちます。側面から昇降舵の動きを確認できます。"
+        "zh": "T 尾頂部的水平尾翼翼展 7.34 公尺。調整配平會轉動整片安定面，後緣升降舵則能獨立上偏 25° 或下偏 15°。",
+        "en": "The T-tail spans 7.34 m. Trim moves the stabilizer and the hinged elevators can travel a further 25° up or 15° down.",
+        "ja": "T字尾翼の水平尾翼は幅7.34 m。トリムで水平安定板が動き、後縁の昇降舵は上25°、下15°まで動きます。"
       },
       "specs": [],
       "fact": {},
@@ -274,9 +281,9 @@
       },
       "en": "Landing gear",
       "summary": {
-        "zh": "飛行時將機輪收進輪艙，減少外露部件造成的阻力。可用滑桿檢視收放順序。",
-        "en": "The wheels retract to reduce drag. Use the slider to inspect the extension sequence.",
-        "ja": "飛行中は車輪を収納して抵抗を減らします。スライダーで展開順序を確認できます。"
+        "zh": "三組起落架都是雙輪。從機腹觀察，前輪向後折，主輪往內收，收妥後門片蓋住輪胎。模型可停在中段檢視側撐桿。",
+        "en": "All three legs carry twin wheels. From below, watch the nose gear swing aft and the main gear fold inward before the doors close. Pause midway to inspect the side stays.",
+        "ja": "脚は3組とも複輪式。前脚は後方へ、主脚は内側へ折りたたまれ、最後に扉が閉じます。途中で止めると横支柱の動きを確認できます。"
       },
       "specs": [],
       "fact": {},
