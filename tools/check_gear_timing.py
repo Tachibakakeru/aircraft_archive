@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1] / 'models'
-STANDARD = 'l410ng visionjet acj220 baron kingair260 kingair360 kingair360er seminole da42 da62 p2006t icona5 an8 an10 an12 an24 an26 an30 an32 an132 an22 an70 an124 an71 an72 an74 an140 an148 an158 an178'.split()
+STANDARD = 'l410ng visionjet acj220 cs100 cs300 a318 a333 beluga b753 b748 dc9 md80 b717 b707 b727 dc10 md11 q400 bae146 a319 a320 baron kingair260 kingair360 kingair360er seminole da42 da62 p2006t icona5 an8 an10 an12 an24 an26 an30 an32 an132 an22 an70 an124 an71 an72 an74 an140 an148 an158 an178'.split()
 CLOCKS = {'belugaxl': (1.52, 3.20), **dict.fromkeys(STANDARD, (1.0, 2.26))}
 
 
@@ -55,7 +55,7 @@ def errors(model):
             origin = np.array(r['pv'])
             if r.get('parent'):
                 origin -= next(p['pv'] for p in surfaces if p['id']==r['parent'])
-            expected = (origin + phase[:,None] * r['travel']) * (TYPES[model].size[0]/12)
+            expected = (origin + phase[:,None] * r['travel']) * ((76.25 if model=='b748' else TYPES[model].size[0])/12)
             err = np.max(np.linalg.norm(positions - expected, axis=1))
             assert err < .0002, (name, 'slide mismatch in metres', err)
             result[name] = 0.

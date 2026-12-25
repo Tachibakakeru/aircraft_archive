@@ -601,3 +601,12 @@ A320neo 與 A321neo 共用建模程式。使用 Blender 依序執行 `tools/buil
 
 ### Falcon 6X、8X、10X 與五型 Falcon 主輪艙（2026-12-25 17:48）
 - tools/falcon_x.py 與 tools/falcon_classic.py 共用主起落架機構，改輪艙時重驗 f2000lxs、f900lx、f6x、f8x、f10x。保留隨腿外板、獨立肩門、內門與遮縫邊條，檢查輪胎放下時的側面可見性、收妥後的六向遮蔽及全行程。6X 必測襟副翼混合，8X 僅中央反推，10X 為試飛構形。tools/audit_fleet94.py 的比對區分滑翔機固定輔輪與可收主輪，不能只靠輪組數量推定收放方式。
+
+### 舊靜態模型可動化（2026-12-25 22:37 臺北，本機 v442）
+- 18 型為 cs100、cs300、a318、a319、a320、a333、beluga、b748、b753、dc9、md80、dc10、md11、q400、bae146、b707、b717、b727。站內共 210 型，缺模及純靜態均為 0。尚有 25 型僅有舊式可動機構，清單以 data/model_inventory.json 為準。不要執行舊的靜態轉換腳本覆蓋新版。
+- 依 models/blender/README.md 的逐型資料和測試指令重建。工具入口 tools/build_airframe_batch.py，通用組件 classic_transport.py、classic_shell.py 等。檢查 tools/check_acj220_motion.py、tools/check_classic_motion.py、tools/check_light_glb.py、tools/check_gear_timing.py、tools/check_takeoff.cjs。新機型不只查活動件，還要注意鼻輪艙頂板穿過機鼻、門片折疊時最低高度、發動機吊架和翼面是否確實相連。機尾作動筒須檢查中途位置的同軸和搭接，主架與中央輪前後錯位時需檢查起飛抬頭時的接地補償。
+- 每次修改翼展或翼梢版本，核對機型資料、fleet.json、俯視 PNG 和 silhouettes.json 比例及載入版號。models_src/qa429/ 是本機對照工作區，含參考資料、原版、日誌，勿納入正式部署。
+
+### 收輪與配平驗收（2026-12-26 01:31 臺北，v443）
+- 收輪後除六面檢查，從輪軸及輪罩斜側檢查支柱開槽、翼根回邊和輪艙頂板。BD-500 主輪保留外側胎面，不能用整片艙門遮蓋。修改輪艙時同步驗證放襟翼後的淨空。
+- 依機型區分可變安定面、升降舵中立位偏移及配平片。必須確認雙向行程、雙側對稱、父子鉸鏈、升降舵與方向舵同動，以及 GLB。Blender 背景執行 tools/check_transport_trim.py 會查上批 18 型與 ACJ220。其餘未獨立建模的配平機構見 Progress.md。

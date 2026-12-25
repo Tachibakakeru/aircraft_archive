@@ -149,7 +149,7 @@
       "specs": [
         [
           "翼展",
-          "34.1 m（翼尖擋板構型）"
+          "35.80 m（Sharklet）／34.10 m（Wingtip fence）"
         ],
         [
           "後掠角",
@@ -164,7 +164,11 @@
           "約 24,210 L"
         ]
       ],
-      "fact": "新造的 A320 已改配 2.4 公尺高的鯊鰭小翼（Sharklet），比這種早期箭形擋板再省油約 3.5%——從翼尖形狀就能判斷一架 A320 的世代。",
+      "fact": {
+        "zh": "這架模型採用向上彎的鯊鰭小翼。部分 A320ceo 也有這種翼尖，辨認 neo 時還要看引擎短艙。",
+        "en": "This model has curved Sharklets. Some A320ceos also have them, so check the nacelles when identifying a neo.",
+        "ja": "この模型は上向きのシャークレットを装備しています。A320ceoにも装備例があるため、neoの識別にはエンジンナセルも確認します。"
+      },
       "bullets": [
         {
           "zh": "後掠約 25°，早期型翼尖可見上下箭形擋板。",

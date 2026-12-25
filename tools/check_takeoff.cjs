@@ -82,7 +82,7 @@ function checkReverse(id,state,pivots,apply,rotors){
 }
 const {coupledControl}=new Function(block('function coupledControl','function fail(')+'return {coupledControl}')();
 let fixed=0, trailCount=0;
-const expectations={b779:13,b77f:13,b78x:11,b763f:-17,a338:14,a339:14,a359:-9,a35k:4,concorde:-8,dreamlifter:45};
+const expectations={b707:9,dc10:6.4,md11:6.4,a333:14,b753:9.6,beluga:10,b748:45,b779:13,b77f:13,b78x:11,b763f:-17,a338:14,a339:14,a359:-9,a35k:4,concorde:-8,dreamlifter:45};
 for (const {id} of JSON.parse(fs.readFileSync("data/fleet.json")).aircraft){
   const path="models/"+id+".json";
   if (!fs.existsSync(path)){
@@ -747,7 +747,7 @@ for (const {id} of JSON.parse(fs.readFileSync("data/fleet.json")).aircraft){
       });
       minGap=Math.min(minGap,y+.039);
       if(t<=6) maxGap=Math.max(maxGap,y+.039);
-      if(t<=6 && expectations[id] && id!=="dreamlifter"){
+      if(t<=6 && expectations[id] && id!=="dreamlifter" && id!=="b748"){
         const p=positions().map(v=>v.y);
         if (model.meta.semiLever && t>4.7){
           if (t>5.5) assert(p[initial.findIndex(a=>a.x===Math.max(...initial.map(b=>b.x)))]>Math.min(...p)+.01,id+" rear pivot");

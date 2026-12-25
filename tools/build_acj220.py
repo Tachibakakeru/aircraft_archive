@@ -54,9 +54,9 @@ def doors(f):
         ls+= [('cargo_fwd',6.512,7.615,1.775,2.608),
               ('cargo_aft',21.099,22.2,1.924,2.755)]
     return ls
-def skin(f,tag):
-    cuts=doors(f)
-    zones=sorted(set([0,F0,F1,M0,M1,L]+[s for _,a,b,_,_ in cuts for s in (a,b)]))
+def skin(f,tag,cuts=None,bay=(M0,M1),passenger=False):
+    if cuts is None:cuts=doors(f)
+    zones=sorted(set([0,F0,F1,*bay,L]+[s for _,a,b,_,_ in cuts for s in (a,b)]))
     for a,b in zip(zones,zones[1:]):
         cut=next((it for it in cuts if it[1]==a),None)
         rows=steps(a,b,.112 if a<5.7 else .25)
@@ -68,7 +68,7 @@ def skin(f,tag):
             high=at(hi) if hi else 0.
             return [section(s,ang,f) for ang in span(high,low,40)]
         # The centre well is open from below. Keep the box above the wheel.
-        for lo,hi in ([(None,cut[3]),(cut[4],None)] if cut else [(2.858,None)] if a==M0 else [(None,None)]):
+        for lo,hi in ([(None,cut[3]),(cut[4],None)] if cut else [(2.858,None)] if a==bay[0] else [(None,None)]):
             strip('Pressure shell',[arc(s,lo,hi) for s in rows],'white','fuselage')
     for s in (0,L):
         strip('Cap',[[section(s,t,f),section(s,t,f,-ring(s)[0])] for t in span(.001,pi-.001,16)],'steel','fuselage')
@@ -86,6 +86,9 @@ def skin(f,tag):
     strip('Radome joint',[[section(s,t,f,.01) for t in span(1.24,pi,36)]
                             for s in (.987,1.003)],'trim','cockpit')
     patch('Cockpit escape panel',crown,2.825,3.364,0,.154,'control','cockpit',ns=10,nt=4,off=.008)
+    if passenger:
+        for name,a,b,low,high in cuts:door(name,a,b,low,high,f,tag,executive=False)
+        return
     # Follow the cabin datum. The executive cabin layout and shades vary by operator.
     for i,s in enumerate([6.17+.754*j for j in range(10)]+[13.401]+[14.17+.754*j for j in range(15)]):
         z=3.96+.00663*(s-5)
@@ -113,23 +116,30 @@ def skin(f,tag):
         d.revolve('APU exhaust',P(L-.188,0,4.674),[(.036,.233),(.18,.238),(.187,.208),(.12,.202)],'steel','fuselage')
         d.revolve('APU outlet',P(L-.188,0,4.674),[(.186,.211),(.187,.004)],'dark','fuselage')
 
-def door(name,a,b,z0,z1,f,tag):
-    cargo=name.startswith('cargo')
+def door(name,a,b,z0,z1,f,tag,executive=True,angle=139):
+    cargo=name.startswith('cargo') or name=='lower_hold'
     key=name if cargo else name+'_'+tag
     ss=steps(a,b,.06)
     zs=span(z0,z1,22)
     def edge(x,z,h=0):return wall(x,z,f,h)
-    def lining(s,z):return P(s,f*.377,z)
+    def lining(s,z):return P(s,f*(-.355 if cargo and angle<0 else .377),z)
     for s in (a,b):
         strip('Door jamb',[[edge(s,z),edge(s,z,-.069),lining(s,z)] for z in zs],'trim','fuselage')
     for z in (z0,z1):
         strip('Threshold',[[edge(s,z),edge(s,z,-.077),lining(s,z)] for s in ss],'steel','fuselage')
     strip('Hold lining' if cargo else 'Vestibule',[[lining(s,z) for z in zs] for s in ss],
           'bay' if cargo else 'sand','fuselage')
-    if cargo:
+    if name=='lower_hold' or (cargo and angle<0):
+        # The A320 bulk hatch is an inward-opening plug. Position the
+        # virtual hinge inboard so its lower lip clears the sill first.
+        pivot=edge((a+b)/2,z1,-.345)+Vector((0,0,-.017))
+        joint(key,pivot,(1,0,0),-f*rad(-angle if angle<0 else 67),key,'fuselage')
+        for s in (a+.126,b-.126):
+            rod('Bulk link',edge(s,z1-.072,-.029),P(s,pivot.y,pivot.z),.015,'steel','fuselage',key)
+    elif cargo:
         pivot=edge((a+b)/2,z1,.079)+Vector((0,0,.029))
-        joint(key,pivot,(1,0,0),f*rad(139),key,'fuselage')
-        for j in range(8):
+        joint(key,pivot,(1,0,0),f*rad(angle),key,'fuselage')
+        for j in range(min(8,int((b-a-.14)/.12))):
             s=a+.123+j*.12
             rod('Cargo floor roller',lining(s,z0+.032),edge(s,z0+.032,-.114),.029,'steel','fuselage')
         for s in (a+.192,b-.192):
@@ -149,7 +159,7 @@ def door(name,a,b,z0,z1,f,tag):
         pane('Observation port',lambda s,z,h:edge(s,z,h if h>0 else h-.049),
              [(x-.101,z-.125),(x+.101,z-.125),(x+.101,z+.125),(x-.101,z+.125)],
              'fuselage',key,radius=.48)
-        for offset,w,mat in ((0,.051,'gold'),(-.081,.014,'ink')):
+        for offset,w,mat in (((0,.051,'gold'),(-.081,.014,'ink')) if executive else ()):
             patch('Door stripe',lambda s,t,h:edge(s,3.721+.00663*(s-5)+.048*max(0,s-23)+offset+t,.009),
                   a+.017,b-.017,-w,w,mat,'fuselage',key,nt=2)
     for j in (0,1):
@@ -218,15 +228,51 @@ FAIR=[(8.47,.83,1.727,2.124),(9.78,1.67,1.555,2.725),
       (18.697,2.183,1.305,2.756),(19.945,1.687,1.463,2.461),(20.816,.584,1.841,2.096)]
 PY,PZ=3.24,2.148
 WC=PY-PZ+MR
+# With the leg folded, the outboard tyre face is visible from below.
+# Section shared by both edges of the aperture and the moving fairing.
+def sill(y):
+    return 1.249+.04*y*y+.21*max(y-2.05,0)**2
+def rim(s):
+    return .009+math.sqrt(max(0,.588**2-(s-M)**2))
+def rim_stations(a,b):
+    # Constant angular spacing around the tyre, including both tangencies.
+    return [a]+[M+.588*sin(t) for t in span(-pi/2,pi/2,64)]+[b]
 def wing_belly(f,tag):
     for a,b in ((8.47,M0),(M1,20.816)):
         def row(s):
             w,k,t=c.profile(FAIR,s)
-            return [P(s,f*w*sin(ang),k+(t-k)*(1-cos(ang))) for ang in span(0,pi/2,26)]+[P(s,f*.8,t+.04)]
-        strip('Wing fillet',[row(s) for s in steps(a,b,.14)],'white','fuselage')
+            # Blend the short trunnion fairing out before the deployed
+            # flap reaches it. The body fillet has a much longer run-out.
+            dist=min(abs(s-M0),abs(s-M1))
+            def ramp(length):
+                u=min(1,dist/length)
+                return u*u*(3-2*u)
+            flare=1-ramp(.33 if s>=M1 else 1.38)
+            blend=ramp(2.48)
+            def section(u):
+                q=2.26*u
+                return P(s,f*q,sill(q)).lerp(P(s,f*w*sin(1.24*u),k+(t-k)*(1-cos(1.24*u))),blend)
+            points=[section(u) for u in span(0,1,34)]
+            for q in span(2.26,3.65,24)[1:]:
+                u=(q-2.26)/1.39
+                a=1.24+.24*u
+                normal=P(s,f*2.26,sill(2.26)+(2.34-sill(2.26))*u)
+                normal=normal.lerp(P(s,f*w*sin(a),k+(t-k)*(1-cos(a))),blend)
+                points.append(normal.lerp(P(s,f*q,min(2.301,sill(q))),flare))
+            points.append(P(s,f*(2.26+1.39*flare),2.35).lerp(P(s,f*w,t),blend))
+            points.append(P(s,f*2.256,2.352).lerp(P(s,f*w*.99,t+.009),blend))
+            return points+[P(s,f*2.25,t).lerp(P(s,f*w*.96,t+.02),blend),P(s,f*.8,t+.04)]
+        strip('Wing fillet',[row(s) for s in steps(a,b,.064)],'white','fuselage')
     for s in (M0,M1):
-        strip('Wheel bulkhead',[[P(s,f*MW*sin(t),1.249+1.733*(1-cos(t))),P(s,f*MW*sin(t),2.866)]
-              for t in span(0,pi/2,32)],'bay','gear')
+        strip('Wheel bulkhead',[[P(s,f*q,min(2.301,sill(q))),P(s,f*q,2.35 if q>2.25 else 2.868)]
+              for q in span(0,3.65,52)],'bay','gear')
+    # The lower wing skin was cut back for the trunnion. Return into the
+    # wing here rather than leaving a rectangular through-hole on each side.
+    strip('Outer bay return',[[P(s,f*q,z) for q,z in [
+          (3.343,2.23),(3.365,2.221),(3.48,2.224),(3.634,2.286),(3.65,2.301),(3.65,2.36),(3.343,2.36)]]
+          for s in (M0,M1)],'white','gear')
+    strip('Trunnion liner',[[P(s,f*2.19,2.789),P(s,f*2.239,2.36),P(s,f*3.429,2.36)]
+          for s in (M0,M1)],'bay','gear')
     strip('Wheel roof',[[P(s,0,2.86),P(s,f*2.21,2.86),P(s,f*2.21,2.697)]
            for s in (M0,M1)],'bay','gear')
     strip('Wing join',[[P(s,f*1.562,2.858),P(s,f*2.28,2.858),P(s,f*2.226,3.049),
@@ -234,9 +280,9 @@ def wing_belly(f,tag):
     # Shape the cutout around the swept envelope. The forward/aft areas
     # of the ring are fixed while the upper shroud travels with the leg.
     def row(s):
-        y=WC-math.sqrt(max(.006,.619**2-(s-M)**2))
-        return [P(s,f*q,1.249+.057*q**2) for q in span(0,y,15)]+[P(s,f*y,1.365)]
-    strip('Wheel crescent',[row(s) for s in steps(M0,M1,.025)],'white','gear')
+        y=WC-rim(s)
+        return [P(s,f*q,sill(q)) for q in span(0,y,20)]+[P(s,f*y,sill(y)+.07)]
+    strip('Wheel crescent',[row(s) for s in rim_stations(M0,M1)],'white','gear')
     for x in (M-.45,M+.45):
         rod('Bay line',P(x,0,2.813),P(x,f*1.873,2.811),.022,'steel','gear')
 
@@ -256,12 +302,18 @@ def main_gear(f,tag):
         braked_wheel('Main '+tag+str(j),P(M,f*(TRACK/2+.4445*j),MR),'wheel_'+tag,MR,.381)
     inv=Matrix.Rotation(f*pi/2,3,'X')
     def shield(s,y,dz=0):
-        z=1.45+.519*(y-2.24)+.153*(s-M)**2
+        z=sill(y)
         return pv+inv@(P(s,y*f,z+dz)-pv)
     def striprow(s):
-        y=max(2.113,WC+math.sqrt(max(.006,.633**2-(s-M)**2)))
-        return [shield(s,q) for q in span(y,3.289,14)]+[shield(s,q,.041) for q in span(3.289,y,14)]
-    strip('Main leg shroud',[striprow(s) for s in steps(M0+.037,M+.584,.025)],'white','gear',key,True,True)
+        y=WC+rim(s)
+        # Concentric rolled edge closes the pivot slot when stowed
+        # without cutting the fixed lip as the leg swings out.
+        def roll(angle,r):
+            return pv+inv@(P(s,f*(PY+r*sin(angle)),PZ-r*cos(angle))-pv)
+        arc=span(.69,2.16,16)
+        return ([shield(s,q) for q in span(y,3.293,24)]+[roll(t,.119) for t in arc]+
+            [roll(t,.098) for t in reversed(arc)]+[shield(s,q,.026) for q in span(3.293,y,24)])
+    strip('Main leg shroud',[striprow(s) for s in rim_stations(M0+.012,M1-.012)],'white','gear',key,True,True)
     for q in (2.501,2.923):
         rod('Shroud stay',shield(M-.157,q,.017),P(M-.151,f*3.28,PZ+q-PY),.032,'steel','gear',key)
 
@@ -304,7 +356,7 @@ class Wing:
             stripe=strip('Slat seam',[row(q) for q in span(.002,.146,14)],'trim','wing',key)
             stripe['slide']=panel['slide']
 
-def tail():
+def tail(top=11.749,half_span=6.1322):
     def vle(z):return c.profile([(5.153,24.719),(5.497,26.21),(6.228,27.777),(10.984,31.75),(11.565,32.38),(11.75,32.88)],z)[0]
     def vte(z):return 32.232+.307*(z-5.15)
     fin=d.Surface(vle,vte,lambda z:0,lambda z:.132-.006*(z-5),(0,0,1),(0,1,0))
@@ -317,9 +369,9 @@ def tail():
         return [fin.point(z,r,side) for side in (1,-1) for r in
                 [lo+(hi-lo)*(.5-.5*cos(i*pi/25)) for i in (range(26) if side>0 else reversed(range(26)))]]
     def cut(z):return chord(z,hinge(z)-.066)
-    heights=span(5.14,za,19)+span(za,zb,39)[1:]+span(zb,11.749,6)[1:]
+    heights=span(5.14,za,19)+span(za,zb,39)[1:]+span(zb,top,6)[1:]
     strip('Swept fin',[section_at(z,0,cut(z)) for z in heights],'white','vstab',None,True,True)
-    for zs in [span(5.14,za,19),span(zb,11.749,6)]:
+    for zs in [span(5.14,za,19),span(zb,top,6)]:
         strip('Fin extension',[section_at(z,cut(z),1) for z in zs],'anthracite','vstab',None,True,True)
     def helm(z):
         frac=chord(z,hinge(z))
@@ -334,21 +386,23 @@ def tail():
         for first,delta,mat in [(.11,.171,'gold'),(.347,.05,'anthracite')]:
             def ribbon(z):
                 return [fin.point(z,chord(z,hinge(z)-q),side,.008) for q in span(first,first+delta,4)]
-            strip('Fin trim',[ribbon(z) for z in span(5.16,11.726,40)],mat,'vstab')
-        oval('Tail beacon',P(33.28,side*.014,11.716),(.083,.055,.033),'ice','vstab')
+            strip('Fin trim',[ribbon(z) for z in span(5.16,top-.023,40)],mat,'vstab')
+        oval('Tail beacon',P(33.28,side*.014,top-.033),(.083,.055,.033),'ice','vstab')
     for f,tag in SIDES:
         h=d.Surface(lambda y:28.686+.648*max(0,y-1.216),lambda y:32.257+.294*y,
              lambda y:4.468+.127*y,lambda y:.118-.0068*y,(0,1,0),(0,0,1),f)
-        h.solid('Stabilizer '+tag,[.316,1.216,5.92,6.012,6.081,6.1322],0,.686,'white','hstab',nf=18)
-        h.solid('Tail root '+tag,[.316,1.354],.686,1,'white','hstab')
-        h.hinged('elevator_'+tag,1.389,6.091,.706,rad(24),'elevators','hstab','control',(0,0,1))
-        h.solid('Tip '+tag,[6.101,6.1322],.686,1,'white','hstab')
+        key='trim_'+tag
+        joint(key,h.point(.316,.408),(0,1,0),rad(4.5),'trim','hstab')
+        h.solid('Stabilizer '+tag,[.316,1.216,5.92,6.012,6.081,half_span],0,.686,'white','hstab',key,nf=18)
+        h.solid('Tail root '+tag,[.316,1.354],.686,1,'white','hstab',key)
+        h.hinged('elevator_'+tag,1.389,6.091,.706,rad(24),'elevators','hstab','control',(0,0,1),parent=key)
+        h.solid('Tip '+tag,[6.101,half_span],.686,1,'white','hstab',key)
 
-def pw1500(f,tag):
+def pw1500(f,tag,inlet=10.033):
     # The inner cowl has less room under the slats than the outer one.
     # Keep the display stops independent of the flap lever position.
     # 73-inch fan. Face centre, nacelle OD and apron clearance from the ACP.
-    s,y,z=10.033,5.4534*f,1.81
+    s,y,z=inlet,5.4534*f,1.81
     origin=P(s,y,z)
     key='fan_'+tag
     spin(key,origin,(1,0,0),96,'engine')
@@ -411,6 +465,7 @@ def pw1500(f,tag):
     foil('Engine pylon',[(P(11.744,y,2.882),1.423),(P(11.916,y,3.074),1.849),
         (P(12.101,y,3.382),2.279),(P(12.269,y,3.497),2.222)],(-1,0,0),(0,1,0),'white','engine',tc=.194)
 
+TRIM_LABEL=('水平安定面配平','Stabilizer trim','水平安定板トリム')
 LABELS={
 'flaps':('襟翼','Flaps','フラップ'),'slats':('前緣縫翼','Slats','前縁スラット'),
 'spoilers':('擾流板','Spoilers','スポイラー'),'ailerons':('副翼','Ailerons','補助翼'),
@@ -434,13 +489,16 @@ def demo():
             ob.keyframe_insert('location',frame=round(1+60*t))
     return end
 
-def build():
-    reset(L,'blue')
+def materials(length):
+    reset(length,'blue')
     for name,rgb in dict(white=(.899,.936,.964),control=(.765,.821,.865),graphite=(.098,.114,.139),
         metal=(.5,.54,.66),gold=(.667,.512,.289),ice=(.976,.985,.997),sand=(.68,.607,.49),
         ink=(.023,.041,.064),bay=(.091,.128,.179),actuator=(.27,.31,.232),steel=(.38,.465,.591),
         trim=(.234,.274,.32),glass=(.037,.088,.112),anthracite=(.12,.135,.157),rubber=(.021,.025,.03)).items():
         d.M[name]=c.material(name,rgb,.61 if name in ('gold','steel','graphite') else .079)
+
+def build():
+    materials(L)
     cfg=[(d,dict(X=X)),(air,dict(WIDE=False,NEO=False)),(panels,dict(station_x=X,UPDATED=True))]
     old=[(mod,{k:getattr(mod,k) for k in table}) for mod,table in cfg]
     try:
@@ -461,8 +519,8 @@ def build():
          fuselage=P(8.12,1.697,3.751),gear=P(M,3.84,.512),engine=P(10.219,5.452,2.204),
          wing=P(16.588,9.566,3.723),wingtip=P(20.36,17.39,5.521),
          vstab=P(31.88,0,9.79),hstab=P(32.115,4.349,5.19))
-    controls=[(k,tr(*labels),-1 if k in ('steer','ailerons','rudder','elevators') else 0)
-              for k,labels in LABELS.items()]
+    controls=[(k,tr(*labels),-1 if k in ('steer','ailerons','rudder','elevators','trim') else 0)
+              for k,labels in dict(LABELS,trim=TRIM_LABEL).items()]
     d.export_model('acj220','acj220','SKY ARCHIVE / TwoTwenty · BD-500-1A10 / A220 ACP',
         controls,anchors,demo,takeoff=dict(batch=312,revision=3,engines=2,wheelRadius=MR*c.SCALE,
                takeoffFlaps=.45,wheelCycleTurns=5,viewExtent=6.23,fixedGear=False,tailwheel=False,concept=False))

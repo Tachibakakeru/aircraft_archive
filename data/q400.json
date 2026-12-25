@@ -336,9 +336,9 @@
     },
     "overview": {
       "summary": {
-        "zh": "Q400／Dash 8-400 是高翼雙發渦槳客機，全長約 32.84 m；細長機身、長引擎短艙及 T 型尾翼是整體特徵。照片為 400 系列，並非較短的 Dash 8-100／200／300。",
-        "en": "The Q400 / Dash 8-400 is a high-wing twin turboprop about 32.84 m long. A slender body, long nacelles and T-tail define it. This photograph shows the 400 series, not the shorter Dash 8-100/200/300.",
-        "ja": "Q400／Dash 8-400は全長約32.84 mの高翼双発ターボプロップ。細長い胴体、長いナセル、T尾翼が特徴で、写真は短胴の100／200／300ではなく400系列です。"
+        "zh": "Q400／Dash 8-400 是高翼雙發渦槳客機，全長約 32.83 m；細長機身、長引擎短艙及 T 型尾翼是整體特徵。照片為 400 系列，並非較短的 Dash 8-100／200／300。",
+        "en": "The Q400 / Dash 8-400 is a high-wing twin turboprop about 32.83 m long. A slender body, long nacelles and T-tail define it. This photograph shows the 400 series, not the shorter Dash 8-100/200/300.",
+        "ja": "Q400／Dash 8-400は全長約32.83 mの高翼双発ターボプロップ。細長い胴体、長いナセル、T尾翼が特徴で、写真は短胴の100／200／300ではなく400系列です。"
       },
       "fact": {
         "zh": "ATR 42 也有高翼與 T 尾，但機身短約 10 m；觀察主起落架是否伸自引擎短艙，比只看尾翼更可靠。",
@@ -554,7 +554,7 @@
     "尺寸": [
       [
         "全長",
-        "32.84 m（107 ft 9 in）"
+        "32.83 m（107 ft 9 in）"
       ],
       [
         "翼展",

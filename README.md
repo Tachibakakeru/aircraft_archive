@@ -139,29 +139,30 @@ python3 tools/make_thumb.py models/a380.json assets/thumb_a380.png
 
 - 機場即時天氣：METAR／TAF 來自美國國家海洋暨大氣總署 NOAA 的 Aviation Weather Center（aviationweather.gov）公開資料，經 `functions/api/metar.js` 轉接與 5 分鐘快取；為美國政府公開資料，頁面上標註出處。跑道建議僅依風向估算。
 - 航線動畫的點陣世界地圖：`data/landmask.json` 由 `assets/earth_daymap.jpg`（NASA Blue Marble，公有領域）以 `tools/build_landmask.py` 產生。
-- 機型俯視剪影 `assets/silhouettes/*.png`：由站內各 3D 模型（`models/*.json`）以 `tools/build_silhouettes.py` 投影產生，屬各模型的衍生作品，沿用各模型原本的授權（多數為 GPL-2.0；DC-9 為 CC BY-NC-SA 4.0，見下方各模型說明）。
+- 機型俯視剪影 `assets/silhouettes/*.png`：由站內各 3D 模型（`models/*.json`）以 `tools/build_silhouettes.py` 投影產生，屬各模型的衍生作品，沿用各模型原本的授權（以各版本實際使用的模型為準）。
 
 - 首頁字體 **Barlow Condensed**（The Barlow Project Authors）與 **IBM Plex Mono**（IBM Corp.）採 **SIL Open Font License 1.1**，僅收錄未修改的拉丁子集 woff2 於 `assets/fonts/`，授權全文見同資料夾的 `OFL-*.txt`。
 
-- 3D 模型來源：[Flightradar24/fr24-3d-models](https://github.com/Flightradar24/fr24-3d-models)，
+- 18 型可動版（A220-100／300、A318／319／320、A330-343、A300-600ST、707-320B、717、727-200、747-8I、757-300、DC-9-32、MD-82、DC-10-30、MD-11、Dash 8-402、BAe 146-200）由本專案 Blender 腳本建立，提供網站 JSON、Blender 與 GLB。建模依據與限制見 [模型文件](models/blender/README.md)。舊靜態版及其衍生素材的來源與授權記錄保留如下。
+- 外部模型來源之一為 [Flightradar24/fr24-3d-models](https://github.com/Flightradar24/fr24-3d-models)，
   採 **GPL-2.0** 授權。本專案對模型的修改（格式轉換、部位分類）依同授權釋出，
   轉換工具 `tools/convert_fr24.py` 即為修改流程的完整原始碼。
-- Boeing 707、717、727-200、McDonnell Douglas DC-10-30 模型另行取自
+- Boeing 707、717、727-200、McDonnell Douglas DC-10-30 舊靜態版取自
   [FlightGear FGAddon](https://sourceforge.net/p/flightgear/fgaddon/HEAD/tree/trunk/Aircraft/)
   官方機庫（707 為「Lake of Constance Hangar」707，Copyright M.Kraus，GPL-3.0；
   717、727-200、DC-10-30 為 FGAddon 官方機庫，GPL-2.0+）。本專案將原始 AC3D（`.ac`）格式
   轉換為站內部位分件 JSON，共用解析器 `tools/ac3d_lib.py` 與各機型轉換腳本
   `tools/convert_ac3d_*.py` 為完整原始碼；貼圖／識別標誌未沿用來源檔案。
-- McDonnell Douglas MD-82、MD-11 模型取自第三方 FlightGear 社群維護專案
+- McDonnell Douglas MD-82、MD-11 舊靜態版取自第三方 FlightGear 社群維護專案
   [Octal450/MD-80](https://github.com/Octal450/MD-80)、
   [Octal450/MD-11](https://github.com/Octal450/MD-11)，皆為 **GPL-2.0** 授權
   （非 FGAddon 官方機庫，逐一確認過授權條款）。
-- McDonnell Douglas DC-9-30 模型取自
+- McDonnell Douglas DC-9-32 舊靜態版取自
   [FGMEMBERS-NONGPL/DC-9-32](https://github.com/FGMEMBERS-NONGPL/DC-9-32)，
   作者 **Lester Boffo**，採 **CC BY-NC-SA 4.0** 授權（非商業使用／具名歸屬／
   以同授權分享）——與其他機型的 GPL 授權不同，本站為非商業性質的興趣資料庫，
-  符合此授權範圍；轉出的 `models/dc9.json` 依 ShareAlike 條款同樣採
-  CC BY-NC-SA 4.0 釋出，若他人取用本站的 DC-9 模型資料，需比照遵守
+  符合此授權範圍；當時轉出的舊版 `models/dc9.json` 依 ShareAlike 條款同樣採
+  CC BY-NC-SA 4.0 釋出，若他人取用此舊版 DC-9 模型資料，需比照遵守
   非商業／具名歸屬／同授權分享三項條件，與站上其餘 GPL 授權的機型不同。
 - 網站程式碼與文案：自行撰寫。
 - 航空小知識的 `assets/knowledge/six-pack-*.jpg` 為 [Meggar 的實機六儀表照片](https://commons.wikimedia.org/wiki/File:Six_flight_instruments.JPG)裁切版本；六張裁圖均依原圖的 [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) 授權分享。`tools/crop_knowledge_instruments.py` 記錄裁切座標；其他知識照片的作者與授權逐張列於 `data/knowledge.json`。

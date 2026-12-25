@@ -83,7 +83,7 @@ def animate(precise_slides=False):
             neg=[(-t,v) for t,v in reversed(r['motion']) if t<=0]
             track=[(0,0)]+[(2.45+.46*t,v) for t,v in pos]+[(3.45-.46*t,v) for t,v in reversed(pos)]
             track+=[(3.58+.64*t,v) for t,v in neg]+[(5-.64*t,v) for t,v in reversed(neg)]
-        elif ch in ('cabin_doors','cargo_aft','cargo_fwd','nose_hatch','engine_access','fan_cowl','crew_door','service_door','lower_hold','canopy'):
+        elif ch in ('cabin_doors','cargo_aft','cargo_fwd','cargo_mid','cargo_bulk','stairs','nose_hatch','engine_access','fan_cowl','crew_door','service_door','lower_hold','canopy'):
             steps=r.get('motion',[(0,0),(1,1)])
             track=[(0,0)]+[(3.24+.74*t,v) for t,v in steps]+[(5-.74*t,v) for t,v in reversed(steps)]
         elif ch=='reverse':
@@ -91,9 +91,12 @@ def animate(precise_slides=False):
         elif ch=='wheels':
             track=[(0,0),(.76,.68),(2.26,1)]
         else:
-            track=[(0,0),(.82,1),(1.6,-1 if ch in ('ailerons','elevators','rudder') else .61),(2.24,0)]
+            track=[(0,0),(.82,1),(1.6,-1 if ch in ('ailerons','elevators','rudder','trim') else .61),(2.24,0)]
         # Asymmetric stops use the same per-side angular response as the viewer.
-        if ch!='cargo_aft' and r.get('motion') and r['motion'][0][0] < 0:
+        if ch=='steer' and key.startswith('body_steer_'):
+            # Steering dead band of the 747 body trucks, after downlock.
+            track=[(0,0),(2.30,0),(2.41,0),(2.63,.79),(2.7667,0),(2.9033,0),(3.04,-.79),(3.30,0),(3.43,0),(5,0)]
+        elif ch!='cargo_aft' and r.get('motion') and r['motion'][0][0] < 0:
             pos=[(t,x) for t,x in r['motion'] if t>=0]
             neg=[(-t,x) for t,x in reversed(r['motion']) if t<=0]
             track=[(.78*t,x) for t,x in pos]+[(1.2-.3*t,x) for t,x in reversed(pos)]

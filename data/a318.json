@@ -22,9 +22,9 @@
       },
       "en": "FUSELAGE",
       "summary": {
-        "zh": "A318 保留 A320 家族約 3.95 m 寬的每排六座機身，但縮短至約 31.44 m；典型每側有前後主艙門及一個翼上逃生出口。",
-        "en": "The A318 retains the A320 family's roughly 3.95 m-wide six-abreast body but shortens it to about 31.44 m; typically each side has forward/aft main doors and one overwing exit.",
-        "ja": "A318はA320ファミリー共通の幅約3.95 m・横6席胴体を約31.44 mまで短縮し、通常各側に前後ドアと翼上出口1か所を持ちます。"
+        "zh": "A318 保留 A320 家族約 3.95 m 寬的每排六座機身，但縮短至約 31.45 m；典型每側有前後主艙門及一個翼上逃生出口。",
+        "en": "The A318 retains the A320 family's roughly 3.95 m-wide six-abreast body but shortens it to about 31.45 m; typically each side has forward/aft main doors and one overwing exit.",
+        "ja": "A318はA320ファミリー共通の幅約3.95 m・横6席胴体を約31.45 mまで短縮し、通常各側に前後ドアと翼上出口1か所を持ちます。"
       },
       "specs": [
         [
@@ -388,9 +388,9 @@
     },
     "overview": {
       "summary": {
-        "zh": "A318 是 A320 家族最短的量產型，全長約 31.44 m、翼展 34.10 m；短粗機身、圓鼻、圓形短艙、上下翼尖擋板與特別加高的垂尾構成輪廓。",
-        "en": "The A318 is the shortest production A320-family member, about 31.44 m long with a 34.10 m span. Its stubby body, round nose and nacelles, upper/lower tip fences and unusually tall fin define it.",
-        "ja": "A318は全長約31.44 m、翼幅34.10 mでA320ファミリー最短の量産型です。短い胴体、丸い機首とナセル、上下翼端フェンス、特に高い垂尾が特徴です。"
+        "zh": "A318 是 A320 家族最短的量產型，全長約 31.45 m、翼展 34.10 m；短粗機身、圓鼻、圓形短艙、上下翼尖擋板與特別加高的垂尾構成輪廓。",
+        "en": "The A318 is the shortest production A320-family member, about 31.45 m long with a 34.10 m span. Its stubby body, round nose and nacelles, upper/lower tip fences and unusually tall fin define it.",
+        "ja": "A318は全長約31.45 m、翼幅34.10 mでA320ファミリー最短の量産型です。短い胴体、丸い機首とナセル、上下翼端フェンス、特に高い垂尾が特徴です。"
       },
       "fact": {
         "zh": "它與 737-600 幾乎等長；A318 的機身更寬、離地更高、主輪收起後有艙門遮蔽，垂尾也因短胴穩定需求而明顯加高。",
@@ -561,7 +561,7 @@
     "尺寸": [
       [
         "全長",
-        "31.44 m（103 ft 2 in）"
+        "31.45 m（103 ft 2 in）"
       ],
       [
         "翼展",

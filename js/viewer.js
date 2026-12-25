@@ -37,7 +37,7 @@ function takeoffSupport(modelId, airplane, pivots, groups, smooth){
   }
   for (const side of ["L","R"]){
     switch (modelId){
-      case "belugaxl": case "c929": case "c939": case "an8": case "an10": case "an12":
+      case "a333": case "beluga": case "b753": case "b748": case "b707": case "dc10": case "md11": case "belugaxl": case "c929": case "c939": case "an8": case "an10": case "an12":
       case "an22": case "an70": case "an71": case "an72": case "an74": case "an124": case "an178":
       case "b779": case "b77f": case "b78x": case "b763f":
       case "a338": case "a339": {
@@ -71,6 +71,11 @@ function takeoffSupport(modelId, airplane, pivots, groups, smooth){
       }
     });
   }
+  // Douglas trijets have an offset centre axle (30 in behind the main
+  // bogie centre). Compress its oleo as the nose rises on the runway.
+  const centre = (modelId==="dc10" || modelId==="md11") && pivots.gear_center;
+  const relaxedY = centre && centre.position.y;
+  const setback = centre && pivots.bogie_L.userData.base.x - pivots.wheel_center.userData.base.x;
   function clearance(angle){
     let low=Infinity;
     const sin=Math.sin(angle), cos=Math.cos(angle);
@@ -91,13 +96,17 @@ function takeoffSupport(modelId, airplane, pivots, groups, smooth){
       // Blend to the free-hanging pitch, then hand back to the retraction cam.
       const rearPivot = modelId==="b78x" || modelId==="b779";
       const free = Math.max(rearPivot ? .55*smooth((time-4.7)/1.3) : 0, smooth((time-6)/.72));
+      if (centre) centre.position.y = relaxedY + setback * Math.tan(angle) * (1-free);
       for (const {joint,pitch,native} of trucks){
         if (native && gear>=.089) continue;
         const stow = native ? 1 : 1-smooth(gear/.145);
         joint.rotation.z = (free*pitch - (1-free)*angle)*stow;
       }
     },
-    reset(){ for (const {joint} of trucks) joint.rotation.z=0; },
+    reset(){
+      for (const {joint} of trucks) joint.rotation.z=0;
+      if (centre) centre.position.y=relaxedY;
+    },
     clearance
   };
 }
@@ -286,7 +295,7 @@ function loadData(){
   if (local){
     try { return Promise.resolve(JSON.parse(local)); } catch {}
   }
-  return fetch(`data/${MODEL_ID}.json?v=428`).then(r => { if(!r.ok) throw 0; return r.json(); });
+  return fetch(`data/${MODEL_ID}.json?v=442`).then(r => { if(!r.ok) throw 0; return r.json(); });
 }
 
 // 3D 模型是可選的（尚未建模的機型只有規格文案，
@@ -295,7 +304,7 @@ function loadData(){
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetch(`models/${MODEL_ID}.json?v=428`).then(r => r.ok ? r.json() : null).catch(() => null)
+  fetch(`models/${MODEL_ID}.json?v=443`).then(r => r.ok ? r.json() : null).catch(() => null)
 ]).then(([DATA, MODEL]) => init(DATA, MODEL || { parts: {}, anchors: {}, meta: {} }))
   .catch(() => fail(I18N.t("viewer.loaderror").replace("{id}", MODEL_ID)));
 
@@ -438,7 +447,7 @@ function init(DATA, MODEL){
 
   let liveryTex = null;
   if (MODEL.texture){
-    liveryTex = new THREE.TextureLoader().load(MODEL.texture + (MODEL.texture.startsWith("models/textures/") ? "?v=428" : ""));
+    liveryTex = new THREE.TextureLoader().load(MODEL.texture + (MODEL.texture.startsWith("models/textures/") ? "?v=442" : ""));
     liveryTex.flipY = false;          // glTF UV 原點在左上
     liveryTex.anisotropy = 4;
   }
@@ -1796,7 +1805,7 @@ function init(DATA, MODEL){
       [electric ? {zh:"電動馬達",en:"Electric motor",ja:"電動モーター"} : {zh:"引擎", en:"Engines", ja:"エンジン"}, ["engine-speed", "reverse", "fan_cowl", "engine_access", "cooling_L", "cooling_R", "pitch", "propbrake", "mast"]],
       [{zh:"雷達", en:"Radar", ja:"レーダー"}, ["radome"]],
       [{zh:"空中攝影", en:"Aerial survey", ja:"航空撮影"}, ["photo_ports"]],
-      [{zh:"貨艙", en:"Cargo", ja:"貨物室"}, ["loading", "nose_hatch", "swingtail", "cargo", "tailprop", "main_cargo", "cargo_fwd", "cargo_aft", "bulk_door", "lower_hold"]],
+      [{zh:"貨艙", en:"Cargo", ja:"貨物室"}, ["loading", "nose_hatch", "swingtail", "cargo", "tailprop", "main_cargo", "cargo_fwd", "cargo_mid", "cargo_aft", "cargo_bulk", "bulk_door", "lower_hold"]],
       [{zh:"客艙", en:"Cabin", ja:"客室"}, ["cabin_doors","crew_door","service_door","stairs","canopy"]]
     ];
     const content = document.createElement("div");
@@ -1892,7 +1901,7 @@ function init(DATA, MODEL){
             for (const id of ["gear","fan_cowl","engine_access"]) if (articulation[id]) setChannel(id,0);
           }
           if (["gear","fan_cowl","engine_access"].includes(c.id) && articulation.reverse) setChannel("reverse",0);
-          const groundEquipment = ["wing_fold","nose_hatch","main_cargo","tailprop","cargo","stairs","propbrake","cargo_fwd","cargo_aft",
+          const groundEquipment = ["wing_fold","nose_hatch","main_cargo","tailprop","cargo","stairs","propbrake","cargo_fwd","cargo_mid","cargo_aft","cargo_bulk",
                                    "bulk_door","lower_hold","cabin_doors","crew_door","service_door","fan_cowl","engine_access","swingtail"];
           if (["fan_cowl","engine_access","mast"].includes(c.id)) setEngineSpeed(0);
           if (c.id === "gear"){

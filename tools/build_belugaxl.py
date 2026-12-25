@@ -290,6 +290,10 @@ class XLWing:
     """A330-700L 2-2-0 plan view. Use the diagram for station ratios,
     A330 structure for the leading-edge split. Foil thickness, seal and
     actuator geometry are visual approximations in metres."""
+    shift=0.
+    fence_sweep=1.75
+    fence_taper=.94
+    fence_span=1.143
     kink=9.23
     tip=29.
     slats=[(4.28,8.82),(9.98,13.025),(13.035,16.245),(16.255,19.472),
@@ -304,8 +308,8 @@ class XLWing:
             panels.open_wheel_bay(ob,*air.MAIN[:2],2.75,air.ROOF)
 
     def build(self,side,tag):
-        le=lambda y:19.24+.632*y
-        te=lambda y:32.28+.062*y+.286*max(0,y-self.kink)
+        le=lambda y:self.shift+19.24+.632*y
+        te=lambda y:self.shift+32.28+.062*y+.286*max(0,y-self.kink)
         w=d.Surface(le,te,lambda y:4.515+.081*y,lambda y:.133-.00139*y,
                     (0,1,0),(0,0,1),side)
         spans=[(a+.021,b-.021) for a,b in zip(self.spoilers,self.spoilers[1:])]
@@ -449,12 +453,12 @@ class XLWing:
                 if y<3.8 and v.co.z>5.046:v.co.z=5.046
         # Short swept A330ceo tip fence. The A330neo sharklet is not fitted.
         def station(v):
-            return P(w.le(29)+1.75*v,side*(29+1.143*v),w.height(29)+1.32*v**1.65)
+            return P(w.le(29)+self.fence_sweep*v,side*(29+self.fence_span*v),w.height(29)+1.32*v**1.65)
         width=w.te(29)-w.le(29)
         rows=[]
         for v in span(0,1,20):
             n=Vector((0,-side*1.32*1.65*v**.65,1.143)).normalized()
-            chord=width*(1-.94*v)
+            chord=width*(1-self.fence_taper*v)
             rows.append([station(v)+Vector((-f*chord,0,0))+n*(h*chord*max(.002,d.naca(f,.081)))
                     for h in (1,-1) for f in [.5-.5*cos(i*pi/16) for i in (range(17) if h>0 else reversed(range(17)))]])
         strip('Tip transition '+tag,rows[:8],'white','wingtip',None,True,True)
@@ -526,7 +530,7 @@ def seals(side,tag):
     # retraction still exposes the interior and the unloaded bogies.
     def bridge(name,key,rows):
         strip(name+' '+tag,rows,'trim','gear',key)
-    for k,lo,hi in [('fwd',4.31,7.4),('leg',7.4,8.99)]:
+    for k,lo,hi in [('fwd',air.NOSE[0],NLG-.78),('leg',NLG-.78,air.NOSE[1])]:
         key='nose_door_'+k+'_'+tag
         if side==1:
             bridge('Nose centre seal',key,[[P(s,y,panels.lower_shell(LOW,s,0)+.018)
@@ -559,7 +563,7 @@ def seals(side,tag):
            [[pt(MAIN+dx,y,.039) for dx in (-.565,.565)] for y in [5.098,5.173]])
 
 
-def undercarriage():
+def undercarriage(forward_drop=.065):
     # Reuse the A330 trunnion, bogie pitch joint, steering and door layout.
     # Footprint from 7-2-0: twin nose, four wheels per truck, 1.98 m axles.
     original=d.wheel
@@ -578,7 +582,7 @@ def undercarriage():
             for leaf in ('fwd','leg'):
                 r=d.RIG['nose_door_'+leaf+'_'+tag]
                 hub=r['object']
-                hub.location.z-=.065 if leaf=='fwd' else .045
+                hub.location.z-=forward_drop if leaf=='fwd' else .045
                 r['pivot']=tuple(hub.location)
                 bpy.context.view_layer.update()
                 for ob in hub.children:ob.matrix_parent_inverse=hub.matrix_world.inverted()
@@ -601,16 +605,16 @@ def undercarriage():
                 h=2.03+i*.168
                 rod('Oleo collar',A(.04,0,h),A(.04,0,h+.072),.216,'control','gear',leg)
             # Nose gear taxi and landing lights on the moving upper leg.
-            rod('Lamp bracket',P(8.17,0,1.315),P(8.056,.31*side,1.315),.035,'steel','gear','gear_nose')
-            rod('Taxi lamp',P(8.112,.267*side,1.332),P(7.967,.267*side,1.332),.099,'trim','gear','gear_nose')
-            rod('Lamp lens',P(7.966,.267*side,1.332),P(7.947,.267*side,1.332),.085,'white','gear','gear_nose')
+            rod('Lamp bracket',P(NLG-0.010,0,1.315),P(NLG-0.124,.31*side,1.315),.035,'steel','gear','gear_nose')
+            rod('Taxi lamp',P(NLG-0.068,.267*side,1.332),P(NLG-0.213,.267*side,1.332),.099,'trim','gear','gear_nose')
+            rod('Lamp lens',P(NLG-0.214,.267*side,1.332),P(NLG-0.233,.267*side,1.332),.085,'white','gear','gear_nose')
     finally:d.wheel=original
 
 
-def trent(side,tag):
+def trent(side,tag,lip=19.58,offset=9.35,throat=1.177):
     # Rolls-Royce Trent 700: 26 swept blades, 97.4 in fan, common nozzle.
     # The four pivoting reverse doors are distinct from cowl maintenance.
-    origin=P(19.58,side*9.35,2.61)
+    origin=P(lip,side*offset,2.61)
     x,y,z=origin
     def ring(n,profile,color,key=None,caps=False):
         d.revolve(n+' '+tag,origin,profile,color,'engine',key,sides=68,caps=caps)
@@ -621,7 +625,7 @@ def trent(side,tag):
     ring('Lip',[(.23,1.14),(.091,1.129),(.043,1.161),(.008,1.212),
              (0,1.265),(.023,1.324),(.066,1.36),(.197,1.421)],'steel')
     ring('Inlet',[(.197,1.421),(.42,1.476),(.77,1.507),(1.36,1.525)],'white')
-    ring('Acoustic liner',[(.23,1.14),(.49,1.177),(.85,1.255),(1.15,1.254)],'trim')
+    ring('Acoustic liner',[(.23,1.14),(.49,throat),(.85,1.255),(1.15,1.254)],'trim')
     ring('Fan backing',[(1.13,1.255),(1.19,1.253)],'dark',caps=True)
     fan=c.rotor('fan_'+tag,origin,55)
     profile=[(.9,.24,-.15),(.78,.58,-.097),(.69,.98,.013),(.665,1.236,.087),

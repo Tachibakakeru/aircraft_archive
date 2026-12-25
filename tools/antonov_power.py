@@ -6,7 +6,7 @@ from build_an8 import rail,curve
 
 def P(s,y,h):return Vector((d.X(s),y,h))
 
-def rotor(tag,s,y,z,pw):
+def rotor(tag,s,y,z,pw,reverse=False):
     k='prop_'+tag
     p=P(s,y,z)
     spin(k,p,(-1,0,0),269 if pw else 226,'engine')
@@ -22,7 +22,12 @@ def rotor(tag,s,y,z,pw):
         a=tau*i/count+rad(17 if pw else 42)
         axis=Vector((0,cos(a),sin(a)))
         key=k+'_'+str(i)
-        joint(key,p,axis,rad(-61 if pw else -57),'pitch','engine',k)
+        parent=k
+        if reverse:
+            parent=k+'_beta_'+str(i)
+            joint(parent,p,axis,rad(39),'reverse','engine',k)
+            rod('Pitch bearing',p+axis*.203,p+axis*.263,.088,'steel','engine',parent)
+        joint(key,p,axis,rad(-61 if pw else -57),'pitch','engine',parent)
         rod('Blade cuff',p+axis*(root-.087),p+axis*(root+.091),.079 if pw else .096,'steel','engine',key,24)
         # Keep the blade tip on its specified circle even with the R408
         # sweep. Chord and twist are visual fits, not airfoil design data.
@@ -40,7 +45,7 @@ def rotor(tag,s,y,z,pw):
                 r=math.sqrt((f*radius)**2-u*u)
                 return P(s+a*sin(twist)+b*cos(twist),y+r*axis.y+u*axis.z,z+r*axis.z-u*axis.y)
             return [xyz(t) for t in span(0,tau,22)[:-1]]
-        for a,b,mat,n in ((root/radius,.239,'steel',7),(.239,.951,'dark' if pw else 'blade',32),(.951,1,'gold',12)):
+        for a,b,mat,n in (((.352 if reverse else root)/radius,.239,'steel',7),(.239,.951,'dark' if pw else 'blade',32),(.951,1,'gold',12)):
             strip('Swept blade' if pw else 'AV blade',[row(v) for v in span(a,b,n)],mat,'engine',key,True,True)
 
 def installation(j,tag,s,y,z,pw,lo,hi,half,floor):

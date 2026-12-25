@@ -22,14 +22,14 @@
       },
       "en": "FUSELAGE",
       "summary": {
-        "zh": "727-200全長46.69公尺、機身寬3.76公尺，沿用707六人並排截面；後機腹可見內建登機梯，讓飛機在缺乏地勤設備時自主上下客。",
-        "en": "The 727-200 is 46.69 m long and 3.76 m wide, retaining the 707 six-abreast cross-section. An integral aft ventral stair allowed boarding without ground equipment.",
-        "ja": "727-200は全長46.69 m、胴体幅3.76 mで707の横6席断面を継承し、後部腹面の内蔵階段で地上設備なしでも搭乗できました。"
+        "zh": "727-200全長46.68公尺、機身寬3.76公尺，沿用707六人並排截面；後機腹可見內建登機梯，讓飛機在缺乏地勤設備時自主上下客。",
+        "en": "The 727-200 is 46.68 m long and 3.76 m wide, retaining the 707 six-abreast cross-section. An integral aft ventral stair allowed boarding without ground equipment.",
+        "ja": "727-200は全長46.68 m、胴体幅3.76 mで707の横6席断面を継承し、後部腹面の内蔵階段で地上設備なしでも搭乗できました。"
       },
       "specs": [
         [
           "全長",
-          "46.69 m"
+          "46.68 m"
         ],
         [
           "機身寬度",
@@ -593,7 +593,7 @@
     "尺寸": [
       [
         "全長",
-        "46.69 m（153 ft 2 in）"
+        "46.68 m（153 ft 2 in）"
       ],
       [
         "翼展",

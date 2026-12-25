@@ -19,7 +19,7 @@ SHORT=MODEL=='a338'
 assert NEO or MODEL in ('c919','a35k')
 WIDE=NEO or MODEL=='a35k'
 SIDES=((1,'L'),(-1,'R'))
-if NEO:
+def a330_geometry(SHORT):
     # A330 AC (Dec 2025) figs 2-2-0, 2-7-0, 7-2-0. The shorter airframe
     # loses separate plugs ahead and aft of the wing, and gets the taller fin.
     SHIFT=3.195 if SHORT else 0.
@@ -41,6 +41,11 @@ if NEO:
     ROOF,PIVOT=5.24,4.01
     DOORS=(5.85,14.56,32.77,45.63) if SHORT else (5.85,17.74,35.96,50.96)
     CARGO=((9.53,2.70,2.78,1.68),(38.98 if SHORT else 44.36,2.72,2.88,1.68))
+    return locals()
+
+AFT=0.
+if NEO:
+    globals().update(a330_geometry(SHORT))
 elif WIDE:
     L,TIP,FIN=73.79,32.375,17.26
     NLG,BASE,TRACK=4.63,32.484,10.734
@@ -206,7 +211,7 @@ def wing(side,tag,plan=None):
         rise,sweep=.96,2.10
     w=d.Surface(le,te,h,tc,(0,1,0),UP,side)
     spans=plan.spans if plan else [(a+.034,b-.034) for a,b in zip(spoilers,spoilers[1:])]
-    box=w.spoiler_box('Wing torsion box '+tag,[1.2,root,kink,tip],.17,.70,'white',spans,.485,.665)
+    box=w.spoiler_box('Wing torsion box '+tag,[1.2,root,kink,tip]+getattr(plan,'extra_stations',[]),.17,.70,'white',spans,.485,.665)
     def cut(ob):
         # Narrow high pocket under the fuselage, shallow outboard cut below
         # the rear spar. A single roof height can punch through the upper skin.
@@ -403,7 +408,9 @@ def bay(side,tag,kit=None):
         crown=4.61 if NEO else 4.78 if WIDE else 3.105
         if NEO and 3.18<=y<4.42:crown=4.36+.13*(y-3.18)
         return min(max(crown,ROOF-.02-12*max(0,y-edge)),underside(front,y)+max(.16,(outer-y)*1.53))
-    ys=[outer*i/120 for i in range(121)]
+    # With a separate forward-retracting centre leg, keep its aperture open.
+    inner=getattr(kit,'center_width',0)
+    ys=[inner+(outer-inner)*i/120 for i in range(121)]
     for s in (front,end):
         wall=[(X(s),side*y,z) for y in ys for z in (underside(s,y),roof(y))]
         d.mesh('Wheel bay shoulder jamb',wall,d.grid_faces(len(ys),2,False,False),'white','wing')
@@ -413,7 +420,7 @@ def bay(side,tag,kit=None):
         # Close the outer end of the well under the wing skin.
         verts=[(X(s),side*outer,z) for s in (front,end) for z in (underside(s,outer),roof(outer))]
         d.mesh('Wheel bay shoulder return',verts,[(0,1,3,2)],'white','wing')
-    keel=[(X(s),side*y,underside(s,y)) for s in (front,end) for y in (0,root*.5,root-(.002 if kit else .012))]
+    keel=[(X(s),side*y,underside(s,y)) for s in (front,end) for y in (inner,(inner+root)*.5,root-(.002 if kit else .012))]
     d.mesh('Keel',keel,d.grid_faces(2,3,False,False),'white','gear')
     key='main_door_inner_'+tag
     if kit and not WIDE:

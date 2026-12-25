@@ -1,97 +1,6 @@
 {
-  "staticCount": 18,
-  "staticModels": [
-    {
-      "id": "cs100",
-      "name": "Airbus A220-100",
-      "source": "Flightradar24/fr24-3d-models (GPL-2.0)"
-    },
-    {
-      "id": "cs300",
-      "name": "Airbus A220-300",
-      "source": "Flightradar24/fr24-3d-models (GPL-2.0)"
-    },
-    {
-      "id": "a318",
-      "name": "Airbus A318",
-      "source": "Flightradar24/fr24-3d-models (GPL-2.0)"
-    },
-    {
-      "id": "a319",
-      "name": "Airbus A319",
-      "source": "Flightradar24/fr24-3d-models (GPL-2.0)"
-    },
-    {
-      "id": "a320",
-      "name": "Airbus A320",
-      "source": "Flightradar24/fr24-3d-models (GPL-2.0)"
-    },
-    {
-      "id": "a333",
-      "name": "Airbus A330-300",
-      "source": "Flightradar24/fr24-3d-models (GPL-2.0)"
-    },
-    {
-      "id": "beluga",
-      "name": "Airbus Beluga",
-      "source": "Flightradar24/fr24-3d-models (GPL-2.0)"
-    },
-    {
-      "id": "b748",
-      "name": "Boeing 747-8",
-      "source": "Flightradar24/fr24-3d-models (GPL-2.0)"
-    },
-    {
-      "id": "b753",
-      "name": "Boeing 757-300",
-      "source": "Flightradar24/fr24-3d-models (GPL-2.0)"
-    },
-    {
-      "id": "dc9",
-      "name": "McDonnell Douglas DC-9-30",
-      "source": "FlightGear FGMEMBERS-NONGPL/DC-9-32（https://github.com/FGMEMBERS-NONGPL/DC-9-32），作者 Lester Boffo，AC3D 模型轉換，CC BY-NC-SA 4.0（非商業使用），未含貼圖"
-    },
-    {
-      "id": "md80",
-      "name": "McDonnell Douglas MD-82",
-      "source": "FlightGear Octal450/MD-80（https://github.com/Octal450/MD-80）AC3D 模型轉換（GPL-2.0），未含貼圖"
-    },
-    {
-      "id": "dc10",
-      "name": "McDonnell Douglas DC-10-30",
-      "source": "FlightGear FGAddon 官方機庫 McDonnell Douglas DC-10-30 AC3D 模型轉換（GPLv2+），未含貼圖"
-    },
-    {
-      "id": "md11",
-      "name": "McDonnell Douglas MD-11",
-      "source": "FlightGear Octal450/MD-11（https://github.com/Octal450/MD-11）AC3D 模型轉換（GPL-2.0），未含貼圖；垂尾無獨立命名物件，以方向舵（rudder.l/rudder.u）代表"
-    },
-    {
-      "id": "q400",
-      "name": "Bombardier Dash 8 Q400",
-      "source": "Flightradar24/fr24-3d-models (GPL-2.0)"
-    },
-    {
-      "id": "bae146",
-      "name": "BAe 146",
-      "source": "Flightradar24/fr24-3d-models (GPL-2.0)"
-    },
-    {
-      "id": "b707",
-      "name": "Boeing 707-320",
-      "source": "FlightGear FGAddon 「Lake of Constance Hangar」 Boeing 707（Copyright M.Kraus，GPLv3）AC3D 模型轉換，未含貼圖（原始貼圖檔另行處理）"
-    },
-    {
-      "id": "b717",
-      "name": "Boeing 717",
-      "source": "FlightGear FGAddon 官方機庫 Boeing 717-200 AC3D 模型轉換（GPLv2+），未含貼圖"
-    },
-    {
-      "id": "b727",
-      "name": "Boeing 727-200",
-      "source": "FlightGear FGAddon 官方機庫 Boeing 727-230 AC3D 模型轉換（GPLv2+），未含貼圖；來源檔案命名不完整，部分部位依幾何位置人工比對分類"
-    }
-  ],
+  "staticCount": 0,
+  "staticModels": [],
   "legacyMotionCount": 25,
   "legacyMotionModels": [
     {
@@ -195,7 +104,7 @@
       "name": "Schleicher ASK 21"
     }
   ],
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "fleetCount": 210,
   "modelCount": 210,
   "missingCount": 0,

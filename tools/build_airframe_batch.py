@@ -39,6 +39,18 @@ failed=[]
 for id in args:
     if id.startswith('--'):continue
     if id in ('belugaxl','l410ng','visionjet','acj220','baron','seminole','p2006t','icona5','an8','an22','an70','an71','an72','an74','an124','an140','an148','an158','an178','an2','an14','an28','an38','extrang'):script=id
+    elif id in ('a318','a319','a320'):script='a32ceo'
+    elif id in ('a333',):script='a333'
+    elif id in ('beluga',):script='beluga'
+    elif id in ('b753',):script='b753'
+    elif id in ('b748',):script='b748'
+    elif id in ('dc9','md80','b717',):script='dc9_family'
+    elif id in ('b707',):script='b707'
+    elif id in ('b727',):script='b727'
+    elif id in ('dc10','md11',):script='dc10_md11'
+    elif id in ('q400',):script='q400'
+    elif id in ('bae146',):script='bae146'
+    elif id in ('cs100','cs300'):script='a220'
     elif id in ('c929','c939'):script='comac_studies'
     elif id in ('p2012','p2012stol'):script='traveller'
     elif id in ('xcub','carboncub'):script='cubpair'

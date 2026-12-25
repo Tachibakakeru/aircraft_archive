@@ -144,7 +144,7 @@ for model in ids:
     if model=='an140':
         from check_an140 import imported_timing
         imported_timing(scene,surfaces)
-    if model in ('an71','an72','an74','an140','an148','an158','an178','an124','l410ng','visionjet','acj220','baron','kingair260','kingair360','kingair360er','seminole','da42','da62','p2006t','icona5','an8','an10','an12','an70','an22','an24','an26','an30','an32','an132'):
+    if model in ('an71','an72','an74','an140','an148','an158','an178','an124','l410ng','visionjet','acj220','cs100','cs300','a318','a333','beluga','b753','b748','dc9','md80','b717','b707','b727','dc10','md11','q400','bae146','a319','a320','baron','kingair260','kingair360','kingair360er','seminole','da42','da62','p2006t','icona5','an8','an10','an12','an70','an22','an24','an26','an30','an32','an132'):
         steering=next(r['id'] for r in surfaces if r['channel']=='steer')
         for f in range(1,int(2.26*rate)+1):
             scene.frame_set(f)
