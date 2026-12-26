@@ -63,7 +63,7 @@ def wheels(m,rig,S,extension):
 
 def check_structure(m,model='an148'):
     long=model=='an158'
-    length=30.83 if long else 29.13
+    length=31.63 if long else 29.13
     S=length/12
     from check_transport_motion import tree
     parts=m['parts']
@@ -75,7 +75,7 @@ def check_structure(m,model='an148'):
         seq=s.get('motion',[])
         assert all(b[0]>a[0] for a,b in zip(seq,seq[1:]))
     assert set(m['anchors'])==set(parts)
-    assert {x['id'] for x in m['controls']}=={s['channel'] for s in joints if 'rpm' not in s}
+    assert {x['id'] for x in m['controls']}==({s['channel'] for s in joints if 'rpm' not in s} | ({'trim'} if any(s.get('pitchBias') for s in joints) else set()))
     entries=sum(parts.values(),[])+sum((s['e'] for s in joints),[])
     v,f=geometry(entries)
     dim=np.ptp(v,axis=0)*S
@@ -163,11 +163,11 @@ def combined(rig,steps,S,extension,*,transport=False):
 
 def imported_timing(scene,rows,source=False,model='an148'):
     import check_an140 as flight
-    flight.imported_timing(scene,rows,source,scale=30.83/12 if model=='an158' else S,jet=True)
+    flight.imported_timing(scene,rows,source,scale=31.63/12 if model=='an158' else S,jet=True)
 
 def check(steps,folder,model='an148'):
     assert model in ('an148','an158')
-    length,extension=(30.83,1.15) if model=='an158' else (29.13,0)
+    length,extension=(31.63,1.15) if model=='an158' else (29.13,0)
     m=json.loads((folder/(model+'.json')).read_bytes())
     structural=check_structure(m,model) if folder==ROOT else set()
     rig=Rig(m)

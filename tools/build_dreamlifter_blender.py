@@ -573,6 +573,8 @@ def export_model(model_id, blend_name, source, control_specs, anchor_points, con
                texture=None, parts=parts, anchors=anchors, surfaces=surfaces, controls=controls)
     if takeoff:
         out['meta'].update(takeoff)
+    import pitch_trim
+    pitch_trim.configure(out)
     (ROOT/f'models/{model_id}.json').write_text(json.dumps(out, separators=(',', ':')), encoding='utf-8')
     # Editable .blend uses the same piecewise linear travel as the viewer.
     bpy.context.preferences.edit.keyframe_new_interpolation_type = 'LINEAR'
@@ -585,6 +587,7 @@ def export_model(model_id, blend_name, source, control_specs, anchor_points, con
             ob.keyframe_insert('location', frame=1+60*ob.get('slideEnd', 1))
     scene = bpy.context.scene
     scene.frame_end = configure_demo() if configure_demo else 61
+    pitch_trim.animate(out, RIG, scene)
     scene.frame_set(1)
     scene.unit_settings.system = 'METRIC'
     bpy.context.preferences.filepaths.save_version = 0

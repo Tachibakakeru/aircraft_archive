@@ -46,7 +46,9 @@ def check_structure(m):
     for part in ('Hold deck','Forward bulkhead','Frame rib','Tie rail','Display',
                  'Monorail','Hold light','Flight deck','Nose roof','Flight seat','Divider','Flight backrest'):
         if body.overlap(solid(part)):issues.add('Protrudes '+part)
-    assert {r['channel'] for r in s.values() if 'rpm' not in r}=={x['id'] for x in m['controls']}
+    channels={r['channel'] for r in s.values() if 'rpm' not in r}
+    if any(r.get('pitchBias') for r in s.values()):channels.add('trim')
+    assert channels=={x['id'] for x in m['controls']}
     assert sum('rpm' in r for r in s.values())==8
     for name,count in [('gear',25),('wheels',7),('steer',1),('pitch',56),('reverse',56),
                        ('cabin_doors',7),('cargo_aft',4),('spoilers',6),('slats',14),('flaps',20)]:

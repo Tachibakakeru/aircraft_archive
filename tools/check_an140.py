@@ -135,6 +135,8 @@ def imported_timing(scene,rows,source=False,*,scale=S,jet=False,loading=None):
     joints={r['id']:dict(r) for r in rows}
     for r in joints.values():
         if 'rpm' in r:r.update(channel='spin',angle=2*np.pi*r['rpm']/60)
+    from pitch_trim import demo
+    has_bias=any('pitchBias' in r for r in joints.values())
     peak=(0,None)
     count=0
     offsets=(np.zeros(3),np.array([.218,.136,-.34]))
@@ -153,6 +155,8 @@ def imported_timing(scene,rows,source=False,*,scale=S,jet=False,loading=None):
                  pitch=normal,flaps=normal,rudder=linear([0,.82,1.6,2.24],[0,1,-1,0]),
                  spoilers=signed,ailerons=signed,elevators=signed,trim=signed,yaw_trim=signed,ail_trim=signed,
                  cabin_doors=hatch,lower_hold=hatch,cargo_fwd=hatch,service_door=hatch,engine_access=hatch)
+        if has_bias:
+            cmd['trim']=demo(i/(600 if loading else 300))
         if jet:
             cmd.update(spin=linear([0,.36,1.82,2.30],[0,.14,1.6,1.76]),spoilers=normal,slats=normal,
                        ailerons=cmd['rudder'],crew_door=hatch,cargo_aft=hatch)

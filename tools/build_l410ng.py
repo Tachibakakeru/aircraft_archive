@@ -236,6 +236,8 @@ def sponson(side,tag):
         rod('Swing brace',P(6.6+.248*f,1.493*side,1.047),P(6.6,1.62*side,.38),.027,'white','gear',key)
     tube('Torque link',[P(s,side*y,z) for s,y,z in [(6.6,1.56,.737),(6.785,1.565,.627),(6.60,1.61,.485)]],
          .015,'steel','gear',key)
+    tube('Brake hose',[P(s,y*side,h) for s,y,h in [(6.54,1.48,.894),(6.535,1.542,.74),(6.49,1.555,.593),(6.572,1.634,.448),(6.64,1.69,.411)]],.011,'ink','gear',key)
+    rod('Torque bush',P(6.785,side*1.529,.627),P(6.785,side*1.601,.627),.023,'white','gear',key)
     key2='wheel_'+tag
     joint(key2,centre,(0,1,0),5*tau,'wheels','gear',key)
     braked_wheel('Main '+tag,centre,key2,.378,.244)
@@ -294,7 +296,18 @@ def tail():
             lambda y:.111,(0,1,0),(0,0,1),side)
         w.solid('Stabilizer nose',[0,1.46,3.31],0,.132,'ink','hstab',nf=14)
         w.solid('Stabilizer spar',[0,1.46,3.31],.132,.63,'white','hstab',nf=14)
-        w.hinged('elevator_'+tag,.287,3.275,.654,rad(24),'elevators','hstab','control',(0,0,1))
+        from pitch_trim import tab_joint
+        k='elevator_'+tag
+        trim='trim_'+tag
+        p=w.point(.287,.654)
+        joint(k,p,w.point(3.275,.654)-p,side*rad(24),'elevators','hstab')
+        a,b=.597,2.178
+        w.solid('Elevator front',[.287,a,b,3.275],.654,.877,'control','hstab',k)
+        for left,right in ((.287,a-.012),(b+.012,3.275)):
+            w.solid('Elevator edge',[left,right],.877,1,'control','hstab',k)
+        tab_joint(trim,w.point(a,.889),w.point(b,.889),k,16,13)
+        w.solid('Elevator trim tab',[a,b],.889,1,'white','hstab',trim)
+        rod('Trim hinge',w.point(a,.884),w.point(b,.884),.004,'steel','hstab',trim)
         w.solid('Stabilizer cap',[3.31,3.375],0,1,'red','hstab',nf=16)
         foil('Ventral strake',[(P(11.63,.258*side,1.58),1.95),(P(11.56,.333*side,1.304),1.665),
                 (P(11.52,.35*side,1.227),1.183)],(-1,0,0),(0,1,0),'white','vstab',tc=.033)
@@ -332,6 +345,15 @@ def engine(side,tag):
     for i in range(3):
         tube('Fuel line',[P(s,y+side*(.258+.019*sin(7*s)),z+.088*(i-1)) for s in span(a,b,13)],
              .011,'gold' if i==1 else 'steel','engine')
+    for s in (4.753,4.947,5.128):
+        for t in span(0,tau,19)[:-1]:
+            p=P(s,y+.242*sin(t),z+.242*cos(t))
+            rod('Flange stud',p,p+Vector((.041,0,0)),.009,'ink','engine',None,6)
+    for dz in (-.101,.119):
+        p=P(4.982,y+.277*side,z+dz)
+        rod('Service filter',p,p+Vector((-.219,0,0)),.043,'white','engine',None,16)
+        rod('Filter nut',p,p+Vector((.019,0,0)),.023,'trim','engine',None,6)
+        tube('Oil feed',[p,P(4.86,y+.29*side,z+dz),P(4.77,y+.259*side,z+.144)],.011,'ink','engine')
     rod('Drive shaft',P(4.171,y,z),P(4.39,y,z),.125,'trim','engine',None,32)
     # A rolled, flattened D-shaped intake lip and a recessed ramp.
     def duct(s,r):
@@ -350,7 +372,7 @@ def engine(side,tag):
 
 LABELS={
     'ailerons':('副翼','Ailerons','補助翼'),'flaps':('雙縫襟翼','Double-slotted flaps','二重隙間フラップ'),
-    'elevators':('升降舵','Elevators','昇降舵'),'rudder':('方向舵','Rudder','方向舵'),
+    'elevators':('升降舵','Elevators','昇降舵'),'trim':('配平','Trim','トリム'),'rudder':('方向舵','Rudder','方向舵'),
     'spoilers':('地面擾流板','Ground spoilers','グラウンドスポイラー'),
     'gear':('起落架','Landing gear','降着装置'),'wheels':('機輪','Wheels','車輪'),
     'steer':('前輪轉向','Nose steering','前輪操向'),

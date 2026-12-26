@@ -51,7 +51,18 @@ class Racer(Glider):
                 lim=math.asin(w/self.dims(s)[0])
                 return [self.shell(s,centre-sgn*j*t) for t in span(lim,pi/2,19)]
             strip('Bay surround',[shell_pts(s) for s in ss],'white','fuselage')
-            strip('Bay seal',[[point(s,1),point(s,1,-.008)] for s in ss],'rubber',part)
+            hinges=(.071,.912)
+            ends=[a,b]
+            if not motor and type(self).__name__ in ('AS33','Ventus'):
+                # Leave the sleeve and its mounting ear free of the lip,
+                # including the curved section behind the hinge line.
+                for y in hinges:
+                    station=a+(b-a)*y
+                    ends[1:1]=[station-.035,station+.035]
+                ends.sort()
+            for start,stop in zip(ends[::2],ends[1::2]):
+                seals=[start]+[s for s in ss if start<s<stop]+[stop]
+                strip('Bay seal',[[point(s,1),point(s,1,-.008)] for s in seals],'rubber',part)
             offset=getattr(self,'door_hinge',.006)
             pivot=point(a,1,offset)
             key=('power_bay' if motor else 'wheel_bay')+tag
@@ -61,7 +72,7 @@ class Racer(Glider):
             strip('Clamshell',[[point(s,u,o) for u,o in
                  [(u,.001) for u in span(.015,.968,13)]+[(u,-.0046) for u in span(.968,.015,13)]]
                   for s in pts],'white',part,key,True,True)
-            for y in [.071,.912]:
+            for y in hinges:
                 axis=point(a,1,offset).lerp(point(b,1,offset),y)
                 rod('Hinge sleeve',axis-.028*F,axis+.028*F,.006,'steel',part,key)
                 strut('Door lug',point(a+(b-a)*y,.871,-.003),axis,.004,'steel',part,key)

@@ -3,7 +3,7 @@ Metric lofts in nose stations. Drawing fits, not maintenance dimensions.
 """
 import sys
 from pathlib import Path
-from math import sin, cos, pi, tau, radians as rad
+from math import sin, cos, pi, tau, tan, radians as rad, atan2, asin, hypot, degrees
 from typing import NamedTuple
 import bpy
 from mathutils import Vector, Matrix
@@ -49,6 +49,7 @@ TYPES.update({
 })
 ID=sys.argv[-1]
 a=TYPES[ID]
+DETAIL_GEAR=ID in ["c172","c182","c182t","c206","c208","c208b","sr20","sr22","sr22t","da20","da40","kodiak900","rv10","rv14","slingtsi","velise"]
 L,B,H,W=a.length,a.span/2,a.height,a.radius
 KOD=ID in ('kodiak900','kodiak100')
 VEL=ID in ('velise','explorer')
@@ -66,6 +67,26 @@ REFINED=UTILITY or SLEEK or VEL or ID=='p2010'
 TTAIL=ID.startswith('da') or VEL
 GULL=SR or ID in ('slingtsi','rv10')
 TRAVEL={}
+# Magnitudes in degrees, per side. The first figure is pedal-only.
+# Ground steering evidence and modelling limits: models/blender/detail-inspection.md
+PEDAL_LIMITS={'c172':(10,30),'c182':(11,29),'c182t':(15,35),
+              'c206':(15,35),'c208':(15,56),'c208b':(15,51.5)}
+CASTER_LIMITS={'sr20':85,'sr22':85,'sr22t':85,'da20':64,'da40':30}
+FORK_TRAIL=.077
+PEDAL_LINK=ID in ('kodiak900','slingtsi','velise')
+def wheel_heading(radius):
+    # No lateral slip: the tyre axle line intersects the turn centre
+    # on the main axle. Account for the fork pivot leading the contact.
+    b=a.main-a.front+FORK_TRAIL
+    return degrees(atan2(b,radius)-asin(FORK_TRAIL/hypot(b,radius)))
+if ID=='kodiak900':
+    STEER_ANGLE=17  # Only the pedal-controlled range, not the free caster.
+elif ID in ('rv10','rv14'):
+    STEER_ANGLE=wheel_heading(a.track/2)
+elif ID in ('slingtsi','velise'):
+    STEER_ANGLE=wheel_heading(a.span/2)
+else:
+    STEER_ANGLE=CASTER_LIMITS.get(ID,PEDAL_LIMITS.get(ID,(None,24))[1])
 def translate(key,delta):
     TRAVEL[key]=Vector(delta)
 
@@ -207,11 +228,32 @@ if REFINED:
     cs=[lip,lip+.022,lip+.06]+[lip+.06+(F-.082-lip)*i/18 for i in range(1,19)]
 rows=[engine_ring(s) for s in cs]
 lid0,lid1=(11,16) if KOD else (6,15) if REFINED else (2,3)
-joint('oil_access',rows[lid0][6],Vector(rows[lid1][6])-Vector(rows[lid0][6]),rad(-64),'engine_access','engine')
+lid_axis=Vector(rows[lid0][6])+Vector((0,.012,.016) if CAR else (0,0,0))
+joint('oil_access',lid_axis,Vector(rows[lid1][6])-Vector(rows[lid0][6]),rad(-64),'engine_access','engine')
 for k,end in ((0,lid0),(lid0,lid1),(lid1,len(rows)-1)):
     for lo,hi in [(0,2),(2,6),(6,32)]:
         lid=k==lid0 and lo==2
-        sheet('Oil inspection lid' if lid else 'Cowl',[ (q+[q[0]])[lo:hi+1] for q in rows[k:end+1]],'pearl' if lid else 'white','engine','oil_access' if lid else None)
+        patch=[(q+[q[0]])[lo:hi+1] for q in rows[k:end+1]]
+        if lid and DETAIL_GEAR:
+            # Inset on all four sides leaves a physical panel gap at the
+            # rolled hinge edge, even when the cowl changes curvature.
+            for i,section in enumerate(patch):
+                pts=[Vector(v) for v in section]
+                pts[0]=pts[0].lerp(pts[1],.056)
+                pts[-1]=pts[-1].lerp(pts[-2],.16 if REFINED else .052)
+                if i in (0,len(patch)-1):
+                    sgn=-1 if not i else 1
+                    for v in pts:v.x+=sgn*.004
+                patch[i]=pts
+            # Return ribs follow the actual rolled skin, including its taper.
+            for fraction in (.14,.86):
+                u=fraction*(len(patch)-1)
+                idx=int(u)
+                curve=[v.lerp(w,u-idx) for v,w in zip(patch[idx],patch[idx+1])]
+                inner=[v.lerp(Vector((v.x,0,axis)),.024) for v in curve]
+                tube('Lid rib',[inner[0].lerp(inner[1],.28),*inner[1:-1],inner[-1].lerp(inner[-2],.4)],.006,'rim','engine','oil_access')
+                bar('Latch stud',inner[0].lerp(inner[1],.5),curve[0].lerp(curve[1],.5),.011,'chrome','engine','oil_access')
+        sheet('Oil inspection lid' if lid else 'Cowl',patch,'pearl' if lid else 'white','engine','oil_access' if lid else None)
 mesh('Front plate',rows[0],[tuple(range(32))],'white','engine')
 if REFINED:
     mesh('Firewall',rows[-1],[tuple(range(32))],'rim','engine',smooth=False)
@@ -718,6 +760,41 @@ else:
         for i in (0,.41):
             bar('VHF antenna',P(S+.26+i,0,roof),P(S+.327+i,0,roof+.129),.012,'white','fuselage')
 
+if DETAIL_GEAR and (GULL or HIGH) and not VEL:
+    # Luggage is left out so the threshold, restraints, and the bulkhead
+    # stay visible through the opening. The utility cabin uses seat tracks.
+    utility_bay=UTILITY or ID=='c206'
+    start_bay=E-1.96 if utility_bay else E-.61
+    end_bay=E-(.048 if utility_bay else .026)
+    mid_bay=(start_bay+end_bay)/2
+    wide=W*(.84 if not GULL else .69)
+    deck_height=sill+.018
+    top=deck_height+(.83 if UTILITY else .49 if not GULL else .286)
+    box('Luggage carpet',P(mid_bay,0,deck_height),(end_bay-start_bay,2*wide,.023),'ink','fuselage')
+    box('Luggage liner',P(end_bay,0,(top+deck_height)/2),(.028,wide*2,top-deck_height),'slate','fuselage')
+    for side in (-1,1):
+        for fraction in ((.33,.89) if utility_bay else (.78,)):
+            y=side*wide*fraction
+            box('Floor channel',P(mid_bay,y,deck_height+.018),(end_bay-start_bay,.021,.013),'chrome','fuselage')
+            for n in range(5 if utility_bay else 3):
+                u=start_bay+.061+n*(end_bay-start_bay-.122)/(4 if utility_bay else 2)
+                box('Tie ring',P(u,y,deck_height+.029),(.049,.046,.008),'rim','fuselage')
+                tube('Restraint loop',[P(u+.015*cos(pi*j/8),y+side*.007*sin(pi*j/8),
+                                        deck_height+.035+.015*sin(pi*j/8)) for j in range(9)],.003,'chrome','fuselage')
+                box('Anchor slot',P(u,y,deck_height+.034),(.022,.021,.004),'ink','fuselage')
+        for h in (.22,.66):
+            bar('Restraint bar',P(end_bay-.031,0,deck_height+(top-deck_height)*h),
+                P(end_bay-.031,side*wide*.968,deck_height+(top-deck_height)*h),.011,'pearl','fuselage')
+    if utility_bay:
+        hand=-1 if ID=='c206' else 1
+        for n in range(3):
+            bar('Cargo scuff strip',P(start_bay+.086,hand*W*(.86+.025*n),deck_height),
+                P(end_bay-.055,hand*W*(.86+.025*n),deck_height),.009,'chrome','fuselage')
+    elif not GULL:
+        # Moulded liner on the moving Cessna luggage door.
+        box('Door inner trim',P(E-.329,W-.026,(sill+belt-.05)/2),(.547,.023,belt-sill-.144),'pearl','fuselage','baggage')
+        box('Door latch',P(E-.329,W-.044,sill+.103),(.134,.017,.036),'rim','fuselage','baggage')
+
 if ID=='kodiak900' or EX:
     # Datum of the integral Kodiak belly and the optional deeper EX pod.
     fore,back=(4.83,6.81) if KOD else (3.26,6.78)
@@ -883,7 +960,7 @@ for side,tag in SIDES:
             u=Vector(surfpos(side,y,.86,-1))
             # Articulated brackets below the hinge; end clear of the moving skin.
             bar('Fixed flap bracket',q,p+Vector((.04,0,-.067)),.016,'rim','wing')
-            bar('Moving flap bracket',p+Vector((-.033,0,-.059)),u,.014,'chrome','wing',j)
+            bar('Moving flap bracket',p+Vector((-.067 if DETAIL_GEAR else -.033,0,-.059)),u,.014,'chrome','wing',j)
             bar('Hinge pin',p+Vector((0,-.036,-.06)),p+Vector((0,.036,-.06)),.015,'rim','wing')
             if CAR or KOD:
                 oval('Track nose',p+Vector((.203,0,-.107)),(.128,.047,.052),'pearl','wing')
@@ -937,6 +1014,69 @@ def foil(name,rows,mat,part,j=None,vertical=False):
         return [P(s+chord*(1-cos(t*pi/15))/2,y+(r*sin(t*pi/15) if vertical else 0),
                   z+(0 if vertical else r*sin(t*pi/15))) for t in range(30)]
     loft(name,[cross(*row) for row in rows],mat,part,j)
+from pitch_trim import TABS, tab_joint
+
+def elevator_with_tab(key, side, rows, spec):
+    # The elevator skin actually ends at the hinge. Preserve the ellipse
+    # across the fixed inboard and outboard portions of the trailing edge.
+    _, lo, hi, ratio, up, down=spec
+    y=abs(rows[0][1])
+    a,b=w*lo,w*hi
+    outer=abs(rows[1][1])
+    assert y < a < b < outer
+    def xyz(t,f,face=0):
+        u=(t-y)/(outer-y)
+        s,_,height,chord,r=[l+(h-l)*u for l,h in zip(*rows)]
+        half=r*2*(max(0,f*(1-f)))**.5
+        return Vector(P(s+chord*f,side*t,height+face*half))
+    cut=1-ratio
+    def fraction(t):
+        if CAR:
+            return (chord*(.86597-.66346)-t*tan(rad(2.411)))/(trailing(t)-root)
+        return cut
+    if ID=='rv10':
+        # Van's section 9, p.19. Measure along the slanted hinge itself.
+        b=a+(b-a)*(.0254*35)/(xyz(b,cut)-xyz(a,cut)).length
+        assert b<outer
+    def section(t,end):
+        if end!=1:end=fraction(t)-.013
+        fs=[end*(.5-.5*cos(i*pi/22)) for i in range(23)]
+        return [xyz(t,f,1) for f in fs]+[xyz(t,f,-1) for f in reversed(fs[1:-1] if end==1 else fs[1:])]
+    for start,stop,end in [(y,a,1),(a,b,cut-.013),(b,outer,1)]:
+        loft('Elevator',[section(t,end) for t in (start,stop)],'pearl','hstab',key)
+    name='trim_'+key[-1]
+    pin0,pin1=xyz(a,fraction(a)),xyz(b,fraction(b))
+    tab_joint(name,pin0,pin1,key,up,down)
+    # Rounded nose behind a narrow spanwise hinge gap. The pin stays on
+    # the hinge axis even when elevator and tab are at opposite stops.
+    def tab(t):
+        v0,te=xyz(t,fraction(t)),xyz(t,1)
+        height=(xyz(t,fraction(t),1)-v0)*.86
+        return [v0+(te-v0)*(.5-.49*cos(theta*pi/16)) + height*sin(theta*pi/16)
+                for theta in range(32)]
+    loft('Elevator trim tab',[tab(t) for t in (a+.012,b-.012)],'white','hstab',name)
+    c.rod('Tab hinge pin',pin0,pin1,.003,d.M['chrome'],'hstab',name,12)
+
+def diamond_tail():
+    # One full-width elevator, one central tab with a common straight axis.
+    # The T-tail sits above the rudder, with a cut-back moving root.
+    hinge=L-.392
+    joint('elevator',P(hinge,0,z),(0,1,0),rad(21),'elevators','hstab',
+          motion=[(-1,-17/21),(0,0),(1,1)])
+    edge=L-.152
+    limit=.72
+    tab_joint('trim',P(edge,-limit,z),P(edge,limit,z),'elevator',39,12)
+    foil('Center trim tab',[(edge+.004,y,z,.123,.012) for y in (-limit,limit)],
+         'white','hstab','trim')
+    c.rod('Tab hinge pin',P(edge,-limit,z),P(edge,limit,z),.003,d.M['chrome'],'hstab','trim')
+    for sign in (1,-1):
+        foil('Stabilizer',[(root-.74,0,z,hinge-root+.715,rch),(end-.51,sign*w,z,hinge-end+.49,.035)],
+             'white','hstab')
+        foil('Elevator spar',[(hinge,sign*t,z,edge-hinge-.008,.024) for t in (0,limit+.009)],
+             'pearl','hstab','elevator')
+        foil('Elevator tip',[(hinge,sign*(limit+.009),z,.362,.024),(hinge,sign*w,z,.276,.019)],
+             'pearl','hstab','elevator')
+
 # Fair the low dorsal fillet into the swept fin and round the tip.
 if REFINED:
     top_chord=.517 if KOD else .562 if CAR else .437 if HIGH else .376
@@ -975,7 +1115,27 @@ for side,tag in SIDES:
     rch=.077 if CAR or KOD else .049
     z=a.tail_z
     endz=z+(.022 if not TTAIL else -.01)
-    if PA or TECNAM:
+    if CAR:
+        # 208 Maintenance Manual §6: 20.50 ft span, AR 6, taper .577,
+        # 6.45° LE and unswept elevator hinge. Keep the existing tail datum.
+        w=123*.0254
+        chord=2*w/6*2/(1+.577)
+        le=root-.66346*chord
+        def leading(y):return le+y*tan(rad(6.45))
+        def trailing(y):return le+chord-y*tan(rad(3.765))
+        cap=.155+9.65*.3048
+        foil('Stabilizer',[(leading(t),side*t,z,root-leading(t)-.011,.074-.029*t/w)
+                          for t in (0,.5,1.55,cap)],'white','hstab')
+        foil('Stabilizer tip',[(leading(t),side*t,z,trailing(t)-leading(t)-delta,r)
+             for t,delta,r in ((cap+.006,0,.044),(w-.018,.027,.035),(w,.054,.017))],'white','hstab')
+        j='elevator_'+tag
+        joint(j,P(root,0,z),(0,1,0),rad(22 if EX else 18),'elevators','hstab',
+              motion=[(-1,-20/(22 if EX else 18)),(0,0),(1,1)])
+        rows=[(root,side*t,z,trailing(t)-root,r) for t,r in ((.324,.035),(cap,.021))]
+        elevator_with_tab(j,side,rows,TABS[ID][0])
+    elif ID=='da40':
+        if side==1:diamond_tail()
+    elif PA or TECNAM:
         j='stabilator_'+tag
         joint(j,P(root-.30,0,z),(0,1,0),rad(15),'elevators','hstab')
         foil('Stabilator',[(root-.73,side*.315,z,1.021,rch),(root-.73,side*w,z,1.021,.038)],'white','hstab',j)
@@ -983,7 +1143,9 @@ for side,tag in SIDES:
         joint(tab,P(root+.31,0,z),(0,1,0),rad(12),'trim','hstab',j)
         foil('Anti-servo tab',[(root+.31,side*.315,z,.161,.017),(root+.31,side*w,z,.161,.014)],color,'hstab',tab)
     else:
-        y0=.338 if GULL or ID in ('rv14','sling2') else .349 if CAR or KOD else .245 if TTAIL else .13
+        y0=.338 if GULL or ID in ('rv14','sling2') else .349 if KOD else .245 if TTAIL else .13
+        # Clear the taper of each tailcone over the entire elevator sweep.
+        y0={'c172':.169,'c182':.18,'c182t':.18,'c206':.202}.get(ID,y0)
         if UTILITY:
             chords=(.82,.741) if KOD else (.935,.647)
             rows=[]
@@ -995,10 +1157,98 @@ for side,tag in SIDES:
             foil('Stabilizer',[(root-.74,0,z,.71,rch),(end-.51,side*w,endz,.48,.035)],'white','hstab')
         j='elevator_'+tag
         bind(j,P(root,0,z),P(end,side*w,endz),side*24,'elevators','hstab')
-        foil('Elevator',[(root+(end-root)*y0/w,side*y0,z,.534 if HIGH and not VEL else L-root-.13,.038),(end,side*w,endz,.323 if HIGH and not VEL else L-end-.064,.024)],'pearl','hstab',j)
+        rows=[(root+(end-root)*y0/w,side*y0,z,.534 if HIGH and not VEL else L-root-.13,.038),
+              (end,side*w,endz,.323 if HIGH and not VEL else L-end-.064,.024)]
+        spec=next((r for r in TABS.get(ID,[]) if tag in r[0]),None)
+        if spec:elevator_with_tab(j,side,rows,spec)
+        else:foil('Elevator',rows,'pearl','hstab',j)
 
 # Fixed undercarriage. The fork swivels, the spat follows it and the
 # wheel spins inside. No retract, no well doors and no truck pitch.
+# Fork hardware and brake plumbing in metres. All brake carriers stay on
+# the axle, not the spinning hub. The nose fork follows steering.
+def gear_fittings():
+    def lug(q,radius,half,mat='pearl',pivot=None):
+        bar('Cross pin',q-Vector((0,half,0)),q+Vector((0,half,0)),radius,mat,'gear',pivot)
+    if nose:
+        x=p.x+FORK_TRAIL
+        z=1.71*r+r
+        q=Vector((x,0,z))
+        # Fork crown, bushes and axle fasteners clear the turning tyre.
+        lug(q,.033,.049,'pearl',j)
+        for sy in (-1,1):
+            u=p+Vector((0,sy*.46*r,0))
+            lug(u,.031,.018,'pearl',j)
+            lug(u,.017,.023,'rim',j)
+            lug(u,.010,.026,'chrome',j)
+            tube('Fork web',[u,u+Vector((.033,0,.83*r)),q],.012,'white','gear',j)
+        bottom=axis-.48
+        t=Vector((x,0,bottom))
+        shock=CAR or ID in ('c172','c182','c182t','c206','kodiak900','slingtsi')
+        if shock:
+            # Fixed shock barrel and polished piston, with articulated-looking
+            # links around the aft side. No separate suspension slider.
+            b=.103 if CAR else .060
+            for h,m,rr in ((0,'rim',1.07),(.024,'pearl',1.15),(.081,'rim',1.04)):
+                bar('Gland',t+Vector((0,0,h)),t+Vector((0,0,h+.014)),b*rr,m,'gear')
+            root=t+Vector((-b*.88,0,.036))
+            end=q+Vector((-.022,0,0))
+            knee=root.lerp(end,.5)+Vector((-b*1.82,0,0))
+            for a0 in (root,end,knee):
+                lug(a0,b*.24,b*.66)
+                lug(a0,b*.135,b*.78,'rim')
+            for i in (-1,1):
+                delta=Vector((0,i*b*.42,0))
+                tube('Torque scissors',[root+delta,knee+delta,end+delta],b*.142,'pearl','gear')
+            for i in range(3):
+                a0=root.lerp(knee,(i+1)/4)
+                lug(a0,b*.095,b*.525,'rim')
+        else:
+            # Free caster and spring leg, no exposed hydraulic scissors.
+            for h in (0,.019,.038):
+                bar('Caster bush',q+Vector((0,0,h)),q+Vector((0,0,h+.015)),.046,'rim' if h==.019 else 'pearl','gear',j)
+            if VEL:
+                for sy in (-1,1):
+                    arm=q+Vector((.009,sy*.081,.055))
+                    bar('Steering horn',q+Vector((0,0,.052)),arm,.010,'pearl','gear',j)
+                    lug(arm,.008,.012,'chrome',j)
+                bar('Shimmy damper',t+Vector((-.113,0,.052)),t,.014,'slate','gear')
+            if ID in ('rv10','rv14'):
+                for i in range(4):
+                    b=t+Vector((0,0,.024*i))
+                    bar('Elastomer ring',b,b+Vector((0,0,.019)),.067,'rubber','gear')
+        return
+    # Inboard fixed caliper and line ending at the torque plate.
+    inward=Vector((0,-side*r,0))
+    hub=p+.423*inward
+    lug(hub,.30*r,.021*r,'rim')
+    block=hub+Vector((-.27*r,0,.15*r))
+    box('Brake caliper',block,(.21*r,.096*r,.22*r),'slate','gear')
+    lug(block,.056*r,.061*r,'chrome')
+    for a0 in range(6):
+        angle=pi*a0/3
+        lug(hub+Vector((.213*r*cos(angle),0,.213*r*sin(angle))),.024*r,.029*r,'chrome')
+    fitting=block+.086*inward
+    bar('Hydraulic union',block,fitting,.034*r,'chrome','gear')
+    bar('Bleed screw',fitting,fitting+Vector((0,0,.091*r)),.017*r,'rim','gear')
+    if UTILITY:
+        pts=[base.lerp(foot,k/14)+Vector((-(.24 if KOD else .146)*(1-.68*k/14),side*.142*sin(pi*k/14),.06*sin(pi*k/14))) for k in range(15)]
+    else:
+        pts=[q+Vector((-.049,0,0)) for q in (base,bend,foot)]
+    tube('Brake hose',pts[:-1]+[fitting],.0055 if CAR else .004,'rubber','gear')
+    for u in (.21,.59,.83):
+        q0=pts[int((len(pts)-1)*u)] if UTILITY else base.lerp(bend,u*2) if u<.5 else bend.lerp(foot,u*2-1)
+        if not UTILITY:q0.x-=.049
+        bar('Line clip',q0,q0+Vector((.021,0,0)),.009,'chrome','gear')
+    if not UTILITY:
+        # Streamlined spring fairing instead of two bare straight rods.
+        stations=[]
+        for n in range(17):
+            u=n/16
+            mid=base.lerp(bend,2*u) if u<.5 else bend.lerp(foot,(u-.5)*2)
+            chord=(.103 if SR or SLEEK else .083)*(1-.39*u)
+            stations.append([mid+Vector((chord*cos(j*pi/12),side*.026*sin(j*pi/12),.052*sin(j*pi/12))) for j in range(24)])
+        loft('Gear fairing',stations,'pearl' if VEL else 'white','gear')
 for side,tag in (*SIDES,(0,'N')):
     nose=side==0
     s=a.front if nose else a.main
@@ -1008,14 +1258,14 @@ for side,tag in (*SIDES,(0,'N')):
     j=None
     if nose:
         j='fork'
-        joint(j,P(s-.077,0,r),(0,0,1),rad(24),'steer','gear')
+        joint(j,P(s-FORK_TRAIL,0,r),(0,0,1),rad(STEER_ANGLE),'steer','gear')
         for sy in (-1,1):
-            tube('Nose fork',[p+Vector((0,sy*.46*r,0)),p+Vector((.037,sy*.46*r,r*1.07)),p+Vector((.077,0,r*1.71))],.016,'pearl','gear',j)
-        bar('Oleo',p+Vector((.077,0,1.6*r)),P(s-.077,0,axis-.10),.036 if not CAR else .067,'chrome','gear')
-        bar('Trunnion',P(s-.077,0,axis-.48),P(s-.077,0,axis-.07),.06 if not CAR else .103,'white','gear')
+            tube('Nose fork',[p+Vector((0,sy*.46*r,0)),p+Vector((.037,sy*.46*r,r*1.07)),p+Vector((FORK_TRAIL,0,r*1.71))],.016,'pearl','gear',j)
+        bar('Oleo',p+Vector((FORK_TRAIL,0,1.6*r)),P(s-FORK_TRAIL,0,axis-.10),.036 if not CAR else .067,'chrome','gear')
+        bar('Trunnion',P(s-FORK_TRAIL,0,axis-.48),P(s-FORK_TRAIL,0,axis-.07),.06 if not CAR else .103,'white','gear')
     else:
         base=Vector(P(s-(.31 if CAR else .15),y*.88 if PA else side*W*.43,a.belly+.11))
-        foot=p+Vector((0,-side*r*.456,.0))
+        foot=p+Vector((0,-side*r*(.582 if DETAIL_GEAR and not UTILITY else .456),.0))
         bend=foot.lerp(base,.53)+Vector((0,0,.074))
         if UTILITY:
             base=Vector(P(s+(.15 if CAR else -.215),side*W*.90,floor-.044))
@@ -1064,11 +1314,23 @@ for side,tag in (*SIDES,(0,'N')):
         for k in (0,1):
             sheet('Spat cheek',[[row[k],(row[k][0],row[k][1],r*(.74-.16*cos(t*pi/24)))] for t,row in enumerate(rows)],'white','gear',j)
             tube('Spat flash',[(row[k][0],row[k][1]+(.003 if k else -.003),r*1.11) for row in rows[4:21]],.012,color,'gear',j)
+    if DETAIL_GEAR:gear_fittings()
     key='wheel_'+tag
     joint(key,p,(0,1,0),tau*(6 if nose else 5),'wheels','gear',j)
     def turn(name,profile,mat):
-        loft(name,[[p+Vector((r*radial*cos(t*pi/24),r*lat,r*radial*sin(t*pi/24))) for t in range(48)] for lat,radial in profile],mat,'gear',key)
-    turn('Tyre '+tag,[(-.33,.47),(-.34,.76),(-.24,.94),(-.117,1),(.117,1),(.24,.94),(.34,.76),(.33,.47)],'rubber')
+        tyre=DETAIL_GEAR and name.startswith("Tyre")
+        if tyre:profile=profile+[profile[0]]
+        loft(name,[[p+Vector((r*radial*cos(t*pi/24),r*lat,r*radial*sin(t*pi/24))) for t in range(48)] for lat,radial in profile],mat,'gear',key,caps=not tyre)
+    if DETAIL_GEAR:
+        turn('Tyre '+tag,[(-.33,.47),(-.347,.68),(-.318,.829),(-.24,.94),(-.156,.993),(-.09,1),(-.08,.976),(-.06,.976),(-.053,1),(.053,1),(.06,.976),(.08,.976),(.09,1),(.156,.993),(.24,.94),(.318,.829),(.347,.68),(.33,.47)],'rubber')
+        for v in (-1,1):
+            turn('Bead lip',[(v*.349,.48),(v*.372,.49),(v*.377,.439)],'chrome')
+            turn('Bearing cap',[(v*.395,.166),(v*.405,.12)],'red' if VEL else 'pearl')
+            for n in range(5):
+                t=(n+.5)*tau/5
+                q=p+Vector((.319*r*cos(t),v*.377*r,.319*r*sin(t)))
+                bar('Rim relief',q,q+Vector((0,v*.003,0)),.071*r,'rim','gear',key)
+    else:turn('Tyre '+tag,[(-.33,.47),(-.34,.76),(-.24,.94),(-.117,1),(.117,1),(.24,.94),(.34,.76),(.33,.47)],'rubber')
     turn('Rim',[(-.36,.44),(-.326,.53),(.326,.53),(.36,.44)],'pearl')
     turn('Bearing',[(-.394,.214),(.394,.214)],'rim')
     for v in (1,-1):
@@ -1092,7 +1354,10 @@ def demo():
                 value=min(122,t)*r['rpm']*tau/(60*24)
             else:
                 v=wave(t,0,90,True) if ch in ('elevators','ailerons','rudder','trim','steer') else wave(t,12,94) if ch=='flaps' else min(1,t/54) if ch=='wheels' else wave(t,74,42) if ch=='pitch' else wave(t,124,40) if ch=='reverse' else wave(t,171,68)
-                if 'motion' in r:
+                if PEDAL_LINK and ch=='steer':v=-v
+                if 'motion' in r and ch=='elevators':
+                    v=v if v>=0 else -v*r['motion'][0][1]
+                elif 'motion' in r and ch!='trim':
                     v=max(0,((-v if name.endswith('L') else v)-.25)/.75)
                 value=r['angle']*v
                 if name in TRAVEL:
@@ -1117,6 +1382,20 @@ if EXP:
 if ID=='velise':
     labels.update(flaps=('襟副翼下偏','Flaperon droop','フラッペロン下げ'),ailerons=('襟副翼滾轉','Flaperon roll','フラッペロン操舵'),
                   engine_access=('馬達檢查蓋','Motor inspection cover','モーター点検口'))
+if DETAIL_GEAR:
+    deg=f'±{STEER_ANGLE:g}°'
+    if ID in PEDAL_LIMITS:
+        pedal=PEDAL_LIMITS[ID][0]
+        labels['steer']=(f'腳舵 ±{pedal}° · 含差動煞車 {deg}',f'Pedals ±{pedal}° · with brakes {deg}',f'ペダル ±{pedal}° · 差動ブレーキ併用 {deg}')
+    elif ID=='da40':
+        labels['steer']=('前輪自由偏轉 · 地面移動 ±30°','Caster · ground handling ±30°','前輪の首振り · 地上移動 ±30°')
+    elif ID=='kodiak900':
+        labels['steer']=('前輪腳舵 ±17° · 超出後自由偏轉','Pedals ±17° · free caster beyond','前輪ペダル ±17° · 以遠は自由旋回')
+    elif ID in ('rv10','rv14','slingtsi','velise'):
+        ref=('單主輪樞轉','Inner wheel pivot','片輪旋回') if not PEDAL_LINK else ('腳舵轉向 · 半翼展半徑','Pedals · half-span radius','ペダル · 半翼幅半径')
+        labels['steer']=tuple(f'{title} ±{STEER_ANGLE:.1f}° ({demo})' for title,demo in zip(ref,('示意','demo','参考')))
+    else:
+        labels['steer']=tuple(f'{a} {deg}' for a in labels['steer'])
 controls=[(k,tr(*v),-1 if k in ('ailerons','elevators','trim','rudder','steer') else 0) for k,v in labels.items() if any(r['channel']==k for r in d.RIG.values())]
 anchors=dict(engine=P(lip,0,axis),wing=surfpos(1,B*.51,.73,1),wingtip=surfpos(1,B-.11,.24,1),fuselage=P(E-.28,W,belt),
  cockpit=P(S+.28,W,belt+.27),windshield=P((F+S)/2,0,(roof+belt)/2),gear=P(a.main,a.track/2,a.tyre),
@@ -1129,6 +1408,9 @@ else:
 meta=dict(wheelRadius=a.tyre*c.SCALE,wheelCycleTurns=5,fixedGear=True,takeoffFlaps=(9/19 if VEL else .625 if KOD else .33 if HIGH else 0 if PA else .36),
           propellerBlades=a.blades,flapDoorLock=ID=='c206',betaProp=CAR or KOD,
           rollSpoilers=CAR,flaperons=VEL)
+if PEDAL_LINK:meta['pedalSteering']=True
 for name,delta in TRAVEL.items():d.RIG[name]['travel']=delta
+if DETAIL_GEAR:
+    for ob in d.OBJECTS:ob['modelLabel']=True
 lo,hi=d.export_model(ID,ID,'SKY ARCHIVE / '+a.variant,controls,anchors,demo,takeoff=meta)
 assert max(abs(hi[0]-lo[0]-L),abs(hi[1]-lo[1]-2*B),abs(hi[2]-H),abs(lo[2]))<.041,(lo,hi)

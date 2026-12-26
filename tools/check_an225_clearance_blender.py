@@ -17,14 +17,16 @@ for s in rig:
         if model_id=="a359":
             if name=="Wheel tyre": name=s["id"]+"-Tyre"
             elif "door" in s["id"]: name=f'{s["id"]}-{index}-Door'
-        if not name.endswith(("Door","Tyre")): continue
+        if model_id=="an225" and name.endswith("MG-WheelWell"): name+="-liner"
+        if not name.endswith(("Door","Tyre","-liner")): continue
         q,idx = array("H"),array("H")
         q.frombytes(b64decode(e["q"]))
         idx.frombytes(b64decode(e["i"]))
         verts = [Vector([q[i+j]*e["qs"][j]+e["qo"][j] for j in range(3)]) for i in range(0,len(q),3)]
         faces = [idx[i:i+3] for i in range(0,len(idx),3)]
         meshes.append((name,s["id"],verts,faces))
-doors = [n for n,*_ in meshes if n.endswith("Door")]
+doors = [n for n,*_ in meshes if n.endswith(("Door","-liner"))]
+if model_id=="an225": assert sum(n.endswith("-liner") for n in doors)==2
 tyres = [n for n,*_ in meshes if n.endswith("Tyre")]
 assert doors and tyres and len(set(doors+tyres))==len(meshes)
 if model_id=="a359": assert len(tyres)==10
@@ -37,10 +39,11 @@ if model_id=="a359":
             q.frombytes(b64decode(e["q"])); idx.frombytes(b64decode(e["i"]))
             verts=[tuple(q[n+j]*e["qs"][j]+e["qo"][j] for j in range(3)) for n in range(0,len(q),3)]
             fixed[f"{part}-{i}"]=BVHTree.FromPolygons(verts,[idx[n:n+3] for n in range(0,len(idx),3)],all_triangles=True)
-for step in range(101):
+steps=400 if model_id=='an225' else 100
+for step in range(steps+1):
     transforms = {}
     for s in rig:
-        t=step/100 if s["channel"]=="gear" else 0
+        t=step/steps if s["channel"]=="gear" else 0
         for (a,y),(b,z) in zip(s.get("motion",[]),s.get("motion",[])[1:]):
             if a<=t<=b:
                 t=y+(z-y)*(t-a)/(b-a)

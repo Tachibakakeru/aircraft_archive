@@ -59,7 +59,7 @@ async function loadModel(id){
 }
 
 async function fetchModel(id){
-  const d = await (await fetch(`data/${id}.json?v=442`)).json();
+  const d = await (await fetch(`data/${id}.json?v=449`)).json();
   // 確保每個部位都有 bullets / images 欄位
   for (const p of Object.values(d.parts || {})){
     p.bullets = p.bullets || [];

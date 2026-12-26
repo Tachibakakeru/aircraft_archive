@@ -457,7 +457,50 @@ def engine(j,tag,i):
           (5.73,-.072,.379),(5.73,-.072,.331),(5.224,-.061,.311)]],'steel','engine',None,True)
     oval('Exhaust throat',P(s+5.281,y,z-.071),(.024,.365,.322),'dark','engine')
 
-def track(key,joints,channel,segments,parent=None):
+def rail_socket(ob,p,u,reach,large=False):
+    """Bore the aft spar along the stroke. Recess a concentric liner clear
+    of the moving eye, including the swept-back Ruslan wing at full travel."""
+    import bmesh
+    v=Vector((u.y,-u.x,0)).normalized()
+    h=v.cross(u)
+    if h.z<0:h=-h
+    width,height,offset=(.124,.095,.033) if large else (.076,.072,.027)
+    def circle(t):return v*cos(t)+h*sin(t)
+    angles=span(0,tau,24)[:-1]
+    cutter=bpy.data.meshes.new('Mandrel')
+    verts=[p-u*s+h*(offset+height*sin(t))+v*(width*cos(t))
+           for s in (-.21,reach+.23) for t in angles]
+    cutter.from_pydata(verts,[],grid_faces(2,24))
+    tool=bpy.data.objects.new('Guide bore',cutter)
+    bpy.context.collection.objects.link(tool)
+    try:
+        for data in (ob.data,cutter):
+            bm=bmesh.new()
+            bm.from_mesh(data)
+            bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
+            bm.to_mesh(data)
+            bm.free()
+            data.update()
+        old=len(ob.data.vertices)
+        boolean=ob.modifiers.new('Rail bore','BOOLEAN')
+        boolean.operation='DIFFERENCE'
+        boolean.solver='EXACT'
+        boolean.object=tool
+        with bpy.context.temp_override(object=ob,active_object=ob):
+            bpy.ops.object.modifier_apply(modifier=boolean.name)
+        assert len(ob.data.vertices)>old,(ob.name,p)
+    finally:
+        bpy.data.objects.remove(tool,do_unlink=True)
+        bpy.data.meshes.remove(cutter)
+    inner=.046 if large else .036
+    front=.142 if large else .102
+    for name,mat,a,b,r in [('Bearing liner','dusk',front,reach+.18,inner+.009),
+                           ('Guide collar','steel',front-.01,front+.018,inner+.013)]:
+        strip(name,[[p-u*s+circle(t)*radius for t in angles]
+             for s,radius in ((a,inner),(a,r),(b,r),(b,inner),(a,inner))],mat,'wing',None,True)
+
+
+def track(key,joints,channel,segments,parent=None,spar=None):
     """Sliding rails centred on the translation, with non-rotating eyes.
     Two concentric stages keep the long Fowler track below the spoiler
     pocket even when stowed. Shorter rails retract through the spar face.
@@ -472,6 +515,7 @@ def track(key,joints,channel,segments,parent=None):
     r=.016 if segments==2 else .012
     for hinge in joints:
         p=hinge+Vector((0,0,-.054 if segments==2 else -.013))
+        if spar is not None:rail_socket(spar,p,u,travel.length/segments)
         end=p-travel/segments-u*(.108 if segments==2 else .055)
         rod('Track piston',p,end,r,'chrome','wing',k,16)
         if segments==2:
@@ -494,10 +538,10 @@ def wing(j,t):
     # The outboard box retains a bottom skin and system bay beneath each panel.
     a0,mid,end,tip=3.014,10.616,16.299,21.649
     f0,f1=.652,.856
-    w.solid('Inboard box',span(a0,mid,25),.139,f0,'white','wing',nf=41)
+    inner_box=w.solid('Inboard box',span(a0,mid,25),.139,f0,'white','wing',nf=41)
     ss=list(span(mid,end,3))
     leaves=[(a+.011,b-.011) for a,b in zip(ss,ss[1:])]
-    w.spoiler_box('Outboard box',span(mid,end,25),.139,f0,'white',leaves,.472,.644)
+    outer_box=w.spoiler_box('Outboard box',span(mid,end,25),.139,f0,'white',leaves,.472,.644)
     for i,(a,b) in enumerate(leaves):
         w.spoiler('spoiler_'+t+str(i),a+.008,b-.008,.481,.641,46)
     w.solid('Tip box',span(end,tip,25),.139,.731,'white','wing',nf=44)
@@ -525,7 +569,7 @@ def wing(j,t):
             joint(k,p,q-p,rad(deg),'flaps','wing',parent,probe=w.point(a,hi),want=(0,0,-1))
             d.RIG[k]['travel']=(-shift,0,-.048 if not parent else -.044)
             w.solid('Rear Fowler' if parent else 'Main Fowler',span(a,b,32),lo,hi,'control','wing',k,nf=28)
-            track(k,[w.point(y,lo) for y in (a+.481,b-.802)],'flaps',1 if parent else 2,parent)
+            track(k,[w.point(y,lo) for y in (a+.481,b-.802)],'flaps',1 if parent else 2,parent,None if parent else (inner_box,outer_box)[i])
             for center in (8.443,14.396):
                 l,r=max(center-.766,a),min(center+.766,b)
                 if l<r:

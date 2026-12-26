@@ -1,8 +1,8 @@
 """Antonov An-158. UR-NTN exterior and factory single-class cabin example.
 
-The history catalogue quotes 31.63 m. The documented prototype plugs are
-1.15 m forward and .55 m aft, giving 30.83 m and matching the factory plan
-better. Keep both measurements documented, never scale hinges or engines.
+Use the published An-158 length. Keep the nose and wing box at their
+existing stations. The remaining 0.80 m is allocated to the rear barrel
+for illustration only. Its actual distribution is not documented.
 """
 from pathlib import Path
 import sys
@@ -19,7 +19,8 @@ from regional_wing import loft
 from build_an8 import ease
 
 FRONT=1.15
-REAR=.55
+REAR=31.63-g.L-FRONT
+AFT_OFFSET=REAR-.55
 EXTRA=FRONT+REAR
 L=g.L+EXTRA
 H=8.20
@@ -27,8 +28,8 @@ END=base.AFT+EXTRA
 # Door edges fitted to the prototype port and starboard views. The aft
 # cabin services replace the upper bulk hold on this configuration.
 GALLEY=(4.193,4.954,1.801,3.281)
-EXIT=(20.756,21.569,1.824,3.654)
-SERVICE=(20.754,21.557,1.824,3.309)
+EXIT=(20.756+AFT_OFFSET,21.569+AFT_OFFSET,1.824,3.654)
+SERVICE=(20.754+AFT_OFFSET,21.557+AFT_OFFSET,1.824,3.309)
 QA=g.QA.parent/'stretch'
 FENCE=wing.HALF-.114
 
@@ -106,18 +107,18 @@ def cabin(seat,pad):
     def floor(x,z):
         return min(1.414,abs(PZ(x,z,1).y)-.089,1.43-.023*ease01((x-12-FRONT)/.4))
     strip('Cabin floor',[[P(s,j*floor(s,z),z) for z,j in [(FLOOR,1),(FLOOR,-1),(1.754,-1),(1.754,1)]]
-           for s in span(base.FORE,23.417,155)],'dusk','fuselage',None,True,True)
-    box('Aisle',4.074,21.672,-.117,.561,FLOOR,FLOOR+.006,'slate')
-    for a,b,kind in [(3.893,3.951,'Flight deck bulkhead'),(23.365,23.415,'Aft divider')]:
+           for s in span(base.FORE,23.417+AFT_OFFSET,155)],'dusk','fuselage',None,True,True)
+    box('Aisle',4.074,21.672+AFT_OFFSET,-.117,.561,FLOOR,FLOOR+.006,'slate')
+    for a,b,kind in [(3.893,3.951,'Flight deck bulkhead'),(23.365+AFT_OFFSET,23.415+AFT_OFFSET,'Aft divider')]:
         strip(kind,[[PZ(s,z,j,-.058) for j in (1,-1) for z in span(FLOOR,3.66,36)[::j]] for s in [a,b]],'ice','fuselage',None,True,True)
     box('Flight deck door',3.875,3.963,-.319,.319,FLOOR,3.562,'slate')
-    box('Galley',22.664,23.323,-.857,.199,FLOOR,3.498,'alloy')
+    box('Galley',22.664+AFT_OFFSET,23.323+AFT_OFFSET,-.857,.199,FLOOR,3.498,'alloy')
     for y in (-.81,-.482,-.154):
-        box('Trolley',22.33,22.657,y,y+.29,FLOOR,2.694,'steel')
-        rod('Grab bar',P(22.307,y+.045,2.502),P(22.307,y+.235,2.502),.014,'chrome','fuselage')
-    box('Lavatory',21.916,23.314,.233,1.032,FLOOR,3.369,'ice')
-    box('Jump seat',21.89,21.917,.326,.823,2.169,3.041,'graphite')
-    rod('Lavatory pull',P(22.113,.219,2.608),P(22.113,.219,2.785),.014,'chrome','fuselage')
+        box('Trolley',22.33+AFT_OFFSET,22.657+AFT_OFFSET,y,y+.29,FLOOR,2.694,'steel')
+        rod('Grab bar',P(22.307+AFT_OFFSET,y+.045,2.502),P(22.307+AFT_OFFSET,y+.235,2.502),.014,'chrome','fuselage')
+    box('Lavatory',21.916+AFT_OFFSET,23.314+AFT_OFFSET,.233,1.032,FLOOR,3.369,'ice')
+    box('Jump seat',21.89+AFT_OFFSET,21.917+AFT_OFFSET,.326,.823,2.169,3.041,'graphite')
+    rod('Lavatory pull',P(22.113+AFT_OFFSET,.219,2.608),P(22.113+AFT_OFFSET,.219,2.785),.014,'chrome','fuselage')
 
 class BandedFan(power.D436):
     def cap(self,name,a,b,lo,hi,m,k=None,gap=0,n=14,cnt=32):
@@ -255,13 +256,13 @@ def build():
             base.swing(-1,'rear_service',SERVICE,-1,'service_door')
             for j,t in SIDES:
                 from build_an124 import stencil
-                stencil("UR-NTN",lambda u,v:PZ(19.28+j*(u-.5)*1.435,3.365+.235*v,j,.021),'cobalt')
+                stencil("UR-NTN",lambda u,v:PZ(19.28+AFT_OFFSET+j*(u-.5)*1.435,3.365+.235*v,j,.021),'cobalt')
                 base.lower(j,FRONT,EXTRA)
                 openings=({'entry':base.ENTRY,'rear_entry':EXIT} if j==1 else
                           {'front_service':GALLEY,'rear_service':SERVICE})
                 # UR-NTN side photographs show a blank frame behind
                 # the first seven windows, clear of the wing box.
-                centres=[5.804+i*.541 for i in range(27) if i!=7]
+                centres=[5.804+i*(.541+AFT_OFFSET/26) for i in range(27) if i!=7]
                 base.skin_bays(j,centres,openings,END,bands,('entry','rear_entry','rear_service'))
     with g.datum(L,FRONT):
         for j,t in SIDES:

@@ -132,6 +132,20 @@ def powerplant(model, x, start, end, width, axis):
         for i in range(3):
             y=.19+.085*i
             pipe("loom",.032,(.398,y,.16),(.51,y,.361),(.592,y,.32))
+        # Loop the coolant return and phase leads above the motor casing.
+        for idx in range(3):
+            t=.255+.073*idx
+            y=.32+.082*idx
+            pipe("loom",.036,(t,.27,.29),(t,y,.50),(.55,y,.48),(.61,y,.255))
+            tube("gasket",(.54,y,.48),(.575,y,.39),.052,12)
+        # Liquid-cooled motor side: connector bank and cable strain reliefs.
+        box("gearbox",.535,.68,.128,.408,.192,.356)
+        for it in range(3):
+            t=.403+it*.132
+            tube("flange",(t,.765,.146),(t,.816,.146),.068,16)
+            pipe("loom",.038,(t,.806,.146),(t,.849,.122),(t+.017,.864,.016),(t+.064,.794,-.068),(t+.11,.526,-.105))
+        pipe("flange",.052,(.18,.31,.22),(.183,.48,.36),(.25,.57,.34),(.54,.57,.31))
+        pipe("gasket",.052,(.54,.57,.31),(.76,.58,.28),(.76,.37,.22))
         pipe("gasket",.037,(.2,.4,0),(.48,.538,.046),(.85,.407,.12))
     else:
         assert model in SIX | FOUR, model
@@ -168,8 +182,19 @@ def powerplant(model, x, start, end, width, axis):
                 tube("flange", (.81, .205*side, .09), (.974, .64*side, height), .032)
                 tube("gasket", (.951, .59*side, height*.91), (.974, .64*side, height), .057)
     if model in DIESEL:
+        if model == "da40":
+            # Upper charge hose, clamps and inspection-side oil filler.
+            pipe("gasket",.105,(.25,.47,.23),(.29,.81,.335),(.36,.926,.335),(.69,.926,.335),(.76,.54,.28))
+            for t in (.363,.404,.622,.667):
+                tube("flange",(t,.926,.335),(t+.012,.926,.335),.116,16)
+            box("gearbox",.512,1.065,.024,.407,.125,.388)
+            for it in range(13):
+                box("flange",.323+.031*it,1.132,.022,.009,.042,.346)
+            pipe("flange",.053,(.687,.78,.27),(.666,.875,.338),(.63,.872,.433))
+            tube("oil",(.63,.872,.433),(.63,.872,.502),.092,16)
+            box("oil",.63,.872,.51,.064,.042,.052)
         pipe("gasket",.045,(.687,.28,.12),(.687,.726,.12),(.687,.78,.27))
-        tube("oil",(.687,.78,.257),(.687,.793,.318),.074,16)
+        if model != "da40":tube("oil",(.687,.78,.257),(.687,.793,.318),.074,16)
         pipe("gearbox",.066,(.247,.49,.13),(.29,.74,.133),(.509,.73,.135),(.553,.52,.13))
     elif model != "velise":
         tube("gasket",(.74,.22,.155),(.735,.303,.44),.048)

@@ -65,6 +65,7 @@ for id in args:
     elif id in helicopters:script='rotorcraft'
     elif id in ('ventus3','arcus','as33me','ask21b'):script='sailplanes'
     elif id in ('explorer','sling2','kodiak100','da50','m700','tbm910','tbm960','denali','pc12pro'):script='tourers'
+    elif id in ('c172','c182','c182t','c206','c208','c208b','da20','da40','sr20','sr22','sr22t','kodiak900','rv10','rv14','slingtsi','velise'):script='ga_blender'
     elif id in JETS:script='bizjets'
     else:script='light_aircraft'
     d.RIG.clear()

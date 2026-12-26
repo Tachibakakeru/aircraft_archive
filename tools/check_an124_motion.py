@@ -336,7 +336,9 @@ def check_structure(m):
     rows=m["surfaces"]
     parts=m["parts"]
     assert len(rows)==len(set(s["id"] for s in rows))==216
-    assert {r['id'] for r in m['controls']}=={r['channel'] for r in rows if not r.get('rpm')}
+    channels={r['channel'] for r in rows if not r.get('rpm')}
+    if any(r.get('pitchBias') for r in rows):channels.add('trim')
+    assert {r['id'] for r in m['controls']}==channels
     assert all(s['e'] for s in rows) and set(m['anchors'])==set(parts)
     v,f=geometry([e for group in parts.values() for e in group]+[e for s in rows for e in s['e']])
     size=np.ptp(v,axis=0)*SCALE

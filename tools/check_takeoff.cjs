@@ -93,6 +93,27 @@ for (const {id} of JSON.parse(fs.readFileSync("data/fleet.json")).aircraft){
   }
   const model=JSON.parse(fs.readFileSync(path));
   const {airplane,support,smooth,manualFrame,setEngineSpeed,setChannel,articulation,applyDeploy,pivotById,engineRotors,btnTakeoff,frame,stopTakeoff,animateRotor,towLine,duration,preflight}=build(THREE,id,model,JSON.parse(fs.readFileSync("data/"+id+".json")).parts);
+  if(model.meta.pitchTrim){
+    const driven=model.surfaces.filter(s=>s.channel==="trim" || s.pitchBias);
+    assert(driven.length && articulation.trim,id);
+    for(const e of [-1,-.5,0,.5,1,0]){
+      articulation.elevators.now=e;
+      for(const t of [-1,-.5,0,.5,1,0]){
+        articulation.trim.now=t;
+        applyDeploy();
+        for (const s of driven){
+          let input=s.pitchBias ? e+s.pitchBias*t*(1-Math.abs(e)) : t;
+          if (s.motion) {
+            const [end, fraction]=input<0?s.motion[0]:s.motion.at(-1);
+            input*=fraction/end;
+          }
+          const expected=new THREE.Quaternion().setFromAxisAngle(
+            new THREE.Vector3(...s.ax).normalize(),input*s.angle);
+          assert(expected.angleTo(pivotById[s.id].quaternion)<.001,id+" "+s.id+" trim="+t+" elevator="+e);
+        }
+      }
+    }
+  }
   if(model.meta.nestedAirstair){
     assert(articulation.cabin_doors && articulation.main_cargo,id);
     assert.equal(coupledControl(model.meta,'main_cargo'),'cabin_doors');

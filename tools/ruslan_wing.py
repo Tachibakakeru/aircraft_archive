@@ -5,7 +5,7 @@ are approximations based on the published thickness, curvature and twist.
 from airframe_parts import *
 from functools import lru_cache
 from ruslan_gear import X,P,B,rail,YAX,ZAX
-from build_an70 import track
+from build_an70 import track,rail_socket
 
 OUT=B/2
 ROOT=.09*OUT
@@ -79,7 +79,7 @@ class Wing(d.Surface):
         # stiffeners visible rather than a second top skin under each leaf.
         limits=(4.401,7.909,11.243,KINK,18.03,21.755,25.37)
         bays=[(a+.024,b-.024) for a,b in zip(limits,limits[1:])]
-        self.spoiler_box('Wing torsion box',knots(3.607,SPLIT,72),SLAT,SPAR,'white',bays,.558,.706)
+        self.spar=self.spoiler_box('Wing torsion box',knots(3.607,SPLIT,72),SLAT,SPAR,'white',bays,.558,.706)
         for i,(a,b) in enumerate(bays):
             key='spoiler_'+self.tag+str(i)
             self.spoiler(key,a+.013,b-.013,.564,.702,(45,45,60,60,45,45)[i],'Interceptor')
@@ -122,6 +122,7 @@ class Wing(d.Surface):
         slide('sleeve_'+key,'flaps','wing',tuple(.5*travel))
         for axis in joints:
             p=axis-Vector((0,0,.066))
+            rail_socket(self.spar,p,u,half,large=True)
             rod('Track piston',p,p-u*(half+.167),.022,'chrome','wing',k,18)
             rod('Track bracket',axis,p,.027,'steel','wing',k)
             rod('Track pin',axis-v*.074,axis+v*.074,.031,'steel','wing',k,18)

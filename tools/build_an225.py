@@ -318,6 +318,8 @@ def build(source):
     model = dict(meta=dict(format=2,model="an225",wheelRadius=float(.655*scale[1]),source="FlightGear An-225 / Lee Elliott & Herbert Wagner (GPL); SKY ARCHIVE loading rig"),
                  texture="assets/an225-flightgear.png",parts=parts,surfaces=surfaces,controls=controls,
                  anchors={p:position((np.vstack(v).min(0)+np.vstack(v).max(0))/2*ac_axes) for p,v in anchors.items()})
+    import pitch_trim
+    pitch_trim.configure(model)
     (ROOT/"models/an225.json").write_text(json.dumps(model,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
 
 

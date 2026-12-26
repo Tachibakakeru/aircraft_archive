@@ -295,7 +295,7 @@ function loadData(){
   if (local){
     try { return Promise.resolve(JSON.parse(local)); } catch {}
   }
-  return fetch(`data/${MODEL_ID}.json?v=442`).then(r => { if(!r.ok) throw 0; return r.json(); });
+  return fetch(`data/${MODEL_ID}.json?v=449`).then(r => { if(!r.ok) throw 0; return r.json(); });
 }
 
 // 3D 模型是可選的（尚未建模的機型只有規格文案，
@@ -304,7 +304,7 @@ function loadData(){
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetch(`models/${MODEL_ID}.json?v=443`).then(r => r.ok ? r.json() : null).catch(() => null)
+  fetch(`models/${MODEL_ID}.json?v=450`).then(r => r.ok ? r.json() : null).catch(() => null)
 ]).then(([DATA, MODEL]) => init(DATA, MODEL || { parts: {}, anchors: {}, meta: {} }))
   .catch(() => fail(I18N.t("viewer.loaderror").replace("{id}", MODEL_ID)));
 
@@ -586,7 +586,7 @@ function init(DATA, MODEL){
       if (!parent) continue;
       const pivot = new THREE.Group();
       pivot.position.set(s.pv[0], s.pv[1], s.pv[2]);
-      pivot.userData = { type: s.t, side: s.sd, channel: s.channel, angle: s.angle, start: s.start || 0, motion: s.motion, visibleFrom: s.visibleFrom,
+      pivot.userData = { type: s.t, side: s.sd, channel: s.channel, angle: s.angle, start: s.start || 0, motion: s.motion, pitchBias: s.pitchBias, visibleFrom: s.visibleFrom,
         axis: new THREE.Vector3(s.ax[0], s.ax[1], s.ax[2]).normalize(),
         base: new THREE.Vector3(s.pv[0], s.pv[1], s.pv[2]) };
       // Keep each panel, jack and piston on the same side of the roll mixer.
@@ -762,6 +762,10 @@ function init(DATA, MODEL){
           if (pv.userData.channel === "steer" && articulation.gear) {
             // Keep the axle centred while the leg is folding into the well.
             amount *= Math.max(0, 1 - articulation.gear.now / .15);
+          }
+          // Released-stick pitch trim moves neutral, not the physical stops.
+          if (pv.userData.pitchBias && articulation.trim) {
+            amount += pv.userData.pitchBias * articulation.trim.now * (1 - Math.abs(amount));
           }
           let turn = hingeTravel(pv.userData, amount);
           // An-28. Relative throw varies with the flap-linked carrier.
@@ -969,7 +973,10 @@ function init(DATA, MODEL){
 
   function applyCamera(){
     phi = Math.max(0.25, Math.min(Math.PI - 0.35, phi));
-    radius = Math.max(RAD_MIN, Math.min(radiusMax, radius));
+    // A panned inspection can focus on a cockpit control or a small tab.
+    // Keep the original orbit limit when centred on the whole aircraft.
+    const minRadius = MODEL.meta?.pitchTrim && panOffset.lengthSq() > 0 ? .4 : RAD_MIN;
+    radius = Math.max(minRadius, Math.min(radiusMax, radius));
     // Preserve depth precision on thin seals, fan blades and glazing at
     // normal viewing distances. Keep the near plane close for detail views.
     if (MODEL.meta?.viewExtent) {
@@ -1761,6 +1768,14 @@ function init(DATA, MODEL){
       control.slider.setAttribute("aria-valuetext", display);
     }
   }
+  function setGroundChannel(id, value, animate = false){
+    setChannel(id, value, animate);
+    // Opposite hinge signs point the fork and rudder trailing edge to the
+    // same side. Only apply to ground inputs, never to a saved flight pose.
+    if (MODEL.meta?.pedalSteering && (id === "steer" || id === "rudder")){
+      setChannel(id === "steer" ? "rudder" : "steer", -value, animate);
+    }
+  }
   function showReverseTravel(state){
     const control=channelInputs.get("reverse");
     if (!control?.readout) return;
@@ -1785,7 +1800,7 @@ function init(DATA, MODEL){
       stopTakeoff();
       const extend = !isDeployed();
       deployTarget = legacyDeploy && extend ? 1 : 0;
-      for (const id of deployChannels) setChannel(id, extend ? deployPreset[id] : 0, true);
+      for (const id of deployChannels) setGroundChannel(id, extend ? deployPreset[id] : 0, true);
       syncDeploy();
     });
     document.addEventListener("langchange", syncDeploy);
@@ -1919,8 +1934,8 @@ function init(DATA, MODEL){
             if (c.id === "steer") setChannel("gear", 0);
           }
         }
-        setChannel(c.id, value);
-        if (deployChannels.includes(c.id)) syncDeploy();
+        setGroundChannel(c.id, value);
+        if (deployChannels.includes(c.id) || (c.id==="steer" && MODEL.meta?.pedalSteering)) syncDeploy();
       });
       let readout;
       if (GROUPED_CONTROLS){

@@ -490,9 +490,13 @@ def stabilizers():
     for side,tag in SIDES:
         h=d.Surface(lambda y:53.03+.719*y,lambda y:60.24+.275*y,lambda y:6.94+.077*y,
                     lambda y:.104-.003*y,(0,1,0),d.UP,side)
+        # Rigid stabilizer with tip fins. The elevators keep their local axis.
+        trim='ths_'+tag
+        joint(trim,h.point(0,.61),(0,1,0),rad(4),'trim','hstab')
+        first=len(d.OBJECTS)
         h.solid('Horizontal stabilizer '+tag,[.07,1.88,5.34,9.7],0,.68,'white','hstab',nf=16)
         h.solid('Elevator root fairing '+tag,[.08,1.94],.679,1,'white','hstab')
-        h.hinged('elevator_'+tag,1.98,9.26,.695,rad(23),'elevators','hstab','control',d.DOWN)
+        h.hinged('elevator_'+tag,1.98,9.26,.695,rad(23),'elevators','hstab','control',d.DOWN,parent=trim)
         h.solid('Tip fairing '+tag,[9.30,9.70],.681,1,'white','hstab')
         foil('Stabilizer endplate '+tag,[(P(59.87,side*9.58,6.73),3.05),
              (P(59.37,side*9.61,7.12),3.67),(P(59.18,side*9.64,7.71),3.86),
@@ -502,11 +506,16 @@ def stabilizers():
         oval('Tip bullet '+tag,P(61.37,side*9.61,7.68),(1.73,.30,.256),'control','hstab')
         plate=next(o for o in d.OBJECTS if o.name=='Stabilizer endplate '+tag)
         plated(plate,side*2)
+        for ob in d.OBJECTS[first:]:
+            if 'joint' not in ob:
+                ob['joint']=trim
+                ob.parent=d.RIG[trim]['object']
+                ob.matrix_parent_inverse=ob.parent.matrix_world.inverted()
 
 def wheel_profile(name,point,key,r,w):
     x,y,z=point
-    # Tread ribs, rounded sidewalls and open centre. Recesses and brake caps
-    # are added by the common A330 bogie code.
+    # The common A330 hub recesses sit behind this thicker local flange.
+    # Fit the exposed face and fasteners to the actual outside plane.
     rings=[(.414,-.456),(.603,-.51),(.783,-.491),(.933,-.404),(.984,-.314)]
     for t in (-.246,-.094,.094,.246):
         rings.extend([(.999,t-.022),(.977,t-.012),(.977,t+.012),(.999,t+.022)])
@@ -517,6 +526,14 @@ def wheel_profile(name,point,key,r,w):
     for sign in (-1,1):
         a=Vector((x,y+sign*w*.509,z))
         rod('Flange',a,a+Vector((0,sign*.012,0)),.474*r,'control','gear',key,36)
+
+        face=a+Vector((0,sign*.012,0))
+        rod('Hub end',face,face+Vector((0,sign*.011,0)),.196*r,'trim','gear',key,24)
+        for i in range(10):
+            t=tau*i/10
+            for radius,size,colour,depth in ((.358,.056,'dark',.003),(.236,.019,'steel',.006)):
+                q=face+Vector((r*radius*cos(t),0,r*radius*sin(t)))
+                rod('Wheel insert',q,q+Vector((0,sign*depth,0)),r*size,colour,'gear',key,8)
 
 def seals(side,tag):
     # The A330 shoulder tapers to meet the lower wing. This return is a
@@ -598,6 +615,11 @@ def undercarriage(forward_drop=.065):
                 rod('Brake reaction tie',A(-.98,dy,.528),A(.98,dy,.528),.041,'trim','gear',bogie)
             for s0,z0,s1,z1 in [(.06,1.95,.314,1.53),(.314,1.53,.045,1.12)]:
                 rod('MLG torque arm',A(s0,0,z0),A(s1,0,z1),.061,'control','gear',leg)
+            for sign in (-1,1):
+                tube('Bogie brake hose',[A(u,sign*v,h) for u,v,h in [(.21,.24,.72),(.52,.18,.75),(.71,.275,.92),(.968,.247,.805)]],
+                     .022,'dark','gear',bogie)
+                for dx,h in [(.314,1.53),(.045,1.12)]:
+                    rod('Link pin',A(dx,0,h),A(dx,.107*sign,h),.038,'steel','gear',leg)
             rod('Pitch trim barrel',A(-.07,0,1.58),A(-.43,0,1.14),.075,'actuator','gear',leg)
             rod('Pitch trim piston',A(-.39,0,1.19),A(-.72,0,.805),.039,'steel','gear',leg)
             rod('Trunnion pin',A(-.48,-.09,4.01),A(.49,-.09,4.01),.126,'steel','gear')
@@ -645,6 +667,13 @@ def trent(side,tag,lip=19.58,offset=9.35,throat=1.177):
         tube('Oil circuit',[pt(s,r,t+dt) for s,r,dt in [(1.49,1.391,0),(2.25,1.356,0),
              (2.43,1.322,.10),(2.99,1.182,.10)]],.022,'steel','engine')
     for half in (1,-1):
+        for i in range(3):
+            a=half*(1.72+.12*i)
+            tube('Accessory lead',[pt(s,r,a+half*t) for s,r,t in [(1.51,1.39,0),(1.85,1.386,.17),
+                 (2.17,1.38,.17),(2.4,1.308,.39),(2.96,1.206,.34)]],.019,'dark' if i==1 else 'control','engine')
+        for t in (1.44,2.38,2.68):
+            rod('Service canister',pt(2.33,1.321,half*t),pt(2.89,1.26,half*t),.083,'steel','engine',None,18)
+            rod('Line coupling',pt(2.71,1.282,half*t),pt(2.80,1.27,half*t),.093,'dark','engine',None,18)
         key='cowl_'+tag+str(half)
         pivot=pt(1.37,1.558,half*.20)
         joint(key,pivot,(1,0,0),rad(55*half),'fan_cowl','engine')
@@ -763,7 +792,7 @@ def build():
             wingtip=P(37.87,30.07,7.89),hstab=P(59.73,7.57,7.64),vstab=P(58.31,0,16.64))
     labels={'flaps':('襟翼','Flaps','フラップ'),'slats':('前緣縫翼','Slats','前縁スラット'),
      'spoilers':('擾流板','Spoilers','スポイラー'),'ailerons':('副翼','Ailerons','補助翼'),
-     'elevators':('升降舵','Elevators','昇降舵'),'rudder':('方向舵','Rudder','方向舵'),
+     'elevators':('升降舵','Elevators','昇降舵'),'trim':('配平','Trim','トリム'),'rudder':('方向舵','Rudder','方向舵'),
      'gear':('起落架','Landing gear','降着装置'),'steer':('前輪轉向','Nose steering','前輪操舵'),
      'wheels':('機輪','Wheels','車輪'),'reverse':('反推門','Reverser doors','逆噴射ドア'),
      'fan_cowl':('風扇整流罩','Fan cowls','ファンカウル'),

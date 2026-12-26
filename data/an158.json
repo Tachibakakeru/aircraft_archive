@@ -7,6 +7,7 @@
   },
   "sources": [
     "https://www.antonov.com/en/history/an-158",
+    "https://antonov.com/en/aircraft/an-158-100",
     "https://www.antonov.com/en/file/G7YmHkcC8tbwk?inline=1",
     "https://ruslet.webnode.cz/technika/ruska-technika/letecka-technika/o-k-antonov/an-158/",
     "https://all-aero.com/2023/12/25/antonov-an-148-an-158/",
@@ -39,9 +40,9 @@
       [
         "全長",
         {
-          "zh": "31.63 m（原廠歷史頁）／30.83 m（本模型）",
-          "en": "31.63 m (Antonov history) / 30.83 m (model)",
-          "ja": "31.63 m（メーカー歴史資料）／30.83 m（模型）"
+          "zh": "31.63 m",
+          "en": "31.63 m",
+          "ja": "31.63 m"
         }
       ],
       [
@@ -173,17 +174,17 @@
       },
       "en": "FUSELAGE / DOORS",
       "summary": {
-        "zh": "模型按機翼前方加長 1.15 公尺、後方加長 0.55 公尺的資料製作。由 An-148-100 的 29.13 公尺計得 30.83 公尺，與安特諾夫歷史頁所列的 31.63 公尺有差異。",
-        "en": "The model adds 1.15 m ahead of the wing and 0.55 m behind. Applied to the 29.13 m An-148-100, these plugs give 30.83 m. Antonov’s history page lists 31.63 m.",
-        "ja": "模型では主翼前方を1.15 m、後方を0.55 m延長しています。全長29.13 mのAn-148-100に足すと30.83 mになり、メーカーの歴史ページにある31.63 mとは異なります。"
+        "zh": "全長採安特諾夫公布的 31.63 公尺。按公開的前後機身加長段推算則為 30.83 公尺。模型將差額 0.80 公尺配置在機翼後方，實機各段長度仍待確認。",
+        "en": "Antonov lists 31.63 m overall. Published fuselage extensions imply 30.83 m. The model places the 0.80 m difference aft of the wing as an estimate. The actual station locations remain unconfirmed.",
+        "ja": "全長はアントノフ公表の31.63 mを採用しました。公表された胴体延長分からの計算値は30.83 mです。模型では便宜上、差の0.80 mを主翼の後方に配分しています。実機の各区間の長さは未確認です。"
       },
       "specs": [
         [
           "全長",
           {
-            "zh": "31.63 m（原廠歷史頁）／30.83 m（本模型）",
-            "en": "31.63 m (Antonov history) / 30.83 m (model)",
-            "ja": "31.63 m（メーカー歴史資料）／30.83 m（模型）"
+            "zh": "31.63 m",
+            "en": "31.63 m",
+            "ja": "31.63 m"
           }
         ]
       ],

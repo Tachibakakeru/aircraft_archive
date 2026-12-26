@@ -23,7 +23,7 @@ def pose(**controls):
         center = np.array(s["pv"])
         transform = np.eye(4)
         transform[:3,:3] = rotation
-        transform[:3,3] = center-rotation@center
+        transform[:3,3] = center-rotation@center+travel*np.asarray(s.get("travel",[0,0,0]))
         if s.get("parent"):
             transform = matrices[s["parent"]]@transform
         matrices[s["id"]] = transform

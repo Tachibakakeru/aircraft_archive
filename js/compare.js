@@ -89,7 +89,7 @@ let diffOnly = false;
 
 async function loadData(id){
   if (dataCache[id]) return dataCache[id];
-  const d = await (await fetch(`data/${id}.json?v=442`)).json();
+  const d = await (await fetch(`data/${id}.json?v=449`)).json();
   dataCache[id] = d;
   return d;
 }
@@ -181,7 +181,7 @@ async function renderTopCompare(){
   const items = (await Promise.all(want.map(async (id, i) => {
     const s = silData[id];
     if (!s || !s.span) return null;
-    const file = `assets/silhouettes/${s.s}.png?v=442`, b = await silMeasure(file);
+    const file = `assets/silhouettes/${s.s}.png?v=449`, b = await silMeasure(file);
     if (!b) return null;
     const mpp = s.span / (b.x1 - b.x0 + 1);   // 每個 PNG 像素代表幾公尺
     return { id, name: craftMeta(id).name, color: COLORS[i % COLORS.length], file, b, mpp, span: s.span, len: (b.y1 - b.y0 + 1) * mpp };

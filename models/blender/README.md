@@ -999,7 +999,7 @@ Blender 背景執行 `tools/build_airframe_batch.py -- --export kingair260 kinga
 
 ### Antonov An-158 · UR-NTN（本機 v376）
 
-機身延長按 [Ruslet 的兩處加長段](https://ruslet.webnode.cz/technika/ruska-technika/letecka-technika/o-k-antonov/an-158/) 及 [實拍](https://commons.wikimedia.org/wiki/File:An-158_UR-NTN_(6086048444).jpg) 處理，機翼與主輪相對機鼻後移 1.15 m，尾段另後移 0.55 m，總長採 30.83 m。[安特諾夫歷史頁](https://www.antonov.com/en/history/an-158) 另列 31.63 m，翼展 28.91 m、高 8.20 m。[家族型錄](https://www.antonov.com/en/file/G7YmHkcC8tbwk?inline=1) 第 3、15 頁為航程和座位配置依據。99 席客艙展示與 UR-NTN 外觀並用，無法證明原型機當日實際內裝。輪距、門梯、飛控幅度、發動機和艙內機構按家族資料及照片估算。色帶以原創幾何重建，參考照未嵌入模型。
+機身延長按 [Ruslet 的兩處加長段](https://ruslet.webnode.cz/technika/ruska-technika/letecka-technika/o-k-antonov/an-158/) 及 [實拍](https://commons.wikimedia.org/wiki/File:An-158_UR-NTN_(6086048444).jpg) 處理，機翼與主輪相對機鼻後移 1.15 m，舊版尾段另後移 0.55 m，總長 30.83 m。v449 按原廠全長 31.63 m 配置，額外 0.80 m 暫列在翼後，並非經原廠確認的局部尺寸。[安特諾夫歷史頁](https://www.antonov.com/en/history/an-158) 另列 31.63 m，翼展 28.91 m、高 8.20 m。[家族型錄](https://www.antonov.com/en/file/G7YmHkcC8tbwk?inline=1) 第 3、15 頁為航程和座位配置依據。99 席客艙展示與 UR-NTN 外觀並用，無法證明原型機當日實際內裝。輪距、門梯、飛控幅度、發動機和艙內機構按家族資料及照片估算。色帶以原創幾何重建，參考照未嵌入模型。
 
 `blender -b --python-exit-code 1 -P tools/build_airframe_batch.py -- --export an158` 匯出三種格式。用 `-P tools/check_an148.py -- 100 --an158 --site --source` 及 `-P tools/check_light_glb.py -- an158` 測站內網格、Blender 和 GLB。調整方向舵裝飾時，別放寬干涉容許值，應修正彩帶在鉸鏈附近的貼合。
 
@@ -1252,3 +1252,34 @@ Blender 背景執行 `tools/build_airframe_batch.py -- --export kingair260 kinga
 - [BD-500 機型教材](https://www.scribd.com/document/492445630/Airbus-A220-Technical-Training-Manual-General-Familiarization-Bombardier-CSeries-CS300)與上文 Airbus ACP。cs100、cs300、acj220 主輪內收，外側輪面局部可見。輪窩邊、鉸軸罩和支柱罩共用輪廓，前輪艙閉合。安定面連同升降舵樞軸轉動。a318、a319、a320 補上翼根輪艙頂板。
 - [EASA 2010-0224](https://ad.easa.europa.eu/ad/2010-0224)涵蓋 A300-600ST 的可調平尾作動器。模型左右端板跟著平尾轉動。[Q400 Flight Controls](https://www.smartcockpit.com/docs/Q400-Flight_Controls.pdf#page=16)的配平作動器作用於俯仰操縱系統，模型用同軸升降舵疊加偏轉表達中立位置變化，保持固定平尾。[英國 AAIB 146/RJ 俯仰控制說明](https://assets.publishing.service.gov.uk/media/5422efa040f0b613460002c7/dft_avsafety_pdf_027207.pdf#page=3)對照 BAe 146 升降舵後緣配平片。站內為機構示意，配平行程、配平片尺寸及整流罩曲面是建模近似，未模擬氣動載荷或飛控律。
 - Blender 背景執行 `tools/check_transport_trim.py`，或用 `-- cs100 q400 bae146` 指定機型。測升降舵三個位置的配平全程 21 點及左右後緣位移，以多方向平行射線區分面板縫與較大透空。A220 特有的可見輪面另用 `tools/check_acj220_motion.py` 檢查輪窩外緣及軸罩。正常根部埋入機身與轉軸的安裝接觸按零件名辨識。上述測試不保證任意組合無干涉。
+
+### 30 型獨立俯仰配平（2026-12-26 02:04，臺北）
+
+逐架原廠、實機、機構來源與尺寸對照、重建及驗收方法見 [配平記錄](pitch-trim.md)。An-158 全長已對齊原廠 31.63 m，局部配長依據見[複檢表](detail-inspection.md)。各機體以公尺建模，未將照片估算值當成原廠尺寸。
+
+### v446 近看修訂（2026-12-26 05:12 臺北）
+
+30 型複核、19 型修改、照片與取樣範圍見 [機構複檢表](detail-inspection.md)。An-225 若從頭重建，先執行上方 build_an225.py，再依序用 Blender 背景執行 build_an225_blender.py、add_ground_access.py、fit_spoiler_bays.py（均位於 tools/，參數為 `-- an225`）。已有 v444 配平及開蓋、擾流板槽的 JSON 可從下列步驟開始。
+
+```powershell
+python tools/detail_an225.py
+python tools/check_an225_model.py
+& 'D:/blender.exe' -b --python-exit-code 1 -P tools/build_an225_blender.py -- an225
+& 'D:/blender.exe' -b --python-exit-code 1 -P tools/check_an225_clearance_blender.py -- an225
+& 'D:/blender.exe' -b --python-exit-code 1 -P tools/check_detail_motion.py -- models_src/qa445/verified 100
+& 'D:/blender.exe' -b --python-exit-code 1 -P tools/check_pitch_trim.py
+```
+
+detail_an225.py 會辨識已加工的 detailRevision 447，避免重複疊加。若要改細節後重跑，須從加工前的資料重建。機鼻開口與門片共用 skin_partition.py，保留 UV。站內模型更新後以 build_an225_blender.py 同步 .blend 與 GLB 的旋轉和平移。其他模型分別由 build_ga_blender.py、build_belugaxl.py、build_l410ng.py 產生。
+
+### v448 近看複檢（2026-12-26 16:27 臺北）
+
+截至 v450 累計修訂 22 型，另檢查 8 型。前輪角度來源與限制、An-158 長度差及取樣方式見[機構複檢表](detail-inspection.md)。模型的 detailRevision 是加工程序識別碼，與網頁快取版號分開。An-225 重建順序同上，請先從新轉換的機體開始。An-70 與 An-124 共用 rail_socket，GLB、Blender、v2 要同步重建。
+
+```powershell
+& 'D:/blender.exe' -b --python-exit-code 1 -P tools/build_airframe_batch.py -- --export an70 an124 ventus3 as33me c172 c182 c182t c206 c208 c208b sr20 sr22 sr22t da20 da40 kodiak900 rv10 rv14 slingtsi velise
+& 'D:/blender.exe' -b --python-exit-code 1 -P tools/check_detail_motion.py -- models_src/qa447/verified 100
+& 'D:/blender.exe' -b --python-exit-code 1 -P tools/check_an70_motion.py -- 100
+& 'D:/blender.exe' -b --python-exit-code 1 -P tools/check_an124_motion.py -- 100
+& 'D:/blender.exe' -b --python-exit-code 1 -P tools/check_engine_access.py -- --detail c172 c182 c182t c206 c208 c208b sr20 sr22 sr22t da20 da40 kodiak900 rv10 rv14 slingtsi velise
+```

@@ -18,6 +18,9 @@ from fleet44 import TYPES
 def pose(surfaces, key, values):
     s=surfaces[key]
     t=values.get(s['channel'],0)
+    if 'pitchBias' in s:
+        from pitch_trim import mix
+        t=mix(s,t,values.get('trim',0))
     if s.get('motion'):
         t=np.interp(t,*zip(*s['motion']))
     if 'rollTravel' in s:

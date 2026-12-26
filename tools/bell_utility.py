@@ -127,8 +127,13 @@ class Utility(Ranger):
             for side in (-1,1):
                 y=j*w+.077*side
                 rod('Pedal',P(s-.708,y,z+.046),P(s-.622,y,z+.162),.022,'steel','cockpit')
-            rail('Cyclic',[P(s-.21,j*w,z),P(s-.288,j*w,z+.34),P(s-.167,j*w,z+.517)],.021,'seal','cockpit')
-            rod('Stick',P(s-.167,j*w,z+.497),P(s-.178,j*w,z+.624),.027,'sole','cockpit')
+            # EPX force trim holds the longitudinal cyclic, not a tail tab.
+            key=None
+            if not self.light:
+                key='cyclic_'+('L' if j>0 else 'R')
+                joint(key,P(s-.21,j*w,z),(0,1,0),rad(-5),'trim','cockpit')
+            rail('Cyclic',[P(s-.21,j*w,z),P(s-.288,j*w,z+.34),P(s-.167,j*w,z+.517)],.021,'seal','cockpit',key)
+            rod('Stick',P(s-.167,j*w,z+.497),P(s-.178,j*w,z+.624),.027,'sole','cockpit',key)
             rod('Collective',P(s,j*w+.212,z+.176),P(s-.426,j*w+.219,z+.386),.021,'ink','cockpit')
         p=P(s-.663,0,z+.663)
         pad('Cowl',p,F,Y,U,.173,.626,.176,'kevlar','cockpit')

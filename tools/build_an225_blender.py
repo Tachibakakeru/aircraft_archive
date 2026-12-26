@@ -13,6 +13,7 @@ from mathutils import Vector
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/"tools"))
 from export_blender_glb import export
+import pitch_trim
 
 model_id = sys.argv[sys.argv.index("--")+1] if "--" in sys.argv else "an225"
 model_length = {"an225":84, "a359":66.8, "atr72":27.166, "atr72f":27.166}[model_id]
@@ -89,6 +90,8 @@ def amount(channel, frame):
         return math.sin(math.tau*(frame-1)/80) if frame<=81 else 0
     if model_id=="atr72f" and channel in ("service_door","engine_access"):
         return max(0,min(1,(frame-100)/24,(166-frame)/24))
+    if model_id=="an225" and channel in ("fan_cowl","crew_door"):
+        return max(0,min(1,(frame-100)/23,(178-frame)/22))
     if channel=="propbrake": return float(20 <= frame <= 40)
     # First deploy/retract flying controls, then illustrate loading on the ground.
     if model_id=="a359" and channel=="wheels": return max(0,min(1,(frame-91)/60))
@@ -106,6 +109,12 @@ def mesh(entry, pid, hinge=None, spec=None):
     geom = bpy.data.meshes.new(name)
     geom.from_pydata(verts,[],[indices[i:i+3] for i in range(0,len(indices),3)])
     geom.update()
+    if model_id=="an225" and name.startswith(("Cowl frame ","Powerplant ","Bypass cascade ","Strut ","Hold ")):
+        # Smooth the circumferential facets of small rods, but preserve
+        # corners, flanges and end caps. Avoid duplicating each triangle's
+        # vertices for flat normals in the portable GLB.
+        geom.polygons.foreach_set('use_smooth',[True]*len(geom.polygons))
+        geom.set_sharp_from_angle(angle=math.radians(56))
     if entry.get("u"):
         uv = unpack(entry,"u","H")
         layer = geom.uv_layers.new()
@@ -143,13 +152,18 @@ for s in model["surfaces"]:
     centers[s["id"]] = center
     axis = vector(s["ax"]).normalized()
     pivot.rotation_mode = "AXIS_ANGLE"
+    base_position=pivot.location.copy()
     phase = 0.0
     for frame in range(1,182):
         if "visibleFrom" in s:
             installed = float(amount(s["channel"],frame)>=s["visibleFrom"])
             pivot.scale = (installed,)*3
             pivot.keyframe_insert(data_path="scale",frame=frame)
-        angle = s["angle"]*travel(s,amount(s["channel"],frame))
+        value = pitch_trim.mix(s,amount(s["channel"],frame),pitch_trim.demo((frame-1)/180))
+        angle = s["angle"]*travel(s,value)
+        if "travel" in s:
+            pivot.location=base_position+metres(s["travel"])*travel(s,value)
+            pivot.keyframe_insert(data_path="location",frame=frame)
         if s.get("rpm"):
             if 1 < frame <= 81 and not (s.get("brakeChannel") and amount(s["brakeChannel"],frame)):
                 phase += math.tau*s["rpm"]/60/scene.render.fps

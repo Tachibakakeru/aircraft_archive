@@ -154,6 +154,7 @@ def finish_rotor(id,anchors,length,stage,radius=R):
         labels['cargo_aft']=('後對開門','Rear clamshells','後部観音扉') if id=='bell429' else ('尾樑行李艙門','Tailboom baggage door','テールブーム荷物扉')
     if id in ('aw109','aw119','aw169','aw189'):labels['cargo_aft']=('左側行李艙門','Port baggage hatch','左側荷物扉')
     if id=='bell525':labels['cabin_doors']=('前開門與後滑門','Forward hinged and rear sliding doors','前開き扉と後方スライド扉')
+    if id=='bell412':labels['trim']=('配平','Trim','トリム')
     if id=='bell412':labels['elevators']=('全動水平尾翼','Synchronized elevators','全可動式水平尾翼')
     if id in ('r44','r44cadet','r66'):
         labels['cabin_doors']=('左右後門','Rear doors','左右後部ドア')
