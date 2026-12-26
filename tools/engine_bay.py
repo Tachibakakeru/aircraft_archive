@@ -10,7 +10,7 @@ import build_dreamlifter_blender as d
 PT6 = {"kodiak100","tbm910","tbm960","pc12pro","denali","m700","m500", "c208", "c208b", "kodiak900"}
 DIESEL = {"archerdx", "da40", "p2010"}
 SIX = {"m350", "bonanza", "c182", "c182t", "c206", "sr22", "sr22t", "rv10"}
-FOUR = {"explorer","sling2","pilot100i", "c172", "archerlx", "da20", "sr20", "rv14", "pmentor", "slingtsi"}
+FOUR = {"explorer","sling2","pilot100i", "c172", "archerlx", "pa28", "da20", "sr20", "rv14", "pmentor", "slingtsi"}
 
 
 def powerplant(model, x, start, end, width, axis):

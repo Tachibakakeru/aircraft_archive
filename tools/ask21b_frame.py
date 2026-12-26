@@ -4,6 +4,7 @@ Design attitude corrected about the 380 mm wheel for nose wheel contact.
 from glider_structure import *
 
 class Trainer(Glider):
+    original=False
     L,span=8.35,17.
     # nose station, half width, lower skin, canopy crown, canopy sill
     body=[(0,.027,.344,.408,.369),(.037,.067,.316,.451,.373),
@@ -37,9 +38,9 @@ class Trainer(Glider):
                       for t in [x,x+h*min((s-a)/.886,1)]] for s in span(a,b,55)],col,'fuselage')
             def legend(u,v):
                 return self.shell(1.859+j*.765*(u-.5),(pi if j<0 else 0)+j*(-.157+.123*v),.004)
-            self.mark('ASK 21 B',legend,'charcoal')
+            self.mark('ASK 21' if self.original else 'ASK 21 B',legend,'charcoal')
             # Mark the type without borrowing a real registration.
-            self.mark('21 B',lambda u,v:self.shell(5.013+j*.518*(u-.5),(pi if j<0 else 0)+j*(-.39+.575*v),.004),'scarlet')
+            self.mark('21' if self.original else '21 B',lambda u,v:self.shell(5.013+j*.518*(u-.5),(pi if j<0 else 0)+j*(-.39+.575*v),.004),'scarlet')
 
     def cabin_pair(self):
         p=self.p
@@ -81,7 +82,12 @@ class Trainer(Glider):
             o=p(s,0,h)
             self.wheel(k,o,r,w,4 if k!='nosewheel' else 5)
             for j in [-1,1]:
-                a=p(s,j*y,h)
+                if self.original:
+                    # Leave room for the outer fasteners on the rotating hubs.
+                    width={'wheel':.098,'nosewheel':.065,'tailwheel':.044}[k]
+                    a=p(s,j*width,h)
+                    strut('Axle end',p(s,j*w*.58,h),a,.011,'steel','gear')
+                else:a=p(s,j*y,h)
                 strut('Fork',a,a+.061*F+U*(r+.024),.008 if k!='wheel' else .01,'steel','gear')
             if k=='wheel':
                 rod('Disc',o+.081*Y,o+.084*Y,.081,'steel','gear',k,36)
@@ -158,7 +164,7 @@ class Trainer(Glider):
                 a,ch=rib(t)
                 f=.477+.64*(x-.5)*u
                 return p(a+f*ch,u*(ch*d.naca(f,.158)+.003),z0+t*1.37)
-            self.mark('21 B',writing,'scarlet','vstab')
+            self.mark('21' if self.original else '21 B',writing,'scarlet','vstab')
             strip('Red rudder',[[p(pivot(t)+.008+rs(t)[1]*f,
                   u*(rs(t)[1]*d.naca(f,.149)+.002),z0+t*1.37)
                   for f in span(.117+.778*abs(t-.497)/.273,.988,16)]
@@ -181,11 +187,27 @@ class Trainer(Glider):
             foil('Elevator',rows,(-1,0,0),(0,0,1),'white','hstab','elevator',tc=.121)
         self.anchor.update(hstab=p(7.788,.854,z),vstab=p(7.678,0,1.526))
 
-def build(stage):
+def build(stage,original=False):
     g=Trainer(stage)
+    g.original=original
+    if original:g.tyre_segments=56
     g.fuselage()
     g.wheels()
     g.cabin_pair()
     g.wings()
     g.tail()
+    if original:
+        # Analogue tandem trainer, tow releases and brake handles.
+        for s,z in [(1.18,.497),(2.027,.554)]:
+            for side in [-1,1]:
+                a=g.p(s,side*.176,z)
+                for dx in (-.074,.086):
+                    strut('Console saddle',a+dx*F,a+dx*F-.044*U,.008,'slate','cockpit')
+                for i in range(5):
+                    pos=a+(.013+i*.012)*F
+                    strut('Gate detent',pos,pos+.012*U,.002,'white','cockpit')
+                strut('Cockpit rail',a-.096*F,a+.11*F,.006,'steel','cockpit')
+                strut('Lever',a,a+.048*U,.005,'steel','cockpit')
+                strut('Grip',a+.048*U,a+.048*U+.046*F,.011,'scarlet' if side==1 else 'charcoal','cockpit')
+        return g.finish('ask21','Alexander Schleicher ASK 21',fixedGear=True)
     g.finish('ask21b','Alexander Schleicher ASK 21 B',fixedGear=True)

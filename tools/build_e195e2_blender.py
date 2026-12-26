@@ -254,16 +254,16 @@ def wing(side):
     tip.solid('Swept raked tip '+tag,[15.46,16.155 if E190 else 16.5,TIP-.41,TIP],0,1,'white','wingtip')
 
 
-def tail(*, e175=False):
+def tail(*, e175=False,classic190=False,root_height=4.48):
     fin=d.Surface(lambda z:34.48-SHORTER+.86*(z-4.4),lambda z:39.55-SHORTER+.265*(z-4.4),
                   lambda z:0,lambda z:.093-.005*(z-4.4),UP,(0,1,0))
     fin.solid('Vertical fin',[4.38,5.2,8.8,FIN],0,.715,'blue','vstab')
-    fin.hinged('rudder',4.48,FIN,.729,rad(25),'rudder','vstab','control',(0,1,0))
+    fin.hinged('rudder',root_height,FIN,.729,rad(25),'rudder','vstab','control',(0,1,0))
     # Embraer APM 2259 / 5824 §2.2.9. Gross planform includes the portion
     # inside the tail cone. Reconstruct the root from the tabulated area.
-    span = 5.0 if e175 else 4.92
+    span = 6.04 if classic190 else 5.0 if e175 else 4.92
     tip = 1.42 if e175 else 1.46
-    root = 23.25/span - tip
+    root = (26 if classic190 else 23.25)/span - tip
     leading = 41.60-SHORTER-(5.36 if e175 else 5.25)
     sweep = (3.32 if e175 else 3.26)/span
     level = 3.69 if e175 else 3.94
@@ -280,7 +280,7 @@ def tail(*, e175=False):
         h.hinged('elevator_'+tag,1.16,span-.26,.717,rad(23),'elevators','hstab','control',DOWN,parent=key)
 
 
-def engine(side,*,cf34=False,installation=None,target=False):
+def engine(side,*,cf34=False,installation=None,target=False,suffix="",reverse=True):
     pos=(X(10.25),4.15*side,1.28) if cf34 else (X(13.46-SHIFT),4.87*side,1.76)
     # CF34-8E fan diameter 46.2 in. Its core projects behind a shorter bypass duct.
     radial=.632 if cf34 else 1
@@ -294,6 +294,7 @@ def engine(side,*,cf34=False,installation=None,target=False):
         return [(length*axial,r*radial) for length,r in profile]
     x,y,z=pos
     tag='L' if side==1 else 'R'
+    tag+=suffix
     def shell_ring(name,profile,mat,joint=None):
         return d.revolve(name+' '+tag,pos,section_size(profile),mat,'engine',joint,sides=64)
     shell_ring(inlet+' inlet lip',[(.18,1.01),(.035,.985),(0,1.055),(.045,1.14),(.19,1.205)],'steel')
@@ -303,7 +304,7 @@ def engine(side,*,cf34=False,installation=None,target=False):
     for half in (-1,1):
         key=f'cowl_{tag}_{half}'
         hinge=(x-.20*axial,y+half*.29*radial,z+1.27*radial)
-        d.joint(key,hinge,(1,0,0),half*rad((18 if half==-side else 49) if inlet=='CF34-10A' else 31 if inlet=="GE9X" else 37 if inlet in ('GE9X','GE90','CF6-80C2','GEnx-1B') else 55),'fan_cowl','engine')
+        d.joint(key,hinge,(1,0,0),half*rad(41 if inlet=='CF34-10E' else (3 if half==-side else 49) if inlet=='CF34-8C' else (18 if half==-side else 49) if inlet=='CF34-10A' else 31 if inlet=="GE9X" else 37 if inlet in ('GE9X','GE90','CF6-80C2','GEnx-1B') else 55),'fan_cowl','engine')
         # Upright fixed spine between hinges. Outer and inner skins close each shell edge.
         for start,stop,moving in [(0,13,False),(13.6,179.45,True)]:
             vertices=[]
@@ -318,7 +319,7 @@ def engine(side,*,cf34=False,installation=None,target=False):
     c.rotor_blades('Swept fan '+tag,pos,[(x*axial,r*radial,a*radial) for x,r,a in blades],
                    count,.018,d.M['steel'],k)
     cone=[(.22,.009),(.32,.16),(.59,.272),(.69,.28)]
-    marked=inlet in ('Trent 7000','GE90','GE9X','GEnx-1B','CF6-80C2')
+    marked=inlet in ('CFM56-7B','CFM56-5C','Trent 500','Trent 900','RB211','CF34-10E','Trent 7000','GE90','GE9X','GEnx-1B','CF6-80C2')
     shell_ring('Spinner',cone,'dark' if marked else 'steel',k)
     if marked:
         # Paint follows the conical profile and shares the fan pivot.
@@ -352,10 +353,11 @@ def engine(side,*,cf34=False,installation=None,target=False):
             d.mesh('Target door '+key,vertices,d.grid_faces(4,41,False,False),'white','engine',key)
         return
     k='reverse_'+tag
-    d.joint(k,pos,(1,0,0),0,'reverse','engine')
+    if reverse:d.joint(k,pos,(1,0,0),0,'reverse','engine')
+    else:k=None
     # The top strip is fixed to the pylon. Only the surrounding sleeve translates.
     sleeve_profile=[(2.06,1.231),(2.61,1.20),(3.31,1.036),(3.46,.94),(3.44,.916)]
-    for start,stop,name,hinge in [(13,347,'Translating sleeve',k),(-12.6,12.6,'Reverser spine',None)]:
+    for start,stop,name,hinge in [(13,347,'Translating sleeve' if reverse else 'Fixed bypass nozzle',k),(-12.6,12.6,'Reverser spine',None)]:
         count=1+math.ceil((stop-start)/5)
         angles=[rad(start+(stop-start)*i/(count-1)) for i in range(count)]
         verts=[(x-depth,y+r*math.sin(a),z+r*math.cos(a)) for depth,r in section_size(sleeve_profile) for a in angles]
@@ -369,7 +371,7 @@ def engine(side,*,cf34=False,installation=None,target=False):
         ob=d.mesh(name+' '+tag,verts,d.grid_faces(len(sleeve_profile),count,False,False),'white','engine',hinge)
         if hinge:
             ob['slide']=(-.45*axial,0,0)
-    shell_ring('Reverser cascade',[(2.03,1.12),(2.58,1.09)],'trim')
+    if reverse:shell_ring('Reverser cascade',[(2.03,1.12),(2.58,1.09)],'trim')
     if installation:
         if pylon:
             d.extrude('Engine pylon '+tag,[(x-a,y,b) for a,b in pylon],(0,.345*radial,0),'white','engine')
@@ -427,10 +429,11 @@ def exposed_well(tag,side,station,start,end,y0,radius,outer,profile,hinge_z):
     d.mesh('Wheel rim outer '+tag,verts,faces[:32],'control','gear',key)
 
 
-def gear(*,compact=False):
+def gear(*,compact=False,track_override=None):
     # The E175 has a 5.20 m main track and smaller wheels. Keep its
     # trunnions, outboard closing panels and stowed tyres in the same bay.
     track_half,axle_z,nose_station=(2.60,.435,4.13) if compact else (3.365,.53,4.55)
+    if track_override:track_half=track_override
     # E175 flap begins at 1.87 m. Keep the rotating rim inboard even at full travel.
     split=1.83 if compact else 2.65
     def underside(s,y):
@@ -444,7 +447,7 @@ def gear(*,compact=False):
                  (3.45,2.76),(3.81,2.60),(3.81,2.405)]
         if compact:
             section=[(0,2.78),(1.25,2.62),(1.55,2.45),(2.05,2.39),
-                     (2.63,2.35),(MAIN[2],2.34),(MAIN[2],2.08)]
+                     (2.63,2.35),(MAIN[2],2.51 if track_override else 2.34),(MAIN[2],2.08)]
         def shoulder(s,y,z):
             # The fairing drops away beneath the inboard flap, aft of the main trunnion.
             ramp=min(1,max(0,(s-19.78+SHIFT)/.55))*min(1,max(0,(y-1.25)/.50))
@@ -493,7 +496,7 @@ def gear(*,compact=False):
         if compact:
             def lip(s,y):
                 return 1.405+.19*max(0,y-1.01)
-            exposed_well(tag,side,15.53,start,end,.525,.485,split,lip,2.11)
+            exposed_well(tag,side,20.26-SHIFT,start,end,.525+(track_half-2.6),.485,split,lip,2.11)
             def cover(s,y):
                 return lip(s,split)+.44*(y-split)
         else:
@@ -519,9 +522,24 @@ def ground_demo():
             steps = [(0,0),(.25,5),(1,50),(2,110),(3,110)]
         else:
             steps = [(2-t,v) for t,v in reversed(r.get('motion',[(0,0),(1,1)]))]
+        if channel=='cargo_aft' and r.get('motion'):
+            steps=[(0,0),(2,0)]+[(2+.35*t,v) for t,v in r['motion']]+[(3-.35*t,v) for t,v in reversed(r['motion'])]
+            r['object'].animation_data_clear()
         c.keyframe_joint(r,steps)
+        if channel=='gear' and 'travel' in r:
+            for t,v in r['motion']+steps:
+                ob=r['object']
+                ob.location=Vector(r['pivot'])+Vector(r['travel'])*v
+                ob.keyframe_insert('location',frame=1+60*t)
     for ob in d.OBJECTS:
         if 'slide' in ob:
+            if d.RIG[ob['joint']]['channel']=='cargo_aft':
+                ob.animation_data_clear()
+                unseat=ob.get('slideEnd',1)
+                for t,v in [(0,0),(2,0),(2+.35*unseat,1),(3-.35*unseat,1),(3,0)]:
+                    ob.location=Vector(ob['slide'])*v
+                    ob.keyframe_insert('location',frame=1+60*t)
+                continue
             ob.location -= Vector(ob['slide'])
             ob.keyframe_insert('location',frame=121)
     return 181

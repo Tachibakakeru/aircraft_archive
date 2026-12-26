@@ -15,7 +15,8 @@ from build_dreamlifter_blender import mesh, joint, c, tr, grid_faces, extrude
 from light_specs import TYPES, LINES
 
 from build_bizjets import JETS
-ID = sys.argv[-1]
+MODEL = sys.argv[-1]
+ID = "citationxls" if MODEL=="citation" else MODEL
 if ID in JETS:
     raise ValueError(f"Rebuild with tools/build_bizjets.py -- {ID}")
 if ID in ('da50','m700','tbm910','tbm960','denali','pc12pro'):
@@ -257,6 +258,7 @@ def nose_well():
     z = nose_pivot_height()
     length = z + 0.072
     w = r * 0.596 * (1.14 if WIDE else 0.50) + 0.048
+    if MODEL=="citation":w+=.048
     if ID=="f8x":w+=.074
     if ID=="hondajet":w+=.058
     edge = -pi / 2 + min(0.97, w / section(N)[0])
@@ -275,7 +277,7 @@ def inspection_port():
 def baggage_bay(s0, s1, lo, hi):
     # Leave a pocket above the opening for the Longitude's sliding panel.
     # A shallow copy of the skin behind the door would obstruct the travel.
-    back = 0.39
+    back = .157 if MODEL=="citation" else .39
 
     def inner(s, t):
         return (X(s), back, point(s, t).z)
@@ -368,15 +370,16 @@ def hull():
                     pivot.y = side * (W + 0.04)
                 joint(key, pivot, axis, side * rad(-103 if top else 108 if TBM else 119), role, "fuselage")
             doors.append((s0, s1, lo, hi, key))
-            if wide_hold:
+            if wide_hold or (MODEL=="citation" and role=="cargo_aft"):
                 baggage_bay(s0, s1, lo, hi)
             else:
-                band("Recess " + key, s0, s1, lo, hi, side, "dark", "fuselage", off=-0.067)
+                depth=.47 if MODEL=="citation" else .067
+                band("Recess " + key, s0, s1, lo, hi, side, "dark", "fuselage", off=-depth)
                 for t in (lo, hi):
-                    surface("Sill", [[point(s, t, side, h) for h in [-0.068, 0]]
+                    surface("Sill", [[point(s, t, side, h) for h in [-depth, 0]]
                                      for s in span(s0, s1, 10)], "trim", "fuselage")
                 for s in (s0, s1):
-                    surface("Jamb", [[point(s, t, side, h) for h in [-0.068, 0]]
+                    surface("Jamb", [[point(s, t, side, h) for h in [-depth, 0]]
                                      for t in span(lo, hi, 24)], "trim", "fuselage")
             for off, mat in [(0.007, "white"), (-0.013, "trim")]:
                 band(
@@ -434,9 +437,9 @@ def hull():
             part = "engine" if not JET and r <= nose else "cockpit" if r <= roof else "fuselage"
             if not FIXED and b0 <= l and r <= b1:
                 ranges[0] = (edge, ranges[0][1])
-                if lines:
+                if lines or MODEL=='citation':
                     high=nose_pivot_height()+tyre*.79+.055
-                    if JET:high+=(nose_pivot_height()-.79*tyre)*sin(rad(24 if WIDE else 15))
+                    if JET:high+=(nose_pivot_height()-.79*tyre)*sin(rad(24 if WIDE or XL else 15))
                     def ceiling(s,t):
                         pt=point(s,t,side)
                         return Vector((pt.x,pt.y,high))
@@ -450,7 +453,7 @@ def hull():
                                     for t in span(-pi/2,edge,9)],"trim","gear")
                 else:
                     band("Nose well roof", l, r, -pi / 2, edge, side, "dark", "gear", off=-0.185)
-            if not FIXED and b0 <= l and r <= b1 and not lines:
+            if not FIXED and b0 <= l and r <= b1 and not lines and MODEL!="citation":
                 surface(
                     "Well side",
                     [[point(s, edge, side, h) for h in [0, -0.185]] for s in span(l, r, 17)],
@@ -641,7 +644,7 @@ def wing(side, tag):
     cut = end * a.flap
     count = a.brakes
     first = W * (1.342 if TBM else 1.15)
-    brake_start=max(first,track/2+.18) if lines else first
+    brake_start=max(first,track/2+(.543 if MODEL=='citation' else .18)) if lines or MODEL=="citation" else first
     strip("Leading edge", 0.022, end, 0.0, 0.432, side, "wing", "white")
     strip("Rear spar", 0.022, end, 0.694, 0.717, side, "wing", "trim")
     strip("Fillet", 0.022, first, 0.717, 1, side, "wing", "white")
@@ -661,13 +664,13 @@ def wing(side, tag):
             "wing",
             "white" if lines else "trim",
             upper=0.29,
-            lower=-0.29 if SPLIT else -1,
+            lower=-0.29 if SPLIT and MODEL!='citation' else -1,
         )
         for n in range(count):
             l = lerp(brake_start, cut, n / count)
             r = lerp(brake_start, cut, (n + 1) / count)
             strip("Well rib", l, l + 0.025, 0.432, 0.694, side, "wing", "control")
-            for sign in [1, -1] if SPLIT and (count == 1 or n == count - 1) else [1]:
+            for sign in [1, -1] if SPLIT and MODEL!='citation' and (count == 1 or n == count - 1) else [1]:
                 key = f"brake_{tag}_{n}_{sign}"
                 p = wp(l, 0.445, side, sign)
                 joint(key, p, wp(r, 0.445, side, sign) - p, rad(49) * side * sign, "spoilers", "wing")
@@ -711,7 +714,7 @@ def wing(side, tag):
         strip("Flap panel", l, r, 0.734, 1, side, "wing", "control", k)
         if JET:
             for y in [lerp(l, r, 0.23), lerp(l, r, 0.8)]:
-                if lines and n==0:y=max(y,track/2+.214)
+                if (lines or MODEL=="citation") and n==0:y=max(y,track/2+.214)
                 s, w, z = chord(y)
                 P = wp(y, 0.724, side, -1)
                 P.z -= 0.035 * w
@@ -733,6 +736,7 @@ def wing(side, tag):
                         24,
                         True,
                     )
+                if MODEL=="citation":P.x+=.068*w
                 rod("Track pin", P, P + Vector((0, 0, 0.039 * w)), 0.009, "steel", "wing")
     k = "aileron_" + tag
     l = cut + 0.025
@@ -810,7 +814,10 @@ def empennage():
     panel("Fin root", v, 0, 0.193, 0.675, 1, "vstab", "blue")
     p = v(0.2, 0.69)
     joint("rudder", p, v(0.944, 0.69) - p, rad(24), "rudder", "vstab")
-    panel("Rudder", v, 0.204, 0.956, 0.692, 1, "vstab", "control", "rudder")
+    panel("Rudder", v, 0.204, .329 if MODEL=="citation" else 0.956, .726 if MODEL=="citation" else 0.692, 1, "vstab", "control", "rudder")
+    if MODEL=='citation':
+        panel('Tailplane pivot housing',v,.335,.488,.675,1,'vstab','white')
+        panel('Upper rudder',v,.496,.947,.726,1,'vstab','control','rudder')
     panel("Fin crown", v, 0.961, 1, 0.675, 1, "vstab", "blue")
     for side, tag in SIDES:
 
@@ -885,6 +892,10 @@ def turbofan(side, tag):
 
     i = len(d.OBJECTS)
     jet.engine(side, installation=(p, a.engine, fan, length / 5.48, blades, None), target=True)
+    if MODEL=='citation':
+        from airliner_detail import plumbing
+        # The smaller PW545C nacelle leaves less room under the cowl.
+        plumbing(p,length/5.48,.975*fan/1.8542)
     if SMALL or TRI:
         # Fixed exhaust on the outboard nacelles.
         for ob in d.OBJECTS[i:]:
@@ -922,7 +933,7 @@ def turbofan(side, tag):
         rows.append(
             [
                 (
-                    X(s + length * (0.09 + 0.34 * t + 0.36 * f)),
+                    X(s + length * (0.09 + (0.21 if MODEL=="citation" else 0.34) * t + (0.29 if MODEL=="citation" else 0.36) * f)),
                     side * lerp(W * 0.50, y - 0.52 * fan, t),
                     z - 0.27 * fan * (1 - t) + sign * 0.057 * fan * sin(pi * f),
                 )
@@ -1131,7 +1142,7 @@ def gear(side, tag):
                     22,
                     6,
                 )
-        elif lines:
+        elif lines or MODEL=="citation":
             from light_wells import fairings
             fairings(ID,side,tag,x,r,track,z,TWIN_MAIN,k,wp,chord,M)
         else:
@@ -1177,19 +1188,19 @@ def gear(side, tag):
         rod("Trunnion", p - Vector((0, 0.15, 0)), p + Vector((0, 0.15, 0)), 0.046, "trim", "gear", k)
         joint("steer", p, (0, 0, 1), rad(26), "steer", "gear", parent=k)
         k = "steer"
-    leg = p.lerp(hub, 0.56)
-    link = hub + Vector((0.52 * r if not front else 0, 0, r * 0.89))
+    leg = p.lerp(hub, .39 if MODEL=='citation' and not front else .56)
+    link = hub + Vector((0.52 * r if not front else 0, 0, r * (1.186 if MODEL=='citation' else .89)))
     rod("Shock body", p, leg, r * 0.214, "trim", "gear", k)
     rod("Oleo", leg, link, r * 0.146, "steel", "gear", k)
     q = leg.lerp(link, 0.55) + Vector((-0.48 * r, 0, 0))
     rail("Scissors", [leg, q, link], r * 0.047, "trim", "gear", k)
     for sign in [1, -1]:
-        offset = Vector((0, sign * (half + 0.014), 0))
+        offset = Vector((0, sign * (half + (.026 if MODEL=='citation' else .014)), 0))
         rail("Fork", [link, link + offset, hub + offset], r * 0.056, "steel", "gear", k)
     rod(
         "Axle",
-        hub - Vector((0, half + 0.022, 0)),
-        hub + Vector((0, half + 0.022, 0)),
+        hub - Vector((0, half + (.036 if MODEL=='citation' else .022), 0)),
+        hub + Vector((0, half + (.036 if MODEL=='citation' else .022), 0)),
         0.029,
         "trim",
         "gear",
@@ -1308,7 +1319,7 @@ if TRI:
 if not JET:
     propeller()
 empennage()
-if lines:
+if lines or MODEL=="citation":
     from light_wells import main_bay
     bpy.context.view_layer.update()
     skin = [o for o in d.OBJECTS if o.name.startswith((
@@ -1347,7 +1358,19 @@ opts = dict(
 if not JET:
     opts["propellerBlades"] = a.prop[0]
 c.SCALE = 12 / L
+if MODEL=='citation':
+    for ob in d.OBJECTS:
+        ob['modelLabel']=True
+        if ob.name.startswith('Main wheel pocket cove'):
+            for v in ob.data.vertices:
+                s,w,z=chord(abs(v.co.y))
+                v.co.x=max(v.co.x,X(s+.72*w))
+    from airliner_detail import set_pivot
+    for side in [-1,1]:
+        name='nose_door_'+str(side)
+        set_pivot(name,(0,0,-.088))
+        d.RIG[name]['travel']=(0,side*.16,0)
 lo, hi = d.export_model(
-    ID, ID, "SKY ARCHIVE / " + ID + " / " + a.engine, ctrl, anchors, demo, takeoff=opts
+    MODEL, MODEL, "SKY ARCHIVE / " + ('Citation 560XL / XLS+' if MODEL=='citation' else ID) + " / " + a.engine, ctrl, anchors, demo, takeoff=opts
 )
 assert max(abs(hi[0] - lo[0] - L), abs(hi[1] - lo[1] - B), abs(hi[2] - H), abs(lo[2])) < 0.042, (lo, hi)

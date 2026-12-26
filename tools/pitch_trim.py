@@ -24,7 +24,7 @@ TABS = {
 # Signed input at released stick, blended out towards the existing stops.
 # Both links of the An-70 elevator must receive the same command.
 SPRINGS = dict(sr20=.18,sr22=.18,sr22t=.18,da20=.16,velise=.14,explorer=.14,
-               ventus3=.155,arcus=.16,as33me=.15,ask21b=.17)
+               ventus3=.155,arcus=.16,as33me=.15,ask21b=.17,ask21=.17)
 POWER = dict(an70=.09,an124=.14,an148=.13,an158=.13,an178=.13,an225=-.18)
 LABELS = {
     'tab':('升降舵配平片','Elevator trim tab','昇降舵トリムタブ'),

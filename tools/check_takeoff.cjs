@@ -82,7 +82,7 @@ function checkReverse(id,state,pivots,apply,rotors){
 }
 const {coupledControl}=new Function(block('function coupledControl','function fail(')+'return {coupledControl}')();
 let fixed=0, trailCount=0;
-const expectations={b707:9,dc10:6.4,md11:6.4,a333:14,b753:9.6,beluga:10,b748:45,b779:13,b77f:13,b78x:11,b763f:-17,a338:14,a339:14,a359:-9,a35k:4,concorde:-8,dreamlifter:45};
+const expectations={b752:9.6,b744:45,a343:14,a346:14,a380:11,b762:-17,b763:-17,b764:-17,b772:13,b773:13,b788:11,b789:11,b707:9,dc10:6.4,md11:6.4,a332:14,a333:14,b753:9.6,beluga:10,b748:45,b779:13,b77f:13,b78x:11,b763f:-17,a338:14,a339:14,a359:-9,a35k:4,concorde:-8,dreamlifter:45};
 for (const {id} of JSON.parse(fs.readFileSync("data/fleet.json")).aircraft){
   const path="models/"+id+".json";
   if (!fs.existsSync(path)){
@@ -521,7 +521,7 @@ for (const {id} of JSON.parse(fs.readFileSync("data/fleet.json")).aircraft){
       }
       assert.equal(keys.size,0,id+" missing stroke "+s.id);
     }
-    assert(meshes<=groups.length+splits+strokes+groups.flat().filter(e=>e.c[3]<1).length,id+" siblings not batched");
+    assert(meshes<=groups.length+splits+strokes+groups.flat().filter(e=>e.c[3]<1 || e.name?.startsWith("Spinner spiral ")).length,id+" siblings not batched");
     console.log(id,groups.flat().length,"pieces drawn in",meshes,"meshes",indices/3,"triangles");
   }
   if (model.meta.slidingRamp || id==="an71" || id==="an140" || id==="an148" || id==="an158"){
@@ -768,8 +768,8 @@ for (const {id} of JSON.parse(fs.readFileSync("data/fleet.json")).aircraft){
       });
       minGap=Math.min(minGap,y+.039);
       if(t<=6) maxGap=Math.max(maxGap,y+.039);
-      if(t<=6 && expectations[id] && id!=="dreamlifter" && id!=="b748"){
-        const p=positions().map(v=>v.y);
+      if(t<=6 && expectations[id] && !["dreamlifter","b748"].includes(id)){
+        const p=positions().map((v,j)=>v.y-initial[j].y);
         if (model.meta.semiLever && t>4.7){
           if (t>5.5) assert(p[initial.findIndex(a=>a.x===Math.max(...initial.map(b=>b.x)))]>Math.min(...p)+.01,id+" rear pivot");
         } else assert(Math.max(...p)-Math.min(...p)<.001,id+" uneven axles");

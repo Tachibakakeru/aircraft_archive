@@ -35,8 +35,10 @@ def parked_groups(model):
         yield s.get('part','wing'), s['e'], matrix
 
 
-def main(src, dst, solid=False):
+def main(src, dst, solid=False, elevation=0):
     d = json.load(open(src))
+    angle = np.deg2rad(elevation)
+    view = np.array([[1,0,0],[0,np.cos(angle),-np.sin(angle)],[0,np.sin(angle),np.cos(angle)]])
     # 收集全部三角形（附部位標記）
     tris_all = []
     for pid, entries, matrix in parked_groups(d):
@@ -49,6 +51,8 @@ def main(src, dst, solid=False):
                 pos = np.frombuffer(base64.b64decode(e["p"]), np.float32).reshape(-1,3)
             if matrix is not None:
                 pos = pos @ matrix[:3,:3].T + matrix[:3,3]
+            if elevation:
+                pos = pos @ view.T
             idx = np.frombuffer(base64.b64decode(e["i"]),
                                 np.uint32 if e["iw"]==4 else np.uint16)
             # Preserve the GA glass and tyre outlines in the two-tone card.
@@ -57,6 +61,12 @@ def main(src, dst, solid=False):
                 (.012,.018,.024), (.035,.107,.169), (.026,.03,.034), (.011,.018,.026)}
             if solid:
                 name = e.get("name","").lower()
+                if pid == "engine" and name.startswith(("fan cowl", "common barrel", "inlet ", "reverser door")):
+                    rgb = (135, 154, 174)
+                if name.startswith(("cabin window pane", "observation port pane", "passenger window", "door observation port", "blown canopy")) or (
+                        pid in ("windshield", "cockpit") and "seal" not in name and
+                        ("window" in name or "windshield" in name)):
+                    dark = True
                 if name.startswith(("cabin light", "aft pane pane", "av blade", "jet pipe")):
                     dark = True
                 elif name.startswith(("engine nacelle", "access panel", "lower case", "av hub", "pod shield")):
@@ -78,10 +88,14 @@ def main(src, dst, solid=False):
         from PIL import Image, ImageDraw
         img = Image.new('RGBA', (4*W, 4*H))
         draw = ImageDraw.Draw(img)
-        for tris, rgb in sorted(tris_all, key=lambda item: item[0][:,:,2].mean()):
-            xy = ((tris[:,:,:2] - [cx,cy]) * [4*S,-4*S] + [2*W,2*H]).round().astype(int)
-            for tri in xy.reshape(-1,6).tolist():
-                draw.polygon(tri, fill=rgb)
+        # A long curved fuselage panel can sort in front of its own windows
+        # if depth is averaged over the entire mesh. Sort individual faces.
+        tris = np.concatenate([t for t,_ in tris_all])
+        palette = [rgb for _,rgb in tris_all]
+        colors = np.repeat(np.arange(len(palette)), [len(t) for t,_ in tris_all])
+        xy = ((tris[:,:,:2] - [cx,cy]) * [4*S,-4*S] + [2*W,2*H]).round().astype(int).reshape(-1,6)
+        for i in np.argsort(tris[:,:,2].mean(axis=1), kind='stable'):
+            draw.polygon(xy[i].tolist(), fill=palette[colors[i]])
         img.resize((W,H), Image.Resampling.LANCZOS).save(dst)
         return
 
@@ -117,4 +131,5 @@ def main(src, dst, solid=False):
     print(f"縮圖輸出: {dst}")
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2], '--solid' in sys.argv[3:])
+    elevation = next((float(a.split('=',1)[1]) for a in sys.argv[3:] if a.startswith('--elevation=')), 0.)
+    main(sys.argv[1], sys.argv[2], '--solid' in sys.argv[3:], elevation)

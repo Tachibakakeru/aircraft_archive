@@ -47,9 +47,10 @@ TYPES.update({
  'sling2':Airframe(6.675,9.165,2.50,.578,.62,1.9,1.34,1.91,3.22,1.02,2.50,2.29,.176,1.08,.858,3,1.8,1.45,.65,2.94,1.11,5.07,'red','Sling 2'),
  'explorer':Airframe(6.42,10.7,2.08,.57,.658,1.86,1.19,1.67,2.92,.91,2.15,1.79,.179,1.101,.82,3,1.52,1.02,.65,2.68,2.02,5.16,'green','Pipistrel Virus SW 121 Explorer')
 })
+TYPES['pa28']=TYPES['archerlx']._replace(length=7.25,span=10.67,height=2.21,variant='Piper PA-28-181 Archer II')
 ID=sys.argv[-1]
 a=TYPES[ID]
-DETAIL_GEAR=ID in ["c172","c182","c182t","c206","c208","c208b","sr20","sr22","sr22t","da20","da40","kodiak900","rv10","rv14","slingtsi","velise"]
+DETAIL_GEAR=ID in ["pa28","c172","c182","c182t","c206","c208","c208b","sr20","sr22","sr22t","da20","da40","kodiak900","rv10","rv14","slingtsi","velise"]
 L,B,H,W=a.length,a.span/2,a.height,a.radius
 KOD=ID in ('kodiak900','kodiak100')
 VEL=ID in ('velise','explorer')
@@ -91,10 +92,10 @@ def translate(key,delta):
     TRAVEL[key]=Vector(delta)
 
 DIA=ID.startswith('da')
-PA=ID.startswith('archer')
+PA=ID.startswith('archer') or ID=='pa28'
 HIGH=ID.startswith('c') or KOD or VEL or ID=='p2010'
 TURBO=ID in ('c206','c182t','archerdx','da40','sr22t','slingtsi','p2010')
-PROP_FIXED=ID in ('c172','archerlx','da20','velise')
+PROP_FIXED=ID in ('c172','archerlx','pa28','da20','velise')
 F,S,E=a.firewall,a.screen_end,a.cabin_end
 floor=1.14 if KOD else 1.34 if CAR else a.belly+( .269 if PA else .145)
 roof=a.cabin_top
@@ -1177,7 +1178,7 @@ def gear_fittings():
         # Fork crown, bushes and axle fasteners clear the turning tyre.
         lug(q,.033,.049,'pearl',j)
         for sy in (-1,1):
-            u=p+Vector((0,sy*.46*r,0))
+            u=p+Vector((0,sy*(.59 if ID=='pa28' else .46)*r,0))
             lug(u,.031,.018,'pearl',j)
             lug(u,.017,.023,'rim',j)
             lug(u,.010,.026,'chrome',j)
@@ -1220,7 +1221,7 @@ def gear_fittings():
         return
     # Inboard fixed caliper and line ending at the torque plate.
     inward=Vector((0,-side*r,0))
-    hub=p+.423*inward
+    hub=p+(.526 if ID=='pa28' else .423)*inward
     lug(hub,.30*r,.021*r,'rim')
     block=hub+Vector((-.27*r,0,.15*r))
     box('Brake caliper',block,(.21*r,.096*r,.22*r),'slate','gear')
@@ -1260,12 +1261,12 @@ for side,tag in (*SIDES,(0,'N')):
         j='fork'
         joint(j,P(s-FORK_TRAIL,0,r),(0,0,1),rad(STEER_ANGLE),'steer','gear')
         for sy in (-1,1):
-            tube('Nose fork',[p+Vector((0,sy*.46*r,0)),p+Vector((.037,sy*.46*r,r*1.07)),p+Vector((FORK_TRAIL,0,r*1.71))],.016,'pearl','gear',j)
+            tube('Nose fork',[p+Vector((0,sy*(.59 if ID=='pa28' else .46)*r,0)),p+Vector((.037,sy*(.59 if ID=='pa28' else .46)*r,r*1.07)),p+Vector((FORK_TRAIL,0,r*1.71))],.016,'pearl','gear',j)
         bar('Oleo',p+Vector((FORK_TRAIL,0,1.6*r)),P(s-FORK_TRAIL,0,axis-.10),.036 if not CAR else .067,'chrome','gear')
         bar('Trunnion',P(s-FORK_TRAIL,0,axis-.48),P(s-FORK_TRAIL,0,axis-.07),.06 if not CAR else .103,'white','gear')
     else:
         base=Vector(P(s-(.31 if CAR else .15),y*.88 if PA else side*W*.43,a.belly+.11))
-        foot=p+Vector((0,-side*r*(.582 if DETAIL_GEAR and not UTILITY else .456),.0))
+        foot=p+Vector((0,-side*r*(.724 if ID=='pa28' else .582 if DETAIL_GEAR and not UTILITY else .456),.0))
         bend=foot.lerp(base,.53)+Vector((0,0,.074))
         if UTILITY:
             base=Vector(P(s+(.15 if CAR else -.215),side*W*.90,floor-.044))
@@ -1281,7 +1282,7 @@ for side,tag in (*SIDES,(0,'N')):
         else:
             bar('Spring leg',base,bend,.052,'pearl','gear')
             bar('Axle leg',bend,foot,.047,'pearl','gear')
-        bar('Stub axle',foot,p,.044,'rim','gear')
+        bar('Stub axle',foot,p,.031 if ID=='pa28' else .044,'rim','gear')
         oval('Leg root',base,(.147,.107,.095),'pearl','gear')
     if REFINED and not CAR and (not VEL or EXP) and not K100:
         # U-shaped, hollow wheel spats. Cross sections reduce toward the
@@ -1319,8 +1320,9 @@ for side,tag in (*SIDES,(0,'N')):
     joint(key,p,(0,1,0),tau*(6 if nose else 5),'wheels','gear',j)
     def turn(name,profile,mat):
         tyre=DETAIL_GEAR and name.startswith("Tyre")
+        if ID=='pa28' and name=='Bead lip':profile=profile+[profile[0]]
         if tyre:profile=profile+[profile[0]]
-        loft(name,[[p+Vector((r*radial*cos(t*pi/24),r*lat,r*radial*sin(t*pi/24))) for t in range(48)] for lat,radial in profile],mat,'gear',key,caps=not tyre)
+        loft(name,[[p+Vector((r*radial*cos(t*pi/24),r*lat,r*radial*sin(t*pi/24))) for t in range(48)] for lat,radial in profile],mat,'gear',key,caps=not tyre and not (ID=='pa28' and name in ('Bead lip','Rim','Bearing')))
     if DETAIL_GEAR:
         turn('Tyre '+tag,[(-.33,.47),(-.347,.68),(-.318,.829),(-.24,.94),(-.156,.993),(-.09,1),(-.08,.976),(-.06,.976),(-.053,1),(.053,1),(.06,.976),(.08,.976),(.09,1),(.156,.993),(.24,.94),(.318,.829),(.347,.68),(.33,.47)],'rubber')
         for v in (-1,1):

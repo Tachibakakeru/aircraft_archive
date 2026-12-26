@@ -9,10 +9,17 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 import build_e195e2_blender as jets
 from build_e195e2_blender import c,d,panels,UP,DOWN,rad
 
-LENGTH=31.68
-TIP=14.325
+import airliner_detail as detail
+TYPE=sys.argv[-1]
+FIRST=TYPE in ('e170','e190')
+LONG=TYPE=='e190'
+LENGTH=36.24 if LONG else 29.90 if FIRST else 31.68
+TIP=14.36 if LONG else 13.0 if FIRST else 14.325
+DL=LENGTH-31.68
+DM=2.43 if LONG else -.89 if FIRST else 0
+opening=detail.door if FIRST else jets.opening_door
 X=lambda s:LENGTH/2-s
-MAIN=(14.35,16.15,3.00)
+MAIN=(14.35+DM,16.15+DM,3.38 if LONG else 3.00)
 NOSE=(1.44,4.70,.48)
 # E-Jet nose and circular cabin, with the shortened first-generation aft taper.
 HULL=[(s,r,z-.22,h) for s,r,z,h in jets.HULL if s<=6]+[
@@ -22,36 +29,39 @@ BELLY=[(8.83,.75,2.19,.24),(11.52,1.68,2.18,.95),(13.75,1.74,2.13,1.02),
        (16.45,1.74,2.13,1.02),(18.42,1.56,2.25,.85),(19.81,.55,2.52,.16)]
 
 
+HULL=[(s+(DL if s>6 else 0),r,z,h) for s,r,z,h in HULL]
+BELLY=[(s+DM,r,z,h) for s,r,z,h in BELLY]
+
 def body():
     shell=jets.loft('Pressure shell',HULL,'white')
     belly=jets.loft('Wing body fairing',BELLY,'white')
     panels.open_wheel_bay(shell,*NOSE,2.98)
     for obj in (shell,belly):
-        panels.open_wheel_bay(obj,*MAIN,2.79)
+        panels.open_wheel_bay(obj,MAIN[0],MAIN[1]+(.18 if FIRST else 0),MAIN[2],2.79)
     for side,tag in [(1,'L'),(-1,'R')]:
         for front in (True,False):
             jets.flight_deck_window(side,front,brow=3.4)
         # Two pairs of main doors, no overwing exit on this E175.
-        for i in range(19):
+        for i in range(25 if LONG else 17 if FIRST else 19):
             s=6.49+i*.84
             pts=[jets.shell(s+.143*math.cos(rad(a)),13+7.4*math.sin(rad(a)),side,.016)
                  for a in range(0,360,12)]
             d.mesh('Passenger window',pts,[tuple(range(len(pts)))],'glass','fuselage')
-        jets.opening_door(shell,'front_'+tag,4.71 if side==1 else 4.27,
+        opening(shell,'front_'+tag,4.71 if side==1 else 4.27,
                           .94 if side==1 else .76,2.58,1.80,side)
-        jets.opening_door(shell,'aft_'+tag,23.04,.75,2.41,1.76,side)
-    jets.opening_door(shell,'cargo_fwd',6.82,1,1.69,.89,-1,True)
-    jets.opening_door(shell,'cargo_aft',20.25,.98,1.69,.87,-1,True)
-    d.revolve('APU outlet',(X(31.53),0,3.92),[(0,.135),(.15,.111),(.15,.086),(.05,.09)],'steel','fuselage')
-    for s in (7.9,24.8):
+        opening(shell,'aft_'+tag,23.04+DL,.75,2.41,1.76,side)
+    opening(shell,'cargo_fwd',6.82,1,1.69,.89,-1,True)
+    opening(shell,'cargo_aft',20.25+DL,.98,1.69,.87,-1,True)
+    d.revolve('APU outlet',(X(31.53+DL),0,3.92),[(0,.135),(.15,.111),(.15,.086),(.05,.09)],'steel','fuselage')
+    for s in (7.9,24.8+DL):
         d.extrude('VHF aerial',[(X(s),0,4.62),(X(s+.20),0,4.93),
                   (X(s+.27),0,4.93),(X(s+.31),0,4.62)],(0,.036,0),'white','fuselage')
 
 
 def wing(side):
     tag='L' if side==1 else 'R'
-    le=lambda y:10.48+.535*y
-    te=lambda y:16.48+.012*y+max(0,y-4.84)*.269
+    le=lambda y:10.48+DM+.535*y
+    te=lambda y:16.48+DM+.012*y+max(0,y-4.84)*.269
     w=d.Surface(le,te,lambda y:2.19+.084*y,lambda y:.136-.0035*y,(0,1,0),UP,side)
     box=w.spoiler_box('Wing torsion box '+tag,[.83,1.57,3.4,4.84,9.7,12.10],.169,.70,'white',
                       ((1.95,3.44),(3.50,4.78),(4.9,6.74),(6.82,8.13),(8.2,9.51)),.48,.657)
@@ -81,6 +91,19 @@ def wing(side):
     for i,(u,v) in enumerate(w.spoiler_spans):
         w.spoiler(f'spoiler_{tag}_{i}',u,v,.48,.657,43)
     # E1 enhanced wingtip: swept, canted outboard beyond the aileron.
+    if FIRST:
+        # First-generation E-Jets have upright winglets, unlike the enhanced E175.
+        rows=[]
+        for t in detail.span(0,1,27):
+            y=12.124+(TIP-12.124)*t
+            rise=1.437*(t**(3.42 if LONG else 1.62))
+            chord=(te(12.1)-le(12.1))*(1-.694*t)
+            rows.append([(X(le(12.1)+(2.176 if LONG else 1.38)*t+chord*u),
+                     side*(y-sg*min(TIP-y,d.naca(u,.081)*chord*t)),
+                     w.height(12.1)+rise+sg*d.naca(u,.081)*chord*(1-.865*t))
+                     for sg in (1,-1) for u in detail.span(0,1,18)[::sg]])
+        detail.strip('Canted winglet '+tag,rows,'blue','wingtip',None,True,True)
+        return
     stations=[12.11,12.38,12.68,13.03,13.67,TIP]
     def u(y):return (y-12.1)/(TIP-12.1)
     tip=d.Surface(lambda y:le(12.1)+2.21*u(y)**1.22,
@@ -94,8 +117,8 @@ def build():
     bpy.ops.object.delete(use_global=False)
     c.SCALE=12/LENGTH
     jets.SHORTER=41.60-LENGTH
-    jets.SHIFT=20.26-15.53
-    jets.FIN=9.86
+    jets.SHIFT=20.26-15.53-DM
+    jets.FIN=10.57 if LONG else 9.85 if FIRST else 9.86
     jets.HULL,jets.BELLY,jets.MAIN,jets.NOSE=HULL,BELLY,MAIN,NOSE
     d.X=jets.X=panels.station_x=X
     panels.UPDATED=True
@@ -107,15 +130,27 @@ def build():
     body()
     for side in (-1,1):
         wing(side)
-        jets.engine(side,cf34=True)
-    jets.tail(e175=True)
-    jets.gear(compact=True)
+        if not FIRST:
+            jets.engine(side,cf34=True)
+            continue
+        y,z,fan,depth=(4.17,1.39,1.346,.88) if LONG else (4.15,1.28,1.173,.815)
+        pos=(X(10.25+DM),y*side,z)
+        jets.engine(side,installation=(pos,'CF34-10E' if LONG else 'CF34-8E',fan,depth,24 if LONG else 28,
+                    [(.75,1.91),(1.91,2.618),(4.59,2.57),(3.365,1.871)]))
+        detail.plumbing(pos,depth,fan/1.8542)
+    jets.tail(e175=True,classic190=LONG,root_height=4.67 if FIRST else 4.48)
+    if FIRST:d.wheel=detail.wheel
+    jets.gear(compact=True,track_override=2.97 if LONG else None)
+    if FIRST:detail.hardware();detail.label()
     d.recalc_normals()
     stations=dict(cockpit=(3.0,1.1,3.86),windshield=(2,.6,3.75),fuselage=(10,0,4.65),
                   wing=(15.8,8,3.1),wingtip=(18.9,14.1,4.32),engine=(11.3,4.15,1.28),
                   hstab=(29.5,3,4.4),vstab=(28.4,0,7.8),gear=(15.53,2.60,.435))
+    if FIRST:
+        stations.update(wing=(15.8+DM,8,3.1),wingtip=(19+DM,TIP-.12,4.2),
+            hstab=(29.5+DL,3,4.4),vstab=(28.4+DL,0,7.8),engine=(11.2+DM,y,z),gear=(15.53+DM,2.97 if LONG else 2.6,.435))
     anchors={k:(X(s),y,z) for k,(s,y,z) in stations.items()}
-    d.export_model('e175','e175','SKY ARCHIVE / Embraer E175',jets.jet_controls(),anchors,jets.ground_demo,
+    d.export_model(TYPE if FIRST else 'e175',TYPE if FIRST else 'e175','SKY ARCHIVE / Embraer '+(TYPE.upper() if FIRST else 'E175'),jets.jet_controls(),anchors,jets.ground_demo,
                    takeoff={'wheelRadius':.435*c.SCALE})
 
 

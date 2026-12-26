@@ -19,7 +19,41 @@ SIZES['q400']=(32.83,8.34,28.42,13.99,8.80)
 SIZES['bae146']=(28.55,8.61,26.34,11.20,4.72)
 SIZES['b707']=(46.61,12.80,44.42,17.98,6.73)
 SIZES['b753']=(54.43,13.56,38.06,22.35,7.32)
+SIZES['a332']=(58.82,17.39,60.30,22.18,10.68)
 SIZES['a333']=(63.67,16.83,60.30,25.38,10.68)
+
+def check_a332_stations(s,parts):
+    """Airbus AC 2-2-0 / 2-7-0, measure the exported meshes, not rig origins."""
+    scale=58.82/12
+    def points(rows,prefix):
+        entries=[e for e in rows if e['name'].startswith(prefix)]
+        assert entries,prefix
+        v=geometry(entries)[0]*scale
+        v[:,0]=29.41-v[:,0]
+        return v
+    doors={f'entry{i}_{side}':x for side in 'LR'
+           for i,x in enumerate((5.85,14.56,32.77,45.63),1)}
+    doors.update(cargo_fwd=9.53,cargo_aft=38.98,lower_hold=42.01)
+    for key,x in doors.items():
+        skin=points(s[key]['e'],'Door skin')
+        assert abs((skin[:,0].min()+skin[:,0].max())*.5-x)<.002,key
+        if key.startswith('entry'):points(s[key]['e'],'Observation port pane')
+        else:assert skin[:,2].min()>0,key
+    for side in 'LR':
+        lip=points(parts['engine'],'Lip '+side)
+        assert abs(lip[:,0].min()-18.08)<.002
+        assert abs(abs(lip[:,2].min()+lip[:,2].max())*.5-9.37)<.002
+        assert abs(points(parts['wingtip'],'Wing fence '+side)[:,0].max()-39.04)<.002
+        points(s['fan_'+side]['e'],'Spinner spiral')
+        assert sum(k.startswith('reverse_'+side) for k in s)==4
+    for key in (k for k in s if k.startswith('wheel_')):
+        # Check actual inboard collars, not just tyre/door clearance.
+        collar=points(s[key]['e'],'Bearing collar')
+        axle=np.array(s[key]['pv'])*scale
+        r=np.hypot(collar[:,0]-(29.41-axle[0]),collar[:,1]-axle[1])
+        assert r.min()>.078*1.45*(.79 if key=='wheel_nose' else 1),key
+    print('A332 stations, apertures, collars and engines OK',flush=True)
+
 def coupled(k,p,l,q):
     if k=='elevator_'+l[-1] and l.startswith('trim_') and q=='Trim torque link' and p==k:return True
     if k.startswith('trim_') and p in ('End fairing','Stabilizer '+k[-1]) and l=='hull' and q in ('Whale back','Pressure shell'):return True
@@ -102,8 +136,24 @@ def check(k,steps):
     assert np.isfinite(v).all() and f.min()>=0 and f.max()<len(v)
     assert (np.linalg.norm(np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]]),axis=1)>0).all()
     issues=set()
+    if k in ("a332","a333"):
+        from check_belugaxl_motion import check_rails
+        check_rails(s,groups,steps,issues)
+    if k=="a332":check_a332_stations(s,groups)
     attachments(m)
     rig=Rig(m)
+    if k=='a332':
+        from check_fleet44_motion import tree
+        # Small seals can clear both endpoints but clip the cheek during
+        # the final few percent of retraction. Test each assembly separately.
+        for side in 'LR':
+            for t in np.linspace(0,1,1001):
+                q=dict(gear=t)
+                cheek=tree(*rig.at('bay_flank_'+side,q)[:2])
+                for leaf in ('hinge','leg'):
+                    key='main_door_'+leaf+'_'+side
+                    if cheek.overlap(tree(*rig.at(key,q)[:2])):
+                        issues.add(f'{key} touches cheek at {t:.3f}')
     if k=='beluga':
         from check_fleet44_motion import tree
         hood=s['nose_hatch']['e']
@@ -111,7 +161,7 @@ def check(k,steps):
         for e in hood:
             if e['name'].startswith(('Hatch hoop','Hatch stringer','Cargo lining')):
                 assert not skins.overlap(tree(*geometry([e]))),e['name']
-    if k in ('a320','a333'):
+    if k in ('a320','a332','a333'):
         leaf=s['lower_hold']
         assert leaf['angle']>0
         door=rig.at('lower_hold',dict(lower_hold=1))[0]
@@ -132,7 +182,9 @@ def check(k,steps):
                 z=rig.at(key,dict(gear=t))[0][:,1].min()*scale
                 assert z>=-.0001,(key,t,z)
     rig.sweep(steps)
-    for a,b in [('slats','reverse'),('slats','fan_cowl'),('flaps','ailerons'),('flaps','spoilers'),
+    adjacent=[('flaps','slats'),('cabin_doors','cargo_fwd'),('cabin_doors','cargo_aft'),
+              ('cabin_doors','lower_hold'),('lower_hold','cargo_aft')] if k=='a332' else []
+    for a,b in adjacent+[('slats','reverse'),('slats','fan_cowl'),('flaps','ailerons'),('flaps','spoilers'),
                 ('gear','flaps'),('elevators','rudder'),('trim','elevators'),('trim','rudder'),('cabin_doors','cargo_bulk'),('pitch','spin'),('flaps','engine_access')]:
         if not {a,b}<=set(rig.channels):continue
         ids=rig.dependencies[a]|rig.dependencies[b]
@@ -147,6 +199,27 @@ def check(k,steps):
         issues|=rig.report(lambda *t:coupling(t) or coupled(*t))
     else:issues|=rig.report(coupled)
     closed=rig.enclosure([i for i in rig.s if '_door_' in i or i.startswith('bay_flank_') or i in ('gear_L','gear_R','gear_nose')],dict(gear=1))
+    if k=='a332':
+        # A closed wheel bay can conceal every tyre yet still show the
+        # recessed shoulder between the door and the trunnion. Probe the
+        # finished exterior of both apertures at 10 mm spacing.
+        from mathutils import Vector
+        x0=np.array(s['bogie_L']['pv'])[0]
+        for sign in (-1,1):
+            for y in np.arange(.005,6.804,.01):
+                z=2+.046*min(y,3.066)**2+.446*max(0,y-3.066)
+                for dx in np.arange(-1.869,1.874,.01):
+                    start=Vector((x0+dx/scale,0,sign*y/scale))
+                    hit=closed.ray_cast(start,Vector((0,1,0)))[0]
+                    limit=z+.085
+                    if y>6.04:
+                        # The outboard trunnion pocket rises to allow the
+                        # hinge to swing, but cannot be open to the spar.
+                        t=(y-6.039)/.765
+                        limit=3.90+.36*t+.21*t*t+(.49*max(0,1-(t/.65)**2) if abs(dx)<1.1 else 0)
+                    if hit is None or hit.y*scale>limit:
+                        issues.add(f'Main bay opening side {sign} at {dx:.3f}, {y:.3f}')
+                        break
     for name in sorted(rig.dependencies['wheels']):
         misses=rig.exposed(name,closed,dict(gear=1),[(1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1)])
         if any(misses):issues.add(name+' gaps '+str(misses))

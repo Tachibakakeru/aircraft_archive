@@ -13,9 +13,10 @@ def pressure(f,tag,length,cuts,bays,cargo_angle=139,door=None):
     zones=sorted(set([0,length]+[s for _,a,b,_,_ in cuts for s in (a,b)]+
                      [s for a,b,_,_ in bays for s in (a,b)]))
     for a,b in zip(zones,zones[1:]):
-        cut=next((it for it in cuts if it[1]<b and it[2]>a),None)
+        # Upper-deck doors can share a longitudinal station with a hold.
+        openings=sorted((it[3],it[4]) for it in cuts if it[1]<b and it[2]>a)
         bay=next((it for it in bays if it[0]<b and it[1]>a),None)
-        assert not (cut and bay) or (bd.depth((a+b)/2,bay[2]) if bay[2] else bay[3]) < cut[3]
+        assert not (openings and bay) or (bd.depth((a+b)/2,bay[2]) if bay[2] else bay[3]) < openings[0][0]
         rows=bd.steps(a,b,.079 if a<5.7 else .168)
         def arc(s,lo,hi):
             w,k,t=bd.ring(s)
@@ -24,7 +25,10 @@ def pressure(f,tag,length,cuts,bays,cargo_angle=139,door=None):
             if bay and not lo:
                 low=pi-math.asin(bay[2]/w) if bay[2] else at(bay[3])
             return [bd.section(s,ang,f) for ang in span(at(hi) if hi else 0,low,48)]
-        for lo,hi in ([(None,cut[3]),(cut[4],None)] if cut else [(None,None)]):
+        starts=[None]+[top for _,top in openings]
+        ends=[bottom for bottom,_ in openings]+[None]
+        for lo,hi in zip(starts,ends):
+            assert lo is None or hi is None or lo<hi, (a,b,openings)
             strip('Pressure shell',[arc(s,lo,hi) for s in rows],'white','fuselage')
         if bay and bay[2]:
             y=f*bay[2]

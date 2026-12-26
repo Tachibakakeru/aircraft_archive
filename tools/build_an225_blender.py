@@ -16,7 +16,7 @@ from export_blender_glb import export
 import pitch_trim
 
 model_id = sys.argv[sys.argv.index("--")+1] if "--" in sys.argv else "an225"
-model_length = {"an225":84, "a359":66.8, "atr72":27.166, "atr72f":27.166}[model_id]
+model_length = {"an225":84, "a359":66.8, "atr72":27.166, "atr72f":27.166, "atr42":22.67}[model_id]
 model = json.loads((ROOT/f"models/{model_id}.json").read_text(encoding="utf8"))
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
@@ -80,15 +80,15 @@ def travel(s,t):
     return curve[-1][1]
 
 
-if model_id=="atr72f":
+if model_id in ("atr72f","atr42"):
     scene.timeline_markers.new("Ground access",frame=100)
 
 
 def amount(channel, frame):
     # Sweep through both signs so each roll spoiler appears in the portable clip.
-    if model_id=="atr72f" and channel=="ailerons":
+    if model_id in ("atr72f","atr42") and channel=="ailerons":
         return math.sin(math.tau*(frame-1)/80) if frame<=81 else 0
-    if model_id=="atr72f" and channel in ("service_door","engine_access"):
+    if model_id in ("atr72f","atr42") and channel in ("service_door","engine_access"):
         return max(0,min(1,(frame-100)/24,(166-frame)/24))
     if model_id=="an225" and channel in ("fan_cowl","crew_door"):
         return max(0,min(1,(frame-100)/23,(178-frame)/22))

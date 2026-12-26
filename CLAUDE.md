@@ -508,3 +508,19 @@ A320neo 與 A321neo 共用建模程式。使用 Blender 依序執行 `tools/buil
 
 - 收輪時也要獨立檢查輪艙內襯對艙門和輪胎，不只對照機身外殼。調整貨艙地板下方的輪艙頂板時，要維持外緣輪廓並核對關閉後的外觀。An-225 的兩項檢查及取樣範圍見 `models/blender/detail-inspection.md`。
 - 腳舵連動、自由偏轉與地面移動限制分開處理。依模型轉彎半徑推算的角度要標示示意，不能用作原廠機械止擋值。以 `tools/check_ga_steering.py` 核對前輪接地與方向，另在檢視器驗證滑桿和方向舵的連動。
+
+### A330-200（a332）與舊模型升級檢查
+
+- A330-243 和 -343 共用 `tools/build_a333.py`，以 `tools/build_airframe_batch.py -- --export a332` 選擇短機身。尺寸、站位、參考及驗收指令見 `models/blender/README.md`。保留各機型獨立門窗、翼尖、起落架與貨艙設定。
+- 日後檢查輪艙，除輪胎對門板、殼體的全行程測試，另從機腹朝上密集取樣收妥外表面。輪胎被遮住仍可能看見輪艙深處。左右各檢查鉸鏈尖端、兩側封邊與輪軸內側。襟翼除穿模，另檢查每一支滑軌在全行程都接合套筒與後罩。
+- 以 `data/model_inventory.json` 的 `legacyMotionModels` 追蹤只有舊式展開動作的機型，與缺模型和未收錄真實機構的概念示意分開統計。
+
+### 24 型舊機整備與伸縮機構驗收（v452）
+
+- 詳見 `models/blender/legacy452.md` 的逐機規格、照片、重建指令和構型限制。保留機型自己的輪距、客貨門站位、發動機及反推配置。同一機身截面若有多層艙門，須一起切孔，再逐一從外側確認能看見內裝。
+- 檢查前輪燈與門片在收輪初段的距離，並檢查煞車、轉向軸、支柱與輪架在壓縮末段的交疊。套筒依位移軸做中空內徑，勿用實心封蓋穿過活塞。用 `tools/check_legacy452.py` 取得實際網格接觸表，區別鉸接、密封和非預期干涉。另以 `tools/check_legacy_exports.py` 逐幀比對 GLB 與 JSON 收放，再跑全機隊起飛測試。
+
+### 24 型第二輪複檢 v453
+
+- 修改這 24 型的起落架、門片和襟翼時，依 `models/blender/legacy453.md` 的逐機表重跑。除每 1% 與各轉折點外，輪艙門開合前後各 4% 要加密取樣。檢查相鄰門片、輪胎、側壁、龍骨與前輪燈，調整鉸點後重新掃描輪組的全行程。
+- 保留 `models/blender/legacy453-contacts.csv` 的 1,112 列原始紀錄。先用 `tools/check_legacy452.py` 掃描，再用 `tools/check_legacy_contacts.py` 比對。用 `tools/check_legacy_interfaces.py` 驗滑軌與兩端罩體的端面、側壁及連續搭接，並用 `tools/check_legacy_exports.py` 比對 GLB 與站內動畫。轉軸在不同時間軸的位移應與子件同步。

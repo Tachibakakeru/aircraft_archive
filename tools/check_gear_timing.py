@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1] / 'models'
-STANDARD = 'l410ng visionjet acj220 cs100 cs300 a318 a333 beluga b753 b748 dc9 md80 b717 b707 b727 dc10 md11 q400 bae146 a319 a320 baron kingair260 kingair360 kingair360er seminole da42 da62 p2006t icona5 an8 an10 an12 an24 an26 an30 an32 an132 an22 an70 an124 an71 an72 an74 an140 an148 an158 an178'.split()
+STANDARD = 'l410ng visionjet acj220 cs100 cs300 a318 a332 a333 beluga b753 b748 dc9 md80 b717 b707 b727 dc10 md11 q400 bae146 a319 a320 baron kingair260 kingair360 kingair360er seminole da42 da62 p2006t icona5 an8 an10 an12 an24 an26 an30 an32 an132 an22 an70 an124 an71 an72 an74 an140 an148 an158 an178'.split()
 CLOCKS = {'belugaxl': (1.52, 3.20), **dict.fromkeys(STANDARD, (1.0, 2.26))}
 
 

@@ -453,7 +453,8 @@ def bay(side,tag,kit=None):
     # Recess the two flanks of the trunnion fairing while the wheels pass.
     # The auxiliary pivot represents the linkage, not a separate pilot control.
     flank='bay_flank_'+tag
-    d.joint(flank,b,axis,-side*rad(33),'gear','gear',motion=transit)
+    if not getattr(kit,'split_cheeks',False):
+        d.joint(flank,b,axis,-side*rad(33),'gear','gear',motion=transit)
     for sign,s in ((-1,front+.007),(1,end-.007)):
         verts=[]
         for i in range(25):
@@ -463,6 +464,11 @@ def bay(side,tag,kit=None):
             if kit:delta-=.033 if WIDE else .009
             z=underside(s,y)
             verts.extend([(X(s),side*y,z),(X(mid+sign*delta),side*y,z)])
+        if getattr(kit,'split_cheeks',False):
+            # Independent fore/aft edges clear the full A380 wheel envelope.
+            flank='bay_flank_'+tag+('_fore' if sign<0 else '_aft')
+            d.joint(flank,verts[0],Vector(verts[-2])-Vector(verts[0]),rad(88),
+                    'gear','gear',probe=verts[1],want=DOWN,motion=transit)
         d.mesh('Cheek '+tag,verts,d.grid_faces(25,2,False,False),'white','gear',flank)
 
 

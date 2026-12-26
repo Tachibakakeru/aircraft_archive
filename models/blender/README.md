@@ -1283,3 +1283,27 @@ detail_an225.py 會辨識已加工的 detailRevision 447，避免重複疊加。
 & 'D:/blender.exe' -b --python-exit-code 1 -P tools/check_an124_motion.py -- 100
 & 'D:/blender.exe' -b --python-exit-code 1 -P tools/check_engine_access.py -- --detail c172 c182 c182t c206 c208 c208b sr20 sr22 sr22t da20 da40 kodiak900 rv10 rv14 slingtsi velise
 ```
+
+### Airbus A330-243（a332，改裝編號 48979 後的 A330-200）
+
+- [Airbus A330 Aircraft Characteristics，2025-12，頁 63–64](https://www.aircraft.airbus.com/sites/default/files/2025-12/AC_A330_20251201.pdf#page=63) 與[客貨艙門圖，頁 117 起](https://www.aircraft.airbus.com/sites/default/files/2025-12/AC_A330_20251201.pdf#page=117)。以公尺建模，全長 58.82、翼展 60.30，示範高度 17.39，輪距 10.68、軸距 22.18。頭端起算前輪 6.67、主架 28.85、進氣唇 18.08，雙發中心距 18.74。四對客門中心 5.85／14.56／32.77／45.63，右舷前、後及散裝貨艙門 9.53／38.98／42.01。翼尖後端 39.04，保留 ceo 短翼梢。
+- 實拍參考有[同型 Air Transat A330-243](https://commons.wikimedia.org/wiki/File:Air_Transat_Airbus_A330-243.jpg)、[Trent 700 短艙](https://commons.wikimedia.org/wiki/File:Trent_700_-_DSC_8123-F-WWCR_-_MSN_1462_%2810513329855%29_%28cropped%29.jpg) 和站內 `assets/reference/a332/` 的機身與輪組。引擎照片另保留 A330-223 的 PW4000 作對照，並以三語註明差異。模型選用 Trent 700，每發四片反推門。翼箱、發動機、輪架沿用本站 A330 系列建構法，機身前後分段調整。舷窗配置、門內飾、貨艙裝卸設備、管線、動作角度與離地輪架姿態依外型示意，未取得原廠內構 CAD 或精確作動時間。
+- `check_classic_motion.py` 從量化網格核對門板、進氣唇、翼尖、輪轂軸孔。左右主輪艙收妥時以 10 mm 網格檢查，門面至首個交點深差超過 85 mm 會回報。外側鉸鏈讓位處另依凹槽斷面檢查至半展長 6.804 m，共檢查 510,000 條射線。鉸鏈和支柱蓋板對兩側翼板每 0.1% 取樣一次。每側四支滑軌逐一測試套筒及活動後罩，預定機械接合另行辨識。以下指令在專案根目錄執行。
+
+```sh
+blender -b --python-exit-code 1 -P tools/build_airframe_batch.py -- --export a332
+blender -b --python-exit-code 1 -P tools/check_classic_motion.py -- 100 a332 a333
+blender -b --python-exit-code 1 -P tools/check_light_glb.py -- a332
+python tools/check_gear_timing.py a332
+python tools/make_thumb.py models/a332.json assets/thumb_a332.png --solid --elevation=4
+python -c "from tools.build_silhouettes import silhouette; silhouette('a332')"
+python tools/check_model_inventory.py
+```
+
+## 舊式展開機型整備（v452）
+
+[24 型逐機規格、實機照片與匯出步驟](legacy452.md) 列出每架採用的構型、尺寸來源和驗收方式。ATR 42 另循 FlightGear 衍生模型流程，保留來源與授權。網頁、Blender、GLB 的起落架時序須同步複驗。
+
+## 24 型第二輪複檢（v453）
+
+[逐架核對表和重跑方式](legacy453.md) · [初掃及複掃接觸明細](legacy453-contacts.csv)。第二輪修改原建模工具並加入 `tools/review_legacy453.py`。有改動需從來源重建 Blender、站內模型和 GLB，不能只更新網頁模型。

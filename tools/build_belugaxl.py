@@ -512,7 +512,7 @@ def stabilizers():
                 ob.parent=d.RIG[trim]['object']
                 ob.matrix_parent_inverse=ob.parent.matrix_world.inverted()
 
-def wheel_profile(name,point,key,r,w):
+def wheel_profile(name,point,key,r,w,bored=False):
     x,y,z=point
     # The common A330 hub recesses sit behind this thicker local flange.
     # Fit the exposed face and fasteners to the actual outside plane.
@@ -522,31 +522,62 @@ def wheel_profile(name,point,key,r,w):
     rings+= [(1,0.31),(.948,.408),(.816,.492),(.645,.513),(.414,.46)]
     strip(name+' tyre',[[Vector((x+r*m*cos(t),y+w*dy,z+r*m*sin(t))) for t in span(0,tau,44)[:-1]]
           for m,dy in rings],'rubber','gear',key,True)
-    rod(name+' hub',Vector((x,y-w*.518,z)),Vector((x,y+w*.518,z)),r*.457,'steel','gear',key,32)
+    if bored:
+        # Keep a real through-bore around the axle. The outer end cap
+        # already belongs to rolling_gear, the inboard face is open.
+        bore=(.119 if name!='nose' else .094)
+        inward=-1 if y>d.RIG[key]['pivot'][1] else 1
+        def bearing(label,profile,material):
+            strip(label,[[Vector((x+rad*cos(t),y+dy,z+rad*sin(t))) for t in span(0,tau,36)[:-1]]
+                         for dy,rad in profile+[profile[0]]],material,'gear',key,True)
+        b=w*.509
+        bearing(name+' hub',[(-b,bore),(b,bore),(b,.457*r),(-b,.457*r)],'steel')
+    else:
+        rod(name+' hub',Vector((x,y-w*.518,z)),Vector((x,y+w*.518,z)),r*.457,'steel','gear',key,32)
     for sign in (-1,1):
         a=Vector((x,y+sign*w*.509,z))
-        rod('Flange',a,a+Vector((0,sign*.012,0)),.474*r,'control','gear',key,36)
-
         face=a+Vector((0,sign*.012,0))
-        rod('Hub end',face,face+Vector((0,sign*.011,0)),.196*r,'trim','gear',key,24)
+        if bored:
+            depth=.012 if sign==inward else .007-.009*w
+            bearing('Flange',[(sign*(b+u),m) for u,m in [(0,bore),(depth,bore),(depth,.474*r),(0,.474*r)]],'control')
+            if sign==inward:
+                bearing('Bearing collar',[(sign*(b+u),m) for u,m in [(.012,bore),(.027,bore),(.027,.196*r),(.012,.196*r)]],'trim')
+            else:
+                # rolling_gear supplies the outer cap and recesses.
+                continue
+        else:
+            rod('Flange',a,a+Vector((0,sign*.012,0)),.474*r,'control','gear',key,36)
+            rod('Hub end',face,face+Vector((0,sign*.011,0)),.196*r,'trim','gear',key,24)
         for i in range(10):
             t=tau*i/10
             for radius,size,colour,depth in ((.358,.056,'dark',.003),(.236,.019,'steel',.006)):
                 q=face+Vector((r*radius*cos(t),0,r*radius*sin(t)))
                 rod('Wheel insert',q,q+Vector((0,sign*depth,0)),r*size,colour,'gear',key,8)
 
-def seals(side,tag):
+def seals(side,tag,close_edges=False):
     # The A330 shoulder tapers to meet the lower wing. This return is a
     # permanent jamb, outboard of the moving leg. Do not cap the wheel well.
     a,b,w=air.MAIN
     root,lip=1.155,3.066
     def pt(s,y,h=0):
         return P(s,side*y,2+.046*min(lip,y)**2+.446*max(0,y-lip)+h)
-    strip('Outboard trunnion wall '+tag,[[pt(s,w+.30,-.22),pt(s,w+.30,.61)] for s in (a,b)],'bay','gear')
+    if close_edges:
+        # Recess the centre over the swept path of the hinge. Outboard
+        # of the bay, return the skin to the wing instead of leaving an
+        # exposed vertical bulkhead visible from beneath the aircraft.
+        def shoulder(t,x):
+            rise=.49*max(0,1-(t/.65)**2) if abs(x)<1 else 0
+            return P(MAIN+x,side*(w-.001+.765*t),3.81+.36*t+.21*t*t+rise)
+        strip('Trunnion shoulder '+tag,[[shoulder(t,x) for x in (-1.874,-1.1,-.84,.84,1.1,1.874)]
+              for t in span(0,1,25)],'white','gear')
+        strip('Outboard trunnion wall '+tag,[[P(x,side*(w+.764),z) for z in (4.38,4.67)]
+              for x in (a,b)],'control','gear')
+    else:
+        strip('Outboard trunnion wall '+tag,[[pt(s,w+.30,-.22),pt(s,w+.30,.61)] for s in (a,b)],'bay','gear')
     # Recessed weatherstrips. Each is attached to its respective leaf so
     # retraction still exposes the interior and the unloaded bogies.
     def bridge(name,key,rows):
-        strip(name+' '+tag,rows,'trim','gear',key)
+        strip(name+' '+tag,rows,'control' if close_edges else 'trim','gear',key)
     for k,lo,hi in [('fwd',air.NOSE[0],NLG-.78),('leg',NLG-.78,air.NOSE[1])]:
         key='nose_door_'+k+'_'+tag
         if side==1:
@@ -573,18 +604,31 @@ def seals(side,tag):
                for y in span(lip+.025,5.585,52)])
         # Follow the taper at the trunnion. The hinged piece leaves a
         # narrower gap than the leg panel, so the overlapping lip ends here.
+        # Form the seal just proud of the cheeks. It moves with the
+        # hinge leaf, including the return at the outer edge of the bay.
+        # The rotating hinge sweeps closest to the cheek at 96–99%.
+        # Fold the inboard edge back to the leaf, below the cheek's arc.
+        profile=[(-.014,.002),(-.012,-.032),(.046,-.032)] if close_edges else [(-.012,-.01),(.026,-.01)]
+        # Scarf the raised rim over the adjacent leg seal. A coplanar
+        # butt at 5.585 m can intersect again after quantization.
+        def rim(y,p,z):
+            if close_edges and z>0:y=max(y,5.601)
+            return pt(MAIN+sg*(edge(y)+p),y,z)
         bridge('Hinge edge gasket','main_door_hinge_'+tag,
-               [[pt(MAIN+sg*(edge(y)+p),y,-.01) for p in (-.012,.026)]
-                for y in span(5.585,w-.027,14)])
+               [[rim(y,p,z) for p,z in profile]
+                for y in span(5.582 if close_edges else 5.585,w-(.014 if close_edges else .027),14)])
+    if close_edges:
+        bridge('Hinge tip return','main_door_hinge_'+tag,
+               [[pt(MAIN+dx,y,-.032) for dx in (-.736,.736)] for y in (w-.016,w+.005)])
     bridge('Hinge cover seal','main_door_hinge_'+tag,
            [[pt(MAIN+dx,y,.039) for dx in (-.565,.565)] for y in [5.098,5.173]])
 
 
-def undercarriage(forward_drop=.065):
+def undercarriage(forward_drop=.065,refined=False):
     # Reuse the A330 trunnion, bogie pitch joint, steering and door layout.
     # Footprint from 7-2-0: twin nose, four wheels per truck, 1.98 m axles.
     original=d.wheel
-    d.wheel=wheel_profile
+    d.wheel=lambda *args:wheel_profile(*args,bored=refined)
     try:
         air.rolling_gear('nose',0)
         for side,tag in SIDES:
@@ -604,7 +648,7 @@ def undercarriage(forward_drop=.065):
                 bpy.context.view_layer.update()
                 for ob in hub.children:ob.matrix_parent_inverse=hub.matrix_world.inverted()
             d.RIG['main_door_inner_'+tag]['angle']=side*rad(81)
-            seals(side,tag)
+            seals(side,tag,close_edges=refined)
             # Torque links and bogie pitch trim cylinder. Lower beam, brake
             # rods and both wheel groups rotate about their common centre.
             leg='gear_'+tag

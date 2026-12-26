@@ -37,7 +37,9 @@ function takeoffSupport(modelId, airplane, pivots, groups, smooth){
   }
   for (const side of ["L","R"]){
     switch (modelId){
-      case "a333": case "beluga": case "b753": case "b748": case "b707": case "dc10": case "md11": case "belugaxl": case "c929": case "c939": case "an8": case "an10": case "an12":
+      case "a343": case "a346": case "a380": case "b744": case "b752": case "b762": case "b763":
+      case "b764": case "b772": case "b773": case "b788": case "b789":
+      case "a332": case "a333": case "beluga": case "b753": case "b748": case "b707": case "dc10": case "md11": case "belugaxl": case "c929": case "c939": case "an8": case "an10": case "an12":
       case "an22": case "an70": case "an71": case "an72": case "an74": case "an124": case "an178":
       case "b779": case "b77f": case "b78x": case "b763f":
       case "a338": case "a339": {
@@ -71,11 +73,21 @@ function takeoffSupport(modelId, airplane, pivots, groups, smooth){
       }
     });
   }
-  // Douglas trijets have an offset centre axle (30 in behind the main
-  // bogie centre). Compress its oleo as the nose rises on the runway.
-  const centre = (modelId==="dc10" || modelId==="md11") && pivots.gear_center;
-  const relaxedY = centre && centre.position.y;
-  const setback = centre && pivots.bogie_L.userData.base.x - pivots.wheel_center.userData.base.x;
+  // Level the body trucks while loaded. Their oleos compress relative to
+  // the wing trucks according to the longitudinal offset, not tyre size.
+  const auxiliary = [];
+  function secondary(leg, axle, level){
+    if (!leg || !axle || !pivots.bogie_L) return;
+    const wing = pivots.bogie_L.userData.base, hub = axle.userData.base;
+    auxiliary.push({leg, y:leg.position.y, dx:wing.x-hub.x, dy:hub.y-wing.y});
+    if (level) trucks.push({joint:level, pitch:0, native:true});
+  }
+  if (["dc10","md11","a343","a346"].includes(modelId))
+    secondary(pivots.gear_center, pivots.level_center || pivots.wheel_center, pivots.level_center);
+  if (["a380","b744"].includes(modelId)) for (const side of ["L","R"]){
+    const level = pivots["level_body_"+side] || pivots["body_level_"+side];
+    secondary(pivots["gear_body_"+side],level,level);
+  }
   function clearance(angle){
     let low=Infinity;
     const sin=Math.sin(angle), cos=Math.cos(angle);
@@ -96,7 +108,8 @@ function takeoffSupport(modelId, airplane, pivots, groups, smooth){
       // Blend to the free-hanging pitch, then hand back to the retraction cam.
       const rearPivot = modelId==="b78x" || modelId==="b779";
       const free = Math.max(rearPivot ? .55*smooth((time-4.7)/1.3) : 0, smooth((time-6)/.72));
-      if (centre) centre.position.y = relaxedY + setback * Math.tan(angle) * (1-free);
+      if (gear < .089) for (const {leg,y,dx,dy} of auxiliary)
+        leg.position.y = y + (dx*Math.tan(angle) + dy*(1/Math.cos(angle)-1))*(1-free);
       for (const {joint,pitch,native} of trucks){
         if (native && gear>=.089) continue;
         const stow = native ? 1 : 1-smooth(gear/.145);
@@ -105,7 +118,7 @@ function takeoffSupport(modelId, airplane, pivots, groups, smooth){
     },
     reset(){
       for (const {joint} of trucks) joint.rotation.z=0;
-      if (centre) centre.position.y=relaxedY;
+      for (const {leg,y} of auxiliary) leg.position.y=y;
     },
     clearance
   };
@@ -295,7 +308,7 @@ function loadData(){
   if (local){
     try { return Promise.resolve(JSON.parse(local)); } catch {}
   }
-  return fetch(`data/${MODEL_ID}.json?v=449`).then(r => { if(!r.ok) throw 0; return r.json(); });
+  return fetch(`data/${MODEL_ID}.json?v=451`).then(r => { if(!r.ok) throw 0; return r.json(); });
 }
 
 // 3D 模型是可選的（尚未建模的機型只有規格文案，
@@ -304,7 +317,7 @@ function loadData(){
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetch(`models/${MODEL_ID}.json?v=450`).then(r => r.ok ? r.json() : null).catch(() => null)
+  fetch(`models/${MODEL_ID}.json?v=453`).then(r => r.ok ? r.json() : null).catch(() => null)
 ]).then(([DATA, MODEL]) => init(DATA, MODEL || { parts: {}, anchors: {}, meta: {} }))
   .catch(() => fail(I18N.t("viewer.loaderror").replace("{id}", MODEL_ID)));
 
@@ -477,6 +490,11 @@ function init(DATA, MODEL){
   // linear paint colours, winding and the original triangle pick surface.
   function drawEntries(entries){
     if ((!kneelPivot && !MODEL.meta?.rigidBatches) || entries.length < 2) return entries;
+    if (MODEL.meta?.rigidBatches && entries.some(e => e.name?.startsWith("Spinner spiral "))){
+      // Spinner paint has an independent glow and visibility at high RPM.
+      const isPaint = e => e.name?.startsWith("Spinner spiral ");
+      return [...drawEntries(entries.filter(e => !isPaint(e))), ...entries.filter(isPaint)];
+    }
     if (MODEL.meta?.rigidBatches && entries.some(e => e.c[3] < 1)){
       // Glazing needs independent depth sorting. Its frames can still batch.
       const solid = entries.filter(e => !(e.c[3] < 1));
@@ -945,7 +963,7 @@ function init(DATA, MODEL){
   // The neo family is normalized by length. The shorter A319neo has a wider sweep.
   // Match resize()'s portrait FOV, reserving a small margin during rotation.
   function initialRadius(){
-    const extent = MODEL.meta?.viewExtent || {a319n: 7.15, a320n: 6.65, a321xlr: 6.4, e190e2: 6.7, atr72f: 7.2, b37m: 7.1, b38m: 6.8, b39m: 6.65}[MODEL_ID];
+    const extent = MODEL.meta?.viewExtent || {b736: 7.42, b737: 7, e170: 6.46, atr42: 7.13, a319n: 7.15, a320n: 6.65, a321xlr: 6.4, e190e2: 6.7, atr72f: 7.2, b37m: 7.1, b38m: 6.8, b39m: 6.65}[MODEL_ID];
     const aspectRatio = innerWidth / Math.max(innerHeight, 1);
     if (gliderSpan) return Math.min(68, gliderSpan * Math.max(1.36, 1.53 / Math.max(.56, aspectRatio)));
     if (MODEL.meta?.rotorcraft) return Math.min(27, Math.max(17.4, 18 / Math.max(.62,aspectRatio)));
@@ -955,6 +973,8 @@ function init(DATA, MODEL){
     return Math.max(13, extent * Math.hypot(1, 1 / slope));
   }
   let theta = 0.9, phi = 1.15, radius = initialRadius();
+  // Native trim rigs and retrofit kits both need close-ups after panning.
+  const detailZoom = MODEL.meta?.pitchTrim || MODEL.controls?.some(c => c.id === "trim");
   const RAD_MIN = 5, RAD_MAX = gliderSpan ? 68 : MODEL.meta?.viewExtent ? 42 : MODEL.meta?.rotorcraft ? 29 : 26;
   let radiusMax = RAD_MAX;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -975,7 +995,7 @@ function init(DATA, MODEL){
     phi = Math.max(0.25, Math.min(Math.PI - 0.35, phi));
     // A panned inspection can focus on a cockpit control or a small tab.
     // Keep the original orbit limit when centred on the whole aircraft.
-    const minRadius = MODEL.meta?.pitchTrim && panOffset.lengthSq() > 0 ? .4 : RAD_MIN;
+    const minRadius = detailZoom && panOffset.lengthSq() > 0 ? .4 : RAD_MIN;
     radius = Math.max(minRadius, Math.min(radiusMax, radius));
     // Preserve depth precision on thin seals, fan blades and glazing at
     // normal viewing distances. Keep the near plane close for detail views.

@@ -534,6 +534,8 @@ CONTROLS = [
 
 
 def export_model(model_id, blend_name, source, control_specs, anchor_points, configure_demo=None, *, takeoff=None):
+    from review_legacy453 import refine, sync_tracks
+    refine(model_id)
     bpy.context.view_layer.update()
     world = c.world
     parts = {p: [] for p in ('cockpit', 'windshield', 'fuselage', 'engine', 'wingtip', 'wing', 'vstab', 'hstab', 'gear')}
@@ -573,6 +575,10 @@ def export_model(model_id, blend_name, source, control_specs, anchor_points, con
                texture=None, parts=parts, anchors=anchors, surfaces=surfaces, controls=controls)
     if takeoff:
         out['meta'].update(takeoff)
+    if model_id in ('a343','a346','a380','b736','b737','b738','b739','b744','b752',
+                    'b762','b763','b764','b772','b773','b788','b789','crj700','crj900',
+                    'e170','e190','citation','pa28'):
+        out['meta']['rigidBatches']=True
     import pitch_trim
     pitch_trim.configure(out)
     (ROOT/f'models/{model_id}.json').write_text(json.dumps(out, separators=(',', ':')), encoding='utf-8')
@@ -588,8 +594,20 @@ def export_model(model_id, blend_name, source, control_specs, anchor_points, con
     scene = bpy.context.scene
     scene.frame_end = configure_demo() if configure_demo else 61
     pitch_trim.animate(out, RIG, scene)
+    if model_id in ('b736','b737','b738','b739','b762','b763','b764','b772','b773',
+                    'b788','b789','crj700','crj900','e170','e190','citation'):
+        # A Bezier segment on one joint can lead a nested strut by ten
+        # degrees while their respective keys still agree at both stops.
+        from transport_parts import linear_gear_motion
+        for r in RIG.values():
+            if r['channel'] in ('gear','cargo_aft'):
+                linear_gear_motion(r['object'])
+        for ob in OBJECTS:
+            if 'slide' in ob and RIG[ob['joint']]['channel']=='cargo_aft':
+                linear_gear_motion(ob)
     scene.frame_set(1)
     scene.unit_settings.system = 'METRIC'
+    sync_tracks(model_id)
     bpy.context.preferences.filepaths.save_version = 0
     bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/f'models/blender/{blend_name}.blend'))
     lo = [min(v.co[k] for ob in OBJECTS for v in ob.data.vertices) for k in range(3)]   # rest pose, world = local

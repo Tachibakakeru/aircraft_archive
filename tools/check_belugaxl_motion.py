@@ -111,6 +111,38 @@ def check_structure(m):
     return []
 
 
+def check_rails(s,parts,steps,issues):
+    # Check all eight physical load paths independently. Each sliding
+    # rail must remain engaged with both its sleeve and its own moving
+    # fairing even when the flap is fully extended.
+    count=0
+    for key in [k for k in s if k.startswith('carriage_flap_')]:
+        flap=key[len('carriage_'):]
+        tails=[e for e in s[flap]['e'] if e['name'].startswith('Moving flap track fairing tail')]
+        assert len(tails)==len(s[key]['e'])
+        for e in s[key]['e']:
+            rv,rf=geometry([e])
+            def closest(items):
+                centre=rv[:,2].mean()
+                ob=min(items,key=lambda o:abs(geometry([o])[0][:,2].mean()-centre))
+                v,f=geometry([ob])
+                assert abs(v[:,2].mean()-centre)<.001
+                return ob,v,f
+            tail,tv,tf=closest(tails)
+            _,sv,sf=closest([e for e in parts['wing'] if e['name'].startswith('Carriage sleeve')])
+            sleeve=tree(sv,sf)
+            for t in np.linspace(0,1,steps+1):
+                count+=1
+                piston=tree(rv+t*np.array(e['slide']),rf)
+                matrix=pose(s,flap,dict(flaps=t))
+                pts=(tv+t*np.array(tail['slide']))@matrix[:3,:3].T+matrix[:3,3]
+                if not piston.overlap(sleeve) or not piston.overlap(tree(pts,tf)):
+                    issues.add(f"Rail {e['name']} unseated at {t:.4f}")
+                    break
+    print('RAIL COUPLINGS',count,flush=True)
+    if count!=8*(steps+1):issues.add('Incomplete track supports')
+
+
 def check(steps=100,folder=ROOT):
     m=json.loads((folder/'belugaxl.json').read_bytes())
     s={item['id']:item for item in m['surfaces']}
@@ -179,35 +211,7 @@ def check(steps=100,folder=ROOT):
     issues=set()
     for k,(a,b) in sorted(contacts.items()):
         if not coupling(k):issues.add(' | '.join(k)+f' at {a:.3f}–{b:.3f}')
-    # Check all eight physical load paths independently. Each sliding
-    # rail must remain engaged with both its sleeve and its own moving
-    # fairing even when the flap is fully extended.
-    count=0
-    for key in [k for k in s if k.startswith('carriage_flap_')]:
-        flap=key[len('carriage_'):]
-        tails=[e for e in s[flap]['e'] if e['name'].startswith('Moving flap track fairing tail')]
-        assert len(tails)==len(s[key]['e'])
-        for e in s[key]['e']:
-            rv,rf=geometry([e])
-            def closest(items):
-                centre=rv[:,2].mean()
-                ob=min(items,key=lambda o:abs(geometry([o])[0][:,2].mean()-centre))
-                v,f=geometry([ob])
-                assert abs(v[:,2].mean()-centre)<.001
-                return ob,v,f
-            tail,tv,tf=closest(tails)
-            _,sv,sf=closest([e for e in parts['wing'] if e['name'].startswith('Carriage sleeve')])
-            sleeve=tree(sv,sf)
-            for t in np.linspace(0,1,steps+1):
-                count+=1
-                piston=tree(rv+t*np.array(e['slide']),rf)
-                matrix=pose(s,flap,dict(flaps=t))
-                pts=(tv+t*np.array(tail['slide']))@matrix[:3,:3].T+matrix[:3,3]
-                if not piston.overlap(sleeve) or not piston.overlap(tree(pts,tf)):
-                    issues.add(f"Rail {e['name']} unseated at {t:.4f}")
-                    break
-    print('RAIL COUPLINGS',count,flush=True)
-    if count!=8*(steps+1):issues.add('Incomplete track supports')
+    check_rails(s,parts,steps,issues)
     # Test all wheel mesh vertices against the assembled, closed underbody.
     enclosure=fix[0].tolist()
     faces=fix[1].tolist()
