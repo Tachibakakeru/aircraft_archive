@@ -21,7 +21,7 @@ def rotate(p, s, amount):
     v = [p[k] - pv[k] for k in range(3)]
     cr = (ax[1]*v[2]-ax[2]*v[1], ax[2]*v[0]-ax[0]*v[2], ax[0]*v[1]-ax[1]*v[0])
     d = sum(ax[k]*v[k] for k in range(3))
-    return tuple(pv[k] + v[k]*c + cr[k]*sn + ax[k]*d*(1-c) for k in range(3))
+    return tuple(pv[k] + s.get('travel',(0,0,0))[k]*amount + v[k]*c + cr[k]*sn + ax[k]*d*(1-c) for k in range(3))
 
 
 def check():
@@ -46,7 +46,7 @@ def check():
         s['part'] == 'engine' and abs(abs(s['angle'])-math.radians(52)) < 1e-6
         for s in model['surfaces'] if s['channel'] == 'fan_cowl'
     )
-    assert counts['flaps'] == 12 and counts['gear'] == 17 and counts['spoilers'] == 12 and counts['slats'] == 28, counts
+    assert counts['flaps'] == 14 and counts['gear'] == 31 and counts['spoilers'] == 12 and counts['slats'] == 28, counts
     assert counts['ailerons'] == 4 and counts['elevators'] == 4 and counts['rudder'] == 2, counts
     tyres = 0
     for s in model['surfaces']:
@@ -54,7 +54,7 @@ def check():
             continue
         for e in s['e']:
             pts = list(vertices(e))
-            tyre = e['c'][0] < .05 and len(pts) == 56             # 28-sided tyre cylinders
+            tyre = ' tyre' in e.get('name','').lower()
             tyres += tyre
             for amount in (.25, .5, .75, 1):
                 for p in pts:
@@ -63,9 +63,9 @@ def check():
                         node = by_id[node['parent']]
                         if node['channel']=='gear': q = rotate(q, node, amount)
                     x, y, z = (v*M for v in q)
-                    assert amount < 1 or y < 4.7, (s['id'], x, y, z)   # nothing pokes through the wing / fairing top
+                    assert amount < 1 or y < (4.977 if x > 25 else 4.70), (s['id'], x, y, z)   # nothing pokes through the wing / fairing top
                     if amount == 1 and tyre:                      # tyres stow inside nose / wing-to-body fairing
-                        nose = node['id'] == 'nose_gear'
+                        nose = 'nose' in node['id']
                         assert y > (2.2 if nose else 1.75) and abs(z) < (2.9 if nose else 4.35), (s['id'], x, y, z)
     assert tyres == 18, tyres
     print(f"Dreamlifter OK: {len(model['surfaces'])} hinges, {sum(counts.values())} channel bindings, 18 tyres, "

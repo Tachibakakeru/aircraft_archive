@@ -37,6 +37,9 @@ def imported_timing(scene,m,source=False,tracks=timeline):
         scene.frame_set(int(f),subframe=f-int(f))
         cmd={k:np.interp(t,*zip(*track)) for k,track in controls.items()}
         cmd['spin']=min(1,t)
+        if 'pitchTrim' in m['meta']:
+            from pitch_trim import demo
+            cmd['trim']=demo(frame/240)
         for k,r in pivots.items():
             ref=pose(pivots,k,cmd)
             matrix=scene.objects[k].matrix_world

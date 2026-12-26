@@ -58,7 +58,11 @@ def check_structure(m):
         seq=s.get('motion',[])
         assert all(a[0]<b[0] for a,b in zip(seq,seq[1:]))
         seen.add(s['id'])
-    assert {s['channel'] for s in ss if 'rpm' not in s}=={x['id'] for x in m['controls']}
+    channels={s['channel'] for s in ss if 'rpm' not in s}
+    if any('pitchBias' in s for s in ss):
+        assert m['meta']['pitchTrim']
+        channels.add('trim')
+    assert channels=={x['id'] for x in m['controls']}
     issues=set()
     parts=m['parts']
     assert set(parts)==set(m['anchors'])

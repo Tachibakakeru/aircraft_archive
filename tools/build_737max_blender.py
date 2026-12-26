@@ -33,7 +33,7 @@ LENGTH,BASE,EXITS,HOLD,ENTRY={
     'b3xm':(43.79,18.34,(19.30,20.27),32.28,36.20)
 }[MODEL]
 MG=4.09+BASE
-ENG=15.60 if MAX10 else MG-6.69
+ENG=MG-7.445  # display station: leave room for full sleeve travel under the root
 if NG:ENG={'b736':8.84,'b737':10.36,'b738':13.36,'b739':14.73}[MODEL]
 END=LENGTH-.35
 NOSE=(1.77,4.69,.485)
@@ -147,7 +147,7 @@ def wing(side,tag):
         ob=(w.spoiler_box(key+tag,us,a,b,'white',
                           ((2.28,3.96),(4.06,5.80),(5.95,7.73),(7.83,9.64),(9.74,11.51),(11.61,13.36)),.485,.658) if key.startswith('Wing torsion') else w.solid(key+tag,us,a,b,'white','wing'))
         panels.open_wheel_bay(ob,*MAIN,2.91)
-    w.solid('Root nose',[.94,2,4.49,5.72 if NG else 5.14],0,.154,'white','wing')
+    w.solid('Root nose',[.94,2,4.49,5.72],0,.154,'white','wing')
     # Underside panels flip forward around their leading hinges.
     for i,(u,v) in enumerate(((2.08,2.69),(2.74,3.34))):
         k=f'krueger_{tag}_{i}'
@@ -161,7 +161,7 @@ def wing(side,tag):
         d.mesh(k,points,faces,'control','wing',k)
     guide='leading_edge_tracks_'+tag
     d.joint(guide,w.point(6,.15),(0,1,0),0,'slats','wing')
-    for i,(u,v) in enumerate(((5.81 if NG else 5.23,7.56),(7.64,10.61),(10.69,13.65),(13.73,16.66))):
+    for i,(u,v) in enumerate(((5.81,7.56),(7.64,10.61),(10.69,13.65),(13.73,16.66))):
         k=f'slat_{tag}_{i}'
         a,b=w.point(u,.118),w.point(v,.118)
         d.joint(k,a,b-a,rad(21),'slats','wing',probe=w.point(u,0),want=DOWN)
@@ -240,20 +240,20 @@ def engine(side,tag):
         if joint:sleeve['slide']=(-.39,0,0)
     shell('Reverser cascade',[(1.94,1.047),(2.43,1.039)],'trim')
     d.extrude('Engine pylon '+tag,[(x-.87,y,z+1.08),(x-1.64,y,z+1.35),
-              (x-4.8,y,2.86),(x-4.3,y,2.32)],(0,.34,0),'white','engine')
+              (x-5.555,y,2.86),(x-5.055,y,2.32)],(0,.34,0),'white','engine')
 
 
 def main_well(side,tag):
     # Exposed outer tyre, circular lip and a separate leg fairing.
     # The lower lip does not sweep over the tyre like an Airbus-style door.
     def shoulder(y):
-        return (2.67 if NG else 2.82)-.16*max(0,y-1.1)-.20*max(0,y-2.08)
+        return 2.67-.16*max(0,y-1.1)-.20*max(0,y-2.08)
     section=[(0,2.84),(1.52,2.80),(1.94,2.53),(2.62,2.48),(3.36,2.51),(3.36,2.26)]
     points=[(X(s),side*y,z) for s in MAIN[:2] for y,z in section]
     d.mesh('Wheel bay shoulder '+tag,points,d.grid_faces(2,len(section),False,False),'white','wing')
     def lip(s,y):
         return 1.204+.11*max(0,y-1.12)+.40*max(0,y-1.77)
-    jets.exposed_well(tag,side,MG,MG-.733,MG+.733,1.157 if NG else 1.015,.641 if NG else .615,2.20,lip,1.397 if NG else 1.665)
+    jets.exposed_well(tag,side,MG,MG-.733,MG+.733,1.157,.641,2.20,lip,1.397)
     jets.strut_panel(tag,side,MG-.728,MG+.728,2.216,3.345,lip,72,front=.088,rear=.31)
     for s in MAIN[:2]:
         points=[]
@@ -271,7 +271,7 @@ def gear():
                          partial(panels.lower_shell,HULL),-side*87,hinge_outside=True)
     for tag,side in [('nose',0),('L',1),('R',-1)]:
         wc=Vector((X(MG if side else 4.09),side*2.86,.56 if side else .342))
-        pv=Vector((wc.x if side else wc.x-.255,side*(2.723 if NG else 2.49),2.123 if NG else 2.035 if side else 2.13))
+        pv=Vector((wc.x if side else wc.x-.255,side*2.723,2.123 if NG or side else 2.13))
         fold='gear_'+tag
         d.joint(fold,pv,(1,0,0) if side else (0,1,0),rad(90),'gear','gear',probe=wc,
                 want=(0,-side,0) if side else d.FWD,motion=d.GEAR_TRAVEL)
@@ -293,13 +293,13 @@ def gear():
             c.rod('Trailing link '+tag,knee,wc,.091,d.M['trim'],'gear',lower)
             c.rod('Knee pin '+tag,knee-Vector((0,.13,0)),knee+Vector((0,.13,0)),.08,d.M['steel'],'gear',lower)
         wheel='wheel_'+tag
-        track=.333 if NG and side else .262 if side else .168
+        track=.333 if side else .168
         d.joint(wheel,wc,(0,1,0),rad(360 if MAX10 else 180),'wheels','gear',parent=lower)
         c.rod('Axle '+tag,wc-Vector((0,track,0)),wc+Vector((0,track,0)),.068,d.M['steel'],'gear',lower)
         for sign in (-1,1):
             d.wheel(tag,wc+Vector((0,sign*track,0)),wheel,wc.z,.38 if side else .206)
         if side:
-            c.rod(tag+' hub cap',wc+Vector((0,.452*side,0)),wc+Vector((0,.47*side,0)),.273,
+            c.rod(tag+' hub cap',wc+Vector((0,(track+.18)*side,0)),wc+Vector((0,(track+.2)*side,0)),.273,
                   d.M['control'],'gear',wheel,sides=36)
 
 
@@ -320,7 +320,7 @@ def build():
         wing(side,tag)
         engine(side,tag)
     tail()
-    if NG:d.wheel=detail.wheel
+    d.wheel=detail.wheel
     gear()
     if NG:detail.hardware();detail.label()
     d.recalc_normals()

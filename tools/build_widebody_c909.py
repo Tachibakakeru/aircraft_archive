@@ -204,7 +204,7 @@ def body():
     for ob in (hull,belly): panels.open_wheel_bay(ob,*MAIN,kit.roof_h)
     if REG:
         # Front bulkhead at the radome end of the NLG recess.
-        s=NOSE[0]+.005
+        s=NOSE[0]-.026 if MODEL=='c909' else NOSE[0]+.005
         verts=[(X(s),y,z) for y in (-.315,.315) for z in (1.904,2.515)]
         d.mesh('Wheel bay shoulder nose',verts,[(0,1,3,2)],'trim','gear')
     if TWIN:
@@ -296,6 +296,9 @@ class Wing:
             self.spans=split(root+.23,kink,2)+split(kink,stop,2)
             inner=outer=kink
         slats=split(root+.245,tip,5) if REG else [(root+.37,kink-.46)]+split(kink+.51,tip,5 if SMALL else 6)
+        if X9:
+            # The outer slat ends inboard of the fixed wingtip-fold pin.
+            slats[-1]=(slats[-1][0],tip-.125)
         tracks=[3.82] if REG else [kit.outer+.44]
         f=.896 if not REG else (.936 if NEW else .909)
         flap_edges=[(root,inner-.05,f,tracks),(outer+.06,stop,.804,[outer+(stop-outer)*v for v in ((.22,.76) if REG else (.14,.52,.86))])]
@@ -420,7 +423,7 @@ def build():
                         steel=(.43,.50,.54),blue=(.014,.163,.40) if not REG else (.03,.36,.39),
                         rubber=(.025,.028,.031)).items():
         d.M[key]=c.material(key,rgb,.50 if key=='steel' else 0)
-    if NEW:d.wheel=detail.wheel
+    d.wheel=detail.wheel
     body()
     air.rolling_gear('nose',0,kit)
     for side,tag in SIDES:

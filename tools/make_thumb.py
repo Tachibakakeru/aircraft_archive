@@ -36,7 +36,8 @@ def parked_groups(model):
 
 
 def main(src, dst, solid=False, elevation=0):
-    d = json.load(open(src))
+    with open(src, encoding="utf-8") as model:
+        d = json.load(model)
     angle = np.deg2rad(elevation)
     view = np.array([[1,0,0],[0,np.cos(angle),-np.sin(angle)],[0,np.sin(angle),np.cos(angle)]])
     # 收集全部三角形（附部位標記）

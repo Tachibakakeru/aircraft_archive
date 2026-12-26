@@ -16,7 +16,7 @@ import build_concorde_blender as conv
 ROOT=Path(__file__).resolve().parents[1]/'models'
 NAMES={'a319n':'a319neo','a320n':'a320neo','a321n':'a321neo'}
 LEAP={'a319n','a320n','a321n','a321xlr','c919','b37m','b38m','b39m','b3xm'}
-TYPES=LEAP|{'a35k'}
+TYPES=LEAP|{'a35k','a359'}
 PREFIX='Spinner spiral '
 
 

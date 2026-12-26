@@ -80,15 +80,15 @@ def travel(s,t):
     return curve[-1][1]
 
 
-if model_id in ("atr72f","atr42"):
+if model_id in ("atr72","atr72f","atr42"):
     scene.timeline_markers.new("Ground access",frame=100)
 
 
 def amount(channel, frame):
     # Sweep through both signs so each roll spoiler appears in the portable clip.
-    if model_id in ("atr72f","atr42") and channel=="ailerons":
+    if model_id in ("atr72","atr72f","atr42") and channel=="ailerons":
         return math.sin(math.tau*(frame-1)/80) if frame<=81 else 0
-    if model_id in ("atr72f","atr42") and channel in ("service_door","engine_access"):
+    if model_id in ("atr72","atr72f","atr42") and channel in ("service_door","engine_access"):
         return max(0,min(1,(frame-100)/24,(166-frame)/24))
     if model_id=="an225" and channel in ("fan_cowl","crew_door"):
         return max(0,min(1,(frame-100)/23,(178-frame)/22))

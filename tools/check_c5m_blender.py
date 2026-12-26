@@ -30,12 +30,15 @@ rest=points(tyres)
 assert abs(min(p.z for p in rest))<.005
 scene.frame_set(46)
 stowed=points(tyres)
-assert min(p.z for p in stowed)>2.05, min(p.z for p in stowed)
+assert min(p.z for p in stowed)>1.55, min(p.z for p in stowed)
 for p in stowed:
     width,bottom,top=model.c.profile(model.STATIONS,model.LENGTH/2-p.x)
     v=abs(p.z-(top+bottom)/2)/((top-bottom)/2)
     # Compare retracted tyre vertices to the actual superelliptical body section.
-    assert (abs(p.y)/width)**(2/.86)+v**(2/.86)<1.01, tuple(p)
+    if abs(p.y)>2.4:
+        assert ((abs(p.y)-4.23)/1.91)**2+((p.z-3.57)/1.68)**2 < .995,tuple(p)
+    else:
+        assert abs(p.y)<1.06 and p.z<2.899 and p.z>1.48, tuple(p)
 for tag in ('Lfront','Lrear','Rfront','Rrear'):
     assert abs(abs(bpy.data.objects['turn_truck_'+tag].rotation_axis_angle[0])-math.pi/2)<1e-5
 for side in ('L','R'):

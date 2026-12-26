@@ -65,7 +65,7 @@ def coupled(k,p,l,q):
     if k.startswith('body_level_') and p=='Body knuckle' and q in ('Body beam','Sliding leg'):return True
     if k.startswith('body_steer_') and p=='Body beam' and q=='Sliding leg':return True
     if p=='Sliding leg' and q in ('Body torque collar','Body upper barrel'):return True
-    if p.startswith('Axle') and l.startswith('wheel_') and (q=='Flange' or q.endswith(' hub')):return True
+    if p.startswith('Axle') and l.startswith('wheel_') and (q in ('Flange','Hub end') or q.endswith(' hub')):return True
     if l==k+'_arm' and p in ('Door seal','Door skin') and q=='Door crank':return True
     if p=='Stabilizer root sleeve' and q in ('Pressure shell','Tail sweep','Tail ribbon'):return True
     if p.startswith('Horizontal stabilizer ') and q=='Trim spindle':return True

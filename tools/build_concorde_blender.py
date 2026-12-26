@@ -233,7 +233,7 @@ def build():
         faces += [tuple(reversed(range(ring))),tuple(range((len(stations)-1)*ring,len(stations)*ring))]
         mesh('Ogival delta '+str(side),verts,faces,white,'wing',smooth=True)
         # One inboard group and two outboard groups; the nacelle roof is fixed.
-        for n,(ya,yb) in enumerate(((1.46,4.02),(7.78,9.65),(9.69,11.65))):
+        for n,(ya,yb) in enumerate(((1.46,4.02),(7.78,9.65),(9.69,11.612))):
             name=f'elevon_{side}_{n}'
             za=4.4-.10*(ya/12.8)**2; zb=4.4-.10*(yb/12.8)**2
             joint(name,(-14.43,side*ya,za),(0,1,0),math.radians(15),'elevons','wing')
@@ -302,18 +302,17 @@ def build():
         rear=lambda z: -26.15+(z-6.7)*.23
         fin_plate(name,[(-23.69,0,za),(-23.69,0,zb),(rear(zb),0,zb),(rear(za),0,za)],.10,white,name)
     # Gear deployed at rest. Four wheels on each main bogie, two nose wheels.
-    # ponytail: approximate bay fairing and telescoping oleo, not hydraulic linkage CAD.
-    bay=loft('Main gear belly fairing',sampled([(-8.7,.9,4.25,.15),(-8.1,2.1,4.1,1.2),
-         (-4.9,2.1,4.1,1.2),(-4.2,.9,4.25,.15)],.15),white,'fuselage')
-    for vertex in bay.data.vertices: vertex.co.z=min(vertex.co.z,4.43)
+    import sys
+    sys.path.insert(0,str(Path(__file__).resolve().parent))
+    import concorde_wells as wells
+    from types import SimpleNamespace
+    api=SimpleNamespace(OBJECTS=OBJECTS,RIG=RIG,mesh=mesh,rod=rod,joint=joint)
+    wells.build(api,white,gray,steel,rubber,dark)
     for side in (-1,1):
         name='main_gear_'+str(side)
         y=side*3.85
-        prism('Main gear wing-root bay '+str(side),[(-7.6,side*1.45,4.02),
-              (-7.2,side*4.04,4.02),(-4.65,side*4.04,4.02),(-4.35,side*1.45,4.02)],
-              .80,white,'fuselage')
         joint(name,(-6.4,y,3.85),(1,0,0),-side*math.pi/2,'gear','gear')
-        RIG[name]['start']=.30
+        RIG[name]['motion']=[(0,0),(.30,0),(.852,1),(1,1)]
         rod(name+' barrel',(-6.4,y,3.85),(-6.4,y,1.8),.16,steel,'gear',name)
         # Brace remains in the longitudinal leg plane, rather than sweeping above the wing.
         rod(name+' brace',(-4.9,y,3.85),(-6.4,y,2.1),.08,steel,'gear',name)
@@ -322,17 +321,25 @@ def build():
         rod(name+' bogie',(-7.05,y,.63),(-5.75,y,.63),.13,steel,'gear',name)
         for x in (-7.05,-5.75):
             for yy in (y-.45,y+.45):
-                rod(name+' tyre',(x,yy-.18,.60),(x,yy+.18,.60),.60,rubber,'gear',name,32)
-                rod(name+' hub',(x,yy-.185,.60),(x,yy+.185,.60),.27,steel,'gear',name,24)
+                wells.tyre(api,name,x,yy,.60,.352,name,rubber,steel)
+            rod('Main wheel axle',(x,y-.471,.6),(x,y+.471,.6),.098,steel,'gear',name)
+            for sg in (-1,1):
+                rod('Carbon pack',(x,y+sg*.154,.6),(x,y+sg*.263,.6),.23,dark,'gear',name,28)
+        rod('Retraction collar',(-6.4,y,1.27),(-6.4,y,1.36),.155,gray,'gear',name,24)
         for ob in OBJECTS[sliding_start:]:
             ob['slide']=(0,0,.20)
             ob['slideEnd']=.30
-    joint('nose_gear',(12,0,4.25),(0,1,0),math.pi/2,'gear','gear')
+    joint('nose_gear',(12,0,4.25),(0,1,0),-math.pi/2,'gear','gear')
+    RIG['nose_gear']['motion']=[(0,0),(.04,0),(.852,1),(1,1)]
     rod('Nose oleo',(12,0,4.25),(12,0,.60),.12,steel,'gear','nose_gear')
-    rod('Nose brace',(10.6,0,3.85),(12,0,1.6),.07,steel,'gear','nose_gear')
+    rod('Nose brace',(12.457,0,3.85),(12,0,1.6),.07,steel,'gear','nose_gear')
     for y in (-.29,.29):
-        rod('Nose tyre',(12,y-.12,.43),(12,y+.12,.43),.43,rubber,'gear','nose_gear',32)
-        rod('Nose hub',(12,y-.125,.43),(12,y+.125,.43),.19,steel,'gear','nose_gear',24)
+        wells.tyre(api,'Nose',12,y,.43,.221,'nose_gear',rubber,steel)
+    rod('Nose axle',(12,-.295,.43),(12,.295,.43),.061,steel,'gear','nose_gear')
+    for xx,yy in ((12.075,.082),(12.075,-.082)):
+        rod('Fork',(xx,yy,.94),(12.,yy,.43),.059,steel,'gear','nose_gear')
+    for z in (.99,1.57,1.66,2.14,2.98):
+        rod('Chrome gland',(12,0,z),(12,0,z+.043),.148,gray,'gear','nose_gear',28)
     # Tail bumper wheel pair (fixed visual detail in this first version).
     rod('Tail bumper',(-24.4,0,4.75),(-25,0,4.0),.065,steel,'gear')
     for y in (-.16,.16):
@@ -362,6 +369,7 @@ def encode(ob):
 
 
 def export():
+    for ob in OBJECTS:ob["modelLabel"]=True
     bpy.context.view_layer.update()
     parts={p:[] for p in ('fuselage','cockpit','nose','wing','engine','vstab','gear')}
     surfaces=[]
@@ -372,6 +380,7 @@ def export():
         entry = dict(id=name,part=r['part'],channel=r['channel'],pv=world(r['pivot']),
                      ax=world(Vector(r['axis'])/SCALE),angle=r['angle'],start=r.get('start',0),
                      e=[encode(ob) for ob in OBJECTS if ob.get('joint')==name])
+        if 'motion' in r: entry['motion']=r['motion']
         if 'rpm' in r:
             entry['rpm'] = r['rpm']
         surfaces.append(entry)
@@ -384,7 +393,7 @@ def export():
     out=dict(meta=dict(format=2,model='concorde',source='SKY ARCHIVE / Blender — original educational prototype',
                        units='normalized: length 12; source metres',prototype=True),texture=None,parts=parts,
              anchors=anchors,surfaces=surfaces,controls=controls)
-    assert sum('rpm' not in s for s in surfaces)==12 and sum('rpm' in s for s in surfaces)==4
+    assert sum('rpm' not in s for s in surfaces)==18 and sum('rpm' in s for s in surfaces)==4
     assert all(s['part'] in parts and s['e'] for s in surfaces)
     assert all(abs(sum(a*a for a in s['ax'])-1)<1e-6 for s in surfaces)
     (ROOT/'models/concorde.json').write_text(json.dumps(out,separators=(',',':')),encoding='utf-8')
@@ -392,7 +401,7 @@ def export():
     bpy.context.preferences.edit.keyframe_new_interpolation_type = 'LINEAR'
     for r in RIG.values():
         steps = [(0,0),(r['start'],0),(1,1)] if r.get('start') else [(0,0),(1,1)]
-        keyframe_joint(r,steps)
+        keyframe_joint(r,r.get('motion',steps))
     for ob in OBJECTS:
         if 'slide' in ob:
             ob.location=(0,0,0); ob.keyframe_insert('location',frame=1)

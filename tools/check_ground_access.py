@@ -54,10 +54,10 @@ def check_running_gear(scene,rig,start,scale,stem,fmt):
 def check_tracks(scene,stem):
     if stem not in ("dreamlifter","a321_gear"): return
     meshes=[ob for ob in scene.objects if ob.type=="MESH"]
-    fixed=[ob for ob in meshes if ob.name.startswith(("Track fixed","Flap track fairing "))
+    fixed=[ob for ob in meshes if ob.name.startswith(("Track fixed","Flap track fairing ","Fixed flap track fairing"))
            and "tail" not in ob.name]
-    aft=[ob for ob in meshes if ob.name.startswith(("Track aft","Flap track fairing tail "))]
-    panels=[ob for ob in meshes if ob.name.startswith("flap_") or
+    aft=[ob for ob in meshes if ob.name.startswith(("Track aft","Flap track fairing tail ","Moving flap track fairing tail"))]
+    panels=[ob for ob in meshes if ob.name.startswith("flap_") or (ob.parent and ob.parent.name.startswith(("flap_","tab_")) and "flap" in ob.name.lower() and "track" not in ob.name.lower() and "rail" not in ob.name.lower()) or
             (ob.name.startswith("control_surface_") and ob.parent.name.startswith("flap hinge"))]
     assert len(fixed)==len(aft)==(6 if stem=="a321_gear" else 8) and panels
     faces={o:[tuple(p.vertices) for p in o.data.polygons] for o in fixed+aft+panels}
@@ -80,6 +80,39 @@ def check_export_poses(stem,rig,leaves,reversers,scale):
     bpy.ops.wm.open_mainfile(filepath=str(ROOT/f"models/blender/{stem}.blend"))
     scene=bpy.context.scene
     check_tracks(scene,stem)
+    if stem=='an225':
+        # The Mriya clip operates on its knees. A level-metre bounds
+        # comparison misses the parent transform and the sliding ramp.
+        from check_transport_motion import Rig
+        rig225=Rig(json.loads((ROOT/'models/an225.json').read_bytes()))
+        fps=scene.render.fps
+        for fmt in ('blend','glb'):
+            if fmt=='glb':
+                bpy.ops.wm.read_factory_settings(use_empty=True)
+                scene=bpy.context.scene
+                scene.render.fps=fps
+                bpy.ops.import_scene.gltf(filepath=str(ROOT/'models/glb/an225.glb'))
+            for frame in (1,21,41,81,85,100,112,123,139,146,156,167,178,181):
+                scene.frame_set(frame)
+                access=max(0,min(1,(frame-100)/23,(178-frame)/22))
+                flight=max(0,min(1,(frame-1)/40,(81-frame)/30))
+                q=dict(crew_door=access,fan_cowl=access,loading=max(0,min(1,(frame-91)/55,(181-frame)/25)),
+                       reverse=max(0,min(1,(frame-81)/4,(91-frame)/5)),slats=flight,spoilers=flight,gear=flight)
+                for key in rig225.data:
+                    if rig225.s[key]['channel'] not in q:continue
+                    points,faces,_=rig225.at(key,q)
+                    p=points[np.unique(faces)]*7
+                    pts=[]
+                    for mesh in scene.objects[key].children:
+                        if mesh.type=='MESH':
+                            used={idx for poly in mesh.data.polygons for idx in poly.vertices}
+                            pts.extend(mesh.matrix_world@mesh.data.vertices[i].co for i in used)
+                    v=np.asarray(pts)[:,[0,2,1]]
+                    v[:,2]*=-1
+                    err=max(abs(p.min(0)-v.min(0)).max(),abs(p.max(0)-v.max(0)).max())
+                    assert err<.003,(key,frame,fmt,err)
+        print(stem,'14 poses per format, including tilt and ramp')
+        return
     start=scene.timeline_markers["Ground access"].frame
     fps=scene.render.fps
     reference={s["id"]:np.concatenate([decode(e,scale)[:,:,:3].reshape(-1,3) for e in s["e"]]) for s in leaves+reversers}

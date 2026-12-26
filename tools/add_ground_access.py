@@ -677,10 +677,10 @@ class Retrofit:
 
     def configure(self):
         door=self.door
-        if self.name in ("a321","a321n","a320n","a319n","a321xlr","concorde","dreamlifter"):
+        if self.name in ("a321","a321n","a320n","a319n","a321xlr","concorde","dreamlifter") and not self.model['meta'].get('nativeTrucks'):
             self.wheel_rig()
         if self.name=="a321": self.a321_controls()
-        if self.name=="dreamlifter":
+        if self.name=="dreamlifter" and not self.model['meta'].get('nativeTrucks'):
             self.dream_trim()
             self.dream_tracks()
         if self.name=="a321n":
@@ -847,6 +847,8 @@ class Retrofit:
             bpy.ops.export_scene.gltf(filepath=str(tmp/glb),export_format="GLB",export_extras=True,
                     export_animation_mode="SCENE",export_anim_scene_split_object=False,export_frame_range=True)
             (tmp/self.path.name).write_text(json.dumps(self.model,ensure_ascii=False,separators=(",",":")),encoding="utf8")
+            from packed_geometry import prune_quantized_faces
+            prune_quantized_faces(tmp/self.path.name)
             for output in (ROOT/"models/glb"/glb,self.blend,self.path):
                 for attempt in range(8):
                     try:

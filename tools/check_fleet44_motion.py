@@ -23,6 +23,8 @@ def pose(surfaces, key, values):
         t=mix(s,t,values.get('trim',0))
     if s.get('motion'):
         t=np.interp(t,*zip(*s['motion']))
+    elif s.get('start'):
+        t=np.clip((t-s['start'])/(1-s['start']),0,1)
     if 'rollTravel' in s:
         table=s['rollTravel']['up' if t>0 else 'down']
         t*=np.interp(values.get('flaps',0),*zip(*table))
@@ -30,6 +32,11 @@ def pose(surfaces, key, values):
     m[:3,:3]=Matrix.Rotation(s['angle']*t,3,Vector(s['ax']))
     p=np.array(s['pv'])
     m[:3,3]=p-m[:3,:3]@p+t*np.array(s.get('travel',(0,0,0)))
+    if s.get('slide') and 'parent' in s:
+        parent=surfaces[s['parent']]
+        start=s.get('slideStart',0)
+        amt=np.clip((values.get(parent['channel'],0)-start)/(s.get('slideEnd',1)-start),0,1)
+        m[:3,3]+=np.asarray(s['slide'])*amt
     return pose(surfaces,s['parent'],values)@m if 'parent' in s else m
 
 

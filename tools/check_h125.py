@@ -36,6 +36,9 @@ def imported_timing(scene,m,source=False):
                  collective=blend([0,.84,1.76,2.79],[0,1,.5,0]),
                  yaw=blend([0,.84,1.76,2.79],[0,1,-1,0]))
         cmd['elevators']=cmd['yaw']
+        if 'pitchTrim' in m['meta']:
+            from pitch_trim import demo
+            cmd['trim']=demo(frame/360)
         cmd['gear']=cmd['wheels']=np.clip(min(t-.27,2.68-t)/.91,0,1)
         for ch,start in [('crew_door',2.94),('cabin_doors',2.94),('cargo_aft',4.58),('engine_access',4.58)]:
             cmd[ch]=np.clip(min(t-start,start+1.408-t)/.66,0,1)
@@ -76,10 +79,10 @@ def stretcher(m,rig):
 
 def check(steps):
     folder=ROOT if '--site' in sys.argv else QA/'models'
-    id=next((n for n in sys.argv if n in ('h130','h135','h140','h145','h160','h175','h215','h225','bell505','bell407','bell429','bell412','bell525','aw109','aw119','aw169','aw189','aw09','r22','r44','r44cadet','r66','md500e','md530f','s92')),'h125')
+    id=next((n for n in sys.argv if n in ('h130','h135','h140','h145','h160','h175','h215','h225','bell505','bell407','bell429','bell412','bell525','aw109','aw119','aw169','aw189','heli','aw09','r22','r44','r44cadet','r66','md500e','md530f','s92')),'h125')
     m=json.loads((folder/(id+'.json')).read_bytes())
     ec=id=='h130'
-    D={'h125':12.94,'h130':12.64,'h135':12.26,'h140':13.3,'h145':13.54,'h160':15.70,'h175':18.06,'h215':18.70,'h225':19.50,'bell505':12.95,'bell407':12.61,'bell429':13.11,'bell412':17.13,'bell525':19.75,'aw109':12.96,'aw119':12.92,'aw169':14.65,'aw189':17.57,'aw09':13.10,'r22':8.76,'r44':11.66,'r44cadet':11.66,'r66':11.66,'md500e':9.39,'md530f':9.8,'s92':20.88}[id]
+    D={'h125':12.94,'h130':12.64,'h135':12.26,'h140':13.3,'h145':13.54,'h160':15.70,'h175':18.06,'h215':18.70,'h225':19.50,'bell505':12.95,'bell407':12.61,'bell429':13.11,'bell412':17.13,'bell525':19.75,'aw109':12.96,'aw119':12.92,'aw169':14.65,'heli':16.66,'aw189':17.57,'aw09':13.10,'r22':8.76,'r44':11.66,'r44cadet':11.66,'r66':11.66,'md500e':9.39,'md530f':9.8,'s92':20.88}[id]
     rig=Rig(m)
     assert abs(m['meta']['overall']-D)<.0001
     if id in ('h135','h140'):stretcher(m,rig)
@@ -147,10 +150,10 @@ def check(steps):
     if id=='bell525':main,tail=('mainshaft',5,8.31),('tailshaft',4,1.525)
     agusta=id in ('aw109','aw119')
     if agusta:main,tail=('mainshaft',4,5.415),('tailshaft',2,.97)
-    medium=id in ('aw169','aw189')
+    medium=id in ('aw169','aw189','heli')
     if medium:
-        main=('mainshaft',5,6.06 if id=='aw169' else 7.30)
-        tail=('tailshaft',3,1.20) if id=='aw169' else ('tailshaft',4,1.45)
+        main=('mainshaft',5,6.06 if id=='aw169' else 6.90 if id=='heli' else 7.30)
+        tail=('tailshaft',3,1.20) if id=='aw169' else ('tailshaft',4,1.35 if id=='heli' else 1.45)
     if id=='aw09':main,tail=('mainshaft',5,5.48),('tailshaft',10,.605)
     if robin:
         main=('mainshaft',2,3.835 if id=='r22' else 5.03)
@@ -172,7 +175,7 @@ def check(steps):
             assert abs(np.linalg.norm(radial,axis=1).max()*D/12-radius)<.009,(key,np.linalg.norm(radial,axis=1).max()*D/12,radius)
     plane,_,parts,_=rig.static
     bounds=np.ptp(plane,axis=0)*D/12
-    if id in ('h160','h175','h215','h225','bell525','aw169','aw189','s92'):
+    if id in ('h160','h175','h215','h225','bell525','aw169','aw189','heli','s92'):
         # Ground datum is on the extended tyres, not on the belly fairing.
         ground=min(rig.at(k,{})[0][:,1].min() for k in rig.s if k.startswith('wheel_'))
         assert abs(ground)<.0001
@@ -211,12 +214,12 @@ def check(steps):
         elif medium:
             n,l,r=[np.array(rig.s['wheel_'+k]['pv'])*D/12 for k in 'NLR']
             body=np.ptp(plane[:,0])*D/12
-            assert abs(body-(12.19 if id=='aw169' else 14.60))<.003,body
-            assert abs(bounds[1]-(3.88 if id=='aw169' else 4.04))<.004,bounds
+            assert abs(body-(12.19 if id=='aw169' else 13.73 if id=='heli' else 14.60))<.003,body
+            assert abs(bounds[1]-(3.88 if id=='aw169' else 3.906 if id=='heli' else 4.04))<.004,bounds
             panels=[e for e in m['parts']['gear'] if e['name'].split('.')[0]=='Fairing']
             pod_width=np.ptp(geometry(panels)[0][:,2])*D/12
-            assert abs(pod_width-(2.53 if id=='aw169' else 3.02))<.001,pod_width
-            base,track=(4.23,2.332) if id=='aw169' else (4.79,2.8)
+            assert abs(pod_width-(2.53 if id=='aw169' else 3.04 if id=='heli' else 3.02))<.001,pod_width
+            base,track=(4.23,2.332) if id=='aw169' else (4.34,2.82) if id=='heli' else (4.79,2.8)
             assert abs(n[0]-l[0]-base)<.001 and abs(r[2]-l[2]-track)<.001
             t=rig.s['tailshaft']
             assert t['pv'][2]>0 and rig.s['mainshaft']['rpm']>0
@@ -276,12 +279,12 @@ def check(steps):
         assert abs(np.ptp(geometry(m['parts']['hstab'])[0][:,2])*D/12-1.66)<.005
         assert abs(rig.s['mainshaft']['pv'][1]*D/12-(2.75 if id=='md500e' else 2.65))<.005
     print('Fixed span',bounds,flush=True)
-    expected={'s92':[20.88,5.47,5.26],'md500e':[9.39,2.947,1.97],'md530f':[9.80,2.86,1.97],'r22':[6.58,2.72,1.93],'r44':[8.97,3.28,2.18],'r44cadet':[8.97,3.28,2.18],'r66':[8.99,3.48,2.29],'aw09':[11.04,3.74,3.12],'aw169':[14.65,4.5,3.21],'aw189':[17.57,5.07,4.0],'aw109':[12.96,3.53,2.1],'aw119':[12.92,3.60,2.1],'bell525':[17.24,5.54,3.78],'bell429':[11.73,4.04,2.67],'bell412':[14.15,4.54,2.89],'bell505':[10.53,3.25,1.98],'bell407':[10.57,3.30,2.64],'h135':[10.25,3.9,3.13], 'h130':[10.68,3.61,2.73], 'h125':[10.93,3.02,2.53],
+    expected={'s92':[20.88,5.47,5.26],'md500e':[9.39,2.947,1.97],'md530f':[9.80,2.86,1.97],'r22':[6.58,2.72,1.93],'r44':[8.97,3.28,2.18],'r44cadet':[8.97,3.28,2.18],'r66':[8.99,3.48,2.29],'aw09':[11.04,3.74,3.12],'aw169':[14.65,4.5,3.21],'heli':[16.66,4.98,4.22],'aw189':[17.57,5.07,4.0],'aw109':[12.96,3.53,2.1],'aw119':[12.92,3.60,2.1],'bell525':[17.24,5.54,3.78],'bell429':[11.73,4.04,2.67],'bell412':[14.15,4.54,2.89],'bell505':[10.53,3.25,1.98],'bell407':[10.57,3.30,2.64],'h135':[10.25,3.9,3.13], 'h130':[10.68,3.61,2.73], 'h125':[10.93,3.02,2.53],
               'h140':[11.685,3.89,3.388],'h145':[11.69,4.,2.71],'h160':[13.96,4.92,3.55],'h175':[14.435,4.84,3.35],
               'h215':[16.29,4.95,3.79],'h225':[16.79,4.97,3.96]}
     assert np.allclose(bounds,expected[id],atol=.006),bounds
     runners=geometry(m['parts']['gear'])[0]
-    if id in ('h160','h175','h215','h225','bell525','aw169','aw189','s92'):
+    if id in ('h160','h175','h215','h225','bell525','aw169','aw189','heli','s92'):
         for key in ('wheel_N','wheel_L','wheel_R'):
             for f in (0,.31,.82,1):
                 up=rig.at(key,dict(gear=1,wheels=f))[0]*D/12
@@ -309,7 +312,7 @@ def check(steps):
         assert abs(np.ptp(geometry(m['parts']['fuselage'])[0][:,2])*D/12-1.66)<.031
     elif ec:assert abs(np.ptp(geometry(m['parts']['fuselage'])[0][:,2])*D/12-2.03)<.03
     elif not (bell or utility or agusta or robin or md or id=='aw09'):assert abs(np.ptp(runners[:,2])*D/12-2.17)<.006
-    if id not in ('h160','h175','h215','h225','bell525','aw169','aw189','s92'):assert abs(plane[:,1].min())<.001
+    if id not in ('h160','h175','h215','h225','bell525','aw169','aw189','heli','s92'):assert abs(plane[:,1].min())<.001
     assert any(a=='Rotating mast' and t=='Gearbox' for k,a,b,t in rig.contacts)
     if '--source' in sys.argv:
         bpy.ops.wm.open_mainfile(filepath=str(folder/'blender'/(id+'.blend')))

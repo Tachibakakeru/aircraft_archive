@@ -42,18 +42,13 @@ function takeoffSupport(modelId, airplane, pivots, groups, smooth){
       case "a332": case "a333": case "beluga": case "b753": case "b748": case "b707": case "dc10": case "md11": case "belugaxl": case "c929": case "c939": case "an8": case "an10": case "an12":
       case "an22": case "an70": case "an71": case "an72": case "an74": case "an124": case "an178":
       case "b779": case "b77f": case "b78x": case "b763f":
-      case "a338": case "a339": {
+      case "a338": case "a339": case "a359": case "dreamlifter": {
         const joint = pivots["bogie_"+side];
         if (joint) trucks.push({joint, pitch:joint.userData.angle, native:true});
         break;
       }
-      case "a359": beam(side==="L" ? "port-strut" : "starboard-strut",5,8,-9); break;
       case "a35k": beam("gear_"+side,6,10,4); break;
       case "concorde": beam(side==="L" ? "main_gear_-1" : "main_gear_1",3,4,-8); break;
-      case "dreamlifter":
-        beam("wing_gear_"+side,2,5,45);
-        beam("body_gear_"+side+"_truck",0,3,7);
-        break;
     }
   }
   // Cache tyre vertices, or the lower hull of fixed and gearless models. Only
@@ -84,7 +79,7 @@ function takeoffSupport(modelId, airplane, pivots, groups, smooth){
   }
   if (["dc10","md11","a343","a346"].includes(modelId))
     secondary(pivots.gear_center, pivots.level_center || pivots.wheel_center, pivots.level_center);
-  if (["a380","b744"].includes(modelId)) for (const side of ["L","R"]){
+  if (["a380","b744","dreamlifter"].includes(modelId)) for (const side of ["L","R"]){
     const level = pivots["level_body_"+side] || pivots["body_level_"+side];
     secondary(pivots["gear_body_"+side],level,level);
   }
@@ -308,7 +303,7 @@ function loadData(){
   if (local){
     try { return Promise.resolve(JSON.parse(local)); } catch {}
   }
-  return fetch(`data/${MODEL_ID}.json?v=451`).then(r => { if(!r.ok) throw 0; return r.json(); });
+  return fetch(`data/${MODEL_ID}.json?v=454`).then(r => { if(!r.ok) throw 0; return r.json(); });
 }
 
 // 3D 模型是可選的（尚未建模的機型只有規格文案，
@@ -317,7 +312,7 @@ function loadData(){
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetch(`models/${MODEL_ID}.json?v=453`).then(r => r.ok ? r.json() : null).catch(() => null)
+  fetch(`models/${MODEL_ID}.json?v=454`).then(r => r.ok ? r.json() : null).catch(() => null)
 ]).then(([DATA, MODEL]) => init(DATA, MODEL || { parts: {}, anchors: {}, meta: {} }))
   .catch(() => fail(I18N.t("viewer.loaderror").replace("{id}", MODEL_ID)));
 

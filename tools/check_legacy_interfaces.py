@@ -6,7 +6,10 @@ import sys,json
 import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from check_transport_motion import geometry,tree,pose,ROOT
-from check_legacy_exports import LENGTH
+from check_legacy_exports import LENGTH as LEGACY
+from check_jet454 import JET_LENGTH
+LENGTH=dict(LEGACY,**JET_LENGTH,dreamlifter=71.68,a321=44.51,a319n=33.84,a320n=37.57,a321n=44.51,a321xlr=44.51,
+            cs100=34.9758,cs300=38.6893,acj220=34.9758)
 
 def check(k):
     m=json.loads((ROOT/f'{k}.json').read_bytes())

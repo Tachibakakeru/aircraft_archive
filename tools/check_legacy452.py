@@ -5,12 +5,15 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from check_transport_motion import Rig,ROOT
 import numpy as np
 
-def scan(k,n):
+def scan(k,n,out=ROOT.parent/'models_src/qa452',labels=None):
     m=json.loads((ROOT/f'{k}.json').read_bytes())
-    for group in list(m['parts'].values())+[s['e'] for s in m['surfaces']]:
-        for ob in group:ob.setdefault('name','unlabelled')
+    for key,group in list(m['parts'].items())+[(s['id'],s['e']) for s in m['surfaces']]:
+        for i,ob in enumerate(group):
+            ob.setdefault('name',(labels or {}).get(f'{key}:{i}','unlabelled'))
+    if not m.get('controls') and all('rpm' in s for s in m['surfaces']):
+        m['controls']=[]
     r=Rig(m)
-    xyz=np.vstack([r.static[0]]+[r.at(a,{})[0] for a in r.s])
+    xyz=np.vstack([r.static[0]]+[r.at(a,{})[0] for a in r.data])
     size=np.ptp(xyz,axis=0)
     assert np.isfinite(xyz).all() and len(r.s)==len(m['surfaces'])
     assert all(ch in {label for s in m['surfaces'] for label in (s['channel'],s.get('brakeChannel'))} for ch in r.channels if ch!='spin' and not (ch=='trim' and any('pitchBias' in u for u in r.s.values()))),k
@@ -28,11 +31,10 @@ def scan(k,n):
         for i in range(1,41):
             for t in (i/1000,1-i/1000):
                 r.sample({'gear':t},'gear',t,doors)
-    out=ROOT.parent/'models_src/qa452'
     out.mkdir(exist_ok=True,parents=True)
     (out/(k+'.qa')).write_text('\n'.join(sorted(r.report(lambda *x:False))),encoding='utf8')
     (out/(k+'.stats')).write_text(json.dumps(dict(axes=len(r.s),size=size.tolist(),ground=xyz[:,1].min(),
-        samples=r.count,contacts=len(r.contacts),controls=list(r.channels))),encoding='utf8')
+        samples=r.count,steps=n,contacts=len(r.contacts),controls=list(r.channels))),encoding='utf8')
 if __name__=='__main__':
     n,*keys=sys.argv[sys.argv.index('--')+1:]
     for k in keys:scan(k,int(n))

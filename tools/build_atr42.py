@@ -33,7 +33,7 @@ def build():
         if r['id'] in ('ngeardr.lr','ngeardr.rr'):
             r['angle']=float(np.copysign(np.deg2rad(89),r['angle']))
         r['pv']=transform(r['pv']).tolist()
-        if r['id'].startswith('ngeardr.'):
+        if r['id'].startswith('ngeardr.') and not m['meta'].get('atrDetail454'):
             r['pv'][1]-=.038*S
         if 'travel' in r:r['travel']=(np.array(r['travel'])*BASE/L).tolist()
     for g in list(m['parts'].values())+[a['e'] for a in m['surfaces']]:
@@ -41,7 +41,7 @@ def build():
             pts=transform(np.frombuffer(b64decode(e['q']),'<u2').reshape(-1,3)*e['qs']+e['qo'])
             # The donor cutter leaves coincident edges in the flap cove.
             # Keep the trailing edge fixed and trim the buried leading lip.
-            name=e.get('name','')
+            name='' if m['meta'].get('atrDetail454') else e.get('name','')
             if name in ('lgeardoor','rgeardoor'):
                 pts[:,0]=pts[:,0].mean()+(pts[:,0]-pts[:,0].mean())*.993
             if name.endswith('gear fixed keel'):
@@ -63,7 +63,7 @@ def build():
                 x,y,z=pts.T/S
                 pts[:,0]+=S*np.maximum(.98-x,0)*np.clip((y-3.25)/.19,0,1)*.94
             # Preserve circular rolling radii despite differing tyre tessellation.
-            if e.get('name','').endswith('.wheels'):
+            if name.endswith('.wheels'):
                 axis=next(r['pv'] for r in m['surfaces'] if r['e'] is g)
                 delta=pts[:,:2]-axis[:2]
                 delta[:,0]*=np.ptp(pts[:,1])/np.ptp(pts[:,0])
@@ -88,13 +88,18 @@ def build():
     faces=np.frombuffer(b64decode(left['i']),'<u%d'%left['iw']).reshape(-1,3)
     right['i']=b64encode(mates[faces[:,::-1]].astype('<u%d'%right['iw']).tobytes()).decode()
     for k,xyz in m['anchors'].items():m['anchors'][k]=transform(xyz).tolist()
+    if not m['meta'].get('atrDetail454'):
+        finish_hold(m,L,S)
+    (ROOT/'models/atr42.json').write_text(json.dumps(m,separators=(',',':')),'utf8')
+
+def finish_hold(m,L,S,freighter=False):
     # Rails, hold restraints and latches behind the port baggage hatch.
     def add(name,x0,x1,y0,y1,z,color):
         def p(x,y):return (L/2-x,y,z)
         m['parts']['fuselage'].append(entry(name,quad(p(x0,y0),p(x0,y1),p(x1,y1),p(x1,y0)),None,color,lambda v:v*S))
-    for t in np.linspace(4.04,6.08,12):
+    for t in ([] if freighter else np.linspace(4.04,6.08,12)):
         add('Baggage restraint',t,t+.022,1.62,3.02,-.476,[.55,.61,.66,1])
-    for h in (1.98,2.34,2.7):
+    for h in ([] if freighter else (1.98,2.34,2.7)):
         add('Hold strap',4.01,6.11,h,h+.019,-.487,[.78,.51,.16,1])
     # Port cargo floor anti-slip runners and two tiedown tracks. The
     # entry is on the left (-Z) and the liner is on the opposite side.
@@ -110,6 +115,7 @@ def build():
     # nose wheel well into the flight deck. Reinforcing ribs and pipes
     # stay above the retracted tyre envelope (top 1.95 m).
     def bay(name,faces,color):
+        faces=[np.asarray(f)+[(L-22.67)/2,0,0,0,0] for f in faces]
         m['parts']['gear'].append(entry(name,np.vstack(faces),None,color,lambda v:v*S))
     def panel(name,x0,x1,z0,z1,h,col):
         bay(name,[quad((x0,h,z0),(x1,h,z0),(x1,h,z1),(x0,h,z1))],col)
@@ -129,24 +135,24 @@ def build():
     for x in (9.03,10.69):
         bay('Nose well bulkhead',[quad((x,1.28,-.366),(x,1.28,.366),
             (x,2.068,.366),(x,2.068,-.366))],web)
-    for i,x in enumerate(np.linspace(L/2-6.08,L/2-4.04,12)):
+    for i,x in enumerate([] if freighter else np.linspace(L/2-6.08,L/2-4.04,12)):
         fixture('Hold runner '+str(i),[quad((x-.018,1.551,-.93),(x+.018,1.551,-.93),
                 (x+.018,1.551,.17),(x-.018,1.551,.17))],metal)
         for h in (1.96,2.32,2.68):
             fixture('Web buckle',[quad((a,b,-.499),(a+.041,b,-.499),
                     (a+.041,b+.05,-.499),(a,b+.05,-.499))
                     for a,b in [(x-.02,h)]],metal)
-    for x in (-4.61,-3.97):
+    delta=(22.67-L)/2
+    for x in (-4.61+delta,-3.97+delta):
         post('Vestibule handhold',x,1.79,3.07,.49,.019,metal)
         for h in (1.79,3.07):
             fixture('Handhold socket',[quad((x-.016,h,.49),(x+.016,h,.49),
                     (x+.016,h,.70),(x-.016,h,.70))],web)
-    for x in (-4.555,-4.273):
+    for x in (-4.555+delta,-4.273+delta):
         for h in (1.73,2.17,2.61):
             fixture('Service locker',[quad((x,h,.677),(x+.25,h,.677),
                     (x+.25,h+.41,.677),(x,h+.41,.677))],metal)
             fixture('Recessed pull',[quad((x+.05,h+.32,.667),(x+.20,h+.32,.667),
                     (x+.20,h+.36,.667),(x+.05,h+.36,.667))],web)
-    (ROOT/'models/atr42.json').write_text(json.dumps(m,separators=(',',':')),'utf8')
 
 if __name__=='__main__':build()

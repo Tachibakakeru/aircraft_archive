@@ -13,9 +13,14 @@ def empennage(h):
                (14.102,3.977,.664)] if b else
               [(10.55,1.969,1.101),(10.581,2.226,1.042),(10.986,2.524,.851),
                (11.314,2.964,.636),(11.587,3.507,.531),(11.738,3.72,.462),(11.827,3.818,.484)])
+    if h.aw139:
+        station,z,width=11.739,2.136,2.11
+        sections=[(11.533,2.29,1.508),(11.761,2.487,1.319),(12.14,2.783,1.008),
+                  (12.728,3.363,.709),(13.09,3.676,.685),(13.235,3.843,.660)]
     foil('Pylon',[(P(x,0,u),ch) for x,u,ch in sections],-F,Y,'upper','vstab',tc=.198)
     chin=[(12.36,2.391,1.566),(12.568,2.008,1.066),(12.776,1.902,.615)] if b else [
            (10.706,1.996,1.224),(10.888,1.736,.974),(11.088,1.654,.39)]
+    if h.aw139:chin=[(11.594,2.237,1.448),(11.867,1.883,.948),(12.155,1.756,.514)]
     foil('Skeg',[(P(x,0,u),ch) for x,u,ch in chin],-F,Y,'lower','vstab',tc=.163)
     for j,_ in SIDES:
         def p(t,dz=0,dx=0):return P(station+dx,j*t,z+dz)
@@ -29,7 +34,7 @@ def empennage(h):
         rod('Tip light',p(width-.026,tip-.019,.164),p(width-.026,tip-.019,.211),.016,
             'ruby' if j>0 else 'green','hstab')
     rail('Tail drive cover',[h.skin(1,x,pi/2,.003) for x in span(h.back-.769,sections[2][0],36)],.053,'upper','vstab')
-    zt=3.62 if b else 3.30
+    zt=3.63 if h.aw139 else 3.62 if b else 3.30
     T=P(h.T,-.52 if b else -.419,zt)
     oval('Tail gearbox',P(h.T,0,zt),(.224,.162,.176),'upper','vstab')
     rod('Output shaft',P(h.T,-.097,zt),T+.048*Y,.064,'steel','vstab',None,21)
@@ -91,6 +96,11 @@ def engines(h):
               (3.982,.683,2.036,2.914),(4.438,.761,2.045,2.923),(5.269,.819,2.003,2.924),
               (6.241,.774,2.082,2.887),(6.761,.695,2.041,2.779),(7.642,.491,1.997,2.406),
               (8.228,.324,1.961,2.303),(8.796,.241,1.931,2.166)]
+    if h.aw139:
+        l,r,z,y=5.412,7.074,2.749,.366
+        rows=[(2.629,.132,2.111,2.515),(3.094,.461,2.156,2.7),(3.69,.712,2.211,2.927),
+              (4.456,.813,2.219,3.083),(5.307,.897,2.212,3.15),(6.134,.92,2.209,3.132),
+              (7.012,.807,2.217,3.018),(7.91,.655,2.116,2.701),(8.614,.434,2.079,2.467),(9.31,.184,2.104,2.291)]
     for j,tag in SIDES:
         def skin(x,t,d=0):
             w,bot,top=c.profile(rows,x)
@@ -122,7 +132,7 @@ def engines(h):
         def point(t):return P(l+t*(r-l),j*y,z)
         for a,q,w,col in [(-.137,.123,.181,'steel'),(.113,.298,.224,'pewter'),(.282,.432,.189,'graphite'),
                           (.415,.773,.208,'silvergrey'),(.76,1.008,.177,'steel')]:
-            rod('CT7-2E1' if b else 'PW210',point(a),point(q),w,col,'engine',None,26)
+            rod('PT6C-67C' if h.aw139 else 'CT7-2E1' if b else 'PW210',point(a),point(q),w,col,'engine',None,26)
         for t in [.127,.267,.439,.749]:
             rod('Split clamp',point(t),point(t+.016),.229,'silver','engine',None,29)
         for t in [.091,.826]:
@@ -131,7 +141,13 @@ def engines(h):
         rod('Accessory',point(.426)+j*.188*Y,point(.569)+j*.188*Y,.061,'ruby','engine',None,18)
         rail('Hydraulic feed',[point(x)+j*Y*u+U*v for x,u,v in [(.52,.211,.041),(.59,.24,.104),
              (.64,.231,.124),(.711,.197,.134),(.818,.174,.098)]],.016,'graphite','engine')
-        mid=P(8.347,.924*j,2.851) if b else P(6.979,.828*j,2.611)
+        if h.aw139:
+            for t in (.32,.6):
+                rail('Scavenge line',[point(t+x)+j*y*Y+U*u for x,y,u in
+                     [(-.121,.174,-.118),(-.07,.237,-.073),(.021,.241,.051),(.074,.212,.099)]],.009,'silver','engine')
+            for t in (.44,.684):
+                rod('Igniter',point(t)+j*Y*.171,point(t)+j*Y*.238,.023,'saffron','engine')
+        mid=P(7.615,.878*j,2.743) if h.aw139 else P(8.347,.924*j,2.851) if b else P(6.979,.828*j,2.611)
         axis=(-F*.602+Y*j*.866+U*.312).normalized()
         B=U.cross(axis).normalized()
         C=axis.cross(B)
@@ -148,4 +164,4 @@ def engines(h):
 def fit(h,anchors):
     from agusta_drive import main
     t,s=empennage(h)
-    anchors.update(wing=main(h,blade),engine=engines(h),vstab=t,hstab=s)
+    anchors.update(wing=main(h,blade,mast=3.563 if h.aw139 else None),engine=engines(h),vstab=t,hstab=s)

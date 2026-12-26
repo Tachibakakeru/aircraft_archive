@@ -515,7 +515,7 @@ def ground_demo():
         channel = r['channel']
         if channel == 'steer':
             steps = [(0,0),(1,0),(2,0),(2.25,-1),(2.75,1),(3,0)]
-        elif channel in ('cargo_fwd','cargo_aft','cabin_doors','fan_cowl','main_cargo','wing_fold'):
+        elif channel in ('cargo_fwd','cargo_aft','bulk_door','cabin_doors','fan_cowl','main_cargo','wing_fold'):
             steps = [(0,0),(1,0),(2,0),(2.35,1),(2.65,1),(3,0)]
         elif 'rpm' in r:
             # keyframe_joint's rotor unit is radians per frame at demo RPM.
@@ -549,7 +549,9 @@ def build():
     bpy.ops.object.select_all(action='SELECT')
     bpy.ops.object.delete(use_global=False)
     c.SCALE=12/LENGTH
-    panels.UPDATED=E190
+    from airliner_detail import wheel
+    d.wheel=wheel
+    panels.UPDATED=True
     d.X=panels.station_x=X
     d.FOLDING_DOOR_TRAVEL=[(0,1),(.83,1),(1,0)]
     for key,rgb in dict(white=(.90,.94,.97),control=(.79,.85,.89),glass=(.029,.078,.115),

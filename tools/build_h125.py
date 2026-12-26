@@ -52,7 +52,7 @@ def build(id):
         anchors=f.model(stage,'--pod' in sys.argv)
         finish_rotor(id,anchors,f.D,stage,f.R)
         return
-    if id in ('aw169','aw189'):
+    if id in ('aw169','aw189','heli'):
         from leonardo_medium import Medium
         f=Medium(id)
         anchors=f.model(stage,'--pod' in sys.argv)
@@ -132,7 +132,27 @@ def build(id):
         fit(anchors)
     finish_rotor(id,anchors,D,stage)
 
+def link_hardware():
+    """Adjuster hardware on the existing rotating pitch rods, in metres."""
+    for ob in list(d.OBJECTS):
+        if ob.get('joint')!='mainshaft' or ob.name.split('.')[0] not in ('Pitch link','Swash link'):continue
+        # Rod topology has two rings orthogonal to the blade-specific link axis.
+        vs=[v.co.copy() for v in ob.data.vertices]
+        n=len(vs)//2
+        a,b=(sum(ring,Vector())/n for ring in (vs[:n],vs[n:]))
+        r=(vs[0]-a).length
+        axis=(b-a).normalized()
+        if (a-b).length<9*r:continue
+        for t in (.24,.76):
+            q=a.lerp(b,t)
+            rod('Pitch locknut',q-.53*r*axis,q+.53*r*axis,1.46*r,'silvergrey','wing','mainshaft',6)
+            tip=q+axis*(.55*r if t<.5 else -.55*r)
+            rod('Pushrod sleeve',tip,a.lerp(b,.5),1.138*r,'steel','wing','mainshaft',20)
+        q=a.lerp(b,.48)
+        rod('Pitch witness band',q,q+.68*r*axis,1.17*r,'stripe','wing','mainshaft',20)
+
 def finish_rotor(id,anchors,length,stage,radius=R):
+    link_hardware()
     for ob in d.OBJECTS:ob['modelLabel']=True
     prepare_skin()
     labels=dict(collective=('主旋翼總距','Collective pitch','コレクティブピッチ'),yaw=('尾槳變距','Tail rotor pitch','テールローターピッチ'),
@@ -152,7 +172,7 @@ def finish_rotor(id,anchors,length,stage,radius=R):
     if id in ('bell429','bell412'):
         labels['cabin_doors']=('客艙滑門與延伸門','Sliders and extension panels','客室スライドドアと補助扉')
         labels['cargo_aft']=('後對開門','Rear clamshells','後部観音扉') if id=='bell429' else ('尾樑行李艙門','Tailboom baggage door','テールブーム荷物扉')
-    if id in ('aw109','aw119','aw169','aw189'):labels['cargo_aft']=('左側行李艙門','Port baggage hatch','左側荷物扉')
+    if id in ('aw109','aw119','aw169','aw189','heli'):labels['cargo_aft']=('左側行李艙門','Port baggage hatch','左側荷物扉')
     if id=='bell525':labels['cabin_doors']=('前開門與後滑門','Forward hinged and rear sliding doors','前開き扉と後方スライド扉')
     if id=='bell412':labels['trim']=('配平','Trim','トリム')
     if id=='bell412':labels['elevators']=('全動水平尾翼','Synchronized elevators','全可動式水平尾翼')
@@ -182,7 +202,7 @@ def finish_rotor(id,anchors,length,stage,radius=R):
         make='Robinson'
         desc={'r22':'R22 Beta II','r44':'R44 Raven II','r44cadet':'R44 Cadet','r66':'R66 NxG Riviera'}[id]+' / symmetrical stabilizer'
     if id=='aw09':make,desc='Leonardo / Kopter','AW09 development configuration'
-    if id in ('aw169','aw189'):make,desc='Leonardo','AW169 / 8-passenger wheeled' if id=='aw169' else 'AW189 / 16-passenger offshore'
+    if id in ('aw169','aw189','heli'):make,desc='Leonardo','AW169 / 8-passenger wheeled' if id=='aw169' else 'AW189 / 16-passenger offshore'
     if id in ('aw109','aw119'):make,desc='Leonardo','AW109 Trekker / A109S' if id=='aw109' else 'AW119Kx / A119 Mk II'
     if id=='bell525':make,desc='Bell','525 Relentless / 16 passenger offshore transport'
     if id=='bell429':make,desc='Bell','429 / Standard gear with rear clamshells'
@@ -190,6 +210,9 @@ def finish_rotor(id,anchors,length,stage,radius=R):
     if id=='bell505':make,desc='Bell','505 / Standard skids, three-door'
     if id=='bell407':make,desc='Bell','407GXi / High skids and Flitestep'
     rates={}
+    if id=='heli':
+        make,desc='Leonardo','AW139 / long nose, 12 passenger'
+        rates=dict(mainRpm=296.4,tailRatio=1435.7/296.4)
     if id=='s92':rates=dict(mainRpm=258)
     # 369E NASA test point and CSP-FF-1 nominal 369FF rpm. The 530F
     # tail ratio is an illustration based on the measured 500E ratio.
@@ -205,4 +228,4 @@ def finish_rotor(id,anchors,length,stage,radius=R):
     if stage:
         from build_airframe_batch import prune_quantized_faces
         prune_quantized_faces(QA/'models'/(id+'.json'))
-if __name__=='__main__':build(next((n for n in sys.argv if n in ('h130','h135','h140','h145','h160','h175','h215','h225','bell505','bell407','bell429','bell412','bell525','aw109','aw119','aw169','aw189','aw09','r22','r44','r44cadet','r66','md500e','md530f','s92')),'h125'))
+if __name__=='__main__':build(next((n for n in sys.argv if n in ('h130','h135','h140','h145','h160','h175','h215','h225','bell505','bell407','bell429','bell412','bell525','aw109','aw119','aw169','aw189','heli','aw09','r22','r44','r44cadet','r66','md500e','md530f','s92')),'h125'))

@@ -5,7 +5,8 @@ from classic_fans import front
 import sys
 import airliner_detail as detail
 
-SHORT=sys.argv[-1]=='b744'
+LCF=sys.argv[-1]=='dreamlifter'
+SHORT=sys.argv[-1]=='b744' or LCF
 # Offsets for centre wing box and aft barrel relative to the stretched type.
 DM,DL=(-2.52,-5.59) if SHORT else (0.,0.)
 L,N,MID=(76.25+DL),7.74,(35.86+DM)
@@ -150,8 +151,17 @@ class Wing:
                 rows.append([P(w.le(29.516)+r+x*chord,f*(y-u*d.naca(x,.066)*chord*sin(angle)),
                        w.height(29.516)+q+u*d.naca(x,.066)*chord*cos(angle))
                        for u in (1,-1) for x in span(0,1,26)[::u]])
-        strip('Winglet' if SHORT else 'Raked wingtip',rows,'white','wingtip',None,True,True)
-        oval('Wing light',P(46.93,f*31.52,7.83) if SHORT else P(54.666,f*33.96,w.height(33.96)),(.219,.085,.061),'red' if f>0 else 'green','wingtip')
+        if LCF:
+            # LCF has no upright 747-400 winglet. Roll the skins into a rounded cap.
+            rows=[]
+            for a in span(0,pi/2,30):
+                t=sin(a)
+                y=29.516+2.684*t
+                chord=(w.te(29.516)-w.le(29.516))*(1-.439*t-.144*(1-cos(a)))
+                rows.append([P(w.le(29.516)+2.252*t+.277*(1-cos(a))+x*chord,f*y,w.height(y)+u*max(.002,d.naca(x,.066)*chord*cos(a)))
+                    for u in (1,-1) for x in span(0,1,26)[::u]])
+        strip('LCF tip' if LCF else 'Winglet' if SHORT else 'Raked wingtip',rows,'white','wingtip',None,True,True)
+        oval('Wing light',P(w.le(29.516)+2.312,f*32.021,w.height(32.021)) if LCF else P(46.93,f*31.52,7.83) if SHORT else P(54.666,f*33.96,w.height(33.96)),(.219,.085,.061),'red' if f>0 else 'green','wingtip')
         for n,(a,b,total) in enumerate(((4.376,11.24,3),(12.636,19.91 if SHORT else 20.34,5),(21.935,29.45,6))):
             ends=span(a,b,total)
             for i,(u,v) in enumerate(zip(ends,ends[1:])):

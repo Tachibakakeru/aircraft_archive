@@ -74,7 +74,11 @@ def check_seams(m):
 def check_structure(m):
     groups=m['parts']
     s={r['id']:r for r in m['surfaces']}
-    assert len(s)==len(m['surfaces']) and all(groups.values())
+    assert len(s)==len(m['surfaces'])
+    # Both stabilizers move with the THS. A selectable part can consist
+    # entirely of child meshes. Require a populated part for every anchor.
+    assert all(group or any(r['part']==key and r['e'] for r in s.values())
+               for key,group in groups.items())
     controls={c['id'] for c in m['controls']}
     assert {'gear','wheels','steer','nose_hatch','crew_door','bulk_door','cargo_aft','fan_cowl','reverse'}<=controls
     assert set(groups)==set(m['anchors'])
@@ -155,7 +159,7 @@ def check(steps=100,folder=ROOT):
     data={k:unpack(r['e']) for k,r in s.items()}
     fix=unpack([e for g in parts.values() for e in g])
     def body(v,f,labels):
-        return tree(v,f),v.min(axis=0),v.max(axis=0),labels
+        return tree(v,f),v.min(axis=0),v.max(axis=0),labels,v,f
     hull=body(*fix[:3])
     def moved(n,ch,t):
         v,f,labels,offset=data[n]
@@ -170,10 +174,27 @@ def check(steps=100,folder=ROOT):
                     v[offset[j]:offset[j+1]]+=amount*np.array(e['slide'])
         return body(v@matrix[:3,:3].T+matrix[:3,3],f,labels)
     contacts={}
+    root_limits={}
     def test(n,a,k,b,t):
         if (a[1]>b[2]).any() or (b[1]>a[2]).any():return
         for i,j in a[0].overlap(b[0]):
             key=(n,str(a[3][i]),k,str(b[3][j]))
+            if n in ('ths_L','ths_R') and k=='hull' and key[1] in (
+                    'Elevator root fairing '+n[-1], 'Horizontal stabilizer '+n[-1]) and key[-1] in (
+                    'Pressure shell '+n[-1], 'Main deck barrel '+n[-1]):
+                # The lower fuselage triangles extend outboard of the THS
+                # root. Measure the actual intersection segment, not the
+                # vertices of the triangle containing it.
+                from mathutils.geometry import intersect_ray_tri
+                first,second=[Vector(v) for v in a[4][a[5][i]]],[Vector(v) for v in b[4][b[5][j]]]
+                distances=[]
+                for edges,plane in ((first,second),(second,first)):
+                    for u,v in zip(edges,edges[1:]+edges[:1]):
+                        hit=intersect_ray_tri(*plane,v-u,u)
+                        if hit is not None and (hit-u).length<=(v-u).length+.00001:
+                            distances.append(abs(hit.z))
+                radius=max(distances,default=min(max(abs(v.z) for v in tri) for tri in (first,second)))*63.10/12
+                root_limits[key]=max(radius,root_limits.get(key,0.))
             entry=contacts.setdefault(key,[t,t])
             entry[1]=t
     channels={c['id']:c['min'] for c in m['controls']}
@@ -210,6 +231,14 @@ def check(steps=100,folder=ROOT):
                         test(n,current,k,other_mesh,t)
     issues=set()
     for k,(a,b) in sorted(contacts.items()):
+        if k in root_limits:
+            print('Root contact, span bound (m)',k,root_limits[k])
+            # 1.98 m is where the elevator starts. Only its *aft*
+            # fairing has that bound. At the forward edge of the THS the
+            # larger cargo barrel still has nearly half its 4.397 m radius
+            # (53.30 m fuselage station, scale .492).
+            limit=4.397*.492 if k[1].startswith('Horizontal stabilizer') else 1.98
+            if root_limits[k] < limit:continue
         if not coupling(k):issues.add(' | '.join(k)+f' at {a:.3f}–{b:.3f}')
     check_rails(s,parts,steps,issues)
     # Test all wheel mesh vertices against the assembled, closed underbody.

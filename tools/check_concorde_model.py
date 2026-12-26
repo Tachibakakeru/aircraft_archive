@@ -16,6 +16,12 @@ def vertices(entry):
 def posed(surface, entry, amount):
     start=surface.get('start',0)
     turn=max(0,min(1,(amount-start)/(1-start))) if start else amount
+    if "motion" in surface:
+        motion=surface["motion"]
+        for (lo,a),(hi,b) in zip(motion,motion[1:]):
+            if amount<=hi:
+                turn=a+(b-a)*(amount-lo)/(hi-lo)
+                break
     angle=surface['angle']*turn
     c,s=math.cos(angle),math.sin(angle)
     ax=surface['ax']; pivot=surface['pv']
@@ -30,7 +36,7 @@ def check():
     model=json.loads((ROOT/'models/concorde.json').read_text(encoding='utf8'))
     assert model['meta']['format']==2
     original=[s for s in model['surfaces'] if not s['id'].startswith(('access-','taxi-','bucket-'))]
-    assert sum('rpm' not in s for s in original)==12
+    assert sum('rpm' not in s for s in original)==18
     assert sum('rpm' in s for s in model['surfaces'])==4
     channels={c['id'] for c in model['controls']}
     points=[]
@@ -87,7 +93,8 @@ def check():
                             bay=-8.1<=x<=-4.9 and height<=4.45 and (lateral/2.1)**2+((height-4.1)/1.2)**2<=1.02
                             root_bay=-7.2<x<-4.65 and 1.45<lateral<4.04 and 3.62<height<4.42
                             wing=-14<x<0 and 1<lateral<4.1 and 4.16<height<4.65
-                            assert body or bay or root_bay or wing,(s['id'],'outside stowed envelope',x,height,lateral)
+                            door="door_" in s["id"] and ((-7.83<x<-4.7 and lateral<4.1 and 3.03<height<3.21) or (11.73<x<16.37 and lateral<.558 and 3.72<height<3.89))
+                            assert body or bay or root_bay or wing or door,(s['id'],'outside stowed envelope',x,height,lateral)
     # Regression: old outer elevons projected in front of the wing leading edge.
     for s in model['surfaces']:
         if s['channel']=='elevons':
@@ -100,6 +107,6 @@ def check():
     assert next(a for a in fleet['aircraft'] if a['id']=='concorde')['has3d']
     assert (ROOT/'models/blender/concorde.blend').is_file()
     assert (ROOT/'assets/thumb_concorde.png').is_file()
-    print(f'Concorde OK: {len(entries)} meshes, 12 hinges, metre ratios, ground contact, valid v2 indices.')
+    print(f'Concorde OK: {len(entries)} meshes, 18 hinges, metre ratios, ground contact, valid v2 indices.')
 
 if __name__=='__main__': check()

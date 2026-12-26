@@ -24,14 +24,31 @@ LONG=[(0,.015,.912,.938,2),(.043,.246,.832,1.023,2.072),(.236,.496,.733,1.151,2.
  (11.853,.307,1.843,2.43,2.3),(12.703,.248,1.951,2.496,2.286),(13.293,.21,2.065,2.61,2.102),
  (13.575,.146,2.146,2.568,2.06),(13.932,.114,2.238,2.381,2.014),(14.029,.013,2.289,2.314,2)]
 
+# AW139 long nose. Doorposts and intermediate frames are fitted estimates.
+AW139=[(0,.018,.891,.923,2),(.093,.289,.797,1.015,2.11),(.377,.567,.693,1.127,2.24),
+ (.813,.754,.642,1.238,2.46),(1.207,.865,.612,1.465,2.68),(1.61,.928,.602,1.899,2.914),
+ (2.072,1.013,.589,2.285,3.32),(2.568,1.076,.575,2.491,3.644),(3.168,1.118,.553,2.596,3.938),
+ (3.723,1.13,.53,2.631,3.998),(4.613,1.13,.509,2.648,4.102),(5.592,1.118,.507,2.622,4.04),
+ (6.139,1.092,.524,2.579,3.88),(6.766,1.041,.665,2.497,3.605),(7.421,.861,1.021,2.514,3.29),
+ (8.111,.536,1.306,2.473,2.808),(8.75,.414,1.419,2.409,2.474),(9.719,.337,1.578,2.33,2.32),
+ (11.257,.246,1.761,2.34,2.18),(12.024,.211,1.857,2.402,2.103),(12.642,.162,1.982,2.501,2.05),
+ (13.036,.079,2.122,2.351,2.02),(13.194,.012,2.224,2.251,2)]
+
 class Medium(Ranger):
     def __init__(self,id):
-        self.big=b=id=='aw189'
+        self.aw139=id=='heli'
+        self.big=b=id in ('heli','aw189')
         self.rows=LONG if b else SHORT
         self.D,self.R,self.M,self.tr=(17.57,7.3,5.096,1.45) if b else (14.65,6.06,4.372,1.2)
         self.T=self.M+self.D-self.R-self.tr
         self.N,self.G,self.track=(1.801,6.591,1.4) if b else (1.489,5.719,1.166)
         self.well=(6.108,7.543,.84,1.121) if b else (5.294,6.648,.742,1.008)
+        if self.aw139:
+            self.rows=AW139
+            self.D,self.R,self.M,self.tr=16.66,6.90,4.755,1.35
+            self.T=self.M+self.D-self.R-self.tr
+            self.N,self.G,self.track=1.716,6.056,1.41
+            self.well=(5.574,7.012,.803,1.121)
         self.nose=(self.N-.304,self.N+.866,.317,1.031)
         self.lo,self.hi=(-.581,.756) if b else (-.583,.706)
 
@@ -84,8 +101,13 @@ class Medium(Ranger):
             curve=[(4.613,1.041,.685,.718),(5.061,1.166,.537,.902),(5.287,side,.51,1.018),
                    (5.764,side,.543,1.071),(6.441,side,.552,1.069),(6.68,side,.584,1.037),
                    (6.849,1.157,.691,1.018),(6.996,.827,.907,1.011)]
+        if self.aw139:
+            curve=[(4.38,1.061,.694,.795),(5.046,1.217,.616,.945),(5.417,1.43,.552,1.114),
+                   (5.617,side,.527,1.174),(6.877,side,.537,1.166),(7.039,1.483,.603,1.137),
+                   (7.179,1.227,.791,1.115),(7.442,.82,.987,1.071)]
         def q(s,t):
             width,bot,top=c.profile(curve,s)
+            if self.aw139:width=min(width,side)
             def shape(u):return math.copysign(abs(u)**(.399 if self.big else .542),u)
             return P(s,j*(.993*width+.007*width*shape(cos(t))), (bot+top)*.5+(top-bot)*.5*shape(sin(t)))
         strip('Fairing',[[q(s,t) for t in span(-pi/2,pi/2,16)] for s in span(curve[0][0],curve[-1][0],38)],
@@ -112,7 +134,9 @@ class Medium(Ranger):
         mid=q(a+.198,.11)+j*.008*Y
         rod('Nav light',mid-j*.031*Y,mid-j*.009*Y,.031,'ruby' if j>0 else 'green','gear')
         if self.big:
-            rail('Float housing',[P(s,j*y,.711) for s,y in [(2.719,1.033),(3.267,1.203),(5.438,1.197),(5.87,1.122)]],
+            rail('Float housing',[P(s,j*y,.711) for s,y in (
+                [(2.699,1.0),(3.189,1.112),(4.997,1.105),(5.431,1.073)] if self.aw139 else
+                [(2.719,1.033),(3.267,1.203),(5.438,1.197),(5.87,1.122)])],
                  .082,'coat','gear')
 
     def landing(self):
@@ -162,6 +186,7 @@ class Medium(Ranger):
                     rod('Nut',v,v+.012*e*Y,.01,'kevlar','gear',w,8)
 
     def post(self,t):
+        if self.aw139:return facing(1.746,2.218,-.44,.689,t)
         return facing(1.791,2.278,-.438,.687,t) if self.big else facing(1.632,2.097,-.47,.642,t)
 
     def noseglass(self,j):
@@ -202,7 +227,7 @@ class Medium(Ranger):
         P=self.P
         lo,hi=self.lo,self.hi
         def rear(t):return facing(2.736 if b else 2.558,2.853 if b else 2.745,lo,hi,t)
-        door,end,hold,back=(3.893,5.581,6.848,7.918) if b else (rear,4.678,6.212,7.134)
+        door,end,hold,back=(3.627,5.204,6.346,7.411) if self.aw139 else (3.893,5.581,6.848,7.918) if b else (rear,4.678,6.212,7.134)
         fn=self.panel(j,self.post,rear,lo,hi)
         pane=quad(fn,.024,.98,.041,.979)
         k='pilot_'+tag
@@ -266,7 +291,7 @@ class Medium(Ranger):
         for i,col in [(.074,'accent'),(-.036,'band')]:
             sheet('Boom stripe',lambda u,v:self.skin(j,start+(self.rows[-1][0]-start)*u,i+.088*v+.048*sin(pi*u),.006),
                   col,'fuselage',nu=35,nv=3)
-        mid=4.072 if b else 3.214
+        mid=3.829 if self.aw139 else 4.072 if b else 3.214
         f=P(mid,1.292*j if b else 1.121*j,.383 if b else .419)
         rail('Step',[f+F*t+U*z for t,z in [(1.253,.172),(1.183,.048),(1.11,0),(-.969,0),(-1.211,.087),(-1.253,.241)]],
              .027,'graphite','gear')
@@ -277,13 +302,20 @@ class Medium(Ranger):
     def inside(self):
         P,b=self.P,self.big
         seat,end,floor=(2.531,6.721,1.167) if b else (2.318,5.583,1.053)
-        w=1.05 if b else .924
+        if self.aw139:seat,end,floor=2.452,6.244,1.116
+        w=.954 if self.aw139 else 1.05 if b else .924
         pad('Deck',P((seat+end-.864)/2,0,floor-.022),F,Y,U,(end-seat+.864)/2,w,.02,'graphite')
         pad('Bulkhead',P(end,0,(floor+2.293)/2),F,Y,U,.023,w,(2.293-floor)/2,'linen')
         rows=[(3.309,-1),(4.467,1),(5.396,1),(6.287,1)] if b else [(3.053,-1),(4.816,1)]
+        if self.aw139:
+            rows=[(3.157,-1),(4.62,1),(5.774,1)]
+            for j in [-1,1]:
+                for y in (.242,.697):
+                    rail('Seat runner',[P(x,j*y,floor+.005) for x in (2.91,6.181)],.014,'pewter','fuselage')
+                rail('Overhead grip',[P(x,.72*j,z) for x,z in [(3.68,2.477),(3.83,2.394),(5.012,2.394),(5.15,2.477)]],.017,'silver','fuselage')
         for station,face in rows:
             for y in (-3,-1,1,3):
-                seating(P,station,y*(.251 if b else .216),floor,face,'fuselage','hems' if b else 'calf')
+                seating(P,station,y*(.231 if self.aw139 else .251 if b else .216),floor,face,'fuselage','hems' if b else 'calf')
         for j,_ in SIDES:
             y=.463*j
             seating(P,seat,y,floor,1,'cockpit','sole')
@@ -309,13 +341,16 @@ class Medium(Ranger):
                     windshield=P(seat-.925,.401,1.642),gear=P(self.G,self.track,.25))
 
     def model(self,stage,pod):
-        self.back=9.25 if self.big else 7.731
+        self.back=8.516 if self.aw139 else 9.25 if self.big else 7.731
         setup(stage,self.D)
         for k,v in dict(coat=(.93,.947,.963),accent=(.01,.172,.569) if self.big else (.857,.12,.016),
                        band=(.025,.442,.799) if self.big else (.583,.019,.011),lower=(.253,.274,.315),
                        nose=(.911,.939,.96),upper=(.006,.038,.131) if self.big else (.903,.913,.925),
                        graphite=(.058,.076,.097),pewter=(.351,.407,.464)).items():
             d.M[k]=c.material(k,v,.193)
+        if self.aw139:
+            d.M['band']=c.material('rescue',(.99,.456,.021),.19)
+            d.M['upper']=c.material('arctic',(.851,.113,.033),.18)
         for j,tag in SIDES:
             self.belly(j)
             self.noseglass(j)

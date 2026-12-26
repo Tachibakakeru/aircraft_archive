@@ -9,27 +9,33 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from check_fleet44_motion import geometry,tree,pose,ROOT
 
 def decode(items):
+    if not items:  # An-225: the entire aircraft follows the loading hinge
+        return np.empty((0,3)),np.empty((0,3),int),np.empty(0,str),np.array([0])
     v,f=geometry(items)
     itemsizes=np.asarray([[len(d) for d in geometry([item])] for item in items])
     labels=np.repeat([e['name'].split('.')[0] for e in items],itemsizes[:,1])
     return v,f,labels,np.cumsum([0,*itemsizes[:,0]])
 
 def bound(v,f,n):
+    if not len(v):return None,np.full(3,np.inf),np.full(3,-np.inf),n
     return tree(v,f),v.min(0),v.max(0),n
 
 class Rig:
     def __init__(self,m):
+        self.drop=m['meta'].get('kneelDrop',0)
         self.s={r['id']:dict(r) for r in m['surfaces']}
         self.channels={c['id']:c['min'] for c in m['controls']}
         for r in self.s.values():
             if 'rpm' in r:
                 self.channels['spin']=0
                 r.update(channel='spin',angle=np.pi*2)
-        self.data={k:decode(r['e']) for k,r in self.s.items()}
+        # An empty parent still drives its descendants through pose().
+        # Only actual meshes participate in the BVH comparisons.
+        self.data={k:decode(r['e']) for k,r in self.s.items() if r['e']}
         self.static=decode([e for group in m['parts'].values() for e in group])
         self.hull=bound(*self.static[:3])
-        self.rest={k:bound(*self.at(k,{})) for k in self.s}
-        self.dependencies={c:{k for k in self.s if self.follows(k,c)} for c in self.channels}
+        self.rest={k:bound(*self.at(k,{})) for k in self.data}
+        self.dependencies={c:{k for k in self.data if self.follows(k,c)} for c in self.channels}
         self.contacts={}
         self.count=0
 
@@ -45,10 +51,14 @@ class Rig:
                 a=e.get('slideStart',0)
                 amt=np.clip((t-a)/(e.get('slideEnd',1)-a),0,1)
                 v[offset[j]:offset[j+1]]+=amt*np.asarray(e['slide'])
+        # In the fuselage frame, the gear stays on the apron during C-5 kneeling.
+        if self.drop and r['part']=='gear':
+            m[1,3]+=self.drop*q.get('loading',0)
         return v@m[:3,:3].T+m[:3,3],f,n
 
     def follows(self,k,ch):
         r=self.s[k]
+        if self.drop and ch=='loading' and r['part']=='gear':return True
         return r['channel']==ch or ('parent' in r and self.follows(r['parent'],ch))
 
     def pair(self,k,A,l,B,t,ch):
@@ -76,7 +86,7 @@ class Rig:
 
     def sweep(self,steps):
         for ch,mn in self.channels.items():
-            group=[k for k in self.s if self.follows(k,ch)]
+            group=[k for k in self.data if self.follows(k,ch)]
             # Wheel and fan checks cover a revolution even if their input
             # maps to multiple turns on the site.
             resolution=min(steps,23) if ch in ['wheels','spin'] else steps

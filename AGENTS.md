@@ -647,3 +647,10 @@ A320neo 與 A321neo 共用建模程式。使用 Blender 依序執行 `tools/buil
 
 - 修改這 24 型的起落架、門片和襟翼時，依 `models/blender/legacy453.md` 的逐機表重跑。除每 1% 與各轉折點外，輪艙門開合前後各 4% 要加密取樣。檢查相鄰門片、輪胎、側壁、龍骨與前輪燈，調整鉸點後重新掃描輪組的全行程。
 - 保留 `models/blender/legacy453-contacts.csv` 的 1,112 列原始紀錄。先用 `tools/check_legacy452.py` 掃描，再用 `tools/check_legacy_contacts.py` 比對。用 `tools/check_legacy_interfaces.py` 驗滑軌與兩端罩體的端面、側壁及連續搭接，並用 `tools/check_legacy_exports.py` 比對 GLB 與站內動畫。轉軸在不同時間軸的位移應與子件同步。
+
+### v454｜全庫複檢
+
+- 初掃用 `python tools/check_fleet454.py`。排除 v453 已驗的 24 型，186 型分開保留初掃摘要和逐件紀錄。修改後只以 `--stage after <機型...>` 重跑異動機型，不可把複掃結果當成初掃。舊檔缺少零件名稱時，先用背景 Blender 跑 `tools/map_fleet_meshes.py --`，按頂點、尺度與來源分件比對，搭配 `--stage named` 複核。詳見 models/blender/fleet454.md。
+- heli 現為 AW139 長鼻、12 人座展示版，以 build_airframe_batch 的 h125 分派重建。核對主旋翼五葉、尾旋翼四葉、前雙輪與兩單主輪、兩具 PT6C-67C，以及滑門、行李門與機罩。機構位置依公開資料擬合。網頁和 Blender 的 travel 在父座標平移樞紐，slide 才在零件座標套用，碰撞驗證必須保持一致。
+
+- v454 的 A321、A350-900、Dreamlifter 使用新外部幾何和原生輪架，重建以 `models/blender/fleet454.md` 為準。勿再用歷史 FR24 補輪或舊 Dreamlifter 時序覆蓋成品。An-225 在 v449 基礎上跑一次 `tools/refine_an225.py` 再用 Blender 匯出，輪胎與門板以外，收輪還要驗主架支柱對內壁、外殼及裝卸姿態下的伸縮接點。凍結版用 `python tools/report_fleet454.py --check` 比對模型雜湊與接觸組數，舊紀錄不可當新模型的豁免名單。

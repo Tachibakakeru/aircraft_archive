@@ -16,8 +16,9 @@ from build_e195e2_blender import d,c,panels,rad,UP,DOWN
 MODEL=sys.argv[-1] if __name__=='__main__' else 'c919'
 NEO=MODEL in ('a338','a339')
 SHORT=MODEL=='a338'
-assert NEO or MODEL in ('c919','a35k')
-WIDE=NEO or MODEL=='a35k'
+NINE=MODEL=='a359'
+assert NEO or NINE or MODEL in ('c919','a35k')
+WIDE=NEO or NINE or MODEL=='a35k'
 SIDES=((1,'L'),(-1,'R'))
 def a330_geometry(SHORT):
     # A330 AC (Dec 2025) figs 2-2-0, 2-7-0, 7-2-0. The shorter airframe
@@ -64,6 +65,18 @@ elif WIDE:
     ROOF,PIVOT=5.34,4.01
     DOORS=(6.33,22.91,41.94,59.58)
     CARGO=((15.2,2.8,3.12,1.75),(53.8,2.8,3.28,1.75))
+    if NINE:
+        # AC A350 July 2026 pp. 50-51, 110, 120-123, 472. Do not scale the -1000:
+        # identical nose, different plugs, chord, door spacing, bogies and tyre section.
+        L,FIN=66.80,17.02
+        BASE,TRACK=28.665,10.600
+        ENGINE=(21.97,10.50,2.73)
+        HULL=[(s-6.99 if s>55 else s,r,z,h) for s,r,z,h in HULL]
+        BELLY=[(s-3.81,r,z,h) for s,r,z,h in BELLY]
+        MAIN=(31.31,35.28,6.02)
+        WHEEL_Z=.70
+        DOORS=tuple(x-.575 for x in (6.82,18.86,37.93,52.55))
+        CARGO=((11.68-1.455,2.91,3.12,1.76),(47.30-1.425,2.85,3.23,1.75))
 else:
     L,TIP,FIN=38.9,17.9,11.95
     NLG,BASE,TRACK=5.28,13.4685,7.62
@@ -152,7 +165,7 @@ def body():
         for i,s in enumerate(DOORS):
             jets.opening_door(shell,f'door{i+1}_{tag}',s,width,(4.68+.14*i if NEO else 5.1+.05*i if WIDE else 3.45+.04*i),
                               2.05 if WIDE else 1.88,side)
-        for i in range((63 if SHORT else 73) if NEO else 85 if WIDE else 47):
+        for i in range((63 if SHORT else 73) if NEO else 73 if NINE else 85 if WIDE else 47):
             s=7.36+.59*i if NEO else 7.99+.605*i if WIDE else 6.31+.51*i
             if any(q-.26<s<q+width+.26 for q in DOORS):continue
             if not WIDE and 14.82<s<17.05:continue
@@ -167,6 +180,7 @@ def body():
                 jets.glazing('Exit glass',[(s+.26,10),(s+.56,10),(s+.56,20),(s+.26,20)],side,'fuselage')
     for key,values in zip(('cargo_fwd','cargo_aft'),CARGO):
         jets.opening_door(shell,key,*values,-1,True)
+    if NINE:jets.opening_door(shell,'bulk_door',49.515,.95,3.29,1.76,-1,True,inward=True)
     end=HULL[-1]
     d.revolve('APU exhaust',(X(end[0]),0,end[2]),[(-.01,end[1]),(.003,end[1]*.8)],'dark','fuselage',caps=True)
 
@@ -187,8 +201,8 @@ def wing(side,tag,plan=None):
         ailerons=[(20.66,24.64),(24.75,tip-.095)]
         rise,sweep=1.29,43.97-SHIFT-le(tip)
     elif WIDE:
-        le=lambda y:24.85+.72*y
-        te=lambda y:40.91+.02*y+.433*max(0,y-10.4)
+        le=lambda y:24.85-(3.81 if NINE else 0)+.72*y
+        te=lambda y:40.91-(4.21 if NINE else 0)+.02*y+.433*max(0,y-10.4)
         h=lambda y:4.64+.09*y
         tc=lambda y:.126-.00135*y
         root,kink,tip=3.54,10.4,29.38
@@ -254,7 +268,9 @@ def wing(side,tag,plan=None):
             a,b=[w.point(y,f,0,-.78) for y in (u,v)]
             d.joint(key,a,b-a,rad(34),'flaps','wing',probe=w.point((u+v)/2,1),want=DOWN)
             ob=w.solid(key,[u,v],f,1,'control','wing',key)
-            panels.move_panel(ob,key,(-.14,0,-.015))
+            # Swept, lowered axes also pull the skin inboard. The outer
+            # segment needs more lateral compensation than the inner one.
+            panels.move_panel(ob,key,(-.14,side*(.092 if i==0 else .27),-.015))
         else:
             ob=w.hinged(key,u,v,f,rad(34),'flaps','wing','control',DOWN)
             panels.move_panel(ob,key,plan.stroke if plan else (-.86,0,-.093) if NEO else (-.56,0,-.074))
@@ -294,7 +310,9 @@ def tail():
     elif WIDE:
         base,front,back,leading,trailing=6.85,60.23,69.61,70.55,73.59
         span,hs,ht,hz=9.395,60.75,71.41,6.73
-    else:
+    if NINE:
+        front,back,leading,trailing,hs,ht=[t-6.99 for t in (front,back,leading,trailing,hs,ht)]
+    elif not WIDE:
         base,front,back,leading,trailing=4.88,30.16,36.18,36.37,38.27
         span,hs,ht,hz=6.30,32.48,37.24,4.64
     def ramp(a,b):
@@ -304,7 +322,7 @@ def tail():
     v.hinged('rudder',base+(.99 if WIDE else .27),FIN,.71,rad(26),'rudder','vstab','control',(0,1,0))
     for side,tag in SIDES:
         key='trim_'+tag
-        leading_tip,back_tip=(L-2.02,L) if NEO else (72.25,73.79) if WIDE else (37.09,38.35)
+        leading_tip,back_tip=(L-2.02,L) if NEO else (L-1.54,L) if WIDE else (37.09,38.35)
         h=d.Surface(lambda y:hs+(leading_tip-hs)*y/span,lambda y:ht+(back_tip-ht)*y/span,
                     lambda y:hz+.117*y,lambda y:.099,(0,1,0),UP,side)
         d.joint(key,h.point(.5,.4),(0,1,0),rad(5),'trim','hstab')
@@ -317,7 +335,7 @@ def engine(side):
         nacelle=('Trent 7000',2.8448,1.387,20,
                  [(1.23,4.28),(2.25,4.76),(8.03,5.53),(6.07,4.43)])
     elif WIDE:
-        nacelle=('Trent XWB-97',2.9972,1.64,22,
+        nacelle=('Trent XWB-84' if NINE else 'Trent XWB-97',2.9972,1.64,22,
                  [(1.39,4.44),(2.88,4.96),(9.1,5.59),(7.04,4.61)])
     else:
         nacelle=('LEAP-1C',1.9812,1.03,18,
@@ -353,14 +371,14 @@ def rolling_gear(tag,side,kit=None):
         bar('Drag brace lower',elbow,pivot.lerp(knuckle,.57),.043,'steel')
     offsets=(0,)
     if main and WIDE:
-        reach=kit.reach if kit else .9905 if NEO else 1.397
-        if NEO or kit:
+        reach=kit.reach if kit else 1.02 if NINE else .9905 if NEO else 1.397
+        if NEO or NINE or kit:
             # Positive nose-up pitch (Blender -Y). Level before wheel well entry.
             low='bogie_'+tag
-            d.joint(low,axle,(0,-1,0),rad(kit.tilt if kit else 14),'gear','gear',parent=key,
+            d.joint(low,axle,(0,-1,0),rad(kit.tilt if kit else -9 if NINE else 14),'gear','gear',parent=key,
                     motion=[(0,0),(.065,1),(.089,1),(.145,0),(1,0)])
         bar('Truck beam',axle+Vector((-reach,0,0)),axle+Vector((reach,0,0)),.118,joint=low)
-        offsets=(reach,-reach) if NEO or (kit and kit.axles==2) else (0,reach,-reach)
+        offsets=(reach,-reach) if NEO or NINE or (kit and kit.axles==2) else (0,reach,-reach)
     for offset in offsets:
         centre=axle+Vector((offset,0,0))
         suffix='' if not offset else '_front' if offset>0 else '_aft'
@@ -368,6 +386,7 @@ def rolling_gear(tag,side,kit=None):
         d.joint(wheel,centre,(0,1,0),math.tau,'wheels','gear',parent=low)
         gap,width=(.6985,.53) if NEO and main else (.355,.395) if NEO else ((.70 if offset else .737,.508) if WIDE else (.46355,.4318)) if main else (
                   (.374,.395) if WIDE else (.25,.22352))
+        if NINE and main:gap,width=.8675,.53
         if kit:gap,width=kit.main_pair if main else kit.nose_pair
         bar('Axle'+suffix,centre-Vector((0,gap,0)),centre+Vector((0,gap,0)),.078,'steel',low)
         for sign in (1,-1):
@@ -406,6 +425,7 @@ def bay(side,tag,kit=None):
         if kit:return kit.roof(y)
         edge=2.62 if WIDE else 2.152
         crown=4.61 if NEO else 4.78 if WIDE else 3.105
+        if NINE and y>3.26:crown=min(crown,4.54+.11*(y-3.26))
         if NEO and 3.18<=y<4.42:crown=4.36+.13*(y-3.18)
         return min(max(crown,ROOF-.02-12*max(0,y-edge)),underside(front,y)+max(.16,(outer-y)*1.53))
     # With a separate forward-retracting centre leg, keep its aperture open.
@@ -478,6 +498,8 @@ def build():
     c.SCALE=12/L
     jets.X=d.X=panels.station_x=X
     jets.HULL=HULL
+    from airliner_detail import wheel
+    d.wheel=wheel
     panels.UPDATED=True
     d.FOLDING_DOOR_TRAVEL=[(0,1),(.83,1),(1,0)]
     for key,rgb in dict(white=(.90,.94,.97),control=(.79,.85,.89),glass=(.045,.118,.168),
@@ -504,10 +526,16 @@ def build():
                       fuselage=(12.81,0,7.91),wing=(31-SHIFT,15,6.05),
                       wingtip=(43-SHIFT,31.75,8.18),hstab=(59.6-AFT,5.12,7.51),
                       vstab=(59.3-AFT,0,12.66))
+    if NINE:
+        for key in ('wing','wingtip','hstab','vstab'):
+            x,y,z=stations[key]
+            stations[key]=(x-(3.81 if key in ('wing','wingtip') else 6.99),y,z)
     stations.update(engine=(ENGINE[0]+.94,*ENGINE[1:]),gear=(NLG+BASE,TRACK/2,WHEEL_Z))
     anchors={k:(X(s),y,z) for k,(s,y,z) in stations.items()}
-    d.export_model(MODEL,MODEL,'SKY ARCHIVE / '+('Airbus A330-800' if SHORT else 'Airbus A330-900' if NEO else 'Airbus A350-1000' if WIDE else 'COMAC C919'),
-                   jets.jet_controls(),anchors,jets.ground_demo,takeoff={'wheelRadius':WHEEL_Z*c.SCALE,**({'unloadGear':.065} if NEO else {})})
+    controls=jets.jet_controls()
+    if NINE:controls.append(('bulk_door',c.tr('散裝貨艙門','Bulk cargo door','バルク貨物扉'),0))
+    d.export_model(MODEL,MODEL,'SKY ARCHIVE / '+('Airbus A330-800' if SHORT else 'Airbus A330-900' if NEO else 'Airbus A350-900' if NINE else 'Airbus A350-1000' if WIDE else 'COMAC C919'),
+                   controls,anchors,jets.ground_demo,takeoff={'wheelRadius':WHEEL_Z*c.SCALE,**({'unloadGear':.065} if NEO or NINE else {})})
 
 
 if __name__=='__main__':

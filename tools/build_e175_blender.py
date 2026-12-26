@@ -139,7 +139,7 @@ def build():
                     [(.75,1.91),(1.91,2.618),(4.59,2.57),(3.365,1.871)]))
         detail.plumbing(pos,depth,fan/1.8542)
     jets.tail(e175=True,classic190=LONG,root_height=4.67 if FIRST else 4.48)
-    if FIRST:d.wheel=detail.wheel
+    d.wheel=detail.wheel
     jets.gear(compact=True,track_override=2.97 if LONG else None)
     if FIRST:detail.hardware();detail.label()
     d.recalc_normals()

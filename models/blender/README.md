@@ -1307,3 +1307,7 @@ python tools/check_model_inventory.py
 ## 24 型第二輪複檢（v453）
 
 [逐架核對表和重跑方式](legacy453.md) · [初掃及複掃接觸明細](legacy453-contacts.csv)。第二輪修改原建模工具並加入 `tools/review_legacy453.py`。有改動需從來源重建 Blender、站內模型和 GLB，不能只更新網頁模型。
+
+## v454 全庫複檢
+
+[逐批處理狀態、來源與重跑方式](fleet454.md)。

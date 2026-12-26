@@ -48,12 +48,12 @@ def pose(t):
         p = local(s["pv"], spec.size[0] / 12)
         transform = (
             result[s.get("parent")]
-            @ Matrix.Translation(p)
+            # viewer.js and the keyed Blender object both translate the pivot
+            # in its parent frame. Per-mesh slides below remain local.
+            @ Matrix.Translation(p+local(s.get('travel',(0,0,0)),spec.size[0]/12)*f)
             @ Matrix.Rotation(s["angle"] * f, 4, local(s["ax"]))
             @ Matrix.Translation(-p)
         )
-        if "travel" in s:
-            transform @= Matrix.Translation(local(s["travel"],spec.size[0]/12)*f)
         slides = {(tuple(e["slide"]), e["slideEnd"]) for e in s["e"] if "slide" in e}
         if slides:
             assert len(slides) == 1 and all("slide" in e for e in s["e"])

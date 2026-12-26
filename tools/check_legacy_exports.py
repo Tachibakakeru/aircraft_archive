@@ -17,8 +17,9 @@ CLASSIC = {'a343','a346','a380','b744','b752'}
 
 def check(k):
     model = json.loads((ROOT / (k+'.json')).read_bytes())
-    assert (ROOT/'blender'/(k+'.blend')).stat().st_size > 10240
-    buf = (ROOT/'glb'/(k+'.glb')).read_bytes()
+    stem='a321_gear' if k=='a321' else k+'eo' if k in ('a319n','a320n','a321n') else k
+    assert (ROOT/'blender'/(stem+'.blend')).stat().st_size > 10240
+    buf = (ROOT/'glb'/(stem+'.glb')).read_bytes()
     magic, version, size, n = struct.unpack_from('<4sIII',buf)
     assert magic == b'glTF' and version == 2 and size == len(buf)
     doc = json.loads(buf[20:20+n])

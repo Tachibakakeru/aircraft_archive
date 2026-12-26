@@ -176,7 +176,11 @@ def outline(label,s,mid,width,height,side,r,mat='trim',part='fuselage',joint=Non
 def details(side,tag):
     # Separate the radome break and the small static ports from the actual glazing.
     split=(1.30 if GULF and LONG else 1.06 if GULF else 1.02 if LONG else .92)/S
-    pts=[jets.shell(split+ds,-90+180*j/60,side,.006) for j in range(61) for ds in (0,.014)]
+    # End the painted seam at the nose well cutout.
+    angle=-90
+    if split+.014>=NOSE[0]:
+        while angle<0 and abs(jets.shell(split,angle,side,.006).y)<NOSE[2]+.035:angle+=1
+    pts=[jets.shell(split+ds,angle+(90-angle)*j/60,side,.006) for j in range(61) for ds in (0,.014)]
     d.mesh('Radome seam '+tag,pts,d.grid_faces(61,2,False,False),'trim','fuselage')
     for i,s in enumerate((split+.48,split+.81)):
         p=jets.shell(s,-5-i*12,side,.018)
@@ -213,7 +217,7 @@ def revised_body(hull):
     dh=(1.82 if CH350 else 1.91 if LONG else 1.838)/S
     bw=(.64 if CH350 else .98 if LONG else .915 if GLOBAL else .849)/S
     bh=(.796 if CH350 else 1.03 if GLOBAL else .941)/S
-    for key,s,w,z,h in [('entrance',door,dw,sill,dh),('cargo_aft',hold,bw,2.29 if CH350 else 2.78 if ID=='g400' else 2.22,bh)]:
+    for key,s,w,z,h in [('entrance',door,dw,sill,dh),('cargo_aft',hold,bw,2.29 if CH350 else 2.78 if ID in ('g400','g500') else 2.22,bh)]:
         jets.opening_door(hull,key,s,w,z,h,1,cargo=key=='cargo_aft',stairs=key=='entrance')
         outline(key+' seal',s+w*.5,z+h*.5,w-.096,h-.093,1,.148,joint=key)
     for side,tag in SIDES:details(side,tag)
@@ -456,6 +460,8 @@ def build():
                         steel=(.46,.53,.59),blue=(.029,.125,.26) if GULF else (.046,.255,.312) if GLOBAL else (.31,.08,.069),
                         rubber=(.024,.027,.03)).items():
         d.M[key]=c.material(key,rgb,.54 if key=='steel' else 0)
+    from airliner_detail import wheel
+    d.wheel=wheel
     body()
     air.rolling_gear('nose',0,kit)
     for side,tag in SIDES:

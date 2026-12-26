@@ -83,7 +83,7 @@ def tail(height):
         h.hinged('elevator_'+tag,1.658,6.10,.739,rad(25),'elevators','hstab','control',(0,0,1),parent=parent)
         h.solid('Tailplane tip',[6.144,6.225],.72,1,'white','hstab',parent)
 
-def well(f,tag):
+def well(f,tag,trunnion=(3.385,2.55)):
     P=bd.P
     a,b,_=ac.MAIN_BAY
     for s in (a,b):
@@ -108,12 +108,13 @@ def well(f,tag):
     cover('main_door',a+.018,b-.018,.012,2.084,low,P(a,f*.006,1.548),P(b,f*.006,1.548),87,d.FOLDING_DOOR_TRAVEL)
     # Contoured upper leg fairing follows the strut. A fixed rim runs up
     # to the cut wing skin; the centre doors re-close after the legs clear.
-    pv=P((a+b)/2-.207,f*3.385,2.55)
+    pv=P((a+b)/2-.207,f*trunnion[0],trunnion[1])
     inv=Matrix.Rotation(f*rad(102),3,'X')
     def leaf(s,y,dz=0):
         z=1.858+.219*(y-2.084)+.058*(s-(a+b)/2)**2
         return pv+inv@(P(s,y*f,z+dz)-pv)
-    strip('Leg fairing',[[leaf(s,y,dz) for dz,yy in [(0,span(2.11,3.438,16)),(.029,span(3.438,2.11,16))]
+    lip=3.406 if trunnion[1]>2.60 else 3.438
+    strip('Leg fairing',[[leaf(s,y,dz) for dz,yy in [(0,span(2.11,lip,16)),(.029,span(lip,2.11,16))]
           for y in yy] for s in span(a+.018,b-.018,19)],'white','gear','gear_'+tag,True,True)
     for y in (2.493,3.108):
         t=(3.355-y)/1.94
@@ -122,7 +123,7 @@ def well(f,tag):
     shoulder='shoulder_door_'+tag
     joint(shoulder,P(a,3.962*f,2.708),(1,0,0),f*rad(62),'gear','gear',
           motion=[(0,1),(.83,1),(1,0)])
-    strip('Well side return',[[P(s,f*y,z) for y,z in [(3.462,2.162),(3.552,2.19),
+    strip('Well side return',[[P(s,f*y,z) for y,z in [(lip+.024,2.162),(3.552,2.19),
             (3.737,2.31),(3.862,2.505),(3.952,2.708)]] for s in span(a+.016,b-.016,16)],'white','gear',shoulder)
     strip('Shoulder lip',[[P(s,f*y,z) for y,z in [(3.945,2.697),(3.971,2.766),(3.95,2.9),(3.871,3.02)]]
           for s in (a,b)],'white','gear')
@@ -135,14 +136,15 @@ def well(f,tag):
         strip('Well end return',[[P(s,f*y,1.862+.218*(y-2.11)),P(s,f*y,2.81)]
             for y in span(2.11,3.703,16)],'bay','gear')
 
-def gear(wb):
+def gear(wb,tyres=None,trunnion=(3.385,2.55)):
     P=bd.P
     for tag,f in [('nose',0),('L',1),('R',-1)]:
         k='gear_'+tag
         y=f*3.795
         x=5.07+(wb if f else 0)
         r,width,gap=(.578,.417,.46355) if f else (.315,.185,.25)
-        pivot=P(x-.207 if f else x,f*3.385,2.55 if f else 2.70)
+        if tyres:r,width,gap=tyres[bool(f)]
+        pivot=P(x-.207 if f else x,f*trunnion[0],trunnion[1] if f else 2.70)
         wheel=P(x,y,r)
         joint(k,pivot,(1,0,0) if f else (0,1,0),rad(102 if f else 92),'gear','gear',
               probe=wheel,want=(0,-f,0) if f else (1,0,0),motion=d.GEAR_TRAVEL)
@@ -160,9 +162,9 @@ def gear(wb):
         joint(wk,wheel,(0,1,0),5*tau,'wheels','gear',parent)
         for side in (-1,1):
             braked_wheel(tag+str(side),P(x,y+gap*side,r),wk,r,width)
-    for f,tag in bd.SIDES:well(f,tag)
+    for f,tag in bd.SIDES:well(f,tag,trunnion)
 
-def body(k,plan):
+def body(k,plan,*,middle=None,bulk=None,window_rows=None):
     length,wb,_,rear,front,aft,exits,before,after,*_=plan
     fairing=c.loft('Belly fillet',[(ac.station_x(s),y,z,r) for s,y,z,r in c.sampled(ac.FAIRING,.128)],
                    d.M['white'],'fuselage',sides=72)
@@ -174,7 +176,12 @@ def body(k,plan):
     m=5.07+wb
     for f,tag in bd.SIDES:
         cuts=[('fore',4.633,5.447,3.196,5.011),('aft',rear-.408,rear+.408,3.209,5.003)]
+        if k=='a321':
+            for label,station in [('forward_exit',13.84),('aft_exit',24.79)]:
+                cuts.append((label,station-.402,station+.402,3.209,4.942))
+        elif middle:cuts.append(('mid',middle-.415,middle+.415,3.24,4.76))
         if f<0:
+            if bulk:cuts.append(('lower_hold',bulk-.414,bulk+.414,2.33,3.165))
             cuts+=[('cargo_fwd',front-.87,front+.87,2.101,3.228),('cargo_aft',aft-.87,aft+.87,2.109,3.236)]
             if k=='a320':cuts.append(('lower_hold',25.884,26.696,2.33,3.165))
         pressure(f,tag,length,cuts,[(1.88,4.78,.59,3.72),(4.78,5.62,.275,3.52),(m-.72,m+.72,0,3.61)])
@@ -187,9 +194,9 @@ def body(k,plan):
         for s in exits:
             ac.outline('Overwing hatch',s-.291,s+.291,-6.5,20.5,f)
             ac.glazing('Release',s-.109,s+.109,17,18,f,'fuselage','trim')
-        for s in span(6.138,exits[0]-.756,before-1)+exits+span(exits[-1]+.731,rear-1.218,after-1):
+        for s in window_rows or span(6.138,exits[0]-.756,before-1)+exits+span(exits[-1]+.731,rear-1.218,after-1):
             window(s,4.05,f,.125,.174)
-        for s in (5.04,rear):
+        for s in ((5.04,13.84,24.79,rear) if k=='a321' else (5.04,middle,rear) if middle else (5.04,rear)):
             patch('Door step',lambda x,z,h:bd.wall(x,z,f,h),s-.429,s+.429,3.107,3.162,'steel','fuselage',off=.019,nt=3)
         for j in (0,1):
             s0=rear+.976+.289*j

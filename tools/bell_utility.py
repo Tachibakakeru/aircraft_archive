@@ -132,7 +132,30 @@ class Utility(Ranger):
             if not self.light:
                 key='cyclic_'+('L' if j>0 else 'R')
                 joint(key,P(s-.21,j*w,z),(0,1,0),rad(-5),'trim','cockpit')
-            rail('Cyclic',[P(s-.21,j*w,z),P(s-.288,j*w,z+.34),P(s-.167,j*w,z+.517)],.021,'seal','cockpit',key)
+            root=P(s-.21,j*w,z)
+            if key:
+                # Floor-mounted flange. The bellows follow the stick above
+                # the fixed ball centre, without sawing through the deck.
+                bore=[]
+                for h,r in ((0,.051),(.011,.051),(.011,.068),(0,.068),(0,.051)):
+                    bore.append([root+h*U+r*(F*cos(t)+Y*sin(t)) for t in span(0,tau,33)[:-1]])
+                strip('Gaiter seat',bore,'steel','cockpit',None,True)
+                for n in range(6):
+                    q=root+.056*(F*cos(tau*n/6)+Y*sin(tau*n/6))
+                    rod('Gaiter bolt',q+.01*U,q+.015*U,.005,'silver','cockpit',None,6)
+                rows=[]
+                for i in range(11):
+                    mid=root+(.009+i*.007)*U+.0016*i*F
+                    radius=.048-.0021*i-.005*(i%2)
+                    rows.append([mid+radius*(F*cos(t)+Y*sin(t)) for t in span(0,tau,23)[:-1]])
+                strip('Cyclic gaiter',rows,'sole','cockpit',key,True)
+                root+=.011*F+.048*U
+                cap=P(s-.178,j*w,z+.624)
+                rod('Switch head',cap-.024*U,cap+.019*U,.037,'seal','cockpit',key,20)
+                for side in (-1,1):
+                    u=cap+.016*side*Y
+                    rod('Grip switch',u+.018*U,u+.029*U,.009,'ruby' if side<0 else 'silver','cockpit',key)
+            rail('Cyclic',[root,P(s-.288,j*w,z+.34),P(s-.167,j*w,z+.517)],.021,'seal','cockpit',key)
             rod('Stick',P(s-.167,j*w,z+.497),P(s-.178,j*w,z+.624),.027,'sole','cockpit',key)
             rod('Collective',P(s,j*w+.212,z+.176),P(s-.426,j*w+.219,z+.386),.021,'ink','cockpit')
         p=P(s-.663,0,z+.663)

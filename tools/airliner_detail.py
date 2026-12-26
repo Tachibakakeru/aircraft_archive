@@ -26,7 +26,7 @@ def set_pivot(key,delta):
     bpy.context.view_layer.update()
     for ob in pivot.children:ob.matrix_parent_inverse=pivot.matrix_world.inverted()
 
-def hardware(nose=True):
+def hardware(nose=True, trailing=None):
     for key in d.RIG:
         if nose and key.startswith('nose_door'):
             set_pivot(key,(0,0,-.046 if 'leg' in key else -.156 if '_fwd' not in key else -.116))
@@ -53,6 +53,9 @@ def hardware(nose=True):
         axle=d.RIG.get('bogie_'+tag) or d.RIG.get('wheel_'+tag)
         if not axle:continue
         a,b=Vector(r['pivot']),Vector(axle['pivot'])
+        if trailing and tag in ('L','R'):
+            # Split trailing-link axle sits well aft of the shock absorber.
+            b+=Vector(trailing)
         h=(a-b).length
         u=Vector((min(.165,h*.072),0,0))
         for t in (.32,.4,.49,.56):

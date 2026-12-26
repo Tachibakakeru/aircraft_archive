@@ -35,6 +35,27 @@ def surface_tree(geometry,t=0,hinge=None):
     return BVHTree.FromPolygons(verts,faces,all_triangles=True)
 
 
+# The native model carries each track tail inside its own flap hinge.
+# Separate the panel from the fairing for independent checks at the same pose.
+if any(s['id']=='flap_L_0' for s in model['surfaces']):
+    fixed={e['name']:surface_tree(meshes([e])) for e in model['parts']['wing']
+           if e['name'].startswith('Fixed flap track fairing')}
+    aft=[(e['name'],s,meshes([e])) for s in model['surfaces'] for e in s['e']
+         if e['name'].startswith('Moving flap track fairing tail')]
+    surfaces=[(s,meshes([e for e in s['e'] if not e['name'].startswith('Moving flap')]))
+              for s in model['surfaces'] if s['channel'] in ('flaps','slats')
+              and s['id'].startswith(('flap_', 'slat_', 'droop_'))]
+    assert len(fixed)==len(aft)==6 and len(surfaces)==18
+    for j in range(101):
+        moving={n:surface_tree(g,j/100,s) for n,s,g in aft}
+        for n,b in moving.items():
+            for f,a in fixed.items():assert not b.overlap(a),(n,f,j)
+        for s,g in surfaces:
+            panel=surface_tree(g,j/100,s)
+            for n,b in (fixed|moving).items():assert not b.overlap(panel),(n,s['id'],j)
+    print("101 positions: 6 fixed, 6 moving, 18 wing panels clear")
+    raise SystemExit(0)
+
 fixed = {e["name"]:surface_tree(meshes([e])) for e in model["parts"]["wing"]
          if e.get("name","").startswith("Track fixed ")}
 moving = [(s,meshes(s["e"])) for s in model["surfaces"] if s["channel"] in ("flaps","slats")]

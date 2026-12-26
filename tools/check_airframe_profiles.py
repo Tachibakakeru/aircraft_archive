@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REFERENCE = Path(__file__).with_name('airframe_references.json')
 
 
-def inspect(file):
+def inspect(file, *, limits=True):
     model = json.loads(file.read_bytes())
     assert model['meta']['format'] == 2, file
     parts = list(model['parts'].items())
@@ -40,10 +40,10 @@ def inspect(file):
             if part in ('cockpit','windshield','fuselage'):
                 body.append(xyz)
     cloud = np.vstack(all_points)
-    assert abs(cloud[:, 1].min()) < .012 and count < 230000, file
+    if limits:assert abs(cloud[:, 1].min()) < .012 and count < 230000, file
     # Sample normalised heights and half-widths along the length. Exclude
     # rotors, wings and undercarriage to catch reuse underneath added details.
-    hull = np.vstack(body)
+    hull = np.vstack(body) if body else cloud
     hull = (hull - hull.min(axis=0)) / np.ptp(hull, axis=0)
     grid = np.linspace(.01, .99, 50)
     curves = []

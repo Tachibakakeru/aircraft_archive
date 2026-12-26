@@ -8,6 +8,7 @@ import bpy
 from mathutils import Matrix, Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import airliner_detail as hardware
 import build_dreamlifter_blender as d
 from export_blender_glb import export as export_glb
 
@@ -34,8 +35,18 @@ def skin(s, a, offset=0):
     width, bottom, top = c.profile(STATIONS, s)
     def power(x):
         return math.copysign(abs(x)**.86, x)
-    return Vector((X(s), (width+offset)*power(math.cos(a)),
-                   (bottom+top)/2 + ((top-bottom)/2+offset)*power(math.sin(a))))
+    y=(width+offset)*power(math.cos(a))
+    z=(bottom+top)/2+((top-bottom)/2+offset)*power(math.sin(a))
+    # Lower lobe is relieved beside the wheel wells. Both ribs are inside
+    # the side blisters, leaving the load floor continuous between them.
+    if 27.5<s<43.5 and z<5:
+        mix=min(1,(s-27.5)/2,(43.5-s)/2,(5-z)/.66)
+        y=math.copysign(abs(y)-mix*max(0,abs(y)-2.657),y)
+    if z<4.8:
+        z-=max(0,min(1,(s-10.5)/2,(20-s)/2))*.616*max(0,1-(y/2.9)**4)
+        y*=1+min(1,(4.8-z)*.65)*.174
+        if 29<s<42 and z<4.55:y=math.copysign(min(abs(y),2.657),y)
+    return Vector((X(s),y,z))
 
 
 def shell(name, start, end, a0, a1, mat, part, hinge=None, rings=36, arcs=40):
@@ -53,9 +64,9 @@ def shell(name, start, end, a0, a1, mat, part, hinge=None, rings=36, arcs=40):
 def cargo_floor(name, s0, s1, width, z0, z1, hinge=None):
     pts = [(X(s),y,z) for s,z,sign in [(s0,z0,-1),(s1,z1,-1),(s1,z1,1),(s0,z0,1)]
            for y in [sign*width]]
-    d.extrude(name,pts,(0,0,.12),'deck','fuselage',hinge)
+    d.extrude(name,pts,(0,0,.104),'deck','fuselage',hinge)
     for y in (-.78*width,-.31*width,.31*width,.78*width):
-        c.rod(name+' roller track',(X(s0),y,z0+.08),(X(s1),y,z1+.08),.032,
+        c.rod(name+' roller track',(X(s0),y,z0+.113),(X(s1),y,z1+.113),.032,
               d.M['steel'],'fuselage',hinge,8)
 
 
@@ -143,7 +154,7 @@ def fuselage():
     def seam(a):
         return 8.25-4.25*math.sin(a)
     # Virtual centre approximates the guided rise of the visor over the fixed flight deck.
-    joint('visor',(X(20.1),0,5.8),(0,1,0),rad(-38),'loading','fuselage',
+    joint('visor',(X(14.2),0,16.32),(0,1,0),rad(-43),'loading','fuselage',
           motion=[(0,0),(.08,0),(.62,1),(1,1)])
     shell('Radome',0,1.52,-90,270,'radome','fuselage','visor',12,64)
     if ID=='c5a':
@@ -173,21 +184,44 @@ def fuselage():
             heritage_shell('Aft clamshell '+tag,51.015,70.28,a0,a1,h,36)
         else:
             shell('Aft clamshell '+tag,51.015,70.28,a0,a1,'skin','fuselage',h)
-    cargo_floor('Main cargo deck',8.8,51.1,2.35,2.9,2.9)
+    cargo_floor('Main cargo deck',11.69,50.83,2.49,2.9,2.9)
     for s in range(12,51,3):
         for side in (-1,1):
             c.rod('Hold frame',(X(s),side*2.80,2.91),(X(s),side*3.17,6.85),.055,
                   d.M['steel'],'fuselage',sides=8)
-    cargo_floor('Upper deck floor',6.4,21 if SCM else 54,2.12,7.60,7.60)
-    for h,s,end,top,angle in [('forward_ramp',8.8,7.9,7.12,98),('aft_ramp',51,57,4.37,-24)]:
+    # Restraint rails, roller drums, stanchions and sidewall quilt modules.
+    for side in (-1,1):
+        def line(label,a,b,r,mat='steel'):
+            def at(pt):
+                s,y,z=pt
+                return X(s),side*y,z
+            c.rod(label,at(a),at(b),r,d.M[mat],'fuselage',sides=12)
+        for z in (3.12,4.02,5.94,7.19):
+            line('Cargo side longeron',(14.5,2.60,z),(50.72,2.60,z),.048)
+        for i in range(35):
+            s=15+i
+            for y in (.772,1.942):
+                line('Transfer roller',(s,y-.123,3.02),(s,y+.123,3.02),.061,'edge')
+                line('Roller bearing',(s,y-.145,3.02),(s,y+.145,3.02),.031,'dark')
+            line('Pallet stop',(s,2.33,2.95),(s+.32,2.33,2.95),.058,'edge')
+            if i%2==0:
+                line('Liner rib',(s,2.60,3.12),(s,2.60,7.16),.044)
+                line('Sill warning stripe',(s,2.45,2.959),(s+.86,2.45,2.959),.026,'edge')
+                line('Hold light',(s,2.55,7.13),(s+1.04,2.55,7.13),.066,'lamp')
+                if SCM and s>=22:
+                    line('High bay rib',(s,2.6,7.15),(s,1.78,9.16),.055)
+                elif not SCM or s<20:
+                    line('Deck bracket',(s,2.6,7.15),(s,2.0,7.57),.06)
+    cargo_floor('Upper deck floor',8.1,21 if SCM else 50.8,2.12,7.60,7.60)
+    for h,s,end,top,angle in [('forward_ramp',11.53,10.82,7.12,99.57),('aft_ramp',50.969,57,4.37,-23.59)]:
         joint(h,(X(s),0,2.9),(0,1,0),rad(angle),'loading','fuselage',
               motion=[(0,0),(.60,0),(1,1)])
-        cargo_floor(h,s,end,2.47,2.90,top,h)
+        cargo_floor(h,s,end,2.216,2.90,top,h)
     pivot=Vector((X(57),0,4.37))
     tip=pivot+Matrix.Rotation(rad(63),3,'Y')@Vector((-2,0,.49))
     joint('aft_pressure_door',pivot,(0,1,0),rad(-63),'loading','fuselage','aft_ramp',
           motion=[(0,0),(.74,0),(1,1)])
-    cargo_floor('Pressure door ramp extension',57,LENGTH/2-tip.x,2.47,pivot.z,tip.z,'aft_pressure_door')
+    cargo_floor('Pressure door ramp extension',57.061,LENGTH/2-tip.x,2.19,pivot.z+.118,tip.z,'aft_pressure_door')
     # Individual flush panes fan out from the centre-post onto the flight deck sides.
     for side in (-1,1):
         for i,(a,b) in enumerate([(65,89),(45,64),(30,44),(22,29)]):
@@ -220,9 +254,10 @@ def visor_guides():
     r=d.RIG['visor']
     pv=Vector(r['pivot'])
     for side in (-1,1):
-        pin=skin(6.5,rad(35),-.10)
-        pin.y*=side
-        base=Vector((X(15),pin.y,6.25))
+        pin=skin(6.59,rad(14),.085)
+        pin.y=4.012*side
+        c.rod('Visor pin',(pin.x,side*3.015,pin.z),pin,.087,d.M['edge'],'fuselage','visor')
+        base=Vector((X(14.91),side*4.012,6.25))
         direction=(pin-base).normalized()
         neutral=math.atan2(direction.z,direction.x)
         for inner in (False,True):
@@ -239,7 +274,7 @@ def visor_guides():
             total=samples[-1][1]
             joint(name,pin if inner else base,(0,1,0),total,'loading','fuselage',
                   parent='visor' if inner else None,motion=[(t,v/total) for t,v in samples])
-            a,b=(pin-4.9*direction,pin) if inner else (base,base+6.3*direction)
+            a,b=(pin-8.233*direction,pin) if inner else (base,base+7.63*direction)
             c.rod(name,a,b,.085 if inner else .14,d.M['steel' if inner else 'dark'],'fuselage',name)
 
 
@@ -268,32 +303,52 @@ def markings(side):
     bpy.data.curves.remove(font)
 
 
+def knuckle(w,name,f):
+    # Round the leading nose about its local pivot. Recess the corners;
+    # a square cut into a cambered profile would force them into the fixed spar.
+    ob=d.BY_NAME[name]
+    for v in ob.data.vertices:
+        u=abs(v.co.dot(w.span_axis))
+        a=w.point(u,f)
+        dep=abs((v.co-a).dot(w.up))
+        x=a.x-v.co.x
+        if x<dep*.64+.016:
+            v.co.x=a.x-dep*.64-.016
+    ob.data.update()
+
+
 def wing(side):
     tag='L' if side==1 else 'R'
     # Swept high wing, with anhedral towards the tip.
     w=d.Surface(lambda u:24.8+.574*u,lambda u:40.5+.23*u,
                 lambda u:9.28-.066*u,lambda u:.128-.05*u/(SPAN/2),(0,1,0),UP,side)
-    w.solid('Centre box '+tag,[0,3.35],0,1,'skin','wing')
-    w.spoiler_box('Main box '+tag,[3.35,10,20,30,32.9],.13,.70,'skin',
+    w.solid('Centre box '+tag,[0,3.73],0,1,'skin','wing')
+    w.spoiler_box('Main box '+tag,[3.73,10,20,30,32.9],.131,.698,'skin',
                   [(4+i*3.6,7.5+i*3.6) for i in range(6)],.53,.69)
-    w.solid('Rounded tip '+tag,[32.9,SPAN/2],0,1,'skin','wingtip')
+    tip=w.solid('Rounded tip '+tag,[32.9+.012,33.23,33.56,33.73,33.83,33.902,SPAN/2],0,1,'skin','wingtip',nf=24)
+    for pt in tip.data.vertices:
+        t=max(0,(abs(pt.co.y)-33.23)/(SPAN/2-33.23))
+        amp=1-math.sqrt(max(0,1-.999*t*t))
+        pt.co.x+=amp*(w.point(abs(pt.co.y),.45).x-pt.co.x)*.214
+        pt.co.z+=amp*(w.height(abs(pt.co.y))-pt.co.z)*.865
     # Fixed leading-edge cuffs carry the two pylons. Leave clearance for the
     # swept slat hinge as well as the static width of each pylon.
     for centre in (10.35,20.95):
         w.solid('Pylon cuff '+tag,[centre-.64,centre+.64],0,.13,'skin','wing')
-    for i,(u,v) in enumerate([(3.37,6.60),(6.63,9.64),(11.20,15.50),(15.53,20.24),
+    for i,(u,v) in enumerate([(3.925,6.60),(6.63,9.64),(11.20,15.50),(15.53,20.24),
                               (21.80,25.45),(25.48,29.30),(29.33,32.88)]):
         h=f'slat_{tag}{i+1}'
         p,q=w.point(u,.13),w.point(v,.13)
         joint(h,p,q-p,rad(16),'slats','wing',probe=w.point(u,0),want=DOWN)
         ob=w.solid(h,[u,v],0,.13,'slat','wing',h)
         ob['slide']=(.40,0,-.16)
-    for i,(u,v,channel) in enumerate([(3.35,10,'flaps'),(10.025,13,'ailerons'),
-                                       (13.025,20,'flaps'),(20.025,25.8,'flaps'),
-                                       (25.825,32.9,'ailerons')]):
+    for i,(u,v,channel) in enumerate([(3.91,9.94,'flaps'),(10.107,12.951,'ailerons'),
+                                       (13.101,19.959,'flaps'),(20.097,25.761,'flaps'),
+                                       (25.894,32.829,'ailerons')]):
         want=DOWN if channel=='flaps' or side==1 else UP
         w.hinged(f'{channel}_{tag}{i}',u,v,.70,rad(40 if channel=='flaps' else 21),
                  channel,'wing','control',want,(-.82,0,-.18) if channel=='flaps' else None)
+        if channel=='ailerons':knuckle(w,f'{channel}_{tag}{i}',.70)
     for i,(u,v) in enumerate(w.spoiler_spans):
         w.spoiler(f'spoiler_{tag}{i}',u,v,.53,.69,48)
     for u,flap in [(6.3,0),(15,2),(21.8,3),(25.1,3)]:
@@ -320,9 +375,10 @@ def wing(side):
                    lambda u:19.44-.024*u,lambda u:.082,(0,1,0),UP,side)
     trim='stabilizer_trim_'+tag
     joint(trim,tail.point(0,.52),(0,1,0),rad(5),'trim','hstab')
-    tail.solid('T-tail stabilizer '+tag,[0,6,13.38],0,.69,'skin','hstab',trim)
-    for i,(u,v) in enumerate([(0,6),(6.025,13.38)]):
+    tail.solid('T-tail stabilizer '+tag,[0,6,13.38],0,.689,'skin','hstab',trim)
+    for i,(u,v) in enumerate([(.765,5.916),(6.084,13.38)]):
         tail.hinged(f'elevator_{tag}{i}',u,v,.69,rad(22),'elevators','hstab','control',UP,parent=trim)
+        knuckle(tail,f'elevator_{tag}{i}',.69)
 
 
 def track_guide(tag,u,hinge,split):
@@ -350,11 +406,12 @@ def track_guide(tag,u,hinge,split):
 def fin():
     f=d.Surface(lambda z:53.3+.62*(z-8),lambda z:67.75+.12*(z-8),
                 lambda z:0,lambda z:.075,(0,0,1),(0,1,0))
-    f.solid('Swept vertical stabilizer',[8,10,15,19.84],0,.72,'porcelain' if ID=='c5a' else 'skin','vstab')
+    f.solid('Swept vertical stabilizer',[8,10,15,19.84],0,.718,'porcelain' if ID=='c5a' else 'skin','vstab')
     if CLASSIC:
         airlift_details(f)
-    for i,(lo,hi) in enumerate([(8,14.3),(14.32,19.84)]):
+    for i,(lo,hi) in enumerate([(9.266,14.275),(14.344,18.632)]):
         f.hinged('rudder_'+str(i),lo,hi,.72,rad(24),'rudder','vstab','control',(0,1,0))
+        knuckle(f,'rudder_'+str(i),.72)
 
 
 def engine(side,u,tag):
@@ -367,12 +424,13 @@ def engine(side,u,tag):
     if ID!='c5m':
         # TF39: reduced-radius first rotor ahead of the full fan. The
         # annular guide vanes around the half-stage stay fixed.
-        ring('TF39 inlet lip',[(.12,1.245),(0,1.277),(.03,1.409),(.24,1.455),(1.01,1.474)],'skin')
+        ring('TF39 inlet lip',[(.12,1.245),(0,1.277),(.03,1.409),(.24,1.455),(.993,1.474)],'skin')
         ring('TF39 duct',[(.12,1.245),(.48,1.23),(1.12,1.215)],'dark')
     else:
-        ring('Rounded inlet',[(.02,1.22),(0,1.28),(.09,1.39),(.40,1.46),(1.01,1.474)],'skin')
+        ring('Rounded inlet',[(.02,1.22),(0,1.28),(.09,1.39),(.40,1.46),(.993,1.474)],'skin')
         ring('Inlet liner',[(.02,1.22),(.2,1.19),(.91,1.18)],'edge')
     d.fan_cowl(ctr,tag,'CF6-80C2' if ID=='c5m' else 'TF39-GE-1C')
+    hardware.plumbing((x-.66,y,z),.927,1.163)
     ring('Cascade vanes',[(2.16,1.37),(3.32,1.34)],'dark')
     for i in range(9):
         t=2.22+i*.11
@@ -408,7 +466,7 @@ def engine(side,u,tag):
                        [(.79,.29,-.10),(.63,1.15,.08),(.77,1.15,.18),(.91,.29,.06)],
                        38,.032,d.M['steel'],h)
     d.extrude('Streamlined pylon '+tag,[(x-dx,y,z+dz) for dx,dz in
-              [(1.2,1.38),(3.6,2.41),(7.6,2.60),(7.1,1.88),(4.6,1.05),(2.9,1.41)]],
+              [(1.2,1.38),(3.6,2.41),(7.6,2.60),(7.1,1.88),(5.53,.85),(5.397,1.41),(4.78,1.50),(2.112,1.519),(1.959,1.38)]],
               (0,.43,0),'skin','engine')
 
 
@@ -421,11 +479,11 @@ def wheelset(tag, x, y, parent, nose):
     truck=steer
     if not nose:
         truck='turn_truck_'+tag
-        joint(truck,(x,y,r),(0,0,1),rad(90 if y>0 else -90),'gear','gear',steer,
+        joint(truck,(x,y,r),(0,0,1),rad(-90 if y>0 else 90),'gear','gear',steer,
               motion=[(0,0),(.10,0),(.40,1),(1,1)])
         c.rod(tag+' steering knuckle',(x,y,r),(x,y,r+.29),.19,d.M['steel'],'gear',steer)
     # The six-wheel truck has TWO axles; the aft axle carries two duals.
-    axles = [(0,(-.78,-.30,.30,.78))] if nose else [
+    axles = [(0,(-.796,-.388,.388,.796))] if nose else [
         (.81,(-.56,.56)),(-.81,(-.91,-.41,.41,.91))]
     for i,(dx,stations) in enumerate(axles):
         c.rod(tag+' axle',(x+dx,y+min(stations),r),(x+dx,y+max(stations),r),
@@ -433,12 +491,12 @@ def wheelset(tag, x, y, parent, nose):
         h=f'wheel_axle_{tag}{i}'
         joint(h,(x+dx,y,r),(0,1,0),math.tau,'wheels','gear',truck)
         for dy in stations:
-            d.wheel(tag,(x+dx,y+dy,r),h,r,.40)
+            hardware.wheel(tag,(x+dx,y+dy,r),h,r,.308 if nose else .40)
             # Hub holes make rotation visible without tyre markings.
             for k in range(5):
                 a=k*math.tau/5
                 xx,zz=x+dx+.19*math.cos(a),r+.19*math.sin(a)
-                c.rod('Hub recess',(xx,y+dy-.210,zz),(xx,y+dy+.210,zz),
+                c.rod('Hub recess',(xx,y+dy-(.151 if nose else .20),zz),(xx,y+dy+(.151 if nose else .20),zz),
                       .044,d.M['dark'],'gear',h,8)
     if not nose:
         c.rod('Truck beam '+tag,(x-.82,y,r),(x+.82,y,r),.17,d.M['steel'],'gear',truck)
@@ -448,15 +506,49 @@ def gear(s,y,tag,nose=False):
     x=X(s)
     h='retract_'+tag
     axis=(0,1,0) if nose else (1,0,0)
-    ang=88 if nose else (-91 if y>0 else 91)
-    mount=3.29 if nose else 4.10
+    ang=90 if nose else 0
+    mount=2.20 if nose else 2.12
     joint(h,(x,y,mount),axis,rad(ang),'gear','gear',
           motion=[(0,0),(.39 if not nose else .18,0),(.84,1),(1,1)])
+    if not nose:
+        # The crosshead lifts the rotated truck into the sponson.
+        d.RIG[h]['travel']=(0,0,2.98)
+    if nose:
+        # Keep each section of the kneeling leg below the floor during loading.
+        c.rod('Nose fork',(x,y,.64),(x,y,1.179),.116,d.M['steel'],'gear',h,24)
+        for i,(a,b,stroke) in enumerate([(1.14,1.677,.343),(1.626,2.219,.845)]):
+            sleeve='kneeling_sleeve_'+str(i)
+            joint(sleeve,(x,y,a),(1,0,0),0,'loading','gear',h)
+            d.RIG[sleeve]['travel']=(0,0,-stroke)
+            c.rod('Nose telescope',(x,y,a),(x,y,b),.144+i*.031,d.M['steel'],'gear',sleeve,28)
+            for z in (a,):
+                c.rod('Gland ring',(x,y,z),(x,y,z+.054),.154+i*.03,d.M['edge'],'gear',sleeve)
+        for side in (-1,1):
+            c.rod('Lower fork',(x,y+side*.07,1.14),(x,y+side*.12,.63),.049,d.M['edge'],'gear',h)
+            c.rod('Nose light',(x+.228,side*.073,2.564),(x+.372,side*.073,2.564),
+                  .056,d.M['lamp'],'fuselage')
+            c.rod('Light mount',(x+.191,side*.073,2.563),(x+.296,side*.073,2.563),.06,d.M['steel'],'fuselage')
+        wheelset(tag,x,y,h,True)
+        c.rod('Nose trunnion sleeve',(x,y,2.19),(x,y,2.852),.20,d.M['dark'],'fuselage')
+        return
+    for z,r,t in [(1.056,.206,.11),(1.482,.186,.042),(1.694,.207,.108),(1.837,.188,.058)]:
+        c.rod('Strut collar',(x,y,z),(x,y,z+t),r,d.M['edge'],'gear',h,24)
+    for side in (-1,1):
+        u=y+side*.121
+        knee=(x+.344,u,1.411)
+        for start in ((x+.08,u,1.247),(x+.09,u,1.73)):
+            c.rod('Torque scissor',start,knee,.043,d.M['edge'],'gear',h)
+        c.rod('Knee pin',(x+.344,u-.048,1.411),(x+.344,u+.048,1.411),.06,d.M['steel'],'gear',h)
+        c.rod('Brake hose',(x-.124,u,1.247),(x-.163,u,1.826),.018,d.M['dark'],'gear',h)
     c.rod(tag+' oleo piston',(x,y,.68),(x,y,mount),.145,d.M['steel'],'gear',h)
-    c.rod(tag+' torque link',(x+.28,y,.83),(x,y,1.67),.065,d.M['edge'],'gear',h)
     wheelset(tag,x,y,h,nose)
     # The outer cylinder moves with the airframe as the lower piston telescopes.
-    c.rod(tag+' fixed trunnion sleeve',(x,y,2.16),(x,y,3.34),.215,d.M['dark'],'fuselage')
+    c.rod(tag+' fixed trunnion sleeve',(x,y,4.97),(x,y,5.088),.216,d.M['dark'],'fuselage')
+    if not nose:
+        for offset in [-1.533,1.533]:
+            c.rod('Crosshead lift rail',(x+offset,y,1.94),(x+offset,y,5.044),.082,d.M['steel'],'fuselage')
+            c.rod('Crosshead beam',(x,y,2.025),(x+offset,y,2.025),.095,d.M['edge'],'gear',h)
+            c.rod('Lift guide liner',(x+offset,y,1.912),(x+offset,y,2.113),.125,d.M['dark'],'gear',h)
 
 
 
@@ -484,8 +576,8 @@ def bay_band(tag,start,end,point,count,cuts):
         crease=point(mid,math.tau*fold/count)
         side=1 if edge.y>crease.y else -1
         door=f'bay_door_{tag}_{outer}'
-        open_angle=side*rad(110 if tag=='nose' else 82)
-        fold_angle=-side*rad(153)
+        open_angle=side*rad(147 if tag=='nose' else 82)
+        fold_angle=-side*rad(173 if tag=="nose" else 153)
         outer_rot=Matrix.Rotation(open_angle,3,'X')
         fold_rot=Matrix.Rotation(fold_angle,3,'X')
 
@@ -502,18 +594,18 @@ def bay_band(tag,start,end,point,count,cuts):
 
 def sponson(side):
     rows=[(23,.04,3.55,.04),(25,.83,3.48,.64),(28,1.37,3.53,1.33),
-          (31,1.63,3.57,1.55),(40.5,1.63,3.57,1.55),(44,1.34,3.64,1.2),
+          (30.2,1.91,3.57,1.68),(40.5,1.91,3.57,1.68),(44,1.34,3.64,1.2),
           (47.5,.74,3.89,.60),(50,.04,4.2,.04)]
     def point(s,a):
         r,z,h=c.profile(rows,s)
-        return Vector((X(s),side*(3.83+r*math.cos(a)),z+h*math.sin(a)))
+        return Vector((X(s),side*(4.23+r*math.cos(a)),z+h*math.sin(a)))
     count=80
     tag='L' if side==1 else 'R'
     bays=[(32.19,'front'),(38.08,'rear')]
     bounds=[23]
     for station,pos in bays:
         a,b=station-1.96,station+1.96
-        bay_band(tag+pos,a,b,point,count,(54,58,63,67,72))
+        bay_band(tag+pos,a,b,point,count,(47,54,60,66,73))
         bounds.extend((a,b))
     bounds.append(50)
     for start,end in zip(bounds[::2],bounds[1::2]):
@@ -573,6 +665,9 @@ def demo_timeline():
             ob.rotation_axis_angle=(rig['angle']*amount,*rig['axis'])
             for f in (a+(b-a)*t,end-(end-b)*t):
                 ob.keyframe_insert('rotation_axis_angle',frame=f)
+                if 'travel' in rig:
+                    ob.location=Vector(rig['pivot'])+Vector(rig['travel'])*amount
+                    ob.keyframe_insert('location',frame=f)
     for ob in d.OBJECTS:
         if 'slide' not in ob:
             continue
@@ -581,6 +676,9 @@ def demo_timeline():
         for frame,amount in [(a,0),(b,1),(end,0)]:
             ob.location=Vector(ob['slide'])*amount
             ob.keyframe_insert('location',frame=frame)
+    from transport_parts import linear_gear_motion
+    for ob in list(scene.objects):
+        if ob.animation_data:linear_gear_motion(ob)
     scene.frame_set(1)
 
 
@@ -592,6 +690,7 @@ def build():
                             ('steel',(.40,.44,.46),.70),('rubber',(.023,.027,.031),0),
                             ('glass',(.033,.091,.12),.35),('dark',(.05,.055,.06),.20)]:
         d.M[key]=c.material(key,color,metal)
+    d.M['lamp']=c.material('Bay lighting',(.87,.87,.77),.12)
     d.M.update(blue=d.M['skin'],metal=d.M['edge'])
     if ID=='c5a':
         d.M['skin']=d.M['blue']=c.material('Light airlift grey',(.61,.655,.677),.1)
@@ -614,6 +713,7 @@ def build():
             engine(side,u,tag+number)
         for s,pos in [(32.19,'front'),(38.08,'rear')]:
             gear(s,4.23*side,tag+pos)
+    for ob in d.OBJECTS:ob['modelLabel']=True
     d.recalc_normals()
     anchors=dict(fuselage=(X(27),0,10),cockpit=(X(8),0,9.2),windshield=(X(6),1.2,8.5),
                  wing=(X(38),15,8.5),wingtip=(X(45),33.1,7.1),engine=(X(28),10.35,6.2),

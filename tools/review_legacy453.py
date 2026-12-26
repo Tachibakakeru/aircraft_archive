@@ -7,7 +7,80 @@ from airframe_parts import c,d,rod,strip,span
 
 WIDE={'b762','b763','b764','b772','b773','b788','b789','crj700','crj900'}
 NARROW={'b736','b737','b738','b739','e170','e190'}
-QUADS={'a343','a346','a380','b744','b752'}
+QUADS={'dreamlifter','a343','a346','a380','b744','b752'}
+
+MAX={'b37m','b38m','b39m','b3xm'}
+EXECUTIVE=set('g400 g500 g600 g700 g800 cl3500 cl650 global5500 global6500 global7500 global8000'.split())
+REGIONAL=EXECUTIVE|{'c909'}
+ADDITIONAL={'a338','a339','a359','a35k','c919','e190e2','e195e2'}
+WIDE |= {'b763f','b779','b77f','b78x'} | REGIONAL
+NARROW |= MAX | {'e175'}
+AIRBUS_SINGLE={'a321','cs100','cs300','acj220','a319n','a320n','a321n','a321xlr'}
+SECOND_PASS=WIDE|NARROW|QUADS|ADDITIONAL|AIRBUS_SINGLE
+
+def rudder_sill():
+    """Trim each lower corner to the crown of this airframe's tailcone.
+    Use the swept x range of the actual hinge, including each side stop.
+    """
+    from mathutils import Matrix
+    from mathutils.bvhtree import BVHTree
+    covers=[o for o in d.OBJECTS if o.name.startswith('Pressure shell')]
+    if not covers:return
+    trees=[BVHTree.FromPolygons([v.co.copy() for v in o.data.vertices],
+                                [list(p.vertices) for p in o.data.polygons]) for o in covers]
+    rig=d.RIG['rudder']
+    pivot=Vector(rig['pivot'])
+    for ob in d.OBJECTS:
+        if ob.get('joint')!='rudder' or ob.name.split('.')[0]!='rudder':continue
+        vertices=ob.data.vertices
+        half=len(vertices)//2
+        for i in range(half):
+            bottom=vertices[i]
+            target=vertices[i+half]
+            original=bottom.co.copy()
+            for _ in range(5):
+                low=bottom.co.z
+                for j in range(-6,7):
+                    turn=Matrix.Rotation(j*rig['angle']/6,3,Vector(rig['axis']))
+                    x,y,z=pivot+turn@(bottom.co-pivot)
+                    for tree in trees:
+                        hit=tree.ray_cast(Vector((x,y,30)),Vector((0,0,-1)))[0]
+                        if hit is not None:low=max(low,hit.z+.023+bottom.co.z-z)
+                if low<=bottom.co.z+.0001:break
+                bottom.co=original.lerp(target.co,(low-original.z)/(target.co.z-original.z))
+            assert bottom.co.z<target.co.z-.2
+
+def modern(model):
+    import airliner_detail as detail
+    if model in EXECUTIVE|ADDITIONAL|{'e175'}:rudder_sill()
+    detail.hardware(trailing=(.65,0,.22) if model in ('e175','e190e2','e195e2') else None)
+    for ob in list(d.OBJECTS):
+        name=ob.name.split('.')[0]
+        if name.startswith('Fan casing '):
+            lo,hi=bounds(ob)
+            # Measure the actual fan case instead of using nominal fan diameter.
+            origin=((hi.x+(hi.x-lo.x)*.2/1.83), (hi.y+lo.y)/2, (hi.z+lo.z)/2)
+            detail.plumbing(origin,(hi.x-lo.x)/1.83,(hi.y-lo.y)/2.30*(.963 if model in MAX else .99 if model=='e175' else 1.))
+        if name.startswith('main_door_inner_') and model in REGIONAL:
+            for v in ob.data.vertices:v.co.z-=.03
+        if model in REGIONAL|{'c919','e190e2','e195e2'} and name.startswith(('Moving flap track','Fixed flap track','Flap carriage')):
+            for v in ob.data.vertices:v.co.z-=.083
+    for tag,side in [('L',1),('R',-1)]:
+        if model=='b763f':
+            d.RIG['nose_door_fwd_'+tag]['travel']=(0,side*.13,-.27)
+        if model in REGIONAL|{'e175'}:
+            front='nose_door_fwd_'+tag
+            # The two long leaves run parallel past the nosewheel. Peel the
+            # lip outwards before rolling the door around its outboard edge.
+            d.RIG[front]['travel']=(0,side*.081,-.42) if model=='c909' else (.02,side*.081,-.246)
+        if model in ('e190e2','e195e2'):
+            key='main_door_inner_'+tag
+            detail.set_pivot(key,(0,side*.12,-.52))
+            d.RIG[key]['angle']=.56
+            d.RIG[key]['travel']=(1.7,0,-.46)
+            for ob in d.RIG[key]['object'].children:
+                lo,hi=bounds(ob)
+                for v in ob.data.vertices:v.co.x=(lo.x+hi.x)*.5+(v.co.x-(lo.x+hi.x)*.5)*.981
 
 def bounds(ob):
     low,high=zip(*[(min(x),max(x)) for x in zip(*(v.co for v in ob.data.vertices))])
@@ -58,15 +131,17 @@ def cabin_panel(ob,kind):
     plate('Worktop edge',.5,.593,.88,.017,.023,.005,'graphite')
 
 def refine(model):
-    if model not in WIDE|NARROW|QUADS|{'citation','pa28','ask21'}:return
+    if model not in SECOND_PASS|{'citation','pa28','ask21'}:return
     for key,col in [('liner',(.51,.60,.67)),('graphite',(.037,.057,.078)),('lock',(.92,.313,.044))]:
         d.M[key]=c.material('Cabin '+key,col,.26)
-    if model in WIDE|NARROW|QUADS:carriage(model)
+    if model in SECOND_PASS:
+        if model in MAX|REGIONAL|ADDITIONAL|{'e175','b763f','b779','b77f','b78x'}:modern(model)
+        carriage(model)
     if model=='a380':
         # Last three degrees of the original inward plug sweep cut the upper sill.
         d.RIG['lower_hold']['angle']=math.radians(64)
     if model in NARROW:
-        if model.startswith('b73'):
+        if model.startswith('b73') or model in MAX:
             mount=d.RIG['well_arc_L']['pivot'][0]+.132
             drop,run,depth=.038,1.36,.10
         else:
@@ -106,7 +181,7 @@ def refine(model):
             for v in ob.data.vertices:
                 v.co.y=edge+(v.co.y-edge)*(1-gap/(hi.y-lo.y))
                 v.co.x=x+(v.co.x-x)*.976
-        if joint.startswith('nose_door_fwd_') and model.startswith('crj'):
+        if joint.startswith('nose_door_fwd_') and (model.startswith('crj') or model in REGIONAL):
             lo,hi=bounds(ob)
             mid=(lo.x+hi.x)*.5
             for v in ob.data.vertices:v.co.x=mid+(v.co.x-mid)*.991
@@ -114,10 +189,10 @@ def refine(model):
             # Split annulus. Leave a fine clearance at the two radial seams.
             sign=1 if joint.endswith('_L') else -1
             for i in (0,32,64,96):ob.data.vertices[i].co.y+=sign*.0018
-        if name=='Piston nose' and model in NARROW:
+        if name=='Piston nose' and model in NARROW|{'e190e2','e195e2'}:
             # The lower portion of the steering pin runs between two wheels.
             for v in ob.data.vertices:v.co.y*=.70
-        if name.startswith('Door hinge arm ') and joint.endswith('_arm'):
+        if model not in AIRBUS_SINGLE and name.startswith('Door hinge arm ') and joint.endswith('_arm'):
             # A small outward plug displacement clears the frame when the
             # rear arm swings past a narrowing tail cone.
             d.RIG[joint]['travel']=(0,.058 if joint.endswith('_L_arm') else -.058,0)
@@ -129,7 +204,7 @@ def refine(model):
             tag='L' if sign>0 else 'R'
             hinge='main_door_hinge_'+tag
             from airliner_detail import set_pivot
-            if model.startswith('crj'):
+            if model.startswith('crj') or model in REGIONAL:
                 side,drop=.23,.05
                 set_pivot('main_door_inner_'+tag,(0,-sign*.36,-.36))
                 d.RIG[hinge]['travel']=(0,0,-.14)
@@ -145,7 +220,7 @@ def refine(model):
             for i in [0,1]:
                 strip('Jamb fold',[[row[j]+Vector((0,sign*.005,0)),ob.data.vertices[j].co]
                                    for j in [i,i+2]],'liner','wing')
-        if name=='Vestibule' or name.startswith(('Inner liner ','Hold lining')):
+        if model not in {'a319n','a320n','a321n','a321xlr'} and (name=='Vestibule' or name.startswith(('Inner liner ','Hold lining'))):
             cabin_panel(ob,'hold' if name.startswith('Hold') or 'cargo' in name else 'entry')
         if name=='Recess cabin_doorsL' and model=='citation':
             cabin_panel(ob,'entry')
@@ -159,7 +234,7 @@ def refine(model):
             mid=(hi+lo)*.5
             def point(f):return Vector((lo.x+(hi.x-lo.x)*f,mid.y,mid.z))
             for f in (.15,.78):
-                rod('Filter clamp',point(f),point(f+.053),r*(1.008 if model in {"crj700","crj900","e170","e190"} else 1.055),'liner','engine',None,28)
+                rod('Filter clamp',point(f),point(f+.053),r*(1.008 if model in {"crj700","crj900","e170","e190","e175"} else 1.055),'liner','engine',None,28)
             rod('Filter nut',point(.96),point(1.061),r*.52,'graphite','engine',None,6)
     for ob in d.OBJECTS:ob['modelLabel']=True
 
@@ -177,7 +252,7 @@ def carriage(model):
     rails=named('Flap carriage rail')
     assert len(fixed)==len(moving)==len(rails)>0
     span=max(abs(bounds(o)[0].y) for o in fixed)
-    factor={'a343':1.07,'a346':1.09,'a380':1.18,'b744':1.12,'b752':.94,
+    factor={'a343':1.07,'a346':1.09,'a380':1.18,'dreamlifter':1.12,'b744':1.12,'b752':.94,
             'b76':1.01,'b77':1.095,'b78':1.04,'b73':.86,'e17':.72,
             'e19':.765,'crj':.685}
     def repack(ob,pts,faces):
@@ -207,7 +282,7 @@ def carriage(model):
         stroke=x-end.x
         assert .08<stroke<1.65,(key,stroke)
         # Cosine-spaced circular sections replace the coarse, straight cone.
-        area=factor.get(model,factor.get(model[:3],1))*(1.092-.145*abs(y)/span)
+        area=(.798 if model in AIRBUS_SINGLE else .56 if model in EXECUTIVE else .68 if model=='c909' else .86 if model in MAX else factor.get(model,factor.get(model[:3],1)))*(1.092-.145*abs(y)/span)
         rscale=min(1.,area**.5)
         lathe(fore,x+.06,y,z,[(u*max(.86,area),r*rscale) for u,r in
               [(1.10,.016),(1.087,.045),(1.042,.079),(.968,.108),(.838,.143),
@@ -218,26 +293,46 @@ def carriage(model):
         # Axis through the front pocket. Keep the rear tip well within the
         # tapered cover, even when the flap rises midway through the stroke.
         guide='rail_'+key+'_'+str(i)
-        slide(guide,'flaps','wing',(-stroke,0,0))
+        # The A350-1000 drooped hinge carries the outer socket sideways.
+        # Divide that offset between the two end sockets.
+        lateral=(end.y-y)*.54 if model in ('a359','a35k') and key.endswith('_1') else 0
+        slide(guide,'flaps','wing',(-stroke,lateral,0))
         bar['joint']=guide
         bar.parent=d.RIG[guide]['object']
         bar.matrix_parent_inverse=bar.parent.matrix_world.inverted()
-        zrail=z+(.012 if model=='b744' else .045)
+        zrail=z+(.012 if model in ('b744','dreamlifter') else .045)
         lathe(bar,x,y,zrail,[(stroke+.164,.026),(stroke+.144,.031),(-.105,.031),(-.119,.023)])
         # A hollow guide at the fixed end, with a separate retaining lip.
-        d.revolve('Guide bush',(x,y,zrail),[(-.134,.054),(-.068,.055),(-.049,.046),
-                  (-.049,.036),(-.134,.036),(-.134,.054)],'graphite','wing',sides=32)
+        profile=[(-.134,.054),(-.068,.055),(-.049,.046),(-.049,.036),(-.134,.036),(-.134,.054)]
+        if lateral:
+            # A350: slot the static bush along the lateral motion of the moving rail.
+            vertices=[]
+            for dx,r in profile:
+                for j in range(48):
+                    t=math.tau*(j+.5)/48
+                    dy=r*math.cos(t)
+                    vertices.append((x+.141+(dx+.049)*.78,y+dy+(lateral if lateral*dy>0 else 0),zrail+r*math.sin(t)))
+            d.mesh('Slotted guide bush',vertices,d.grid_faces(len(profile),48,True,False),'graphite','wing')
+        else:
+            d.revolve('Guide bush',(x,y,zrail),profile,'graphite','wing',sides=32)
 
 
 def sync_tracks(model):
     """Keep telescoping rails, flap skins and entry hinges on the same timeline."""
-    if model not in WIDE|NARROW|QUADS:return
+    if model not in SECOND_PASS:return
     import bpy
     from transport_parts import linear_gear_motion
     scene=bpy.context.scene
-    flap=[(1,0),(50,1),(97,.61),(135,0)] if model in QUADS else [(1,0),(61,1),(121,0)]
+    # Keyframe insertion may have occurred before LINEAR was selected.
+    # Resolve on each action, including the first key of a nested strut.
+    for r in d.RIG.values():
+        if r['channel'] in ('gear','cargo_aft'):linear_gear_motion(r['object'])
+    for ob in d.OBJECTS:
+        if 'slide' in ob and d.RIG[ob['joint']]['channel']=='cargo_aft':linear_gear_motion(ob)
+    flap=[(1,0),(50,1),(97,.61),(135,0)] if model in QUADS|AIRBUS_SINGLE else [(1,0),(61,1),(121,0)]
     doors=[(1,0),(121,0),(142,1),(160,1),(181,0)]
     for key,r in d.RIG.items():
+        if model in AIRBUS_SINGLE and r['channel']!='flaps':continue
         if r['channel'] not in ('flaps','cabin_doors'):continue
         ob=r['object']
         if 'travel' in r:

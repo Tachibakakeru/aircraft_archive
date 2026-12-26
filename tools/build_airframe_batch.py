@@ -10,32 +10,12 @@ from rotorcraft_specs import TYPES as helicopters
 from export_blender_glb import export
 import build_dreamlifter_blender as d
 
-def prune_quantized_faces(path):
-    """Very short edges can collapse only after v2 packing. Keep intact
-    vertices, UV order, component membership and all rig data."""
-    import numpy as np
-    from base64 import b64decode,b64encode
-    model=json.loads(path.read_bytes())
-    groups=list(model['parts'].values())+[s['e'] for s in model['surfaces']]
-    removed=0
-    for group in groups:
-        for e in group:
-            pts=np.frombuffer(b64decode(e['q']),'<u2').reshape(-1,3)*e['qs']
-            faces=np.frombuffer(b64decode(e['i']),'<u%d'%e['iw']).reshape(-1,3)
-            a,b,c=pts[faces.T]
-            keep=np.linalg.norm(np.cross(b-a,c-a),axis=1)>=1e-11
-            if not keep.all():
-                assert keep.any(),path.name
-                removed+=int((~keep).sum())
-                e['i']=b64encode(faces[keep].tobytes()).decode()
-    if removed:
-        path.write_text(json.dumps(model,separators=(',',':')),encoding='utf-8')
-        print('Omitted',removed,'collapsed faces',path.name)
-
+from packed_geometry import prune_quantized_faces
 
 # Importing the mesh cleanup helper must never rerun a production build.
 args=sys.argv[sys.argv.index('--')+1:] if __name__=='__main__' else []
 failed=[]
+original_wheel=d.wheel
 for id in args:
     if id.startswith('--'):continue
     if id in ('belugaxl','l410ng','visionjet','acj220','baron','seminole','p2006t','icona5','an8','an22','an70','an71','an72','an74','an124','an140','an148','an158','an178','an2','an14','an28','an38','extrang'):script=id
@@ -64,14 +44,25 @@ for id in args:
     elif id in ('an10','an12'):script='an10_an12'
     elif id in ('da42','da62'):script='diamond'
     elif id in ('kingair260','kingair360','kingair360er'):script='kingair'
+    elif id in ('b37m','b38m','b39m','b3xm'):script='737max_blender'
+    elif id in ('e190e2','e195e2'):script='e195e2_blender'
+    elif id=='e175':script='e175_blender'
+    elif id in ('a338','a339','c919','a35k','a359'):script='c919_a35k_blender'
+    elif id in ('b779','b77f','b78x','c909','b763f'):script='widebody_c909'
+    elif id in 'g400 g500 g600 g700 g800 cl3500 cl650 global5500 global6500 global7500 global8000'.split():script='business_jets'
+    elif id in ('c5a','c5b','c5c','c5m'):script='c5m_blender'
+    elif id in ('a319n','a320n','a321n','a321xlr','a321'):script='neo454'
+    elif id=='dreamlifter':script='lcf454'
     elif id in fleet44:script='fleet44'
-    elif id in ('h125','h130','h135','h140','h145','h160','h175','h215','h225','bell505','bell407','bell429','bell412','bell525','aw109','aw119','aw169','aw189','aw09','r22','r44','r44cadet','r66','md500e','md530f','s92'):script='h125'
+    elif id in ('h125','h130','h135','h140','h145','h160','h175','h215','h225','bell505','bell407','bell429','bell412','bell525','aw109','aw119','aw169','aw189','heli','aw09','r22','r44','r44cadet','r66','md500e','md530f','s92'):script='h125'
     elif id in helicopters:script='rotorcraft'
     elif id in ('ventus3','arcus','as33me','ask21b','ask21'):script='sailplanes'
     elif id in ('explorer','sling2','kodiak100','da50','m700','tbm910','tbm960','denali','pc12pro'):script='tourers'
-    elif id in ('c172','c182','c182t','c206','c208','c208b','da20','da40','sr20','sr22','sr22t','kodiak900','rv10','rv14','slingtsi','velise','pa28'):script='ga_blender'
+    elif id in ('c172','c182','c182t','c206','c208','c208b','da20','da40','sr20','sr22','sr22t','kodiak900','rv10','rv14','slingtsi','velise','pa28','archerlx','archerdx','p2010','pmentor'):script='ga_blender'
     elif id in JETS:script='bizjets'
     else:script='light_aircraft'
+    import airliner_detail as detail
+    d.wheel=detail.wheel if script in ('737max_blender','business_jets','widebody_c909','e175_blender','e195e2_blender','c919_a35k_blender') else original_wheel
     d.RIG.clear()
     d.OBJECTS.clear()
     d.BY_NAME.clear()
@@ -82,7 +73,8 @@ for id in args:
             runpy.run_path(str(HERE/f'build_{script}.py'),run_name='__main__')
             prune_quantized_faces(HERE.parent/'models'/(id+'.json'))
         else:
-            bpy.ops.wm.open_mainfile(filepath=str(HERE.parent/f'models/blender/{id}.blend'))
+            stem='a321_gear' if id=='a321' else id+'eo' if id in ('a319n','a320n','a321n') else id
+            bpy.ops.wm.open_mainfile(filepath=str(HERE.parent/f'models/blender/{stem}.blend'))
         if '--export' in args or '--export-only' in args:
             export()
         print('READY',id,flush=True)

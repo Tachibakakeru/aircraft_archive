@@ -147,6 +147,16 @@ def build():
             for x in (19.319,20.983):seams(x,3.21,.269,1.061,f)
             air.rolling_gear(tag,f,kit)
             air.bay(f,tag,kit)
+            # The offset link swings the exposed lip inwards before the
+            # inner leaf clears the keel. Chamfer the underside, retain
+            # the 2 mm reveal at the inner skin.
+            root=kit.partition[0]
+            for ob in d.RIG['main_door_inner_'+tag]['object'].children:
+                if ob.type!='MESH':continue
+                for vertex in ob.data.vertices:
+                    if abs(vertex.co.y-f*root)<1e-4 and vertex.co.z<kit.underside(root):
+                        vertex.co.y+=f*.026
+                ob.data.update()
             hinge_offset('nose_door_fwd_'+tag,-.123)
             hinge_offset('nose_door_leg_'+tag,-.064)
             for ob in d.OBJECTS:

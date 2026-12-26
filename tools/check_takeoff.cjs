@@ -265,8 +265,8 @@ for (const {id} of JSON.parse(fs.readFileSync("data/fleet.json")).aircraft){
     if (model.meta.mainRpm) {
       const main=engineRotors.find(r=>r.id==="mainshaft"), tail=engineRotors.find(r=>r.id==="tailshaft");
       const md=id==="md500e" || id==="md530f";
-      const rpm={md500e:492,md530f:477,r22:530,s92:258}[id] ?? 408;
-      const ratio=id==="s92" ? 5.1 : md ? -2933/492 : id==="r22" ? 47/11*1.5 : 57/11*31/27;
+      const rpm={heli:296.4,md500e:492,md530f:477,r22:530,s92:258}[id] ?? 408;
+      const ratio=id==="heli" ? 1435.7/296.4 : id==="s92" ? 5.1 : md ? -2933/492 : id==="r22" ? 47/11*1.5 : 57/11*31/27;
       assert(Math.abs(main.rate*30/Math.PI-rpm)<.001,id);
       assert(Math.abs(tail.rate/main.rate-ratio)<.00001,id);
       if (id==="r22" || id==="r44" || id==="r44cadet") {

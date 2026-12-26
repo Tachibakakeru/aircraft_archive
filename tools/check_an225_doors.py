@@ -22,6 +22,20 @@ def check():
         v,f=geometry([e])
         targets[e['name']]=tree(v*7,f)
     assert len(targets)==4
+    # Front three legs are rigid, aft four have a steering parent.
+    # A tyre-only sweep cannot detect stays entering the inner lining.
+    legs={s['id']:[e for e in s['e'] if e['name'].startswith(('Strut L-MG','Strut R-MG'))]
+          for s in ss.values()}
+    legs={k:g for k,g in legs.items() if g}
+    assert len(legs)==14
+    for key,group in legs.items():
+        v,f=geometry(group)
+        for i in range(401):
+            m=pose(ss,key,{'gear':i/400})
+            b=tree((v@m[:3,:3].T+m[:3,3])*7,f)
+            for name,t in targets.items():
+                assert not t.overlap(b),(key,i,name)
+    print('PASS: 14 main legs x 401 poses clear of liners and shell')
     panels={}
     residuals=[]
     for key,e in doors:

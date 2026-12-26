@@ -15,7 +15,7 @@ for s in rig:
     for index,e in enumerate(s["e"]):
         name = e.get("name","")
         if model_id=="a359":
-            if name=="Wheel tyre": name=s["id"]+"-Tyre"
+            if "tyre" in name.lower(): name=f'{s["id"]}-{index}-Tyre'
             elif "door" in s["id"]: name=f'{s["id"]}-{index}-Door'
         if model_id=="an225" and name.endswith("MG-WheelWell"): name+="-liner"
         if not name.endswith(("Door","Tyre","-liner")): continue
@@ -50,6 +50,7 @@ for step in range(steps+1):
                 break
         p = Vector(s["pv"])
         local = Matrix.Translation(p)@Matrix.Rotation(s["angle"]*t,4,Vector(s["ax"]))@Matrix.Translation(-p)
+        if 'travel' in s: local = Matrix.Translation(Vector(s["travel"])*t)@local
         transforms[s["id"]] = transforms[s["parent"]]@local if "parent" in s else local
     trees = {n:BVHTree.FromPolygons([transforms[k]@v for v in vs],fs,all_triangles=True) for n,k,vs,fs in meshes}
     trees.update(fixed)
