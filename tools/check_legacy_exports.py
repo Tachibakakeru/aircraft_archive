@@ -54,7 +54,7 @@ def check(k):
             delta=read(sm['output'],3)-(start+pos[:,None]*r['travel'])*LENGTH[k]/12
             diff=np.linalg.norm(delta,axis=1).max()
             assert diff<.00025,(k,key,'track',diff)
-        if r['channel']!='gear': continue
+        if r['channel']!='gear' and not (k=='concorde' and r['channel']=='nose'): continue
         for axis, width in [('rotation',4),('translation',3)]:
             if axis=='rotation' and not r['angle']:continue
             if axis=='translation' and not r.get('travel'):continue
@@ -83,7 +83,7 @@ def check(k):
                 assert diff<.005,(k,key,axis,diff)
             count+=1
     assert count or k in ('pa28','ask21')
-    print(k,len(doc['meshes']),'meshes',len(tracks),'animation tracks',count,'gear checks',rails,'rails',arms,'arms')
+    print(k,len(doc['meshes']),'meshes',len(tracks),'animation tracks',count,'gear/nose checks',rails,'rails',arms,'arms')
     return count
 
 if __name__=='__main__':
@@ -95,5 +95,5 @@ if __name__=='__main__':
         except (AssertionError,KeyError) as err:
             print(k,repr(err))
             failed.append(k)
-    print(total,'gear channels')
+    print(total,'gear/nose channels')
     if failed:raise SystemExit('Check: '+', '.join(failed))

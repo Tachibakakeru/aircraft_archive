@@ -46,7 +46,7 @@
 - `tools/ac3d_lib.py` 與 `tools/convert_ac3d_*.py`：FlightGear AC3D 模型的解析與轉換。
 - `tools/make_thumb.py`：由 `models/*.json` 產生縮圖。
 - `tools/check_model_inventory.py`：依 `data/fleet.json` 與 `models/*.json` 重建 3D 模型盤點。
-- `models/blender/concorde.blend`：協和號原創試作，325 個網格物件、12 組鉸鏈；主架先伸縮再旋轉，短艙上方為固定結構，襟副翼不能連動引擎。`tools/build_concorde_blender.py` 以 Blender 重建並匯出 v2 JSON，`tools/check_concorde_model.py` 驗證幾何與收放行程。
+- `models/blender/concorde.blend`：協和號量產型教學模型 v455，2,328 個網格物件、71 組樞軸。主架先縮短再向內收，短艙上方為固定結構，升降副翼不能連動引擎。完整重建及驗收順序見 `models/blender/README.md`。
 - `tools/add_a321_gear.py`：以 Airbus A321 公開技術資料為比例參考，在原 FR24 模型上產生六輪與三組可動起落架，直接輸出站內 v2 JSON；原模型只有輪艙門，腳本可重跑。此為展示用近似模型，不是原廠 CAD。修改後須更新 `viewer.js` 的模型 fetch 版號與 Service Worker 快取。
 - `models/blender/dreamlifter.blend`（2026-11-15 試作 v2，已對照波音官方照片與公開三視圖修正機身輪廓、尾翼位置，並補上三段式襟翼、襟翼滑軌整流罩、輪艙門、擺尾鉸鏈整流罩）：747-400 LCF 原創模型，249 個網格、80 組鉸鏈、8 個滑桿通道（襟翼、克魯格襟翼、擾流板、副翼、升降舵、方向舵、起落架、擺尾貨艙門）。`tools/build_dreamlifter_blender.py` 以 `D:blender.exe` 重建並匯出 `models/dreamlifter.json`，`tools/check_dreamlifter_model.py` 驗證尺寸、接地、鉸鏈數與收輪後輪胎位置。v2 新增可選欄位 `surfaces[].parent`（鉸鏈掛在另一組鉸鏈下，viewer 以 `pivotById` 處理）；起飛示範也會驅動 `flaps`／`slats` 滑桿通道。細節與已知限制見 `models/blender/README.md`。
 - `tools/build_a321_gear_blender.py`：使用本機 Blender 5.2（執行檔 `D:\blender.exe`）載入 A321 v2 模型，建立可編輯的 `models/blender/a321_gear.blend`（第 1 格伸出、第 61 格收起），並以機身網格檢查前輪收起後是否露出；新增輪組幾何仍以 `tools/add_a321_gear.py` 為來源。
@@ -654,3 +654,9 @@ A320neo 與 A321neo 共用建模程式。使用 Blender 依序執行 `tools/buil
 - heli 現為 AW139 長鼻、12 人座展示版，以 build_airframe_batch 的 h125 分派重建。核對主旋翼五葉、尾旋翼四葉、前雙輪與兩單主輪、兩具 PT6C-67C，以及滑門、行李門與機罩。機構位置依公開資料擬合。網頁和 Blender 的 travel 在父座標平移樞紐，slide 才在零件座標套用，碰撞驗證必須保持一致。
 
 - v454 的 A321、A350-900、Dreamlifter 使用新外部幾何和原生輪架，重建以 `models/blender/fleet454.md` 為準。勿再用歷史 FR24 補輪或舊 Dreamlifter 時序覆蓋成品。An-225 在 v449 基礎上跑一次 `tools/refine_an225.py` 再用 Blender 匯出，輪胎與門板以外，收輪還要驗主架支柱對內壁、外殼及裝卸姿態下的伸縮接點。凍結版用 `python tools/report_fleet454.py --check` 比對模型雜湊與接觸組數，舊紀錄不可當新模型的豁免名單。
+
+### 協和號量產客機 v455（2026-12-27）
+
+- 以英航 100 席為示例。依 `models/blender/README.md` 分三步重建，在 Blender 背景依次跑 `tools/build_concorde_blender.py`（引用 `concorde_production.py`、`concorde_wells.py`）、`tools/add_ground_access.py -- concorde`，再載入新建的 `models/blender/concorde.blend` 跑 `tools/add_engine_bays.py`。最後一步才同步產出含機匣與地勤開口的 Blender、GLB、站內 JSON。
+- 網站 `truckHardware` 讓輪軸、煞車與擋水板跟隨輪架，`elevonMix` 合併升降和滾轉後限幅。機鼻與遮風罩按順序收放，`takeoffNose` 為 0.55 時下垂 5°。協和號沒有傳統襟翼。反推與地勤開口分時展示。
+- 驗收依序檢查 `check_concorde_model.py`、`check_legacy_exports.py concorde`、Blender 的 `check_concorde_clearance.py`、`check_ground_access.py -- concorde`、`check_engine_access.py -- concorde --detail` 與 `node tools/check_takeoff.cjs`。輪架只接受四組主輪軸與輪轂、前軸與叉、前軸與輪轂共六組機械接合。v454 歷史報告以 b118ce9 版本為準，後續重建使用新檢查結果。

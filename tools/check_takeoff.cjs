@@ -148,6 +148,20 @@ for (const {id} of JSON.parse(fs.readFileSync("data/fleet.json")).aircraft){
     setEngineSpeed(0);tick(3);
     console.log(id,"sliding door, luggage and inspection interlocks checked");
   }
+  if (model.meta.elevonMix){
+    for (const pitch of [-1,0,1]) for (const roll of [-1,0,1]){
+      articulation.elevons.now=pitch;
+      articulation.ailerons.now=roll;
+      applyDeploy();
+      for (const s of model.surfaces.filter(s=>s.id.startsWith("elevon_"))){
+        const p=pivotById[s.id];
+        const amount=Math.max(-1,Math.min(1,pitch+(s.channel==="ailerons"?Math.sign(s.pv[2])*roll:0)));
+        const target=new THREE.Quaternion().setFromAxisAngle(p.userData.axis,s.angle*amount);
+        assert(p.quaternion.angleTo(target)<1e-5,"Concorde pitch/roll mixer "+s.id);
+      }
+    }
+    articulation.elevons.now=articulation.ailerons.now=0;
+  }
   const vertical=model.meta.rotorcraft, glider=model.meta.sailplane || id==="ask21";
   assert(!btnTakeoff.hidden && btnTakeoff.click,id+" demo missing");
   applyDeploy();
@@ -157,6 +171,13 @@ for (const {id} of JSON.parse(fs.readFileSync("data/fleet.json")).aircraft){
     const t=i/30;
     const {stage,theta,phi,radius,engineSpeed}=frame(t);
     stages.add(stage);
+    if (id==="concorde" && model.meta.takeoffNose){
+      if (t>=2 && t<=preflight+8){
+        assert(Math.abs(articulation.nose.now-.55)<1e-6,"Concorde takeoff nose selection");
+        assert(Math.abs(pivotById.nose.quaternion.angleTo(new THREE.Quaternion())*180/Math.PI-5)<.001,"5 degree droop");
+      }
+      if (t>=preflight+10.5) assert(articulation.nose.now<1e-6,"Concorde visor restored");
+    }
     if (articulation.gear && t>=preflight+8.8) assert.equal(articulation.gear.now,1,id+" gear at climb");
     assert([theta,phi,radius,engineSpeed,...airplane.position.toArray()].every(Number.isFinite),id+" finite pose");
     if (["kodiak100","da50","m700","tbm910","tbm960","pc12pro","denali","pc24","hondajet","phenom100ex","phenom300ev"].includes(id) && t>=preflight+2 && t<preflight+8){
@@ -507,7 +528,9 @@ for (const {id} of JSON.parse(fs.readFileSync("data/fleet.json")).aircraft){
     for (const s of model.surfaces){
       if (!s.e.some(e=>e.slide)) continue;
       const keys=new Map();
+      if(s.e.some(e=>e.truckHardware)) strokes++;
       for (const e of s.e){
+        if (e.truckHardware) continue;
         const key=e.slide ? JSON.stringify([e.slide,e.slideStart||0,e.slideEnd||1]) : "";
         keys.set(key, (keys.get(key)||0) + Buffer.from(e.i,'base64').length/e.iw);
       }
@@ -756,6 +779,12 @@ for (const {id} of JSON.parse(fs.readFileSync("data/fleet.json")).aircraft){
     if(!main.length) continue;
     if(i===99 && expectations[id]){
       const joint=main[0].parent;
+      if (id==="concorde" && model.meta.takeoffNose){
+        for (const axle of main){
+          const hardware=axle.parent.children.filter(c=>c.userData.truckHardware);
+          assert(hardware.length===1 && !hardware[0].userData.slide,"bogie, brakes and beam must tilt together");
+        }
+      }
       assert(Math.abs(joint.rotation.z*180/Math.PI-expectations[id])<.01,id);
     }
     if(t<=6.8){

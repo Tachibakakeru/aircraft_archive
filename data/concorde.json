@@ -9,7 +9,20 @@
     "https://heritage.baesystems.com/page/bac-concorde",
     "https://www.heritageconcorde.com/nose-and-visor-operations",
     "https://www.heritageconcorde.com/concorde-elevons-and-rudder",
-    "https://www.britishairways.com/content/information/about-ba/history-and-heritage/celebrating-concorde"
+    "https://www.britishairways.com/content/information/about-ba/history-and-heritage/celebrating-concorde",
+    "https://www.heritageconcorde.com/airframe-dimensions",
+    "https://www.heritageconcorde.com/concorde-airframe-windows",
+    "https://www.heritageconcorde.com/the-wing",
+    "https://www.heritageconcorde.com/mainlandinggear",
+    "https://www.heritageconcorde.com/landing-gear-operation",
+    "https://www.heritageconcorde.com/nose-landing-gear-steering",
+    "https://www.heritageconcorde.com/tail-bumper-landing-gear",
+    "https://www.heritageconcorde.com/air-in-take-system",
+    "https://www.heritageconcorde.com/concorde-olympus-593-mk610-engines",
+    "https://www.heritageconcorde.com/variable-exhaust-nozzles",
+    "https://www.heritageconcorde.com/concorde-fuselage-doors",
+    "https://www.heritageconcorde.com/concorde-lower-baggage-compartment",
+    "https://bea.aero/fileadmin/uploads/tx_elydbrapports/f-sc000725a.pdf#page=25"
   ],
   "partOrder": [
     "overview",
@@ -102,9 +115,9 @@
       },
       "specs": [],
       "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
+        "zh": "這架模型採英航 100 座配置。左側兩扇客艙門與四扇勤務門可分開操作。前起落架後方的機腹行李艙門從外面往上推，向機身左側收進艙內。",
+        "en": "The model represents a 100-seat British Airways configuration. Two passenger doors on the left operate separately from the four service doors. Behind the nose gear the lower baggage hatch opens upward and to port.",
+        "ja": "英国航空の100席仕様を再現しています。左側の乗降扉2か所とサービス扉4か所を別々に操作できます。前脚の後ろにある手荷物室の扉は下から押し上げて左舷側へ開きます。"
       },
       "bullets": [],
       "images": []
@@ -117,15 +130,15 @@
       },
       "en": "POWERPLANT",
       "summary": {
-        "zh": "四具 Olympus 593 渦噴成對置於翼下，具可變進氣道與加力燃燒器，以支援起飛及約 Mach 2 巡航。",
-        "en": "Four paired Olympus 593 turbojets use variable intakes and reheat for takeoff and roughly Mach 2 cruise.",
-        "ja": "翼下に2基ずつ配置したOlympus 593ターボジェットは可変吸気口と再燃焼装置を使い、離陸と約マッハ2巡航を支えます。"
+        "zh": "四具 Olympus 593 Mk 610 渦輪噴射引擎兩兩並列。進氣道內的可動斜板調節超音速氣流，使空氣進入壓氣機前降至次音速。起飛及跨音速加速時使用後燃器，超音速巡航時則關閉。",
+        "en": "Four Olympus 593 Mk 610 turbojets sit in two pairs. Variable ramps help slow supersonic intake flow to subsonic speed before the compressor. Reheat was used for takeoff and transonic acceleration, then turned off for supersonic cruise.",
+        "ja": "オリンパス593 Mk 610ターボジェットを左右2基ずつ搭載。可動ランプで流れを調整し、圧縮機に入る前に亜音速まで減速させます。離陸時と遷音速域の加速時に再燃焼装置を使い、超音速巡航時には停止します。"
       },
       "specs": [],
       "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
+        "zh": "從前方可看到方形進氣口逐漸過渡到圓形壓氣機。從下方打開維修罩可查看機匣和管路示意。從後方看，每具引擎各有上下兩片反推斗。",
+        "en": "From the front, follow each rectangular intake to the circular compressor. Open the panels underneath to see the illustrative casings and lines. At the rear, each nozzle has an upper and a lower reverser bucket.",
+        "ja": "正面では角形の吸気口から円形の圧縮機まで、下からは点検扉の奥にあるケーシングと配管の模式表現を確認できます。後方には各エンジンの上下に逆推力用のバケットがあります。"
       },
       "bullets": [],
       "images": []
@@ -165,9 +178,9 @@
       },
       "specs": [],
       "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
+        "zh": "後緣的六片升降副翼分成三對。試著調整俯仰，六片會同向轉動；調整滾轉時，中、外側兩對會左右反向偏轉。引擎短艙固定在翼下。",
+        "en": "Six elevons form three pairs. Pitch moves all six together. For roll the middle and outer pairs deflect in opposite directions on the two wings. The nacelles remain fixed.",
+        "ja": "後縁のエレボンは左右3対です。ピッチ操作では6枚が同じ向きに、ロール操作では中央と外側の2対が左右逆向きに動きます。ナセルは翼の下に固定されています。"
       },
       "bullets": [],
       "images": []
@@ -228,9 +241,9 @@
       },
       "specs": [],
       "fact": {
-        "zh": "",
-        "en": "",
-        "ja": ""
+        "zh": "前輪向前收。左右主起落架各有四個輪胎，收起時支柱縮短，讓兩組輪架能向內折進機腹。前後輪軸距約 18.19 m，左右主輪架中心相距約 7.72 m。尾錐下方另有一對可收放的防擦尾輪。每組主輪前端的橫板是擋水板，用來減少跑道積水被輪胎濺入進氣道。",
+        "en": "The nose gear retracts forward. Each four-wheel main leg shortens to let both bogies fold inward beneath the fuselage. Wheelbase is about 18.19 m and track 7.72 m. A separate pair of retractable bumper wheels protects the tail. A deflector in front of each bogie diverts runway spray away from the intakes.",
+        "ja": "前脚は前方へ、左右の主脚はそれぞれ4輪の台車を収めるため脚柱を短くして内側へ格納します。前脚と主脚の間隔は約18.19 m、左右の主脚間隔は約7.72 mです。尾部には格納式の接地防止用車輪が2個あります。主脚の前方にある横板は、タイヤが跳ね上げた水が吸気口に入るのを抑えます。"
       },
       "bullets": [],
       "images": []
@@ -243,14 +256,14 @@
       },
       "en": "DROOP NOSE",
       "summary": {
-        "zh": "協和號機鼻可設定為 0°、5° 與 12.5°，讓起降高迎角時仍可看見跑道。本頁可動部位滑桿示範 0–12.5° 下垂；六片襟副翼、雙段方向舵與三組起落架也可分別操作。",
-        "en": "Concorde used nose settings of 0°, 5° and 12.5° for visibility at high angles of attack. The moving-parts sliders demonstrate nose droop, six elevons, split rudders and three landing-gear assemblies.",
-        "ja": "機首は0°、5°、12.5°に設定でき、高迎角での滑走路視認性を確保します。可動部位スライダーで機首、6枚のエレボン、上下ラダー、3組の脚を操作できます。"
+        "zh": "高速飛行時機鼻與遮風罩升起，形成流線外形。協和號起降時仰角大，飛行員會先把六片玻璃組成的遮風罩滑入機鼻，再將機鼻向下偏轉，以便看見前方跑道。",
+        "en": "At high speed the nose and visor form a streamlined profile. At high angles of attack the crew retracts the six-panel visor into the nose before lowering the nose for a clear view of the runway.",
+        "ja": "高速飛行時は機首とバイザーを上げて流線形にします。離着陸時は迎角が大きいため、6枚のガラスからなるバイザーを機首に収納し、機首を下げて滑走路を見やすくします。"
       },
       "fact": {
-        "zh": "此為 Blender 原創教學試作模型。護罩目前隨機鼻移動，尚未重現獨立滑入機鼻的機構；主架先縮短再向內收，鼻架向後收，仍未模擬艙門與完整多連桿。襟副翼位於引擎短艙內外側，操控時引擎保持固定。",
-        "en": "Original Blender educational prototype. The visor follows the nose; independent visor sliding is not reproduced. Main legs shorten before retracting inward, while the nose gear retracts aft; doors and full linkages remain simplified. Elevons lie inboard and outboard of the nacelles; engines stay fixed.",
-        "ja": "Blenderオリジナル教育用試作です。バイザーは機首と共に動き、独立収納は未再現です。主脚は短縮して内側へ、前脚は後方へ格納しますが、扉と完全なリンク機構は未再現です。エレボンはナセルの内外側にあり、エンジンは固定です。"
+        "zh": "試試「遮風罩與機鼻」滑桿。前四分之一行程只收遮風罩，機鼻保持 0°。拉到 55% 是起飛時的 5°，拉到底是降落時的 12.5°。這些百分比是模型的操作刻度。",
+        "en": "Try the visor and nose slider. The first quarter retracts the visor with the nose at 0°. The 55% mark gives 5° for takeoff and full travel gives 12.5° for landing. The percentages are viewer positions.",
+        "ja": "スライダーの最初の4分の1で、機首角を0°に保ったままバイザーを収納します。55%で離陸時の5°、最大で着陸時の12.5°になります。百分率は模型の操作目盛りです。"
       },
       "bullets": [],
       "specs": [],
@@ -266,24 +279,40 @@
       [
         "首飛年份",
         "1969"
+      ],
+      [
+        "駕駛艙機組員",
+        "3"
       ]
     ],
     "尺寸": [
       [
         "翼展",
-        "25.6 m"
+        "25.56 m"
+      ],
+      [
+        "全長",
+        "62.10 m"
+      ],
+      [
+        "機高",
+        "11.40 m"
       ]
     ],
     "性能": [
       [
         "航程／續航",
         "7,223 km (3,900 nmi)"
+      ],
+      [
+        "巡航速度",
+        "Mach 2.0"
       ]
     ],
     "發動機": [
       [
         "型號",
-        "4 × Rolls-Royce/Snecma Olympus 593"
+        "4 × Rolls-Royce/Snecma Olympus 593 Mk 610"
       ]
     ]
   }

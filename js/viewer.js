@@ -19,8 +19,11 @@ function takeoffSupport(modelId, airplane, pivots, groups, smooth){
     const leg = pivots[id];
     if (!leg) return;
     const wheels = leg.children.filter(c => c.userData.channel === "wheels");
-    const hardware = leg.children.slice(first, end);
-    if (wheels.length < 2 || hardware.length !== end-first || !hardware.every(c => c.isMesh)) return;
+    // Rebuilt Concorde explicitly marks the moving bogie, axles and brakes.
+    // Older exports still rely on the original mesh range.
+    let hardware = leg.children.filter(c => c.userData.truckHardware);
+    if (!hardware.length) hardware = leg.children.slice(first,end);
+    if (wheels.length < 2 || hardware.length < end-first || !hardware.every(c => c.isMesh)) return;
     const joint = new THREE.Group();
     for (const wheel of wheels) joint.position.add(wheel.position);
     joint.position.divideScalar(wheels.length);
@@ -303,7 +306,7 @@ function loadData(){
   if (local){
     try { return Promise.resolve(JSON.parse(local)); } catch {}
   }
-  return fetch(`data/${MODEL_ID}.json?v=454`).then(r => { if(!r.ok) throw 0; return r.json(); });
+  return fetch(`data/${MODEL_ID}.json?v=455`).then(r => { if(!r.ok) throw 0; return r.json(); });
 }
 
 // 3D 模型是可選的（尚未建模的機型只有規格文案，
@@ -312,7 +315,7 @@ function loadData(){
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetch(`models/${MODEL_ID}.json?v=454`).then(r => r.ok ? r.json() : null).catch(() => null)
+  fetch(`models/${MODEL_ID}.json?v=455`).then(r => r.ok ? r.json() : null).catch(() => null)
 ]).then(([DATA, MODEL]) => init(DATA, MODEL || { parts: {}, anchors: {}, meta: {} }))
   .catch(() => fail(I18N.t("viewer.loaderror").replace("{id}", MODEL_ID)));
 
@@ -612,11 +615,16 @@ function init(DATA, MODEL){
       const fixedBlade = e => /^(?:Catto|Erosion strip|Sensenich blade|AS2F1 blade|Prop blade)(?:\.|$)/.test(e.name);
       const fixed = s.rpm && MODEL.meta?.propellerBlades &&
         !MODEL.surfaces.some(child=>child.parent===s.id) ? s.e.filter(fixedBlade) : [];
-      const batches = fixed.length
+      // A bogie and a sliding piston share the leg stroke, but only the
+      // bogie tilts on liftoff. Keep them in separate rigid batches.
+      const truck = s.e.filter(e=>e.truckHardware);
+      const batches = truck.length
+        ? [...drawEntries(s.e.filter(e=>!e.truckHardware)), ...drawEntries(truck)] : fixed.length
         ? [...drawEntries(s.e.filter(e=>!fixedBlade(e))), ...drawEntries(fixed)] : drawEntries(s.e);
       for (const e of batches){
         const mesh = makeMesh(e);
         if (fixed.length && fixedBlade(e.batch?.[0] || e)) mesh.userData.fixedBlade=true;
+        if ((e.batch?.[0] || e).truckHardware) mesh.userData.truckHardware=true;
         // A small amount of diffuse fill keeps the narrow painted stripe
         // legible in the shaded fan duct, including at twilight.
         if (e.detailPart && partGroups[e.detailPart]){
@@ -758,6 +766,12 @@ function init(DATA, MODEL){
         if (state){
           if (pv.userData.visibleFrom != null) pv.visible = state.now >= pv.userData.visibleFrom;
           let amount = state.now;
+          if (MODEL.meta?.elevonMix && pv.userData.channel==="ailerons"){
+            // Inboard pair responds to pitch only. The two outer pairs
+            // share pitch and command opposite roll, limited at each stop.
+            const roll = Math.sign(pv.userData.base.z) * state.now;
+            amount = Math.max(-1, Math.min(1, articulation.elevons.now + roll));
+          }
           if (pv.userData.rollSide && MODEL.meta.rollSpoilerDeadband != null) {
             // EMB-505. Beyond 30° of 60° wheel travel, a pair on the
             // rising-aileron side assists the roll. The slider demonstrates
@@ -969,7 +983,7 @@ function init(DATA, MODEL){
   }
   let theta = 0.9, phi = 1.15, radius = initialRadius();
   // Native trim rigs and retrofit kits both need close-ups after panning.
-  const detailZoom = MODEL.meta?.pitchTrim || MODEL.controls?.some(c => c.id === "trim");
+  const detailZoom = MODEL.meta?.takeoffNose || MODEL.meta?.pitchTrim || MODEL.controls?.some(c => c.id === "trim");
   const RAD_MIN = 5, RAD_MAX = gliderSpan ? 68 : MODEL.meta?.viewExtent ? 42 : MODEL.meta?.rotorcraft ? 29 : 26;
   let radiusMax = RAD_MAX;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1777,11 +1791,16 @@ function init(DATA, MODEL){
     const control = channelInputs.get(id);
     if (!control) return;
     control.slider.value = value;
-    if (control.readout){
-      const display = `${Math.round(control.slider.valueAsNumber * 100)}%`;
-      control.readout.textContent = display;
-      control.slider.setAttribute("aria-valuetext", display);
+    const u = control.slider.valueAsNumber;
+    let display = `${Math.round(u * 100)}%`;
+    if (id === "nose" && MODEL.meta?.takeoffNose && pivotById.nose){
+      const hinge = pivotById.nose.userData;
+      const angle = Math.abs(hinge.angle) * hingeTravel(hinge,u) * 180/Math.PI;
+      const fraction = Math.min(1, u / hinge.motion[1][0]);
+      display = fraction < 1 ? I18N.field({zh:"護罩",en:"Visor",ja:"遮風板"})+" "+Math.round(100*fraction)+"%" : angle.toFixed(1)+"°";
     }
+    if (control.readout) control.readout.textContent = display;
+    control.slider.setAttribute("aria-valuetext", display);
   }
   function setGroundChannel(id, value, animate = false){
     setChannel(id, value, animate);
@@ -1832,7 +1851,7 @@ function init(DATA, MODEL){
     const categories = [
       [{zh:"操縱面", en:"Flight controls", ja:"操縦翼面"}, []],
       [{zh:"起落架", en:"Landing gear", ja:"降着装置"}, ["gear", "steer", "wheels"]],
-      [electric ? {zh:"電動馬達",en:"Electric motor",ja:"電動モーター"} : {zh:"引擎", en:"Engines", ja:"エンジン"}, ["engine-speed", "reverse", "fan_cowl", "engine_access", "cooling_L", "cooling_R", "pitch", "propbrake", "mast"]],
+      [electric ? {zh:"電動馬達",en:"Electric motor",ja:"電動モーター"} : {zh:"引擎", en:"Engines", ja:"エンジン"}, ["engine-speed", "intake", "reverse", "fan_cowl", "engine_access", "cooling_L", "cooling_R", "pitch", "propbrake", "mast"]],
       [{zh:"雷達", en:"Radar", ja:"レーダー"}, ["radome"]],
       [{zh:"空中攝影", en:"Aerial survey", ja:"航空撮影"}, ["photo_ports"]],
       [{zh:"貨艙", en:"Cargo", ja:"貨物室"}, ["loading", "nose_hatch", "swingtail", "cargo", "tailprop", "main_cargo", "cargo_fwd", "cargo_mid", "cargo_aft", "cargo_bulk", "bulk_door", "lower_hold"]],
@@ -2271,6 +2290,10 @@ function init(DATA, MODEL){
       // Independently adjustable piston cooling outlets stay open on climb-out.
       if (articulation.cooling_L) setChannel("cooling_L", smooth(t/1.1));
       if (articulation.cooling_R) setChannel("cooling_R", smooth(t/1.1));
+      if (MODEL.meta?.takeoffNose && articulation.nose){
+        // Lower the visor before drooping. Streamline only after positive climb.
+        setChannel("nose", MODEL.meta.takeoffNose*smooth(t/1.65)*(1-smooth((flightT-8.35)/2.05)));
+      }
       if (hasTakeoffFlaps){
         const flaps=.42*smooth(t/1.7)*(1-smooth((flightT-8.8)/1.9));
         if (Math.abs(flaps-takeoff.flaps)>.0001){ takeoff.flaps=flaps; applyDeploy(); }
@@ -2498,7 +2521,7 @@ function init(DATA, MODEL){
       const diff = target - state.now;
       // The flight clock has already eased the gear sequence. A second,
       // frame-dependent blend would leave the doors trailing the climb.
-      const direct = (takeoff && state===gear) || (reducedMotion && !takeoff && !state.animateDeploy);
+      const direct = (takeoff && (state===gear || (MODEL.meta?.takeoffNose && state===articulation.nose))) || (reducedMotion && !takeoff && !state.animateDeploy);
       if (kneelDurations.has(state) && !takeoff){
         // Give each door, jack and hinge phase time to clear the next one.
         const step = Math.min(seconds, .20) / kneelDurations.get(state);

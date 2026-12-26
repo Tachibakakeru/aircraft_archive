@@ -19,7 +19,7 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
 ROOT = Path(__file__).resolve().parents[1]
-LENGTH = dict(a321=44.51, a321n=44.51, a320n=37.57, a319n=33.84, a321xlr=44.51, a359=66.8, concorde=61.66,
+LENGTH = dict(a321=44.51, a321n=44.51, a320n=37.57, a319n=33.84, a321xlr=44.51, a359=66.8, concorde=62.10,
               dreamlifter=71.68, atr72=27.166, atr72f=27.166, an225=84., c5m=75.3, c5a=75.3, c5b=75.3, c5c=75.3)
 LABELS = {
     "reverse": ("反推裝置", "Thrust reversers", "逆推力装置"),
@@ -173,6 +173,10 @@ class Retrofit:
         lower=-1 if channel in ("steer","trim","elevators","rudder","ailerons") else 0
         self.model["controls"].append(dict(id=channel,label=dict(zip(("zh","en","ja"),LABELS[channel])),
                                            min=lower,max=1,step=.01))
+        if self.name=="concorde" and channel in ("service_door","cabin_doors"):
+            self.model["controls"][-1]["label"]=dict(zip(("zh","en","ja"),
+                ("四扇勤務門","Four service doors","サービス扉4か所") if channel=="service_door" else
+                ("左側客艙門","Port passenger doors","左舷乗降口")))
         self.new_ids.add(channel)
 
     def hinge(self,key,channel,pivot,axis,degrees,part,parent,parent_ob):
@@ -195,6 +199,8 @@ class Retrofit:
             motion=((1,0),(end,0),(end+54,1))
         if channel in ("trim","rudder","elevators","reverse"):
             motion=((1,0),(43,1),(61,0))
+        if self.name=="concorde" and channel=="reverse":
+            motion=((1,0),(end+66,0),(end+87,1),(end+108,0))
         if channel is None:
             spec["rpm"]=32
             ob["demo_rpm"]=32
@@ -259,6 +265,9 @@ class Retrofit:
                 np.arange(all_tris.size//3).reshape(-1,3).tolist(),all_triangles=True)
         outside=[]
         for rec,tri,mat in pieces:
+            if self.name=="concorde" and rec["entry"].get("name","").startswith(("Handle","Door port")):
+                outside.append((rec,tri,mat))
+                continue
             keep=[]
             for a,b,c in tri[:,:,:3]:
                 pt=Vector((a+b+c)/3)
@@ -336,6 +345,9 @@ class Retrofit:
             if mode in ("ventral","underpanel"): tri[:,:,2]=mid[2]+(tri[:,:,2]-mid[2])*.978
             self.piece(key+" skin",tri,rec["entry"],mat,part,spec["e"],joint)
         if mode!="cowl":
+            if self.name=="concorde" and part=="fuselage":
+                # Actual furnished openings, no opaque backplate.
+                return
             # A shallow recessed compartment closes the opening and gives the sill visible depth.
             def area(piece):
                 a=piece[1][:,:,:3]
@@ -376,7 +388,10 @@ class Retrofit:
     def door(self,key,channel,station,width,sill,height,side,mode="plug",part="fuselage"):
         x=self.length/2-station
         boxes=[(0,1,x-width),(0,-1,x),(1,1,sill),(1,-1,sill+height),(2,side,side*.55)]
-        self.cut(key,channel,part,boxes,lambda r:True,mode,side)
+        def exterior(r):
+            if self.name!="concorde":return True
+            return r["entry"].get("name","").startswith(("Fuselage pressure","Cabin stripe","Door port","Handle"))
+        self.cut(key,channel,part,boxes,exterior,mode,side)
 
     def cowls(self,selector,center,first,last,top,halfwidth,label="fan_cowl",axis_height=None):
         for tag,side in (("in",-1),("out",1)):
@@ -612,9 +627,9 @@ class Retrofit:
                 name=f"bucket-{center}-{side}"
                 spec,joint=self.hinge(name,"reverse",pivot,[0,0,1],side*36,"engine",None,None)
                 rows=[]
-                for t in (0,.5,1):
-                    rows.append([[pivot[0]-.795*t*math.sin(a),3.6+side*.60*math.sin(a),
-                                  center+.686*math.cos(a),0,0] for a in np.linspace(.035,math.pi-.035,33)])
+                for t,r in ((0,0),(.05,.014),(.10,0),(.78,0),(.815,.012),(.85,0),(.975,0),(1,.005)):
+                    rows.append([[pivot[0]-.795*t*math.sin(a),3.6+side*(.60+r)*math.sin(a),
+                                  center+(.686+r)*math.cos(a),0,0] for a in np.linspace(.035,math.pi-.035,33)])
                 triangles=[]
                 for a,b in zip(rows,rows[1:]):
                     for i in range(len(a)-1):
@@ -750,13 +765,14 @@ class Retrofit:
                     self.sleeve(barrel,center,4.30,3.15,1.04,.33)
         elif self.name=="concorde":
             self.reverse_buckets()
-            for i,x in enumerate((18.,1.,-14.8)):
-                sill=4.98 if i==1 else 4.71
-                for side in (-1,1): door(f"access-cabin-{i}-{side}","cabin_doors",30.83-x-.73,.73,sill,1.63,side)
-            door("access-upper-hold","cargo_aft",49.1,.76,4.66,1.48,1,"cargo")
+            from concorde_production import DOORS,HOLD
+            for i,side,x,w,z,h in DOORS:
+                door(f"access-cabin-{i}-{side}","cabin_doors" if side==-1 and i!=2 else "service_door",
+                     self.length/2-x-w/2,w,z,h,side)
+            door("access-upper-hold","cargo_aft",self.length/2-HOLD-.38,.76,4.04,1.52,1,"cargo")
             self.cut("access-lower-hold","lower_hold","fuselage",
-                     [(0,1,8.2),(0,-1,9.4),(1,-1,4.20),(2,1,-.46),(2,-1,.46)],
-                     lambda r:True,"ventral",1)
+                     [(0,1,8.02),(0,-1,9.01),(1,-1,4.20),(2,1,-.42),(2,-1,.42)],
+                     lambda r:r['index']==0,"ventral",1)
             for side in (-1,1):
                 for engine in (5.,6.75):
                     center=side*engine
@@ -825,6 +841,9 @@ class Retrofit:
             ob.data=mesh
             e.update(encode(tri,e,self.scale))
         self.scene.frame_end=self.base_end+66
+        if self.name=="concorde":
+            self.scene.timeline_markers.new("Reverse with gear down",frame=self.scene.frame_end)
+            self.scene.frame_end+=42
         self.scene.frame_set(1)
         # Remove duplicate/degenerate faces inherited from the legacy imports
         # before exporting their UVs and animation to glTF.

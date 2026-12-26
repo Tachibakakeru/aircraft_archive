@@ -10,7 +10,7 @@ def build(c,white,grey,steel,rubber,black):
     import bpy
     bpy.context.view_layer.update()
     x0,x1=-7.82,-4.718
-    n0,n1=11.732,16.364
+    n0,n1=11.522,16.154
     for ob in list(c.OBJECTS):
         if ob.name.startswith('Ogival delta'):
             # Wheel crest rises past the lower skin at the root only.
@@ -31,12 +31,14 @@ def build(c,white,grey,steel,rubber,black):
         return mesh(name,[p for row in rows for p in row],faces,mat,'gear',hinge,smooth)
     def door(name,side,a,b,profile,angle):
         y,z=profile[0]
+        cycle=name.startswith(('main_inner','nose_front'))
         pivot=Vector((a,side*y,z))
         axis=Vector((1,0,0))
         ang=side*radians(angle)
         rot=Matrix.Rotation(ang,3,axis)
-        c.joint(name,pivot,axis,-ang,'gear','gear')
-        c.RIG[name]['motion']=[(0,0),(.872,0),(1,1)]
+        c.joint(name,pivot,axis,ang if cycle else -ang,'gear','gear')
+        c.RIG[name]['motion']=([(0,0),(.19,1),(.872,1),(1,0)] if cycle else [(0,0),(.872,0),(1,1)])
+        if cycle: rot=Matrix.Identity(3)
         def point(x,v,h):return pivot+rot@(Vector((x,side*v,h))-pivot)
         strip(name,[[point(x,v,h) for v,h in profile] for x in (a+.006,b-.006)],white,name)
         for x in (a+.109,b-.109):
@@ -61,13 +63,14 @@ def build(c,white,grey,steel,rubber,black):
             rod('Wheel well former',(x0,s*u,arch(u)-.024),(x1,s*u,arch(u)-.024),.025,steel,'gear')
         for y in (1.741,1.854,1.935):
             rod('Hydraulic return',(x0,y*s,4.121),(x1,y*s,4.121),.025,steel,'gear')
-        door('main_inner_door_'+str(s),s,x0,x1,[(v,fair(v)) for v in [.009+i*.1896 for i in range(13)]],-89.)
-        door('main_outer_door_'+str(s),s,x0,x1,[(v,fair(v)) for v in [4.064-i*.1767 for i in range(11)]],92.)
+        door('main_inner_door_'+str(s),s,x0,x1,[(v,fair(v)) for v in [.009+i*.2348 for i in range(13)]],-87.)
+        door('main_outer_door_'+str(s),s,x0,x1,[(v,fair(v)) for v in [4.064-i*.122 for i in range(11)]],92.)
         def bottom(y):return 5.4-1.66*(1-(y/1.435)**2)**.5
         strip('Nose bay wall',[[(x,s*.541,z) for z in (bottom(.541),4.872)] for x in (n0,n1)])
         for z in (4.13,4.20,4.292):
             rod('System pipe',(n0,s*.511,z),(n1,s*.511,z),.016,steel,'gear')
-        door('nose_door_'+str(s),s,n0,n1,[(v,bottom(v)) for v in [.536-.053*i for i in range(11)]],105.)
+        door('nose_front_door_'+str(s),s,12.45,n1,[(v,bottom(v)) for v in [.536-.053*i for i in range(11)]],105.)
+        door('nose_door_'+str(s),s,n0,12.45,[(v,bottom(v)) for v in [.536-.053*i for i in range(11)]],105.)
     for x in (n0,n1):
         strip('Nose bay bulkhead',[[(x,y,z) for z in (bottom(y),4.872)] for y in [-.541+i*.0541 for i in range(21)]])
     strip('Nose bay roof',[[(x,y,4.872) for y in (-.541,.541)] for x in (n0,n1)],black)
@@ -83,3 +86,26 @@ def tyre(c,name,x,y,r,w,hinge,rubber,steel):
         pts=[(x+m*r*cos(i*2*pi/n),y+w*v,r+m*r*sin(i*2*pi/n)) for v,m in shape for i in range(n)]
         faces=[(a*n+i,a*n+(i+1)%n,(a+1)*n+(i+1)%n,(a+1)*n+i) for a in range(len(shape)-1) for i in range(n)]
         c.mesh(name+label,pts,faces,mat,'gear',hinge,True)
+    # Outboard wheel face: relieved rim, central cover, recessed vent ring
+    # and fasteners. Keep each ring centred on the axle for wheel_rig().
+    side=1 if (y if name=="Nose" else y-c.RIG[hinge]["pivot"][1])>0 else -1
+    def circle(label,mat,dr,diameter,depth,thick,count,n):
+        vertices,faces=[],[]
+        for i in range(count):
+            a=i*2*pi/count
+            v=len(vertices)
+            for dz,scale in ((0,1),(thick*.83,1),(thick,.86)):
+                for k in range(n):
+                    b=2*pi*k/n
+                    vertices.append((x+r*(dr*cos(a)+diameter*scale*cos(b)),
+                                     y+side*w*(depth+dz),r+r*(dr*sin(a)+diameter*scale*sin(b))))
+            for j in (v,v+n):
+                for k in range(n):
+                    u=j+(k+1)%n
+                    faces.append((j+k,u,u+n,j+k+n))
+            faces.append(tuple(range(v+2*n,v+3*n)))
+        c.mesh(name+' hub '+label,vertices,faces,mat,'gear',hinge)
+    circle('vents',c.dark,.334,.065,.414,.071,10,12)
+    circle('rim nuts',c.gray,.209,.023,.494,.027,10,6)
+    circle('cap',c.gray,0,.142,.509,.039,1,28)
+    circle('cap boss',steel,0,.088,.544,.023,1,24)

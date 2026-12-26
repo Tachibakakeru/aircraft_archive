@@ -1,24 +1,42 @@
-# Concorde — original Blender educational prototype
+# Concorde — 量產客機模型 v455
 
-`concorde.blend` is the editable source; `../concorde.json` is the existing archive v2 format with optional named articulation channels. No downloaded mesh, airline logo or photographic texture is included. Geometry is an original approximation, not aircraft-manufacturer CAD.
+本版為原創教學重建，以英航 100 席配置為例。機長含探針 62.10 m、翼展 25.56 m、高 11.40 m，輪距 7.72 m、軸距 18.19 m。Blender 單位為公尺，機鼻 +X、左舷 +Y、上方 +Z。站內 v2 以機長正規化為 12，上方 +Y。保留原始來源、照片連結和授權，未將參考照片作為模型貼圖。
 
-Rebuild from the repository root:
+### 重建與驗證
+
+從專案根目錄依序重建。建模、地面開口、機匣內裝各跑一次。機匣步驟會更新 Blender、GLB、站內 JSON。只執行第一步會缺少地勤組件。重建資料文案前先確認沒有待保留的人工編輯。
 
 ```powershell
-blender --background --python-exit-code 1 --python tools/build_concorde_blender.py
+blender -b --python-exit-code 1 -P tools/build_concorde_blender.py
+blender -b --python-exit-code 1 -P tools/add_ground_access.py -- concorde
+blender -b models/blender/concorde.blend --python-exit-code 1 -P tools/add_engine_bays.py
 python tools/register_concorde_model.py
 python tools/make_thumb.py models/concorde.json assets/thumb_concorde.png
+python -c "import sys;sys.path.insert(0,'tools');import build_silhouettes as b;b.silhouette('concorde')"
 python tools/check_model_inventory.py
 python tools/check_concorde_model.py
+python tools/check_legacy_exports.py concorde
+blender -b --python-exit-code 1 -P tools/check_concorde_clearance.py
+blender -b --python-exit-code 1 -P tools/check_ground_access.py -- concorde
+blender -b --python-exit-code 1 -P tools/check_engine_access.py -- concorde --detail
+node tools/check_takeoff.cjs
 ```
 
-Blender uses metres, nose +X and Z up. Export uses nose +X, Y up and normalizes length to 12 archive units. Named mesh objects have `partId` and optional `joint` custom properties. Twelve hinge empties carry independent animation actions between frames 1 (neutral/deployed gear) and 61 (demonstration deflection): nose, six elevons, two rudders and three gear assemblies.
+### 看哪些地方
 
-The JSON keeps the existing `surfaces[].pv`, `ax`, `e` representation and adds optional `part`, `channel`, `angle` fields. `controls` supplies translated labels and slider ranges; models without these fields retain the original deploy button behavior.
+- 機鼻控制先讓六片式遮風罩往前下方滑入機鼻，25% 機鼻仍水平，55% 指向起飛的 5°，滿行程為降落的 12.5°。站內起飛示範沿飛行時間線控制機鼻，爬升後才升起遮風罩。
+- 六片升降副翼的俯仰動作同向，網站用 `elevonMix` 把差動滾轉疊加在中、外兩對，限制總行程。雙段方向舵、翼下作動器罩與引擎上方的固定翼段分開建模。協和號沒有傳統襟翼、水平尾翼或民航渦扇的風扇罩。
+- 前輪向前，主架縮短後向內，防擦尾輪向後。主輪擋水板、煞車和輪軸用 `truckHardware` 隨輪架俯仰。四根主軸與輪轂、前叉與前軸、前輪轂與軸是 6 組機械接口。請用本版全行程檢查驗證，不能套用 v454 的歷史清單。
+- 四具 Olympus 593 Mk 610 有前後可變斜板、擴壓道、低壓壓氣機轉子、再燃燒段及上下反推斗。打開 8 片檢修門可看見機匣與管路。客艙前 40 後 60 席，兩扇左側客門、四扇勤務門、後艙和機腹行李艙可分開操作。腹艙門往上向左收，固定網分列前後。
+- Blender、GLB 第 1–61 格展示主要動作，61–121 格回到停機狀態，121–187 格展示地勤開口，187–229 格才操作反推。網站可自由組合的控制不等於 GLB 的單一時間軸。
 
-Known limits: approximate ogival wing and fuselage sections; simplified cabin glazing, intake ramps, engine nozzles and gear bays; visor is a separate mesh attached to the nose, without its independent sliding mechanism. Gear shortening and rotation are illustrative and do not reproduce full hydraulic linkages or door sequencing. Elevon/rudder demonstration angles are not certified operating limits. No horizontal stabilizer is added to this tailless aircraft.
+### 依據與限制
 
-References: [British Airways dimensions](https://www.britishairways.com/content/information/about-ba/history-and-heritage/celebrating-concorde), [Heritage Concorde nose operation](https://www.heritageconcorde.com/nose-and-visor-operations), [Heritage Concorde flight controls](https://www.heritageconcorde.com/concorde-elevons-and-rudder).
+[英航座位及規格](https://www.britishairways.com/content/information/about-ba/history-and-heritage/celebrating-concorde) · [量產型尺寸](https://www.heritageconcorde.com/airframe-dimensions) · [早期總佈置圖，僅參考輪廓](https://api.pageplace.de/preview/DT0400.9781472827807_A35505450/preview-9781472827807_A35505450.pdf#page=13) · [機鼻和遮風罩](https://www.heritageconcorde.com/nose-and-visor-operations) · [飛控](https://www.heritageconcorde.com/concorde-elevons-and-rudder) · [主輪](https://www.heritageconcorde.com/mainlandinggear) · [前輪](https://www.heritageconcorde.com/nose-landing-gear-steering) · [尾輪](https://www.heritageconcorde.com/tail-bumper-landing-gear) · [BEA 圖 4 擋水板](https://bea.aero/fileadmin/uploads/tx_elydbrapports/f-sc000725a.pdf#page=25) · [進氣道](https://www.heritageconcorde.com/air-in-take-system) · [噴嘴](https://www.heritageconcorde.com/variable-exhaust-nozzles)。
+
+曲面站位、遮風罩滑軌、支架行程、輪架角度、舵面偏角、壓氣機葉片數、燈具與機匣配管、座椅和內裝依視覺與淨空近似。模型沒有完整液壓系統、供油配平模擬或可操作駕駛艙。抽樣檢查涵蓋分件間接觸，無法證明同一剛體內所有三角面皆不相交。
+
+以下為早期版本歷程。重建指令和現況以本節為準。
 
 ## Photo-reference refinement — 2026-09-10
 
@@ -37,7 +55,7 @@ Visual references inspected (not bundled or used as textures):
 
 ## Retraction and elevon collision correction — 2026-09-10
 
-Current export: 325 meshes, 12 hinge groups. Main bogies and inner pistons translate
+September 2026 export: 325 meshes, 12 hinge groups. Main bogies and inner pistons translate
 0.20 m during the first 30% of the illustrative control travel; the remaining travel
 rotates the legs inward. These chosen display values are NOT maintenance rigging
 dimensions. Upper braces remain in the longitudinal leg plane. Belly/wing-root bay
@@ -264,7 +282,7 @@ Blender／GLB 的第 1–61 格展示收輪與飛控，第 61–121 格復位，
 
 A321、A321neo、Dreamlifter、協和號的前輪可轉向，機輪依輪軸獨立旋轉。站內 `surfaces[].travel` 表示鉸鏈依自身控制量在母座標系的平移。`surfaces[].slide` 則隨母鉸鏈的行程平移，例如協和號主輪收起時先縮短支柱，同時移動旋轉中心。舊版 `e[].slide` 仍在旋轉後的局部座標系運作。
 
-協和號兩個客艙入口與四個勤務入口共用滑桿，機腹行李門向內上方開啟。兩座 Olympus 短艙底部各有四片檢修門。門片數量與啟閉方向取自機型資料，鉸鏈支點、展示角度及艙口內襯依站內網格近似。艙內呈現開口與內襯深度。 [客艙與勤務門](https://www.heritageconcorde.com/concorde-fuselage-doors) · [機腹行李艙](https://www.heritageconcorde.com/concorde-lower-baggage-compartment) · [Olympus 短艙](https://www.heritageconcorde.com/concorde-olympus-593-mk610-engines) · [Airbus A321 地勤圖](https://www.aircraft.airbus.com/sites/g/files/jlcbta126/files/2025-07/AC_A321_20250715.pdf)
+協和號 v455 兩個客艙入口與四個勤務入口使用兩組滑桿，機腹行李門向內上方開啟。兩座 Olympus 短艙底部各有四片檢修門。門片數量與啟閉方向取自機型資料，鉸鏈支點、展示角度及艙口內襯依站內網格近似。艙內呈現開口與內襯深度。 [客艙與勤務門](https://www.heritageconcorde.com/concorde-fuselage-doors) · [機腹行李艙](https://www.heritageconcorde.com/concorde-lower-baggage-compartment) · [Olympus 短艙](https://www.heritageconcorde.com/concorde-olympus-593-mk610-engines) · [Airbus A321 地勤圖](https://www.aircraft.airbus.com/sites/g/files/jlcbta126/files/2025-07/AC_A321_20250715.pdf)
 
 先用各機型原有工具產生相符的基礎 JSON 與 Blender 場景，再執行後處理。若基礎檔放在另一份目錄，可將 SKY_GROUND_BASE 指向其根目錄，保留 models/ 與 models/blender/ 的相對位置。輸出一律在目前專案。A321 可攜來源與 GLB 的檔名為 a321_gear，A321neo 為 a321neo。
 

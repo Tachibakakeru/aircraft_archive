@@ -62,13 +62,29 @@ def olympus(center, start, end, rear):
             line(section(x,t+.087,.063), section(x+.067,t+.087,.063), .033, "rib")
     if not rear:
         line(section(start+.43,.51,.066), section(start+1.13,.51,.066), .067, "exhaust")
+    # Visible service equipment below the case, not a cutaway of the core.
+    for offset, t, length, radius in ([(.54,.42,.37,.048),(1.69,.61,.43,.048)] if rear
+                                     else [(.31,.394,.39,.051),(1.48,.54,.62,.079),(2.24,.422,.27,.047)]):
+        x=start+offset
+        line(section(x,t,.093),section(x+length,t,.093),radius,"feed" if rear else "return")
+        for dx in (.023,length-.056):
+            line(section(x+dx,t,.093),section(x+dx+.033,t,.093),radius+.009,"rib")
+        pts=[section(x+length,t,.09),section(x+length+.08,t,.09),
+             section(x+length+.13,t+.095,.056),section(x+length+.13,t+.153,.022)]
+        for a,b in zip(pts,pts[1:]):
+            line(a,b,.013,"feed")
+    for t in (.66,.686):
+        for a,b in ((.06,.77),(.77,1.52),(1.52,2.58)):
+            line(section(start+a,t,.046),section(start+b,t,.046),.009,"return")
+        for dx in (.32,.89,1.39,2.21):
+            line(section(start+dx,t,.016),section(start+dx,t,.055),.016,"rib")
 
 
 def main():
     source = Path(bpy.data.filepath)
     path = qa.ROOT / (source.stem+".json")
     data = json.loads(path.read_bytes())
-    d.c.SCALE = 12 / {"atr72":27.166,"atr72f":27.166,"concorde":61.66}[source.stem]
+    d.c.SCALE = 12 / {"atr72":27.166,"atr72f":27.166,"concorde":62.10}[source.stem]
     bpy.context.scene.frame_set(1)
     for ob in list(bpy.context.scene.objects):
         if ob.name.startswith("Powerplant "):

@@ -531,3 +531,9 @@ A320neo 與 A321neo 共用建模程式。使用 Blender 依序執行 `tools/buil
 - heli 現為 AW139 長鼻、12 人座展示版，以 build_airframe_batch 的 h125 分派重建。核對主旋翼五葉、尾旋翼四葉、前雙輪與兩單主輪、兩具 PT6C-67C，以及滑門、行李門與機罩。機構位置依公開資料擬合。網頁和 Blender 的 travel 在父座標平移樞紐，slide 才在零件座標套用，碰撞驗證必須保持一致。
 
 - v454 的 A321、A350-900、Dreamlifter 使用新外部幾何和原生輪架，重建以 `models/blender/fleet454.md` 為準。勿再用歷史 FR24 補輪或舊 Dreamlifter 時序覆蓋成品。An-225 在 v449 基礎上跑一次 `tools/refine_an225.py` 再用 Blender 匯出，輪胎與門板以外，收輪還要驗主架支柱對內壁、外殼及裝卸姿態下的伸縮接點。凍結版用 `python tools/report_fleet454.py --check` 比對模型雜湊與接觸組數，舊紀錄不可當新模型的豁免名單。
+
+### 協和號量產客機 v455（2026-12-27）
+
+- 以英航 100 席為示例。依 `models/blender/README.md` 分三步重建，在 Blender 背景依次跑 `tools/build_concorde_blender.py`（引用 `concorde_production.py`、`concorde_wells.py`）、`tools/add_ground_access.py -- concorde`，再載入新建的 `models/blender/concorde.blend` 跑 `tools/add_engine_bays.py`。最後一步才同步產出含機匣與地勤開口的 Blender、GLB、站內 JSON。
+- 網站 `truckHardware` 讓輪軸、煞車與擋水板跟隨輪架，`elevonMix` 合併升降和滾轉後限幅。機鼻與遮風罩按順序收放，`takeoffNose` 為 0.55 時下垂 5°。協和號沒有傳統襟翼。反推與地勤開口分時展示。
+- 驗收依序檢查 `check_concorde_model.py`、`check_legacy_exports.py concorde`、Blender 的 `check_concorde_clearance.py`、`check_ground_access.py -- concorde`、`check_engine_access.py -- concorde --detail` 與 `node tools/check_takeoff.cjs`。輪架只接受四組主輪軸與輪轂、前軸與叉、前軸與輪轂共六組機械接合。v454 歷史報告以 b118ce9 版本為準，後續重建使用新檢查結果。

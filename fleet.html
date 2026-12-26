@@ -84,7 +84,7 @@
 (async () => {
   const grid = document.getElementById("fleet-grid");
   try {
-    const res = await fetch("data/fleet.json?v=442");
+    const res = await fetch("data/fleet.json?v=455");
     if (!res.ok) throw new Error(res.status);
     const fleet = await res.json();
 
@@ -106,7 +106,7 @@
     const cardHTML = a => `
       <a class="card-link" href="viewer.html?model=${enc(a.id)}">
         <div class="thumb">
-          <img src="${a.thumb}?v=454" alt="${a.name}" loading="lazy">
+          <img src="${a.thumb}?v=455" alt="${a.name}" loading="lazy">
           ${a.has3d === false ? `<span class="no3d-badge">${I18N.t("fleet.no3d")}</span>` : ""}
         </div>
         <div class="body">
@@ -143,7 +143,7 @@
           <div class="tl-line"><span class="tl-dot"></span></div>
           <div class="tl-cardwrap">
             <a class="tl-card" href="viewer.html?model=${enc(a.id)}">
-              <img src="${a.thumb}?v=454" alt="${a.name}" loading="lazy">
+              <img src="${a.thumb}?v=455" alt="${a.name}" loading="lazy">
               ${a.has3d === false ? `<span class="no3d-badge">${I18N.t("fleet.no3d")}</span>` : ""}
               <div class="tl-info">
                 <h3>${a.name}</h3>
@@ -168,7 +168,7 @@
       el.innerHTML = `<div class="fleet-recent-h">${I18N.t("fleet.recent")}</div>` +
         `<div class="fleet-recent-row">` + ids.map(id => {
           const a = byId(id);
-          return `<a class="recent-chip" href="viewer.html?model=${enc(id)}"><img src="${a.thumb}?v=454" alt="${a.name}"><span>${a.name}</span></a>`;
+          return `<a class="recent-chip" href="viewer.html?model=${enc(id)}"><img src="${a.thumb}?v=455" alt="${a.name}"><span>${a.name}</span></a>`;
         }).join("") + `</div>`;
     };
 

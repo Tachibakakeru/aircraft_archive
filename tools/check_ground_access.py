@@ -124,7 +124,9 @@ def check_export_poses(stem,rig,leaves,reversers,scale):
             bpy.ops.import_scene.gltf(filepath=str(ROOT/f"models/glb/{stem}.glb"))
         check_running_gear(scene,rig,start,scale,stem,fmt)
         poses=[(start,0,leaves),(start+12,.5,leaves),(start+24,1,leaves),
-               (start+54,.5,leaves),(start+66,0,leaves),(1,0,reversers),(43,1,reversers)]
+               (start+54,.5,leaves),(start+66,0,leaves),(1,0,reversers),(start+87 if stem=="concorde" else 43,1,reversers)]
+        if stem=="concorde":
+            poses.extend([(start+66,0,reversers),(start+108,0,reversers)])
         for frame,u,group in poses:
             scene.frame_set(frame)
             for s in group:
