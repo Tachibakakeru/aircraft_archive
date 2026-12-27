@@ -641,6 +641,30 @@ def hold(through):
             pin('Drum',(s,1.539*j,6.867),(s,1.779*j,6.867),.134,'slate',n=22)
             path('Hook',[(s+.07,1.696*j,6.81),(s+.071,1.696*j,6.68),
                   (s+.03,1.696*j,6.636),(s-.085,1.696*j,6.636),(s-.111,1.696*j,6.697)],.026,'steel')
+            # Brake motor, flanged drum, reeving and guide wheels on both runway rails.
+            for a in (-.285,.285):
+                pin('Trolley roller',(s+a,j*1.48,7.011),(s+a,j*1.978,7.011),.073,'seal',n=24)
+                for u in (1.47,1.99):
+                    pin('Trolley axle',(s+a,j*(u-.02),7.011),(s+a,j*(u+.02),7.011),.041,'alloy')
+            for u in (1.544,1.764):
+                pin('Winch cheek',(s,j*(u-.012),6.867),(s,j*(u+.012),6.867),.151,'gold',n=28)
+            pin('Hoist motor',(s,1.79*j,6.867),(s,2.043*j,6.867),.097,'primer',n=24)
+            for u in span(1.565,1.748,9):
+                pin('Rope winding',(s,u*j,6.867),(s,(u+.014)*j,6.867),.137,'steel',n=24)
+            pin('Throat catch',(s-.111,j*1.696,6.697),(s+.063,j*1.696,6.72),.012,'orange')
+        # Lashing sockets are recessed into the deck, not suspended above the floor.
+        for s in span(12.88,through-.53,35):
+            for u in (1.184,2.806):
+                pin('Socket lip',(s,j*u,2.649),(s,j*u,2.654),.089,'seal',n=16)
+                pin('Socket bar',(s-.066,j*u,2.656),(s+.066,j*u,2.656),.009,'alloy',n=8)
+            path('Grab handle',[(s,j*y,z) for y,z in [(3.30,4.06),(3.241,4.06),
+                 (3.241,4.242),(3.319,4.242)]],.016,'gold')
+        for s in (14.4,25.6,36.8,through-3.14):
+            block('Load control box',s-.192,s+.192,j*3.144,j*3.284,3.52,3.988,'primer')
+            for y in range(3):
+                for n,mat in enumerate(('orange','decal','seal')):
+                    x=s-.1+n*.1
+                    pin('Load switch',(x,j*3.14,3.638+.11*y),(x,j*3.115,3.638+.11*y),.026,mat,n=10)
     block('Hoist space',start,through,-2.266,2.266,7.301,7.428,'slate')
     for s in span(start,through-.078,round((through-start)/.712)):
         block('Crossmember',s,s+.06,-2.287,2.287,7.089,7.323,'primer')

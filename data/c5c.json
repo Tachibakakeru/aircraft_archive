@@ -176,7 +176,13 @@
       },
       "specs": [],
       "fact": {},
-      "bullets": [],
+      "bullets": [
+        {
+          "zh": "從後方和 C-5B 對照。原本運兵艙的位置讓給大型貨物，後門上緣與兩側門片也隨之改變。模型呈現換裝新引擎前的構型。",
+          "en": "Compare the rear opening with the C-5B. The space once used for troops accommodates taller loads, with a revised door header and side panels. This model depicts the aircraft before re-engining.",
+          "ja": "C-5B と後方から見比べてください。兵員室の撤去で背の高い貨物を載せられるようになり、後部扉の上縁と左右の扉も変わりました。模型はエンジン換装前の姿です。"
+        }
+      ],
       "images": [
         {
           "src": "assets/reference/c5c/fuselage.jpg?v=98490eadafde",

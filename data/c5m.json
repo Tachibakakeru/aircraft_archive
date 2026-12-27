@@ -196,7 +196,13 @@
         ]
       ],
       "fact": {},
-      "bullets": [],
+      "bullets": [
+        {
+          "zh": "前後貨門開啟後可沿著防滑帶看穿主貨艙。後段上方另有運兵艙，模型以部分朝後座位呈現，並未按實際座位數排列。",
+          "en": "Sight along the nonslip strips through the open cargo bay. A separate troop compartment sits above the aft section. The model shows a sample of its rear-facing seats.",
+          "ja": "前後の扉を開くと、滑り止めに沿って貨物室を見通せます。後部上階には兵員室があり、模型では後ろ向き座席の一部を再現しています。"
+        }
+      ],
       "images": [
         {
           "src": "assets/reference/c5m/fuselage.jpg?v=246b563f4cf9",

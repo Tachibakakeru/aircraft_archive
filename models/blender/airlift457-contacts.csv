@@ -1,0 +1,905 @@
+id,pivot,mesh,opponent,other,interface
+an225,L-Fowler-1,Track aft ivory,L-Fowler-1-rail,Track guide alloy,Sliding guide in flap canoe
+an225,L-Fowler-1,Track aft ivory,L-Fowler-1-rail,Track guide chrome,Sliding guide in flap canoe
+an225,L-Fowler-1,Track aft zinc,L-Fowler-1-rail,Track guide alloy,Sliding guide in flap canoe
+an225,L-Fowler-1,Track aft zinc,L-Fowler-1-rail,Track guide chrome,Sliding guide in flap canoe
+an225,L-Fowler-1-rail,Track guide chrome,kneel-wing,Track fore grey,Sliding guide in flap canoe
+an225,L-Fowler-2,Track aft ivory,L-Fowler-2-rail,Track guide alloy,Sliding guide in flap canoe
+an225,L-Fowler-2,Track aft ivory,L-Fowler-2-rail,Track guide chrome,Sliding guide in flap canoe
+an225,L-Fowler-2,Track aft zinc,L-Fowler-2-rail,Track guide alloy,Sliding guide in flap canoe
+an225,L-Fowler-2,Track aft zinc,L-Fowler-2-rail,Track guide chrome,Sliding guide in flap canoe
+an225,L-Fowler-2-rail,Track guide chrome,kneel-wing,Track fore grey,Sliding guide in flap canoe
+an225,L-Fowler-3,Track aft ivory,L-Fowler-3-rail,Track guide alloy,Sliding guide in flap canoe
+an225,L-Fowler-3,Track aft ivory,L-Fowler-3-rail,Track guide chrome,Sliding guide in flap canoe
+an225,L-Fowler-3,Track aft zinc,L-Fowler-3-rail,Track guide alloy,Sliding guide in flap canoe
+an225,L-Fowler-3,Track aft zinc,L-Fowler-3-rail,Track guide chrome,Sliding guide in flap canoe
+an225,L-Fowler-3-rail,Track guide chrome,kneel-wing,Track fore grey,Sliding guide in flap canoe
+an225,L-Fowler-4,Track aft ivory,L-Fowler-4-rail,Track guide alloy,Sliding guide in flap canoe
+an225,L-Fowler-4,Track aft ivory,L-Fowler-4-rail,Track guide chrome,Sliding guide in flap canoe
+an225,L-Fowler-4,Track aft zinc,L-Fowler-4-rail,Track guide alloy,Sliding guide in flap canoe
+an225,L-Fowler-4-rail,Track guide chrome,kneel-wing,Track fore grey,Sliding guide in flap canoe
+an225,R-Fowler-1,Track aft ivory,R-Fowler-1-rail,Track guide alloy,Sliding guide in flap canoe
+an225,R-Fowler-1,Track aft ivory,R-Fowler-1-rail,Track guide chrome,Sliding guide in flap canoe
+an225,R-Fowler-1,Track aft zinc,R-Fowler-1-rail,Track guide alloy,Sliding guide in flap canoe
+an225,R-Fowler-1,Track aft zinc,R-Fowler-1-rail,Track guide chrome,Sliding guide in flap canoe
+an225,R-Fowler-1-rail,Track guide chrome,kneel-wing,Track fore grey,Sliding guide in flap canoe
+an225,R-Fowler-2,Track aft ivory,R-Fowler-2-rail,Track guide alloy,Sliding guide in flap canoe
+an225,R-Fowler-2,Track aft ivory,R-Fowler-2-rail,Track guide chrome,Sliding guide in flap canoe
+an225,R-Fowler-2,Track aft zinc,R-Fowler-2-rail,Track guide alloy,Sliding guide in flap canoe
+an225,R-Fowler-2,Track aft zinc,R-Fowler-2-rail,Track guide chrome,Sliding guide in flap canoe
+an225,R-Fowler-2-rail,Track guide chrome,kneel-wing,Track fore grey,Sliding guide in flap canoe
+an225,R-Fowler-3,Track aft ivory,R-Fowler-3-rail,Track guide alloy,Sliding guide in flap canoe
+an225,R-Fowler-3,Track aft ivory,R-Fowler-3-rail,Track guide chrome,Sliding guide in flap canoe
+an225,R-Fowler-3,Track aft zinc,R-Fowler-3-rail,Track guide alloy,Sliding guide in flap canoe
+an225,R-Fowler-3,Track aft zinc,R-Fowler-3-rail,Track guide chrome,Sliding guide in flap canoe
+an225,R-Fowler-3-rail,Track guide chrome,kneel-wing,Track fore grey,Sliding guide in flap canoe
+an225,R-Fowler-4,Track aft ivory,R-Fowler-4-rail,Track guide alloy,Sliding guide in flap canoe
+an225,R-Fowler-4,Track aft ivory,R-Fowler-4-rail,Track guide chrome,Sliding guide in flap canoe
+an225,R-Fowler-4,Track aft zinc,R-Fowler-4-rail,Track guide alloy,Sliding guide in flap canoe
+an225,R-Fowler-4-rail,Track guide chrome,kneel-wing,Track fore grey,Sliding guide in flap canoe
+an225,Support--1,Jack foot olive,kneel-fuselage,Jack sleeve alloy,Kneeling jack slides in support
+an225,Support--1,Jack foot olive,kneel-fuselage,Jack sleeve olive,Kneeling jack slides in support
+an225,Support--1,Jack piston chrome,kneel-fuselage,Jack sleeve alloy,Kneeling jack slides in support
+an225,Support--1,Jack piston chrome,kneel-fuselage,Jack sleeve olive,Kneeling jack slides in support
+an225,Support--1,Jack piston zinc,kneel-fuselage,Jack sleeve alloy,Kneeling jack slides in support
+an225,Support--1,Jack piston zinc,kneel-fuselage,Jack sleeve olive,Kneeling jack slides in support
+an225,Support--1,Support--1,kneel-fuselage,Jack sleeve alloy,Kneeling jack slides in support
+an225,Support--1,Support--1,kneel-fuselage,Jack sleeve olive,Kneeling jack slides in support
+an225,Support-1,Jack foot olive,kneel-fuselage,Jack sleeve alloy,Kneeling jack slides in support
+an225,Support-1,Jack foot olive,kneel-fuselage,Jack sleeve olive,Kneeling jack slides in support
+an225,Support-1,Jack piston chrome,kneel-fuselage,Jack sleeve alloy,Kneeling jack slides in support
+an225,Support-1,Jack piston chrome,kneel-fuselage,Jack sleeve olive,Kneeling jack slides in support
+an225,Support-1,Jack piston zinc,kneel-fuselage,Jack sleeve alloy,Kneeling jack slides in support
+an225,Support-1,Jack piston zinc,kneel-fuselage,Jack sleeve olive,Kneeling jack slides in support
+an225,Support-1,Support-1,kneel-fuselage,Jack sleeve alloy,Kneeling jack slides in support
+an225,Support-1,Support-1,kneel-fuselage,Jack sleeve olive,Kneeling jack slides in support
+an225,gear-138,Strut R-MG-1 alloy,wheels-202,R-MG-1-IS-Hub alloy,Axle and rolling hub
+an225,gear-138,Strut R-MG-1 alloy,wheels-202,R-MG-1-IS-Hub grey,Axle and rolling hub
+an225,gear-138,Strut R-MG-1 alloy,wheels-203,R-MG-1-OS-Hub alloy,Axle and rolling hub
+an225,gear-138,Strut R-MG-1 alloy,wheels-203,R-MG-1-OS-Hub grey,Axle and rolling hub
+an225,gear-145,Strut R-MG-2 alloy,wheels-204,R-MG-2-IS-Hub alloy,Axle and rolling hub
+an225,gear-145,Strut R-MG-2 alloy,wheels-204,R-MG-2-IS-Hub grey,Axle and rolling hub
+an225,gear-145,Strut R-MG-2 alloy,wheels-205,R-MG-2-OS-Hub alloy,Axle and rolling hub
+an225,gear-145,Strut R-MG-2 alloy,wheels-205,R-MG-2-OS-Hub grey,Axle and rolling hub
+an225,gear-152,Strut R-MG-3 alloy,wheels-206,R-MG-3-IS-Hub alloy,Axle and rolling hub
+an225,gear-152,Strut R-MG-3 alloy,wheels-206,R-MG-3-IS-Hub grey,Axle and rolling hub
+an225,gear-152,Strut R-MG-3 alloy,wheels-207,R-MG-3-OS-Hub alloy,Axle and rolling hub
+an225,gear-152,Strut R-MG-3 alloy,wheels-207,R-MG-3-OS-Hub grey,Axle and rolling hub
+an225,gear-71,Strut fixed L-NG dark,steer-70,Strut L-NG alloy,Telescopic strut
+an225,gear-71,Strut fixed L-NG dark,steer-70,Strut L-NG grey,Telescopic strut
+an225,gear-71,Strut fixed L-NG grey,steer-70,Strut L-NG alloy,Telescopic strut
+an225,gear-71,Strut fixed L-NG grey,steer-70,Strut L-NG grey,Telescopic strut
+an225,gear-78,Strut fixed R-NG dark,steer-77,Strut R-NG alloy,Telescopic strut
+an225,gear-78,Strut fixed R-NG dark,steer-77,Strut R-NG grey,Telescopic strut
+an225,gear-78,Strut fixed R-NG grey,steer-77,Strut R-NG alloy,Telescopic strut
+an225,gear-78,Strut fixed R-NG grey,steer-77,Strut R-NG grey,Telescopic strut
+an225,gear-85,Strut L-MG-1 alloy,wheels-188,L-MG-1-IS-Hub alloy,Axle and rolling hub
+an225,gear-85,Strut L-MG-1 alloy,wheels-188,L-MG-1-IS-Hub grey,Axle and rolling hub
+an225,gear-85,Strut L-MG-1 alloy,wheels-189,L-MG-1-OS-Hub alloy,Axle and rolling hub
+an225,gear-85,Strut L-MG-1 alloy,wheels-189,L-MG-1-OS-Hub grey,Axle and rolling hub
+an225,gear-92,Strut L-MG-2 alloy,wheels-190,L-MG-2-IS-Hub alloy,Axle and rolling hub
+an225,gear-92,Strut L-MG-2 alloy,wheels-190,L-MG-2-IS-Hub grey,Axle and rolling hub
+an225,gear-92,Strut L-MG-2 alloy,wheels-191,L-MG-2-OS-Hub alloy,Axle and rolling hub
+an225,gear-92,Strut L-MG-2 alloy,wheels-191,L-MG-2-OS-Hub grey,Axle and rolling hub
+an225,gear-99,Strut L-MG-3 alloy,wheels-192,L-MG-3-IS-Hub alloy,Axle and rolling hub
+an225,gear-99,Strut L-MG-3 alloy,wheels-192,L-MG-3-IS-Hub grey,Axle and rolling hub
+an225,gear-99,Strut L-MG-3 alloy,wheels-193,L-MG-3-OS-Hub alloy,Axle and rolling hub
+an225,gear-99,Strut L-MG-3 alloy,wheels-193,L-MG-3-OS-Hub grey,Axle and rolling hub
+an225,kneel-cockpit,CP-Bulkheads,kneel-fuselage,Fuselage,Cab and windshield fittings on fixed skin
+an225,kneel-cockpit,CP-Bulkheads,kneel-fuselage,Fuselage_RLogos,Cab and windshield fittings on fixed skin
+an225,kneel-cockpit,CP-Liner-C,kneel-fuselage,Fuselage,Cab and windshield fittings on fixed skin
+an225,kneel-cockpit,Fuselage-Windows,kneel-fuselage,Fuselage,Cab and windshield fittings on fixed skin
+an225,kneel-cockpit,Mriya wipers dark,kneel-fuselage,Fuselage,Cab and windshield fittings on fixed skin
+an225,kneel-cockpit,Mriya wipers rubber,kneel-fuselage,Fuselage,Cab and windshield fittings on fixed skin
+an225,kneel-engine,Engine-LI-Mount-F,kneel-wing,L-Wing-B,Pylon root in fixed wing and cuff
+an225,kneel-engine,Engine-LI-Mount-F,kneel-wing,L-Wing-C,Pylon root in fixed wing and cuff
+an225,kneel-engine,Engine-LI-Mount-F,kneel-wing,L-Wing-Slat pylon cuff 1,Pylon root in fixed wing and cuff
+an225,kneel-engine,Engine-LI-Mount-IS,kneel-wing,L-Wing-B,Pylon root in fixed wing and cuff
+an225,kneel-engine,Engine-LI-Mount-OS,kneel-wing,L-Wing-B,Pylon root in fixed wing and cuff
+an225,kneel-engine,Engine-LM-Mount-F,kneel-wing,L-Wing-B,Pylon root in fixed wing and cuff
+an225,kneel-engine,Engine-LM-Mount-F,kneel-wing,L-Wing-C,Pylon root in fixed wing and cuff
+an225,kneel-engine,Engine-LM-Mount-F,kneel-wing,L-Wing-Slat pylon cuff 2,Pylon root in fixed wing and cuff
+an225,kneel-engine,Engine-LM-Mount-IS,kneel-wing,L-Wing-B,Pylon root in fixed wing and cuff
+an225,kneel-engine,Engine-LM-Mount-OS,kneel-wing,L-Wing-B,Pylon root in fixed wing and cuff
+an225,kneel-engine,Engine-LO-Mount-F,kneel-wing,L-Wing-B,Pylon root in fixed wing and cuff
+an225,kneel-engine,Engine-LO-Mount-F,kneel-wing,L-Wing-C,Pylon root in fixed wing and cuff
+an225,kneel-engine,Engine-LO-Mount-F,kneel-wing,L-Wing-Slat pylon cuff 3,Pylon root in fixed wing and cuff
+an225,kneel-engine,Engine-LO-Mount-IS,kneel-wing,L-Wing-B,Pylon root in fixed wing and cuff
+an225,kneel-engine,Engine-LO-Mount-OS,kneel-wing,L-Wing-B,Pylon root in fixed wing and cuff
+an225,kneel-engine,Engine-RI-Mount-F,kneel-wing,R-Wing-B,Pylon root in fixed wing and cuff
+an225,kneel-engine,Engine-RI-Mount-F,kneel-wing,R-Wing-C,Pylon root in fixed wing and cuff
+an225,kneel-engine,Engine-RI-Mount-F,kneel-wing,R-Wing-Slat pylon cuff 1,Pylon root in fixed wing and cuff
+an225,kneel-engine,Engine-RI-Mount-IS,kneel-wing,R-Wing-B,Pylon root in fixed wing and cuff
+an225,kneel-engine,Engine-RI-Mount-OS,kneel-wing,R-Wing-B,Pylon root in fixed wing and cuff
+an225,kneel-engine,Engine-RM-Mount-F,kneel-wing,R-Wing-B,Pylon root in fixed wing and cuff
+an225,kneel-engine,Engine-RM-Mount-F,kneel-wing,R-Wing-C,Pylon root in fixed wing and cuff
+an225,kneel-engine,Engine-RM-Mount-F,kneel-wing,R-Wing-Slat pylon cuff 2,Pylon root in fixed wing and cuff
+an225,kneel-engine,Engine-RM-Mount-IS,kneel-wing,R-Wing-B,Pylon root in fixed wing and cuff
+an225,kneel-engine,Engine-RM-Mount-OS,kneel-wing,R-Wing-B,Pylon root in fixed wing and cuff
+an225,kneel-engine,Engine-RO-Mount-F,kneel-wing,R-Wing-B,Pylon root in fixed wing and cuff
+an225,kneel-engine,Engine-RO-Mount-F,kneel-wing,R-Wing-C,Pylon root in fixed wing and cuff
+an225,kneel-engine,Engine-RO-Mount-F,kneel-wing,R-Wing-Slat pylon cuff 3,Pylon root in fixed wing and cuff
+an225,kneel-engine,Engine-RO-Mount-IS,kneel-wing,R-Wing-B,Pylon root in fixed wing and cuff
+an225,kneel-engine,Engine-RO-Mount-OS,kneel-wing,R-Wing-B,Pylon root in fixed wing and cuff
+an225,kneel-fuselage,Fuselage,kneel-hstab,L-TailPlane-B,Fixed lifting surface root joint
+an225,kneel-fuselage,Fuselage,kneel-hstab,L-TailPlane-T,Fixed lifting surface root joint
+an225,kneel-fuselage,Fuselage,kneel-hstab,R-TailPlane-B,Fixed lifting surface root joint
+an225,kneel-fuselage,Fuselage,kneel-hstab,R-TailPlane-T,Fixed lifting surface root joint
+an225,kneel-fuselage,Fuselage,kneel-wing,L-Wing-B,Fixed lifting surface root joint
+an225,kneel-fuselage,Fuselage,kneel-wing,L-Wing-C,Fixed lifting surface root joint
+an225,kneel-fuselage,Fuselage,kneel-wing,L-Wing-T,Fixed lifting surface root joint
+an225,kneel-fuselage,Fuselage,kneel-wing,R-Wing-B,Fixed lifting surface root joint
+an225,kneel-fuselage,Fuselage,kneel-wing,R-Wing-C,Fixed lifting surface root joint
+an225,kneel-fuselage,Fuselage,kneel-wing,R-Wing-T,Fixed lifting surface root joint
+an225,kneel-fuselage,Fuselage,visor,Visor,Closed visor seam and paint
+an225,kneel-fuselage,Fuselage_LLogos,visor,Fuselage_LLogos-visor,Closed visor seam and paint
+an225,kneel-fuselage,Fuselage_RLogos,visor,Fuselage_RLogos-visor,Closed visor seam and paint
+an225,kneel-fuselage,UC-Blister,kneel-gear,L-MG-WheelWell,Fixed bay surround
+an225,kneel-fuselage,UC-Blister,kneel-gear,R-MG-WheelWell,Fixed bay surround
+an225,kneel-hstab,L-TailPlane-B,kneel-vstab,L-TailFin-IS,Fixed lifting surface root joint
+an225,kneel-hstab,L-TailPlane-C,kneel-vstab,L-TailFin-IS,Fixed lifting surface root joint
+an225,kneel-hstab,L-TailPlane-T,kneel-vstab,L-TailFin-IS,Fixed lifting surface root joint
+an225,kneel-hstab,R-TailPlane-B,kneel-vstab,R-TailFin-IS,Fixed lifting surface root joint
+an225,kneel-hstab,R-TailPlane-C,kneel-vstab,R-TailFin-IS,Fixed lifting surface root joint
+an225,kneel-hstab,R-TailPlane-T,kneel-vstab,R-TailFin-IS,Fixed lifting surface root joint
+an225,steer-105,Strut L-MG-4 alloy,wheels-194,L-MG-4-IS-Hub alloy,Axle and rolling hub
+an225,steer-105,Strut L-MG-4 alloy,wheels-194,L-MG-4-IS-Hub grey,Axle and rolling hub
+an225,steer-105,Strut L-MG-4 alloy,wheels-195,L-MG-4-OS-Hub alloy,Axle and rolling hub
+an225,steer-105,Strut L-MG-4 alloy,wheels-195,L-MG-4-OS-Hub grey,Axle and rolling hub
+an225,steer-113,Strut L-MG-5 alloy,wheels-196,L-MG-5-IS-Hub alloy,Axle and rolling hub
+an225,steer-113,Strut L-MG-5 alloy,wheels-196,L-MG-5-IS-Hub grey,Axle and rolling hub
+an225,steer-113,Strut L-MG-5 alloy,wheels-197,L-MG-5-OS-Hub alloy,Axle and rolling hub
+an225,steer-113,Strut L-MG-5 alloy,wheels-197,L-MG-5-OS-Hub grey,Axle and rolling hub
+an225,steer-121,Strut L-MG-6 alloy,wheels-198,L-MG-6-IS-Hub alloy,Axle and rolling hub
+an225,steer-121,Strut L-MG-6 alloy,wheels-198,L-MG-6-IS-Hub grey,Axle and rolling hub
+an225,steer-121,Strut L-MG-6 alloy,wheels-199,L-MG-6-OS-Hub alloy,Axle and rolling hub
+an225,steer-121,Strut L-MG-6 alloy,wheels-199,L-MG-6-OS-Hub grey,Axle and rolling hub
+an225,steer-129,Strut L-MG-7 alloy,wheels-200,L-MG-7-IS-Hub alloy,Axle and rolling hub
+an225,steer-129,Strut L-MG-7 alloy,wheels-200,L-MG-7-IS-Hub grey,Axle and rolling hub
+an225,steer-129,Strut L-MG-7 alloy,wheels-201,L-MG-7-OS-Hub alloy,Axle and rolling hub
+an225,steer-129,Strut L-MG-7 alloy,wheels-201,L-MG-7-OS-Hub grey,Axle and rolling hub
+an225,steer-158,Strut R-MG-4 alloy,wheels-208,R-MG-4-IS-Hub alloy,Axle and rolling hub
+an225,steer-158,Strut R-MG-4 alloy,wheels-208,R-MG-4-IS-Hub grey,Axle and rolling hub
+an225,steer-158,Strut R-MG-4 alloy,wheels-209,R-MG-4-OS-Hub alloy,Axle and rolling hub
+an225,steer-158,Strut R-MG-4 alloy,wheels-209,R-MG-4-OS-Hub grey,Axle and rolling hub
+an225,steer-166,Strut R-MG-5 alloy,wheels-210,R-MG-5-IS-Hub alloy,Axle and rolling hub
+an225,steer-166,Strut R-MG-5 alloy,wheels-210,R-MG-5-IS-Hub grey,Axle and rolling hub
+an225,steer-166,Strut R-MG-5 alloy,wheels-211,R-MG-5-OS-Hub alloy,Axle and rolling hub
+an225,steer-166,Strut R-MG-5 alloy,wheels-211,R-MG-5-OS-Hub grey,Axle and rolling hub
+an225,steer-174,Strut R-MG-6 alloy,wheels-212,R-MG-6-IS-Hub alloy,Axle and rolling hub
+an225,steer-174,Strut R-MG-6 alloy,wheels-212,R-MG-6-IS-Hub grey,Axle and rolling hub
+an225,steer-174,Strut R-MG-6 alloy,wheels-213,R-MG-6-OS-Hub alloy,Axle and rolling hub
+an225,steer-174,Strut R-MG-6 alloy,wheels-213,R-MG-6-OS-Hub grey,Axle and rolling hub
+an225,steer-182,Strut R-MG-7 alloy,wheels-214,R-MG-7-IS-Hub alloy,Axle and rolling hub
+an225,steer-182,Strut R-MG-7 alloy,wheels-214,R-MG-7-IS-Hub grey,Axle and rolling hub
+an225,steer-182,Strut R-MG-7 alloy,wheels-215,R-MG-7-OS-Hub alloy,Axle and rolling hub
+an225,steer-182,Strut R-MG-7 alloy,wheels-215,R-MG-7-OS-Hub grey,Axle and rolling hub
+an225,steer-70,Strut L-NG alloy,wheels-218,L-NG-IS-Hub alloy,Axle and rolling hub
+an225,steer-70,Strut L-NG alloy,wheels-218,L-NG-IS-Hub grey,Axle and rolling hub
+an225,steer-70,Strut L-NG alloy,wheels-219,L-NG-OS-Hub alloy,Axle and rolling hub
+an225,steer-70,Strut L-NG alloy,wheels-219,L-NG-OS-Hub grey,Axle and rolling hub
+an225,steer-77,Strut R-NG alloy,wheels-216,R-NG-IS-Hub alloy,Axle and rolling hub
+an225,steer-77,Strut R-NG alloy,wheels-216,R-NG-IS-Hub grey,Axle and rolling hub
+an225,steer-77,Strut R-NG alloy,wheels-217,R-NG-OS-Hub alloy,Axle and rolling hub
+an225,steer-77,Strut R-NG alloy,wheels-217,R-NG-OS-Hub grey,Axle and rolling hub
+c5m,aft_petal_L,Aft clamshell L,hull,Aft crown,Aft petal to crown edge
+c5m,aft_petal_R,Aft clamshell R,hull,Aft crown,Aft petal to crown edge
+c5m,bay_door_Lfront_47,bay_door_Lfront_47,fold_bay_door_Lfront_47,fold_bay_door_Lfront_47,Folding leaf seam
+c5m,bay_door_Lrear_47,bay_door_Lrear_47,fold_bay_door_Lrear_47,fold_bay_door_Lrear_47,Folding leaf seam
+c5m,bay_door_Lrear_73,bay_door_Lrear_73,hull,Bay surround Lrear,Bay door to surround edge
+c5m,bay_door_Rfront_47,bay_door_Rfront_47,fold_bay_door_Rfront_47,fold_bay_door_Rfront_47,Folding leaf seam
+c5m,bay_door_Rfront_73,bay_door_Rfront_73,fold_bay_door_Rfront_73,fold_bay_door_Rfront_73,Folding leaf seam
+c5m,bay_door_Rfront_73,bay_door_Rfront_73,hull,Bay surround Rfront,Bay door to surround edge
+c5m,bay_door_Rrear_47,bay_door_Rrear_47,fold_bay_door_Rrear_47,fold_bay_door_Rrear_47,Folding leaf seam
+c5m,bay_door_Rrear_73,bay_door_Rrear_73,fold_bay_door_Rrear_73,fold_bay_door_Rrear_73,Folding leaf seam
+c5m,bay_door_Rrear_73,bay_door_Rrear_73,hull,Bay surround Rrear,Bay door to surround edge
+c5m,bay_door_nose_66,bay_door_nose_66,fold_bay_door_nose_66,fold_bay_door_nose_66,Folding leaf seam
+c5m,bay_door_nose_66,bay_door_nose_66,hull,Bay surround nose,Bay door to surround edge
+c5m,bay_door_nose_78,bay_door_nose_78,fold_bay_door_nose_78,fold_bay_door_nose_78,Folding leaf seam
+c5m,bay_door_nose_78,bay_door_nose_78,hull,Bay surround nose,Bay door to surround edge
+c5m,flaps_L0,Flap track aft L,track_guide_L6.3,Flap guide rail L,Guide in flap carriage and fixed housing
+c5m,flaps_L2,Flap track aft L,track_guide_L15,Flap guide rail L,Guide in flap carriage and fixed housing
+c5m,flaps_L2,Track carriage L,track_guide_L15,Flap guide rail L,Guide in flap carriage and fixed housing
+c5m,flaps_L3,Flap track aft L,track_guide_L21.8,Flap guide rail L,Guide in flap carriage and fixed housing
+c5m,flaps_L3,Flap track aft L,track_guide_L25.1,Flap guide rail L,Guide in flap carriage and fixed housing
+c5m,flaps_L3,Track carriage L,track_guide_L21.8,Flap guide rail L,Guide in flap carriage and fixed housing
+c5m,flaps_L3,Track carriage L,track_guide_L25.1,Flap guide rail L,Guide in flap carriage and fixed housing
+c5m,flaps_R0,Flap track aft R,track_guide_R6.3,Flap guide rail R,Guide in flap carriage and fixed housing
+c5m,flaps_R2,Flap track aft R,track_guide_R15,Flap guide rail R,Guide in flap carriage and fixed housing
+c5m,flaps_R2,Track carriage R,track_guide_R15,Flap guide rail R,Guide in flap carriage and fixed housing
+c5m,flaps_R3,Flap track aft R,track_guide_R21.8,Flap guide rail R,Guide in flap carriage and fixed housing
+c5m,flaps_R3,Flap track aft R,track_guide_R25.1,Flap guide rail R,Guide in flap carriage and fixed housing
+c5m,flaps_R3,Track carriage R,track_guide_R21.8,Flap guide rail R,Guide in flap carriage and fixed housing
+c5m,flaps_R3,Track carriage R,track_guide_R25.1,Flap guide rail R,Guide in flap carriage and fixed housing
+c5m,fold_bay_door_nose_66,fold_bay_door_nose_66,hull,Bay surround nose,Bay door to surround edge
+c5m,fold_bay_door_nose_78,fold_bay_door_nose_78,hull,Bay surround nose,Bay door to surround edge
+c5m,kneeling_sleeve_0,Gland ring,hull,Nose trunnion sleeve,Telescopic nose strut at fork and gland
+c5m,kneeling_sleeve_0,Gland ring,kneeling_sleeve_1,Gland ring,Telescopic nose strut at fork and gland
+c5m,kneeling_sleeve_0,Gland ring,kneeling_sleeve_1,Nose telescope,Telescopic nose strut at fork and gland
+c5m,kneeling_sleeve_0,Gland ring,retract_nose,Lower fork,Telescopic nose strut at fork and gland
+c5m,kneeling_sleeve_0,Gland ring,retract_nose,Nose fork,Telescopic nose strut at fork and gland
+c5m,kneeling_sleeve_0,Nose telescope,hull,Nose trunnion sleeve,Telescopic nose strut at fork and gland
+c5m,kneeling_sleeve_0,Nose telescope,kneeling_sleeve_1,Gland ring,Telescopic nose strut at fork and gland
+c5m,kneeling_sleeve_0,Nose telescope,kneeling_sleeve_1,Nose telescope,Telescopic nose strut at fork and gland
+c5m,kneeling_sleeve_0,Nose telescope,retract_nose,Lower fork,Telescopic nose strut at fork and gland
+c5m,kneeling_sleeve_0,Nose telescope,retract_nose,Nose fork,Telescopic nose strut at fork and gland
+c5m,kneeling_sleeve_1,Gland ring,hull,Nose trunnion sleeve,Telescopic nose strut at fork and gland
+c5m,kneeling_sleeve_1,Gland ring,retract_nose,Lower fork,Telescopic nose strut at fork and gland
+c5m,kneeling_sleeve_1,Gland ring,retract_nose,Nose fork,Telescopic nose strut at fork and gland
+c5m,kneeling_sleeve_1,Nose telescope,hull,Nose trunnion sleeve,Telescopic nose strut at fork and gland
+c5m,kneeling_sleeve_1,Nose telescope,retract_nose,Lower fork,Telescopic nose strut at fork and gland
+c5m,kneeling_sleeve_1,Nose telescope,retract_nose,Nose fork,Telescopic nose strut at fork and gland
+c5m,retract_Lfront,Crosshead beam,hull,Crosshead lift rail,Sliding crosshead and trunnions
+c5m,retract_Lfront,Crosshead beam,hull,Lfront fixed trunnion sleeve,Sliding crosshead and trunnions
+c5m,retract_Lfront,Lfront oleo piston,hull,Lfront fixed trunnion sleeve,Kneeling truck piston and steering joint
+c5m,retract_Lfront,Lfront oleo piston,turn_truck_Lfront,Truck beam Lfront,Kneeling truck piston and steering joint
+c5m,retract_Lfront,Lfront steering knuckle,turn_truck_Lfront,Truck beam Lfront,Kneeling truck piston and steering joint
+c5m,retract_Lfront,Lift guide liner,hull,Crosshead lift rail,Sliding crosshead and trunnions
+c5m,retract_Lrear,Crosshead beam,hull,Crosshead lift rail,Sliding crosshead and trunnions
+c5m,retract_Lrear,Crosshead beam,hull,Lrear fixed trunnion sleeve,Sliding crosshead and trunnions
+c5m,retract_Lrear,Lift guide liner,hull,Crosshead lift rail,Sliding crosshead and trunnions
+c5m,retract_Lrear,Lrear oleo piston,hull,Lrear fixed trunnion sleeve,Kneeling truck piston and steering joint
+c5m,retract_Lrear,Lrear oleo piston,steer_Lrear,Lrear steering knuckle,Kneeling truck piston and steering joint
+c5m,retract_Lrear,Lrear oleo piston,turn_truck_Lrear,Truck beam Lrear,Kneeling truck piston and steering joint
+c5m,retract_Rfront,Crosshead beam,hull,Crosshead lift rail,Sliding crosshead and trunnions
+c5m,retract_Rfront,Crosshead beam,hull,Rfront fixed trunnion sleeve,Sliding crosshead and trunnions
+c5m,retract_Rfront,Lift guide liner,hull,Crosshead lift rail,Sliding crosshead and trunnions
+c5m,retract_Rfront,Rfront oleo piston,hull,Rfront fixed trunnion sleeve,Kneeling truck piston and steering joint
+c5m,retract_Rfront,Rfront oleo piston,turn_truck_Rfront,Truck beam Rfront,Kneeling truck piston and steering joint
+c5m,retract_Rfront,Rfront steering knuckle,turn_truck_Rfront,Truck beam Rfront,Kneeling truck piston and steering joint
+c5m,retract_Rrear,Crosshead beam,hull,Crosshead lift rail,Sliding crosshead and trunnions
+c5m,retract_Rrear,Crosshead beam,hull,Rrear fixed trunnion sleeve,Sliding crosshead and trunnions
+c5m,retract_Rrear,Lift guide liner,hull,Crosshead lift rail,Sliding crosshead and trunnions
+c5m,retract_Rrear,Rrear oleo piston,hull,Rrear fixed trunnion sleeve,Kneeling truck piston and steering joint
+c5m,retract_Rrear,Rrear oleo piston,steer_Rrear,Rrear steering knuckle,Kneeling truck piston and steering joint
+c5m,retract_Rrear,Rrear oleo piston,turn_truck_Rrear,Truck beam Rrear,Kneeling truck piston and steering joint
+c5m,retract_nose,Lower fork,hull,Nose trunnion sleeve,Telescopic nose strut at fork and gland
+c5m,retract_nose,Lower fork,steer_nose,nose axle,Telescopic nose strut at fork and gland
+c5m,retract_nose,Nose fork,hull,Nose trunnion sleeve,Telescopic nose strut at fork and gland
+c5m,retract_nose,Nose fork,steer_nose,nose axle,Telescopic nose strut at fork and gland
+c5m,stabilizer_trim_L,T-tail stabilizer L,hull,Swept vertical stabilizer,Trimmable stabilizer pivot within fin cap
+c5m,stabilizer_trim_L,T-tail stabilizer L,stabilizer_trim_R,T-tail stabilizer R,Trimmable stabilizer pivot within fin cap
+c5m,stabilizer_trim_R,T-tail stabilizer R,hull,Swept vertical stabilizer,Trimmable stabilizer pivot within fin cap
+c5m,steer_Lrear,Lrear steering knuckle,turn_truck_Lrear,Truck beam Lrear,Kneeling truck piston and steering joint
+c5m,steer_Rrear,Rrear steering knuckle,turn_truck_Rrear,Truck beam Rrear,Kneeling truck piston and steering joint
+c5m,steer_nose,nose axle,hull,Nose trunnion sleeve,Nose wheel axle at fork
+c5m,steer_nose,nose axle,wheel_axle_nose0,Wheel bearing,Nose wheel axle at fork
+c5m,track_guide_L15,Flap guide rail L,hull,Flap track fixed L,Guide in flap carriage and fixed housing
+c5m,track_guide_L21.8,Flap guide rail L,hull,Flap track fixed L,Guide in flap carriage and fixed housing
+c5m,track_guide_L25.1,Flap guide rail L,hull,Flap track fixed L,Guide in flap carriage and fixed housing
+c5m,track_guide_L6.3,Flap guide rail L,hull,Flap track fixed L,Guide in flap carriage and fixed housing
+c5m,track_guide_R15,Flap guide rail R,hull,Flap track fixed R,Guide in flap carriage and fixed housing
+c5m,track_guide_R21.8,Flap guide rail R,hull,Flap track fixed R,Guide in flap carriage and fixed housing
+c5m,track_guide_R25.1,Flap guide rail R,hull,Flap track fixed R,Guide in flap carriage and fixed housing
+c5m,track_guide_R6.3,Flap guide rail R,hull,Flap track fixed R,Guide in flap carriage and fixed housing
+c5m,turn_truck_Lfront,Lfront axle,wheel_axle_Lfront0,Rotor disc,Truck axle on bearing and brake
+c5m,turn_truck_Lfront,Lfront axle,wheel_axle_Lfront1,Rotor disc,Truck axle on bearing and brake
+c5m,turn_truck_Lfront,Lfront axle,wheel_axle_Lfront1,Wheel bearing,Truck axle on bearing and brake
+c5m,turn_truck_Lrear,Lrear axle,wheel_axle_Lrear0,Rotor disc,Truck axle on bearing and brake
+c5m,turn_truck_Lrear,Lrear axle,wheel_axle_Lrear1,Rotor disc,Truck axle on bearing and brake
+c5m,turn_truck_Lrear,Lrear axle,wheel_axle_Lrear1,Wheel bearing,Truck axle on bearing and brake
+c5m,turn_truck_Rfront,Rfront axle,wheel_axle_Rfront0,Rotor disc,Truck axle on bearing and brake
+c5m,turn_truck_Rfront,Rfront axle,wheel_axle_Rfront1,Rotor disc,Truck axle on bearing and brake
+c5m,turn_truck_Rfront,Rfront axle,wheel_axle_Rfront1,Wheel bearing,Truck axle on bearing and brake
+c5m,turn_truck_Rrear,Rrear axle,wheel_axle_Rrear0,Rotor disc,Truck axle on bearing and brake
+c5m,turn_truck_Rrear,Rrear axle,wheel_axle_Rrear1,Rotor disc,Truck axle on bearing and brake
+c5m,turn_truck_Rrear,Rrear axle,wheel_axle_Rrear1,Wheel bearing,Truck axle on bearing and brake
+c5m,visor,Hinged nose visor,hull,Forward fuselage,Nose loading door compression seal
+c5m,visor,Visor pin,visor_guide_-1_piston,visor_guide_-1_piston,"Visor actuator, rod and clevis"
+c5m,visor,Visor pin,visor_guide_1_piston,visor_guide_1_piston,"Visor actuator, rod and clevis"
+c5m,visor,Visor seal,hull,Forward fuselage,Nose loading door compression seal
+c5m,visor_guide_-1_barrel,visor_guide_-1_barrel,hull,Lift jack cap,"Visor actuator, rod and clevis"
+c5m,visor_guide_-1_barrel,visor_guide_-1_barrel,hull,Lift jack clevis,"Visor actuator, rod and clevis"
+c5m,visor_guide_-1_barrel,visor_guide_-1_barrel,visor_guide_-1_piston,visor_guide_-1_piston,"Visor actuator, rod and clevis"
+c5m,visor_guide_-1_piston,visor_guide_-1_piston,hull,Lift jack cap,"Visor actuator, rod and clevis"
+c5m,visor_guide_-1_piston,visor_guide_-1_piston,hull,Lift jack clevis,"Visor actuator, rod and clevis"
+c5m,visor_guide_1_barrel,visor_guide_1_barrel,hull,Lift jack cap,"Visor actuator, rod and clevis"
+c5m,visor_guide_1_barrel,visor_guide_1_barrel,hull,Lift jack clevis,"Visor actuator, rod and clevis"
+c5m,visor_guide_1_barrel,visor_guide_1_barrel,visor_guide_1_piston,visor_guide_1_piston,"Visor actuator, rod and clevis"
+c5m,visor_guide_1_piston,visor_guide_1_piston,hull,Lift jack cap,"Visor actuator, rod and clevis"
+c5m,visor_guide_1_piston,visor_guide_1_piston,hull,Lift jack clevis,"Visor actuator, rod and clevis"
+an124,brace_L00,Drag brace,brace_L01,Drag brace,Drag stay linkage
+an124,brace_L00,Drag brace,hull,Stay mount,Drag stay linkage
+an124,brace_L00,Knee,brace_L01,Drag brace,Drag stay linkage
+an124,brace_L00,Stay bush,hull,Stay mount,Drag stay linkage
+an124,brace_L01,Drag brace,gear_L0,Drag tongue,Drag stay linkage
+an124,brace_L01,Stay bush,gear_L0,Drag tongue,Drag stay linkage
+an124,brace_L10,Drag brace,brace_L11,Drag brace,Drag stay linkage
+an124,brace_L10,Drag brace,hull,Stay mount,Drag stay linkage
+an124,brace_L10,Knee,brace_L11,Drag brace,Drag stay linkage
+an124,brace_L10,Stay bush,hull,Stay mount,Drag stay linkage
+an124,brace_L11,Drag brace,gear_L1,Drag tongue,Drag stay linkage
+an124,brace_L11,Stay bush,gear_L1,Drag tongue,Drag stay linkage
+an124,brace_L20,Drag brace,brace_L21,Drag brace,Drag stay linkage
+an124,brace_L20,Drag brace,hull,Stay mount,Drag stay linkage
+an124,brace_L20,Knee,brace_L21,Drag brace,Drag stay linkage
+an124,brace_L20,Stay bush,hull,Stay mount,Drag stay linkage
+an124,brace_L21,Drag brace,gear_L2,Drag tongue,Drag stay linkage
+an124,brace_L21,Stay bush,gear_L2,Drag tongue,Drag stay linkage
+an124,brace_L30,Drag brace,brace_L31,Drag brace,Drag stay linkage
+an124,brace_L30,Drag brace,hull,Stay mount,Drag stay linkage
+an124,brace_L30,Knee,brace_L31,Drag brace,Drag stay linkage
+an124,brace_L30,Stay bush,hull,Stay mount,Drag stay linkage
+an124,brace_L31,Drag brace,gear_L3,Drag tongue,Drag stay linkage
+an124,brace_L31,Stay bush,gear_L3,Drag tongue,Drag stay linkage
+an124,brace_L40,Drag brace,brace_L41,Drag brace,Drag stay linkage
+an124,brace_L40,Drag brace,hull,Stay mount,Drag stay linkage
+an124,brace_L40,Knee,brace_L41,Drag brace,Drag stay linkage
+an124,brace_L40,Stay bush,hull,Stay mount,Drag stay linkage
+an124,brace_L41,Drag brace,gear_L4,Drag tongue,Drag stay linkage
+an124,brace_L41,Stay bush,gear_L4,Drag tongue,Drag stay linkage
+an124,brace_R00,Drag brace,brace_R01,Drag brace,Drag stay linkage
+an124,brace_R00,Drag brace,hull,Stay mount,Drag stay linkage
+an124,brace_R00,Knee,brace_R01,Drag brace,Drag stay linkage
+an124,brace_R00,Stay bush,hull,Stay mount,Drag stay linkage
+an124,brace_R01,Drag brace,gear_R0,Drag tongue,Drag stay linkage
+an124,brace_R01,Stay bush,gear_R0,Drag tongue,Drag stay linkage
+an124,brace_R10,Drag brace,brace_R11,Drag brace,Drag stay linkage
+an124,brace_R10,Drag brace,hull,Stay mount,Drag stay linkage
+an124,brace_R10,Knee,brace_R11,Drag brace,Drag stay linkage
+an124,brace_R10,Stay bush,hull,Stay mount,Drag stay linkage
+an124,brace_R11,Drag brace,gear_R1,Drag tongue,Drag stay linkage
+an124,brace_R11,Stay bush,gear_R1,Drag tongue,Drag stay linkage
+an124,brace_R20,Drag brace,brace_R21,Drag brace,Drag stay linkage
+an124,brace_R20,Drag brace,hull,Stay mount,Drag stay linkage
+an124,brace_R20,Knee,brace_R21,Drag brace,Drag stay linkage
+an124,brace_R20,Stay bush,hull,Stay mount,Drag stay linkage
+an124,brace_R21,Drag brace,gear_R2,Drag tongue,Drag stay linkage
+an124,brace_R21,Stay bush,gear_R2,Drag tongue,Drag stay linkage
+an124,brace_R30,Drag brace,brace_R31,Drag brace,Drag stay linkage
+an124,brace_R30,Drag brace,hull,Stay mount,Drag stay linkage
+an124,brace_R30,Knee,brace_R31,Drag brace,Drag stay linkage
+an124,brace_R30,Stay bush,hull,Stay mount,Drag stay linkage
+an124,brace_R31,Drag brace,gear_R3,Drag tongue,Drag stay linkage
+an124,brace_R31,Stay bush,gear_R3,Drag tongue,Drag stay linkage
+an124,brace_R40,Drag brace,brace_R41,Drag brace,Drag stay linkage
+an124,brace_R40,Drag brace,hull,Stay mount,Drag stay linkage
+an124,brace_R40,Knee,brace_R41,Drag brace,Drag stay linkage
+an124,brace_R40,Stay bush,hull,Stay mount,Drag stay linkage
+an124,brace_R41,Drag brace,gear_R4,Drag tongue,Drag stay linkage
+an124,brace_R41,Stay bush,gear_R4,Drag tongue,Drag stay linkage
+an124,clamshell_L,Shell pin,hull,Shell pedestal,Aft door bearing
+an124,clamshell_R,Shell pin,hull,Shell pedestal,Aft door bearing
+an124,flap_L0,Fowler leaf,rail_flap_L0,Track bracket,Flap guide in bracket
+an124,flap_L0,Fowler leaf,rail_flap_L0,Track pin,Flap guide in bracket
+an124,flap_L0,Fowler leaf,rail_flap_L0,Track piston,Flap guide in bracket
+an124,flap_L1,Fowler leaf,rail_flap_L1,Track bracket,Flap guide in bracket
+an124,flap_L1,Fowler leaf,rail_flap_L1,Track pin,Flap guide in bracket
+an124,flap_L1,Fowler leaf,rail_flap_L1,Track piston,Flap guide in bracket
+an124,flap_L2,Fowler leaf,rail_flap_L2,Track bracket,Flap guide in bracket
+an124,flap_L2,Fowler leaf,rail_flap_L2,Track pin,Flap guide in bracket
+an124,flap_L2,Fowler leaf,rail_flap_L2,Track piston,Flap guide in bracket
+an124,flap_R0,Fowler leaf,rail_flap_R0,Track bracket,Flap guide in bracket
+an124,flap_R0,Fowler leaf,rail_flap_R0,Track pin,Flap guide in bracket
+an124,flap_R0,Fowler leaf,rail_flap_R0,Track piston,Flap guide in bracket
+an124,flap_R1,Fowler leaf,rail_flap_R1,Track bracket,Flap guide in bracket
+an124,flap_R1,Fowler leaf,rail_flap_R1,Track pin,Flap guide in bracket
+an124,flap_R1,Fowler leaf,rail_flap_R1,Track piston,Flap guide in bracket
+an124,flap_R2,Fowler leaf,rail_flap_R2,Track bracket,Flap guide in bracket
+an124,flap_R2,Fowler leaf,rail_flap_R2,Track pin,Flap guide in bracket
+an124,flap_R2,Fowler leaf,rail_flap_R2,Track piston,Flap guide in bracket
+an124,gear_L0,Upper barrel,hull,Bearing web,Strut pivot and fork
+an124,gear_L0,Upper barrel,hull,Trunnion,Strut pivot and fork
+an124,gear_L1,Upper barrel,hull,Bearing web,Strut pivot and fork
+an124,gear_L1,Upper barrel,hull,Trunnion,Strut pivot and fork
+an124,gear_L2,Upper barrel,hull,Bearing web,Strut pivot and fork
+an124,gear_L2,Upper barrel,hull,Trunnion,Strut pivot and fork
+an124,gear_L3,Upper barrel,hull,Bearing web,Strut pivot and fork
+an124,gear_L3,Upper barrel,hull,Trunnion,Strut pivot and fork
+an124,gear_L4,Upper barrel,hull,Bearing web,Strut pivot and fork
+an124,gear_L4,Upper barrel,hull,Trunnion,Strut pivot and fork
+an124,gear_NL,Piston,steer_NL,Fork,Strut pivot and fork
+an124,gear_NL,Torque link,steer_NL,Fork,Strut pivot and fork
+an124,gear_NL,Upper barrel,hull,Bearing web,Strut pivot and fork
+an124,gear_NL,Upper barrel,hull,Trunnion,Strut pivot and fork
+an124,gear_NL,Upper barrel,kneel_NL,Trunnion sleeve,Strut pivot and fork
+an124,gear_NR,Piston,steer_NR,Fork,Strut pivot and fork
+an124,gear_NR,Torque link,steer_NR,Fork,Strut pivot and fork
+an124,gear_NR,Upper barrel,hull,Bearing web,Strut pivot and fork
+an124,gear_NR,Upper barrel,hull,Trunnion,Strut pivot and fork
+an124,gear_NR,Upper barrel,kneel_NR,Trunnion sleeve,Strut pivot and fork
+an124,gear_R0,Upper barrel,hull,Bearing web,Strut pivot and fork
+an124,gear_R0,Upper barrel,hull,Trunnion,Strut pivot and fork
+an124,gear_R1,Upper barrel,hull,Bearing web,Strut pivot and fork
+an124,gear_R1,Upper barrel,hull,Trunnion,Strut pivot and fork
+an124,gear_R2,Upper barrel,hull,Bearing web,Strut pivot and fork
+an124,gear_R2,Upper barrel,hull,Trunnion,Strut pivot and fork
+an124,gear_R3,Upper barrel,hull,Bearing web,Strut pivot and fork
+an124,gear_R3,Upper barrel,hull,Trunnion,Strut pivot and fork
+an124,gear_R4,Upper barrel,hull,Bearing web,Strut pivot and fork
+an124,gear_R4,Upper barrel,hull,Trunnion,Strut pivot and fork
+an124,hoist_L,Lift eye,hull,Lift bearing,Nose visor pin and lift bearing
+an124,hoist_L3,Rod end,visor,Lift bearing,Nose visor pin and lift bearing
+an124,hoist_R,Lift eye,hull,Lift bearing,Nose visor pin and lift bearing
+an124,hoist_R3,Rod end,visor,Lift bearing,Nose visor pin and lift bearing
+an124,kneel_NL,Trunnion sleeve,hull,Bearing web,Strut pivot and fork
+an124,kneel_NL,Trunnion sleeve,hull,Trunnion,Strut pivot and fork
+an124,kneel_NR,Trunnion sleeve,hull,Bearing web,Strut pivot and fork
+an124,kneel_NR,Trunnion sleeve,hull,Trunnion,Strut pivot and fork
+an124,lift_L3,Jack tube,shoe_L,Ankle,Kneeling shoe ankle
+an124,lift_R3,Jack tube,shoe_R,Ankle,Kneeling shoe ankle
+an124,oleo_L0,Piston,steer_L0,Fork,Strut pivot and fork
+an124,oleo_L0,Torque link,steer_L0,Fork,Strut pivot and fork
+an124,oleo_L1,Piston,steer_L1,Fork,Strut pivot and fork
+an124,oleo_L1,Torque link,steer_L1,Fork,Strut pivot and fork
+an124,oleo_L2,Axle,wheel_L2,Axle cap,Hub and brake on axle
+an124,oleo_L2,Axle,wheel_L2,Flange,Hub and brake on axle
+an124,oleo_L2,Axle,wheel_L2,Main hub,Hub and brake on axle
+an124,oleo_L2,Brake pack,wheel_L2,Brake vent,Hub and brake on axle
+an124,oleo_L2,Brake pack,wheel_L2,Flange,Hub and brake on axle
+an124,oleo_L2,Brake pack,wheel_L2,Main hub,Hub and brake on axle
+an124,oleo_L3,Axle,wheel_L3,Axle cap,Hub and brake on axle
+an124,oleo_L3,Axle,wheel_L3,Flange,Hub and brake on axle
+an124,oleo_L3,Axle,wheel_L3,Main hub,Hub and brake on axle
+an124,oleo_L3,Brake pack,wheel_L3,Brake vent,Hub and brake on axle
+an124,oleo_L3,Brake pack,wheel_L3,Flange,Hub and brake on axle
+an124,oleo_L3,Brake pack,wheel_L3,Main hub,Hub and brake on axle
+an124,oleo_L4,Axle,wheel_L4,Axle cap,Hub and brake on axle
+an124,oleo_L4,Axle,wheel_L4,Flange,Hub and brake on axle
+an124,oleo_L4,Axle,wheel_L4,Main hub,Hub and brake on axle
+an124,oleo_L4,Brake pack,wheel_L4,Brake vent,Hub and brake on axle
+an124,oleo_L4,Brake pack,wheel_L4,Flange,Hub and brake on axle
+an124,oleo_L4,Brake pack,wheel_L4,Main hub,Hub and brake on axle
+an124,oleo_R0,Piston,steer_R0,Fork,Strut pivot and fork
+an124,oleo_R0,Torque link,steer_R0,Fork,Strut pivot and fork
+an124,oleo_R1,Piston,steer_R1,Fork,Strut pivot and fork
+an124,oleo_R1,Torque link,steer_R1,Fork,Strut pivot and fork
+an124,oleo_R2,Axle,wheel_R2,Axle cap,Hub and brake on axle
+an124,oleo_R2,Axle,wheel_R2,Flange,Hub and brake on axle
+an124,oleo_R2,Axle,wheel_R2,Main hub,Hub and brake on axle
+an124,oleo_R2,Brake pack,wheel_R2,Brake vent,Hub and brake on axle
+an124,oleo_R2,Brake pack,wheel_R2,Flange,Hub and brake on axle
+an124,oleo_R2,Brake pack,wheel_R2,Main hub,Hub and brake on axle
+an124,oleo_R3,Axle,wheel_R3,Axle cap,Hub and brake on axle
+an124,oleo_R3,Axle,wheel_R3,Flange,Hub and brake on axle
+an124,oleo_R3,Axle,wheel_R3,Main hub,Hub and brake on axle
+an124,oleo_R3,Brake pack,wheel_R3,Brake vent,Hub and brake on axle
+an124,oleo_R3,Brake pack,wheel_R3,Flange,Hub and brake on axle
+an124,oleo_R3,Brake pack,wheel_R3,Main hub,Hub and brake on axle
+an124,oleo_R4,Axle,wheel_R4,Axle cap,Hub and brake on axle
+an124,oleo_R4,Axle,wheel_R4,Flange,Hub and brake on axle
+an124,oleo_R4,Axle,wheel_R4,Main hub,Hub and brake on axle
+an124,oleo_R4,Brake pack,wheel_R4,Brake vent,Hub and brake on axle
+an124,oleo_R4,Brake pack,wheel_R4,Flange,Hub and brake on axle
+an124,oleo_R4,Brake pack,wheel_R4,Main hub,Hub and brake on axle
+an124,rail_slat_L0,Track pin,hull,Wing torsion box,Slat guide inside leading-edge socket
+an124,rail_slat_L0,Track pin,slat_L0,Slat,Slat guide inside leading-edge socket
+an124,rail_slat_L0,Track piston,hull,Wing torsion box,Slat guide inside leading-edge socket
+an124,rail_slat_L0,Track piston,slat_L0,Slat,Slat guide inside leading-edge socket
+an124,rail_slat_L1,Track pin,hull,Wing torsion box,Slat guide inside leading-edge socket
+an124,rail_slat_L1,Track pin,slat_L1,Slat,Slat guide inside leading-edge socket
+an124,rail_slat_L1,Track piston,hull,Wing torsion box,Slat guide inside leading-edge socket
+an124,rail_slat_L1,Track piston,slat_L1,Slat,Slat guide inside leading-edge socket
+an124,rail_slat_L2,Track pin,hull,Wing torsion box,Slat guide inside leading-edge socket
+an124,rail_slat_L2,Track pin,slat_L2,Slat,Slat guide inside leading-edge socket
+an124,rail_slat_L2,Track piston,hull,Wing torsion box,Slat guide inside leading-edge socket
+an124,rail_slat_L2,Track piston,slat_L2,Slat,Slat guide inside leading-edge socket
+an124,rail_slat_L3,Track pin,hull,Wing torsion box,Slat guide inside leading-edge socket
+an124,rail_slat_L3,Track pin,slat_L3,Slat,Slat guide inside leading-edge socket
+an124,rail_slat_L3,Track piston,hull,Wing torsion box,Slat guide inside leading-edge socket
+an124,rail_slat_L3,Track piston,slat_L3,Slat,Slat guide inside leading-edge socket
+an124,rail_slat_L4,Track pin,hull,Outboard spar,Slat guide inside leading-edge socket
+an124,rail_slat_L4,Track pin,hull,Wing torsion box,Slat guide inside leading-edge socket
+an124,rail_slat_L4,Track pin,slat_L4,Slat,Slat guide inside leading-edge socket
+an124,rail_slat_L4,Track piston,hull,Outboard spar,Slat guide inside leading-edge socket
+an124,rail_slat_L4,Track piston,hull,Wing torsion box,Slat guide inside leading-edge socket
+an124,rail_slat_L4,Track piston,slat_L4,Slat,Slat guide inside leading-edge socket
+an124,rail_slat_L5,Track pin,hull,Outboard spar,Slat guide inside leading-edge socket
+an124,rail_slat_L5,Track pin,slat_L5,Slat,Slat guide inside leading-edge socket
+an124,rail_slat_L5,Track piston,hull,Outboard spar,Slat guide inside leading-edge socket
+an124,rail_slat_L5,Track piston,slat_L5,Slat,Slat guide inside leading-edge socket
+an124,rail_slat_R0,Track pin,hull,Wing torsion box,Slat guide inside leading-edge socket
+an124,rail_slat_R0,Track pin,slat_R0,Slat,Slat guide inside leading-edge socket
+an124,rail_slat_R0,Track piston,hull,Wing torsion box,Slat guide inside leading-edge socket
+an124,rail_slat_R0,Track piston,slat_R0,Slat,Slat guide inside leading-edge socket
+an124,rail_slat_R1,Track pin,hull,Wing torsion box,Slat guide inside leading-edge socket
+an124,rail_slat_R1,Track pin,slat_R1,Slat,Slat guide inside leading-edge socket
+an124,rail_slat_R1,Track piston,hull,Wing torsion box,Slat guide inside leading-edge socket
+an124,rail_slat_R1,Track piston,slat_R1,Slat,Slat guide inside leading-edge socket
+an124,rail_slat_R2,Track pin,hull,Wing torsion box,Slat guide inside leading-edge socket
+an124,rail_slat_R2,Track pin,slat_R2,Slat,Slat guide inside leading-edge socket
+an124,rail_slat_R2,Track piston,hull,Wing torsion box,Slat guide inside leading-edge socket
+an124,rail_slat_R2,Track piston,slat_R2,Slat,Slat guide inside leading-edge socket
+an124,rail_slat_R3,Track pin,hull,Wing torsion box,Slat guide inside leading-edge socket
+an124,rail_slat_R3,Track pin,slat_R3,Slat,Slat guide inside leading-edge socket
+an124,rail_slat_R3,Track piston,hull,Wing torsion box,Slat guide inside leading-edge socket
+an124,rail_slat_R3,Track piston,slat_R3,Slat,Slat guide inside leading-edge socket
+an124,rail_slat_R4,Track pin,hull,Outboard spar,Slat guide inside leading-edge socket
+an124,rail_slat_R4,Track pin,hull,Wing torsion box,Slat guide inside leading-edge socket
+an124,rail_slat_R4,Track pin,slat_R4,Slat,Slat guide inside leading-edge socket
+an124,rail_slat_R4,Track piston,hull,Outboard spar,Slat guide inside leading-edge socket
+an124,rail_slat_R4,Track piston,hull,Wing torsion box,Slat guide inside leading-edge socket
+an124,rail_slat_R4,Track piston,slat_R4,Slat,Slat guide inside leading-edge socket
+an124,rail_slat_R5,Track pin,hull,Outboard spar,Slat guide inside leading-edge socket
+an124,rail_slat_R5,Track pin,slat_R5,Slat,Slat guide inside leading-edge socket
+an124,rail_slat_R5,Track piston,hull,Outboard spar,Slat guide inside leading-edge socket
+an124,rail_slat_R5,Track piston,slat_R5,Slat,Slat guide inside leading-edge socket
+an124,rear_lid,Rear spindle,hull,Roof lug,Aft door bearing
+an124,steer_L0,Axle,wheel_L0,Axle cap,Hub and brake on axle
+an124,steer_L0,Axle,wheel_L0,Flange,Hub and brake on axle
+an124,steer_L0,Axle,wheel_L0,Main hub,Hub and brake on axle
+an124,steer_L0,Brake pack,wheel_L0,Brake vent,Hub and brake on axle
+an124,steer_L0,Brake pack,wheel_L0,Flange,Hub and brake on axle
+an124,steer_L0,Brake pack,wheel_L0,Main hub,Hub and brake on axle
+an124,steer_L1,Axle,wheel_L1,Axle cap,Hub and brake on axle
+an124,steer_L1,Axle,wheel_L1,Flange,Hub and brake on axle
+an124,steer_L1,Axle,wheel_L1,Main hub,Hub and brake on axle
+an124,steer_L1,Brake pack,wheel_L1,Brake vent,Hub and brake on axle
+an124,steer_L1,Brake pack,wheel_L1,Flange,Hub and brake on axle
+an124,steer_L1,Brake pack,wheel_L1,Main hub,Hub and brake on axle
+an124,steer_NL,Axle,wheel_NL,Axle cap,Hub and brake on axle
+an124,steer_NL,Axle,wheel_NL,Flange,Hub and brake on axle
+an124,steer_NL,Axle,wheel_NL,Nose hub,Hub and brake on axle
+an124,steer_NR,Axle,wheel_NR,Axle cap,Hub and brake on axle
+an124,steer_NR,Axle,wheel_NR,Flange,Hub and brake on axle
+an124,steer_NR,Axle,wheel_NR,Nose hub,Hub and brake on axle
+an124,steer_R0,Axle,wheel_R0,Axle cap,Hub and brake on axle
+an124,steer_R0,Axle,wheel_R0,Flange,Hub and brake on axle
+an124,steer_R0,Axle,wheel_R0,Main hub,Hub and brake on axle
+an124,steer_R0,Brake pack,wheel_R0,Brake vent,Hub and brake on axle
+an124,steer_R0,Brake pack,wheel_R0,Flange,Hub and brake on axle
+an124,steer_R0,Brake pack,wheel_R0,Main hub,Hub and brake on axle
+an124,steer_R1,Axle,wheel_R1,Axle cap,Hub and brake on axle
+an124,steer_R1,Axle,wheel_R1,Flange,Hub and brake on axle
+an124,steer_R1,Axle,wheel_R1,Main hub,Hub and brake on axle
+an124,steer_R1,Brake pack,wheel_R1,Brake vent,Hub and brake on axle
+an124,steer_R1,Brake pack,wheel_R1,Flange,Hub and brake on axle
+an124,steer_R1,Brake pack,wheel_R1,Main hub,Hub and brake on axle
+an124,visor,Brow pin,hull,Brow socket,Nose visor pin and lift bearing
+c5a,aft_petal_L,Aft clamshell L ink,hull,Aft crown,Aft petal to crown edge
+c5a,aft_petal_L,Aft clamshell L porcelain,hull,Aft crown,Aft petal to crown edge
+c5a,aft_petal_R,Aft clamshell R ink,hull,Aft crown,Aft petal to crown edge
+c5a,aft_petal_R,Aft clamshell R porcelain,hull,Aft crown,Aft petal to crown edge
+c5a,bay_door_Lfront_47,bay_door_Lfront_47,fold_bay_door_Lfront_47,fold_bay_door_Lfront_47,Folding leaf seam
+c5a,bay_door_Lrear_47,bay_door_Lrear_47,fold_bay_door_Lrear_47,fold_bay_door_Lrear_47,Folding leaf seam
+c5a,bay_door_Lrear_73,bay_door_Lrear_73,hull,Bay surround Lrear,Bay door to surround edge
+c5a,bay_door_Rfront_47,bay_door_Rfront_47,fold_bay_door_Rfront_47,fold_bay_door_Rfront_47,Folding leaf seam
+c5a,bay_door_Rfront_73,bay_door_Rfront_73,fold_bay_door_Rfront_73,fold_bay_door_Rfront_73,Folding leaf seam
+c5a,bay_door_Rfront_73,bay_door_Rfront_73,hull,Bay surround Rfront,Bay door to surround edge
+c5a,bay_door_Rrear_47,bay_door_Rrear_47,fold_bay_door_Rrear_47,fold_bay_door_Rrear_47,Folding leaf seam
+c5a,bay_door_Rrear_73,bay_door_Rrear_73,fold_bay_door_Rrear_73,fold_bay_door_Rrear_73,Folding leaf seam
+c5a,bay_door_Rrear_73,bay_door_Rrear_73,hull,Bay surround Rrear,Bay door to surround edge
+c5a,bay_door_nose_66,bay_door_nose_66,fold_bay_door_nose_66,fold_bay_door_nose_66,Folding leaf seam
+c5a,bay_door_nose_66,bay_door_nose_66,hull,Bay surround nose skin,Bay door to surround edge
+c5a,bay_door_nose_78,bay_door_nose_78,fold_bay_door_nose_78,fold_bay_door_nose_78,Folding leaf seam
+c5a,bay_door_nose_78,bay_door_nose_78,hull,Bay surround nose,Bay door to surround edge
+c5a,flaps_L0,Flap track aft L,track_guide_L6.3,Flap guide rail L,Guide in flap carriage and fixed housing
+c5a,flaps_L2,Flap track aft L,track_guide_L15,Flap guide rail L,Guide in flap carriage and fixed housing
+c5a,flaps_L2,Track carriage L,track_guide_L15,Flap guide rail L,Guide in flap carriage and fixed housing
+c5a,flaps_L3,Flap track aft L,track_guide_L21.8,Flap guide rail L,Guide in flap carriage and fixed housing
+c5a,flaps_L3,Flap track aft L,track_guide_L25.1,Flap guide rail L,Guide in flap carriage and fixed housing
+c5a,flaps_L3,Track carriage L,track_guide_L21.8,Flap guide rail L,Guide in flap carriage and fixed housing
+c5a,flaps_L3,Track carriage L,track_guide_L25.1,Flap guide rail L,Guide in flap carriage and fixed housing
+c5a,flaps_R0,Flap track aft R,track_guide_R6.3,Flap guide rail R,Guide in flap carriage and fixed housing
+c5a,flaps_R2,Flap track aft R,track_guide_R15,Flap guide rail R,Guide in flap carriage and fixed housing
+c5a,flaps_R2,Track carriage R,track_guide_R15,Flap guide rail R,Guide in flap carriage and fixed housing
+c5a,flaps_R3,Flap track aft R,track_guide_R21.8,Flap guide rail R,Guide in flap carriage and fixed housing
+c5a,flaps_R3,Flap track aft R,track_guide_R25.1,Flap guide rail R,Guide in flap carriage and fixed housing
+c5a,flaps_R3,Track carriage R,track_guide_R21.8,Flap guide rail R,Guide in flap carriage and fixed housing
+c5a,flaps_R3,Track carriage R,track_guide_R25.1,Flap guide rail R,Guide in flap carriage and fixed housing
+c5a,fold_bay_door_nose_66,fold_bay_door_nose_66,hull,Bay surround nose skin,Bay door to surround edge
+c5a,fold_bay_door_nose_78,fold_bay_door_nose_78,hull,Bay surround nose,Bay door to surround edge
+c5a,kneeling_sleeve_0,Gland ring,hull,Nose trunnion sleeve,Telescopic nose strut at fork and gland
+c5a,kneeling_sleeve_0,Gland ring,kneeling_sleeve_1,Gland ring,Telescopic nose strut at fork and gland
+c5a,kneeling_sleeve_0,Gland ring,kneeling_sleeve_1,Nose telescope,Telescopic nose strut at fork and gland
+c5a,kneeling_sleeve_0,Gland ring,retract_nose,Lower fork,Telescopic nose strut at fork and gland
+c5a,kneeling_sleeve_0,Gland ring,retract_nose,Nose fork,Telescopic nose strut at fork and gland
+c5a,kneeling_sleeve_0,Nose telescope,hull,Nose trunnion sleeve,Telescopic nose strut at fork and gland
+c5a,kneeling_sleeve_0,Nose telescope,kneeling_sleeve_1,Gland ring,Telescopic nose strut at fork and gland
+c5a,kneeling_sleeve_0,Nose telescope,kneeling_sleeve_1,Nose telescope,Telescopic nose strut at fork and gland
+c5a,kneeling_sleeve_0,Nose telescope,retract_nose,Lower fork,Telescopic nose strut at fork and gland
+c5a,kneeling_sleeve_0,Nose telescope,retract_nose,Nose fork,Telescopic nose strut at fork and gland
+c5a,kneeling_sleeve_1,Gland ring,hull,Nose trunnion sleeve,Telescopic nose strut at fork and gland
+c5a,kneeling_sleeve_1,Gland ring,retract_nose,Lower fork,Telescopic nose strut at fork and gland
+c5a,kneeling_sleeve_1,Gland ring,retract_nose,Nose fork,Telescopic nose strut at fork and gland
+c5a,kneeling_sleeve_1,Nose telescope,hull,Nose trunnion sleeve,Telescopic nose strut at fork and gland
+c5a,kneeling_sleeve_1,Nose telescope,retract_nose,Lower fork,Telescopic nose strut at fork and gland
+c5a,kneeling_sleeve_1,Nose telescope,retract_nose,Nose fork,Telescopic nose strut at fork and gland
+c5a,retract_Lfront,Crosshead beam,hull,Crosshead lift rail,Sliding crosshead and trunnions
+c5a,retract_Lfront,Crosshead beam,hull,Lfront fixed trunnion sleeve,Sliding crosshead and trunnions
+c5a,retract_Lfront,Lfront oleo piston,hull,Lfront fixed trunnion sleeve,Kneeling truck piston and steering joint
+c5a,retract_Lfront,Lfront oleo piston,turn_truck_Lfront,Truck beam Lfront,Kneeling truck piston and steering joint
+c5a,retract_Lfront,Lfront steering knuckle,turn_truck_Lfront,Truck beam Lfront,Kneeling truck piston and steering joint
+c5a,retract_Lfront,Lift guide liner,hull,Crosshead lift rail,Sliding crosshead and trunnions
+c5a,retract_Lrear,Crosshead beam,hull,Crosshead lift rail,Sliding crosshead and trunnions
+c5a,retract_Lrear,Crosshead beam,hull,Lrear fixed trunnion sleeve,Sliding crosshead and trunnions
+c5a,retract_Lrear,Lift guide liner,hull,Crosshead lift rail,Sliding crosshead and trunnions
+c5a,retract_Lrear,Lrear oleo piston,hull,Lrear fixed trunnion sleeve,Kneeling truck piston and steering joint
+c5a,retract_Lrear,Lrear oleo piston,steer_Lrear,Lrear steering knuckle,Kneeling truck piston and steering joint
+c5a,retract_Lrear,Lrear oleo piston,turn_truck_Lrear,Truck beam Lrear,Kneeling truck piston and steering joint
+c5a,retract_Rfront,Crosshead beam,hull,Crosshead lift rail,Sliding crosshead and trunnions
+c5a,retract_Rfront,Crosshead beam,hull,Rfront fixed trunnion sleeve,Sliding crosshead and trunnions
+c5a,retract_Rfront,Lift guide liner,hull,Crosshead lift rail,Sliding crosshead and trunnions
+c5a,retract_Rfront,Rfront oleo piston,hull,Rfront fixed trunnion sleeve,Kneeling truck piston and steering joint
+c5a,retract_Rfront,Rfront oleo piston,turn_truck_Rfront,Truck beam Rfront,Kneeling truck piston and steering joint
+c5a,retract_Rfront,Rfront steering knuckle,turn_truck_Rfront,Truck beam Rfront,Kneeling truck piston and steering joint
+c5a,retract_Rrear,Crosshead beam,hull,Crosshead lift rail,Sliding crosshead and trunnions
+c5a,retract_Rrear,Crosshead beam,hull,Rrear fixed trunnion sleeve,Sliding crosshead and trunnions
+c5a,retract_Rrear,Lift guide liner,hull,Crosshead lift rail,Sliding crosshead and trunnions
+c5a,retract_Rrear,Rrear oleo piston,hull,Rrear fixed trunnion sleeve,Kneeling truck piston and steering joint
+c5a,retract_Rrear,Rrear oleo piston,steer_Rrear,Rrear steering knuckle,Kneeling truck piston and steering joint
+c5a,retract_Rrear,Rrear oleo piston,turn_truck_Rrear,Truck beam Rrear,Kneeling truck piston and steering joint
+c5a,retract_nose,Lower fork,hull,Nose trunnion sleeve,Telescopic nose strut at fork and gland
+c5a,retract_nose,Lower fork,steer_nose,nose axle,Telescopic nose strut at fork and gland
+c5a,retract_nose,Nose fork,hull,Nose trunnion sleeve,Telescopic nose strut at fork and gland
+c5a,retract_nose,Nose fork,steer_nose,nose axle,Telescopic nose strut at fork and gland
+c5a,stabilizer_trim_L,T-tail stabilizer L,hull,Fin head fairing,Trimmable stabilizer pivot within fin cap
+c5a,stabilizer_trim_L,T-tail stabilizer L,hull,Swept vertical stabilizer,Trimmable stabilizer pivot within fin cap
+c5a,stabilizer_trim_L,T-tail stabilizer L,stabilizer_trim_R,T-tail stabilizer R,Trimmable stabilizer pivot within fin cap
+c5a,stabilizer_trim_R,T-tail stabilizer R,hull,Fin head fairing,Trimmable stabilizer pivot within fin cap
+c5a,stabilizer_trim_R,T-tail stabilizer R,hull,Swept vertical stabilizer,Trimmable stabilizer pivot within fin cap
+c5a,steer_Lrear,Lrear steering knuckle,turn_truck_Lrear,Truck beam Lrear,Kneeling truck piston and steering joint
+c5a,steer_Rrear,Rrear steering knuckle,turn_truck_Rrear,Truck beam Rrear,Kneeling truck piston and steering joint
+c5a,steer_nose,nose axle,hull,Nose trunnion sleeve,Nose wheel axle at fork
+c5a,steer_nose,nose axle,wheel_axle_nose0,Wheel bearing,Nose wheel axle at fork
+c5a,track_guide_L15,Flap guide rail L,hull,Flap track fixed L,Guide in flap carriage and fixed housing
+c5a,track_guide_L21.8,Flap guide rail L,hull,Flap track fixed L,Guide in flap carriage and fixed housing
+c5a,track_guide_L25.1,Flap guide rail L,hull,Flap track fixed L,Guide in flap carriage and fixed housing
+c5a,track_guide_L6.3,Flap guide rail L,hull,Flap track fixed L,Guide in flap carriage and fixed housing
+c5a,track_guide_R15,Flap guide rail R,hull,Flap track fixed R,Guide in flap carriage and fixed housing
+c5a,track_guide_R21.8,Flap guide rail R,hull,Flap track fixed R,Guide in flap carriage and fixed housing
+c5a,track_guide_R25.1,Flap guide rail R,hull,Flap track fixed R,Guide in flap carriage and fixed housing
+c5a,track_guide_R6.3,Flap guide rail R,hull,Flap track fixed R,Guide in flap carriage and fixed housing
+c5a,turn_truck_Lfront,Lfront axle,wheel_axle_Lfront0,Rotor disc,Truck axle on bearing and brake
+c5a,turn_truck_Lfront,Lfront axle,wheel_axle_Lfront1,Rotor disc,Truck axle on bearing and brake
+c5a,turn_truck_Lfront,Lfront axle,wheel_axle_Lfront1,Wheel bearing,Truck axle on bearing and brake
+c5a,turn_truck_Lrear,Lrear axle,wheel_axle_Lrear0,Rotor disc,Truck axle on bearing and brake
+c5a,turn_truck_Lrear,Lrear axle,wheel_axle_Lrear1,Rotor disc,Truck axle on bearing and brake
+c5a,turn_truck_Lrear,Lrear axle,wheel_axle_Lrear1,Wheel bearing,Truck axle on bearing and brake
+c5a,turn_truck_Rfront,Rfront axle,wheel_axle_Rfront0,Rotor disc,Truck axle on bearing and brake
+c5a,turn_truck_Rfront,Rfront axle,wheel_axle_Rfront1,Rotor disc,Truck axle on bearing and brake
+c5a,turn_truck_Rfront,Rfront axle,wheel_axle_Rfront1,Wheel bearing,Truck axle on bearing and brake
+c5a,turn_truck_Rrear,Rrear axle,wheel_axle_Rrear0,Rotor disc,Truck axle on bearing and brake
+c5a,turn_truck_Rrear,Rrear axle,wheel_axle_Rrear1,Rotor disc,Truck axle on bearing and brake
+c5a,turn_truck_Rrear,Rrear axle,wheel_axle_Rrear1,Wheel bearing,Truck axle on bearing and brake
+c5a,visor,Hinged nose visor porcelain,hull,Forward fuselage porcelain,Nose loading door compression seal
+c5a,visor,Hinged nose visor skin,hull,Forward fuselage skin,Nose loading door compression seal
+c5a,visor,Visor pin,visor_guide_-1_piston,visor_guide_-1_piston,"Visor actuator, rod and clevis"
+c5a,visor,Visor pin,visor_guide_1_piston,visor_guide_1_piston,"Visor actuator, rod and clevis"
+c5a,visor,Visor seal,hull,Forward fuselage ink,Nose loading door compression seal
+c5a,visor,Visor seal,hull,Forward fuselage porcelain,Nose loading door compression seal
+c5a,visor,Visor seal,hull,Forward fuselage skin,Nose loading door compression seal
+c5a,visor_guide_-1_barrel,visor_guide_-1_barrel,hull,Lift jack cap,"Visor actuator, rod and clevis"
+c5a,visor_guide_-1_barrel,visor_guide_-1_barrel,hull,Lift jack clevis,"Visor actuator, rod and clevis"
+c5a,visor_guide_-1_barrel,visor_guide_-1_barrel,visor_guide_-1_piston,visor_guide_-1_piston,"Visor actuator, rod and clevis"
+c5a,visor_guide_-1_piston,visor_guide_-1_piston,hull,Lift jack cap,"Visor actuator, rod and clevis"
+c5a,visor_guide_-1_piston,visor_guide_-1_piston,hull,Lift jack clevis,"Visor actuator, rod and clevis"
+c5a,visor_guide_1_barrel,visor_guide_1_barrel,hull,Lift jack cap,"Visor actuator, rod and clevis"
+c5a,visor_guide_1_barrel,visor_guide_1_barrel,hull,Lift jack clevis,"Visor actuator, rod and clevis"
+c5a,visor_guide_1_barrel,visor_guide_1_barrel,visor_guide_1_piston,visor_guide_1_piston,"Visor actuator, rod and clevis"
+c5a,visor_guide_1_piston,visor_guide_1_piston,hull,Lift jack cap,"Visor actuator, rod and clevis"
+c5a,visor_guide_1_piston,visor_guide_1_piston,hull,Lift jack clevis,"Visor actuator, rod and clevis"
+c5b,aft_petal_L,Aft clamshell L,hull,Aft crown,Aft petal to crown edge
+c5b,aft_petal_R,Aft clamshell R,hull,Aft crown,Aft petal to crown edge
+c5b,bay_door_Lfront_47,bay_door_Lfront_47,fold_bay_door_Lfront_47,fold_bay_door_Lfront_47,Folding leaf seam
+c5b,bay_door_Lrear_47,bay_door_Lrear_47,fold_bay_door_Lrear_47,fold_bay_door_Lrear_47,Folding leaf seam
+c5b,bay_door_Lrear_73,bay_door_Lrear_73,hull,Bay surround Lrear,Bay door to surround edge
+c5b,bay_door_Rfront_47,bay_door_Rfront_47,fold_bay_door_Rfront_47,fold_bay_door_Rfront_47,Folding leaf seam
+c5b,bay_door_Rfront_73,bay_door_Rfront_73,fold_bay_door_Rfront_73,fold_bay_door_Rfront_73,Folding leaf seam
+c5b,bay_door_Rfront_73,bay_door_Rfront_73,hull,Bay surround Rfront,Bay door to surround edge
+c5b,bay_door_Rrear_47,bay_door_Rrear_47,fold_bay_door_Rrear_47,fold_bay_door_Rrear_47,Folding leaf seam
+c5b,bay_door_Rrear_73,bay_door_Rrear_73,fold_bay_door_Rrear_73,fold_bay_door_Rrear_73,Folding leaf seam
+c5b,bay_door_Rrear_73,bay_door_Rrear_73,hull,Bay surround Rrear,Bay door to surround edge
+c5b,bay_door_nose_66,bay_door_nose_66,fold_bay_door_nose_66,fold_bay_door_nose_66,Folding leaf seam
+c5b,bay_door_nose_66,bay_door_nose_66,hull,Bay surround nose,Bay door to surround edge
+c5b,bay_door_nose_78,bay_door_nose_78,fold_bay_door_nose_78,fold_bay_door_nose_78,Folding leaf seam
+c5b,bay_door_nose_78,bay_door_nose_78,hull,Bay surround nose,Bay door to surround edge
+c5b,flaps_L0,Flap track aft L,track_guide_L6.3,Flap guide rail L,Guide in flap carriage and fixed housing
+c5b,flaps_L2,Flap track aft L,track_guide_L15,Flap guide rail L,Guide in flap carriage and fixed housing
+c5b,flaps_L2,Track carriage L,track_guide_L15,Flap guide rail L,Guide in flap carriage and fixed housing
+c5b,flaps_L3,Flap track aft L,track_guide_L21.8,Flap guide rail L,Guide in flap carriage and fixed housing
+c5b,flaps_L3,Flap track aft L,track_guide_L25.1,Flap guide rail L,Guide in flap carriage and fixed housing
+c5b,flaps_L3,Track carriage L,track_guide_L21.8,Flap guide rail L,Guide in flap carriage and fixed housing
+c5b,flaps_L3,Track carriage L,track_guide_L25.1,Flap guide rail L,Guide in flap carriage and fixed housing
+c5b,flaps_R0,Flap track aft R,track_guide_R6.3,Flap guide rail R,Guide in flap carriage and fixed housing
+c5b,flaps_R2,Flap track aft R,track_guide_R15,Flap guide rail R,Guide in flap carriage and fixed housing
+c5b,flaps_R2,Track carriage R,track_guide_R15,Flap guide rail R,Guide in flap carriage and fixed housing
+c5b,flaps_R3,Flap track aft R,track_guide_R21.8,Flap guide rail R,Guide in flap carriage and fixed housing
+c5b,flaps_R3,Flap track aft R,track_guide_R25.1,Flap guide rail R,Guide in flap carriage and fixed housing
+c5b,flaps_R3,Track carriage R,track_guide_R21.8,Flap guide rail R,Guide in flap carriage and fixed housing
+c5b,flaps_R3,Track carriage R,track_guide_R25.1,Flap guide rail R,Guide in flap carriage and fixed housing
+c5b,fold_bay_door_nose_66,fold_bay_door_nose_66,hull,Bay surround nose,Bay door to surround edge
+c5b,fold_bay_door_nose_78,fold_bay_door_nose_78,hull,Bay surround nose,Bay door to surround edge
+c5b,kneeling_sleeve_0,Gland ring,hull,Nose trunnion sleeve,Telescopic nose strut at fork and gland
+c5b,kneeling_sleeve_0,Gland ring,kneeling_sleeve_1,Gland ring,Telescopic nose strut at fork and gland
+c5b,kneeling_sleeve_0,Gland ring,kneeling_sleeve_1,Nose telescope,Telescopic nose strut at fork and gland
+c5b,kneeling_sleeve_0,Gland ring,retract_nose,Lower fork,Telescopic nose strut at fork and gland
+c5b,kneeling_sleeve_0,Gland ring,retract_nose,Nose fork,Telescopic nose strut at fork and gland
+c5b,kneeling_sleeve_0,Nose telescope,hull,Nose trunnion sleeve,Telescopic nose strut at fork and gland
+c5b,kneeling_sleeve_0,Nose telescope,kneeling_sleeve_1,Gland ring,Telescopic nose strut at fork and gland
+c5b,kneeling_sleeve_0,Nose telescope,kneeling_sleeve_1,Nose telescope,Telescopic nose strut at fork and gland
+c5b,kneeling_sleeve_0,Nose telescope,retract_nose,Lower fork,Telescopic nose strut at fork and gland
+c5b,kneeling_sleeve_0,Nose telescope,retract_nose,Nose fork,Telescopic nose strut at fork and gland
+c5b,kneeling_sleeve_1,Gland ring,hull,Nose trunnion sleeve,Telescopic nose strut at fork and gland
+c5b,kneeling_sleeve_1,Gland ring,retract_nose,Lower fork,Telescopic nose strut at fork and gland
+c5b,kneeling_sleeve_1,Gland ring,retract_nose,Nose fork,Telescopic nose strut at fork and gland
+c5b,kneeling_sleeve_1,Nose telescope,hull,Nose trunnion sleeve,Telescopic nose strut at fork and gland
+c5b,kneeling_sleeve_1,Nose telescope,retract_nose,Lower fork,Telescopic nose strut at fork and gland
+c5b,kneeling_sleeve_1,Nose telescope,retract_nose,Nose fork,Telescopic nose strut at fork and gland
+c5b,retract_Lfront,Crosshead beam,hull,Crosshead lift rail,Sliding crosshead and trunnions
+c5b,retract_Lfront,Crosshead beam,hull,Lfront fixed trunnion sleeve,Sliding crosshead and trunnions
+c5b,retract_Lfront,Lfront oleo piston,hull,Lfront fixed trunnion sleeve,Kneeling truck piston and steering joint
+c5b,retract_Lfront,Lfront oleo piston,turn_truck_Lfront,Truck beam Lfront,Kneeling truck piston and steering joint
+c5b,retract_Lfront,Lfront steering knuckle,turn_truck_Lfront,Truck beam Lfront,Kneeling truck piston and steering joint
+c5b,retract_Lfront,Lift guide liner,hull,Crosshead lift rail,Sliding crosshead and trunnions
+c5b,retract_Lrear,Crosshead beam,hull,Crosshead lift rail,Sliding crosshead and trunnions
+c5b,retract_Lrear,Crosshead beam,hull,Lrear fixed trunnion sleeve,Sliding crosshead and trunnions
+c5b,retract_Lrear,Lift guide liner,hull,Crosshead lift rail,Sliding crosshead and trunnions
+c5b,retract_Lrear,Lrear oleo piston,hull,Lrear fixed trunnion sleeve,Kneeling truck piston and steering joint
+c5b,retract_Lrear,Lrear oleo piston,steer_Lrear,Lrear steering knuckle,Kneeling truck piston and steering joint
+c5b,retract_Lrear,Lrear oleo piston,turn_truck_Lrear,Truck beam Lrear,Kneeling truck piston and steering joint
+c5b,retract_Rfront,Crosshead beam,hull,Crosshead lift rail,Sliding crosshead and trunnions
+c5b,retract_Rfront,Crosshead beam,hull,Rfront fixed trunnion sleeve,Sliding crosshead and trunnions
+c5b,retract_Rfront,Lift guide liner,hull,Crosshead lift rail,Sliding crosshead and trunnions
+c5b,retract_Rfront,Rfront oleo piston,hull,Rfront fixed trunnion sleeve,Kneeling truck piston and steering joint
+c5b,retract_Rfront,Rfront oleo piston,turn_truck_Rfront,Truck beam Rfront,Kneeling truck piston and steering joint
+c5b,retract_Rfront,Rfront steering knuckle,turn_truck_Rfront,Truck beam Rfront,Kneeling truck piston and steering joint
+c5b,retract_Rrear,Crosshead beam,hull,Crosshead lift rail,Sliding crosshead and trunnions
+c5b,retract_Rrear,Crosshead beam,hull,Rrear fixed trunnion sleeve,Sliding crosshead and trunnions
+c5b,retract_Rrear,Lift guide liner,hull,Crosshead lift rail,Sliding crosshead and trunnions
+c5b,retract_Rrear,Rrear oleo piston,hull,Rrear fixed trunnion sleeve,Kneeling truck piston and steering joint
+c5b,retract_Rrear,Rrear oleo piston,steer_Rrear,Rrear steering knuckle,Kneeling truck piston and steering joint
+c5b,retract_Rrear,Rrear oleo piston,turn_truck_Rrear,Truck beam Rrear,Kneeling truck piston and steering joint
+c5b,retract_nose,Lower fork,hull,Nose trunnion sleeve,Telescopic nose strut at fork and gland
+c5b,retract_nose,Lower fork,steer_nose,nose axle,Telescopic nose strut at fork and gland
+c5b,retract_nose,Nose fork,hull,Nose trunnion sleeve,Telescopic nose strut at fork and gland
+c5b,retract_nose,Nose fork,steer_nose,nose axle,Telescopic nose strut at fork and gland
+c5b,stabilizer_trim_L,T-tail stabilizer L,hull,Fin head fairing,Trimmable stabilizer pivot within fin cap
+c5b,stabilizer_trim_L,T-tail stabilizer L,hull,Swept vertical stabilizer,Trimmable stabilizer pivot within fin cap
+c5b,stabilizer_trim_L,T-tail stabilizer L,stabilizer_trim_R,T-tail stabilizer R,Trimmable stabilizer pivot within fin cap
+c5b,stabilizer_trim_R,T-tail stabilizer R,hull,Fin head fairing,Trimmable stabilizer pivot within fin cap
+c5b,stabilizer_trim_R,T-tail stabilizer R,hull,Swept vertical stabilizer,Trimmable stabilizer pivot within fin cap
+c5b,steer_Lrear,Lrear steering knuckle,turn_truck_Lrear,Truck beam Lrear,Kneeling truck piston and steering joint
+c5b,steer_Rrear,Rrear steering knuckle,turn_truck_Rrear,Truck beam Rrear,Kneeling truck piston and steering joint
+c5b,steer_nose,nose axle,hull,Nose trunnion sleeve,Nose wheel axle at fork
+c5b,steer_nose,nose axle,wheel_axle_nose0,Wheel bearing,Nose wheel axle at fork
+c5b,track_guide_L15,Flap guide rail L,hull,Flap track fixed L,Guide in flap carriage and fixed housing
+c5b,track_guide_L21.8,Flap guide rail L,hull,Flap track fixed L,Guide in flap carriage and fixed housing
+c5b,track_guide_L25.1,Flap guide rail L,hull,Flap track fixed L,Guide in flap carriage and fixed housing
+c5b,track_guide_L6.3,Flap guide rail L,hull,Flap track fixed L,Guide in flap carriage and fixed housing
+c5b,track_guide_R15,Flap guide rail R,hull,Flap track fixed R,Guide in flap carriage and fixed housing
+c5b,track_guide_R21.8,Flap guide rail R,hull,Flap track fixed R,Guide in flap carriage and fixed housing
+c5b,track_guide_R25.1,Flap guide rail R,hull,Flap track fixed R,Guide in flap carriage and fixed housing
+c5b,track_guide_R6.3,Flap guide rail R,hull,Flap track fixed R,Guide in flap carriage and fixed housing
+c5b,turn_truck_Lfront,Lfront axle,wheel_axle_Lfront0,Rotor disc,Truck axle on bearing and brake
+c5b,turn_truck_Lfront,Lfront axle,wheel_axle_Lfront1,Rotor disc,Truck axle on bearing and brake
+c5b,turn_truck_Lfront,Lfront axle,wheel_axle_Lfront1,Wheel bearing,Truck axle on bearing and brake
+c5b,turn_truck_Lrear,Lrear axle,wheel_axle_Lrear0,Rotor disc,Truck axle on bearing and brake
+c5b,turn_truck_Lrear,Lrear axle,wheel_axle_Lrear1,Rotor disc,Truck axle on bearing and brake
+c5b,turn_truck_Lrear,Lrear axle,wheel_axle_Lrear1,Wheel bearing,Truck axle on bearing and brake
+c5b,turn_truck_Rfront,Rfront axle,wheel_axle_Rfront0,Rotor disc,Truck axle on bearing and brake
+c5b,turn_truck_Rfront,Rfront axle,wheel_axle_Rfront1,Rotor disc,Truck axle on bearing and brake
+c5b,turn_truck_Rfront,Rfront axle,wheel_axle_Rfront1,Wheel bearing,Truck axle on bearing and brake
+c5b,turn_truck_Rrear,Rrear axle,wheel_axle_Rrear0,Rotor disc,Truck axle on bearing and brake
+c5b,turn_truck_Rrear,Rrear axle,wheel_axle_Rrear1,Rotor disc,Truck axle on bearing and brake
+c5b,turn_truck_Rrear,Rrear axle,wheel_axle_Rrear1,Wheel bearing,Truck axle on bearing and brake
+c5b,visor,Hinged nose visor,hull,Forward fuselage,Nose loading door compression seal
+c5b,visor,Visor pin,visor_guide_-1_piston,visor_guide_-1_piston,"Visor actuator, rod and clevis"
+c5b,visor,Visor pin,visor_guide_1_piston,visor_guide_1_piston,"Visor actuator, rod and clevis"
+c5b,visor,Visor seal,hull,Forward fuselage,Nose loading door compression seal
+c5b,visor_guide_-1_barrel,visor_guide_-1_barrel,hull,Lift jack cap,"Visor actuator, rod and clevis"
+c5b,visor_guide_-1_barrel,visor_guide_-1_barrel,hull,Lift jack clevis,"Visor actuator, rod and clevis"
+c5b,visor_guide_-1_barrel,visor_guide_-1_barrel,visor_guide_-1_piston,visor_guide_-1_piston,"Visor actuator, rod and clevis"
+c5b,visor_guide_-1_piston,visor_guide_-1_piston,hull,Lift jack cap,"Visor actuator, rod and clevis"
+c5b,visor_guide_-1_piston,visor_guide_-1_piston,hull,Lift jack clevis,"Visor actuator, rod and clevis"
+c5b,visor_guide_1_barrel,visor_guide_1_barrel,hull,Lift jack cap,"Visor actuator, rod and clevis"
+c5b,visor_guide_1_barrel,visor_guide_1_barrel,hull,Lift jack clevis,"Visor actuator, rod and clevis"
+c5b,visor_guide_1_barrel,visor_guide_1_barrel,visor_guide_1_piston,visor_guide_1_piston,"Visor actuator, rod and clevis"
+c5b,visor_guide_1_piston,visor_guide_1_piston,hull,Lift jack cap,"Visor actuator, rod and clevis"
+c5b,visor_guide_1_piston,visor_guide_1_piston,hull,Lift jack clevis,"Visor actuator, rod and clevis"
+c5c,aft_petal_L,Aft clamshell L,hull,Aft crown,Aft petal to crown edge
+c5c,aft_petal_R,Aft clamshell R,hull,Aft crown,Aft petal to crown edge
+c5c,bay_door_Lfront_47,bay_door_Lfront_47,fold_bay_door_Lfront_47,fold_bay_door_Lfront_47,Folding leaf seam
+c5c,bay_door_Lrear_47,bay_door_Lrear_47,fold_bay_door_Lrear_47,fold_bay_door_Lrear_47,Folding leaf seam
+c5c,bay_door_Lrear_73,bay_door_Lrear_73,hull,Bay surround Lrear,Bay door to surround edge
+c5c,bay_door_Rfront_47,bay_door_Rfront_47,fold_bay_door_Rfront_47,fold_bay_door_Rfront_47,Folding leaf seam
+c5c,bay_door_Rfront_73,bay_door_Rfront_73,fold_bay_door_Rfront_73,fold_bay_door_Rfront_73,Folding leaf seam
+c5c,bay_door_Rfront_73,bay_door_Rfront_73,hull,Bay surround Rfront,Bay door to surround edge
+c5c,bay_door_Rrear_47,bay_door_Rrear_47,fold_bay_door_Rrear_47,fold_bay_door_Rrear_47,Folding leaf seam
+c5c,bay_door_Rrear_73,bay_door_Rrear_73,fold_bay_door_Rrear_73,fold_bay_door_Rrear_73,Folding leaf seam
+c5c,bay_door_Rrear_73,bay_door_Rrear_73,hull,Bay surround Rrear,Bay door to surround edge
+c5c,bay_door_nose_66,bay_door_nose_66,fold_bay_door_nose_66,fold_bay_door_nose_66,Folding leaf seam
+c5c,bay_door_nose_66,bay_door_nose_66,hull,Bay surround nose,Bay door to surround edge
+c5c,bay_door_nose_78,bay_door_nose_78,fold_bay_door_nose_78,fold_bay_door_nose_78,Folding leaf seam
+c5c,bay_door_nose_78,bay_door_nose_78,hull,Bay surround nose,Bay door to surround edge
+c5c,flaps_L0,Flap track aft L,track_guide_L6.3,Flap guide rail L,Guide in flap carriage and fixed housing
+c5c,flaps_L2,Flap track aft L,track_guide_L15,Flap guide rail L,Guide in flap carriage and fixed housing
+c5c,flaps_L2,Track carriage L,track_guide_L15,Flap guide rail L,Guide in flap carriage and fixed housing
+c5c,flaps_L3,Flap track aft L,track_guide_L21.8,Flap guide rail L,Guide in flap carriage and fixed housing
+c5c,flaps_L3,Flap track aft L,track_guide_L25.1,Flap guide rail L,Guide in flap carriage and fixed housing
+c5c,flaps_L3,Track carriage L,track_guide_L21.8,Flap guide rail L,Guide in flap carriage and fixed housing
+c5c,flaps_L3,Track carriage L,track_guide_L25.1,Flap guide rail L,Guide in flap carriage and fixed housing
+c5c,flaps_R0,Flap track aft R,track_guide_R6.3,Flap guide rail R,Guide in flap carriage and fixed housing
+c5c,flaps_R2,Flap track aft R,track_guide_R15,Flap guide rail R,Guide in flap carriage and fixed housing
+c5c,flaps_R2,Track carriage R,track_guide_R15,Flap guide rail R,Guide in flap carriage and fixed housing
+c5c,flaps_R3,Flap track aft R,track_guide_R21.8,Flap guide rail R,Guide in flap carriage and fixed housing
+c5c,flaps_R3,Flap track aft R,track_guide_R25.1,Flap guide rail R,Guide in flap carriage and fixed housing
+c5c,flaps_R3,Track carriage R,track_guide_R21.8,Flap guide rail R,Guide in flap carriage and fixed housing
+c5c,flaps_R3,Track carriage R,track_guide_R25.1,Flap guide rail R,Guide in flap carriage and fixed housing
+c5c,fold_bay_door_nose_66,fold_bay_door_nose_66,hull,Bay surround nose,Bay door to surround edge
+c5c,fold_bay_door_nose_78,fold_bay_door_nose_78,hull,Bay surround nose,Bay door to surround edge
+c5c,kneeling_sleeve_0,Gland ring,hull,Nose trunnion sleeve,Telescopic nose strut at fork and gland
+c5c,kneeling_sleeve_0,Gland ring,kneeling_sleeve_1,Gland ring,Telescopic nose strut at fork and gland
+c5c,kneeling_sleeve_0,Gland ring,kneeling_sleeve_1,Nose telescope,Telescopic nose strut at fork and gland
+c5c,kneeling_sleeve_0,Gland ring,retract_nose,Lower fork,Telescopic nose strut at fork and gland
+c5c,kneeling_sleeve_0,Gland ring,retract_nose,Nose fork,Telescopic nose strut at fork and gland
+c5c,kneeling_sleeve_0,Nose telescope,hull,Nose trunnion sleeve,Telescopic nose strut at fork and gland
+c5c,kneeling_sleeve_0,Nose telescope,kneeling_sleeve_1,Gland ring,Telescopic nose strut at fork and gland
+c5c,kneeling_sleeve_0,Nose telescope,kneeling_sleeve_1,Nose telescope,Telescopic nose strut at fork and gland
+c5c,kneeling_sleeve_0,Nose telescope,retract_nose,Lower fork,Telescopic nose strut at fork and gland
+c5c,kneeling_sleeve_0,Nose telescope,retract_nose,Nose fork,Telescopic nose strut at fork and gland
+c5c,kneeling_sleeve_1,Gland ring,hull,Nose trunnion sleeve,Telescopic nose strut at fork and gland
+c5c,kneeling_sleeve_1,Gland ring,retract_nose,Lower fork,Telescopic nose strut at fork and gland
+c5c,kneeling_sleeve_1,Gland ring,retract_nose,Nose fork,Telescopic nose strut at fork and gland
+c5c,kneeling_sleeve_1,Nose telescope,hull,Nose trunnion sleeve,Telescopic nose strut at fork and gland
+c5c,kneeling_sleeve_1,Nose telescope,retract_nose,Lower fork,Telescopic nose strut at fork and gland
+c5c,kneeling_sleeve_1,Nose telescope,retract_nose,Nose fork,Telescopic nose strut at fork and gland
+c5c,retract_Lfront,Crosshead beam,hull,Crosshead lift rail,Sliding crosshead and trunnions
+c5c,retract_Lfront,Crosshead beam,hull,Lfront fixed trunnion sleeve,Sliding crosshead and trunnions
+c5c,retract_Lfront,Lfront oleo piston,hull,Lfront fixed trunnion sleeve,Kneeling truck piston and steering joint
+c5c,retract_Lfront,Lfront oleo piston,turn_truck_Lfront,Truck beam Lfront,Kneeling truck piston and steering joint
+c5c,retract_Lfront,Lfront steering knuckle,turn_truck_Lfront,Truck beam Lfront,Kneeling truck piston and steering joint
+c5c,retract_Lfront,Lift guide liner,hull,Crosshead lift rail,Sliding crosshead and trunnions
+c5c,retract_Lrear,Crosshead beam,hull,Crosshead lift rail,Sliding crosshead and trunnions
+c5c,retract_Lrear,Crosshead beam,hull,Lrear fixed trunnion sleeve,Sliding crosshead and trunnions
+c5c,retract_Lrear,Lift guide liner,hull,Crosshead lift rail,Sliding crosshead and trunnions
+c5c,retract_Lrear,Lrear oleo piston,hull,Lrear fixed trunnion sleeve,Kneeling truck piston and steering joint
+c5c,retract_Lrear,Lrear oleo piston,steer_Lrear,Lrear steering knuckle,Kneeling truck piston and steering joint
+c5c,retract_Lrear,Lrear oleo piston,turn_truck_Lrear,Truck beam Lrear,Kneeling truck piston and steering joint
+c5c,retract_Rfront,Crosshead beam,hull,Crosshead lift rail,Sliding crosshead and trunnions
+c5c,retract_Rfront,Crosshead beam,hull,Rfront fixed trunnion sleeve,Sliding crosshead and trunnions
+c5c,retract_Rfront,Lift guide liner,hull,Crosshead lift rail,Sliding crosshead and trunnions
+c5c,retract_Rfront,Rfront oleo piston,hull,Rfront fixed trunnion sleeve,Kneeling truck piston and steering joint
+c5c,retract_Rfront,Rfront oleo piston,turn_truck_Rfront,Truck beam Rfront,Kneeling truck piston and steering joint
+c5c,retract_Rfront,Rfront steering knuckle,turn_truck_Rfront,Truck beam Rfront,Kneeling truck piston and steering joint
+c5c,retract_Rrear,Crosshead beam,hull,Crosshead lift rail,Sliding crosshead and trunnions
+c5c,retract_Rrear,Crosshead beam,hull,Rrear fixed trunnion sleeve,Sliding crosshead and trunnions
+c5c,retract_Rrear,Lift guide liner,hull,Crosshead lift rail,Sliding crosshead and trunnions
+c5c,retract_Rrear,Rrear oleo piston,hull,Rrear fixed trunnion sleeve,Kneeling truck piston and steering joint
+c5c,retract_Rrear,Rrear oleo piston,steer_Rrear,Rrear steering knuckle,Kneeling truck piston and steering joint
+c5c,retract_Rrear,Rrear oleo piston,turn_truck_Rrear,Truck beam Rrear,Kneeling truck piston and steering joint
+c5c,retract_nose,Lower fork,hull,Nose trunnion sleeve,Telescopic nose strut at fork and gland
+c5c,retract_nose,Lower fork,steer_nose,nose axle,Telescopic nose strut at fork and gland
+c5c,retract_nose,Nose fork,hull,Nose trunnion sleeve,Telescopic nose strut at fork and gland
+c5c,retract_nose,Nose fork,steer_nose,nose axle,Telescopic nose strut at fork and gland
+c5c,stabilizer_trim_L,T-tail stabilizer L,hull,Swept vertical stabilizer,Trimmable stabilizer pivot within fin cap
+c5c,stabilizer_trim_L,T-tail stabilizer L,stabilizer_trim_R,T-tail stabilizer R,Trimmable stabilizer pivot within fin cap
+c5c,stabilizer_trim_R,T-tail stabilizer R,hull,Swept vertical stabilizer,Trimmable stabilizer pivot within fin cap
+c5c,steer_Lrear,Lrear steering knuckle,turn_truck_Lrear,Truck beam Lrear,Kneeling truck piston and steering joint
+c5c,steer_Rrear,Rrear steering knuckle,turn_truck_Rrear,Truck beam Rrear,Kneeling truck piston and steering joint
+c5c,steer_nose,nose axle,hull,Nose trunnion sleeve,Nose wheel axle at fork
+c5c,steer_nose,nose axle,wheel_axle_nose0,Wheel bearing,Nose wheel axle at fork
+c5c,track_guide_L15,Flap guide rail L,hull,Flap track fixed L,Guide in flap carriage and fixed housing
+c5c,track_guide_L21.8,Flap guide rail L,hull,Flap track fixed L,Guide in flap carriage and fixed housing
+c5c,track_guide_L25.1,Flap guide rail L,hull,Flap track fixed L,Guide in flap carriage and fixed housing
+c5c,track_guide_L6.3,Flap guide rail L,hull,Flap track fixed L,Guide in flap carriage and fixed housing
+c5c,track_guide_R15,Flap guide rail R,hull,Flap track fixed R,Guide in flap carriage and fixed housing
+c5c,track_guide_R21.8,Flap guide rail R,hull,Flap track fixed R,Guide in flap carriage and fixed housing
+c5c,track_guide_R25.1,Flap guide rail R,hull,Flap track fixed R,Guide in flap carriage and fixed housing
+c5c,track_guide_R6.3,Flap guide rail R,hull,Flap track fixed R,Guide in flap carriage and fixed housing
+c5c,turn_truck_Lfront,Lfront axle,wheel_axle_Lfront0,Rotor disc,Truck axle on bearing and brake
+c5c,turn_truck_Lfront,Lfront axle,wheel_axle_Lfront1,Rotor disc,Truck axle on bearing and brake
+c5c,turn_truck_Lfront,Lfront axle,wheel_axle_Lfront1,Wheel bearing,Truck axle on bearing and brake
+c5c,turn_truck_Lrear,Lrear axle,wheel_axle_Lrear0,Rotor disc,Truck axle on bearing and brake
+c5c,turn_truck_Lrear,Lrear axle,wheel_axle_Lrear1,Rotor disc,Truck axle on bearing and brake
+c5c,turn_truck_Lrear,Lrear axle,wheel_axle_Lrear1,Wheel bearing,Truck axle on bearing and brake
+c5c,turn_truck_Rfront,Rfront axle,wheel_axle_Rfront0,Rotor disc,Truck axle on bearing and brake
+c5c,turn_truck_Rfront,Rfront axle,wheel_axle_Rfront1,Rotor disc,Truck axle on bearing and brake
+c5c,turn_truck_Rfront,Rfront axle,wheel_axle_Rfront1,Wheel bearing,Truck axle on bearing and brake
+c5c,turn_truck_Rrear,Rrear axle,wheel_axle_Rrear0,Rotor disc,Truck axle on bearing and brake
+c5c,turn_truck_Rrear,Rrear axle,wheel_axle_Rrear1,Rotor disc,Truck axle on bearing and brake
+c5c,turn_truck_Rrear,Rrear axle,wheel_axle_Rrear1,Wheel bearing,Truck axle on bearing and brake
+c5c,visor,Hinged nose visor,hull,Forward fuselage,Nose loading door compression seal
+c5c,visor,Visor pin,visor_guide_-1_piston,visor_guide_-1_piston,"Visor actuator, rod and clevis"
+c5c,visor,Visor pin,visor_guide_1_piston,visor_guide_1_piston,"Visor actuator, rod and clevis"
+c5c,visor,Visor seal,hull,Forward fuselage,Nose loading door compression seal
+c5c,visor_guide_-1_barrel,visor_guide_-1_barrel,hull,Lift jack cap,"Visor actuator, rod and clevis"
+c5c,visor_guide_-1_barrel,visor_guide_-1_barrel,hull,Lift jack clevis,"Visor actuator, rod and clevis"
+c5c,visor_guide_-1_barrel,visor_guide_-1_barrel,visor_guide_-1_piston,visor_guide_-1_piston,"Visor actuator, rod and clevis"
+c5c,visor_guide_-1_piston,visor_guide_-1_piston,hull,Lift jack cap,"Visor actuator, rod and clevis"
+c5c,visor_guide_-1_piston,visor_guide_-1_piston,hull,Lift jack clevis,"Visor actuator, rod and clevis"
+c5c,visor_guide_1_barrel,visor_guide_1_barrel,hull,Lift jack cap,"Visor actuator, rod and clevis"
+c5c,visor_guide_1_barrel,visor_guide_1_barrel,hull,Lift jack clevis,"Visor actuator, rod and clevis"
+c5c,visor_guide_1_barrel,visor_guide_1_barrel,visor_guide_1_piston,visor_guide_1_piston,"Visor actuator, rod and clevis"
+c5c,visor_guide_1_piston,visor_guide_1_piston,hull,Lift jack cap,"Visor actuator, rod and clevis"
+c5c,visor_guide_1_piston,visor_guide_1_piston,hull,Lift jack clevis,"Visor actuator, rod and clevis"

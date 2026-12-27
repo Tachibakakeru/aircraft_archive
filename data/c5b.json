@@ -163,7 +163,13 @@
       },
       "specs": [],
       "fact": {},
-      "bullets": [],
+      "bullets": [
+        {
+          "zh": "從後貨門往前看，地板兩側有繫留環，艙壁上可見內襯與管線。後段上方保留獨立運兵艙。",
+          "en": "Look forward from the rear ramp for tie-down rings along the floor and service lines along the lined sidewalls. The troop deck sits above the aft hold.",
+          "ja": "後部ランプから前方を見ると、床の両側に固定環、側壁に内張りと配管が見えます。後部上階には兵員室があります。"
+        }
+      ],
       "images": [
         {
           "src": "assets/reference/c5b/fuselage.jpg?v=18aa817006b3",

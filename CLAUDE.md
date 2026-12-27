@@ -542,3 +542,9 @@ A320neo 與 A321neo 共用建模程式。使用 Blender 依序執行 `tools/buil
 
 - 以 `models/blender/README.md` 的 v456 指令為準。Dreamlifter 要先跑 `build_lcf454.py` 再跑 `add_ground_access.py`，A321neo 跑 `build_airframe_batch.py -- --export a321n`。新附件在 `tools/transport456.py`，不由初版的獨立試作腳本覆寫。
 - 驗收時需由打開的擺尾看穿貨艙、由登機口看進客艙並沿走道檢視翼根。輪艙、翼盒與機腹整流罩均不得突出地板。貨艙斷面僅封下層，先退銷再擺尾。檢查站內模型用 Blender 跑 `check_transport456.py` 及 `check_legacy_interfaces.py`，再以 `python tools/check_jet454.py dreamlifter a321n` 比對 GLB。記錄固定接合處的 `transport456-contacts.csv` 只用於這兩架，發現新接觸要核對機構和畫面，不直接擴大容許清單。
+
+### v457 重型運輸機複檢
+
+- An-225 以 v454 的機構為底，執行 tools/mriya457.py 再匯出。機鼻前段輪艙封邊分左右掛在 forward-bay，不能固定在 visor，否則前輪會掃到。An-124-100 單獨以 tools/build_an124.py 建造。吊車不能擋住裝載通道。
+- C-5A／B／C／M 共用 tools/build_c5m_blender.py 與 tools/galaxy457.py。C 型保留太空貨運改裝後的高貨艙，不能套用運兵艙。檢查後貨門內框對上緣與升降舵根部對方向舵，包含配平和反向極限組合。引擎附件要檢查對既有設備及開罩行程。
+- 用 Blender 背景執行 tools/check_airlift457.py，指令與資料來源見 models/blender/README.md。airlift457-contacts.csv 只涵蓋這六型。對照鉸鏈與網格判讀新增或消失的接合，保留全收輪遮蔽、貨艙視線、全行程和 GLB 動畫檢查。

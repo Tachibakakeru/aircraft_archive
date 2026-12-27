@@ -1355,3 +1355,34 @@ python tools/check_jet454.py dreamlifter a321n
 - **A321neo 機構** 開啟客艙門可見入口、廚房、分隔板、座椅、行李櫃與走道。翼上兩處出口及第三對艙門位置留空。示意客艙 35 排共 210 席，並未複製某家航空公司的實際座位表。前後貨艙與散裝艙有裝載面、固定網、燈和定位件。另補主輪煞車、扭力連桿、支柱管路、滑行燈、引擎內側小翼與開罩附件。保留 A321neo 雙縫襟翼配置。
 - **驗收範圍** 站內網格逐通道每 1% 檢查並加入動作轉折點，旋轉件抽樣一週期，另檢查 51 個位置的組合動作。共用軸、鉸接、導軌等預期接合列於 `transport456-contacts.csv`，任何新增或消失的接合都需重查。用 `--report` 取得明細。以 `--geometry` 單獨檢查可見通道、翼根與地板和全收輪時每個輪胎頂點的上下左右遮蔽。另測試滑軌出入口和 GLB 動畫對位。裝配細節、截面輪廓、機匣附件、鎖銷分布及行程時間取展示近似。抽樣不涵蓋全部連續姿態，也不等於工程公差認證。
 - **收合與展開分開驗證** Dreamlifter 左右翼各兩片固定上蓋板銜接後樑和襟翼，收合時以兩側共 12 個翼展位置、各 14 條射線查漏光。滑軌行程另從翼下確認固定罩與隨動罩的間隙；滑軌插入罩內屬於導引接合。主貨艙入口從機尾朝前做 9 條視線檢查，A321neo 則沿客艙走道做 4 個高度的檢查。
+
+## v457 重型運輸機複檢｜2026-12-27
+
+- **An-225** 依 [Antonov 機史與尺寸](https://antonov.com/en/history/an-225-mriya?pubDate=20250916) 保留 84 × 88.4 × 18.2 m。[貨運手冊第 5 頁](https://www.antonov.com/en/file/V5hQc2hGrJGRs?inline=1#page=5) 圖面高度 18.1 m，兩者相差 0.1 m。採機史頁的高度。保留雙垂尾及前端進出，補吊車、側壁機件、雨刷、28 個主輪煞車組、六具 D-18T 附件，前輪艙前段各自帶封邊。保留原模型及授權聲明。
+- **An-124-100** 以 [Antonov 貨運手冊第 3 頁](https://www.antonov.com/en/file/V5hQc2hGrJGRs?inline=1#page=3)、[UR-82029 實拍](https://www.austrianwings.info/2011/05/fotobericht-an-124-in-linz/) 和本檔前述三視圖為準。保留前後貨橋與 24 輪，補吊車捲筒、滾輪、鋼索、繫留座、扶手、控制箱、引擎接頭與轉向管路。
+- **C-5A／B** 沿用 69-0014、86-0024 各自外觀及 TF39。[AMC 機型資料](https://www.amc.af.mil/About-Us/Fact-Sheets/Display/Article/977534/c-5-abc-galaxy-and-c-5m-super-galaxy/)、[TF39 實拍](https://faculty.ucr.edu/~chappell/INW/oldplanes/enginecase.shtml)。**C-5C** 按[太空貨運改裝](https://www.amc.af.mil/News/Article-Display/Article/872526/unique-c-5-completes-major-inspection/) 選擇換發前構型，後艙提高，沒有後段運兵艙。**C-5M** 按[美國空軍規格](https://www.af.mil/About-Us/Fact-Sheets/Display/Article/104492/c-5-abc-galaxy-c-5m-super-galaxy/)和[橫田裝載實拍](https://www.21af.amc.af.mil/News/Article-Display/Article/2820673/yokota-airmen-train-with-the-colossal-c-5m-super-galaxy/) 保留四具 F138／CF6 和五組起落架。四型均有 28 輪，補煞車盤、貨艙照明、繫留、防滑地板、掀鼻支座、門內框、雨刷和引擎罩內部。避開升降舵根部與方向舵、後貨門骨架與固定艙頂的交會區。
+- 內襯、吊車、燈具、管路、操作箱、鉸接及行程依可見外形和空間推估。吊車與開關為靜態細節。A／B／M 的上層以 10 排共 60 席局部示意，不能當作實機載客數。C 型艙頂高度與加寬曲面也為示意。參考照片未當作新貼圖散布。
+
+在根目錄用 PowerShell 重建。An-225 從上述 v454 完成版開始。An-124 已整合起落架與 D-18T。四型 Galaxy 的機組入口需在建模後補裝。
+
+```powershell
+function Invoke-AirliftBuild($scriptName, $aircraft) {
+    & D:/blender.exe -b --factory-startup --python-exit-code 1 -P "tools/$scriptName.py" -- $aircraft
+    if ($LASTEXITCODE) { throw "$scriptName $aircraft failed" }
+}
+python tools/mriya457.py
+Invoke-AirliftBuild build_an225_blender an225
+Invoke-AirliftBuild check_an225_clearance_blender an225
+Invoke-AirliftBuild build_an124 an124
+& D:/blender.exe -b --python-exit-code 1 -P tools/check_an124_motion.py -- 144
+foreach ($variant in 'c5a','c5b','c5c','c5m') {
+    Invoke-AirliftBuild build_c5m_blender $variant
+    Invoke-AirliftBuild add_ground_access $variant
+    & D:/blender.exe -b "models/blender/$variant.blend" --python-exit-code 1 -P tools/check_c5m_blender.py
+    Invoke-AirliftBuild check_ground_access $variant
+}
+& D:/blender.exe -b --python-exit-code 1 -P tools/check_engine_access.py -- an225 c5m an124 c5a c5b c5c --detail
+& D:/blender.exe -b --python-exit-code 1 -P tools/check_airlift457.py -- an225 c5m an124 c5a c5b c5c
+```
+
+檢查按每 1% 行程與轉折點取樣，風扇與輪胎另取 25 個位置。六組聯動各 51 個位置，包含襟翼、滑軌、縫翼、擾流板、副翼、收輪、反推、開罩和尾翼配平。每架查九條貨艙通道視線、全收輪胎面頂點四向遮蔽與 GLB 軌道。可加 --portable 或 --geometry 分開檢查。--report 供比較新版本，輸出至 models_src/qa457。以 airlift457-contacts.csv 核對預期機構接合，包含轉軸、套筒、滑軌、固定結構嵌合與門緣。測試無法涵蓋所有連續姿態、同一網格內部的自交或還原工程公差。

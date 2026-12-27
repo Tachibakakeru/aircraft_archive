@@ -109,7 +109,7 @@ def mesh(entry, pid, hinge=None, spec=None):
     geom = bpy.data.meshes.new(name)
     geom.from_pydata(verts,[],[indices[i:i+3] for i in range(0,len(indices),3)])
     geom.update()
-    if model_id=="an225" and name.startswith(("Cowl frame ","Powerplant ","Bypass cascade ","Strut ","Hold ")):
+    if model_id=="an225" and name.startswith(("Mriya ","Cowl frame ","Powerplant ","Bypass cascade ","Strut ","Hold ")):
         # Smooth the circumferential facets of small rods, but preserve
         # corners, flanges and end caps. Avoid duplicating each triangle's
         # vertices for flat normals in the portable GLB.

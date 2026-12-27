@@ -9,6 +9,7 @@ from mathutils import Matrix, Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import airliner_detail as hardware
+import galaxy457
 import build_dreamlifter_blender as d
 from export_blender_glb import export as export_glb
 
@@ -185,7 +186,7 @@ def fuselage():
         else:
             shell('Aft clamshell '+tag,51.015,70.28,a0,a1,'skin','fuselage',h)
     cargo_floor('Main cargo deck',11.69,50.83,2.49,2.9,2.9)
-    for s in range(12,51,3):
+    for s in range(18,51,3):
         for side in (-1,1):
             c.rod('Hold frame',(X(s),side*2.80,2.91),(X(s),side*3.17,6.85),.055,
                   d.M['steel'],'fuselage',sides=8)
@@ -222,6 +223,7 @@ def fuselage():
     joint('aft_pressure_door',pivot,(0,1,0),rad(-63),'loading','fuselage','aft_ramp',
           motion=[(0,0),(.74,0),(1,1)])
     cargo_floor('Pressure door ramp extension',57.061,LENGTH/2-tip.x,2.19,pivot.z+.118,tip.z,'aft_pressure_door')
+    galaxy457.cargo(ID,skin)
     # Individual flush panes fan out from the centre-post onto the flight deck sides.
     for side in (-1,1):
         for i,(a,b) in enumerate([(65,89),(45,64),(30,44),(22,29)]):
@@ -235,9 +237,15 @@ def fuselage():
                     p=skin(s,rad(theta),.040)
                     verts.append((p.x,side*p.y,p.z))
             mesh('Cockpit pane '+str(i),verts,d.grid_faces(6,6,False,False),'glass','windshield')
+            for row in (verts[:6],verts[-6:],verts[::6],verts[5::6]):
+                galaxy457.line('Windshield gasket',row,.021,'dark',part='windshield')
+            if i==0:
+                glass=[Vector(verts[n])+Vector((.012,side*.019,.047)) for n in (4,9,14,19,24)]
+                galaxy457.line('Wiper blade',glass,.026,'dark',part='windshield')
+                galaxy457.rod('Wiper arm',verts[1],glass[2],.021,'steel',part='windshield')
         # Outline the hinged visor along its actual model seam.
         last=None
-        for deg in range(-80,90,4):
+        for deg in range(-90,91,4):
             a=rad(deg)
             p=skin(seam(a),a,.01)
             p.y*=side
@@ -376,7 +384,7 @@ def wing(side):
     trim='stabilizer_trim_'+tag
     joint(trim,tail.point(0,.52),(0,1,0),rad(5),'trim','hstab')
     tail.solid('T-tail stabilizer '+tag,[0,6,13.38],0,.689,'skin','hstab',trim)
-    for i,(u,v) in enumerate([(.765,5.916),(6.084,13.38)]):
+    for i,(u,v) in enumerate([(1.245,5.916),(6.084,13.38)]):
         tail.hinged(f'elevator_{tag}{i}',u,v,.69,rad(22),'elevators','hstab','control',UP,parent=trim)
         knuckle(tail,f'elevator_{tag}{i}',.69)
 
@@ -430,6 +438,7 @@ def engine(side,u,tag):
         ring('Rounded inlet',[(.02,1.22),(0,1.28),(.09,1.39),(.40,1.46),(.993,1.474)],'skin')
         ring('Inlet liner',[(.02,1.22),(.2,1.19),(.91,1.18)],'edge')
     d.fan_cowl(ctr,tag,'CF6-80C2' if ID=='c5m' else 'TF39-GE-1C')
+    galaxy457.accessories(x,y,z,tag,ID=='c5m')
     hardware.plumbing((x-.66,y,z),.927,1.163)
     ring('Cascade vanes',[(2.16,1.37),(3.32,1.34)],'dark')
     for i in range(9):
@@ -492,6 +501,8 @@ def wheelset(tag, x, y, parent, nose):
         joint(h,(x+dx,y,r),(0,1,0),math.tau,'wheels','gear',truck)
         for dy in stations:
             hardware.wheel(tag,(x+dx,y+dy,r),h,r,.308 if nose else .40)
+            if not nose:
+                galaxy457.brakes(tag,x+dx,y+dy,r,h,1 if dy>0 else -1)
             # Hub holes make rotation visible without tyre markings.
             for k in range(5):
                 a=k*math.tau/5
@@ -713,6 +724,7 @@ def build():
             engine(side,u,tag+number)
         for s,pos in [(32.19,'front'),(38.08,'rear')]:
             gear(s,4.23*side,tag+pos)
+    galaxy457.flush()
     for ob in d.OBJECTS:ob['modelLabel']=True
     d.recalc_normals()
     anchors=dict(fuselage=(X(27),0,10),cockpit=(X(8),0,9.2),windshield=(X(6),1.2,8.5),

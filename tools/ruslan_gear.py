@@ -145,6 +145,11 @@ def running(tag,s,y,nose=False,steering=0):
         at=b+Vector((0,i*gap/2,0))
         if not nose:
             pin('Brake pack',b+Vector((0,.198*i,0)),b+Vector((0,.266*i,0)),.224,'dusk',low,32)
+            # Fixed brake lines travel with each steering fork, not with the spinning rim.
+            def hose(u,x,side):return arm(u)+Vector((x,side*i,0))
+            rail('Metered brake line',[hose(.79,.061,.052),hose(.865,.106,.064),
+                hose(.909,.137,.105),hose(.909,.14,.202)],.011,'dusk','gear',low)
+            pin('Brake union',hose(.909,.14,.144),hose(.909,.14,.192),.02,'chrome',low,n=6)
         braked_wheel('Nose' if nose else 'Main',at,wheel,r,w/1.023,cap=.02)
     if not nose:drag_link(tag,a,b,j)
 

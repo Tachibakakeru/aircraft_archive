@@ -220,7 +220,13 @@
         "en": "The model stows the rear ramp and airstair before kneeling. The pitch angle, hydraulic mechanisms and opening sequence are approximations based on loading guides and photographs.",
         "ja": "模型では地面に接する装備の干渉を防ぐため、前傾する前に後部ランプと搭乗はしごを格納する。前傾角、油圧機構、扉の作動順は荷役資料と写真からの推定。"
       },
-      "bullets": [],
+      "bullets": [
+        {
+          "zh": "沿著貨艙頂部的軌道可以找到吊車的滾輪與捲筒。機上吊運系統合計可吊起 30 公噸，地板上的繫留點用來固定貨物。",
+          "en": "Follow the ceiling rails to the trolley rollers and winch drums. The onboard crane system can lift 30 tonnes in total. Tie-downs secure the load to the floor.",
+          "ja": "天井のレールをたどると台車の車輪と巻き胴が見えます。機内クレーンの合計吊り上げ能力は30トンです。床の固定金具で貨物を保持します。"
+        }
+      ],
       "images": []
     },
     "gear": {

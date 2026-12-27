@@ -95,6 +95,19 @@ class D18:
         for t in (.25,pi-.25):
             body=self.polar(2.233,1.264,t)
             oval('Starter casing',body,(.22,.094,.108),'dusk','engine')
+        for side in (1,-1):
+            # Auxiliary harness, clamps and inspection ports below the oil lines.
+            def port(u,r,t):
+                return self.polar(u,r,t if side>0 else pi-t)
+            for a in (-.56,-.65):
+                rail('D18 return pipe',[port(u,r,a+dt) for u,r,dt in
+                    [(1.23,1.26,0),(1.36,1.349,0),(1.89,1.352,-.10),(2.44,1.319,-.10),(2.52,1.19,0)]],
+                    .017,'gold','engine')
+                for u in (1.94,2.254):
+                    rod('Return union',port(u,1.344,a-.10),port(u+.076,1.338,a-.10),.029,'slate','engine')
+            for a in (.64,.76,.88):
+                rod('Service plug',port(1.71,1.22,a),port(1.71,1.34,a),.061,'chrome','engine')
+                rod('Plug hex',port(1.71,1.34,a),port(1.71,1.357,a),.039,'seal','engine',n=6)
     def stripe(self,side,lo,hi,key=None,profile=CYLINDER):
         # Historic blue cheat line follows each moving panel separately.
         for d0,d1,m in [(-.053,.053,'letters'),(.069,.091,'decal'),(-.091,-.069,'decal')]:

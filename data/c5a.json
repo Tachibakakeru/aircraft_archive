@@ -218,7 +218,13 @@
         ]
       ],
       "fact": {},
-      "bullets": [],
+      "bullets": [
+        {
+          "zh": "機鼻上掀時，留意兩側的伸縮支柱與固定座。駕駛艙位於貨艙上方，裝卸時留在原位。",
+          "en": "Watch the telescopic struts on either side as the nose visor rises. The flight deck stays in place above the cargo deck.",
+          "ja": "機首扉が上がるときは左右の伸縮支柱と取付部に注目してください。操縦室は貨物室の上に残ります。"
+        }
+      ],
       "images": [
         {
           "src": "assets/reference/c5a/fuselage.jpg?v=2f8e83cf86bf",
