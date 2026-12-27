@@ -688,3 +688,8 @@ A320neo 與 A321neo 共用建模程式。使用 Blender 依序執行 `tools/buil
 
 - 客機的經濟艙示例以 `meta.cabinSection` 標示，四個 `meta.equipmentViews` 依序為走道向後、向前、靠窗、椅背餐桌。網址參數 `cabin=1` 至 `cabin=4`，按 Esc 返回全機。每型一個示範座位，`lift_tray` 與 `tray` 驅動實體餐桌，閱讀燈和選配的即時椅背螢幕由 `js/cabin-inspection.js` 處理。進入客艙才繪製固定內裝，沿用三語文字，避免截面遮擋全機的部位點選。
 - 在 `tools/passenger_cabins.py` 依個別機身調整排數、座距、艙段位置、窗框和曲面。用成對的乾淨機身 JSON、Blender 來源重建。參照 `models/blender/passenger-cabins.md` 執行 `tools/fit_airlift_equipment.py`、`tools/check_passenger_cabins.py` 及 `tools/check_takeoff.cjs`。檢查鏡頭、座位與窗框、隔簾、地板、機身與活動件淨空。不同年份及航空公司可選用不同設備，勿將示範排數與間距當成全機規格。
+
+### 2026-12-27 15:33（臺北）｜客艙上層及行李櫃（v464）
+
+- 新一批 19 型的站位、來源、選配與重建說明見 [客艙對照表](models/blender/cabin-decks.md)。加上 v462 共 59 型有局部客艙。以 tools/cabin_decks.py 定義配置，tools/passenger_cabins.py 建立幾何。保留原機身、起落架和翼面。重建這批採用 1c4cc0f 的乾淨來源，請勿將已有客艙的模型重複套用。
+- viewer.html 的 cabin=5 為行李櫃或 707 的開放式置物架，A380、747-400 與 747-8 另有 cabin=6／7 上層走道與座椅。主層單一示範櫃門使用 overhead_bin，上層為靜態。針對新內裝與相鄰活動件跑 tools/check_passenger_cabins.py，另以 tools/check_takeoff.cjs 驗證櫃門視線、操作及起飛回歸。

@@ -306,7 +306,7 @@ function loadData(){
   if (local){
     try { return Promise.resolve(JSON.parse(local)); } catch {}
   }
-  return fetch(`data/${MODEL_ID}.json?v=462`).then(r => { if(!r.ok) throw 0; return r.json(); });
+  return fetch(`data/${MODEL_ID}.json?v=464`).then(r => { if(!r.ok) throw 0; return r.json(); });
 }
 
 // 3D 模型是可選的（尚未建模的機型只有規格文案，
@@ -315,7 +315,7 @@ function loadData(){
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetch(`models/${MODEL_ID}.json?v=462`).then(r => r.ok ? r.json() : null).catch(() => null)
+  fetch(`models/${MODEL_ID}.json?v=464`).then(r => r.ok ? r.json() : null).catch(() => null)
 ]).then(([DATA, MODEL]) => init(DATA, MODEL || { parts: {}, anchors: {}, meta: {} }))
   .catch(() => fail(I18N.t("viewer.loaderror").replace("{id}", MODEL_ID)));
 
@@ -529,7 +529,7 @@ function init(DATA, MODEL){
     let start = 0;
     for (const item of batch){
       const end = start + item.index.length;
-      if (/^Lift1 cabin lining (ivory|liner)$/.test(item.name)){
+      if (/^Lift\d+ cabin lining (ivory|liner)$/.test(item.name)){
         const shared = new Map(), normals = new Map();
         for (let j=start; j<end; j+=3){
           const i=faces[j], u=faces[j+1], v=faces[j+2];
@@ -609,7 +609,7 @@ function init(DATA, MODEL){
     g.visible = !g.userData.internal;
     let exterior=entries;
     if (pid==="fuselage" && MODEL.meta?.cabinSection){
-      const inside=e=>/^Lift[124] (cabin lining|overhead|economy) /.test(e.name);
+      const inside=e=>e.interior || /^Lift[124] (cabin lining|overhead|economy) /.test(e.name);
       exterior=entries.filter(e=>!inside(e));
       // Keep structural and cabin vertices separate so the interior can
       // be culled as one draw during flight and exterior inspections.
@@ -1251,14 +1251,14 @@ function init(DATA, MODEL){
     remoteParts.get(group.userData.partId)?.forEach(highlight);
   }
 
-  function trayHit(x,y){
+  function cabinHit(x,y){
     ndc.set(2*x/innerWidth-1, 1-2*y/innerHeight);
     raycaster.setFromCamera(ndc,camera);
     return cabin.hit(raycaster);
   }
   function hoverCheck(e){
     if (cabin && equipmentView){
-      canvas.classList.toggle("hovering",equipmentView.label.en==="Seat tray" && !!trayHit(e.clientX,e.clientY));
+      canvas.classList.toggle("hovering",!!cabinHit(e.clientX,e.clientY));
       return;
     }
     if (equipmentView?.panel){
@@ -1276,7 +1276,7 @@ function init(DATA, MODEL){
 
   function pickAt(cx, cy){
     if (cabin && equipmentView){
-      if (equipmentView.label.en==="Seat tray") trayHit(cx,cy)?.();
+      cabinHit(cx,cy)?.();
       return;
     }
     if (station?.pick(cx,cy,camera)) return;
@@ -2021,7 +2021,7 @@ function init(DATA, MODEL){
       [{zh:"空中攝影", en:"Aerial survey", ja:"航空撮影"}, ["photo_ports"]],
       [{zh:"裝載設備", en:"Load handling", ja:"荷役装置"}, ["crane","hoist","load_panel"]],
       [{zh:"貨艙", en:"Cargo", ja:"貨物室"}, ["loading", "nose_hatch", "swingtail", "cargo", "tailprop", "main_cargo", "cargo_fwd", "cargo_mid", "cargo_aft", "cargo_bulk", "bulk_door", "lower_hold"]],
-      [{zh:"客艙", en:"Cabin", ja:"客室"}, ["cabin_doors","crew_door","service_door","stairs","canopy","tray"]]
+      [{zh:"客艙", en:"Cabin", ja:"客室"}, ["cabin_doors","crew_door","service_door","stairs","canopy","tray","overhead_bin"]]
     ];
     const content = document.createElement("div");
     if (GROUPED_CONTROLS){
@@ -2158,7 +2158,7 @@ function init(DATA, MODEL){
       station = createLoadPanel(MODEL,pivotById,articulation,channelInputs,hingeTravel,F);
     }
     if (MODEL.meta?.cabinSection){
-      cabin = createCabinInspection(MODEL,body,articulation,setChannel,labels,F,pivotById.lift_tray,DATA.title);
+      cabin = createCabinInspection(MODEL,body,articulation,setChannel,labels,F,pivotById,DATA.title);
     }
     if (MODEL.meta?.equipmentViews){
       const exit = document.createElement("button");

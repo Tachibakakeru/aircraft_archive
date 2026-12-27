@@ -7,6 +7,7 @@ import numpy as np
 from airlift_equipment import Equipment, Kit, PALETTE, tr, unpack
 from check_legacy_exports import LENGTH
 from check_jet454 import JET_LENGTH
+import cabin_decks as decks
 
 L = LENGTH | JET_LENGTH | dict(cs100=34.9758,cs300=38.6893,a318=31.45,a319=33.84,
     a320=37.57,a319n=33.84,a320n=37.57,a321xlr=44.51,a332=58.82,a333=63.66)
@@ -69,14 +70,19 @@ LAYOUT={
  'crj700':('CRJ',9.97,2.04,4,31,'slate','denim',0,0),
  'crj900':('CRJ',11.92,2.04,5,31,'ink','wine',0,1),
 }
-PALETTE.update(ink=(.027,.049,.105),denim=(.047,.158,.323),slate=(.104,.14,.205),
+L.update(decks.LENGTH)
+CROSS.update(decks.CROSS)
+LAYOUT.update(decks.LOWER)
+PALETTE.update(rust=(.59,.143,.038),cream=(.87,.8,.62),pine=(.032,.187,.147),
+    tweed=(.153,.18,.26),plum=(.19,.057,.123),leather=(.27,.098,.036),
+    ink=(.027,.049,.105),denim=(.047,.158,.323),slate=(.104,.14,.205),
     ocean=(.045,.107,.18),lagoon=(.032,.149,.16),copper=(.72,.32,.12),wine=(.5,.034,.09),
     lime=(.59,.79,.045),graphite=(.074,.088,.106),sky=(.18,.52,.89),mist=(.52,.61,.69),
     ochre=(.96,.58,.04),carpet=(.051,.07,.097),liner=(.58,.64,.68),glass=(.34,.69,.93),
     daylight=(.8,.935,1.),cove=(.377,.75,1.),video=(.014,.062,.132),inlay=(.012,.025,.047))
 
 class Cabin(Equipment):
-    def __init__(self,k,m):
+    def __init__(self,k,m,upper=False):
         self.k=k
         self.m=m
         self.scale=12/L[k]
@@ -84,17 +90,26 @@ class Cabin(Equipment):
         self.fixed=m['parts']['fuselage']
         self.items,self.nodes,self.modes,self.views,self.replace,self.remove=[],[],[],[],[],[]
         self.piece=0
-        typ,self.front,self.floor,self.count,pitch,self.fabric,self.accent,self.video,self.modern=LAYOUT[k]
+        self.upper=upper
+        typ,self.front,self.floor,self.count,pitch,self.fabric,self.accent,self.video,self.modern=(decks.UPPER if upper else LAYOUT)[k]
+        self.business=typ=='747U'
+        self.retro=typ in ('707','727','DC10') or k=='dc9'
+        self.bin_demo=k in decks.LOWER and not upper and k!='b707'
+        self.bin_view=None
         self.typ=typ
         self.pitch=pitch*.0254
-        self.aft=self.front-self.count*self.pitch-(.36 if k in ('e170','e175') else 1.00)
+        short=k in ('e170','e175','atr42','bae146')
+        self.aft=self.front-self.count*self.pitch-(.36 if short else 1.00)
         code,width,self.height,self.sill,self.ww,self.wh=CROSS[typ]
         self.layout='333' if k=='b773' else code
         self.half=width/2
         self.wide=len(code)==3
-        self.compact=typ in ('E1','E2','CRJ')
+        self.compact=typ in ('E1','E2','CRJ','Q','ATR','747U')
         self.aisle=.50 if self.wide else .46 if typ!='CRJ' else .405
         margin=.154 if self.typ=='220' else .085 if k in ('e170','e175') else .06
+        if upper:margin=.14
+        if typ in ('Q','ATR'):margin=.115
+        if typ in ('DC9','ARJ','146','727','707'):margin=.117
         self.cell=(width-2*margin-(len(code)-1)*self.aisle)/sum(map(int,self.layout))
         self.blocks=[]
         z=-self.half+margin
@@ -104,12 +119,16 @@ class Cabin(Equipment):
             z=b+self.aisle
         self.lanes=[b+self.aisle*.5 for a,b,n in self.blocks[:-1]]
         self.focus=self.blocks[0][1]-self.cell*.5
-        self.first=self.front-(.81 if k in ('e170','e175') else 1.20)
+        self.first=self.front-(.81 if short else 1.44 if self.business else 1.20)
         self.shell()
 
     def shell(self):
         # Obtain the upper and lower limits from shell cross sections, not the
         # wing box or window surrounds. Leave daylight between liner and skin.
+        if self.typ in decks.CURVES:
+            y,self.r,self.w=decks.CURVES[self.typ]
+            self.ym=y-self.floor
+            return
         profiles=[]
         for item in self.fixed:
             if 'pressure shell' not in item['name'].lower():continue
@@ -173,9 +192,16 @@ class Cabin(Equipment):
             v=unpack(e)[0]/self.scale
             x,y,z=(v.min(0)+v.max(0))*.5
             if not lo+.22<x<hi-.22:continue
+            if self.k in decks.UPPER and not .5<y-floor<1.7:continue
             sign=1 if z>0 else -1
             y=np.clip(y-floor,.87,1.04)
             self.windows.append([x,y,sign])
+        if self.typ=='ATR':
+            # FlightGear's texture contains the windows. Approximate stations
+            # along the constant section, clear of the forward hold.
+            self.windows=[(x,.99,d) for d in (-1,1) for x in np.arange(hi-.43,lo+.24,-.56)]
+        assert {w[2] for w in self.windows}=={-1,1},self.k
+        for x,y,sign in self.windows:
             def pane(mat,w,h,depth):
                 rows=[]
                 for inset,f in [(depth,1),(depth+.008,.966)]:
@@ -221,7 +247,10 @@ class Cabin(Equipment):
                 for j in (-1,0,1):
                     for dz,mat in [(-.044,'steel'),(.044,'lamp')]:
                         a.rod(mat,(x+j*.104,y+bottom-.028,z+dz),(x+j*.104,y+bottom-.036,z+dz),.024,10)
-            for start,stop in zip(stations,stations[1:]):
+            for index,(start,stop) in enumerate(zip(stations,stations[1:])):
+                if self.typ=='707' or (sign==-1 and self.bin_demo and index==len(stations)-3):
+                    self.shelf(a,start,stop,z0,depth,bottom,rise,sign)
+                    continue
                 # Different outlines for shelf doors and deeper pivot bins.
                 profile=[(.96,.0),(.29,.0),(.18,.07),(.087,.21),(.025,.4),(0,.63),(.02,.86),(.05,1),(.42,1)] if self.modern else [
                          (.96,0),(.30,0),(.235,.053),(.16,.18),(.0,.91),(.01,1),(.42,1)]
@@ -246,6 +275,67 @@ class Cabin(Equipment):
             else:
                 a.box('liner',((lo+hi)*.5,y+self.height-.014,sign*.26),(hi-lo-.04,.026,.025))
         self.add(a,'overhead')
+
+    def shelf(self,a,start,stop,z0,depth,bottom,rise,d):
+        # The early 707 has open racks. The other sample shelves have one
+        # top-hinged door, with its lower lip and handle on the same pivot.
+        x=(stop+start)*.5
+        span=stop-start-.052
+        z=z0-depth
+        h=self.floor+bottom
+        opened=self.typ=='707'
+        edge=min(self.side(bottom+rise-.025)-.052,z+.72*depth)
+        reach=edge-z
+        low=min(self.side(bottom+.28)-.05-z,depth*.73)
+        def plate(mat,dx,u,v,length,height,width):
+            a.box(mat,(x+dx,h+u,d*(z+v)),(length,height,width))
+        plate('liner',0,.021,low*.5+.065,span,.038,low-.070)
+        if opened:
+            plate('chrome',0,.062,.093,span,.049,.023)
+        else:
+            plate('ivory',0,rise-.016,reach*.5+.046,span,.022,reach-.068)
+            a.loft('liner',[[(x+u,h+v,d*(z+b+dv)) for u,dv in
+                ((-span*.5,0),(span*.5,0),(span*.5,.016),(-span*.5,.016))]
+                for v,b in ((.037,low),(.269,low),(rise-.024,reach))])
+        for end in (-1,1):
+            plate('ivory',end*(span/2-.009),rise/2,reach*.5+.06,.018,rise-.02,reach-.08)
+        # One rounded carry-on with two bands and a recessed handle.
+        length=min(.49,span-.094)
+        if not opened or d<0:
+            width=min(.146,(low-.108)*.48)
+            for mat,stations in [('leather' if opened else 'denim',(-.5,-.45,.45,.5)),
+                                 ('brass' if opened else 'mist',(-.326,-.288)),
+                                 ('brass' if opened else 'mist',(.288,.326))]:
+                rows=[]
+                for dx in stations:
+                    r=(.88 if abs(dx)==.5 else 1) if len(stations)==4 else 1.02
+                    ring=[]
+                    for t in np.arange(20)*pi/10:
+                        f=lambda v:np.sign(v)*abs(v)**.41
+                        ring.append((x+length*dx,h+.153+.11*r*f(sin(t)),d*(z+.094+width*(1+r*f(cos(t))))))
+                    rows.append(ring)
+                a.loft(mat,rows)
+            plate('rubber',0,.153,.085,.131,.027,.026)
+        if not opened:
+            lid=Kit()
+            pivot=(x,h+rise-.041,d*z)
+            self.hinge('bin','overhead_bin',pivot,axis=(1,0,0),angle=-1.51)
+            # Extrude through the bend rather than triangulating a concave
+            # end profile across the opening. The cheek pieces stay fixed.
+            profile=[(.032,.079),(.051,.057),(.099,.034),(.159,.018),
+                     (.26,.006),(.43,0),(.68,0),(.92,.009)]
+            half=span*.5-.021
+            lid.loft('ivory',[[(x+dx,h+u*rise,d*(z+v+dv)) for dx,dv in
+                      ((-half,0),(half,0),(half,.016),(-half,.016))] for u,v in profile])
+            for end in (-1,1):
+                a.loft('ivory',[[(x+end*(span*.5+w),h+u*rise,d*(z+v+dv))
+                      for w,dv in ((-.017,0),(0,0),(0,.052),(-.017,.052))] for u,v in profile])
+                plate('steel',end*(half-.03),rise-.04,.060,.048,.045,.028)
+            lid.box('steel',(x,h+.36*rise,d*(z-.006)),(.202,.055,.019))
+            lid.box('chrome',(x,h+.36*rise,d*(z-.018)),(.168,.026,.014))
+            self.add(lid,'bin door',self.nodes[-1])
+        if d<0 and (not opened or stop>self.front-.1):
+            self.bin_view=((x-.09,max(h-.45,self.floor+1.285),d*z+.96),(x,h+.145,d*(z+.094)))
 
     def seating(self):
         a=Kit()
@@ -295,7 +385,18 @@ class Cabin(Equipment):
                     a.box('mist',(x-.098,floor+.561,z),(.012,.014,.341))
                     a.box('ivory',(x-.082,floor+.568,z),(.007,.056,.136))
                     a.box('steel',(x-.118,floor+.884,z),(.02,.023,.065))
-                    if self.video:
+                    if self.business:
+                        # Wide upper-deck pairs with a central console,
+                        # separate ottoman and high privacy wings.
+                        pad('slate',x,z,[(.045,1.02,.161,.19),(.33,1.02,.161,.19),(.402,1.02,.149,.18)])
+                        pad(self.fabric,x,z,[(.4,1.02,.162,.18),(.458,1.02,.153,.17)])
+                        a.box('liner',(x-.119,floor+.793,z),(.038,.58,.55))
+                        a.box('steel',(x+.19,floor+.52,z-w+.025),(.54,.275,.101))
+                        a.box('ivory',(x+.19,floor+.664,z-w+.025),(.54,.018,.104))
+                    if self.retro:
+                        # Period antimacassar and piping instead of a tablet cradle.
+                        pad('cream',x,z,[(1.037,-.04,.065,cap*.81),(1.108,-.047,.068,cap*.83),(1.169,-.062,.032,cap*.74)])
+                    elif self.video:
                         a.box('inlay',(x-.118,floor+.997,z),(.03,.18,.298))
                         a.box('video',(x-.135,floor+1.00,z),(.007,.147,.264))
                         a.box('sky',(x-.14,floor+.945,z),(.004,.006,.233))
@@ -306,7 +407,7 @@ class Cabin(Equipment):
                         a.box('slate',(x-.117,floor+.98,z),(.021,.114,.247))
                         a.box('mist',(x-.132,floor+.935,z),(.023,.019,.246))
                     # The port block's aisle seat is the physical demo tray.
-                    moving=row==1 and abs(z-self.focus)<.001
+                    moving=not self.upper and row==1 and abs(z-self.focus)<.001
                     tray=Kit() if moving else a
                     u=x-.145
                     if moving:
@@ -324,6 +425,7 @@ class Cabin(Equipment):
         if self.m['meta'].get('cabinSection') or self.m['meta'].get('equipmentViews'):
             raise ValueError('Rebuild from the airframe before the cabin pass')
         self.control('tray','示範座位餐桌','Seat tray','座席テーブル')
+        if self.bin_demo:self.control('overhead_bin','頭頂行李櫃','Overhead bin','頭上の荷物棚')
         self.liner()
         self.stowage()
         self.seating()
@@ -344,4 +446,27 @@ class Cabin(Equipment):
         self.m['meta'].update(cabinSection=dict(layout=self.layout,rows=self.count,
                   pitch=LAYOUT[self.k][4],video=bool(self.video),lamps=self.coord((x-.19,y+1.47,z))),
                   equipmentViews=self.views)
+        config=self.m['meta']['cabinSection']
+        if self.bin_view:
+            if self.bin_demo:
+                camera(('行李櫃','Overhead bin','手荷物棚'),*self.bin_view)
+                config['bin']=True
+            else:
+                camera(('開放行李架','Hat rack','開放式の棚'),*self.bin_view)
+        if self.k in decks.UPPER:
+            upper=Cabin(self.k,self.m,True)
+            upper.piece=10
+            upper.liner()
+            upper.stowage()
+            upper.seating()
+            self.items.extend(upper.items)
+            y=upper.floor
+            z=upper.lanes[0]
+            camera(('上層走道','Upper aisle','上階通路'),(upper.front-.22,y+1.39,z),(upper.aft+.5,y+.96,z*.76))
+            camera(('上層座椅','Upper seats','上階座席'),(upper.first-.74,y+1.24,upper.lanes[-1]+.075),
+                   (upper.first-1.36*upper.pitch,y+.72,-upper.half+.47))
+            config['upper']=dict(layout=upper.layout,rows=upper.count,pitch=decks.UPPER[self.k][4])
+        if self.k in decks.LOWER:
+            for item,joint in self.items:
+                if joint is None:item['interior']=True
         return self

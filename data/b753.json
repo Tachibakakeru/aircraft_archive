@@ -56,6 +56,11 @@
           "zh": "塗裝可能降低門框對比。",
           "en": "Livery can obscure door outlines.",
           "ja": "塗装で扉輪郭が見にくくなる場合あり。"
+        },
+        {
+          "zh": "客艙近看展示 6 排 3–3 座位，示意座距 31 吋。在「客艙」可操作一組頭頂行李櫃、座位餐桌及閱讀燈，實機配置依航司而異。",
+          "en": "The cabin section shows 6 rows in a 3–3 layout with a sample pitch of 31 inches. Open Cabin to operate one overhead bin, a tray and a reading light. Airline layouts vary.",
+          "ja": "客室の一部を 3–3 配列で 6 列、座席間隔 31 インチの例で再現しました。「客室」では手荷物棚 1 か所とテーブル、読書灯を操作できます。実際の仕様は航空会社によって異なります。"
         }
       ],
       "images": [

@@ -267,6 +267,11 @@
           "zh": "尾錐位於引擎之間。",
           "en": "Tailcone between engines.",
           "ja": "尾錐はエンジン間。"
+        },
+        {
+          "zh": "客艙近看展示 4 排 2–3 座位，示意座距 30 吋。在「客艙」可操作一組頭頂行李櫃、座位餐桌及閱讀燈，實機配置依航司而異。",
+          "en": "The cabin section shows 4 rows in a 2–3 layout with a sample pitch of 30 inches. Open Cabin to operate one overhead bin, a tray and a reading light. Airline layouts vary.",
+          "ja": "客室の一部を 2–3 配列で 4 列、座席間隔 30 インチの例で再現しました。「客室」では手荷物棚 1 か所とテーブル、読書灯を操作できます。実際の仕様は航空会社によって異なります。"
         }
       ],
       "name": {

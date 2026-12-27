@@ -1,7 +1,8 @@
 ﻿// Sectional cabin inspection. Keep the eye inside the cabin when looking around.
 // Camera targets and the reading lamp use the same units as the airframe.
-function createCabinInspection(model, body, articulation, setChannel, labels, translate, trayPivot, name) {
+function createCabinInspection(model, body, articulation, setChannel, labels, translate, pivots, name) {
   const config = model.meta.cabinSection;
+  const trayPivot = pivots.lift_tray;
   const views = model.meta.equipmentViews;
   const bar = document.createElement("div");
   bar.className = "cabin-inspection";
@@ -45,6 +46,10 @@ function createCabinInspection(model, body, articulation, setChannel, labels, tr
     setChannel("tray",articulation.tray.target >= .5 ? 0 : 1);
   }
   const tray = button({zh:"收放餐桌",en:"Toggle tray",ja:"テーブル開閉"},toggle);
+  function toggleBin(){
+    setChannel("overhead_bin",articulation.overhead_bin.target >= .5 ? 0 : 1);
+  }
+  const bin = config.bin && button({zh:"開關櫃門",en:"Toggle bin",ja:"棚の開閉"},toggleBin);
   const readout = document.createElement("output");
   readout.setAttribute("aria-live","off");
   bar.append(readout);
@@ -53,14 +58,16 @@ function createCabinInspection(model, body, articulation, setChannel, labels, tr
   let tick = 0;
   function update(){
     if (bar.hidden) return;
-    const {target,now} = articulation.tray;
+    const shelf = bin && !bin.hidden;
+    const active = shelf ? bin : tray;
+    const {target,now} = shelf ? articulation.overhead_bin : articulation.tray;
     const value = Math.round(now*100);
     if (display && display.screen.visible && (value!==last || ++tick%15===0)){
-      display.draw(value,!!lamp.intensity,powered);
+      display.draw(Math.round(articulation.tray.now*100),!!lamp.intensity,powered);
     }
-    if (last===value && tray.getAttribute("aria-pressed")===String(target>=.5)) return;
+    if (last===value && active.getAttribute("aria-pressed")===String(target>=.5)) return;
     last=value;
-    tray.setAttribute("aria-pressed",String(target>=.5));
+    active.setAttribute("aria-pressed",String(target>=.5));
     readout.textContent=value+"%";
   }
   function reset(){
@@ -74,6 +81,9 @@ function createCabinInspection(model, body, articulation, setChannel, labels, tr
   return {
     toggle, reset, update,
     hit(raycaster){
+      if (!bar.hidden && bin && !bin.hidden) {
+        return raycaster.intersectObject(pivots.lift_bin,true).length ? toggleBin : null;
+      }
       if(tray.hidden || bar.hidden) return null;
       if (display && raycaster.intersectObject(display.screen).length) return toggleDisplay;
       return raycaster.intersectObject(trayPivot,true).length ? toggle : null;
@@ -84,8 +94,12 @@ function createCabinInspection(model, body, articulation, setChannel, labels, tr
       if(display) display.screen.visible=!!view;
       if (!view) { reset();return; }
       const i=views.indexOf(view);
+      const deck=config.upper && view.label.en.startsWith("Upper ") ? config.upper : config;
+      layout.textContent=[...deck.layout].join("–");
       for (const [j,b] of buttons.entries()) b.setAttribute("aria-pressed",String(j===i));
-      lighting.hidden = tray.hidden = readout.hidden = i!==3;
+      lighting.hidden = tray.hidden = i!==3;
+      if (bin) bin.hidden=view.label.en!=="Overhead bin";
+      readout.hidden=tray.hidden && (!bin || bin.hidden);
       if (videoButton) videoButton.hidden=i!==3;
       if (i!==3) reset();
       update();

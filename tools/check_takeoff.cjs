@@ -94,13 +94,38 @@ for (const {id} of JSON.parse(fs.readFileSync("data/fleet.json")).aircraft){
   const model=JSON.parse(fs.readFileSync(path));
   const {airplane,support,smooth,manualFrame,setEngineSpeed,setChannel,articulation,applyDeploy,pivotById,engineRotors,btnTakeoff,frame,stopTakeoff,animateRotor,towLine,duration,preflight}=build(THREE,id,model,JSON.parse(fs.readFileSync("data/"+id+".json")).parts);
   if (model.meta.cabinSection){
-    assert.equal(model.meta.equipmentViews.length,4,id);
-    const tray = pivotById.lift_tray;
-    const rest = tray.quaternion.clone();
-    for (const value of [.5,1,0]){
-      setChannel("tray",value);
-      for(let j=0;j<260;j++) manualFrame();
-      assert(Math.abs(tray.quaternion.angleTo(rest)-value*Math.PI/2)<1e-4,id+" tray angle");
+    const config=model.meta.cabinSection;
+    const views=model.meta.equipmentViews.map(v=>v.label.en);
+    assert.equal(views.length,4+(config.bin||id==="b707"?1:0)+(config.upper?2:0),id);
+    assert.equal(views.includes("Overhead bin"),!!config.bin,id);
+    assert.equal(views.includes("Upper aisle"),!!config.upper,id);
+    const mechanisms=[["tray","lift_tray",Math.PI/2]];
+    if(config.bin) mechanisms.push(["overhead_bin","lift_bin",1.51]);
+    for (const [channel,hinge,angle] of mechanisms){
+      const pivot=pivotById[hinge], rest=pivot.quaternion.clone();
+      if (channel==="overhead_bin"){
+        // Trace the centre of the preset through the real viewer hierarchy.
+        // Opening the top-hinged panel must uncover the bag behind it.
+        const view=model.meta.equipmentViews[views.indexOf("Overhead bin")];
+        const [a,b,r]=view.camera;
+        const target=new THREE.Vector3().fromArray(view.point);
+        const eye=target.clone().add(new THREE.Vector3(r*Math.cos(a)*Math.sin(b),r*Math.cos(b),r*Math.sin(a)*Math.sin(b)));
+        function hitsLid(){
+          pivot.updateWorldMatrix(true,true);
+          const start=pivot.parent.localToWorld(eye.clone());
+          const dir=pivot.parent.localToWorld(target.clone()).sub(start).normalize();
+          return new THREE.Raycaster(start,dir).intersectObject(pivot,true).length>0;
+        }
+        assert(hitsLid(),id+" bin not reachable");
+        setChannel(channel,1);
+        for(let j=0;j<260;j++) manualFrame();
+        assert(!hitsLid(),id+" bin still obstructed");
+      }
+      for (const value of [.5,1,0]){
+        setChannel(channel,value);
+        for(let j=0;j<260;j++) manualFrame();
+        assert(Math.abs(pivot.quaternion.angleTo(rest)-value*angle)<1e-4,id+" "+channel+" angle");
+      }
     }
   } else if (model.meta.freightChannel){
     const door=model.meta.freightChannel;

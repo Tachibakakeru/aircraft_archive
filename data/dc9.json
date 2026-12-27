@@ -64,6 +64,11 @@
           "zh": "注意保存機配置。",
           "en": "Allow for preserved-aircraft configuration.",
           "ja": "保存機の仕様に注意。"
+        },
+        {
+          "zh": "客艙近看展示 5 排 2–3 座位，示意座距 32 吋。在「客艙」可操作一組頭頂行李櫃、座位餐桌及閱讀燈，實機配置依航司而異。",
+          "en": "The cabin section shows 5 rows in a 2–3 layout with a sample pitch of 32 inches. Open Cabin to operate one overhead bin, a tray and a reading light. Airline layouts vary.",
+          "ja": "客室の一部を 2–3 配列で 5 列、座席間隔 32 インチの例で再現しました。「客室」では手荷物棚 1 か所とテーブル、読書灯を操作できます。実際の仕様は航空会社によって異なります。"
         }
       ],
       "images": [

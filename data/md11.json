@@ -64,6 +64,11 @@
           "zh": "貨機艙門另行判讀。",
           "en": "Interpret freighter doors separately.",
           "ja": "貨物型扉は別に判断。"
+        },
+        {
+          "zh": "客艙近看展示 7 排 3–3–3 座位，示意座距 31 吋。這裡採用中央三連座的改艙示例，可與 DC-10 比較兩條走道的位置。在「客艙」可操作一組頭頂行李櫃、座位餐桌及閱讀燈，實機配置依航司而異。",
+          "en": "The cabin section shows 7 rows in a 3–3–3 layout with a sample pitch of 31 inches. Compare the two aisle positions in this three-seat centre layout with the DC-10. Open Cabin to operate one overhead bin, a tray and a reading light. Airline layouts vary.",
+          "ja": "客室の一部を 3–3–3 配列で 7 列、座席間隔 31 インチの例で再現しました。中央が 3 席の改修例で、DC-10 と 2 本の通路の位置を比較できます。「客室」では手荷物棚 1 か所とテーブル、読書灯を操作できます。実際の仕様は航空会社によって異なります。"
         }
       ],
       "images": [

@@ -56,6 +56,11 @@
           "zh": "ACF／LR／XLR 的出口配置不能套用 ceo 判法。",
           "en": "ACF, LR and XLR exit layouts should not be judged by ceo rules.",
           "ja": "ACF／LR／XLRの出口配置にceoの判別法をそのまま適用できません。"
+        },
+        {
+          "zh": "客艙近看展示 7 排 3–3 座位，示意座距 30 吋。在「客艙」可操作一組頭頂行李櫃、座位餐桌及閱讀燈，實機配置依航司而異。",
+          "en": "The cabin section shows 7 rows in a 3–3 layout with a sample pitch of 30 inches. Open Cabin to operate one overhead bin, a tray and a reading light. Airline layouts vary.",
+          "ja": "客室の一部を 3–3 配列で 7 列、座席間隔 30 インチの例で再現しました。「客室」では手荷物棚 1 か所とテーブル、読書灯を操作できます。実際の仕様は航空会社によって異なります。"
         }
       ],
       "images": [

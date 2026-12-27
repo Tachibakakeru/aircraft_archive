@@ -56,6 +56,11 @@
           "zh": "後機腹內建登機梯。",
           "en": "Integral aft ventral stair.",
           "ja": "後部腹面内蔵階段。"
+        },
+        {
+          "zh": "客艙近看展示 7 排 3–3 座位，示意座距 34 吋。在「客艙」可操作一組頭頂行李櫃、座位餐桌及閱讀燈，實機配置依航司而異。",
+          "en": "The cabin section shows 7 rows in a 3–3 layout with a sample pitch of 34 inches. Open Cabin to operate one overhead bin, a tray and a reading light. Airline layouts vary.",
+          "ja": "客室の一部を 3–3 配列で 7 列、座席間隔 34 インチの例で再現しました。「客室」では手荷物棚 1 か所とテーブル、読書灯を操作できます。実際の仕様は航空会社によって異なります。"
         }
       ],
       "images": [

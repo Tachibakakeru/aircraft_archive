@@ -1446,3 +1446,7 @@ node tools/check_takeoff.cjs ../models_src/qa309/node_modules/three/build/three.
 ## 經濟艙剖段（v462）
 
 [40 型逐機配置、參考與重建步驟](passenger-cabins.md)。左側第二排的走道座有獨立餐桌鉸鏈，旋轉範圍為 0 至 90 度，保留原機身的動畫長度。Blender 與 GLB 含機械動作，示範螢幕和閱讀燈由網站控制。另有 21 型用椅背置物架代替螢幕。新增時保留原機的機窗站位、車輪、門與翼面幾何，若已存在 `equipmentViews`，先處理鏡頭整合，請勿直接套用工具覆蓋。
+
+### 局部客艙、雙層座席與活動櫃門（v464）
+
+[19 型客艙對照表與重建指引](cabin-decks.md) 收錄單層及雙層的配置來源、可操作項目與限制。這批的 v2 JSON、Blender 與 GLB 採用同一組客艙幾何。重建時指定 1c4cc0f 版本的基底。A321 的 Blender 與 GLB 檔名沿用 a321_gear。

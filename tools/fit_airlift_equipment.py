@@ -11,6 +11,7 @@ from airlift_equipment import Equipment,ROOT,LENGTH,GALAXY,unpack
 from export_blender_glb import export
 from freight_decks import Freight,FREIGHT
 from passenger_cabins import Cabin,LAYOUT
+from cabin_decks import file_stem
 
 def xyz(a):
     x,y,z=a
@@ -20,7 +21,7 @@ def build(k):
     base=Path(os.environ.get('SKY_EQUIPMENT_BASE',ROOT)).resolve()/'models'
     out=ROOT/'models'
     model=json.loads((base/f'{k}.json').read_bytes())
-    stem=k+'eo' if k in ('a319n','a320n') else k
+    stem=file_stem(k)
     builder=Cabin if k in LAYOUT else Freight if k in FREIGHT else Equipment
     fit=builder(k,model).fit()
     bpy.ops.wm.open_mainfile(filepath=str(base/'blender'/f'{stem}.blend'))
@@ -75,7 +76,7 @@ def build(k):
         obj=groups[s['id']]
         obj['channel']=s['channel']
         obj.rotation_mode='AXIS_ANGLE'
-        if s['channel']=='tray':
+        if s['channel'] in ('tray','overhead_bin'):
             # Open on the apron segment. Keep the airframe's original range.
             for frame,value in [(1,0),(start-58,0),(start-39,1),(start-18,1),(start,0)]:
                 obj.rotation_axis_angle=(value*s['angle'],*xyz(s['ax']))
