@@ -93,8 +93,12 @@ def shell(o, boeing, dc, c, cap):
                 a.loft(mat,[[(0,y,.2),(v[0],y,v[1]),(w[0],y,w[1])] for y in (h,h-.04)])
         x,y,z=low[-1]
         u,v,t=high[-1]
-        a.loft(lining,[[(x+d,0,z),(x+d,y,z),(u+d,v,t),(u+d,2.13,t),
-                         (u+d,2.13,1.82),(x+d,0,1.82)] for d in (0,s*.042)])
+        # Inclined return behind the last side post. Split at both sill
+        # and crown to keep every strip planar across the width of the cabin.
+        aft=1.82
+        a.loft(lining,[[(u0,y0,v0),(u0,y0,aft),
+                          (u0+s*.04,y0,aft),(u0+s*.04,y0,v0)]
+                         for u0,y0,v0 in ((x,0,z),(x,y,z),(u,v,t),(u,2.13,t))])
         a.loft(lining,[[(x-s*width*(1-cos(b)),y+(2.104-y)*sin(b),z)
                         for b in np.linspace(0,pi/2,11)]+[(x,2.104,z)]
                        for (x,y,z),width in zip(
@@ -172,7 +176,13 @@ def wheel(o,a,x,boeing,dc,cap):
             h=r/np.hypot(dx,dy)
             rows.append([(x+s*(u-dy*h*cos(t)),y+v+dx*h*cos(t),z-.21*v+1.24*r*sin(t))
                          for t in np.arange(16)*tau/16])
+        # On the Douglas grip the last point doubles back past the hub.
+        # The sweep direction is the first tangent, not the end-to-end chord.
+        faces=b.groups['rubber'][1]
+        first=len(faces)
         b.loft('rubber',rows)
+        if np.dot(np.subtract(path[1],path[0]),np.subtract(path[-1],path[0]))<0:
+            faces[first:]=[(i,k,j) for i,j,k in faces[first:]]
         u=x+s*path[-1][0]
         b.pad('bezel',(u,y+v,z-.018),(.053,.056,.057),.016)
         if x*s>0:
@@ -679,12 +689,110 @@ def overhead(o,boeing,dc,panel,cap):
     o.save(a,'Overhead')
 
 
+def cockpit_trim(o,k,c,cap):
+    a=Parts()
+    is_767=k.startswith('b')
+    for s in SIDES:
+        x=s*c
+        # Harness tongues and fabric belt guides at the upper shoulder.
+        for d in SIDES:
+            u=x+d*.124
+            a.pad('rubber',(u,1.013,.555),(.059,.049,.017),.009)
+            a.box('chrome',(u,1.012,.544),(.042,.017,.007))
+            a.box('charcoal',(u,1.012,.539),(.032,.009,.005))
+            a.rod('wbslate',(x+d*.05,.469,.309),(x+d*.186,.51,.44),.013,8)
+        a.pad('alloy',(x,.467,.302),(.093,.027,.063),.012,1)
+        a.box('rubber',(x,.482,.302),(.056,.007,.026))
+        u=s*(1.14 if is_767 else 1.194)
+        # Coiled interphone lead in the side console.
+        coil=[(u-s*.077+.012*cos(t),.568+.012*sin(t),.16+.0026*t)
+              for t in np.linspace(0,16*pi,65)]
+        a.line('rubber',.003,(u,.587,.177),*coil,(u-.051*s,.557,.298))
+        if k!='b763':
+            a.box('bezel',(u,.545,.562),(.186,.008,.159))
+            for i in SIDES:
+                a.pin('alloy',u+i*.053,.548,.566,.021,.013,1)
+                a.pin('ink',u+i*.053,.561,.566,.012,.003,1)
+        if is_767:
+            # Rails, entry handgrips and the stop at the foot of the slider.
+            a.line('alloy',.011,(s*1.265,.979,-.088),(s*1.285,.989,.057),
+                   (s*1.34,1.038,.692))
+            a.line(cap,.015,(s*1.258,.987,-.02),(s*1.212,1.057,-.012),
+                   (s*1.226,1.077,.147),(s*1.298,1.005,.177))
+            a.pin('rubber',s*1.286,1.033,.182,.021,-s*.036,0)
+            if k=='b764':
+                # Continental: the circuit-breaker banks continue aft of
+                # the main overhead on curved strips across the roof.
+                a.pad('wbclay',(s*.392,2.052,.712),(.747,.099,.401),.041,1)
+                for n in range(4):
+                    z=.573+.091*n
+                    a.pad('wbcoffee',(s*.392,1.998,z),(.727,.063,.084),.018,1)
+                    for j in range(15):
+                        v=s*(.065+j*.046)
+                        a.pin('charcoal',v,1.968,z,.012,-.022,1)
+                        a.box('ivory',(v,1.944,z),(.008,.004,.008))
+                a.pad('wbtrim',(x,.827,.784),(.356,.381,.036),.022)
+                a.pad('wbcoffee',(x,.864,.803),(.263,.143,.018),.019)
+                a.box('ivory',(x,.875,.814),(.201,.051,.009))
+            elif k=='b763':
+                # Shallow lined tray behind the interphone.
+                a.pad('wbtrim',(u,.564,.561),(.212,.061,.201),.025,1)
+                a.pin('wbcoffee',u,.592,.567,.068,.009,1)
+                ring(a,'chrome',u,.6,.567,.069,.059,.005,1)
+                # Vents above the operable window in the Aeroméxico view.
+                a.pad('wbtrim',(s*.844,1.944,.285),(.167,.081,.427),.032,1)
+                for j in range(10):
+                    a.box('wbcoffee',(s*.844,1.903,.166+.013*j),(.128,.005,.007))
+            else:
+                # Headrest lines, sheepskin apron and padded outboard arm.
+                a.pad('wbpile',(x,.438,.252),(.429,.054,.304),.051,1,.02)
+                a.pad('rubber',(x+.246*s,.715,.38),(.077,.032,.24),.024,1)
+                a.pad('wbtrim',(x,.771,.789),(.349,.464,.028),.031)
+                a.pad('charcoal',(x,.704,.81),(.31,.202,.036),.018)
+                a.box('wbcoffee',(x,.798,.831),(.314,.019,.021))
+        else:
+            # Douglas posts carry a light-coloured grab handle and foot.
+            a.pad('fog',(s*1.247,1.644,.195),(.117,.092,.119),.033)
+            a.line('fog',.015,(s*1.226,1.613,.198),(s*1.133,1.604,.212),
+                   (s*1.102,1.452,.184),(s*1.239,1.405,.139))
+            if k=='dc10':
+                # The visible steel rear plate on the Finnair headrest.
+                for h in SIDES:
+                    a.pin('chrome',x+.104*h,1.191,.8,.007,.009)
+                a.pad('wbblue',(x,.817,.783),(.302,.31,.028),.018)
+                a.line('alloy',.009,(x-.119,.904,.796),(x-.119,.904,.825),
+                       (x+.119,.904,.825),(x+.119,.904,.796))
+            else:
+                a.pad('wbslate',(x,.829,.789),(.334,.332,.031),.026)
+                a.pad('ivory',(x,.942,.809),(.214,.056,.013),.008)
+                for j in range(6):
+                    a.box('rubber',(x,.731+j*.021,.812),(.211,.006,.013))
+    if k=='dc10':
+        # Clamp the engineer's pad and add the pencil guard at its edge.
+        a.box('chrome',(1.161,.638,1.268),(.025,.012,.135))
+        a.pin('rubber',1.16,.642,1.268,.011,.008,1)
+        a.rod('alloy',(.971,.621,1.068),(.971,.621,1.477),.008)
+        for j in range(7):
+            a.box('wbslate',(1.123-j*.017,.634,1.223),(.002,.002,.174))
+    o.save(a,'Flight station fittings')
+    if k=='b764':
+        o.detail=('後頂板斷路器','Aft circuit breakers','後部ブレーカー',
+                  [.034,1.297,.079],[.038,1.997,.761],71)
+    elif k=='dc10':
+        o.detail=('工程師工作檯','Engineer work surface','機関士作業台',
+                  [.598,1.114,1.198],[1.123,.662,1.303],69)
+    else:
+        o.detail=('機長側台與通話器','Side console and interphone','側面卓とインターホン',
+                  [-.698,1.012,-.073],[-1.141,.59,.235],68)
+
+
 def build(o,k):
     deck,suite=DECKS[k]
     boeing,dc=k.startswith('b'),k=='dc10'
     panel,cap=('wbclay','wbcoffee') if boeing else ('wbblue' if dc else 'wbslate','ash')
     c=.599 if boeing else .637 if dc else .662
     shell(o,boeing,dc,c,cap)
+    cockpit_trim(o,k,c,cap)
     instruments(o,boeing,dc,panel,cap)
     pedestal(o,boeing,dc,c,panel,cap)
     overhead(o,boeing,dc,panel,cap)

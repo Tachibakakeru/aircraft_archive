@@ -455,6 +455,13 @@ def pedestal(o,k):
                 u.pin('alloy',x-.019,cy+.244,cz+.027,.012,.038,0)
             else:
                 u.box('alloy',(x,cy+.217,cz+.086),(.024,.019,.027))
+            # Inboard collars and wear strips on the four adjacent grips.
+            u.pin('gxDark',x+.015,cy+.254,cz+.094,.0265,.003,0)
+            u.pin('alloy',x-.0225,cy+.254,cz+.094,.008,.002,0)
+            for step in (-1,0,1):
+                u.rod('gxDark' if k!='c5a' or j!=3 else 'gxGrey',
+                      (x-.013,cy+.28-.0015*abs(step),cz+.094+step*.009),
+                      (x+.013,cy+.28-.0015*abs(step),cz+.094+step*.009),.0014,6)
             u.pin('gxDark',x-.01,cy,cz,.026,.02,0)
         o.joint(u,side+' throttle bank','power',(0,cy,cz),X,-.771)
         for j in range(5):
@@ -932,6 +939,12 @@ def troops(o,view):
         a.box('hull',(d*1.862,1.532,8.3),(.106,.413,6.29))
         a.box('gxGrey',(d*1.832,.744,8.3),(.169,.066,6.29))
     a.pad('alloy',(0,2.117,8.3),(.541,.067,6.271),.061,1)
+    for d in SIDES:
+        for n in range(7):
+            u=5.54+n*.898
+            a.box('gxGrey',(d*.174,2.082,u),(.063,.009,.286))
+            for j in range(5):
+                a.box('gxDark',(d*.174,2.076,u+.043*(j-2)),(.053,.004,.012))
     o.save(a,'Cabin upper troop section')
     a=Parts()
     a.pad('lamp',(0,2.072,5.897),(.229,.035,.255),.072,1)
@@ -1016,6 +1029,15 @@ def freight(o,k):
         if museum:
             a.rod('gxGrey',(d*.982,3.756,5.),(d*.982,3.756,17.8),.153,16)
             a.rod('dark',(d*1.218,3.832,5.),(d*1.218,3.832,17.8),.059)
+        # Track clips with two flush sockets. Keep clear of the open ramp.
+        for i in range(1, int(length/.64)):
+            u=5+i*.64
+            for edge in (-1,1):
+                a.box('alloy',(d*2.442,.026,u+.044*edge),(.074,.009,.017))
+            a.pin('gxDark',d*2.442,.025,u,.021,.004,1)
+            a.pin('alloy',d*2.442-.015,.032,u,.005,.03,0)
+            if scm:
+                a.box('gxWarn',(d*2.603,.002,u),(.043,.004,.306))
     o.save(a,'Cabin main load rails')
     a=Parts()
     for h in range(3):

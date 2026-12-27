@@ -355,6 +355,22 @@ def seats(o,hot,rear):
             path(a,stitch,.0027,[(x,top+.015,zbot+.023),(x,high-.06,back(high-.06)+.01),
                                     (x-s*.031,high-.012,back(high-.012)+.018)])
         if rear:
+            if hot:
+                # Return loop stitched through the leading edge of the sling.
+                for i in SIDES:
+                    a.pad('mdBand',(mid+.042*i,top-.008,start+.042),
+                          (.022,.008,.044),.004,1)
+                path(a,'mdSeal',.006,[(mid+.042*cos(t),top-.005+.029*sin(t),
+                      start+.044-.032*sin(t)) for t in np.linspace(0,pi,13)])
+            else:
+                # Quilted centre panel and piped leading bolster on the
+                # upholstered bench. Follow the rake of the rear wall.
+                for j in range(4):
+                    yy=top+.09+.09*j
+                    a.rod('mdCord',(mid-.123,yy,back(yy)-.015),
+                          (mid+.123,yy,back(yy)-.015),.0019,6)
+                a.pad('mdSand',(mid,.272,start+.027),(.325,.081,.069),.031,0,.014)
+                a.rod('mdCord',(mid-.15,.286,start-.007),(mid+.15,.286,start-.007),.0027)
             # Two folding seat brackets and an exposed retaining pin per cushion.
             for s in SIDES:
                 x=mid+s*.117
@@ -832,8 +848,33 @@ def instrument_panel(o,hot):
             a.box('mdSteel',(s*(w*.5+.014),.574+y,-.085),(.004,.005,.064))
     if hot:
         glass(o,a)
+        # Hardware below the right standby instrument, including the
+        # key projecting through the panel and the split ring below it.
+        a.pin('mdSteel',.073,.339,.016,.012,.018)
+        a.pin('mdInk',.073,.339,.034,.009,.004)
+        a.pad('mdNickel',(.073,.339,.052),(.015,.008,.032),.003,1)
+        seam(a,'mdNickel',.0016,[(.073+.013*cos(t),.327+.014*sin(t),.064)
+                                 for t in np.arange(18)*tau/18])
+        path(a,'mdBrass',.003,[(.077,.315,.064),(.086,.305,.069),(.09,.29,.078)])
+        for i in SIDES:
+            a.pin('mdSteel',i*.163,.411,.001,.005,.005)
+        # Two separate stops on the lower radio face.
+        for i in SIDES:
+            a.box('mdSteel',(i*.066,.482,.026),(.004,.062,.013))
     else:
         analog(o,a)
+        # Removable navigation unit on the example in the Radecki photo.
+        x=.139
+        a.pad('mdKey',(x,.775,-.022),(.107,.015,.056),.007,1)
+        a.pin('mdSteel',x-.038,.789,-.022,.012,.076,0)
+        a.pad('mdCase',(x,.834,-.019),(.144,.083,.055),.013)
+        a.pad('mdInk',(x-.018,.835,.011),(.096,.068,.007),.006)
+        a.pad('mdLCD',(x-.018,.835,.015),(.089,.061,.003),.004)
+        for i in range(5):
+            a.box('mdKey',(x+.048,.808+.013*i,.013),(.023,.009,.009))
+        a.rod('mdBlack',(x+.051,.865,-.028),(x+.051,.939,-.048),.005)
+        a.line('mdBand',.004,(x+.069,.829,-.018),(.225,.793,-.038),
+               (.243,.754,-.087),(.236,.699,-.159))
     o.save(a,'Flight instruments')
     # The sloping radio pedestal is a separate station with a narrower foot.
     a=Parts()
@@ -956,6 +997,10 @@ def build(o,k):
     view([-.298,1.066,1.50],[-.25,.748,.538],63,'後座前望','Passenger sightline','後席からの眺め')
     view([-.049,.869,.743],[0,1.231,.595],84,'頂窗與電源開關','Skylights and power','天窓と電源スイッチ')
     view([.026,1.042,.217],[0,.444,.831],75,'前座安全帶','Crew restraints','前席の安全ベルト')
+    if hot:
+        view([-.21,.569,1.186],[0,.307,1.417],54,'網布椅拉環','Mesh seat loops','メッシュ座面のループ')
+    else:
+        view([.319,1.01,.347],[.134,.805,-.018],47,'加裝導航器','Portable navigator','後付け航法装置')
     return dict(suite='Garmin G500H TXi / Howell' if hot else 'Analog / T-panel',
                 deck='MD 530F' if hot else 'MD 500E',engines=1,width=1.245,
                 height=1.28 if hot else 1.29,seats=5,labels=labels)

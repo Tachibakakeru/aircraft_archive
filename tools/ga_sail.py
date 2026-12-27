@@ -265,6 +265,46 @@ def seating(o,k,s,z):
             tube(a,'sgLip',[(i*breadth*f*.805,y,line(y)-.045) for y,f in levels],.023,12)
             tube(a,'sgRed' if twinwin else 'sgLime',
                  [(i*(breadth*f*.805-.022),y,line(y)-.055) for y,f in levels],.0016)
+    if classic:
+        # Padded cutaway around the column in both fabric cockpit inserts.
+        for i in SIDES:
+            tube(a,'sgPiping',[(i*.083,.124,z-.106),(i*.082,.169,z-.026),
+                  (i*.082,.149,z+.092),(i*.06,.142,z+.117),(0,.144,z+.121)],.003)
+            tube(a,'sgSteel',[(i*breadth*.95,.139,z-.089),(i*breadth*.97,.159,z+.024),
+                  (i*breadth*.968,.135,z+.134),(i*breadth*.932,.109,z+.218)],.003)
+    elif k=='ask21b':
+        # B's separate moulded strap slots and return around the shoulder edge.
+        for i in SIDES:
+            trim(a,'sgSlate',(i*.082,top-.005,line(top)+.023),(.075,.063,.028),.012)
+            trim(a,'sgLip',(i*.082,top-.003,line(top)+.039),(.057,.019,.006),.006)
+            a.pin('alloy',i*.082,top-.024,line(top)+.037,.004,.004)
+            tube(a,'sgGrey',[(i*.137,top-.124,line(top-.124)-.045),
+                   (i*.131,top-.039,line(top-.039)-.044),
+                   (i*.108,top-.003,line(top)-.041)],.006)
+    elif k=='arcus':
+        for i in SIDES:
+            # Two broad leather sections and a narrower crimson centre strip.
+            tube(a,'sgWine',[(i*.101,.142,z-.092),(i*.101,.184,z-.035),
+                    (i*.101,.168,z+.038),(i*.101,.155,z+.117),
+                    (i*.101,.122,z+.199),(i*.101,.11,z+hip)],.003)
+            tube(a,'sgWine',[(i*.083,y,line(y)-.039) for y,_ in levels],.003)
+            trim(a,'sgCarbon',(i*.138,.155,z+hip-.068),(.021,.011,.056),.005,1)
+    elif k=='ventus3':
+        # Red U-shaped seat return with a dark binding around the stick boot.
+        for i in SIDES:
+            path=[(i*.068,.151,z-.084),(i*.068,.177,z-.032),
+                  (i*.069,.161,z+.052),(i*.058,.151,z+.105),
+                  (i*.036,.146,z+.128),(0,.145,z+.132)]
+            tube(a,'sgLip',path,.005)
+            tube(a,'sgPiping',[(u,v+.005,d) for u,v,d in path],.0014)
+    else:
+        for i in SIDES:
+            # Me upholstery has diamond stitching within the lime welting.
+            for j in range(4):
+                y=.2+.057*j
+                x=i*.038
+                tube(a,'sgPiping',[(u,v,line(v)-.033) for u,v in
+                      ((x-.025,y),(x,y+.027),(x+.025,y),(x,y-.027),(x-.025,y))],.0012,5)
     # Webbing over the crown to each upper anchor, lap belts and rotary buckle.
     buckle=z+hip-.068
     for i in SIDES:
@@ -424,10 +464,20 @@ def toggles(o,a,y,z,offset):
 
 def electric(o,a,y,z):
     # D-KLME: guarded starter above a separate controller, short vertical
-    # demand lever left of the controller face. The independent mast stays external.
+    # demand lever left of the controller face. A single slot has two ranges.
     trim(a,'sgCarbon',(0,y,z+.006),(.11,.124,.018),.009)
     screen(o,a,'electric',.007,y-.019,z+.015,.042,.055)
     a.pin('sgSteel',.042,y-.015,z+.016,.008,.016)
+    # Independent knurled knob, starter cage, legends and four cover screws.
+    for angle in np.arange(12)*tau/12:
+        a.pin('sgLip',.042+.007*cos(angle),y-.015+.007*sin(angle),z+.022,.0014,.011)
+    for i in SIDES:
+        for d in SIDES:
+            a.pin('chrome',i*.049,y+.055*d,z+.015,.003,.003)
+        a.rod('sgLip',(.009+i*.016,y+.046,z+.023),
+              (.009+i*.009,y+.05,z+.028),.0028)
+    for j in range(4):
+        a.box('sgPaper',(.006,y-.054+j*.002,z+.017),(.024-j*.002,.001,.001))
     a.pin('sgWeb',.009,y+.033,z+.015,.013,.006)
     a.pin('sgRed',.009,y+.033,z+.021,.008,.007)
     for i in SIDES:
@@ -438,10 +488,23 @@ def electric(o,a,y,z):
     a.pin('sgSteel',.034,y+.046,z+.016,.006,.006)
     a.box('sgRed',(.045,y+.046,z+.019),(.006,.008,.007))
     b=Parts()
-    base=(-.04,y-.036,z+.022)
-    b.line('chrome',.004,base,(-.04,y-.036,z+.041),(-.049,y-.033,z+.052))
-    b.pin('sgLip',-.058,y-.033,z+.052,.009,.025,0)
-    o.joint(b,'Electric demand lever','power',base,X,0,(0,.066,0))
+    # One throttle, no separate mast lever on D-KLME. The viewer drives
+    # each rigid part with one channel, so the arrow-marked lower detent
+    # and the hand grip have separate draggable surfaces on this same rail.
+    # Throttle at zero represents the deployed, idle notch.
+    base=(-.04,y-.011,z+.026)
+    b.line('chrome',.004,base,(-.04,y-.011,z+.041),(-.049,y-.009,z+.052))
+    b.pin('sgLip',-.062,y-.009,z+.052,.011,.029,0)
+    b.pin('sgSteel',-.063,y-.009,z+.052,.007,.003,0)
+    trim(b,'sgCarbon',(-.04,y-.01,z+.029),(.019,.014,.012),.003)
+    o.joint(b,'Electric demand lever','power',base,X,0,(0,.045,0))
+    detent=Parts()
+    trim(detent,'sgCarbon',(-.04,y-.031,z+.029),(.025,.024,.014),.005)
+    for d in SIDES:
+        detent.rod('sgPaper',(-.04,y-.037,z+.037),
+                   (-.04+d*.007,y-.029,z+.037),.0015)
+    detent.box('sgPaper',(-.04,y-.028,z+.037),(.002,.013,.002))
+    o.joint(detent,'Motor stow detent','mast',(-.04,y-.031,z+.029),X,0,(0,-.017,0))
 
 
 # Half profiles. At every break specify the lower edge of the knee arch
@@ -544,6 +607,40 @@ def panel(o,k,s,station):
         electric(o,a,h-.13,z)
     for x,y,r,m in gauges:
         dial(a,x,h+y,z,r,m)
+    if key in ('ask21','ask21r'):
+        # Four visible mounting heads around each large mechanical dial.
+        for x,y,r,mode in gauges:
+            if r<.04:continue
+            for i in SIDES:
+                for j in SIDES:
+                    a.pin('alloy',x+i*r*.788,h+y+j*r*.788,z,.0027,.005)
+        if rear:
+            trim(a,'sgSteel',(-.196,h+.075,z+.003),(.074,.039,.009),.006)
+            for j in range(3):
+                a.box('sgFace',(-.196,h+.065+j*.009,z+.009),(.06,.003,.004))
+    elif k=='ask21b':
+        for i in SIDES:
+            u=i*(.091 if rear else .163)
+            v=h+(.195 if rear else .082)
+            trim(a,'sgLip',(u,v,z+.002),(.044,.024,.006),.004)
+            for j in range(3):
+                a.box('sgCool',(u,v-.007+j*.007,z+.006),(.035-j*.005,.002,.002))
+    elif k=='arcus':
+        for i in SIDES:
+            # Control keys flanking the portrait display, inboard of the dials.
+            for j in range(5):
+                a.box('sgSteel',(i*(.072 if rear else .075),h+.042+j*.021,z+.008),
+                      (.007,.015,.016))
+                a.box('sgPaper',(i*(.072 if rear else .075),h+.042+j*.021,z+.017),
+                      (.003,.005,.002))
+    elif k=='ventus3':
+        # Port release and paired sockets beneath the airspeed instrument.
+        for i in SIDES:
+            a.pin('sgSteel',-.167+i*.01,h+.124,z,.007,.01)
+            a.pin('sgLip',-.167+i*.01,h+.124,z+.01,.004,.003)
+        a.pin('sgYellow',-.181,h+.075,z+.042,.007,.003)
+        for i in range(4):
+            a.box('sgGrey',(-.106,h+.009+i*.004,z+.002),(.044,.0015,.002))
     # Jack sockets with plated collars and grouped instrument placards.
     for i in SIDES:
         if key not in ('arcusr','ask21br'):
@@ -779,6 +876,10 @@ def side_controls(o,k,s,z,name):
             trim(a,'sgLip',(-x,.275,z+.053),(.027,.014,.17),.006,1)
             b=Parts()
             b.box('sgLeaf',(-x,.288,z+.053),(.007,.011,.011))
+            for j in range(-4,5):
+                a.box('sgPaper',(-x+.01,.283,z+.053+j*.016),(.006,.002,.002))
+            for j in SIDES:
+                a.pin('alloy',-x,.282,z+.053+j*.077,.003,.003,1)
             o.joint(b,name+' trim pointer','trim',(-x,.288,z+.053),X,0,(0,0,.058))
     else:
         if v3:
@@ -831,6 +932,12 @@ def side_controls(o,k,s,z,name):
         if trainer and i<0:
             continue
         p=i*(w-.042)
+        if v3:
+            # Gathered pocket hems with a contrasting red piping seam.
+            for j in range(12):
+                u=z+.209+j*.019
+                a.rod('sgCarbon',(p-i*.019,.332,u),(p-i*.023,.349,u-.005),.004)
+            a.rod('sgWine',(p-i*.022,.327,z+.182),(p-i*.022,.327,z+.442),.002)
         lo=.191 if not rear and s.second else .135
         a.pad('sgGrey' if trainer else 'sgLip',(p,.306,z+.315),
               (.034,lo*.637,.291),.026,0,.009)
@@ -840,6 +947,10 @@ def side_controls(o,k,s,z,name):
         trim(a,'sgPaper',(-w+.027,.388,z+.155),(.013,.096,.099),.007,0)
         trim(a,'sgCarbon',(-w+.035,.388,z+.155),(.005,.092,.095),.005,0)
         a.box('sgPaper',(-w+.038,.41,z+.155),(.002,.006,.05))
+        for i in SIDES:
+            a.pin('chrome',-w+.038,.354,z+.155+i*.032,.005,.004,0)
+        for j in range(4):
+            a.box('sgCool',(-w+.038,.374+j*.006,z+.149),(.002,.002,.053-.006*j))
         for u in (-.225,-.16):
             trim(a,'sgWeb',(-w+.018,.372,z+u),(.006,.034,.058),.003,0)
             for j in range(4):
@@ -897,6 +1008,9 @@ def cameras(o,k,s,front,rear):
         '座艙配置俯視','Cockpit layout','座席配置の俯瞰')
     add((-2.424 if z else -1.66,1.55,.922),(0,.421,.512 if z else .012),52,
         '座艙罩與艙緣','Canopy and coaming','キャノピーとコーミング')
+    if k=='as33me':
+        add((-.071,.333,front+.218),(-.029,.281,front+.026),35,
+            '馬達伸收卡位與功率桿','Motor detent and power lever','モーター格納位置と出力レバー')
     return labels
 
 

@@ -165,6 +165,18 @@ def door(o,s,a,j,rear):
         cable(b,METAL,.003,rail+rail[:2])
         x,y,z=pos(.33,ledge(.228)+.111,-.006)
         b.pin(BLACK,x,y,z,.011,-j*.014,0)
+    if not rear and s in (CADET,RAVEN):
+        # Document holder on the lower front door, with the taller
+        # training book visible in the right footwell on the Cadet.
+        if s is CADET and j>0:
+            b.loft('robDusk',[section(t,.161,.367,.006,-.029) for t in span(.137,.454,9)])
+            b.loft(WHITE,[section(t,.365,.371,.004,-.029) for t in span(.148,.449,9)])
+            for i in range(4):
+                y=.346-.014*i
+                b.rod(WHITE,pos(.163,y,-.036),pos(.326-.022*i,y,-.036),.0018,5)
+        b.loft(BLACK,[section(t,.137,.256 if s is CADET else .302,.008,-.039)
+                      for t in span(.12,.478,9)])
+        cable(b,EDGE,.005,[pos(t,.256 if s is CADET else .302,-.048) for t in span(.12,.478,12)])
     if rear or s is NXG:
         b.loft(BLACK,[section(u,bot+.046,bot+.15+.022*cos(u*tau),.014,-.03)
                       for u in span(.188,.731,10)])
@@ -315,12 +327,31 @@ def pedals(o,s,a):
             a.pad(BLACK,(x,.017,z),(.045,.008,.157),.016,1)
             a.pad(EDGE,(x,.021,z),(.032,.003,.13),.01,1)
             b=Parts()
-            b.rod(FACE,(x,.036,z),(x,.098,z+.021),.012)
-            b.rod(BLACK,(x,.095,z+.021),(x,.167,z-.014),.012)
+            if s is NXG:
+                # Smooth barrel with a silver outer end. The inboard leg
+                # arches out of the wood floor, the outboard leg is straight.
+                if j*d<0:
+                    cable(b,BLACK,.012,[(x,.036,z),(x,.067,z+.001),
+                          (x,.111,z+.018),(x,.134,z+.018),(x,.165,z-.014)])
+                else:
+                    b.rod(BLACK,(x,.036,z+.017),(x,.168,z-.014),.012)
+            else:
+                b.rod(FACE,(x,.036,z),(x,.098,z+.021),.012)
+                b.rod(BLACK,(x,.095,z+.021),(x,.167,z-.014),.012)
             reach=.065 if s is BETA else .092
             b.pin(BLACK,x-d*.014,.168,z-.014,.014,d*(reach+.014),0)
-            for i in range(7):
-                b.pin(EDGE,x+d*(.006+i*reach/7),.168,z-.014,.0149,d*.002,0)
+            if s is NXG:
+                b.pin(METAL,x-d*.015,.168,z-.014,.015,d*.006,0)
+                b.pin(EDGE,x+d*.083,.168,z-.014,.015,d*.009,0)
+            else:
+                for i in range(7):
+                    b.pin(EDGE,x+d*(.006+i*reach/7),.168,z-.014,.0149,d*.002,0)
+            if j>0 and s is not BETA:
+                # Pilot-only adjustment pin in the pedal attachment, in
+                # its neutral detent. The instructor pedals have no pin.
+                b.rod(EDGE,(x,.135,z+.006),(x,.163,z-.011),.016)
+                b.pin(METAL,x-d*.021,.151,z-.004,.006,d*.042,0)
+                b.pin('chrome',x-d*.021,.151,z-.004,.004,-d*.006,0)
             b.pin(METAL,x+d*reach,.168,z-.014,.011,d*.002,0)
             name=('Pilot' if j>0 else 'Left seat')+(' RH' if d>0 else ' LH')
             o.joint(b,name+' pedal','yaw',(x,.026,z),X,-d*.245)
@@ -443,8 +474,26 @@ def stick(o,s,a):
         b.pin(RED,x+.011,h+.013,z+.076,.005,.006)
         b.rod(BLACK,(x,h-j*.029,z+.029),(x,h-j*.064,z+.037),.006)
     if s is not BETA:
-        cable(b,BLACK,.004,[(.041+.041*cos(t),centre-.051+.048*sin(t),z+.009)
+        cable(b,METAL if s is CADET else BLACK,.004,[(.041+.041*cos(t),centre-.051+.048*sin(t),z+.009)
                              for t in span(1.18*pi,2.92*pi,27)])
+    if s is RAVEN:
+        # Yellow sleeve at the elbow, carried with the T-bar.
+        b.rod('robLemon',(.063,centre-.055,z+.031),(.101,centre-.085,z+.035),.021,16)
+        b.rod(BLACK,(.102,centre-.086,z+.035),(.11,centre-.09,z+.035),.018,16)
+    elif s is CADET:
+        b.pad(EDGE,(.091,centre-.073,z+.04),(.057,.029,.038),.009)
+        for u in (.075,.102):
+            b.pin(METAL,u,centre-.072,z+.056,.004,.006)
+    elif s is NXG:
+        for j in SIDES:
+            b.rod(METAL,(j*.104,centre-j*.078,z+.033),
+                  (j*.118,centre-j*.087,z+.035),.017)
+            b.pin(EDGE,s.c*j,centre-j*.122,z+.048,.029,.018)
+    else:
+        # R22's compact central fitting with a transverse lock and nut.
+        b.pin(METAL,-.032,centre-.049,z+.022,.009,.064,0)
+        for j in SIDES:
+            b.rod(EDGE,(j*.023,centre-.049,z+.022),(j*.036,centre-.049,z+.022),.013,6)
     o.joint(b,'Teeter bar','ailerons',(0,y,z),Z,-.107)
     o.rig[-1]['pitch']=.128
 
@@ -618,6 +667,38 @@ def panel(o,s):
                     a.pad(BLACK,(x,dy,z-.032),(.191 if j<0 else .146,.256 if j<0 else .209,.039),.021)
                 screen(o,a,'nav',x,dy,z+.019,.132 if dual else .148 if j<0 else .103,
                        .137 if dual else .21 if j<0 else .155)
+    if s is NXG:
+        # Flat cantilevered shade and the two side cheeks visible in the
+        # Riviera brochure. The narrow lower rack has fluted cooling slots.
+        a.pad('robChar',(0,.904,z-.034),(.588,.012,.226),.018,1)
+        a.rod('robUmber',(-.276,.903,z+.079),(.276,.903,z+.079),.004)
+        for j in SIDES:
+            a.pad(EDGE,(j*.248,.858,z-.025),(.013,.088,.124),.016,0)
+            for n in range(11):
+                a.box(EDGE,(j*.131,.438+n*.014,z-.018),(.015,.006,.066))
+            a.box(FACE,(j*.125,.509,z-.018),(.014,.182,.071))
+    elif s is CADET:
+        # Individual ball clamps for the asymmetric navigation displays.
+        for j in SIDES:
+            u=.31 if j>0 else -.304
+            a.pin(FACE,u,.405,z-.092,.031,.034,1)
+            a.pin(METAL,u-.024,.425,z-.092,.01,.048,0)
+            a.pin(BLACK,u+.026*j,.425,z-.092,.017,.012*j,0)
+            cable(a,BLACK,.004,[(u+.039*j,.491,z-.055),(u+.062*j,.419,z-.078),
+                                 (u+.041*j,.361,z-.102),(u,.347,z-.115)])
+    elif s is RAVEN:
+        for j in SIDES:
+            a.pad(EDGE,(.339+j*.08,.543,z+.006),(.014,.151,.014),.006)
+            for n in range(5):
+                a.box(FACE,(.339+j*.08,.505+n*.023,z+.015),(.011,.016,.006))
+        a.pad(BLACK,(.339,.658,z+.012),(.179,.018,.106),.009,1)
+    else:
+        # Lipped housing and countersunk fixings around the short pod.
+        for j in SIDES:
+            for i in range(4):
+                a.pin(METAL,j*.155,.621+.051*i,z+.002,.004,.003)
+            cable(a,EDGE,.003,[(j*.163,.649,z+.005),(j*.163,.788,z+.005),
+                              (j*.152,.832,z+.007),(j*.136,.84,z+.007)])
     # Magnetic compass hung from the canopy centre strip.
     py=s.h-.133
     pz=s.nose+((s.post+s.rake*crown(s)-.194)-s.nose)*((py-.273)/(s.h-.282))**1.94
@@ -871,6 +952,25 @@ def backrest(a,s,x,z,w,rear):
                 a.rod(s.trim,(u,t,mid(t)-dep*.5-.014),(u+j*.006,t-.068,mid(t-.068)-.078),.0011,5)
         a.rod(s.welt,(x-w*.275,t,mid(t)-dep*.5-.014),(x+w*.275,t,mid(t)-dep*.5-.014),.0015,7)
     # Rear face, steel frame and textile chart pocket visible from aft.
+    if s is BETA:
+        # Two panel joints stop short of the piping on the small backrest.
+        for y in (.507,.647):
+            a.rod(s.welt,(x-.091,y,mid(y)-.078),(x+.091,y,mid(y)-.078),.002)
+        for j in SIDES:
+            cable(a,s.welt,.002,[(x+j*.031,y,mid(y)-t*.501-.015)
+                                  for y,ratio,t in outline])
+    elif s is RAVEN and rear:
+        # Rounded shoulder wings and double-needle return seam.
+        for j in SIDES:
+            a.loft(s.trim,[[(x+j*w*ratio*.399+u,y,mid(y)-t*.413+v)
+                           for u,v in arc(.065,.075,.024)] for y,ratio,t in outline])
+            cable(a,'robHide',.002,[(x+j*w*ratio*.395,y,mid(y)-t*.413-.038)
+                                    for y,ratio,t in outline])
+    elif s is NXG and rear:
+        for j in SIDES:
+            cable(a,'robUmber',.0025,[(x+j*u,y,mid(y)-.073) for u,y in
+                   ((.071,.803),(.053,.778),(.035,.768),(0,.766))])
+            a.pad('robNavy',(x+j*.117,.578,mid(.578)-.058),(.056,.237,.047),.023)
     top=profile[-1][0]
     for j in SIDES:
         u=x+j*w*.313
@@ -993,6 +1093,14 @@ def cargo(a,s):
     a.pad('robWeave',(0,.486,end-.047),(.988,.347,.068),.043)
     for i in range(14):
         a.pin(METAL,(i-6.5)*.068,.632,end-.081,.003,-.004)
+    # Shallow aluminium edge trims around the removable floor panels.
+    for side in SIDES:
+        x=side*.27
+        for j in SIDES:
+            a.box(EDGE,(x+j*.224,.249,.94),(.008,.008,.363))
+            a.pin(METAL,x+j*.224,.252,.81,.004,.003,1)
+        a.pad(BLACK,(x,.249,1.112),(.112,.011,.028),.008,1)
+        a.box('robWeave',(x,.255,1.112),(.085,.006,.009))
     # One soft flight bag on the left leaves the other lid and latch exposed.
     x,z=-.273,.929
     a.pad('robNavy',(x,.361,z),(.346,.22,.245),.041,2,.019)
@@ -1145,6 +1253,17 @@ def cameras(o,s):
         '操縦席ドア' if s is BETA else '後部ドア',
         (-.08,.796,.083 if s is BETA else .641),
         (s.w,.576,.016 if s is BETA else .829),84)
+    if s is NXG:
+        add('遮光罩與航電架','Shade and avionics rack','遮光板と機器架',
+            (-.419,.86,-.196),(-.124,.647,p),53)
+    elif s is BETA:
+        add('橫桿與中央接頭','T-bar pivot','横棒の支点',(.18,.958,.162),(0,.693,-.146),53)
+    elif s is CADET:
+        add('右側導航架與文件','Right mount and documents','右側架台と書類',
+            (.109,.823,.098),(.401,.429,-.49),57)
+    else:
+        add('右側導航器','Right navigation pod','右側の航法装置',
+            (.131,.796,-.098),(.336,.554,p),46)
     return labels
 
 

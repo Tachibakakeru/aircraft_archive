@@ -442,6 +442,8 @@ def engine_controls(o,c):
                 p.box(DARK,(a,.56,-.352),(.017,.004,.261))
                 q.rod('arSage',(a,.574,-.316),(a,.741,-.257),.01)
                 q.pin('arIvory',a-.023,.741,-.257,.024,.046,0)
+                q.pin('arMetal',a+.017,.741,-.257,.0244,.004,0)
+                q.pin('arGun',a+.023,.741,-.257,.008,.002,0)
                 q.pin('arGun',a-.015,.741,-.257,.0247,.003,0)
                 for z in seq(-.461,-.248,7):
                     p.box('ivory',(a+.015,.561,z),(.008,.003,.002))
@@ -472,6 +474,8 @@ def engine_controls(o,c):
             for a in (-.094,.017,.104):
                 p.box(DARK,(a,y+.013,z),(.017,.004,.209))
             q.rod('arMetal',(-.094,y+.024,z+.026),(-.094,y+.178,z+.069),.011)
+            for i in range(7):
+                q.pin('arStone',-.128+i*.01,y+.181,z+.069,.0226,.002,0)
             q.pin('arIvory',-.148,y+.181,z+.069,.022,.106,0)
             for a in (-.142,-.052):
                 q.pin(RIM,a,y+.181,z+.069,.023,.005,0)
@@ -491,6 +495,10 @@ def engine_controls(o,c):
                 p.box(DARK,(a,y+.013,z),(.016,.004,.157 if c is BEE else .216))
                 q.loft('arMetal',[[ (a+u,yy,zz+v) for u,v in arc(.009,.016,.003,3)]
                             for yy,zz in [(y+.023,z+.013),(y+lever*.57,b-.019),(y+lever,b)]])
+                for d in LR:
+                    face={BEE:.018,COKE:.027,CASH:.025,STRETCH:.028,CENTURY:.0235}[c]
+                    q.pin('arMetal',a+d*face,y+lever,b,.008,d*.002,0)
+                    q.pin('arSlate',a+d*(face+.002),y+lever,b,.003,d*.001,0)
                 if c is BEE:
                     q.pin('arIvory',a-.018,y+lever,b,.017,.036,0)
                     q.pin(FACE,a-.019,y+lever,b,.006,.038,0)
@@ -873,6 +881,29 @@ def cabin_wall(o,c):
                 if c is STRETCH:
                     q.pin('alloy',side*.452,h-.051,A,.016,span)
             q.pin('lamp',side*(w-.064),h-.321,A+.127,.036,.017,1)
+        # Open carriers on the first generation, louvered ducts on the
+        # small commuters, recessed lights and air outlets on the An-140.
+        if c is CENTURY:
+            for t in LR:
+                u=A+span*.5+t*.111
+                q.pin(DARK,side*(w-.357),1.413,u,.036,.027,1)
+                q.pin('arIvory',side*(w-.357),1.405,u,.027,.011,1)
+                q.pin('arSlate',side*(w-.357),1.404,u,.018,.003,1)
+        elif c in (COKE,UKRAINE):
+            y=1.486 if c is COKE else 1.67
+            for j in range(4):
+                q.box('arMetal',(side*(w-.149-j*.081),y+.034,A+span*.5),(.015,.01,span-.006))
+            q.pin('arStone',side*(w-.319),y-.037,A+.13,.043,.021,1)
+            q.pin('lamp',side*(w-.319),y-.041,A+.13,.032,.009,1)
+        elif c in (COLT,BEE):
+            for u in LR:
+                for d2 in LR:
+                    q.pin('arMetal',side*(w-.052),centre+u*(height*.5+.014),
+                          A+span*.5+d2*width*.314,.009,side*.034,0)
+        else:
+            for t in LR:
+                q.pin('arSlate',side*(w-.292),h-.226,A+.29+t*.065,.012,side*.013,0)
+                q.pin('arMetal',side*(w-.292),h-.226,A+.29+t*.065,.006,-side*.003,0)
         if c not in (CASH,STRETCH):
             q.pad('lamp',(side*w*.331,h-.01,A+span*.5),(.083,.023,span*.735),.027,1)
     repeat(o,q,'window sections',[i*span for i in range(c.lights)])
@@ -1219,6 +1250,9 @@ def views(o,c,end,rear):
         shot((.33,1.113,.092),(.428,.732,P),46,'右前座與電台','Front passenger and radios','右前席と無線機')
     elif c is STRETCH:
         shot((.012,1.245,end+.377),(.417,.767,rear-.202),61,'後部行李架','Baggage shelves','後部荷物棚')
+    if o.id in ('an2','an28','an38'):
+        gate=next(j['pv'] for j in o.rig if j['id']=='Flap gate')
+        shot((-.135,.93,.194),gate,48,'襟翼手柄與定位槽','Flap gate','フラップレバーとゲート')
     return labels
 
 

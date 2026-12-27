@@ -384,6 +384,17 @@ def single_panel(o,k):
     for i in range(8):
         key(a,screen+(i-3.5)*.026,.472,z+.017,'ecAlert' if i==7 else 'ecPewter',.018,.026)
     if tx:
+        # Recessed eyeball outlets below the lower radio, not another
+        # row of rectangular keys. The two balls point different ways.
+        for side in SIDES:
+            u=engine+side*.053
+            a.pin('ecPitch',u,.423,z-.014,.033,.033)
+            a.pin('ecPewter',u,.423,z+.018,.028,.012)
+            a.pin('ecMat',u,.423,z+.03,.025,.009)
+            a.pin('ecPitch',u+.004*side,.427,z+.039,.018,.003)
+            for j in SIDES:
+                a.rod('ecPanel',(u-.009,.426+.004*j,z+.043),
+                      (u+.009,.431+.004*j,z+.043),.002)
         trim(a,'ecPanel',(.044,.665,z+.004),(.129,.264,.009),.015)
         for side in SIDES:
             for j in SIDES:
@@ -811,12 +822,54 @@ def seat(a,k,s,x,z,w,style,d=1):
         a.loft(m,[[pt(u,ht+v,pitch+offset+r+v*.133)
                    for u,r in arc(w*f*scale,t,.039,4)] for v,f in shape])
     high=ht+shape[-1][0]
+    if k=='h125':
+        # Pronounced central seam and the two curved kidney panels on 8948.
+        for side in SIDES:
+            a.loft('ecNavy',[[pt(side*u+v,ht+y,pitch-.073+y*.133+r)
+                   for v,r in arc(b,.024,.009,3)]
+                   for y,u,b in ((.037,.048,.061),(.113,.065,.089),
+                                 (.301,.068,.083),(.397,.044,.048))])
+            bead(a,'ecDenim',[pt(side*u,ht+y,pitch-.086+y*.133)
+                 for y,u in ((.047,.019),(.142,.024),(.292,.028),(.394,.019))],.002)
+    elif k=='h130':
+        # Wide stitched shoulders, orange piping and a reinforced webbing guide.
+        for side in SIDES:
+            bead(a,'ecOrange',[pt(side*w*f*.448,ht+dy,pitch-.035+dy*.133)
+                 for dy,f in shape],.004)
+            trim(a,'ecMoss',pt(side*w*.231,high-.075,pitch-.011),(.083,.047,.023),.011)
+        for j in range(3):
+            v=.139+j*.068
+            a.rod('ecMoss',pt(-.096,ht+v,pitch-.073+v*.133),
+                  pt(.096,ht+v,pitch-.073+v*.133),.0025)
+    elif k=='h145':
+        # A single transverse harness bar and the horizontal leather rolls
+        # are especially visible from the narrow gap between the middle seats.
+        trim(a,'ecCord',pt(0,high-.072,pitch-.008),(w*.65,.052,.021),.013)
+        a.rod('ecTi',pt(-w*.30,high-.078,pitch-.024),
+              pt(w*.30,high-.078,pitch-.024),.009)
+        for j in range(4):
+            y=.094+j*.113
+            a.pad(face,pt(0,ht+y,pitch-.065+y*.133),
+                  (w*.366,.107,.032),.023,2,.008)
+    elif medical and k=='h135':
+        trim(a,'ecMint',pt(0,high-.035,pitch-.012),(.277,.089,.036),.016)
+        for side in SIDES:
+            a.rod('ecBlue',pt(side*.144,.418,pitch-.004),
+                  pt(side*.147,high-.036,pitch+.063),.015)
     for i in SIDES:
         bead(a,'ecOrange' if k=='h130' else s.trim,
              [pt(i*w*f*.337,ht+v,pitch-.066+v*.133) for v,f in shape],.0022,5)
     if k=='h140':
         a.line('ecMat',.013,pt(-.107,high-.012,pitch+.105),pt(-.065,high+.109,pitch+.105),
                pt(.065,high+.109,pitch+.105),pt(.107,high-.012,pitch+.105))
+        for side in SIDES:
+            a.rod('ecPewter',pt(side*.139,high-.229,pitch+.159),
+                  pt(side*.092,high+.037,pitch+.106),.012)
+            a.pin('ecTi',*pt(side*.105,high-.008,pitch+.105),.018,.021,2)
+        trim(a,'ecPanel',pt(0,high+.106,pitch+.104),(.144,.036,.042),.014)
+        for t in range(4):
+            trim(a,'ecPewter',pt(0,high-.064-.064*t,pitch+.161-.008*t),
+                 (.216,.031,.014),.011)
     else:
         hh=.125 if bench else .152
         for i in SIDES:
@@ -933,6 +986,21 @@ def cameras(o,k,s):
             add((.304,.944,1.716),(.397,.664,.658),68,
                 '機載醫療櫃','Medical cabinet','医療機器ラック')
         add((.332,1.05,1.312),(-.352,.311,1.779),83,'擔架固定座','Stretcher mount','担架固定部')
+    if k=='h125':
+        add((.251,.793,.472),(-.177,.664,1.153),56,
+            '雙人椅與肩帶扣','Paired backrests','二人掛け席と肩ベルト')
+    elif k=='h130':
+        add((-.061,.67,-.033),(-.246,.423,-.472),52,
+            '雙出風球與電台','Eyeball vents and radio','吹出口と無線機')
+    elif k=='h135':
+        add((-.151,.714,2.681),(.345,.315,2.507),61,
+            '後艙急救背袋','Aft equipment bags','後部の救急バッグ')
+    elif k=='h140':
+        add((.121,1.123,1.376),(.367,.965,.734),57,
+            '開孔頭枕骨架','Open headrest frame','ヘッドレストフレーム')
+    else:
+        add((.223,.902,.292),(.238,1.152,.057),62,
+            '頂掛耳機','Suspended headset','吊り下げ式ヘッドセット')
     return labels
 
 
@@ -1115,6 +1183,12 @@ def finishing(o,k,s):
         # Pilot chart clip, upper eyebrow screws and tie-downs.
         trim(a,'ecMat',(-.283,.429,-.548),(.196,.055,.143),.014,1)
         a.rod('ecTi',(-.376,.431,-.469),(-.186,.431,-.469),.006)
+        # Retaining jaw, folded reference paper and spring tabs.
+        trim(a,'ecChalk',(-.278,.46,-.526),(.165,.008,.104),.005,1)
+        for j in range(6):
+            a.box('ecSmoke',(-.281,.465,-.562+j*.012),(.114,.002,.002))
+        for u in (-.341,-.227):
+            a.line('ecTi',.004,(u,.43,-.469),(u,.469,-.477),(u,.469,-.501))
         for x in (-.353,-.222):
             a.pin('ecPewter',x,.428,-.466,.009,.008)
         # Retaining tether beside the engine selector.
@@ -1138,6 +1212,12 @@ def finishing(o,k,s):
         trim(a,'ecPewter',(-.007,.889,-.771),(.068,.041,.008),.004)
         trim(a,'ecGlass',(-.007,.889,-.766),(.051,.032,.006),.002)
         a.pin('ecAlert',.031,.895,-.768,.003,.005)
+        for side in SIDES:
+            a.pin('ecPewter',side*.042,.902,-.815,.012,side*.012,0)
+            a.pin('ecTi',side*.052,.902,-.815,.006,side*.007,0)
+            a.rod('ecMat',(side*.047,.902,-.815),(side*.029,.937,-.833),.007)
+        a.pin('ecSeal',-.007,.889,-.853,.02,-.026)
+        a.pin('ecGlass',-.007,.889,-.879,.014,-.003)
         a.line('ecMat',.005,(.037,.889,-.821),(.059,.875,-.823),(.059,.826,-.889),(0,.839,-.954))
     elif k=='h140':
         placard(a,k,-.15,.63,-.546)
@@ -1146,11 +1226,28 @@ def finishing(o,k,s):
         a.pin('ecPewter',-.56,.519,-.695,.026,.026)
         trim(a,'ecMat',(-.571,.619,-.653),(.133,.17,.023),.014)
         trim(a,'ecPewter',(-.571,.619,-.638),(.086,.127,.009),.012)
+        a.pin('ecPitch',-.562,.526,-.682,.019,.059,0)
+        for j in range(4):
+            a.box('ecMat',(-.571,.599+.012*j,-.632),(.045,.006,.004))
+        a.line('ecStrap',.004,(-.571,.547,-.646),(-.558,.499,-.622),
+               (-.482,.483,-.632),(-.42,.499,-.676))
         for side in SIDES:
             trim(a,'ecPitch',(-.571+side*.047,.619,-.631),(.022,.111,.021),.006)
             a.pin('ecTi',-.571,.619+side*.047,-.633,.004,.002)
     else:
         placard(a,k,-.145,.613,-.52)
+        # Headset hanging from the starboard header (D-3, s/n 21059).
+        a.line('ecPewter',.008,(.249,1.342,.046),(.249,1.284,.046),
+               (.249,1.284,.074),(.249,1.299,.074))
+        for j in SIDES:
+            bead(a,'ecPitch',[(.247+.078*cos(t),1.154+.139*sin(t),.061+.012*j)
+                               for t in [pi*n/18 for n in range(19)]],.008)
+            x=.247+j*.076
+            a.pin('ecMat',x,1.119,.061,.062,j*.035,0)
+            a.pin('ecSeal',x,1.119,.061,.059,-j*.022,0)
+            a.pin('ecPitch',x-j*.022,1.119,.061,.037,-j*.002,0)
+        a.line('ecMat',.004,(.166,1.108,.051),(.154,1.065,.011),(.183,1.046,-.058))
+        a.pad('ecSeal',(.186,1.044,-.064),(.028,.022,.037),.009)
         # BK117 dual hand pulls and hinged visor brackets by the skylights.
         for side in SIDES:
             a.line('ecPanel',.012,(side*.674,.882,-.447),(side*.608,.884,-.38),
@@ -1292,6 +1389,15 @@ def medical(o,k,s):
                (.424,.389,2.531),(.5,.291,2.531))
         a.box('ecChalk',(.35,.156,2.731),(.094,.023,.002))
         a.box('ecChalk',(.35,.156,2.732),(.024,.092,.003))
+        # A second, upright high-visibility pack behind the red tail bag.
+        a.pad('ecLime',(.395,.331,2.319),(.315,.617,.074),.025,1,.015)
+        for u in (.301,.489):
+            trim(a,'ecInk',(u,.459,2.363),(.039,.298,.016),.007)
+        a.line('ecPitch',.011,(.33,.631,2.318),(.35,.671,2.318),
+               (.44,.671,2.318),(.46,.631,2.318))
+        a.box('ecType',(.395,.491,2.357),(.151,.04,.01))
+        a.line('ecPitch',.009,(.264,.201,2.735),(.295,.184,2.752),
+               (.409,.184,2.752),(.438,.201,2.735))
     o.save(a,'Cabin medical fittings')
 
 

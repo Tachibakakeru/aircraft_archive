@@ -762,6 +762,15 @@ def throttle(o,k,a,y,z):
                 b.pin('frBronze',x-width*.45,v,w,.0258,.002,0)
             b.rod('frPecan',(x,v-.023,w-.021),(x,v+.027,w-.061),.008)
             b.pin('frSalt',x-width*.4,v+.027,w-.061,.014,width*.8,0)
+        # Bearing faces and shaft fasteners travel with each of the
+        # independently meshed handles. Keep half the inter-handle gap.
+        for d2 in SIDES:
+            face=x+d2*.5*width
+            b.pin('frBronze' if k in JETS else 'frAsh', face,v,w,.0105,.002*d2,0)
+            b.pin('frNight',face+.0019*d2,v,w,.004,.0009*d2,0)
+        b.box('frIce' if k in (ST,XL,ATR) else 'frNight',
+              (x,v+.001,w+(.025 if k in (ATR,XL) else .024 if k==LCF else .026)),
+              (width*.47,.0028,.0025))
         o.joint(b,'Power '+str(i+1),'power',pv,X,-radians(sweep))
 
 
@@ -1132,6 +1141,11 @@ def transporter(o,k,s):
         a.pin('chrome',x-.087,.094,zz,.052,.174,0)
         for i in SIDES:
             a.box('frRust' if not xl else 'frTin',(x+i*.083,.098,zz),(.023,.098,.147))
+        # Through-axle support saddles and retaining pins at every station.
+        for t in SIDES:
+            a.pin('frNight',x+t*.095,.094,zz,.022,t*.004,0)
+            a.pin('chrome',x+t*.098,.094,zz,.009,t*.004,0)
+            a.pin('frSeal',x+t*.081,.068,zz+.136,.013,.006,1)
         if xl:
             for j in range(7):
                 a.box('frTin',(d*(j+.48)*.266,.006,zz),(.118,.013,.447))
@@ -1352,6 +1366,11 @@ def floor_system(o,k,s,z0,z1):
         else:
             a.pin('alloy',x-.067,.047,first,.027,.134,0)
             a.pin('frAL',x-.055,.047,first,.029,.11,0)
+            for d in SIDES:
+                a.pin('frNight',x+.046*d,.047,first,.0296,.004*d,0)
+                a.pin('chrome',x+.074*d,.053,first+.086,.006,.004,1)
+            if k==ATR:
+                a.box('frApricot',(x+.077,.054,first-.072),(.017,.003,.026))
     spacing={B7:.384,B6:.447,ATR:.393}[k]
     repeat(o,a,'low profile rollers',[first+i*spacing for i in range(int((s.run-.18)/spacing))
                                         if not z0-.026<first+i*spacing<z1+.026])
@@ -1514,6 +1533,9 @@ def cameras(o,k,s,door):
          (-c-.153,.363,-.468),(-c,.195,-.748),72)
     shot('座椅與安全帶|Seat and harness|シートとハーネス',
          (-.197,1.127,-.297),(-c,.734,.477),65)
+    if k=='belugaxl':
+        shot('副駕駛側桿|First officer sidestick|副操縦士のサイドスティック',
+             (.551,1.184,.241),(.982,.878,-.094),62)
     return labels
 
 

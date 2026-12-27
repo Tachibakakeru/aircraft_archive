@@ -137,11 +137,20 @@ def shell(o, d):
         for i,t,mat,height in ((x,z,'wbRug',0),(u,w,d.liner,2.16)):
             a.loft(mat, [[(0,f,.16),(i,f,t),(i,f,1.806),(0,f,1.806)]
                          for f in (height,height-.036)])
-        a.loft(d.liner, [[(x+h,0,z),(x+h,y,z),(u+h,v,w),(u+h,2.16,w),
-                          (u+h,2.16,1.805),(x+h,0,1.805)] for h in (0,s*.038)])
-        a.loft(d.liner, [[(x-s*.305*(1-cos(t)), y+(2.132-y)*sin(t), z)
-                          for t in np.linspace(0,pi/2,12)]+[(x,2.132,z)]
-                         for x,y,z in upper[1:]+[(u,v,1.8)]])
+        # Inclined return behind the last side post. Split at both sill
+        # and crown to keep every strip planar across the width of the cabin.
+        aft=1.805
+        a.loft(d.liner,[[(u0,y0,v0),(u0,y0,aft),
+                          (u0+s*.04,y0,aft),(u0+s*.04,y0,v0)]
+                         for u0,y0,v0 in ((x,0,z),(x,y,z),(u,v,w),(u,2.16,w))])
+        # Sides of the curved roof valance. Cap both ends from the
+        # outside corner, never from the lower lip across the concavity.
+        sections=[[(x,2.132,z)]+[(x-s*.305*(1-cos(t)),y+(2.132-y)*sin(t),z)
+                               for t in np.linspace(0,pi/2,12)]
+                  for x,y,z in upper[1:]+[(u,v,1.8)]]
+        if s>0:
+            sections=[row[:1]+row[:0:-1] for row in sections]
+        a.loft(d.liner,sections)
         a.line('bone',.016,(s*.807,1.93,.084),(s*.807,1.858,.094),
                (s*.807,1.858,.345),(s*.807,1.953,.354))
         a.pad(d.liner,(s*.812,1.999,.211),(.142,.161,.4),.049,1)
@@ -664,9 +673,103 @@ def overhead(o,d):
     o.save(a,'Overhead')
 
 
+def fittings(o,d,k):
+    """Details visible at the outboard console and on the seat frames."""
+    a=Parts()
+    for s in SIDES:
+        x=s*d.station
+        # Side adjustment drums, red latch release and a rectangular
+        # harness guide on each sheepskin cushion.
+        a.pin(d.panel,x+s*.255,.622,.572,.048,s*.025,0)
+        a.pin('bezel',x+s*.28,.622,.572,.029,s*.008,0)
+        a.pin('chrome',x+s*.288,.622,.572,.011,s*.006,0)
+        for j in range(8):
+            t=tau*j/8
+            a.pin('alloy',x+s*.277,.622+.037*sin(t),.572+.037*cos(t),.005,s*.005,0)
+        a.pad('red',(x+s*.276,.657,.228),(.015,.024,.051),.006,0)
+        for j in SIDES:
+            u=x+j*.153
+            a.box(d.trim,(u,1.049,.566),(.064,.062,.014))
+            a.box('wbWool',(u,1.049,.557),(.041,.027,.006))
+        if d.jumbo:
+            # Rubber bellows and the bolted flange around the column.
+            for j in range(4):
+                ring(a,'wbGrip',x,.045+.017*j,-.284,.113-j*.009,.083-j*.009,.009,1)
+            for j in range(8):
+                t=tau*j/8
+                a.pin('alloy',x+.108*cos(t),.022,-.281+.108*sin(t),.005,.007,1)
+            if k=='b744':
+                # Paper chart tray below the side window.
+                b=Parts()
+                b.pad('bone',(s*1.056,-.016,.023),(.183,.219,.005),.007)
+                b.box('red',(s*1.056,.074,.027),(.131,.013,.003))
+                for n in range(8):
+                    b.box('wbSlate',(s*1.056,.046-.018*n,.027),(.138-.019*(n%3),.003,.003))
+                mount(a,b,-.67,.699,-.53)
+            else:
+                a.line('red',.007,(x-s*.058,1.14,.708),(x-s*.124,1.101,.746),
+                       (x-s*.124,1.023,.76))
+                # Layered white seat liners and the outboard EFB bezel.
+                for h in SIDES:
+                    a.pad('wbWool',(x+h*.164,.461,.283),(.121,.059,.309),.039,1,.015)
+                b=Parts()
+                b.pad('wbTrim',(s*1.056,-.128,.026),(.198,.021,.023),.008)
+                for i in range(5):
+                    key(b,s*1.056+(i-2)*.033,-.127,.04,.013,'grey')
+                mount(a,b,-.67,.699,-.53)
+        elif k=='b772':
+            # Rear view of the 777-200ER: square service cover under the
+            # headrest, pocket below, raised perimeter around the handle.
+            a.pad(d.panel,(x,.807,.805),(.339,.382,.012),.018)
+            a.pad(d.trim,(x,.805,.815),(.301,.346,.016),.013)
+            a.box('wbWool',(x,.917,.826),(.221,.061,.005))
+            for j in range(3):
+                a.box('wbMocha',(x,.901+.014*j,.83),(.156-.023*j,.004,.003))
+            a.pad('charcoal',(x,.568,.788),(.378,.132,.101),.027)
+            a.box('wbLiner',(x,.634,.841),(.324,.012,.013))
+            for j in range(9):
+                a.box('wbMocha',(x+(j-4)*.037,.56,.838),(.004,.095,.007))
+        elif k=='b773':
+            # Transaero photograph shows the starboard sun screen down.
+            # Display the screen partway retracted, with a rigid bottom bar.
+            if s>0:
+                p=(1.151,1.61,.081)
+                q=(1.212,1.558,.713)
+                a.rod('alloy',p,q,.021)
+                a.loft('honey',[[(u-.017,h,v),(u+.024,h-.173,v-.009),
+                                 (u+.03,h-.173,v-.009),(u-.011,h,v)]
+                                for u,h,v in (p,q)])
+                a.rod('charcoal',(1.172,1.436,.071),(1.238,1.385,.7),.011)
+                a.rod('bezel',(1.201,1.412,.345),(1.204,1.409,.428),.018)
+        else:
+            # 777-9 reference flight: broad upper seat fitting with
+            # raised bracket and transverse channel on the aft shell.
+            a.pad('wbSlate',(x,.982,.82),(.415,.237,.061),.039)
+            for h in SIDES:
+                a.line('charcoal',.016,(x+h*.164,1.013,.837),
+                       (x+h*.164,1.126,.872),(x+h*.164,1.196,.821))
+                a.pin('chrome',x+h*.164,1.126,.872,.022,.018)
+            a.pad('charcoal',(x,1.143,.88),(.368,.117,.054),.017)
+            a.box('grey',(x,1.11,.909),(.282,.009,.005))
+            a.box('bone',(x,.969,.853),(.173,.059,.004))
+            for i in range(3):
+                a.box(d.trim,(x,.955+i*.014,.856),(.153-i*.037,.004,.003))
+    o.save(a,'Flight crew equipment')
+    if k in ('b772','b779'):
+        o.detail=('座椅後框','Crew seat frame','操縦席背面',
+                  [.251,1.271,1.505],[.626,.914,.749],67)
+    elif k=='b773':
+        o.detail=('右側遮陽簾','Right sun screen','右側サンシェード',
+                  [.616,1.223,-.122],[1.208,1.299,.405],61)
+    else:
+        o.detail=('側窗與轉向手輪','Side station and tiller','側窓とステアリング',
+                  [-.615,1.127,.305],[-1.043,.782,-.331],65)
+
+
 def build(o,k):
     d = DECKS[k]
     shell(o,d)
+    fittings(o,d,k)
     instruments(o,d)
     pedestal(o,d)
     overhead(o,d)

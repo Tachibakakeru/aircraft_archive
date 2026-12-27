@@ -127,9 +127,9 @@ def _shell(o, fusion):
     o.save(a,'Flight shell')
 
 
-def _seat(a, x, fusion):
+def _seat(a, x, fusion, k):
     trim = 'shell' if fusion else 'suede'
-    cloth = 'bone' if fusion else 'fog'
+    cloth = 'bone' if fusion else 'sea' if k=='a320n' else 'fog'
     for d in (-1,1):
         a.pad('alloy',(x+d*.155,.019,.445),(.052,.039,1.057),.022,1)
         a.box('bezel',(x+d*.155,.039,.445),(.016,.005,.979))
@@ -147,8 +147,36 @@ def _seat(a, x, fusion):
         a.rod('alloy',(x+.178*d,.654,.543),(u,.654,.543),.04)
         a.pad('bay',(u,.648,.346),(.05,.067,.431),.019,0)
         a.pad(trim,(u,.693,.329),(.074,.048,.441),.023,1,.012)
-        a.rod('charcoal',(x+.164*d,.513,.454),(x+.051*d,.512,.261),.019)
+        # Shoulder web passes through the slot below the headrest and
+        # follows the lumbar bolster to the loose tongue on the cushion.
+        a.loft('charcoal',[[(x+d*u+dx,y,z+dz) for dx,dz in
+                          ((-.021,0),(.021,0),(.021,.006),(-.021,.006))]
+                          for u,y,z in ((.107,1.117,.542),(.113,1.06,.49),
+                                        (.132,.796,.442),(.159,.636,.412),(.166,.518,.399))])
+        a.pad('alloy',(x+d*.156,.61,.409),(.054,.052,.013),.007)
+        a.box('rubber',(x+d*.156,.609,.401),(.038,.026,.007))
+        a.loft('bay',[[(x+d*u+dx,.515+dy,z-d*dx*.53) for dx,dy in
+                       ((-.018,0),(.018,0),(.018,.005),(-.018,.005))]
+                       for u,z in ((.168,.406),(.108,.305),(.033,.265))])
+        for i in range(5):
+            a.box('bezel',(x+d*.234,.683,.227+.023*i),(.057,.003,.006))
+    if k=='a320n':
+        for i in range(-9,10):
+            a.box('fog',(x+i*.019,.512,.251),(.0016,.002,.29))
+    a.box('bay',(x,.514,.17),(.04,.008,.154))
     a.pad('chrome',(x,.515,.268),(.087,.019,.064),.008,1)
+    a.pin('rubber',x,.524,.265,.028,.01,1)
+    a.box('alloy',(x,.535,.265),(.047,.008,.013))
+    if k=='cs300':
+        a.pad('shell',(x,.852,.703),(.399,.517,.052),.043)
+        a.pad('charcoal',(x,1.013,.732),(.297,.085,.021),.026)
+        for d in (-1,1):
+            a.box('ash',(x+d*.059,.823,.73),(.061,.009,.006))
+    if k in ('a319','a321xlr'):
+        a.pad('bay',(x,.946,.691),(.327,.279,.065),.034)
+        a.pad('bezel',(x,.952,.727),(.147,.055,.021),.014)
+        a.box('red',(x,1.021,.729),(.108,.038,.008))
+        a.box('ivory',(x,1.021,.734),(.078,.007,.003))
     # Pedal beams either side of the footwell centre adjuster
     a.pad(trim,(x,.29,-.677),(.128,.584,.31),.043)
     a.pin('bezel',x,.347,-.527,.039,.024)
@@ -167,7 +195,7 @@ def _seat(a, x, fusion):
 def _stations(o, fusion):
     a=Parts()
     for s in (-1,1):
-        _seat(a,s*(.545 if fusion else .571),fusion)
+        _seat(a,s*(.545 if fusion else .571),fusion,o.id)
         x=s*(.895 if fusion else .92)
         a.pad('shell' if fusion else 'suede',(x+s*.058,.306,.07),
               (.322,.613,.948),.064,1)
@@ -179,6 +207,15 @@ def _stations(o, fusion):
             _ring(a,'rubber',(x,h,-.157),r,.035,.011,1)
         a.pin('charcoal',x,.633,.291,.068,.006,1)
         a.pin('bezel',x,.638,.291,.057,.003,1)
+        _ring(a,'alloy',(x,.642,.291),.058,.052,.005,1)
+        if fusion:
+            # C Series console next to the sidestick: raised thumb dial
+            # and the adjuster below the four forward displays.
+            a.pad('bay',(x,.637,.089),(.129,.017,.148),.023,1)
+            a.pin('charcoal',x,.645,.058,.032,.022,1)
+            a.pin('fog',x,.667,.058,.026,.006,1)
+            for dx in (-.036,0,.036):
+                a.box('bezel',(x+dx,.651,.13),(.025,.012,.023))
         if not fusion:
             a.pin('bezel',x,.632,-.34,.043,.031,1)
             a.line('rubber',.015,(x,.661,-.34),(x,.698,-.34),(x-s*.048,.714,-.318),
@@ -320,7 +357,19 @@ def _airbus_panel(o,a,k):
         x=s*.54
         a.pad('charcoal',(x,.694,z),(.41,.041,.073),.012)
         a.pad('suede',(x,.685,z+.043),(.329,.035,.042),.009)
-        a.pad('alloy',(x,.682,z+.065),(.109,.024,.023),.006)
+        if s>0 and k in ('a319','a321'):
+            # FO's table is extended in the easyJet and G-EUXG photographs.
+            for d in (-1,1):
+                a.box('chrome',(x+d*.131,.679,-.502),(.017,.015,.262))
+            a.pad('bay',(x,.694,-.471),(.364,.024,.338),.026,1)
+            a.pad('suede',(x,.707,-.475),(.342,.005,.311),.016,1)
+            a.pad('alloy',(x,.685,-.296),(.111,.021,.024),.008)
+            if k=='a319':
+                a.box('ivory',(x-.037,.712,-.473),(.211,.004,.269))
+                for j in range(12):
+                    a.box('grey',(x-.054,.715,-.561+j*.015),(.143,.002,.003))
+        else:
+            a.pad('alloy',(x,.682,z+.065),(.109,.024,.023),.006)
         a.pad('bay',(s*.837,.857,z-.02),(.114,.172,.06),.011)
         for i in range(2):
             for j in range(2):
@@ -476,6 +525,9 @@ def _airbus_console(a):
                            for r,d in ((.133,-.011),(.136,-.011),(.136,.011),(.133,.011))]
                           for b in np.linspace(t-.106,t+.106,7)])
         _ring(a,'green',(x-s*.016,.447,-.167),.117,.112,.002,0)
+        for t in np.linspace(-.87,.87,17):
+            a.rod('ivory',(x+s*.016,.447+.113*cos(t),-.167+.113*sin(t)),
+                  (x+s*.016,.447+.123*cos(t),-.167+.123*sin(t)),.0014,5)
 
 
 def _power(o,a,fusion):
@@ -592,6 +644,16 @@ def _pedestal(o,k,fusion):
         for s in (-1,1):
             a.pad('charcoal',(s*.094,.478,.394),(.07,.062,.063),.021,1)
         a.pad('alloy',(0,.516,.394),(.234,.047,.055),.019,1)
+        if k=='cs300':
+            a.pad('shell',(0,.417,.433),(.31,.137,.105),.03,1)
+            a.line('rubber',.006,*[(.118+.01*cos(v),.477+.009*sin(v),.404+.0015*v)
+                                   for v in np.linspace(0,9*pi,59)])
+    elif k=='a320n':
+        # Spring clip and a plain flight strip on the aft shelf.
+        a.box('ivory',(.179,.47,.381),(.136,.005,.115))
+        a.box('chrome',(.179,.477,.333),(.061,.009,.016))
+        for j in range(4):
+            a.box('grey',(.169,.474,.361+.014*j),(.094,.002,.003))
     o.save(a,'Pedestal')
 
 

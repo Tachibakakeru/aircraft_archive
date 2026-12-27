@@ -381,6 +381,16 @@ def panel(o,k,f):
             a.box('leoSlate',(-.007,.712-j*.014,z+.017),(.077-(j%3)*.009,.003,.001))
         glass(o,a,'standby',.119,.883,z+.03,.081,.068)
         keyset(a,-.063,.882,z,6,2,.024,.024,False,'leoJade')
+        # Checklist spring clip, hinge barrel and the shallow strip of
+        # keyed controls between the two left and right display pairs.
+        plate(a,'leoSteel',(0,.742,z+.021),(.108,.024,.009),.005)
+        a.pin('leoPewter',-.041,.748,z+.029,.006,.082,0)
+        for side in SIDES:
+            a.box('leoLead',(side*.032,.735,z+.028),(.009,.026,.006))
+            plate(a,'leoCarbon',(side*.17,.803,z+.01),(.097,.06,.017),.007)
+            for i in range(5):
+                a.box('leoPewter',(side*.17,.783+i*.01,z+.021),(.076,.003,.005))
+            knob(a,side*.734,.751,z,.018)
     elif k=='aw109':
         for x,kind in ((-.329,'pfd'),(.063,'eng'),(.282,'pfd')):
             glass(o,a,kind,x,y,z+.029,.152,.218)
@@ -388,6 +398,14 @@ def panel(o,k,f):
         clock(a,-.211,.685,z,.026,'leoMarine')
         keyset(a,-.124,.789,z,3,3,.026,.024,False)
         keyset(a,0,.503,z,12,2,.023,.023,False,'leoIce')
+        # Two rows of tactile toggles stand proud of the radio shelves.
+        for side in SIDES:
+            plate(a,'leoCarbon',(side*.234,.524,z+.018),(.158,.067,.045),.008)
+            for j in range(6):
+                u=side*.234+.023*(j-2.5)
+                a.pin('leoLead',u,.513,z+.038,.009,.012)
+                a.rod('leoPewter',(u,.513,z+.049),(u,.526,z+.068),.004)
+                a.box('leoJade' if j==2 else 'leoPale',(u,.546,z+.042),(.012,.005,.004))
         for s in SIDES:
             knob(a,.472*s,.763,z,.018)
             a.box('red',(.47*s,.682,z+.021),(.021,.048,.036))
@@ -400,6 +418,13 @@ def panel(o,k,f):
         keyset(a,-.212,.582,z,9,2,.021,.022,False)
         keyset(a,.316,.534,z,10,1,.026,.031,False,'leoJade')
         for s in SIDES:knob(a,.193+s*.066,.491,z)
+        # G1000H split panel with vertically paired encoders in the spine.
+        plate(a,'leoCarbon',(.207,.674,z+.009),(.042,.175,.016),.005)
+        for yy in (.614,.671,.731):
+            knob(a,.207,yy,z+.017,.014)
+            a.box('leoPale',(.207,yy+.019,z+.018),(.019,.002,.002))
+        plate(a,'leoCarbon',(.004,.55,z+.01),(.116,.016,.015),.006)
+        keyset(a,.005,.551,z+.018,6,1,.016,.011,False,'leoJade')
     elif k=='aw169':
         for i,x in enumerate((-.389,0,.389)):
             glass(o,a,('pfd','sys','pfd')[i],x,y,z+.029,.266,.203)
@@ -412,12 +437,34 @@ def panel(o,k,f):
         # Independent right-side tablet bracket.
         a.rod('leoLead',(.564,.666,z-.066),(.687,.666,z-.037),.016)
         glass(o,a,'nav',.716,.655,z+.004,.142,.118)
+        for side in SIDES:
+            # Clamp feet and articulated wrist behind the outboard tablet.
+            a.box('leoSteel',(.716+.068*side,.655,z-.014),(.022,.17,.012))
+            for j in SIDES:
+                a.box('leoCarbon',(.716+.068*side,.655+.079*j,z+.001),(.027,.013,.035))
+            a.rod('leoSteel',(side*.038,.956,z-.101),(side*.066,1.052,z-.173),.009)
+            a.pin('leoCarbon',side*.067,1.052,z-.173,.014,.03)
+        a.pin('leoSteel',.687,.666,z-.049,.04,.027)
+        a.line('leoStrap',.004,(.756,.579,z),(.738,.54,z-.008),
+               (.668,.53,z-.033),(.579,.561,z-.058))
     elif k=='aw189':
         for i,x in enumerate((-.54,-.249,.249,.54)):
             glass(o,a,('pfd','eng','sys','pfd')[i],x,y,z+.029,.254,.203)
             keyset(a,x,y+.112,z+.022,9,1,.025,.012,False)
         glass(o,a,'standby',.153,.919,z+.028,.065,.056)
         clock(a,0,.677,z,.032,'leoSteel')
+        # Raised central strip with the single clock set into a rectangular
+        # flange and the upper data plate between the screen pairs.
+        plate(a,'leoSteel',(0,.837,z+.005),(.167,.174,.012),.014)
+        plate(a,'leoCarbon',(0,.89,z+.014),(.126,.032,.009),.006)
+        a.box('leoLiner',(0,.89,z+.019),(.086,.009,.002))
+        for side in SIDES:
+            for y0 in (.635,.719,.77,.907):
+                a.pin('leoPewter',side*.053,y0,z+.01,.004,.006)
+            for i in range(3):
+                u=side*(.393+i*.037)
+                a.line('leoStrap',.006,(u,.488,z-.053),(u,.397,z-.044),
+                       (u*.81,.351,z-.068),(u*.68,.389,z-.086),(u*.68,.476,z-.106))
         for s in SIDES:
             for j in range(2):knob(a,s*.717,.659+.083*j,z,.021)
             # Exposed heat sink stacks and restrained wire loom.
@@ -429,8 +476,18 @@ def panel(o,k,f):
         glass(o,a,'pfd',.135,y,z+.028,.213,.156)
         keyset(a,0,.572,z,8,1,.022,.014,False,'leoOrange')
         a.line('leoCarbon',.019,(-.302,.571,z-.043),(-.487,.487,z-.044),(-.668,.472,z-.061))
-        a.pin('leoCarbon',0,.847,z-.083,.054,.091)
-        clock(a,0,.852,z+.009,.033)
+        # Development cockpit photograph shows a square electronic standby
+        # on a shallow, peaked bridge, not a centreline round clock.
+        a.loft('leoSteel',[[(x,h,d) for x,h in ((-.184,.82),(.18,.82),(.107,.896),
+                                                (.061,.924),(-.066,.924),(-.13,.889))]
+                            for d in (z-.091,z+.018)])
+        glass(o,a,'standby',.007,.876,z+.042,.063,.052)
+        for i,m in enumerate(('leoSignal','leoOrange')):
+            a.box(m,(.071+.031*i,.858,z+.024),(.024,.02,.014))
+        plate(a,'leoCarbon',(-.192,.865,z-.025),(.082,.053,.063),.008)
+        a.pin('leoStorm',-.202,.868,z+.009,.018,.008)
+        a.pin('leoPewter',-.169,.868,z+.009,.009,.006)
+        a.rod('leoCarbon',(-.169,.888,z-.048),(-.169,.948,z-.057),.003)
     fascia(a,k,f,z)
     o.save(a,'Flight instruments')
     pedestal(o,k,f,z)
@@ -542,7 +599,16 @@ def pedestal(o,k,f,z):
         tile(0,-.161,.134,.097)
         keyset(a,0,y+.01,-.161,4,3,.023,.021)
         bank(0,-.051,3,.131)
-        glass(o,a,'standby',0,.456,z+.037,.086,.076)
+        # The flight-test fit has a yellow-bezel unit and a separate
+        # pushbutton unit below the radios. The sole standby is up on the brow.
+        plate(a,'leoSteel',(0,.443,z+.006),(.187,.135,.044),.009)
+        plate(a,'leoSignal',(-.043,.447,z+.032),(.096,.089,.017),.006)
+        a.box('ink',(-.043,.453,z+.041),(.082,.061,.004))
+        for i in range(5):
+            a.box('leoCarbon',(-.071+i*.014,.413,z+.042),(.009,.006,.003))
+        plate(a,'leoCarbon',(.05,.444,z+.031),(.073,.109,.017),.005)
+        a.box('leoSurf',(.05,.477,z+.041),(.061,.023,.004))
+        keyset(a,.05,.428,z+.04,3,4,.018,.015,False,'leoJade')
     o.save(a,'Pedestal')
 
 
@@ -633,15 +699,35 @@ def cyclic_grip(b,k,s,x,z,q,t):
         key(.005,.006,.009)
         key(-.022,-.015,.005,'leoPewter')
     elif k in ('aw109','aw119'):
-        plate(b,'leoCarbon',(x,t,q),(.101,.052,.058),.018)
-        key(-.009,-.009,.011)
         if k=='aw109':
+            # Trekker: the flat hood wraps around the edges of a sloping
+            # switch plate. A square silver hat sits over the trim wand.
+            b.loft('leoCarbon',[[(x+u,t+v,q+d) for u,v in
+                    ((-.05,-.012),(-.035,-.024),(.029,-.024),(.047,-.006),
+                     (.049,.013),(.041,.022),(-.041,.022),(-.052,.014))]
+                    for d in (-.033,.029)])
+            plate(b,'leoSteel',(x+.009,t+.01,q+.033),(.027,.019,.011),.005)
+            key(-.009,-.009,.011)
             key(-.021,.012,.005,'red')
-            key(.009,.01,.009,'leoPewter')
+            plate(b,'leoPewter',(x+.009,t+.01,q+.04),(.022,.013,.007),.004)
             b.rod('chrome',(x+.019,t-.008,q+.027),(x+.03,t-.014,q+.044),.003)
-        else:
+            b.pin('leoSteel',x+.03,t-.014,q+.041,.004,.007)
             for sign in SIDES:
-                plate(b,'red',(x+sign*.034,t,q+.033),(.015,.026,.014),.005)
+                b.pin('leoPewter',x+sign*.038,t+.012,q+.028,.002,.004)
+        else:
+            # Kx option shown by Leonardo: projecting outer paddles under
+            # separate rounded guards and a light identification band.
+            plate(b,'leoCarbon',(x,t,q),(.093,.047,.057),.013)
+            b.pin('leoPale',x,t-.134,q,.0235,.021,1)
+            for i in range(3):
+                b.box('leoSteel',(x,t-.129+i*.005,q+.0236),(.021,.0016,.0014))
+            for sign in SIDES:
+                u=x+sign*.038
+                b.pin('leoSteel',u,t,q-.024,.018,.055)
+                b.pin('leoCarbon',u,t,q+.031,.016,.004)
+                plate(b,'red',(u,t,q+.04),(.017,.027,.015),.006)
+                b.box('leoWarm',(u,t+.003,q+.048),(.01,.003,.002))
+            key(-.009,-.009,.011)
             key(.012,.007,.007,'leoLead')
     elif k=='aw169':
         plate(b,'leoCarbon',(x,t,q),(.067,.059,.058),.023)
@@ -761,17 +847,38 @@ def levers(o,k,f):
         for sign in SIDES:
             p=x+(.101 if lite else .114)*sign-s*(.025 if lite else 0)
             toe=-.55 if k=='aw09' else -.604 if lite else -.684
+            if k in ('aw109','aw119'):
+                # Two centre uprights and outward horizontal bars. Both
+                # product photos show open space below the pedal tubes.
+                p-=sign*.048
             a.box('leoSteel',(p,.033,toe-.001),(.048,.024,.273))
             a.box('leoCarbon',(p,.046,toe-.001),(.026,.003,.236))
             b=Parts()
             plate(b,'leoLead',(p,.061,toe),(.053,.015,.089),.007,1)
-            for j in SIDES:
-                b.line('leoSteel',.009,(p+j*.019,.067,toe+.006),(p+j*.045,.137,toe+.041),
-                       (p+j*.047,.207,toe-.002))
-            b.pin('leoPewter',p-.063,.207,toe-.002,.014,.126,0)
-            plate(b,'leoCarbon',(p,.189,toe+.018),(.119,.074,.023),.011)
-            for i in range(4):
-                b.box('leoLead',(p,.163+i*.017,toe+.031),(.103,.005,.006))
+            if k in ('aw109','aw119'):
+                trek=k=='aw109'
+                b.line('leoSteel',.011,(p,.064,toe+.012),(p,.107,toe+.023),
+                       (p,.198,toe-.006))
+                b.pin('leoCarbon',p-sign*.012,.198,toe-.006,.017,.129*sign,0)
+                b.pin('leoLead',p-sign*.014,.198,toe-.006,.019,.024*sign,0)
+                b.pin('leoPewter',p+sign*.117,.198,toe-.006,.016,.005*sign,0)
+                b.pin('leoPewter',p,.078,toe+.02,.012,.018)
+                if trek:
+                    b.pin('leoSteel',p,.138,toe+.005,.01,.083*sign,0)
+                    for h in range(4):
+                        b.pin('leoCarbon',p+sign*(.052+h*.008),.138,toe+.005,.014,.004*sign,0)
+                else:
+                    b.pin('leoCarbon',p,.129,toe+.012,.014,.088*sign,0)
+                    b.pin('leoPewter',p+sign*.052,.129,toe+.012,.015,.012*sign,0)
+                    b.rod('leoSteel',(p+sign*.087,.129,toe+.012),(p+sign*.102,.083,toe-.008),.006)
+            else:
+                for j in SIDES:
+                    b.line('leoSteel',.009,(p+j*.019,.067,toe+.006),(p+j*.045,.137,toe+.041),
+                           (p+j*.047,.207,toe-.002))
+                b.pin('leoPewter',p-.063,.207,toe-.002,.014,.126,0)
+                plate(b,'leoCarbon',(p,.189,toe+.018),(.119,.074,.023),.011)
+                for i in range(4):
+                    b.box('leoLead',(p,.163+i*.017,toe+.031),(.103,.005,.006))
             o.joint(b,'Pedal '+side+(' outer' if sign==s else ' inner'),'yaw',
                     (p,.062,toe),X,0,(0,0,-sign*.058))
     o.save(a,'Control bearings')
@@ -787,6 +894,7 @@ def chair(a,k,f,x,z,w,face=1,pilot=False):
     club=k=='aw119' and not pilot
     race=k=='aw09'
     low=k=='aw109' and not pilot
+    offshore=k=='heli' and not pilot
     cloth,insert,belt=f.cushion,f.insert,f.belt
     if pilot and not race:
         cloth='leoSlate'
@@ -854,16 +962,55 @@ def chair(a,k,f,x,z,w,face=1,pilot=False):
     for side in SIDES:
         a.line(piping,.0026,*[p(side*w*mult*.361,y,mid-.054) for y,mid,mult in sections])
     a.line(piping,.0025,p(-w*.39,floor+.064,-.228),p(w*.39,floor+.064,-.228))
-    if utility:
+    if offshore:
+        # IOGP cabin in the Energy Services brochure has an open trapezoidal
+        # extension, dark surround and an independent blue lumbar insert.
+        plate(a,'leoMarine',p(0,.681,.133),(.282,.447,.038),.045)
+        plate(a,'leoSurf',p(0,.678,.108),(.215,.347,.032),.039)
+        a.line('leoCarbon',.018,p(-.126,.904,.251),p(-.104,1.174,.255),
+               p(-.079,1.208,.255),p(.079,1.208,.255),p(.104,1.174,.255),p(.126,.904,.251))
+        a.rod('leoSteel',p(-.112,1.091,.255),p(.112,1.091,.255),.013)
+        for j in SIDES:
+            a.line('leoPewter',.012,p(.158*j,.054,.09),p(.158*j,.24,-.123),
+                   p(.158*j,.297,-.123))
+    elif utility:
         top=1.211 if k=='aw169' else 1.268
+        if k=='aw189':
+            # Strap rollers under the high crossbar and four exposed
+            # catches at the seat-pan mounting shoes.
+            for s in SIDES:
+                a.pin('leoLead',*p(s*.109-.017,1.077,.277),.026,.034,0)
+                a.pin('leoOrange',*p(s*.109-.009,1.077,.277),.027,.018,0)
+                for d in (-.141,.137):
+                    plate(a,'leoSteel',p(s*w*.328,.061,d),(.064,.044,.073),.009)
+                    a.pin('leoPewter',*p(s*w*.328,.084,d),.013,.01,1)
+        else:
+            # Paired lower tubes form a separate suspension brace on AW169.
+            for j in SIDES:
+                a.line('leoLead',.013,p(j*.127,.105,.12),p(j*.061,.187,.061),
+                       p(j*.129,.282,-.091))
+                plate(a,'leoWool',p(j*.132,.613,.138),(.063,.368,.087),.023)
+            a.pin('leoPewter',*p(-.134,.184,.054),.014,.268,0)
         a.line('leoCarbon',.015,p(-.131,.854,.257),p(-.119,top-.04,.278),p(-.093,top,.278),
                p(.093,top,.278),p(.119,top-.04,.278),p(.131,.854,.257))
         for y in (.983,top-.105):a.line('leoSteel',.013,p(-.123,y,.27),p(.123,y,.27))
     elif race:
-        a.line('leoSteel',.021,p(-.086,1.043,.249),p(-.067,1.194,.275),
-               p(.067,1.194,.275),p(.086,1.043,.249))
+        # Upholstered shoulders and a through hand slot. Four edges follow
+        # the seat rake, leaving the upper aperture open from either side.
+        for j in SIDES:
+            a.loft(cloth,[[p(j*u,yy,v+dep) for u,v in
+                   ((.035,-.052),(span,-.039),(span,.042),(.035,.05))]
+                   for yy,span,dep in ((1.069,.112,.26),(1.155,.093,.27),(1.194,.068,.278))])
+            plate(a,'leoCarbon',p(j*.084,1.012,.185),(.064,.033,.018),.007)
+        plate(a,cloth,p(0,1.198,.277),(.147,.044,.096),.019,2,5)
     elif club:
         plate(a,insert,p(0,1.041,.222),(w*.789,.147,.128),.046,2,5)
+        for j in SIDES:
+            u=j*w*.409
+            a.loft('leoCream',[[p(u+xv,yy,dd+v) for xv,v in arc(.069,t,.027,4)]
+                      for yy,dd,t in ((.414,.132,.134),(.566,.128,.159),
+                                      (.716,.161,.129),(.836,.189,.079))])
+            a.line('leoFlax',.002,p(u,.447,.065),p(u,.566,.048),p(u,.715,.094),p(u,.834,.149))
         for j in range(5):
             a.line('leoFlax',.002,p(0,.474+j*.098,.107+j*.011),
                    p(.129,.474+j*.098,.107+j*.011))
@@ -874,6 +1021,13 @@ def chair(a,k,f,x,z,w,face=1,pilot=False):
             a.pin('leoPewter',*p(s*.068,height-.04,.239),.009,.135,1)
         plate(a,cloth,p(0,height+.081,.222),(w*.674,.15,.129),.047,2,4)
         plate(a,insert,p(0,height+.084,.16),(w*.532,.115,.024),.037,2,4)
+    if low:
+        for i in SIDES:
+            a.line('leoSky',.003,p(i*.118,.455,.107),p(i*.119,.695,.142),
+                   p(i*.074,.814,.158),p(0,.888,.169))
+            a.pin('chrome',*p(i*.081,.954,.162),.016,-face*.011)
+        for y0,d in ((.587,.132),(.757,.155)):
+            a.rod('leoSky',p(-.122,y0,d),p(.122,y0,d),.002)
     # Fabric envelope on the hard shell, welt, snap and a partly visible card.
     plate(a,'leoSteel' if not club else 'leoFlax',p(0,.64,.29),(w*.747,.266,.047),.03)
     plate(a,'leoPale',p(-.021,.776,.289),(w*.49,.091,.009),.009)
@@ -930,6 +1084,12 @@ def places(o,k,f):
         elif k=='heli':
             for v in (-.113,.125):
                 a.line('leoLead',.027,(-.862,.216,z+v),(.862,.216,z+v))
+        elif k=='aw109':
+            # Common bolster bridges the separate seating positions.
+            plate(a,'leoOcean',(0,.31,z-.138*face),(1.303,.103,.132),.044,1,5)
+            for side in SIDES:
+                plate(a,'leoSurf',(side*.223,.674,z+.199*face),(.066,.537,.094),.026)
+                a.rod('leoLead',(side*.574,.232,z-.148),(side*.574,.232,z+.148),.025)
         for x in centres:chair(a,k,f,x,z,w,face)
         o.save(a,'Cabin passenger row '+str(index+1))
     return 2+len(stations)*len(centres)
@@ -1268,6 +1428,24 @@ def views(o,k,f):
             '後向三座','Three aft-facing seats','後ろ向き三席')
     add((c-.164,.633,-.067),(c,.206,-.662),73,
         '週期變距桿與踏板','Cyclic and pedals','サイクリックとペダル')
+    if k=='heli':
+        add((-.033,1.18,1.416),(.354,.9,.669),68,
+            '海上勤務椅背','Offshore seat frames','洋上輸送用シート')
+    elif k=='aw109':
+        add((.139,.771,-.022),(-.021,.612,-.52),54,
+            '雙開關列與備用表','Toggle banks','スイッチ列と予備計器')
+    elif k=='aw119':
+        add((-.422,.943,1.765),(.081,.734,2.384),59,
+            '皮椅側墊與滾邊','Leather bolsters','革張りのサイドパッド')
+    elif k=='aw169':
+        add((.362,.963,.036),(.664,.662,-.535),51,
+            '右側平板支架','Tablet bracket','タブレット架台')
+    elif k=='aw189':
+        add((.229,.954,.009),(.021,.779,-.56),56,
+            '中央儀表脊板','Centre instrument strip','中央計器列')
+    else:
+        add((.248,1.126,.822),(.117,1.044,1.638),51,
+            '一體椅背與握孔','Integral headrests','一体型ヘッドレスト')
     return labels
 
 

@@ -39,6 +39,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     return el;
   };
   const surface=make(deck,"div","ex-look");
+  surface.setAttribute("role","group");
 
   const head=make(deck,"div","ex-head");
   const name=make(head,"div","ex-name");
@@ -50,6 +51,13 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
   hint.setAttribute("role","status");
   const tip=make(deck,"div","ex-tip");
   tip.hidden=true;
+  let introTimer,showIntro=true;
+  function dismissIntro(){
+    if(!showIntro)return;
+    clearTimeout(introTimer);
+    showIntro=false;
+    tip.hidden=true;
+  }
   const translations=[];
   function label(el,words){translations.push([el,words]);el.textContent=lang(...words);return el;}
   function button(host,text,click){
@@ -97,7 +105,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     for(const key of ["ailerons","elevators",rotor?"yaw":"rudder"])send(key,0);
   });
   function toggleLight(){lightOn=!lightOn;lights();}
-  function toggleTable(){tableTarget=1-tableTarget;lights();}
+  function toggleTable(){tableTarget=tableTarget>.5?0:1;lights();}
   function toggleSystem(){system=!system;lights();}
   function toggleAvionics(){lit=!lit;lights();}
   const avionics=button(group,["儀表","Displays","計器"],toggleAvionics);
@@ -118,8 +126,8 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
   }
   Object.values(cabinParts).forEach(wirePart);
   function togglePart(motion){
-    motion.to=1-motion.to;
-    motion.button.setAttribute("aria-pressed",String(Boolean(motion.to)));
+    motion.to=motion.to>.5?0:1;
+    motion.button.setAttribute("aria-pressed",String(motion.to>.5));
   }
   const fold=button(group,["收放桌板","Fold table","テーブル開閉"],toggleTable);
   const controls=button(group,["操作桿","Controls","操作"],()=>{
@@ -130,7 +138,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
   controls.setAttribute("aria-controls",lever.id);
   function lights(){
     controls.setAttribute("aria-expanded",String(!lever.hidden));
-    for(const [el,v] of [[avionics,lit],[mfd,system],[lamp,lightOn],[fold,tableTarget],[controls,!lever.hidden]])
+    for(const [el,v] of [[avionics,lit],[mfd,system],[lamp,lightOn],[fold,tableTarget>.5],[controls,!lever.hidden]])
       el.setAttribute("aria-pressed",String(!!v));
     mfd.disabled=!lit;
     if(light) light.intensity=lightOn ? 1.15 : 0;
@@ -140,8 +148,19 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     line.textContent=I18N.field(title);
     if(!model)return;
     deck.setAttribute("aria-label",line.textContent+" · "+lang(...labels[index]));
-    tip.hidden=custom||index!==4;
-    if(!tip.hidden)tip.textContent=lang("左紅鍵切換儀表電源，右白鍵切換照明","Red switch · displays    /    White switch · lights","赤は計器電源、白は照明");
+    const guidance=lang("拖曳操縱件調整，拖空白處環視，雙指縮放","Drag controls to adjust, empty space to look around. Pinch to zoom.","操作部品をドラッグ、空白部分で見回し、ピンチでズーム");
+    surface.setAttribute("aria-label",guidance);
+    controls.title=guidance;
+    if(!custom&&index===4){
+      dismissIntro();
+      tip.hidden=false;
+      tip.textContent=lang("左紅鍵切換儀表電源，右白鍵切換照明","Red switch · displays    /    White switch · lights","赤は計器電源、白は照明");
+    }else if(showIntro){
+      tip.hidden=false;
+      tip.textContent=rotor?lang("直接拖桿 · 上下拖曳 NR 表調整展示轉速","Drag a stick, or swipe up/down on an NR instrument for demo RPM.","操縦桿をドラッグ・NR 計を上下に動かしてデモ回転数を調整"):guidance;
+      clearTimeout(introTimer);
+      introTimer=setTimeout(dismissIntro,4600);
+    }else tip.hidden=true;
     if(archive){
       const foot=model.study ? lang(...model.study) : index<5 ? model.suite+" · "+lang("地面示意","Ground demo","地上デモ")
           : lang(...model.labels[index])+" · "+lang("機內配置示例","Sample layout","機内配置例");
@@ -176,6 +195,10 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
   const pitchAxis=new THREE.Vector3(1,0,0);
   const camera=new THREE.PerspectiveCamera(60,1,.007,440);
   const ray=new THREE.Raycaster();
+  // NR is a demonstration control, not a second collective or a real touchscreen throttle.
+  function showsRotorSpeed(kind){
+    return ["eng","sys","dial","pfd","mcp"].includes(kind);
+  }
   function build(m){
     if(ga&&!m.gallery){
       // Fit only the controls installed in this aircraft. A pure glider has
@@ -293,7 +316,11 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       if(part.joint){
         const {node,joint}=rig.get(part.joint);
         mesh.position.copy(node.position).negate();node.add(mesh);
-        mesh.userData.action=joint.channel;
+        // Instrument pointers are indicators, not input devices.
+        if(!/needle|tape bugs/i.test(joint.id)){
+          mesh.userData.action=joint.channel;
+          mesh.userData.joint=joint;
+        }
       } else root.add(mesh);
       pool.push(mesh);
     }
@@ -302,6 +329,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       panels.push(draw);
       root.add(draw.plane);pool.push(draw.plane);
       draw.plane.userData.action="screen";
+      draw.plane.userData.nr=rotor&&showsRotorSpeed(panel.kind);
     }
     executiveApron(scene,rotor);
   }
@@ -309,6 +337,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     if(!model)return;
     const view=model.views[index];
     camera.position.fromArray(view.eye);
+    release();
     const dir=new THREE.Vector3(...view.target).sub(camera.position).normalize();
     pitch=Math.asin(dir.y);
     yaw=Math.atan2(-dir.x,-dir.z);
@@ -331,7 +360,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       hint.textContent=lang("載入艙內模型…","Loading interior…","機内を読み込み中…");
       hint.hidden=false;
       try {
-        if(!request)request=readJson("models/interiors/"+id+".json?v=491")
+        if(!request)request=readJson("models/interiors/"+id+".json?v=494")
           .then(m=>{build(m);model=m;});
         await request;
       }catch(e){
@@ -370,7 +399,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
   deck.addEventListener("cancel",()=>close());
   function close(){
     if(!active)return;
-    fingers.clear();drag=null;
+    release();
     active=false;deck.close();
     document.body.classList.remove("ex-active");
     const url=new URL(location.href);url.searchParams.delete(urlKey);history.replaceState(null,"",url);
@@ -392,34 +421,128 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     const [a,b]=fingers.values();
     return Math.max(12,Math.hypot(a.x-b.x,a.y-b.y));
   };
+  const readout=make(deck,"div","ex-drag");
+  readout.hidden=true;
+  readout.setAttribute("aria-hidden","true");
+  function grab(e){
+    if(!model||!active)return null;
+    const r=surface.getBoundingClientRect();
+    ray.setFromCamera({x:2*(e.clientX-r.left)/r.width-1,y:1-2*(e.clientY-r.top)/r.height},camera);
+    const hit=ray.intersectObjects(pool,false)[0];
+    if(hit?.object.userData.action==="screen"){
+      const nr=lit&&hit.object.userData.nr;
+      const page=!lit||!custom||!mfd.hidden;
+      if(!nr&&!page)return null;
+      const initial=lit?system:null;
+      return {action:"screen",x:1,y:0,nr,page,change(dx,dy){
+        if(!page||Math.abs(dx)<32||Math.abs(dx)<Math.abs(dy))return;
+        if(!lit)toggleAvionics();
+        if(initial!==null&&initial===system)toggleSystem();
+      }};
+    }
+    return CockpitDrag.start(hit,camera,r.width,r.height,getStroke);
+  }
+  function getStroke(key){
+    if(key==="power")return [power(),0,1];
+    if(key==="table"||key==="vent")return [tableTarget,0,1];
+    if(key==="light")return [+lightOn,0,1];
+    if(key==="display")return [+!lit,0,1];
+    if(cabinParts[key])return [cabinParts[key].to,0,1];
+    const ch=inputs[key];
+    return ch?[ch.target,ch.min??(cyclic[key]?-1:0),ch.max??1]:null;
+  }
+  function setStroke(key,value){
+    if(key==="light"||key==="display"){
+      if(key==="light")lightOn=value>=.5;
+      else lit=value<.5;
+      lights();
+    }else if(key==="table"||key==="vent"){
+      tableTarget=value;lights();
+    }else if(cabinParts[key]){
+      const m=cabinParts[key];
+      m.to=value;m.button.setAttribute("aria-pressed",String(value>.5));
+    }else send(key,value);
+  }
+  function describe(stroke){
+    readout.hidden=!stroke;
+    if(!stroke){surface.style.cursor="";return;}
+    if(stroke.action==="screen"){
+      surface.style.cursor=stroke.nr?(stroke.page?"move":"ns-resize"):"ew-resize";
+      const nr=stroke.nr?"↕ NR "+Math.round(100*power())+"%":"";
+      const pages=stroke.page?"↔ "+(!lit?avionics:mfd).textContent:"";
+      readout.textContent=[nr,pages].filter(Boolean).join("   ");
+      return;
+    }
+    function info(k){
+      const label=sliders[k]?.[0].previousElementSibling||cabinParts[k]?.button||doors.get(k)||
+        (k==="light"?lamp:k==="display"?avionics:fold);
+      const v=getStroke(k)[0];
+      const text=k==="display"||k==="light"?((k==="display"?!v:v)?"ON":"OFF"):Math.round(100*v)+"%";
+      return label.textContent+" "+text;
+    }
+    const vertical=Math.abs(stroke.y)>Math.abs(stroke.x);
+    surface.style.cursor=stroke.dual?"move":vertical?"ns-resize":"ew-resize";
+    readout.textContent=stroke.dual?"↔ "+info(stroke.action)+"   ↕ "+info("elevators"):
+      (vertical?"↕ ":"↔ ")+info(stroke.action);
+  }
+  function release(){
+    drag=null;fingers.clear();describe(null);
+  }
+  let lastProbe=-Infinity;
+  surface.onpointerleave=()=>{if(!drag)describe(null);};
   surface.onpointerdown=e=>{
     if(e.button!==0||fingers.size>=2)return;
+    dismissIntro();
     surface.setPointerCapture(e.pointerId);
     const pos={x:e.clientX,y:e.clientY};
     fingers.set(e.pointerId,pos);
     drag=fingers.size===2 ? {dist:span(),zoom,moved:true} :
-      {id:e.pointerId,...pos,yaw,pitch,moved:false};
+      {...pos,yaw,pitch,moved:false,stroke:grab(e)};
+    describe(drag.stroke);
   };
   surface.onpointermove=e=>{
-    if(!fingers.has(e.pointerId))return;
+    if(!fingers.has(e.pointerId)){
+      if(!drag&&e.pointerType==="mouse"&&e.timeStamp-lastProbe>70){
+        lastProbe=e.timeStamp;describe(grab(e));
+      }
+      return;
+    }
     fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(fingers.size===2){
       zoom=limit(drag.zoom*span()/drag.dist,.65,2.45);
       return;
     }
     const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-    if(Math.hypot(dx,dy)>4)drag.moved=true;
+    if(!drag.moved&&Math.hypot(dx,dy)>4){
+      drag.moved=true;
+      // Lock the gesture to one function of the instrument, or pan on the unused axis.
+      if(drag.stroke?.action==="screen"){
+        const vertical=Math.abs(dy)>Math.abs(dx);
+        if(vertical&&drag.stroke.nr){
+          const start=power(),r=surface.getBoundingClientRect();
+          const travel=CockpitDrag.span(r.width,r.height);
+          drag.stroke={action:"power",x:0,y:-1,change(x,y,set){set("power",limit(start-y/travel,0,1));}};
+        }else if(vertical||!drag.stroke.page){
+          drag.stroke=null;describe(null);
+        }
+      }
+    }
     if(!drag.moved)return;
+    if(drag.stroke){
+      drag.stroke.change(dx,dy,setStroke);
+      describe(drag.stroke);
+      return;
+    }
     yaw=drag.yaw+dx*.004/zoom;
     pitch=limit(drag.pitch+dy*.004/zoom,-1.54,1.54);
   };
   surface.onpointerup=surface.onpointercancel=surface.onlostpointercapture=e=>{
     if(!fingers.delete(e.pointerId))return;
-    const tap=e.type==="pointerup"&&!drag.moved;
+    const action=drag.stroke?.action;
+    const tap=e.type==="pointerup"&&!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<=4;
     drag=fingers.size ? {...fingers.values().next().value,yaw,pitch,moved:true} : null;
-    if(!tap||!model)return;
-    ray.setFromCamera({x:2*e.clientX/innerWidth-1,y:1-2*e.clientY/innerHeight},camera);
-    const action=ray.intersectObjects(pool,false)[0]?.object.userData.action;
+    describe(null);
+    if(!tap||!model||!action)return;
     if(action==="table"||action==="vent")toggleTable();
     if(cabinParts[action])togglePart(cabinParts[action]);
     if(action==="display")toggleAvionics();

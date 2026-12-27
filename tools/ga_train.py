@@ -340,6 +340,14 @@ def seats(o,s,rear=False):
                 for d in SIDES:
                     p.pin(M,x+d*.051,y+.443,z+.082,.008,.118,1)
                 p.pad(s.hide,(x,y+.574,z+.089),(.271,.115,.108),.042,2,.021)
+                p.pad(s.fabric,(x,y+.574,z+.041),(.244,.1,.031),.036,2,.007)
+            for d in SIDES:
+                # The cloth channels turn around a separate welt at the shoulder.
+                p.line('trBuff',.003,(x+d*.189,y+.029,z-.046),
+                       (x+d*.188,y+.374,z+.013),(x+d*.169,y+.429,z+.031),
+                       (x+d*.139,y+.455,z+.044),(x,y+.461,z+.046))
+                p.line(s.hide,.004,(x+d*.15,y+.001,row+.126),
+                       (x+d*.15,y+.001,row-.166),(x+d*.135,y-.024,row-.198))
         elif s is DIAMOND:
             cushion(p,T,x,z,y,tilt,[(-.024,.407,.084,0),(.138,.421,.126,0),
                                     (.412,.38,.108,0),(.546,.349,.08,0)])
@@ -349,11 +357,25 @@ def seats(o,s,rear=False):
             cushion(p,C,x,z,y,tilt,[(.006,.26,.065,-.044),(.13,.28,.092,-.049),
                                     (.461,.261,.077,-.041),(.534,.254,.051,-.03)])
             p.pad(F,(x,y+.642,z+.243),(.277,.168,.084),.043,2,.022)
+            for d in SIDES:
+                # Formed foam bolsters wrap the control-stick cutout.
+                p.line(T,.004,(x+d*.099,y+.008,row-.197),(x+d*.085,y+.011,row-.155),
+                       (x+d*.085,y+.011,row-.061),(x+d*.061,y+.009,row-.027),
+                       (x,y+.009,row-.019))
+                p.pad(D,(x+d*.082,y+.535,z+.142),(.064,.032,.037),.009)
+                p.pin(M,x+d*.082,y+.535,z+.119,.009,.008)
         elif s is MENTOR:
             cushion(p,s.hide,x,z,y,tilt,[(-.052,width,.104,0),(.114,width,.134,0),
                 (.321,.368,.117,0),(.46,.405,.098,0),(.555,.304,.079,0),
                 (.648,.249,.077,0),(.693,.211,.041,0)])
             p.pad(s.fabric,(x,y+.603,z+.08),(.218,.135,.079),.048,2,.014)
+            for d in SIDES:
+                # Split padded channel running past the thigh supports.
+                p.pad(F,(x+d*.139,y+.01,row-.116),(.088,.024,.185),.032,1,.007)
+                for j in range(4):
+                    p.pad(C,(x+d*.139,y+.023,row-.172+j*.038),(.074,.009,.028),.012,1)
+                p.line(D,.003,(x+d*.09,y+.551,z+.036),(x+d*.1,y+.607,z+.037),
+                       (x+d*.085,y+.655,z+.043),(x,y+.664,z+.045))
             for i in range(5):
                 a=.015+i*.091
                 cushion(p,s.fabric,x,z,y,tilt,[(a,.235,.042,-.052),
@@ -385,6 +407,14 @@ def seats(o,s,rear=False):
             cushion(p,s.fabric,x,z,y,tilt,[(.019,.286,.051,-.046),
                     (.153,.302,.055,-.046),(high-.021,.267,.054,-.046),(high,.234,.039,-.046)])
             if ng:
+                for d in SIDES:
+                    # Contrasting inner binding follows the headrest aperture.
+                    p.line('trCaramel',.003,(x,y+shoulder,z+tilt*shoulder-.052),
+                           (x+d*.061,y+shoulder,z+tilt*shoulder-.052),
+                           (x+d*.075,y+shoulder+.053,z+tilt*shoulder-.036),
+                           (x+d*.064,y+shoulder+.069,z+tilt*shoulder-.037),
+                           (x,y+shoulder+.069,z+tilt*shoulder-.037))
+                    p.pin(M,x+d*.181,y+.016,row+.143,.019,.008,1)
                 # Raised, individually faceted diamonds, clipped to the inlay.
                 for flat in (False,True):
                     for j in range(7 if flat else 9):
@@ -404,6 +434,13 @@ def seats(o,s,rear=False):
                     for u in steps(-.145,.145,17):
                         p.rod(T,(x+u,y+.214,z+.124),(x+u*.982,y+.258,z+.132),.0043)
                     p.rod(D,(x-.155,y+.268,z+.13),(x+.155,y+.268,z+.13),.006)
+                    # Elastic pocket visible through the extra right-hand door.
+                    for u in steps(-.143,.143,12):
+                        p.line('trSteel',.004,(x+u*.93,y+.074,z+.126),
+                               (x+u,y+.163,z+.131),(x+u*.99,y+.213,z+.126))
+                    p.pad(W,(x+.037,y+.267,z+.115),(.144,.096,.008),.007)
+                    for j in range(3):
+                        p.box(T,(x+.037,y+.286+j*.008,z+.12),(.103,.002,.002))
         belt(p,x,y,z,tilt,top if s in (DIAMOND,PIPER) else top-.236,side,s is DIAMOND)
     if s is MENTOR:
         p.pad(F,(0,.223,.111),(.092,.144,.229),.027,1)
@@ -754,6 +791,19 @@ def piper_panel(o,s):
     breakers(p,.17,.448,z+.01,10,2,.025)
     p.pin(T,0,.828,z-.092,.017,.061,1)
     gauge(p,0,.902,z-.064,.04,4)
+    # Period compass can and the red port-side fuel selector.
+    p.pin(G,0,.902,z-.128,.043,.065)
+    p.pin(B,-s.w+.014,.276,-.374,.074,.019,0)
+    p.pin(T,-s.w+.034,.276,-.374,.053,.006,0)
+    p.pin(G,-s.w+.04,.276,-.374,.043,.005,0)
+    p.rod(R,(-s.w+.051,.261,-.41),(-s.w+.051,.299,-.332),.009)
+    p.pin(M,-s.w+.041,.276,-.374,.013,.018,0)
+    for j in range(4):
+        for y in (.667,.759):
+            x=-.412+j*.084
+            for d in SIDES:
+                for t in SIDES:
+                    p.pin(M,x+.033*d,y+.033*t,z,.0027,.006)
     o.save(p,'Flight instruments Archer')
 
 
@@ -783,6 +833,18 @@ def diamond_panel(o,s):
     for i in range(3):p.pin('trGrass' if i==2 else 'amber',.101,.363+i*.016,z,.005,.009)
     p.box(G,(-.237,.68,z+.004),(.065,.037,.01))
     for j in range(4):p.box('amber' if j==0 else R,(-.261+j*.017,.679,z+.011),(.01,.022,.006))
+    # Instrument lighting keys on the bottom lip of the TXi and the
+    # individual mounting plates for the eight right-hand gauges.
+    for j in range(4):
+        for i in range(2):
+            u=.169+i*.072
+            v=.404+j*.072
+            p.pad(D,(u,v,z+.002),(.068,.068,.005),.009)
+            ring(p,T,u,v,z+.008,.031,.003,.029,n=16)
+            for d in SIDES:p.pin(M,u+d*.027,v+d*.027,z+.004,.0025,.003)
+    p.pin(M,-.211,.375,z+.02,.009,.012)
+    p.rod(T,(-.21,.375,z+.032),(-.197,.366,z+.047),.004)
+    p.pad(B,(-.194,.362,z+.049),(.019,.027,.009),.005)
     o.save(p,'Flight instruments Diamond')
 
 
@@ -821,6 +883,13 @@ def mentor_panel(o,s):
     stack(p,0,.405,z+.04,2,.166)
     p.pin(B,0,.846,z-.091,.018,.051,1)
     gauge(p,0,.906,z-.073,.038,6)
+    for i in range(3):
+        u=-.283+i*.043
+        p.pin(M,u-.016,.518,z+.035,.006,.032,0)
+        for d in SIDES:
+            p.box(R,(u+d*.011,.501,z+.036),(.005,.036,.019))
+        p.box('trGrass',(u,.468,z+.015),(.015,.005,.006))
+        p.box(W,(u,.534,z+.015),(.031,.002,.004))
     o.save(p,'Avionics Mentor')
 
 
@@ -854,6 +923,10 @@ def garmin_pair(o,s):
         for d in SIDES:vent(p,d*.477,.473 if d>0 else .74,z+.011)
         selector(o,p,.184,.465,z)
         for i in range(4):rocker(o,p,.232+i*.03,.465,z,D)
+        for j in range(3):
+            u=-.457+.041*j
+            p.pin(M,u-.016,.481,z+.019,.006,.032,0)
+            for v in (.446,.455,.464):p.box('trWine',(u,v,z+.028),(.019,.002,.005))
         # Physical GCU keys, with a separate twelve-key number block.
         p.pad(D,(0,.46,z+.022),(.225,.139,.055),.021)
         p.pad(B,(0,.46,z+.051),(.203,.12,.012),.011)
@@ -881,6 +954,15 @@ def garmin_pair(o,s):
         p.pad(G,(0,.425,z+.007),(.182,.091,.043),.03)
         p.pin(T,0,.424,z+.029,.033,.009)
         p.rod(R,(-.018,.402,z+.046),(.021,.446,z+.046),.009)
+        ring(p,M,0,.424,z+.037,.035,.005,.03)
+        for a in steps(.28,pi-.28,7):
+            p.rod(W,(.025*cos(a),.424+.025*sin(a),z+.04),
+                  (.03*cos(a),.424+.03*sin(a),z+.04),.0016)
+        for j in range(7):
+            u=-.154+j*.029
+            for d in SIDES:
+                p.box(B,(u+d*.013,.52,z+.027),(.003,.047,.011))
+            p.box(W,(u,.547,z+.025),(.019,.003,.004))
         for d in SIDES:vent(p,d*.411,.701 if d<0 else .516,z+.024)
     o.save(p,'Flight instruments '+s.deck)
 
@@ -955,6 +1037,16 @@ def pedestal(o,s):
                 o.joint(q,('Power lever ' if m==B else 'Propeller lever ')+str(j+1),
                         'power' if m==B else 'pitch',(x,h,z),X,-1.132 if m==B else .971)
         if ng:
+            # Graduations wrap around the NG throttle drum, split between
+            # the paired levers and the adjacent blue propeller levers.
+            for t in steps(-.937,.937,20):
+                yy,zz=h+.094*cos(t),z+.094*sin(t)
+                p.pin(W,-.007,yy,zz,.0015,.018 if t>0 else .013,0)
+                p.pin(F,.069,yy,zz,.0015,.009,0)
+            for d in SIDES:
+                p.box(W,(d*.038,h+.005,z+.099),(.043,.016,.008))
+                for j in range(3):
+                    p.box(B,(d*.038-.012+j*.012,h+.005,z+.104),(.005,.008,.002))
             x=-.086
             p.pin(D,x,h,z,.108,.018,0)
             for a in steps(-1.12,1.12,13):

@@ -221,13 +221,42 @@ def controls(o,k,tag,x,z,foot,spacing,h,roll,pitch):
             b.pin(DARK,px-.029,top,foot-.031,.009,.058,0)
             b.line(STEEL,.004,(px,top,foot-.031),(px,top+.039,foot-.048))
             b.box(SATIN,(px,top+.041,foot-.048),(.048,.007,.026))
+        elif icon:
+            # A5: cut-through upper frame and a separate ribbed lower bar.
+            for v in (top-.027,top+.019):
+                b.box(STEEL,(px,v,foot-.03),(.084,.007,.008))
+            for d in SIDES:
+                b.rod(STEEL,(px+d*.039,top-.027,foot-.03),
+                      (px+d*.039,top+.019,foot-.03),.0035)
+                b.rod(STEEL,(px+d*.015,top-.027,foot-.03),
+                      (px+d*.032,top+.019,foot-.03),.004)
+                b.rod(STEEL,(px+d*.015,top-.027,foot-.03),
+                      (px+d*.003,top+.019,foot-.03),.004)
+            plate(b,SATIN,px,top-.043,foot-.027,.086,.024,.011,.005)
+            for j in range(10):
+                b.box(STEEL,(px-.036+j*.008,top-.043,foot-.02),(.003,.016,.003))
         else:
-            plate(b,SATIN if cub else DARK,px,top-.028,foot-.027,.078,.101,.009)
-            for j in range(4):
-                b.box(GRAPH if cub else STEEL,(px,top-.065+j*.022,foot-.021),(.069,.006,.004))
-                if cub:
-                    for side in SIDES:
-                        b.pin(BLACK,px+side*.021,top-.057+j*.022,foot-.022,.004,.002)
+            # Perforated brake plates. The webs and the ribs are solid while
+            # the openings pass through to the backing bars.
+            for d in SIDES:
+                b.box(SATIN,(px+d*.033,top-.028,foot-.027),(.012,.1,.009))
+            b.box(SATIN,(px,top-.028,foot-.027),(.03,.1,.009))
+            for j in range(5):
+                v=top-.072+j*.022
+                b.box(SATIN,(px,v,foot-.027),(.054,.012,.009))
+                if j<4:
+                    b.box(GRAPH,(px,v,foot-.021),(.069,.006,.004))
+        if cub:
+            # Same brake plate on both Cub studies. SS photographs show
+            # the mounting row more clearly than the darker XCub footwell.
+            for d in SIDES:
+                b.pin(STEEL,px+d*.031,top+.013,foot-.024,.004,.006)
+                b.rod(GRAPH,(px+d*.031,top-.073,foot-.034),
+                       (px+d*.031,top+.012,foot-.034),.004)
+        elif pip:
+            for j in range(3):
+                b.box(GRAPH,(stem+s*.025,top+.042,foot-.046+j*.01),(.042,.003,.003))
+            b.pin(GRAPH,stem+s*.085,top,foot-.022,.009,.009,0)
         o.joint(b,tag+(' left pedal' if s<0 else ' right pedal'),'rudder',
                 (px,py,foot),X,radians(-s*(16 if cub else 19)))
     a.pin(DARK,x,.008,z,.062,y-.015,1)
@@ -249,15 +278,31 @@ def controls(o,k,tag,x,z,foot,spacing,h,roll,pitch):
           [pivot,(x,y+.097,z),(x,h-.177,grip),(x,h-.021,grip)],.011)
     profile=[(.014,-.134),(.024,-.128),(.017,-.112),(.015,-.078),(.019,-.046),
              (.026 if icon else .020,-.026),(.023,-.010),(.018,0)]
-    if k=='carboncub':profile=[(.015,-.153),(.016,-.149),(.016,-.012),(.013,0)]
-    if pip:profile=[(.019,-.135),(.021,-.129),(.019,-.016),(.021,-.006),(.017,0)]
+    if k=='carboncub':
+        profile=[(.012,-.153),(.013,-.149),(.013,-.013),(.011,-.004),(.007,0)]
+        col=STEEL
+    elif pip:
+        profile=[(.018,-.135),(.021,-.129),(.019,-.016),(.021,-.006),(.017,0)]
     b.loft(col,[[(x+r*cos(t),h+d,grip+r*sin(t)) for t in np.arange(14)*tau/14] for r,d in profile])
-    b.pin(STEEL if not icon else DARK,x,h,grip,.017,.004,1)
-    b.pin(RED if not ng else BLACK,x+.005,h+.004,grip,.005,.006,1)
-    for d in (-.09,-.076,-.062):
-        if pip or k=='carboncub':
-            b.pin(GRAPH,x,h+d,grip,.020 if pip else .0167,.0025,1)
-    if k!='carboncub':
+    if pip or k=='carboncub':
+        # Single crown button. Velis has a foam sleeve, Explorer has collars,
+        # and the bare SS tube ends in a much narrower rounded cap.
+        if pip:
+            b.pin(STEEL if k=='velise' else GRAPH,x,h,grip,.017,.003,1)
+        if k=='explorer':
+            for d in (-.122,-.026,-.013):
+                b.pin(GRAPH,x,h+d,grip,.021,.004,1)
+        b.pin(BLACK,x,h+.001 if pip else h-.001,grip,.005,.006,1)
+    elif k=='xcub':
+        # Recessed thumb switch on the flared upper face.
+        plate(b,GRAPH,x,h-.018,grip+.014,.035,.047,.014)
+        plate(b,BLACK,x,h-.02,grip+.022,.022,.033,.005)
+        b.pin(RED,x,h-.012,grip+.024,.006,.006)
+        b.pin(SATIN,x,h-.03,grip+.024,.007,.006)
+        b.box(DARK,(x,h-.034,grip-.021),(.011,.027,.009))
+    else:
+        b.pin(STEEL if not icon else DARK,x,h,grip,.017,.004,1)
+        b.pin(RED if not ng else BLACK,x+.005,h+.004,grip,.005,.006,1)
         b.box(SATIN,(x-.008,h+.005,grip),(.007,.006,.012))
         b.box(DARK,(x,h-.034,grip-.021),(.011,.027,.009))
     o.joint(b,tag+' stick','ailerons',pivot,Z,radians(-roll))
@@ -288,6 +333,12 @@ def seat(o,k,tag,x,z,w,y,h,rake):
             sweep(a,BELT,[(xx,.024,z-.131),(xx,y-.087,z-.209),(xx,y-.066,z-.185),
                           (xx,y-.062,z+.17)],.002,(.039,0,0))
             a.box(STEEL,(xx,.136,z-.18),(.046,.031,.012))
+            # Double return and adjuster around the rear sling crossbar.
+            a.rod(STEEL,(xx-.025,y-.086,z-.203),(xx+.025,y-.086,z-.203),.007)
+            for r in SIDES:
+                a.rod(STEEL,(xx+r*.021,.13,z-.185),(xx+r*.021,.13,z-.163),.004)
+            for j in range(4):
+                a.box(SATIN,(xx,y-.05,z-.108+j*.011),(.029,.002,.003))
     elif pip or icon:
         a.loft(WHITE if pip else GRAPH,[[(x+u,v+y*t,z+q) for u,q in arc(w*scale,d,.055)]
                                         for t,scale,v in [(0,.78,0),(.32,.92,0),(.73,1,0)]])
@@ -350,6 +401,45 @@ def seat(o,k,tag,x,z,w,y,h,rake):
         for j in range(-3,4):
             a.line(GRAPH,.003,at(j*.033,.098,off-.016),at(j*.033,.778,off-.016))
             a.line(GRAPH,.003,(x+j*.033,y+.014,z-.162),(x+j*.033,y+.014,z+.105))
+    if k=='xcub':
+        # Sculpted shoulder inlay, two outer seams and a split lower bolster.
+        for s in SIDES:
+            a.line(SATIN,.004,at(s*.168,.684,-.055),at(s*.14,.776,-.052),
+                   at(s*.11,.878,-.062),at(s*.09,.93,-.05))
+            a.pad('spWeave',at(s*.135,.77,-.059),(.044,.078,.024),.018)
+            a.rod('spDust',(x+s*.121,y+.014,z-.169),(x+s*.121,y+.014,z+.11),.002)
+    elif k=='velise':
+        for s in SIDES:
+            # The two narrow shoulder straps emerge together below the head pad.
+            plate(a,DARK,*at(s*.051,.709,-.082),.068,.021,.011)
+            for u in (-.027,.027):
+                a.pin(STEEL,*at(s*.051+u,.709,-.094),.004,.008)
+            a.line('spOcean',.003,at(s*.109,.059,-.064),at(s*.127,.199,-.066),
+                   at(s*.114,.58,-.064),at(s*.089,.676,-.063))
+            a.pad('spOcean',at(s*.096,.844,-.085),(.029,.128,.057),.014)
+    elif k=='explorer':
+        for s in SIDES:
+            # The red insert is split into two lobes around a dark seat spine.
+            sweep(a,GRAPH,[at(s*.146,.075,-.058),at(s*.154,.236,-.067),
+                           at(s*.134,.57,-.062),at(s*.087,.69,-.052)],.004)
+            a.line('spBrick',.003,(x+s*.13,y+.013,z-.158),
+                   (x+s*.138,y+.013,z+.016),at(s*.128,.083,-.064))
+            a.rod(SATIN,at(s*.107,.733,-.081),at(s*.086,.822,-.078),.009)
+        a.rod(DARK,(x,y+.013,z-.179),(x,y+.013,z+.144),.008)
+        a.rod(DARK,at(0,.04,-.064),at(0,.681,-.064),.008)
+    elif ng:
+        for s in SIDES:
+            # Angled shoulder slots and a second row of stitching on each bolster.
+            plate(a,DARK,*at(s*.075,.778,-.06),.069,.043,.015,.012)
+            plate(a,BLACK,*at(s*.075,.778,-.071),.056,.018,.011,.006)
+            for u in (.138,.145):
+                a.line('spCord',.002,at(s*u,.051,-.079),at(s*(u+.017),.204,-.089),
+                       at(s*u,.479,-.09),at(s*(u-.013),.662,-.077))
+    elif icon:
+        for s in SIDES:
+            a.line(WHITE,.006,at(s*.171,.114,-.081),at(s*.18,.438,-.092),
+                   at(s*.164,.621,-.076),at(s*.113,.767,-.05))
+            a.pad(GRAPH,at(s*.111,.785,-.052),(.033,.069,.036),.014)
     # Independent lap halves. A5 has diagonal, inertia-reel belts.
     buckle=x+(-.148 if x>0 else .148) if icon else x
     latch=(buckle,y+.067,z+.039)
@@ -529,6 +619,13 @@ def cub(o,ss):
         radio(a,0,.586,z+.008)
         a.pad(DARK,(0,.693,z+.015),(.123,.067,.022),.011)
         for s in SIDES:a.pin(STEEL,s*.041,.694,z+.024,.008,.022)
+        # Mechanical fit with a central removable instrument bracket.
+        for t in SIDES:
+            a.box(STEEL,(t*.067,.694,z+.019),(.008,.061,.028))
+            a.pin(GRAPH,t*.041,.694,z+.044,.013,.01)
+            a.rod(STEEL,(t*.047,.687,z+.055),(t*.035,.701,z+.055),.0016)
+            for i in range(2):
+                a.pin(STEEL,t*(.131+i*.062),.621+i*.004,z,.009,.013)
         switches(o,a,-.096,.819,z,11,.0192,('display','light'))
         for s in SIDES:
             plate(a,BLACK,s*.243,.742,z+.003,.032,.018,.007,.004)
@@ -541,6 +638,15 @@ def cub(o,ss):
         screen(o,a,'standby',-.205,.666,z,.071,.06,False)
         plate(a,GRAPH,.208,.657,z+.003,.121,.101,.011)
         rivets(a,.208,.657,z+.009,.052,.041)
+        for i in range(3):
+            for j in range(2):
+                u=.177+.031*i
+                v=.638+.035*j
+                a.pin(BLACK,u,v,z+.008,.011,.008)
+                a.pin(SATIN,u,v,z+.016,.007,.011)
+                a.box(WHITE,(u,v-.012,z+.011),(.016,.002,.002))
+        for i in range(6):
+            a.box(WHITE,(-.225+i*.024,.786,z+.002),(.015,.002,.003))
         radio(a,0,.55,z,.207,.054)
         switches(o,a,-.233,.748,z,4,.026,('display','light'),True)
         switches(o,a,.143,.747,z,5,.025,(),True)
@@ -676,6 +782,13 @@ def pipistrel(o,ex):
                     for t in range(4):a.box(WHITE,(-.377,.532+j*.102+t*.008,z+.015),(.036,.002,.002))
         for i in range(4):radio(a,0,.52+i*.058,z,.193,.049)
         switches(o,a,-.054,.462,z,5,.027,('display','light'),True)
+        for d in SIDES:
+            for i in range(3):
+                u=d*.318
+                a.pin(STEEL,u,.543+i*.058,z,.009,.012)
+                a.pin(DARK,u,.543+i*.058,z+.012,.007,.014)
+                a.box(WHITE,(u,.546+i*.058,z+.027),(.002,.007,.002))
+        a.pin(STEEL,-.143,.423,z,.021,.011)
         a.pin(GOLD,-.143,.423,z,.013,.049)
         a.pin(GOLD,-.176,.423,z+.053,.011,.066,0)
     else:
@@ -696,6 +809,16 @@ def pipistrel(o,ex):
             a.pin(BLACK,s*.303,.746,z,.014,.021)
         for j in range(4):
             a.box(WHITE,(-.354,.501+j*.021,z+.002),(.054,.004,.003))
+        # EPSI below the navigation unit, with a separate lower button row.
+        plate(a,DARK,.11,.51,z+.008,.164,.021,.013)
+        for i in range(6):
+            u=.047+.025*i
+            a.pin(SATIN,u,.51,z+.014,.008,.006)
+            a.box(WHITE,(u,.51,z+.021),(.007,.0015,.002))
+        for d in SIDES:
+            plate(a,GRAPH,d*.384,.633,z+.007,.054,.074,.012)
+            for j in range(5):
+                a.box('spDust',(d*.384,.613+.01*j,z+.014),(.035,.003,.004))
         switches(o,a,.287,.627,z,2,.027,('display','light'),True)
     o.save(a,'Avionics dual portrait' if ex else 'Flight instruments electric')
     a=Parts()
@@ -827,6 +950,13 @@ def extra(o):
     screen(o,a,'standby',0,.607,-.587,.083,.069,False)
     for s in SIDES:
         dial(a,s*.186,.61,-.587,.022,mode='vent')
+    for s in SIDES:
+        rivets(a,s*.184,.621,z+.008,.041,.041)
+        for j in range(3):
+            a.box(WHITE,(s*.186,.523+.009*j,z+.002),(.032,.002,.003))
+        for zz,xx,yy in ((z,.266,.589),(-.587,.186,.61)):
+            a.pin(STEEL,s*xx,yy,zz+.018,.007,.008)
+            a.box(GRAPH,(s*xx,yy,zz+.027),(.026,.004,.004))
     o.save(a,'Flight instruments NG tandem')
     a=Parts()
     plate(a,GRAPH,0,.327,z-.018,.224,.315,.046,.032)
@@ -939,6 +1069,15 @@ def amphibian(o):
     a.pad(GRAPH,(.313,.582,z+.018),(.246,.116,.016),.025)
     a.box(STEEL,(.31,.623,z+.029),(.073,.008,.006))
     for j in range(4):a.pin(STEEL,-.436+j*.041,.43,z,.012,.023)
+    # Two continuous chrome brows around the upper and lower dial pods.
+    for side in SIDES:
+        for u,v,r in ((-.279+side*.094,.649,.071),(-.291+side*.106,.515,.054)):
+            sweep(a,STEEL,[(u+side*r*cos(t),v+r*sin(t),z+.033)
+                  for t in np.linspace(-1.42,1.97,22)],.0028)
+        a.pin(STEEL,side*.482,.612,z+.026,.011,.006)
+        a.box(BLACK,(side*.482,.612,z+.033),(.034,.004,.004))
+    for j in range(3):
+        a.pin(STEEL,-.327+.036*j,.517,z+.043,.003,.004)
     o.save(a,'Flight instruments A5 pods')
     a=Parts()
     z=-.552

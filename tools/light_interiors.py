@@ -7,6 +7,7 @@ import sys
 from math import cos, sin, pi
 from typing import NamedTuple
 from executive_interiors import Parts, Interior, ROOT, arc
+import light_detail as detail
 
 
 class Fit(NamedTuple):
@@ -103,16 +104,14 @@ class Light(Interior):
         length=z1-z0
         mid=(z1+z0)/2
         a.box('suede',(0,-.018,mid),(2*w,.036,length))
-        a.pad('shell',(0,h*.496,z1),(2*w,h,.05),.204)
-        a.pad('ash',(0,h*.49,z1-.032),(1.84*w,.89*h,.04),.181)
-        a.pad('edge',(0,h*.28,z1-.064),(1.54*w,.39*h,.03),.095)
+        detail.bulkhead(self,a)
         a.pad('charcoal',(0,c*.46,-.821),(1.76*w,c,.147),.129)
         a.pad('charcoal',(0,c-.08,-.68),(1.78*w,.141,.26),.067,1,.027)
         bubble=s.deck in ('cirrus','diamond')
         start=-.85+s.rake
         a.pad('shell',(0,h+.021,(z1+start)/2),(w*1.66,.063,z1-start+.058),.124,1,.022)
         a.pad('bone',(0,h-.01,mid+.25),(w*.901,.027,length-.52),.142,1)
-        if s.deck in ('pa28','pa44','malibu','pilatus','king','tbm'):
+        if s.deck in ('pa28','pa44','malibu','pilatus','king','tbm') or self.id in ('baron','da50','da62'):
             a.line('charcoal',.016,(0,c,-.86),(0,h-.049,start))
         # Windscreen perimeter, inclined A posts, brow and glare shield.
         for sign in (-1,1):
@@ -126,12 +125,16 @@ class Light(Interior):
             def cove(t,z,r):
                 return (sign*(w-.18+r*cos(t)),h-.183+r*sin(t),z)
             roof=[i*pi/40 for i in range(21)]
-            a.loft('shell',[[cove(t,z,.18) for t in roof]+[cove(t,z,.202) for t in reversed(roof)]
-                            for z in (start+.08,z1)])
+            # A single concave cap fans across the open quarter-round and
+            # presents its back face to the pilot. Join the two rings in strips.
+            a.loft('shell',[[cove(t,z,r) for z,r in
+                             ((start+.08,.18),(start+.08,.202),(z1,.202),(z1,.18))]
+                            for t in roof])
             # Pilot door edge, sill, latch and arm ledge.
             base=c-(.153 if bubble else .103)
             a.pad('shell',(sign*(w+.016),base/2,mid),(.055,base,length),.065,0)
-            a.pad('charcoal',(sign*(w-.021),base-.022,-.02),(.061,.049,1.12),.023,0)
+            sill_r=.016 if self.id in ('da50','da62') else .023
+            a.pad('charcoal',(sign*(w-.021),base-.022,-.02),(.061,.049,1.12),sill_r,0)
             a.pad('ash',(sign*(w-.029),base*.46,.024),(.049,base*.67,.712),.114,0)
             a.rod('alloy',(sign*(w-.068),base-.09,.105),(sign*(w-.068),base-.09,.222),.009)
             a.line('shell',.041,(sign*w,base,-.43),lower)
@@ -140,11 +143,7 @@ class Light(Interior):
                 a.line('charcoal',.014,(sign*w,base,-.256),(sign*(w-.08),h-.112,-.27))
             if bubble:
                 a.line('charcoal',.015,(sign*(w-.034),h-.139,.46),(sign*(w-.165),h-.037,.47),(0,h-.036,.47))
-            for i in range(2):
-                x=sign*self.crew+(i-.5)*.151
-                a.pad('bezel',(x,.149,-.56),(.12,.164,.057),.028)
-                for j in range(5):
-                    a.box('alloy',(x,.092+j*.029,-.527),(.084,.008,.012))
+            detail.footwell(self,a,sign)
         self.save(a,'Forward shell')
         self.glazing(base)
         self.overhead()
@@ -153,7 +152,11 @@ class Light(Interior):
     def glazing(self,base):
         a=Parts()
         s,w,h=self.s,self.w,self.h
-        step=(s.end-.50)/s.windows
+        # A single swept opening under the aft canopy. The Skyhawk and
+        # Skylane instead have a side pane plus an across-fuselage rear light.
+        narrow=self.id in ('c172','c182','c182t','da40','da42','da50','sr20','sr22','sr22t')
+        windows=1 if narrow else 2 if self.id=='da62' else s.windows
+        step=(s.end-.50)/windows
         oval=s.deck=='king'
         # Corresponding rays on a rectangular side plate and rounded aperture
         # produce a hollow panel with a real reveal, including the four corners.
@@ -161,14 +164,30 @@ class Light(Interior):
         top=h-.121
         y=(bottom+top)*.5
         bw=min(step-.085,s.opening)
+        if narrow:bw=min(step-.33,.78 if s.deck in ('cirrus','diamond') else .68)
         bh=min(top-bottom-.072,bw if oval else s.opening*.82)
         r=min(bw,bh)*(.498 if oval else .36 if s.deck in ('cirrus','malibu','diamond','tbm','pilatus') else .185)
         for sign in (-1,1):
-            for i in range(s.windows):
+            for i in range(windows):
                 z=.50+(i+.5)*step
-                self.ports.append((sign*(w-.109),y,z))
+                centre=.58+bw*.5 if narrow else z
+                self.ports.append((sign*(w-.109),y,centre))
                 def contour(W,H,R,depth):
-                    return [(sign*(w+depth),y+v,z+u) for u,v in arc(W,H,R,10)]
+                    outer=W>step
+                    swept=s.deck in ('cirrus','diamond') and i==windows-1
+                    ring=[]
+                    for u,v in arc(W,H,R,10):
+                        t=(u/bw+.5)
+                        if not outer:
+                            if swept:
+                                v*=1-(.41 if s.deck=='diamond' else .34)*t
+                                v+=.032*t
+                            if s.deck in ('sky','skylane','pa28','pa44','station') and i==windows-1:
+                                u-=t*.341*v
+                            if s.deck=='malibu':
+                                u+=.13*v
+                        ring.append((sign*(w+depth),y+v,(z if outer else centre)+u))
+                    return ring
                 frame=[contour(step+.001,top-bottom,.001,.02),contour(bw+.038,bh+.038,r+.019,-.009),
                        contour(bw,bh,r,-.027),contour(bw-.012,bh-.012,r-.006,.027)]
                 # Share normals around each lip, with no internal end caps at
@@ -185,6 +204,7 @@ class Light(Interior):
                         v=offset+(j+1)%n
                         for face in ((u,v,v+n),(u,v+n,u+n)):
                             fs.append(face if sign>0 else face[::-1])
+                detail.reveal(self,a,sign,centre,bw,bh,r,y,i,base)
                 a.pad('shell',(sign*(w-.033),base*.49,z),(.054,base*.89,step-.003),.056,0)
                 a.pad('walnut' if self.wood else 'ash',(sign*(w-.04),base-.025,z),(.089,.047,step-.002),.019,0)
                 if self.wood:
@@ -202,6 +222,9 @@ class Light(Interior):
         if s.deck=='cirrus':
             a.pad('charcoal',(0,h-.036,.329),(.239,.05,.159),.053,1)
             a.pad('red',(0,h-.065,.343),(.139,.023,.082),.021,1)
+            a.pad('charcoal',(0,h-.038,-.103),(.111,.042,.151),.026,1)
+            a.pin('chrome',0,h-.059,-.101,.034,-.005,1)
+            a.pin('red',0,h-.064,-.101,.026,-.008,1)
         if s.deck in ('tbm','king','malibu','pilatus','pa28','pa44'):
             a.pad('bezel',(0,h-.041,-.093),(.259,.037,.34),.043,1)
             for i in range(4):
@@ -214,7 +237,7 @@ class Light(Interior):
             for side in (-1,1):
                 x=side*self.w*.62
                 mid=(s.end+.53)*.5
-                a.pad('edge',(x,h-.017,mid),(.073,.027,s.end-.56),.013,1)
+                a.pad('edge',(x,h-.017,mid),(.073,.027,s.end-.56),.009,1)
                 a.box('cream',(x,h-.032,mid),(.022,.006,s.end-.648))
         # Paired reading lamps plus swivel diffuser over the first rear row.
         self.vent_z=(s.rows[0][0]+.48 if s.rows[0][1]<0 else .63)
@@ -233,6 +256,7 @@ class Light(Interior):
                     b.box('zinc',(x+.009*i,h-.097,z-.036),(.004,.004,.045-.004*abs(i)))
                 if b!=a:
                     self.joint(b,'Air vent '+str(side),'vent',(x,h-.085,z-.036),(1,0,0),.50)
+        detail.roof_fit(self,a)
         self.save(a,'Headliner')
 
     def switchgear(self,a,W,c):
@@ -259,7 +283,7 @@ class Light(Interior):
                     a.box('grey',(xx,c-.266,-.461),(.019,.026,.018))
                     a.box('ivory',(xx,c-.252,-.451),(.014,.003,.002))
                     a.box('amber' if j==1 else 'fog',(xx,c-.285,-.465),(.014,.003,.004))
-            else:
+            elif self.id not in ('da50','da62'):
                 xx=side*(W-.137)
                 for i in range(6):
                     x1=xx+(i-2.5)*.023
@@ -272,7 +296,7 @@ class Light(Interior):
                     a.pad('bezel',(x1,c-.17,-.367+j*.055),(.03,.328,.055),.007,0)
                     for i in range(8):
                         a.pin('grey',x1,c-.295+i*.036,-.367+j*.055,.009,-side*.028,0)
-        if s.deck in ('sky','station','skylane','pa28','pa44','beech','diamond'):
+        if s.deck in ('sky','station','skylane','pa28','pa44','beech') or self.id in ('da40','da42'):
             # Separate engine and fuel switches either side of the standby instrument.
             for j in range(5 if s.engines==1 else 7):
                 x=-.192+j*.021
@@ -297,7 +321,10 @@ class Light(Interior):
                 a.pin('grey',i*.133,c-.306,-.49,.016,.037)
         if s.deck in ('cirrus','diamond','pa28','pa44'):
             # Curved coaming over the pilot and copilot.
-            a.loft('charcoal',[[(x,c-.017+.055*(1-(x/W)**4),z) for x in [W*(i/16-1) for i in range(33)]]
+            # The upper instrument pod sits above the DA40/42 brow.
+            # A tall arched lip here masks the lower part of the standby.
+            rise=.019 if self.id in ('da40','da42') else .055
+            a.loft('charcoal',[[(x,c-.017+rise*(1-(x/W)**4),z) for x in [W*(i/16-1) for i in range(33)]]
                                  +[(W,c-.025,z),(-W,c-.025,z)] for z in [-.674,-.439]])
 
     def instruments(self):
@@ -344,7 +371,7 @@ class Light(Interior):
             screen('nav',x0+step,center,dx,dy,not wide)
             if wide:
                 for side in (-1,1):screen('touch',side*.077,center-.159,.12,.082,False)
-                a.pad('red',(0,c-.024,-.419),(.043,.019,.018),.007)
+                # Safe Return is on the overhead console of G7+ aircraft.
             else:
                 mid=x0+step/2
                 if new_diamond:
@@ -386,7 +413,17 @@ class Light(Interior):
                             self.round_gauge(a,.193,c+.051,.028)
                             for i in range(4):
                                 a.box('cream',(-.129+.021*i,c+.054,-.483),(.012,.027,.018))
-                elif s.deck in ('beech','pa28','pa44'):
+                elif s.deck in ('pa28','pa44'):
+                    screen('standby',-W+.054,c-.186,.058,.057,False)
+                elif self.id=='baron':
+                    # N258SA / TH-2224 retrofit, one electronic round backup.
+                    self.round_gauge(a,W-.129,center+.054,.048)
+                    register_x=W-.126
+                    a.pad('charcoal',(register_x,center-.075,-.482),(.055,.054,.012),.012)
+                    for j in (-1,1):
+                        a.box('blue' if j<0 else 'alloy',(register_x,center-.075+.009*j,-.473),
+                              (.031,.011,.004))
+                elif s.deck=='beech':
                     for i in range(3):
                         self.round_gauge(a,W-.129,center+.075-i*.076,.035)
                 else:self.round_gauge(a,0,center-.15,.041)
@@ -421,6 +458,7 @@ class Light(Interior):
                 for i in (-1,1):self.round_gauge(a,i*.064,center-.15,.038)
         # Lower panel circuit breakers, recessed pushbuttons and gear indication.
         for sign in (-1,1):
+            if self.id in ('da50','da62'):continue
             for i in range(7+s.engines):
                 x=sign*(W-.037-i*.024)
                 for j in range(2):
@@ -428,19 +466,22 @@ class Light(Interior):
                     a.pin('charcoal',x,y,-.49,.009,.013)
                     a.pin('grey',x,y,-.477,.006,.004)
                     a.box('fog',(x,y+.014,-.487),(.014,.002,.008))
+            if (sign<0 and s.deck in ('pa28','pa44')) or s.deck in ('diamond','beech','pilatus','tbm'):
+                continue
             x=sign*(W-.04)
             a.pin('bezel',x,c-.19,-.49,.021,.024)
             a.pin('zinc',x,c-.19,-.465,.016,.005)
             for i in range(4):a.box('charcoal',(x,c-.199+i*.006,-.462),(.027,.003,.01))
-        if s.power=='T' and s.deck in ('pa28','diamond'):
+        if s.power=='T' and (s.deck=='pa28' or self.id in ('da40','da42')):
             for ix in range(s.engines):
                 a.pin('alloy',.084+.051*ix,c-.313,-.48,.018,.024)
                 a.box('bezel',(.084+.051*ix,c-.311,-.453),(.011,.027,.008))
         if self.gear:
-            x=-W+.069
+            x=-.055 if self.id in ('da50','da62') else -W+.069
             for dx,dy in [(0,.021),(-.013,0),(.013,0)]:
                 a.pin('green',x+dx,c-.315+dy,-.489,.006,.014)
         self.switchgear(a,W,c)
+        detail.instrument_fit(self,a)
         self.save(a,'Avionics')
         for sign in (-1,1):
             b=Parts()
@@ -471,13 +512,21 @@ class Light(Interior):
             if self.ctrl=='stick':
                 pv=(x,.151,-.207)
                 a.pad('suede',(x,.086,-.207),(.132,.114,.149),.035,1)
-                b.pin('zinc',*pv,.015,.248,1)
+                if self.id in ('da50','da62'):
+                    # Dog-leg below the grip, visible in the N84LT interior.
+                    b.line('charcoal',.015,pv,(x,.259,-.207),(x,.281,-.22),
+                           (x,.302,-.256),(x,.366,-.256),(x,.394,-.218))
+                else:
+                    b.pin('zinc',*pv,.015,.248,1)
                 for j in range(5):
                     b.pin('rubber',x,.163+.017*j,-.207,.051-j*.006,.014,1)
                 b.pad('bezel',(x,.449,-.210),(.044,.134,.056),.019,1)
                 b.pad('charcoal',(x,.505,-.208),(.069,.06,.073),.024)
-                b.pin('red',x-.014,.52,-.172,.009,.006)
-                b.pin('grey',x+.014,.52,-.172,.008,.006)
+                b.pin('red',x+.016,.524,-.172,.009,.006)
+                b.pad('rubber',(x-.013,.517,-.168),(.021,.031,.012),.004)
+                for j in (-1,1):
+                    b.box('alloy',(x-.013,.517+j*.008,-.161),(.014,.003,.002))
+                b.pin('grey',x+.013,.497,-.172,.005,.006)
                 pitch=.172
                 roll=-.215
             elif self.ctrl=='side yoke':
@@ -488,31 +537,15 @@ class Light(Interior):
                        (x-side*.043,pv[1]+.124,-.217))
                 b.pad('bezel',(x-side*.04,pv[1]+.13,-.21),(.063,.04,.068),.018)
                 b.pin('red',x-side*.035,pv[1]+.134,-.174,.009,.004)
+                b.pad('rubber',(x-side*.039,pv[1]+.128,-.221),(.044,.027,.069),.013)
+                b.pin('grey',x-side*.052,pv[1]+.148,-.212,.011,.009,1)
+                b.pad('bezel',(x-side*.024,pv[1]+.011,-.22),(.065,.043,.079),.016)
                 roll=-.428
             else:
                 y=c-.313
                 pv=(x,y,-.225)
                 r=min(.142,self.crew*.47)
-                ivory=s.deck in ('beech','pilatus')
-                mat='bone' if ivory else 'bezel'
-                b.pin('zinc',x,y,-.406,.014,.175)
-                b.pad(mat,pv,(r*.881,.079,.068),.024,2,.013)
-                b.pad('charcoal',(x,y,-.188),(r*.54,.05,.014),.009)
-                b.box('alloy',(x,y,-.18),(.034,.007,.004))
-                for d in [-1,1]:
-                    if s.deck in ('pa28','pa44','king','malibu'):
-                        pts=[(.19,0),(.72,-.036),(.94,.025),(.95,.102)]
-                    elif s.deck in ('beech','pilatus'):
-                        pts=[(.2,.014),(.8,-.012),(.88,.029),(.92,.129)]
-                    else:
-                        pts=[(.24,-.005),(.87,-.021),(.96,-.005),(.94,.103)]
-                    b.line(mat,.017,*[(x+d*u*r,y+h,-.225) for u,h in pts])
-                    gx=x+d*r*pts[-1][0]
-                    b.pad('rubber',(gx,y+.065,-.222),(.038,.108,.046),.018,1,.013)
-                    b.pad(mat,(gx,y+pts[-1][1],-.221),(.055,.04,.054),.016)
-                    b.pin('red' if d<0 else 'grey',gx,y+pts[-1][1],-.192,.007,.003)
-                    for i in range(3):
-                        b.pin('charcoal',gx,y+.027+.012*i,-.22,.022,.004,1)
+                detail.wheel(self,b,pv,r)
                 roll=-.76
             if self.ctrl!='stick':
                 # Hollow telescoping sleeve. The moving column passes through it
@@ -533,8 +566,7 @@ class Light(Interior):
                 a.pin('bezel',x,y,-.489,.016,.005)
                 moving=b if symbol=='T' else a
                 moving.pin('zinc',x,y,-.437,.008,.093)
-                moving.pin(dict(T='bezel',P='blue',R='red')[symbol],x,y,-.35,.021,.026)
-                moving.pin('ivory',x,y,-.324,.008,.002)
+                detail.vernier(moving,x,y,symbol)
             self.joint(b,'Throttle','power',(0,y,-.348),(1,0,0),0,[0,0,-.045])
         else:
             top=min(.417,c-.399)
@@ -544,15 +576,18 @@ class Light(Interior):
             count=s.engines*len(s.power)
             base=-.217
             for i,symbol in enumerate(ch for ch in s.power for _ in range(s.engines)):
-                x=(i-(count-1)*.5)*.024
+                x=-.041 if s.deck=='pilatus' else (i-(count-1)*.5)*.024
+                if self.id=='bonanza':x=(i-1)*.047
                 a.box('ink',(x,top+.012,base-.038),(.014,.004,.116))
                 moving=b if symbol=='T' else a
                 ht=.103 if symbol=='T' else .077
                 z=base if symbol=='T' else base-.058
+                if self.id=='bonanza':
+                    # E-4099 has a high blue prop control and lower red mixture.
+                    ht={'T':.103,'P':.138,'R':.066}[symbol]
+                    if symbol=='R':z=base+.008
                 moving.pin('alloy',x,top+.024,z,.0065,ht,1)
-                moving.pad(dict(T='bezel',P='blue',R='red',C='red')[symbol],
-                           (x,top+ht+.018,z),(.021 if count>1 else .061,.035,.042),.012,0)
-                moving.box('ivory',(x,top+ht+.036,z),(.012,.002,.007))
+                detail.grip(self,moving,x,top+ht+.018,z,symbol,count)
             self.joint(b,'Throttle','power',(0,top+.012,base),(1,0,0),-.61)
             # Aft console packages: Pilatus cursor pad, DA trim wheel, utility
             # selector and twin propeller/mixture friction controls.
@@ -560,7 +595,7 @@ class Light(Interior):
                 a.pad('bezel',(0,top+.012,-.058),(.132,.019,.146),.029,1)
                 a.pad('grey',(0,top+.023,-.079),(.082,.006,.072),.008,1)
                 a.pad('suede',(0,top+.032,-.022),(.106,.045,.049),.022,1)
-            if s.deck in ('diamond','pa28','pa44','beech'):
+            if s.deck in ('pa28','pa44','beech') or self.id in ('da40','da42'):
                 x=.049 if s.deck!='beech' else -.049
                 a.pin('rubber',x,top-.01,-.094,.051,.026,0)
                 for i in range(10):
@@ -583,13 +618,20 @@ class Light(Interior):
             pv=(0,.231,.306)
             b.line('alloy',.011,pv,(0,.279,.143),(0,.28,.038))
             b.pad('charcoal',(0,.28,.095),(.035,.035,.114),.014)
+            b.pin('chrome',0,.28,.023,.008,.016)
+            for side in (-1,1):a.pin('bezel',.017*side,.231,.306,.034,.015*side,0)
             self.joint(b,'Flap handle','flaps',pv,(1,0,0),.524)
+        elif s.deck=='cirrus':
+            pv=(.059,top+.041,-.332)
+            a.pin('alloy',pv[0],top+.011,pv[2],.026,.013,1)
+            for i in range(3):
+                a.box('ivory',(.063-i*.013,top+.012,-.371),(.008,.002,.006))
+            b.pin('grey',pv[0],top+.026,pv[2],.017,.021,1)
+            b.pad('ivory',(.059,top+.049,-.332),(.015,.011,.049),.004,1)
+            self.joint(b,'Flap handle','flaps',pv,(0,1,0),1.41)
         else:
-            x=.153 if w<.656 else .217
-            pv=(x,c-.312,-.445)
-            b.pin('chrome',*pv,.005,.029)
-            b.pad('ivory',(x,pv[1],-.415),(.044,.018,.017),.007)
-            self.joint(b,'Flap handle','flaps',pv,(1,0,0),.63)
+            detail.flap_gate(self,a,b)
+        detail.console(self,a)
         self.save(a,'Quadrant')
 
     def chair(self,a,x,z,width,d=1,crew=False):
@@ -602,13 +644,17 @@ class Light(Interior):
         back=z+.196*d
         top=self.h-.232
         y=(top+base)*.5
-        for sign in (-1,1):
-            rail=x+sign*.338*width
-            a.box('zinc',(rail,.012,z),(.026,.023,.502))
-            for side in (-1,1):
-                a.rod('charcoal',(rail,.025,z+side*.178),(rail,base-.106,z+side*.119),.014)
-        a.pad('suede',(x,base-.113,z),(width,.046,.419),.058,1,.014)
-        a.pad(mat,(x,base-.052,z),(width,.11,.461),.076,1,.042)
+        bench=(not crew and any(n==3 and rz==z for rz,n in s.rows))
+        if not bench:
+            for sign in (-1,1):
+                rail=x+sign*.338*width
+                a.box('zinc',(rail,.012,z),(.026,.023,.502))
+                for side in (-1,1):
+                    a.rod('charcoal',(rail,.025,z+side*.178),(rail,base-.106,z+side*.119),.014)
+            a.pad('suede',(x,base-.113,z),(width,.046,.419),.058,1,.014)
+            a.pad(mat,(x,base-.052,z),(width,.11,.461),.076,1,.042)
+        else:
+            a.pad(mat,(x,base-.012,z),(width,.043,.429),.033,1,.017)
         a.pad('suede',(x,y,back+d*.042),(width,top-base+.111,.091),.092,2,.033)
         a.pad(mat,(x,y,back),(width-.008,top-base+.078,.138),.091,2,.057)
         a.pad(mat,(x,y,back-d*.059),(width*.69,.74*(top-base),.061),.063,2,.022)
@@ -617,10 +663,12 @@ class Light(Interior):
             a.pad(mat,(edge,y,back-d*.057),(.179*width,(top-base)*.851,.114 if high else .082),.041,2,.029)
             a.line('edge',.0025,(x+sign*width*.314,base+.076,back-d*.093),
                    (x+sign*width*.314,top-.079,back-d*.093))
-            a.line('charcoal',.011,(edge,base+.026,z+d*.106),(x+sign*.027,base+.032,z-d*.083))
-            if high or crew:
-                a.line('suede',.012,(x+sign*width*.31,top+.032,back-d*.067),
-                       (x+sign*width*.32,y,back-d*.114),(edge,base+.031,z+d*.064))
+            webbing=[(edge,base+.019,z+d*.106),(x+sign*width*.22,base+.013,z),
+                     (x+sign*.027,base+.032,z-d*.083)]
+            detail.web(a,'charcoal',webbing,.031,lap=True)
+            if crew and high:
+                detail.web(a,'charcoal',[(x+sign*width*.31,top+.032,back-d*.074),
+                           (x+sign*width*.32,y,back-d*.124),(edge,base+.031,z+d*.064)],.032)
             if self.wood and not crew:
                 a.pad('walnut',(x+sign*width*.434,base+.129,z),(.047,.059,.362),.021,1,.015)
                 a.pad(mat,(x+sign*width*.434,base+.158,z),(.057,.037,.374),.016,1,.014)
@@ -634,17 +682,13 @@ class Light(Interior):
             for sign in (-1,1):
                 a.pad('suede',(x+sign*.385*width,y,back-d*.099),
                       (.043,(top-base)*.649,.029),.019,2,.011)
-        if style=='bucket':
-            for j in range(3):
-                a.pad('charcoal',(x+(j-1)*.059,top-.01,back-d*.078),(.044,.034,.012),.012)
-        for i in range(4 if utility else 6):
-            dy=(i-2)*.062
-            a.rod('edge',(x-width*.291,y+dy,back-d*.09),(x+width*.291,y+dy,back-d*.09),.0025)
+        if s.deck=='beech':
+            for i in range(4 if utility else 6):
+                dy=(i-2)*.062
+                a.rod('edge',(x-width*.291,y+dy,back-d*.09),(x+width*.291,y+dy,back-d*.09),.0025)
         a.pad('chrome',(x,base+.036,z-d*.083),(.07,.014,.046),.005,1)
         a.box('red',(x+.021,base+.044,z-d*.083),(.018,.006,.024))
-        if not utility:
-            a.pad(mat,(x,top+.054,back-d*.015),(width*.743,.173,.163),.063,2,.047)
-            a.pad('edge',(x,top+.048,back+d*.073),(width*.471,.023,.012),.009)
+        detail.upholstery(self,a,x,z,width,base,top,d,crew)
         a.pad('edge',(x,y-.051,back+d*.091),(width*.763,.254,.026),.036)
         if self.wood and not crew:
             a.pad('walnut',(x,y-.054,back+d*.107),(width*.715,.214,.022),.031)
@@ -654,17 +698,32 @@ class Light(Interior):
         s,w=self.s,self.w
         a=Parts()
         for sign in (-1,1):
-            self.chair(a,sign*self.crew,.139,min(.475,self.crew*1.52),crew=True)
+            # Keep a centre slot for the console and manual flap lever.
+            wide_slot=s.deck in ('tbm','king','pilatus','cirrus','malibu')
+            width=min(.475,self.crew*1.52,2*(self.crew-(.096 if wide_slot else .061)))
+            self.chair(a,sign*self.crew,.139,width,crew=True)
         self.save(a,'Crew seats')
         for i,(z,n) in enumerate(s.rows):
             a=Parts()
             seats=abs(n)
             p=min(.485,(2*w-.205)/max(seats,2)-.012)
             if seats==3:
-                a.pad(s.trim,(0,.199,z),(w*1.66,.147,.435),.051,1,.027)
+                # Two folding backs on a shared pan. Narrower centre place
+                # belongs to the larger left panel, as on the SR 2+1 bench.
+                span=2*w-.218
+                base=.301 if self.h<1.25 else .345
+                for side in (-1,1):
+                    a.pad('charcoal',(side*span*.325,base*.39,z),(.111,.756*base,.354),.034,1)
+                a.pad(s.trim,(0,base-.069,z),(span,.119,.456),.059,1,.024)
+                for fraction,axis in ((.6,-.2),(.4,.3)):
+                    a.pad('suede',(span*axis,.619,z+.279),(span*fraction-.009,.556,.052),.038)
+                a.box('alloy',(span*.1,.832,z+.307),(.033,.071,.008))
             for j in range(seats):
-                x=(j-(seats-1)/2)*(p+.009 if seats==3 else (2*w-.22-p))
-                if seats==1:x=-.23 if s.style=='observer' else .326
+                x=(j-(seats-1)/2)*(2*w-.22-p)
+                if seats==3:
+                    x=(j-1)*span*.3
+                    p=span*(.2 if j==1 else .4)-.01
+                if seats==1:x=0 if s.style=='observer' else .326
                 self.chair(a,x,z,p,1 if n>0 else -1)
             self.save(a,'Passenger row '+str(i+1))
         a=Parts()
@@ -698,22 +757,24 @@ class Light(Interior):
                 a.line('charcoal',.004,(x,.05,s.end-.128),(x,.484,s.end-.128))
             for i in range(6):
                 a.line('rubber',.004,(-w*.734,.074+i*.08,s.end-.131),(w*.734,.074+i*.08,s.end-.131))
+        detail.cabin_fit(self,a)
         self.save(a,'Furnishing')
 
     def angles(self):
         x=self.crew
         c=self.cap
         h=self.eye
-        self.view([0,h+.03,.26],[0,c-.193,-.51],80)
+        self.view([0,h+.018,.22],[0,c-.181,-.465],73 if self.w>.675 else 68)
         for d in (-1,1):
             self.view([x*d,h,.115],[x*d*.804,c-.134,-.51],70)
         self.view([0,h-.076,.078],[0,c-.333,-.287],66)
-        self.view([-.079,h-.031,.002],[0,c-.169,-.48],59)
-        cabinZ=self.s.rows[0][0]+.126 if self.s.rows[0][1]<0 else .222
-        if self.s.deck=='king' and self.id=='kingair260':cabinZ=2.11
-        self.view([0,h+.023,cabinZ],[0,.549,min(cabinZ+1.26,self.s.end-.153)],88)
-        self.view([0,h+.013,self.s.end-.153],[0,c-.205,-.481],76)
-        self.view([-.032,h-.178,self.vent_z+.053],[self.vent_x,self.h-.08,self.vent_z-.036],56)
+        self.view([-.079,h-.031,.002],[0,c-.175,-.48],55)
+        detail.seat_views(self)
+        if self.id in ('c206','kingair260','kingair360','kingair360er','kodiak100','kodiak900'):
+            # Centre between the two individually linked vents, below the housings.
+            self.view([0,h-.23,self.vent_z+.20],[0,self.h-.08,self.vent_z-.036],70)
+        else:
+            self.view([-.032,h-.178,self.vent_z+.053],[self.vent_x,self.h-.08,self.vent_z-.036],56)
         self.view([.046,h-.052,self.vent_z],[-self.w,.709,self.vent_z+.249],86)
 
 

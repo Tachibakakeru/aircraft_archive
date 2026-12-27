@@ -1490,3 +1490,6 @@ node tools/check_takeoff.cjs ../models_src/qa309/node_modules/three/build/three.
 - 全庫 210 型都有機內入口。這批 40 型包含 38 型實機或原型配置、C929 的 2018 珠海 CR929 實尺寸展艙，以及 C939 的分區線框。後兩者不能標為量產實機。An-71 任務艙缺可信內部照片，An-74 展示跨次型配置，C-5C 有同系航電推估。逐型限制、照片和規格見 [40 型對照表](archive-interiors.md) 及八份來源文件。
 - `data/<id>.json` 的 `interior: "archive"` 指向 `tools/archive_interiors.py` 及八支 `arc_*.py`。第六鏡位進客艙、任務區或展廊。操縱盤、推力、艙門和裝卸設備依外模通道連動，協和號俯仰沿用 elevons。An-178 吊鉤平移、索身伸縮，An-148／158 餐桌與 C-5A／B／M 第十九鏡位設備由內裝獨立驅動。C939 只開放剖面操作。
 - 變更需同步更新站內 JSON、Blender 及 GLB。使用 `check_executive_interiors.py` 的 101 點檢查、`check_interior_reuse.py` 的去色幾何比較和 `check_rotor_interiors.cjs` 的外模通道與儀表驗證。抽查不同站位，避免機械件和儀表開關誤連，近緣機型保留有依據的相同硬體。網頁動態儀表不隨 GLB 匯出。
+
+### 機內第二輪複檢（v494）
+[210 型操作、逐型來源、共用和驗收索引](interior-review.md) 包含各組展示限制、直接拖曳、輸出回讀及從預設鏡位重投影的測試命令。A350 獨立展示的互動在網頁端處理。

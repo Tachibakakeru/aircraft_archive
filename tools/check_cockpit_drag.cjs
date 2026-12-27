@@ -1,0 +1,164 @@
+// node tools/check_cockpit_drag.cjs <path to Three r128> <check_interior_sightlines.py log>
+// Exercise the viewer event handlers with actual indexed meshes and camera rays.
+// No browser, storage or live user session is needed.
+const assert=require("node:assert/strict"), fs=require("node:fs");
+const THREE=require(process.argv[2]||"three");
+const script=fs.readFileSync("js/executive.js","utf8");
+const src=fs.readFileSync("js/cockpit-drag.js","utf8");
+const from=(a,b)=>script.slice(script.indexOf(a),script.indexOf(b,script.indexOf(a)));
+const load=file=>JSON.parse(fs.readFileSync(file,"utf8"));
+const log=fs.readFileSync(process.argv[3]);
+const records=log.toString(log[0]===0xff?"utf16le":"utf8").replace(/^\uFEFF/,"")
+  .split(/\r?\n/).filter(l=>l.startsWith("SIGHT ")).map(l=>JSON.parse(l.slice(6)));
+assert(records.length,"No sightline records. Run check_interior_sightlines.py first.");
+assert.equal(new Set(records.map(r=>r.id)).size,records.length,"Duplicate sightline records");
+for(const r of records){
+  assert.equal(Object.keys(r.hits).length,r.targets,r.id+" hidden "+r.hidden);
+  assert.deepEqual(r.turn,[],r.id+" outside preset views");
+  assert.deepEqual(r.camera,{},r.id+" near camera");
+}
+const keys=new Set();
+const tellsNR=Function(from("  function showsRotorSpeed(","  function build(m)")+";return showsRotorSpeed;")();
+let hits=0,pairs=0,rotations=0,nr=0;
+const run=Function("THREE","m","inputs","camera","pool","assert",src+"\n"+`
+  const surface={style:{},setPointerCapture(){},getBoundingClientRect:()=>({left:21,top:14,width:1120,height:700})};
+ const model=m,active=true,deck={},dismissIntro=()=>{},custom=false,mfd={hidden:false},ga=false,flight=inputs,make=()=>({setAttribute(){}}),ray=new THREE.Raycaster();
+ let system=false,zoom=1,pitch=0,yaw=0,lit=true,lightOn=false,tableTarget=0,engine=0,taps=0;
+ const doors=new Map(),equipment=new Set(),cabinParts={},sliders={},cyclic={},fold={},lamp={},avionics={};
+ for(const k of ["table","blind","bin","station"])cabinParts[k]={to:0,button:{setAttribute(){}}};
+ const power=()=>engine,lights=()=>{},toggleTable=()=>{},toggleLight=()=>{},toggleAvionics=()=>{lit=!lit},toggleSystem=()=>{system=!system};
+ const send=(k,u)=>{if(k==="power")engine=u;else inputs[k].target=u;};
+ const command=(k,u)=>{taps++;send(k,u)};
+ ${from("  let drag=null;",'  surface.addEventListener("wheel"')}
+ return {surface,getStroke,grab,setStroke,held:()=>drag?.stroke,
+         camera:()=>[yaw,pitch,zoom],taps:()=>taps,system:()=>system};
+`);
+// A horizontal gesture changes one page; a vertical swipe can still pan the view.
+{
+  const camera=new THREE.PerspectiveCamera(60,1.6,.007,440);
+  const face=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial());
+  face.position.z=-1;face.updateMatrixWorld();face.userData.action="screen";
+  const t=run(THREE,{}, {},camera,[face],assert),s=t.surface;
+  const e={pointerId:9,pointerType:"touch",button:0,clientX:581,clientY:364};
+  s.onpointerdown(e);s.onpointermove({...e,clientX:605});assert(!t.system());
+  s.onpointermove({...e,clientX:656});s.onpointermove({...e,clientX:670});
+  s.onpointerup({...e,type:"pointerup"});assert(t.system());assert.equal(t.camera()[0],0);
+  s.onpointerdown(e);s.onpointermove({...e,clientY:410});s.onpointercancel(e);
+  assert(t.camera()[1]>0);assert(t.system());
+  s.onpointerdown(e);s.onpointerup({...e,type:"pointerup"});assert(!t.system());
+}
+
+// The separate A359 exhibit uses glTF animation clips instead of the cabin JSON.
+// Check ownership against the file on disk, including its instanced grips.
+{
+  const glb=fs.readFileSync("models/glb/a359-cockpit.glb");
+  const gltf=JSON.parse(glb.subarray(20,20+glb.readUInt32LE(12)).toString());
+  const html=fs.readFileSync("cockpit-a359.html","utf8");
+  const body=html.slice(html.indexOf("const handles="),html.indexOf("function moveAxis("));
+  const listeners={},sink={addEventListener:(k,fn)=>{listeners[k]=fn;}};
+  const values=new Map(gltf.animations.map(a=>[a.name,{slider:{valueAsNumber:0}}]));
+  let mesh,side;
+  const deck={...sink,originalGltfJson:gltf,clientWidth:390,clientHeight:570,
+    surfaceFromPoint:()=>mesh+" 0 0 1 2 0 0 1",positionAndNormalFromPoint:()=>({position:{x:side}}),
+    setPointerCapture(){}};
+  const handles=Function("deck","window","controls","moveAxis","refreshReadings","exteriorPose",
+    src+"\n"+body+"\nindexHandles();return handles;")(deck,sink,values,
+    (id,v)=>{values.get(id).slider.valueAsNumber=v},()=>{},new Map());
+  const e={pointerId:3,pointerType:"touch",button:0,clientX:180,clientY:220,stopImmediatePropagation(){}};
+  const observed=new Set();
+  for(const [index,ids] of handles){
+    for(const name of ids){
+      for(const c of values.values())c.slider.valueAsNumber=0;
+      mesh=index;side=name==="captain"||name==="thrust-left"?-1:1;
+      listeners.pointerdown(e);
+      listeners.pointermove({...e,clientX:285,clientY:110});
+      const stick=!name.startsWith("thrust");
+      for(const [id,v] of values){
+        const expected=stick?(id===name+"-roll"?100:id===name+"-pitch"?-100:0):(id===name?100:0);
+        assert.equal(v.slider.valueAsNumber,expected,"A359 "+mesh+" "+id);
+      }
+      observed.add(name);listeners.pointercancel(e);
+      listeners.pointermove(e);
+      assert.equal(values.get(stick?name+"-roll":name).slider.valueAsNumber,100);
+    }
+  }
+  assert.equal(observed.size,4);
+  console.log("A359 GLB",handles.size,"animated meshes, both sticks and both thrust levers OK");
+}
+for(const {id,hits:points} of records){
+  const m=load("models/interiors/"+id+".json");
+  const exterior=load("models/"+id+".json");
+  const inputs=Object.fromEntries(exterior.controls.map(c=>[c.id,{...c,target:0}]));
+  if(m.rotor)for(const k of ["ailerons","elevators"])inputs[k]={min:-1,max:1,target:0};
+  if(id==="concorde")inputs.elevators=inputs.elevons;
+  const wanted=new Set(m.rig.filter(j=>!/needle|tape bugs/i.test(j.id)).map(j=>j.channel));
+  if(!m.gallery&&(m.archive||m.ga))for(const k of ["gear","mast"])if(inputs[k])assert(wanted.has(k),id+"/"+k);
+  if(m.rotor)wanted.add("power");
+  const material=new THREE.MeshBasicMaterial(),pool=[];
+  const uint=s=>{const b=Buffer.from(s,"base64");return new Uint16Array(b.buffer,b.byteOffset,b.length/2)};
+  for(const part of m.meshes){
+    const g=new THREE.BufferGeometry();
+    g.setAttribute("position",new THREE.BufferAttribute(Float32Array.from(uint(part.q),(x,i)=>x*part.qs[i%3]+part.qo[i%3]),3));
+    g.setIndex(new THREE.BufferAttribute(uint(part.i),1));
+    const joint=m.rig.find(j=>j.id===part.joint);
+    const shifts=part.repeatZ;
+    const mesh=shifts?new THREE.InstancedMesh(g,material,shifts.length):new THREE.Mesh(g,material);
+    shifts?.forEach((z,i)=>mesh.setMatrixAt(i,new THREE.Matrix4().makeTranslation(0,0,z)));
+    if(joint&&!/needle|tape bugs/i.test(joint.id))mesh.userData={action:joint.channel,joint};
+    if(part.name.startsWith("Tint glass "))mesh.userData.action="blind";
+    pool.push(mesh);
+  }
+  for(const d of m.displays){
+    const disc=/^(dial|attitude|hsi|engine[1-6])$/.test(d.kind);
+    const face=new THREE.Mesh(disc?new THREE.CircleGeometry(d.w/2,64).scale(1,d.h/d.w,1):new THREE.PlaneGeometry(d.w,d.h),material);
+    face.userData.action="screen";face.userData.nr=m.rotor&&tellsNR(d.kind);face.position.fromArray(d.centre);face.updateMatrixWorld();pool.push(face);
+  }
+  const cam=new THREE.PerspectiveCamera(60,1.6,.007,440);
+  const t=run(THREE,m,inputs,cam,pool,assert),s=t.surface;
+  for(const [name,[vi,...pt]] of Object.entries(points)){
+    const j=m.rig.find(j=>j.id===name);
+    if(/needle|tape bugs/i.test(name))continue;
+    const speed=name==="Rotor speed display";
+    const key=speed?"power":name==="Tint rocker"?"blind":j.channel;
+    const v=m.views[vi-1];
+    cam.fov=v.fov;cam.updateProjectionMatrix();
+    cam.position.fromArray(v.eye);cam.lookAt(...v.target);cam.updateMatrixWorld();
+    const pos=new THREE.Vector3(...pt).project(cam);
+    assert(Math.abs(pos.x)<1 && Math.abs(pos.y)<1,id+" outside viewport "+name);
+    const down={pointerId:1,button:0,clientX:581+pos.x*560,clientY:364-pos.y*350};
+    s.onpointerdown(down);
+    const h=t.held();
+    assert.equal(h?.action,speed?"screen":key,id+" hit "+name);
+    if(speed){nr++;assert(h.nr);}
+    wanted.delete(key);hits++;keys.add(key);
+    const move=(x,y)=>s.onpointermove({...down,clientX:down.clientX+x,clientY:down.clientY+y});
+    const [start,min,max]=t.getStroke(key);
+    const state=t.camera();
+    move(1,1);assert.equal(t.getStroke(key)[0],start);
+    if(speed){
+      move(0,-200);assert.equal(t.getStroke(key)[0],1);
+      move(0,200);assert.equal(t.getStroke(key)[0],0);
+      assert(!t.system());
+    }else if(h.dual){
+      pairs++;move(300,-300);assert.equal(t.getStroke(key)[0],1);
+      assert.equal(t.getStroke("elevators")[0],-1);
+      move(-300,300);assert.equal(t.getStroke(key)[0],-1);
+      assert.equal(t.getStroke("elevators")[0],1);
+    }else{
+      move(400*h.x,400*h.y);assert.equal(t.getStroke(key)[0],max,id+" "+name);
+      move(-400*h.x,-400*h.y);assert.equal(t.getStroke(key)[0],min,id+" "+name);
+    }
+    assert.deepEqual(t.camera(),state);
+    move(0,0);s.onpointerup({...down,type:"pointerup"});
+    assert.equal(t.taps(),0);assert.equal(t.getStroke(key)[0],start);
+    s.onpointerdown(down);
+    const second={...down,pointerId:2,clientX:down.clientX+70};
+    s.onpointerdown(second);assert(!t.held());
+    s.onpointermove({...second,clientX:down.clientX+109});s.onpointercancel(second);
+    move(46,0);s.onlostpointercapture(down);
+    assert.equal(t.getStroke(key)[0],start);
+    rotations++;
+  }
+  assert.equal(wanted.size,0,id+" missing visible control "+[...wanted]);
+}
+console.log({aircraft:records.length,hits,pairs,nr,rotations,channels:keys.size});

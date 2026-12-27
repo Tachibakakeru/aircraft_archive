@@ -152,6 +152,9 @@ def mockup(o):
             d.pad('ebony',(u,.664+h/2,-.178),(.023,h,.054),.01)
             d.pin('silk',u-.04,.671+h,-.178,.032,.08,0)
             d.pin('zhWool',u-.033,.679+h,-.178,.028,.065,0)
+            for sign in SIDES:
+                d.pin('zhSlate',u+.04*sign,.671+h,-.178,.016,sign*.002,0)
+                d.pin('chrome',u+.042*sign,.671+h,-.178,.006,sign*.001,0)
             d.box('chrome',(u,.697+h,-.155),(.054,.011,.024))
         o.joint(d,'Pedestal '+ch,ch,(x,.66,-.178),X,-.661 if not x else .652)
     o.save(a,'Pedestal keys')
@@ -236,6 +239,14 @@ def cabin(o):
             shell.pad('edge',(x,y+.067,2.399),(.573,.754,.026),.026)
             shell.pad('zhSlate' if i%3 else 'bone',(x,y+.031,2.427),(.54,.55,.026),.02)
             shell.box('chrome',(x-.218,y+.015,2.447),(.033,.311,.043))
+            for sign in SIDES:
+                shell.pin('zhSlate',x-.22,y+.015+sign*.139,2.439,.028,.017)
+            if i in (1,2,5,6):
+                shell.box('zhNight',(x+.008,y+.085,2.443),(.316,.239,.012))
+                for dy in (-.065,.013):
+                    shell.box('zhWool',(x+.008,y+.085+dy,2.45),(.301,.009,.002))
+                for j in range(6):
+                    shell.box('zhSlate',(x+.001,y-.135+j*.014,2.442),(.263,.006,.005))
             shell.pin('red' if i%2 else 'green',x-.204,y+.377,2.417,.021,.011)
     shell.pad('zhNight',(0,1.129,2.169),(5.378,.07,.679),.029,1)
     o.save(shell,'Cabin curved crown and galley')
@@ -277,9 +288,12 @@ def build(o,k):
         return study(o)
     mockup(o)
     cabin(o)
+    o.view((-.66,1.28,.26),(-1.15,.905,-.164),67)
+    o.view((.047,1.214,-.16),(.152,1.762,.294),58)
     return dict(study=['2018 珠海 CR929 展示樣機 · 機內示意','2018 Zhuhai CR929 mock-up · Study','2018年 珠海 CR929 展示模型・イメージ'],
                 suite='CR929 · 2018',deck='Zhuhai',engines=2,width=5.51,height=2.56,seats=69,
                 labels=[['左座','Left seat','左席'],['主儀表板','Main panel','主計器盤'],['右側桿','Right sidestick','右サイドスティック'],
                         ['推力台','Thrust','推力レバー'],['頂板','Overhead','天井パネル'],['頭等艙','First class','ファースト'],
                         ['單座隔間','Suite','個室'],['商務艙','Business','ビジネス'],['經濟艙','Economy','エコノミー'],['舷窗','Window','窓際'],
-                        ['前廚房','Galley','ギャレー'],['觀察員席','Observers','後方席']])
+                        ['前廚房','Galley','ギャレー'],['觀察員席','Observers','後方席'],
+                        ['左側桿','Left sidestick','左サイドスティック'],['艙門示範開關','Door demonstrator','ドア操作の展示']])

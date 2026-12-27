@@ -147,8 +147,10 @@ def _stations(o, k):
         # Square accordion dust boot around the recessed universal joint.
         for j in range(4):
             w = .175-j*.017
+            # A loop closes on its first ring, so loft cannot infer its
+            # direction. XZ rings must face up for the ascending outer wall.
             a.loft('fog' if k in NEO else 'suede',
-                   [[(x+u,.67+.012*j+dh,z+v) for u,v in arc(w-b,w-b,.027,4)]
+                   [[(x+u,.67+.012*j+dh,z+v) for u,v in arc(w-b,w-b,.027,4)][::-1]
                     for b,dh in ((.014,-.006),(0,0),(.014,.006),(.047,.006),
                                  (.047,-.006),(.014,-.006))],False)
         g = Parts()
@@ -177,6 +179,73 @@ def _stations(o, k):
             for v in (-.379,-.166):
                 a.pin('chrome',s*1.147,.932,v,.012,-s*.032,0)
     o.save(a,'Crew stations')
+
+
+def _equipment(o,k):
+    """Work lights, window hardware and the equipment seen on the reference ship."""
+    a=Parts()
+    for sign in SIDES:
+        # Overhead reading-light body with tilting lens and concentric gimbal.
+        x=sign*1.025
+        a.pad('alloy',(x,1.867,.104),(.224,.161,.296),.052,0)
+        a.pin('charcoal',x,1.791,.104,.072,-.016,1)
+        _ring(a,'grey',(x,1.774,.104),.064,.046,.011,1)
+        a.rod('bezel',(x,1.785,.104),(x-sign*.016,1.745,.076),.043,18)
+        a.rod('cream',(x-sign*.016,1.745,.076),(x-sign*.018,1.74,.072),.031,18)
+        # A top carriage rolls in the channel above the opening sash.
+        a.rod('ash',(sign*1.159,1.703,.031),(sign*1.254,1.691,.811),.014)
+        for t in (.093,.73):
+            u=sign*(1.155+.122*t)
+            a.pad('bay',(u,1.694,t),(.067,.055,.076),.015,0)
+            a.pin('chrome',u,1.687,t,.013,-sign*.041,0)
+        # Armrest adjustment wheel, indexing collar and belt tongue.
+        c=sign*.639
+        a.pin('charcoal',c+sign*.282,.659,.559,.041,sign*.016,0)
+        a.pin('alloy',c+sign*.298,.659,.559,.021,sign*.008,0)
+        for j in range(10):
+            t=j*tau/10
+            a.pin('grey',c+sign*.295,.659+.031*sin(t),.559+.031*cos(t),.004,sign*.005,0)
+        a.box('rubber',(c,.547,.296),(.051,.004,.026))
+        a.box('alloy',(c,.551,.299),(.035,.005,.016))
+        if k in ('a338','a346') and (k=='a338' or sign>0):
+            # Knuckle and clamping jaws of the window tablet cradle.
+            a.pin('charcoal',1.166*sign,.981,-.178,.034,-sign*.04,0)
+            a.pin('chrome',1.126*sign,.981,-.178,.015,-sign*.007,0)
+            for h in (-1,1):
+                a.pad('bay',(1.143*sign,.931+h*.108,-.27),(.058,.019,.101),.008)
+                a.pad('rubber',(1.115*sign,.931+h*.099,-.27),(.012,.022,.094),.005)
+        if k in ('a333','a339'):
+            # Fork and stops around the pedal reach hand crank.
+            a.pin('chrome',c,.515,-.468,.01,.033)
+            a.pin('charcoal',c,.515,-.439,.014,.019)
+            for i in range(8):
+                a.box('ivory',(c+.026,.366+i*.011,-.511),(.016,.003,.004))
+            for d in SIDES:
+                a.pin('alloy',c+.125*d-.068,.299,-.611,.012,.136,0)
+                a.pin('charcoal',c+.125*d,.298,-.599,.009,.012)
+    if k=='a332':
+        # EI-DAA, headsets hung from hooks above the side windows.
+        for sign in SIDES:
+            x=sign*1.124
+            a.line('alloy',.009,(x,1.812,.272),(x,1.702,.267),(x-sign*.047,1.688,.267),
+                   (x-sign*.063,1.709,.267))
+            u=x-sign*.04
+            band=[(u,1.593+.112*sin(t),.267+.099*cos(t)) for t in np.linspace(0,pi,19)]
+            a.line('charcoal',.01,*band)
+            for d in SIDES:
+                v=.267+.09*d
+                a.rod('alloy',(u,1.595,.267+.099*d),(u,1.539,v),.007)
+                a.pad('charcoal',(u,1.527,v),(.075,.115,.041),.032)
+                a.pad('rubber',(u,1.527,v-d*.026),(.068,.103,.023),.03)
+            a.line('charcoal',.004,(u,1.49,.353),(1.154*sign,1.243,.482),
+                   (1.248*sign,.965,.549),(1.211*sign,.88,.674))
+    if k in ('a332','a343','a338'):
+        x=-.603 if k=='a343' else .603
+        a.box('fog',(x,.728,-.46),(.205,.002,.232))
+        a.box('skytrim' if k=='a332' else 'bone',(x,.73,-.46),(.195,.002,.227))
+        for j in range(8):
+            a.box('grey',(x-.031,.732,-.54+.017*j),(.095 if j%3 else .123,.0015,.0025))
+    o.save(a,'Flight desk and side equipment')
 
 
 def _gauge(a,x,y,r,kind):
@@ -567,6 +636,7 @@ def build(o,k):
     n = 4 if k in ('a343','a346') else 2
     _shell(o,k)
     _stations(o,k)
+    _equipment(o,k)
     _instruments(o,k,n)
     _pedestal(o,k,n)
     _overhead(o,n)
@@ -575,4 +645,14 @@ def build(o,k):
         o.view([.639*s,1.264,.289],[.532*s,.857,-.64],76)
     o.view([0,1.288,.641],[0,.504,-.117],72)
     o.view([0,.956,.367],[0,1.733,-.068],81)
+    if k=='a332':
+        o.detail=('耳機與滑窗','Headset and sliding window','ヘッドセットと引き窓',
+                  [-.54,1.275,-.212],[-1.114,1.436,.268],68)
+    elif k in ('a333','a339'):
+        o.detail=('踏板調整機構','Pedal reach adjustment','ペダル位置調整',
+                  [-.542,.426,.03],[-.639,.273,-.603],58)
+    else:
+        side=1 if k in ('a338','a346') else -1
+        o.detail=('側桿與窗側台','Sidestick and side console','サイドスティックと側面卓',
+                  [.631*side,1.168,.287],[1.018*side,.846,-.158],64)
     return dict(suite='EFIS / ECAM',deck=name,stick=True,engines=n)

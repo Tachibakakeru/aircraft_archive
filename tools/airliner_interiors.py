@@ -40,7 +40,7 @@ FIT = {
     'a321n': C('33',3.70,2.13,10,31,(.237,.332,.533),'space','quilt','atlantic','cherry',True),
     'a321xlr': C('33',3.70,2.13,11,31,(.237,.332,.533),'space','wing','coal','cherry',True),
     # 737 high shelves vs Sky pivot bins. A separate 757 cross section.
-    'b736': C('33',3.54,2.20,6,32,(.237,.34,.508),'ng','cloth','navyseat','sea'),
+    'b736': C('33',3.54,2.20,6,32,(.237,.34,.508),'ng','cloth','navyseat','sea',True),
     'b737': C('33',3.54,2.20,7,31,(.237,.34,.508),'ng','rib','atlantic','ash'),
     'b738': C('33',3.54,2.20,8,31,(.237,.34,.508),'ng','wing','sea','skytrim'),
     'b739': C('33',3.54,2.20,9,31,(.237,.34,.508),'sky','wing','navyseat','azure',True),
@@ -129,11 +129,16 @@ class Airliner(Interior):
         module=next(g for g,keys in DECK.items() if self.id in keys.split())
         head=import_module('deck_'+module).build(self,self.id)
         assert len(self.views)==5 and isinstance(head,dict)
+        # Widebody supplies its own build and monuments. Only these 34
+        # installations opt into the revised single-aisle fittings.
+        self.refit=import_module('deck_narrow')
         self.cabin()
+        extra=self.refit.exhibits(self)
         return dict(format=2,id=self.id,airliner=True,units='m',width=self.s.width,height=self.h,
                     layout=self.s.layout,rows=self.s.rows,pitch=self.s.pitch,
                     seats=sum(map(int,self.s.layout))*self.s.rows,ports=self.ports,
-                    rig=self.rig,meshes=self.meshes,views=self.views,displays=self.displays,**head)
+                    rig=self.rig,meshes=self.meshes,views=self.views,displays=self.displays,
+                    extraLabels=extra,**head)
 
 
     def liner(self):
@@ -150,17 +155,22 @@ class Airliner(Interior):
                 x=aisle+side*self.aisle/2
                 a.box('slate',(x,.002,mid),(.032,.004,length))
                 a.box('champagne',(x,.005,mid),(.007,.003,length))
-            a.loft('liner',[[(side*(w-r),y,z) for r,y in
-                   [(.113,0),(.06,.16),(.017,.365),(0,.59),(0,.766),(-.046,.766),(-.046,0)]]
-                   for z in (z0,z1)])
+            base=[(.113,0),(.06,.16),(.017,.365),(0,.59),(0,.766),(-.046,.766),(-.046,0)]
+            if getattr(self,'refit',None) and side<0:
+                base=base[-1:]+base[:-1]
+            a.loft('liner',[[(side*(w-r),y,z) for r,y in base] for z in (z0,z1)])
             a.box('suede',(side*(w-.092),.059,mid),(.044,.118,length))
-            a.box('liner',(side*(w+.022),1.146,(z0+self.start)*.5),(.044,.76,self.start-z0))
+            if not (side<0 and getattr(self,'refit',None) and self.s.bin!='arno'):
+                a.box('liner',(side*(w+.022),1.146,(z0+self.start)*.5),(.044,.76,self.start-z0))
             a.box('liner',(side*(w+.022),(1.42+h)*.5,mid),(.044,h-1.42,length))
         # Crown spans the aisle; light troughs and small, recessed cross seams.
         r=w-self.depth+.171
         curve=.048 if s.bin in ('ng','crj','classic','dash') else .091
         xys=[(r*(i/14-1),h-curve*(i/14-1)**2) for i in range(29)]
-        a.loft('liner',[[(x,y,z) for x,y in xys]+[(r,h+.033,z),(-r,h+.033,z)] for z in (z0,z1)])
+        if getattr(self,'refit',None):
+            self.refit.curved_panel(a,xys,[(x,h+.033) for x,y in xys],z0,z1)
+        else:
+            a.loft('liner',[[(x,y,z) for x,y in xys]+[(r,h+.033,z),(-r,h+.033,z)] for z in (z0,z1)])
         for sign in (-1,1):
             a.box(self.lamp,(sign*(r-.11),h-curve-.006,mid),(.081,.016,length))
             a.box('pearl',(sign*(r-.17),h-curve-.006,mid),(.037,.021,length))
@@ -199,8 +209,18 @@ class Airliner(Interior):
                 faces=b.groups[m][1]
                 faces[offset:]=[(i,k,j) for i,j,k in faces[offset:]]
             b.box('pearl',(side*(w-.001),1.093,-spacing*.5),(.002,.654,.003))
-            if not getattr(self,'dimmable',False):b.pad('bone',(side*(w+.017),self.wy+hh*.5-.004,0),(.027,.023,.072),.007,0)
+            if not getattr(self,'dimmable',False) and not getattr(self,'refit',None):
+                b.pad('bone',(side*(w+.017),self.wy+hh*.5-.004,0),(.027,.023,.072),.007,0)
         self.repeat(b,'Sidewall',[self.start+(i+.5)*spacing for i in range(count)])
+        if getattr(self,'refit',None):
+            # Do not leave a dummy tab over the working blind.
+            for side in (-1,1):
+                tab=Parts()
+                tab.pad('bone',(side*(w+.017),self.wy+hh*.5-.004,0),(.027,.023,.072),.007,0)
+                self.repeat(tab,'Sidewall fixed tab '+str(side),
+                            [z for x,y,z in self.ports if x*side>0 and (side<0 or abs(z-self.shadeZ)>.001)])
+            self.refit.blind(self,ww,hh)
+            return
         self.shade(ww,hh)
 
     def shade(self,ww,hh):
@@ -244,23 +264,7 @@ class Airliner(Interior):
                 a.box('alloy',(x-.029,y+.046,z+.393),(.143,.026,.019))
                 a.box('red',(x-.093,y-.072,z+.394),(.063,.012,.015))
         a.pad('alloy',(.36+cnt*.175,1.012,z+.237),(.35*cnt,.042,.483),.02,1)
-        # Door surround, inspection window, assist handle and operating lever.
-        zdoor=z+.57
-        wall=-w+.128
-        a.pad('pearl',(wall,.894,zdoor),(.052,1.761,.844),.147,0)
-        a.pad('edge',(wall+.029,.889,zdoor),(.014,1.697,.766),.145,0)
-        a.pad('liner',(wall+.042,.889,zdoor),(.016,1.672,.745),.14,0)
-        a.pad('bezel',(wall+.055,1.297,zdoor),(.042,.261,.194),.09,0)
-        a.pad('skytrim',(wall+.078,1.297,zdoor),(.018,.226,.163),.078,0)
-        a.pin('ash',wall+.049,.923,zdoor,.101,.032,0)
-        a.pin('chrome',wall+.075,.923,zdoor,.051,.032,0)
-        a.pad('edge',(wall+.109,.921,zdoor+.094),(.041,.059,.3),.024,0)
-        a.box('red',(wall+.132,.919,zdoor+.197),(.009,.021,.07))
-        if tall:a.pad('bone',(wall+.128,.299,zdoor),(.202,.514,.682),.062,0)
-        for sign in (-1,1):
-            zz=zdoor+sign*.292
-            a.line('chrome',.017,(wall+.05,.971,zz),(wall+.124,1.018,zz),
-                   (wall+.124,1.377,zz),(wall+.05,1.416,zz))
+        self.refit.entry(self,a)
         # Cabin divider and aft privacy curtain with true corrugations.
         end=self.end+.009
         a.pad('liner',(0,h*.5,end),(2*w,h,.042),.111)
@@ -293,6 +297,10 @@ class Airliner(Interior):
             a=Parts()
             shell=[(.042,lower-.016),(.042,h-.026),(depth-.159,h-.026),
                    (depth-.042,top+.05),(depth-.058,top+.037),(.091,top+.037),(.091,lower-.016)]
+            if getattr(self,'refit',None):
+                shell=shell[5:]+shell[:5]  # fan from the inside elbow
+                if sign<0:
+                    shell=[shell[0]]+shell[:0:-1]
             a.loft('liner',[[(X(t),y,z) for t,y in shell] for z in [-dz*.5,dz*.5]])
             fixed=Parts()
             # Bearing, shelf and cargo. Two bin kinematics, fixed shelf or linked bucket.
@@ -311,18 +319,25 @@ class Airliner(Interior):
             psux=X(.065 if self.pivot else depth*.552)
             psy=lower-.067 if not self.pivot else lower-.14
             a.pad('liner',(psux,psy,0),(.102 if self.pivot else .218,.045,dz-.04),.021,1)
-            for j in (-1,0,1):
-                z=.101*j
-                a.pin('ash',psux,psy-.022,z,.028,-.013,1)
-                a.pin('edge',psux,psy-.034,z,.019,-.009,1)
-                a.pin('ink',psux,psy-.042,z,.011,-.003,1)
-                a.pin('cream',psux,psy-.023,z+.046,.013,-.004,1)
-            a.box('amber',(psux,psy-.024,.263),(.045,.011,.075))
+            if getattr(self,'refit',None):
+                self.refit.service_strip(self,sign,psux,psy)
+            else:
+                for j in (-1,0,1):
+                    z=.101*j
+                    a.pin('ash',psux,psy-.022,z,.028,-.013,1)
+                    a.pin('edge',psux,psy-.034,z,.019,-.009,1)
+                    a.pin('ink',psux,psy-.042,z,.011,-.003,1)
+                    a.pin('cream',psux,psy-.023,z+.046,.013,-.004,1)
+                a.box('amber',(psux,psy-.024,.263),(.045,.011,.075))
             # Curved fascia built along its full bay length, rounded opening lip.
             inset=self.inset
             profile=[(depth-inset*(1-t)**2,lower+.012+t*(lip-.028)) for t in (i/14 for i in range(15))]
             contour=profile+[(u-.017,y) for u,y in reversed(profile)]
-            d.loft('liner',[[(X(t),y,z) for t,y in contour] for z in [-dz*.5+.016,dz*.5-.016]])
+            if getattr(self,'refit',None):
+                self.refit.curved_panel(d,[(X(t),y) for t,y in profile],
+                                        [(X(t-.017),y) for t,y in profile],-dz*.5+.016,dz*.5-.016)
+            else:
+                d.loft('liner',[[(X(t),y,z) for t,y in contour] for z in [-dz*.5+.016,dz*.5-.016]])
             shift=lip*(.72 if self.pivot else .231)
             x=X(depth-inset*(1-shift/lip)**2)
             d.pad('edge',(x,lower+shift,0),(.028,.054,.182),.018,0)
@@ -361,7 +376,8 @@ class Airliner(Interior):
 
     def tray_fittings(self,kit,x,width):
         # Optional hardware attached directly to the rotating table.
-        pass
+        if getattr(self,'refit',None):
+            self.refit.table(self,kit,x,width)
 
     def seats(self):
         s=self.s
@@ -386,7 +402,7 @@ class Airliner(Interior):
                 x=tx(i+.5)
                 span=self.step-.054
                 tall=s.seat in ('wing','quilt')
-                backtop=1.141 if tall else 1.080 if s.seat=='rib' else 1.047
+                backtop=1.141 if tall or self.id=='b736' else 1.080 if s.seat=='rib' else 1.047
                 deep=s.seat in ('cloth','leather')
                 a.pad('ash',(x,.365,-.163),(span+.017,.054,.444),.025,1)
                 a.pad(s.fabric,(x,.442,-.17),(span,.113,.434),.045,1,.025)
@@ -428,9 +444,12 @@ class Airliner(Interior):
                         a.line('stitch',.0016,(x+i1*span*.317,.55,-.093),
                                (x+i1*span*.336,.718,-.065),(x+i1*span*.343,.911,-.042))
                 # Belt and latch, armrest-side release and lower pocket.
-                for side in (-1,1):
-                    a.line('ash',.011,(x+side*span*.448,.486,-.044),(x+side*span*.109,.51,-.212))
-                    a.box('chrome',(x+side*span*.099,.513,-.22),(.052,.014,.038))
+                if getattr(self,'refit',None):
+                    self.refit.lap_belt(a,x,span)
+                else:
+                    for side in (-1,1):
+                        a.line('ash',.011,(x+side*span*.448,.486,-.044),(x+side*span*.109,.51,-.212))
+                        a.box('chrome',(x+side*span*.099,.513,-.22),(.052,.014,.038))
                 a.pad('bezel',(x,.53,.056),(span*.865,.182,.059),.024)
                 a.box('cream',(x,.591,.088),(span*.656,.112,.007))
                 a.box(s.accent,(x,.62,.093),(span*.594,.018,.004))
@@ -444,15 +463,21 @@ class Airliner(Interior):
         self.seat_trays(a,allz)
 
     def seatback(self,a,x,span,backtop):
+        self.refit.upholstery(self,a,x,span,backtop)
+        if self.id=='b736':
+            # Small, almost square IFE inset, not the later wide assembly.
+            a.pad('ash',(x,1.008,.111),(.241,.192,.03),.019)
+            a.pad('bezel',(x,1.014,.131),(.196,.157,.014),.011)
+            a.box('sea',(x,1.014,.139),(.171,.127,.005))
+            for i in range(4):
+                a.box('alloy',(x-.041+i*.025,.924,.129),(.019,.008,.006))
+            return
         if self.s.ife:
             a.pad('bezel',(x,1.003,.111),(span*.791,.178,.031),.014)
             a.pad('ink',(x,1.002,.129),(span*.739,.144,.004),.002)
             a.box('sea',(x,1.00,.132),(span*.726,.141,.001))
             a.box('skytrim',(x,1.003,.133),(span*.526,.005,.001))
             a.pin('cream',x+.07,1.003,.134,.009,.002)
-        else:
-            a.pad('edge',(x,.951,.11),(.073,.023,.018),.009)
-            a.pin('chrome',x,.951,.12,.007,.006)
 
     def seat_trays(self,a,allz):
         self.repeat(a,'Seat row',allz)
@@ -477,6 +502,8 @@ class Airliner(Interior):
         self.repeat(b,'Aisle trays',allz[:1]+allz[2:])
         for v,f in b.groups.values():v[:]=[(x,y,z+self.tablez) for x,y,z in v]
         self.joint(b,'Tray table','table',(self.demoX,.653,self.tablez+.141),(1,0,0),pi/2)
+        if getattr(self,'refit',None):
+            return  # All seats already carry the support arms.
         # Fixed tray brackets stay outside the rotating hinge ends.
         b=Parts()
         for side in (-1,1):

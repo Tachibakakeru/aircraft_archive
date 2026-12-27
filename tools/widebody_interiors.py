@@ -9,7 +9,7 @@ from typing import NamedTuple
 import json
 import sys
 
-from airliner_interiors import Airliner, Section as C, Parts, PALETTE, ROOT
+from airliner_interiors import Airliner, Section as C, Parts, PALETTE, ROOT, arc
 
 
 # Profile at a seating bay. The crown and centre rack are separate sections:
@@ -74,7 +74,7 @@ FIT = {
 # Monitor opening, edge trim, surround and seat-back equipment of the sample row.
 TRIM = {
     'a332':(.217,'turquoise','fog','remote'), 'a333':(.223,'ochre','ash','socket'),
-    'a338':(.293,'skytrim','liner','touch'), 'a339':(.273,'lime','coal','touch'),
+    'a338':(.293,'skytrim','liner','touch'), 'a339':(.273,'lime','pearl','touch'),
     'a343':(.198,'ochre','ash','remote'), 'a346':(.194,'sea','pearl','keypad'),
     'a359':(.289,'guava','coal','remote'), 'a35k':(.275,'turquoise','bezel','slot'),
     'a380':(.241,'straw','espresso','keypad'), 'b744':(.185,'ochre','pearl','remote'),
@@ -87,6 +87,59 @@ TRIM = {
 }
 DECKS = {'wbairbus':'a332 a333 a338 a339 a343 a346', 'wbmodern':'a359 a35k a380 b788 b789 b78x',
          'wbboeing':'b744 b748 b772 b773 b779', 'wblegacy':'b762 b763 b764 dc10 md11'}
+
+
+def close_recesses(kit):
+    """Retriangulate the curved bin ends and crown without bridging the void.
+
+    Kit lofts use a triangle fan. Reconstruct the boundary of each planar
+    Z cap from its free edges and clip ears only on concave boundaries.
+    Work on the result, so the shared single-aisle builder is unaffected.
+    """
+    if 'liner' not in kit.groups:
+        return
+    vertices,faces=kit.groups['liner']
+    groups={}
+    for i,(a,b,c) in enumerate(faces):
+        z=vertices[a][2]
+        if z==vertices[b][2]==vertices[c][2]:
+            # Each loft end is a fan around its first vertex.
+            groups.setdefault(a,[]).append(i)
+
+    def turn(i,j,k):
+        x,y,_=vertices[i]
+        u,v,_=vertices[j]
+        r,t,_=vertices[k]
+        return (u-x)*(t-y)-(v-y)*(r-x)
+
+    for start,idx in groups.items():
+        if len(idx)<3:
+            continue
+        edges={faces[i][1]:faces[i][2] for i in idx}
+        first=set(edges)-set(edges.values())
+        if len(first)!=1:
+            continue
+        loop=[start,first.pop()]
+        for _ in idx:
+            loop.append(edges[loop[-1]])
+        sense=1 if sum(turn(*faces[i]) for i in idx)>0 else -1
+        if all(sense*turn(*faces[i])>1.e-10 for i in idx):
+            continue
+        for out in idx[:-1]:
+            for j,c in enumerate(loop):
+                b,a=loop[j-1],loop[j-2]
+                if sense*turn(a,b,c)<=1.e-10:
+                    continue
+                if any(p not in (a,b,c) and
+                       min(sense*turn(i,l,p) for i,l in ((a,b),(b,c),(c,a)))>=-1.e-10
+                       for p in loop):
+                    continue
+                faces[out]=(a,b,c)
+                loop.pop(j-1)
+                break
+            else:
+                raise ValueError('Could not triangulate widebody liner cap')
+        faces[idx[-1]]=tuple(loop)
 
 
 class Widebody(Airliner):
@@ -105,13 +158,45 @@ class Widebody(Airliner):
         if self.dimmable:self.wy=1.084
         if s.bin=='xwing':self.lamp='lilac'
 
+    def save(self,kit,name,motion=None):
+        if name in ('Hand baggage','Overhead lining 1','Overhead lining -1',
+                    'Left bins','Right bins','Crown','Centre bins'):
+            close_recesses(kit)
+        super().save(kit,name,motion)
+
     def seat_blocks(self):
         a,b,c=map(int,self.s.layout)
         l,r=self.aisles
         return [(-1,a,l-self.aisle/2),(1,b,l+self.aisle/2),(1,c,r+self.aisle/2)]
 
+    def repeat(self,kit,name,offsets):
+        if name=='Sidewall' and not self.dimmable:
+            # The shared sidewall kit has static dummy handles at both
+            # windows. Keep them only where no working blind is installed.
+            kit.groups.pop('bone')
+            for side in (-1,1):
+                tab=Parts()
+                tab.pad('bone',(side*(self.w+.017),self.wy+self.s.window[1]*.5-.004,0),
+                        (.027,.023,.072),.007,0)
+                stations=[z for z in offsets if side<0 or abs(z-self.shadeZ)>.001]
+                super().repeat(tab,'Sidewall fixed pull '+str(side),stations)
+        super().repeat(kit,name,offsets)
+
     def shade(self,ww,hh):
-        if not self.dimmable:return super().shade(ww,hh)
+        if not self.dimmable:
+            # Stow the blade with its pull still below the top of the
+            # opening. Min X of the moving lip is 4 mm clear of the return.
+            z=self.shadeZ
+            bottom=self.wy+hh*.5-.076
+            x=self.w+.067
+            y=bottom+.5*(hh+.058)
+            b=Parts()
+            b.pad('liner',(x,y,z),(.015,hh+.058,ww+.077),.018,0)
+            b.pad('ash',(x-.009,bottom+.044,z),(.009,.047,.133),.013,0)
+            b.pad('pearl',(x-.015,bottom+.044,z),(.007,.034,.123),.011,0)
+            b.pad('charcoal',(x-.019,bottom+.044,z),(.002,.009,.086),.004,0)
+            self.joint(b,'Sun blind','blind',(x,y,z),(1,0,0),0,[0,.061-hh,0])
+            return
         # Keep the opening clear. The rocker and glass have distinct pivots.
         a=Parts()
         x,y,z=self.w,self.wy-hh*.5-.054,self.shadeZ
@@ -127,7 +212,8 @@ class Widebody(Airliner):
         self.joint(b,'Tint rocker','blind',(x-.016,y,z),(0,0,1),.13)
 
     def tray_fittings(self,b,x,tw):
-        if self.id=='a333':
+        k=self.id
+        if k=='a333':
             # Stowed, hinged cup rest in the LH sample. It follows the tray.
             cx=x+tw*.243
             b.pad('liner',(cx,.794,.161),(.125,.14,.016),.013)
@@ -136,6 +222,61 @@ class Widebody(Airliner):
                 b.rod('ash',(cx+.047*cos(u),.805+.047*sin(u),.171),
                       (cx+.047*cos(v),.805+.047*sin(v),.171),.005,6)
             b.rod('alloy',(cx-.051,.735,.17),(cx+.051,.735,.17),.007)
+
+            for d in (-1,1):
+                b.box('alloy',(x+d*tw*.352,.776,.159),(.023,.017,.009))
+                b.pin('ink',x+d*tw*.352,.776,.164,.003,.002)
+            b.box('ash',(x,.776,.155),(tw-.025,.003,.003))
+        elif k=='a343':
+            # Long, arched bezel surrounding the folding LH cup ring.
+            b.pad('edge',(x,.796,.159),(.137,.164,.009),.056)
+            b.pad('liner',(x,.796,.165),(.127,.155,.008),.053)
+            b.pin('ash',x,.812,.169,.048,.003)
+            b.pin('pearl',x,.813,.172,.042,.003)
+            for j in range(20):
+                u,v=j*pi/10,(j+1)*pi/10
+                b.rod('bone',(x+.051*cos(u),.802+.051*sin(u),.179),
+                      (x+.051*cos(v),.802+.051*sin(v),.179),.006,6)
+            b.pin('alloy',x-.058,.731,.173,.008,.116,0)
+        elif k in ('a338','a339','b789','b773','b78x'):
+            # A fixed release on the stowed face travels with its leaf.
+            if k=='b789':
+                b.loft('ink',[[(x+u,v,z) for u,v in
+                        ((-.075,.883),(.075,.883),(.048,.816),(-.048,.816))]
+                        for z in (.155,.163)])
+                b.pad('edge',(x,.861,.164),(.059,.017,.009),.006)
+                b.box('chrome',(x,.846,.168),(.022,.017,.011))
+            elif k=='a338':
+                b.pad('edge',(x,.866,.154),(.129,.044,.009),.018)
+                for d in (-1,1):
+                    u=x+d*tw*.32
+                    b.pad('ash',(u,.801,.158),(.052,.061,.006),.006)
+                    b.box('bone',(u,.801,.162),(.046,.055,.003))
+                    b.pin('bezel',u-.008,.818,.164,.006,.002)
+                    b.box('charcoal',(u,.799,.165),(.011,.017,.002))
+                    b.box('honey',(u,.789,.166),(.018,.006,.002))
+            elif k=='a339':
+                b.pad('charcoal',(x,.864,.161),(tw-.009,.056,.035),.012)
+                b.pad('ash',(x,.811,.159),(.098,.04,.011),.008)
+                b.box('bezel',(x,.82,.164),(.078,.017,.006))
+                b.box('alloy',(x,.812,.167),(.061,.015,.007))
+            elif k=='b773':
+                b.box('ash',(x,.871,.157),(.117,.026,.006))
+                b.box('chrome',(x,.864,.164),(.052,.021,.011))
+            else:
+                b.pad('edge',(x,.859,.159),(.146,.045,.012),.018)
+                b.pad('charcoal',(x,.858,.165),(.112,.022,.005),.009)
+                b.box('chrome',(x,.862,.169),(.077,.015,.011))
+                b.box('ash',(x,.778,.155),(tw-.033,.003,.003))
+                for d in (-1,1):
+                    b.box('alloy',(x+tw*.32*d,.778,.158),(.024,.02,.008))
+        elif k in ('b762','dc10'):
+            # Traditional plain tray with exposed corners and metal edging.
+            for d in (-1,1):
+                b.box('alloy',(x+d*(tw*.5-.022),.772,.156),(.012,.164,.005))
+            b.pad('ash',(x,.85,.156),(.104,.037,.006),.009)
+            b.pin('chrome',x,.857,.159,.012,.009)
+            b.box('alloy',(x,.844,.168),(.015,.041,.007))
 
     def seatback(self,a,x,span,top):
         # Add an upper support on low backs so that deep consoles are not floating.
@@ -151,7 +292,7 @@ class Widebody(Airliner):
         else:
             h=min(.154,width*(.69 if mode=='keypad' else .562))
             cx=x-(.021 if mode=='remote' else 0)
-            y=1.006
+            y=1.038 if self.id in ('a338','a339') else 1.006
             a.pad(shell,(x,y,.107),(min(span-.016,gap),.196,.029),.018)
             a.pad('ink',(cx,y,.124),(width+.018,h+.016,.012),.009)
             a.box('mapsea',(cx,y,.131),(width,h,.002))
@@ -179,7 +320,16 @@ class Widebody(Airliner):
             elif mode=='socket':
                 a.pin('ink',x+.145,.955,.123,.012,.005)
                 a.pin('chrome',x+.145,.955,.126,.006,.005)
-            else:
+            elif self.id=='a338':
+                # Kuwait's recessed lower-left audio and data socket cluster.
+                a.pad('bezel',(x-.072,.943,.127),(.143,.027,.017),.011)
+                for u in (-.122,-.103):
+                    a.pin('alloy',x+u,.943,.136,.006,.003)
+                    a.pin('ink',x+u,.943,.139,.004,.002)
+                for u,wd in ((-.076,.018),(-.043,.013)):
+                    a.pad('alloy',(x+u,.943,.137),(wd,.009,.004),.003)
+                    a.box('ink',(x+u,.943,.14),(wd-.004,.005,.003))
+            elif self.id!='a339':
                 a.box('alloy',(x+.092,.918,.124),(.028,.01,.005))
                 a.box('ink',(x+.092,.918,.127),(.018,.006,.003))
         for side in (-1,1):
@@ -216,6 +366,154 @@ class Widebody(Airliner):
         if self.id in ('b772','a338','a339','b779','b78x'):
             for side in (-1,1):
                 a.pad(s.accent,(x+side*span*.345,top-.078,-.079),(.063,.127,.087),.031,2,.021)
+
+        self.passenger_fittings(a,x,span,top)
+
+    def passenger_fittings(self,a,x,span,top):
+        """Fit hardware to the actual seat kit before instancing the row."""
+        k=self.id
+        s=self.s
+        # Anchor both ends of every tray shaft. The interactive aisle tray
+        # already has a pair of fixed stays supplied by Airliner.seat_trays.
+        tw=min(.352,self.step-.091)
+        for side in (-1,1):
+            u=x+side*(tw*.51+.008)
+            if abs(x-self.demoX)>.0001:
+                a.line('alloy',.006,(u,.607,.047),(u,.652,.141))
+            a.rod('ash',(u-side*.004,.653,.141),(u+side*.006,.653,.141),.011,8)
+            # Flat webbing over the existing inner cord and a lay-flat end tab.
+            start=(x+side*span*.448,.486,-.044)
+            end=(x+side*span*.109,.51,-.212)
+            a.loft('suede', [[(u+side*.015*p,y+.003*q,z-.014*p)
+                for p,q in ((-1,-1),(1,-1),(1,1),(-1,1))] for u,y,z in (start,end)])
+        a.box('alloy',(x+span*.099,.522,-.22),(.044,.006,.031))
+        a.box('ink',(x-span*.099,.521,-.22),(.018,.004,.014))
+
+        if k=='a338':
+            # Moulded, rounded cream shoulders sweep around a deep well.
+            a.pad('liner',(x,1.016,.082),(span*.951,.237,.06),.049,2,.015)
+            a.pad('liner',(x,.922,.114),(.327,.043,.033),.012,2)
+            for d in (-1,1):
+                u=x+d*.174
+                a.loft('liner',[[(u+du,h,z+dz) for du,dz in arc(w,dep,.009,4)]
+                    for h,z,w,dep in ((.903,.108,.031,.048),(.952,.119,.041,.051),
+                                      (1.075,.113,.041,.053),(1.13,.098,.028,.033))])
+                a.pad('pearl',(x+d*.181,.557,.102),(.036,.167,.05),.016,0)
+                a.pin('chrome',x+d*.181,.574,.127,.007,.004)
+            # Lock tab at the fixed frame, parked laterally clear of the leaf.
+            a.pin('chrome',x,.917,.127,.014,.027)
+            a.pad('ash',(x+.023,.919,.154),(.066,.017,.013),.007)
+            a.pin('pearl',x,.917,.154,.01,.009)
+            a.pad('navyseat',(x,.52,.112),(.319,.129,.023),.011)
+            for j in range(6):
+                a.box('atlantic',(x,.482+j*.017,.124),(.298,.004,.003))
+        if k=='a339':
+            # TAP: an open, square-shouldered ledge across the seat. The
+            # deep black rail attached to the tray comes away as it opens.
+            for d in (-1,1):
+                u=x+d*span*.423
+                a.pad('lime',(u,1.029,.061),(.037,.215,.072),.018,0)
+                a.pad('pearl',(u-d*.014,1.005,.103),(.03,.211,.061),.012,0)
+                a.pin('alloy',u-d*.012,1.081,.081,.009,d*.039,0)
+                a.pad('alloy',(x+d*.179,.542,.087),(.028,.163,.061),.012,0)
+            a.box('ash',(x,.921,.109),(.312,.043,.014))
+            a.pad('charcoal',(x,.903,.125),(.318,.014,.041),.006,1)
+        if k in ('a332','a359','b78x','a339'):
+            # Soft full-width Aer Lingus pocket vs pleated split storage,
+            # with three shallow lower pouches on the Singapore A350.
+            n={'a332':1,'a359':3,'b78x':2,'a339':2}[k]
+            w=span*.84/n
+            cloth={'a332':'turquoise','a359':'flax','b78x':'navyseat','a339':'coal'}[k]
+            for i in range(n):
+                u=x+(i-(n-1)/2)*w
+                rows=[]
+                for j in range(9):
+                    t=(j-4)*.25
+                    v=u+t*(w*.49)
+                    drop=(1-t*t)
+                    zz=.105+drop*(.028 if n>1 else .018)
+                    rows.append([(v,.454+.004*t*t,.094),(v,.574-drop*.013,zz),
+                                 (v,.568-drop*.013,zz+.006),(v,.459+.004*t*t,.102)])
+                a.loft(cloth,rows)
+                a.line('edge' if k!='a339' else 'lime',.004,*[r[2] for r in rows])
+            if k=='a339':
+                a.pad('lime',(x,.597,.113),(span*.839,.036,.025),.011)
+            else:
+                a.box('pearl',(x-.049,.615,.103),(.132,.058,.006))
+                a.box('cherry' if k=='a359' else 'ocean',(x-.049,.631,.107),(.121,.013,.004))
+            if k=='a359':
+                a.rod('ash',(x-.13,.183,-.066),(x+.13,.183,-.066),.015,8)
+                for d in (-1,1):
+                    a.rod('alloy',(x+d*.107,.183,-.066),(x+d*.107,.345,-.193),.009,8)
+                    a.pad('suede',(x+d*.073,.178,-.028),(.122,.031,.129),.022,1)
+        if k in ('a35k','b763','a346','b78x'):
+            # Lip under the screen, with a charging point, plain sill, or
+            # separate literature slot depending on the seat installation.
+            width={'a35k':.267,'b763':.299,'a346':.219,'b78x':.234}[k]
+            mat='pearl' if k in ('a346','b763') else 'charcoal'
+            a.pad(mat,(x,.915,.139),(width,.021,.038),.009,1)
+            if k=='a35k':
+                a.box('bezel',(x-.095,.923,.156),(.044,.02,.014))
+                a.box('alloy',(x-.095,.923,.164),(.024,.01,.003))
+                a.box('ink',(x-.095,.923,.166),(.019,.006,.003))
+            elif k=='a346':
+                a.box('ink',(x,.943,.14),(.188,.034,.016))
+                a.box('bone',(x,.951,.15),(.161,.021,.004))
+                a.box('ocean',(x,.946,.153),(.149,.008,.004))
+        if k=='b773':
+            # The socket is exposed by folding the table. Keep the
+            # faceplate below the leaf's inner surface when it is stowed.
+            a.pad('pearl',(x,.78,.086),(tw-.009,.197,.036),.017)
+            a.pad('bezel',(x-.095,.802,.107),(.066,.063,.007),.008)
+            for du in (-.017,.017):
+                a.box('ink',(x-.095+du,.805,.112),(.006,.013,.003))
+                a.pin('ink',x-.095+du,.787,.112,.004,.003)
+            a.pin('green',x-.095,.828,.112,.003,.002)
+        if k=='a380':
+            # Early KrisWorld installation: controls below, cup rest to port.
+            a.pad('espresso',(x-.126,.931,.138),(.089,.062,.018),.022)
+            a.pin('straw',x-.126,.936,.147,.027,.009)
+            a.pad('espresso',(x+.035,.928,.136),(.192,.042,.02),.017)
+            for j in range(6):
+                a.box('fog',(x-.026+.017*j,.928,.148),(.01,.009,.005))
+            a.pin('chrome',x+.089,.928,.146,.013,.004)
+        if k in ('b744','b748','a346','b772','b773','md11','dc10'):
+            # Removable centre cloth draped over the top of the bolster.
+            cover={'b744':'ash','b748':'ash','a346':'fog','b772':'bone',
+                   'b773':'skytrim','md11':'pearl','dc10':'bone'}[k]
+            width=span*(.42 if k in ('b772','b773') else .60 if k=='dc10' else .517)
+            lip=-.107 if k=='a346' else -.068
+            profile=[(top-.157,lip-.012),(top-.049,lip-.006),
+                     (top+.007,-.041),(top+.015,.012),(top+.011,.038)]
+            u=width/2
+            # Turn the cloth over the crown. Keep the thickness normal
+            # to the bend as the strip transitions from vertical to flat.
+            a.loft(cover,[[(x+u,y,z),(x+u,y+dy,z+dz),(x-u,y+dy,z+dz),(x-u,y,z)]
+                          for (y,z),(dy,dz) in zip(profile,[(0,.005),(0,.005),
+                                                        (-.003,.003),(-.005,0),(-.005,0)])])
+            if k in ('b744','b748'):
+                for d in (-1,1):
+                    u=x+d*span*.356
+                    a.pad('ochre',(u,top-.081,-.076),(.018,.122,.034),.008)
+        if k in ('b788','b764','a35k'):
+            # Three separately upholstered lobes. Horizontal ribs on the
+            # United seat extend below the headrest to the lumbar cushion.
+            for j in (-1,0,1):
+                a.pad(s.accent,(x+j*span*.238,top-.077,-.077-.009*abs(j)),
+                      (span*.232,.119,.044),.021,2,.011)
+            if k=='b764':
+                for j in range(7):
+                    a.line('skytrim',.0019,(x-span*.333,.585+.044*j,-.089+.005*j),
+                           (x+span*.333,.585+.044*j,-.089+.005*j))
+        if k=='b762':
+            a.pad('oxblood',(x,top-.095,-.049),(span*.89,.193,.094),.045,2,.02)
+            for j in range(3):
+                a.box('flax',(x,.947-.032*j,-.092),(span*.792,.003,.006))
+        if k=='b779':
+            # Padded blue cap wrapped around the white demonstrator shell.
+            a.pad('ocean',(x,top-.082,-.057),(span*.804,.149,.071),.033,2,.016)
+            for d in (-1,1):
+                a.box('ocean',(x+span*.468*d,.906,.083),(.024,.078,.029))
 
     def overhead(self):
         super().overhead()
@@ -367,6 +665,10 @@ class Widebody(Airliner):
             # Frame the rocker below the sill, clear of the bottom toolbar.
             self.views[9].update(eye=[self.w-.588,self.wy+.031,self.windowEye],
                                  target=[self.w,self.wy-.084,self.shadeZ],fov=78)
+        else:
+            # Keep the movable ledge and the lower sill inside the lens.
+            self.views[9].update(eye=[self.w-.455,self.wy,self.windowEye],
+                                 target=[self.w,self.wy,self.shadeZ],fov=66)
         self.views[6]['eye'][0]=self.views[6]['target'][0]=self.aisles[1]
         self.views[5]['target'][0]=self.axis*.565
         self.views[6]['target'][0]=self.aisles[1]*.655
@@ -382,6 +684,14 @@ class Widebody(Airliner):
         if key=='dc10':
             self.view([.501,1.221,1.285],[1.224,1.164,1.282],80)
             extra.append(('飛航工程師','Flight engineer','航空機関士'))
+        # Preserve the first eleven indices and all prior annex cameras.
+        if hasattr(self,'detail'):
+            zh,en,ja,eye,target,fov=self.detail
+            self.view(eye,target,fov)
+            extra.append((zh,en,ja))
+        self.view([self.axis,1.169,self.tablez-.554],
+                  [self.demoX-.24,.819,self.tablez-.017],65)
+        extra.append(('頭枕與扶手','Headrests and armrests','ヘッドレストと肘掛け'))
         s=self.s
         return dict(format=2,id=key,airliner=True,widebody=True,units='m',width=s.width,height=self.h,
                     layout=s.layout,rows=s.rows,pitch=s.pitch,aisles=self.aisles,dimmable=self.dimmable,

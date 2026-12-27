@@ -340,7 +340,7 @@ def panel(o,k,s):
             display(o,a,'pfd',i*.708,.843,z,.399,.325)
             display(o,a,'nav' if i<0 else 'eng',i*.269,.843,z,.389,.325)
         display(o,a,'standby',0,.923,z,.079,.086)
-        keys(a,0,.784,z+.012,3,3,.026,color='atMetal',pattern=5)
+        # Space below the standby display belongs to the gear switch on UR-EXK.
         block(a,'atSlate',(0,1.038,z+.064),(1.262,.109,.093),.016)
         for i in SIDES:
             keys(a,i*.424,1.036,z+.116,10,3,.024,color='atGrey')
@@ -497,6 +497,11 @@ def wheel(o,k,s,i):
             b.pin('atBlack',x+j*.207,y+.146,z+.004,.031,.033)
         b.pin('atMetal',x,y,z-.042,.103,.098)
         b.pin('atGold',x,y,z+.056,.076,.004)
+        for n in range(8):
+            t=n*pi/4
+            b.pin('atDark',x+.09*cos(t),y+.09*sin(t),z+.055,.003,.003)
+        for sign in SIDES:
+            b.pin('atRed',x+.205*sign,y+.163,z+.031,.010,.011)
     elif jets:
         # Rounded lower U and coiled column boot. The observer's clipboard
         # and the tall central pad are installation-specific.
@@ -725,6 +730,19 @@ def power_stand(o,k,s):
                 b.box('atDark',(x,h+high,d+.002),(.026,.009,.003))
             else:
                 b.pin('atRed',x,h+high,d-.004,.009,.014)
+        # Shaped end caps and a mechanical pivot pin on the real handle.
+        # Keep the narrow air gap between the two moving levers.
+        cy=h+high
+        cz=d-.029 if classic else d if modern else d-.026
+        if classic:
+            b.pin('atMetal',x+i*.023,cy,cz,.014,i*.0023,0)
+            b.pin('atDark',x+i*.025,cy,cz,.005,i*.0015,0)
+        elif modern:
+            for n in range(3):
+                b.pin('atDark',x-.013,cy+.023,cz+.013*(n-1),.0014,.026,0)
+        else:
+            b.pin('atMetal',x-.009,h+.056,d-.006,.011,.018,0)
+            b.pin('atDark',x+i*.009,h+.056,d-.006,.006,i*.003,0)
     o.joint(b,'Twin power levers','power',(0,h+.023,d),X,radians(-31 if classic else -28))
     if modern:
         b=Parts()
@@ -733,6 +751,7 @@ def power_stand(o,k,s):
             a.box('atBlack',(x,h+.006,-.199),(.028,.011,.189))
             b.box('atBlack',(x,h+.067,-.223),(.025,.089,.03))
             b.box('atGold',(x,h+.114,-.223),(.033,.031,.049))
+            b.box('atBlack',(x,h+.112,-.197),(.021,.003,.005))
         o.joint(b,'Propeller condition pair','pitch',(.094,h+.03,-.223),X,radians(38))
     elif classic:
         a.pin('chrome',.107,h,-.297,.007,.129,1)
@@ -750,7 +769,13 @@ def power_stand(o,k,s):
     if classic:
         b.pin('atGold',x,h+.1,d-.014,.02,.033,1)
     else:
-        block(b,'atIce' if modern else 'ivory',(x,h+.121,d-.014),(.063,.028,.068),.011,0)
+        if modern:
+            # The demonstrator has a dark low-profile lever in a long gate.
+            block(b,'atBlack',(x,h+.113,d-.013),(.048,.023,.077),.009,0)
+            for mark in (-1,0,1):
+                b.box('atGrey',(x,h+.125,d-.013+.014*mark),(.041,.002,.004))
+        else:
+            block(b,'ivory',(x,h+.121,d-.014),(.063,.028,.068),.011,0)
     o.joint(b,'High lift selector','flaps',(x,h+.021,d),X,radians(33))
     tx=.144 if classic else 0
     tz=-.039 if classic else .14
@@ -759,6 +784,34 @@ def power_stand(o,k,s):
     b.pin('atRed' if classic else 'atBlack',tx,h+.014,tz,.033,.028,1)
     b.box('ivory',(tx,h+.044,tz-.018),(.005,.005,.023))
     o.joint(b,'Pitch trim','trim',(tx,h+.021,tz),Y,radians(89))
+    # Gear switch on the centre console (An-26 and An-30 TU-11, p.148).
+    # UR-EXK: centre strip below standby. D-36 installation is approximate.
+    # These are travelling visual selectors, not an operational procedure.
+    switch=Parts()
+    if classic:
+        x=.119 if k=='an30' else .133
+        z=-.163 if k!='an32' else -.152
+        block(a,'atDark',(x,h+.012,z),(.072,.024,.121),.011,1)
+        a.box('atBlack',(x,h+.025,z),(.018,.003,.077))
+        for side in SIDES:
+            a.box('ivory',(x+side*.022,h+.025,z),(.003,.002,.082))
+        switch.rod('chrome',(x,h+.032,z),(x,h+.086,z+.023),.006)
+        switch.pin('atRed',x-.023,h+.086,z+.023,.013,.046,0)
+        origin=(x,h+.032,z)
+    else:
+        x,y,z=(0,.773,s.face+.024) if modern else (.292,.585,s.face+.022)
+        block(a,'atSlate',(x,y,z),(.099,.121,.037),.012)
+        a.box('atBlack',(x,y,z+.019),(.027,.096,.005))
+        for u in (-.025,0,.025):
+            a.pin('atDark',x+u,y+.048,z+.02,.009,.004)
+            if modern:
+                # Three annunciator lenses in the central strip seen at Paris.
+                a.box('atGrass',(x+u,y+.048,z+.025),(.016,.008,.003))
+        switch.rod('atMetal',(x,y,z+.029),(x,y-.038,z+.094),.009)
+        switch.pin('atBlack' if modern else 'atRed',x-.023,y-.038,z+.094,.024,.046,0)
+        switch.pin('alloy',x-.024,y-.038,z+.094,.011,.048,0)
+        origin=(x,y,z+.029)
+    o.joint(switch,'Undercarriage selector','gear',origin,X,-radians(51 if classic else 59))
     o.save(a,'Pedestal '+s.deck+' console')
 
 
@@ -1006,6 +1059,14 @@ def cabin_shell(o,k,s):
         if cargo:
             for j in range(3):
                 b.box('atDark',(i*.89,h-.178-j*.014,0),(.071,.009,.202))
+        # A ceiling rail and countersunk light fittings in the upper strip.
+        for sign in SIDES:
+            b.pin('atMetal',i*.605,h-.161,sign*.221,.008,.011,1)
+        if not cargo:
+            # Mission/civil fit. Keep the centre clear of the chart desk.
+            b.pin('atDark',i*.491,h-.14,0,.038,.014,1)
+            b.pin('atMetal',i*.491,h-.149,0,.029,.012,1)
+            b.pin('atBlack',i*.491,h-.151,0,.017,.004,1)
     repeat(o,b,'Cabin ceiling light pairs',np.arange(FLOOR+.557,last-.341,1.12).tolist())
     if cargo:
         # Travelling trolley with fixed short reeving, clear of the loads.
@@ -1018,6 +1079,10 @@ def cabin_shell(o,k,s):
         for i in SIDES:
             b.pin('atDark',-.126,h-.122,z+i*.087,.033,.252,0)
             b.pin('chrome',i*.033,h-.278,z,.005,.118,1)
+            for side in SIDES:
+                b.pin('chrome',side*.126,h-.122,z+i*.087,.016,side*.006,0)
+            b.pin('atMetal',i*.044,h-.269,z,.028,i*.008,0)
+            b.pin('atDark',i*.051,h-.269,z,.011,i*.003,0)
         b.pin('atGold',-.043,h-.269,z,.038,.086,0)
         path(b,'atMetal',.012,[(0,h-.337+.043*cos(t),z+.04*sin(t))
                               for t in np.linspace(0,1.66*pi,15)])
@@ -1268,6 +1333,12 @@ def survey(o,s):
     a.box('atMetal',(-1.104,.578,5.452),(.321,.07,1.21))
     for j in SIDES:
         a.box('atGrey',(-1.127,.287,5.454+j*.505),(.078,.566,.073))
+    # Survey notes, clamp and the pencil along the navigator's desk.
+    a.box('atCream',(-1.095,.616,5.866),(.217,.006,.292))
+    a.box('atMetal',(-1.166,.622,5.866),(.022,.009,.147))
+    for i in range(6):
+        a.box('atSlate',(-1.134+i*.018,.6193,5.858),(.002,.001,.186))
+    a.pin('atGold',-1.012,.622,5.739,.004,.152)
     chair(a,-.493,4.404,'atCanvas','observer',-pi/2)
     partition(a,s,8.91,'atPale')
     o.save(a,'Cabin mapping cameras and recording desk')
@@ -1380,6 +1451,9 @@ def cameras(o,k,s):
     d=s.end-.726 if k=='an30' else FLOOR+.561
     view((.239*sign,1.204,d+.308),(sign*(s.width/2-.122),.871,d),68,
          '艙門內把手','Entry handle','出入口ハンドル')
+    if k=='an132':
+        view((.274,1.212,.288),(-.722,.582,-.703),36,
+             '機長側照明面板','Pilot lighting panel','機長側照明パネル')
     view((-.167,1.338,-.291),(-s.seat,.703,.435),62,
          '機長座椅與肩帶','Pilot harness and seat','機長席と肩ベルト')
     if k=='an74':

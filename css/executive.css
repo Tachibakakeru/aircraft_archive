@@ -80,3 +80,11 @@ body.ex-active > :not(#scene,.ex-room,script) {visibility:hidden!important;point
   .ex-ga .ex-actions{max-height:calc(100dvh - var(--strip-h,54px) - 75px)}
   .ex-ga .ex-sliders{max-height:max(64px,calc(100dvh - var(--strip-h,54px) - 143px))}
 }
+.ex-drag{
+  position:absolute;top:calc(max(12px,env(safe-area-inset-top)) + 54px);right:14px;
+  background:#071c30f2;color:#b7e7ff;border:1px solid #92dcff73;border-radius:12px;
+  padding:7px 12px;max-width:calc(100% - 28px);white-space:pre-wrap;
+  font:600 13px/1.4 var(--sans);font-variant-numeric:tabular-nums;
+  pointer-events:none;box-shadow:0 3px 14px #05132133
+}
+.ex-room:has(.ex-drag:not([hidden])) .ex-tip{visibility:hidden}

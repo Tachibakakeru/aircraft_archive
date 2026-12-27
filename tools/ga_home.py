@@ -393,6 +393,25 @@ def seat(k,c,x,off=0):
             k.pad('hmFelt',(x,h+.129,.282),(.323,.186,.061),.04)
             k.pad(c.skin,(x,h+.123,.306),(.32,.165,.027),.032)
             k.box('hmPiping',(x,h+.203,.317),(.293,.009,.009))
+    if c is TEN:
+        # Tall one-piece squab with a separately bound shoulder pad.
+        for d in LR:
+            k.line('hmPiping',.003,(x+d*.184,h+.377,z+.01),
+                   (x+d*.149,h+.468,z+.038),(x+d*.125,h+shoulder-.042,z+rake*shoulder-.066),
+                   (x+d*.105,h+shoulder+.054,z+rake*shoulder-.036),
+                   (x+d*.072,h+shoulder+.072,z+rake*shoulder-.019))
+            if rear:
+                k.pin('hmPewter',x+d*.181,h-.051,off+.118,.025,d*.03,0)
+    if rv:
+        # Folded returns and lightening beads on the low metal seat backs.
+        for v in (.114,.183,.252,.321):
+            k.pad(c.lining,(x,h+v,.319),(.354,.021,.019),.008)
+            for d in LR:k.pin('alloy',x+d*.159,h+v,.328,.004,.006)
+    if two:
+        for d in LR:
+            k.line('hmIce',.003,(x+d*.147,h+.062,z-.049),(x+d*.154,h+.39,z+.006),
+                   (x+d*.132,h+.472,z+.025),(x+d*.102,h+.504,z+.029))
+            k.pin('hmPiping',x+d*.068,h+.519,z+rake*.507,.019,.013,1)
     harness(k,c,x,h,z,rake,shoulder,rear)
 
 
@@ -415,6 +434,14 @@ def bench(k):
                     return (x+j*.04+dx,y,.919+.179*(y-.317)-.074)
                 k.line('hmBiscuit',.0017,p(-.02,0),p(0,.0415),p(.02,0))
                 k.line('hmBiscuit',.0017,p(-.02,0),p(0,-.0415),p(.02,0))
+        # Continuous TSi bench with separate quilted seating positions.
+        for j in range(-3,4):
+            for i in range(3):
+                zz=.601+.092*i
+                k.line('hmBiscuit',.0017,(x+j*.04-.02,.341,zz),
+                       (x+j*.04,.341,zz+.046),(x+j*.04+.02,.341,zz))
+                k.line('hmBiscuit',.0017,(x+j*.04-.02,.341,zz),
+                       (x+j*.04,.341,zz-.046),(x+j*.04+.02,.341,zz))
         k.pad(JET,(s*.091,.365,.826),(.039,.058,.084),.012)
         k.box(RED,(s*.091,.398,.816),(.032,.008,.042))
         shoulder_webbing(k,'hmPewter',[(s*.099,.354,.829),(s*.298,.392,.814),
@@ -452,6 +479,10 @@ def baggage(k,c):
         for x in (.134,.412):
             k.box('hmPiping',(x,.479,c.end-.019),(.013,.361,.016))
         k.box('hmPiping',(.273,.649,c.end-.019),(.289,.018,.016))
+        for x in (.153,.393):
+            k.box('hmFelt',(x,.313,c.end+.288),(.033,.015,.642))
+            for v in (.357,.473,.591):
+                k.pin('alloy',x+(-.019 if x<.2 else .019),v,c.end-.033,.005,.009)
     else:
         wall(0,c.w*2,level,c.sill)
     # Half ellipse above the baggage floor, following the crown.
@@ -493,6 +524,11 @@ def baggage(k,c):
                 shoulder_webbing(k,'charcoal',[(s*.246,.534,.428),(s*.244,.329,.779),
                      (s*.261,.389,1.02),(s*.261,.651,1.122)],.046,.006)
                 k.pin(STEEL,s*.261,.651,1.112,.021,.023)
+                k.pad('hmPewter',(s*.249,.345,.788),(.058,.019,.081),.008,1)
+                k.box('hmBlack',(s*.249,.356,.788),(.04,.006,.05))
+                k.pin(STEEL,s*.219,.363,.79,.005,s*.062,0)
+                for j in range(4):
+                    k.box('hmPewter',(s*.251,.368,.778+j*.006),(.023,.004,.002))
     if c is TEN:
         for y in (.405,.556,.721):
             k.box('hmSlate',(0,y,c.end-.028),(.923,.033,.028))
@@ -767,6 +803,15 @@ def instruments(o,c):
                 k.pin('grey',x,y,PANEL+.011,.005,.003)
         k.pin(STEEL,-.407,.568,PANEL,.021,.014)
         k.pin(JET,-.407,.568,PANEL+.014,.009,.009)
+        # Ringed breaker caps and vertical legends alongside the N25CM map.
+        for x in (.451,.477,.503):
+            for y in steps(.648,.741,3):
+                k.box('hmIce',(x,y-.014,PANEL+.002),(.017,.003,.003))
+                k.pin('hmFelt',x,y,PANEL+.014,.004,.004)
+        for d in LR:
+            k.box('hmSlate',(d*.144,.745,PANEL+.003),(.017,.176,.009))
+            for j in range(7):
+                k.box('hmPearl',(d*.144,.677+j*.022,PANEL+.008),(.012,.003,.002))
         flap(o,k,-.159,.566,c)
     elif c is FOURTEEN:
         for s,kind in zip(LR,('pfd','eng')):
@@ -782,6 +827,12 @@ def instruments(o,c):
             k.box('hmPewter',(-.048,y,PANEL+.021),(.038,.014,.006))
         for y in (.671,.71,.748):
             knob(k,.048,y,PANEL+.019)
+        for x in (-.031,.031):
+            for y in (.659,.76):k.pin(STEEL,x,y,PANEL+.018,.0025,.005)
+        for i in range(5):
+            u=-.064+.032*i
+            k.box('ivory',(u,.506,PANEL+.002),(.022,.004,.003))
+            k.box('hmPewter',(u,.573,PANEL+.004),(.023,.003,.006))
         k.pin('alloy',0,.811,PANEL,.014,.039)
         k.rod('ivory',(-.041,.811,PANEL+.037),(.041,.811,PANEL+.037),.005)
         for x in steps(-.035,.035,8):
@@ -806,6 +857,16 @@ def instruments(o,c):
                 k.pin('ivory',x+.037*sin(t),.79+.037*cos(t),PANEL+.016,.0016,.002)
             k.rod('ivory',(x,.79,PANEL+.019),(x+s*.023,.809,PANEL+.019),.0017)
             k.pin(STEEL,x,.79,PANEL+.016,.005,.006)
+            for j in range(-4,5):
+                a=j*.52
+                k.rod('ivory',(x+.031*sin(a),.79+.031*cos(a),PANEL+.017),
+                      (x+.039*sin(a),.79+.039*cos(a),PANEL+.017),.0013,6)
+            if s>0:
+                k.rod('hmIce',(x,.79,PANEL+.02),(x-.013,.777,PANEL+.02),.002)
+                k.box('hmSlate',(x+.018,.784,PANEL+.018),(.021,.01,.003))
+            else:
+                for a in steps(-.5,1.25,8):
+                    k.pin('green',x+.034*sin(a),.79+.034*cos(a),PANEL+.017,.002,.003)
         radio(k,0,.688,.178)
         radio(k,0,.638,.178)
         bank(o,k,-.263,.554,7,.026,True)
@@ -829,7 +890,16 @@ def instruments(o,c):
         for y in (.815,.86):
             for x in (-.077,.077):
                 k.pin('alloy',x,y,PANEL,.008,.01)
+        # N135WT rotary propeller controller and the adjacent annunciators.
         k.pin('charcoal',-.121,.791,PANEL,.029,.006)
+        for a in steps(-1.4,1.65,7):
+            k.rod('ivory',(-.121+.028*sin(a),.791+.028*cos(a),PANEL+.006),
+                  (-.121+.034*sin(a),.791+.034*cos(a),PANEL+.006),.0014,5)
+        for d in LR:
+            k.pad('hmBlack',(d*.437,.698,PANEL+.002),(.045,.115,.005),.007)
+            for y in steps(.66,.735,3):
+                k.box('hmIce',(d*.437,y-.013,PANEL+.006),(.026,.003,.003))
+                k.pin('hmPewter',d*.437,y,PANEL+.012,.005,.005)
         prop=Parts()
         prop.pin('hmBlue',-.121,.791,PANEL+.007,.014,.017)
         prop.box('hmBlue',(-.115,.784,PANEL+.031),(.014,.031,.014))
@@ -851,6 +921,12 @@ def pedestal(o,c):
             for j,y in enumerate(steps(.239,.397,8)):
                 k.box('hmPewter',(x,y,-.567),(.026,.013,.009))
                 k.box(('amber','hmBlue',RED)[j%3],(x,y,-.561),(.018,.009,.005))
+        for d in LR:
+            for y in steps(.239,.397,8):
+                for u in (-.006,.006):
+                    k.pin('alloy',d*.023+u,y,-.558,.0018,.003)
+                k.box('charcoal',(d*.044,y,-.569),(.011,.002,.003))
+            k.pin('alloy',d*.05,.401,-.57,.004,.004)
         for s in LR:
             for z in steps(-.532,.278,11):
                 k.pin('alloy',s*.051,.217,z,.004,.003,1)

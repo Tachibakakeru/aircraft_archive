@@ -638,6 +638,20 @@ def quadrant(o,k,s):
                 b.box('acBlack',(x,y+h+.026,z),(.018,.003,.03))
                 b.rod('alloy',(x,y+h-.023,z-.01),(x,y+h+.031,z-.056),.009)
                 b.pin('acNut',x-.021,y+h+.031,z-.056,.014,.042,0)
+        # Stepped spindle and end stop on the curved actuator. All parts
+        # are attached to the moving stem, not the pedestal behind it.
+        off=.015 if c else -.012 if md else 0
+        half=.019 if c or k=='b707' else .022 if md else .0215
+        for sign in BOTH:
+            face=x+sign*half
+            b.pin('acSteel' if md or k=='b727' else 'acCoal',
+                  face,y+h,z+off,.013 if c else .011,sign*.0017,0)
+            b.pin('acAlum',face+sign*.00165,y+h,z+off,.0043,sign*.0011,0)
+        if k=='b727':
+            for shift in (-.009,.009):
+                b.box('acCoal',(x+shift,y+h,z+.032),(.002,.026,.0016))
+        elif c:
+            b.pin('acNut',x+.009,y+h,z+.015,.0284,.004,0)
     o.joint(b,s.deck+' thrust','power',(0,y,z),X,-radians(travel))
     trim_wheels(o,k,s,a,width/2-.004,y+.037,z+.013)
     if not c:
@@ -1351,6 +1365,16 @@ def passenger_chair(a,k,x,width,premium):
         trim(a,'acCoal',(x,.559,.267),(w*.832,.147,.011),.019)
         trim(a,'acIvory',(x+.024,.596,.274),(w*.546,.122,.009),.004)
         trim(a,'acSlate' if k!='b707' else 'acNut',(x,.544,.28),(w*.788,.106,.014),.014)
+    # Sewn card pocket and latch plate above each belt clasp.
+    pocket='acNut' if k in ('b707','dc9') else 'acSlate'
+    for d2 in BOTH:
+        u=x+d2*w*(.367 if k=='dc9' else .386)
+        a.rod(pocket,(u,.504,.289),(u,.591,.289),.003,6)
+        a.pin('acAlum',x+d2*.025,.51,-.083,.0033,.004,1)
+    if k!='dc9':
+        for i in range(3):
+            a.box('acCitrus' if not i else 'acCoal',
+                  (x+.016,.642-i*.01,.2795),(w*(.392-i*.047),.004,.002))
     for j in BOTH:
         a.rod('acStrap',(x+j*w*.419,.497,.088),(x+j*.023,.501,-.081),.014,8)
     trim(a,'acAlum',(x,.502,-.081),(.076,.018,.048),.006,1)
@@ -1404,7 +1428,11 @@ def seatblock(o,k,s,stations,premium=False):
             mat='acPlate' if k=='concorde' else 'acPearl'
             trim(rows,mat,(x,.832,.311),(.363,.243,.018),.025)
             trim(rows,'alloy',(x,.975,.311),(.056,.018,.03))
+            # Two-piece back-shell latch and a captive centre screw.
+            rows.pin('acSteel',x,.974,.326,.008,.004)
+            rows.box('acCoal',(x,.974,.3305),(.01,.0018,.0014))
             for d in BOTH:
+                rows.pin('acSteel',x+.16*d,.731,.316,.011,.006)
                 rows.rod('acSteel',(x+.16*d,.732,.304),(x+.16*d,.49,.253),.008)
     repeat(o,rows,label,stations)
     if nearest is not None:

@@ -215,6 +215,11 @@ def jet_deck(o,k):
             bar.rod('alloy',(u,.551,-.198),(u,.55+tall,-.198),.009)
             bar.pad(mat,(u,.55+tall,-.198),(.062,.069,.052),.016)
             bar.pin('bay',u,.55+tall,-.167,.007,.006)
+            # Recess the button into a visible boss. On the old mesh the
+            # circular button floated 5 mm aft of the handle.
+            bar.pin('ebony',u,.55+tall,-.174,.012,.008)
+            for side in SIDES:
+                bar.pin('alloy',u+side*.0305,.55+tall,-.198,.009,side*.0011,0)
             if i==1 and transport:
                 bar.pad('uaGold',(u,.578+tall,-.205),(.057,.027,.054),.012)
                 bar.box('ebony',(u,.579+tall,-.175),(.029,.009,.003))
@@ -288,6 +293,10 @@ def passenger(o,l):
         for i in range(3):
             unit.pin('lamp',s*1.106,1.506,(i-1)*.12,.023,.012,1)
             unit.pin('grey',s*.981,1.506,(i-1)*.12,.036,.012,1)
+            unit.pin('ebony',s*.981,1.502,(i-1)*.12,.026,.005,1)
+            unit.pin('shell',s*.981,1.499,(i-1)*.12,.021,.005,1)
+            unit.pin('charcoal',s*.981,1.498,(i-1)*.12,.012,.002,1)
+        unit.box('uaSteel',(s*.574,1.74,0),(.007,.018,.114))
     row(o,unit,'Cabin reveals and bins',[start+.382+j*.764 for j in range(count)])
     if l:
         club=Parts()
@@ -351,6 +360,9 @@ def cargo(o):
         for i in range(8):
             for dx in (.38,.865):
                 b.pin('chrome',side*dx-.048,.032,i*.18-.64,.015,.096,0)
+                for stop in SIDES:
+                    b.pin('dark',side*dx+stop*.048,.032,i*.18-.64,.014,stop*.006,0)
+                    b.pin('alloy',side*dx+stop*.057,.024,i*.18-.616,.005,.003,1)
             b.box('dark',(side*1.188,.183,i*.18-.65),(.027,.131,.115))
         for i in range(3):
             b.box('alloy',(side*1.308,.794,-.644+.489*i),(.042,.811,.041))

@@ -594,6 +594,12 @@ def quadrant(o,s,a):
                 b.pin(col,x-span*.405,yy,zz,.029,span*.81,0)
                 b.pin(D,x-.013,yy,zz+.024,.005,.026,0)
                 b.rod(B,(x,h+.03,z+.018),(x,yy-.026,zz+.006),.006)
+            # End faces of the lever spindles. Four different sections:
+            # early sleeve, squared Antei, D-27 and staggered D-18 banks.
+            edge={'an8':.0245,'an12':.019,'an22':.0185,'an70':.024}.get(k,span*.405)
+            for end in SIDES:
+                b.pin(B,x+end*edge,yy,zz,.010,end*.0019,0)
+                b.pin(M,x+end*(edge+.0018),yy,zz,.004,end*.0011,0)
             b.pin(M,x-.006,yy,zz,.031 if k=='an70' else .021,.012,0)
         o.joint(b,('Left ' if side<0 else 'Right ' if side else '')+'power bank','power',
                 (xc,h,z),X,-radians(travel))
@@ -1043,6 +1049,37 @@ def shell_course(o,s):
             a.box(K,(xx,.017,z),(.044,.002,.019))
         a.pad(B,(x*.868,h*(.686 if k=='an12' else .814),z),(.124,.093,.321),.028,1)
         a.box(W,(x*.868,h*(.686 if k=='an12' else .814)-.051,z),(.104,.013,.279))
+        # Visible attachment straps on the longitudinal cable trays.
+        # Keep the ceiling hoist envelope and the observation ports free.
+        if k in ('an124','an225'):
+            u=x*.931
+            y=shoulder+.194
+            a.box(M,(u,y,z),(.095,.241,step-.059))
+            for j in range(3 if k=='an225' else 2):
+                a.pin(B if j==0 else 'ahOlive',u-side*.061,y-.067+j*.066,z-step/2,.023,step)
+            a.box(G if k=='an225' else F,(u-side*.088,y,z),(.018,.254,.058))
+            for dy in (-.099,.099):a.pin(M,u-side*.097,y+dy,z,.009,-side*.008,0)
+            # Longitudinal floor extrusions and worn tie-down caps.
+            for j in (.291,.604,.776):
+                a.box(D,(x*j,.003,z),(.022,.006,step-.022))
+                for d2 in SIDES:
+                    a.pin(M,x*j,.006,z+d2*step*.226,.033,.004,1)
+                    a.box(B,(x*j,.011,z+d2*step*.226),(.033,.003,.012))
+        elif k=='an70':
+            for j in range(5):
+                zz=z+(j-2)*step*.181
+                for u in (-.084,.084):a.pin(B,x*.377+u-.007,.028,zz,.019,.014,0)
+            a.box('ahOrange',(x*.954,1.955,z),(.054,.091,step-.019))
+        elif k=='an22':
+            a.box(M,(x*.894,.837,z),(.021,.076,.443))
+            a.rod(B,(x*.88,.846,z-.121),(x*.88,.846,z+.121),.013)
+            for u in SIDES:a.pin(M,x*.895,.846,z+u*.121,.016,-side*.044,0)
+        else:
+            for shift in (-.224,.224):
+                a.pin(M,x-side*.057,mid+.229,z+shift,.027,side*.028,0)
+                a.pin(B,x-side*.062,mid+.229,z+shift,.012,side*.008,0)
+            a.rod('ahOlive' if k=='an8' else M,(x*.949,mid+.365,z-step*.5),
+                  (x*.949,mid+.365,z+step*.5),.021)
         if k=='an8':
             for j in range(2):
                 a.rod(M,(x*.786,.011,z-.403+j*.782),(x*.871,.391,z-.403+j*.782),.017)
@@ -1370,6 +1407,9 @@ def build(o,k):
         view('航務與通訊台|Navigation and radio|航法と通信卓',(.051,1.432,s.aft-.438),
              (-s.w+.236,1.086,1.53+(s.aft-1.56)*.437),69)
     view('機組工作區|Crew workstations|乗員作業区画',(0,1.619,1.371),(0,.84,s.aft-.315),86)
+    if k in ('an8','an12'):
+        view('副駕駛油門組|Right power levers|副操縦士の出力レバー',
+             (s.w-.517,.972,1.068),(s.w-.209,.558,.71),60)
     view('貨艙前視|Looking forward|貨物室前方',(0,h*.54,BULK+s.length-.958),
          (0,h*.49,BULK+1.629),75)
     if jets:

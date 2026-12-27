@@ -137,6 +137,13 @@ def _shell(o, d):
         a.pad('charcoal',(x,.931,tray),(.036,.137,.487),.025,0)
         a.pad(d.finish,(x-s*.021,.931,tray),(.016,.114,.458),.014,0)
         a.box('rubber',(x-s*.03,.961,tray),(.011,.023,.397))
+        if d is ARJ:
+            # Window ledge document holder and retention clips.
+            a.pad('charcoal',(x-s*.053,1.029,tray),(.026,.176,.266),.017,0)
+            for j in SIDES:
+                for row in range(4):
+                    a.pin('alloy',x-s*.065,.975+.036*row,tray+j*.116,.004,-s*.005,0)
+                a.box('rubber',(x-s*.067,1.031+j*.073,tray),(.028,.014,.132))
         for j in range(5):
             a.pin('bezel',x-s*.029,.91,tray-.158+.079*j,.013,-s*.009,0)
         if d is C919:
@@ -154,7 +161,27 @@ def _shell(o, d):
             else:
                 a.pad('bay',(u,.70,-.262),(.18,.011,.223),.017,1)
                 a.box('chrome',(u,.712,-.182),(.074,.014,.018))
+        if o.id=='e195e2':
+            # Plain spring clip on the document rack, not an installed EFB.
+            a.box('alloy',(x-s*.038,.995,tray),(.023,.033,.147))
+            a.pin('charcoal',x-s*.05,.997,tray-.052,.012,.104)
         _seat(a,d,s)
+        if d in (E1,E2):
+            p=(s*(d.post-.02),1.123,-.92)
+            q=(s*(d.post-.092),1.437,-.69)
+            a.line('charcoal',.014,p,(p[0]-s*.052,1.166,-.856),
+                   (q[0]-s*.052,1.396,-.675),q)
+            for px,py,pz in (p,q):
+                a.pin('alloy',px,py,pz,.022,.033,2)
+    if o.id=='e190':
+        # Open combiner frame on the captain's side. No HUD projection.
+        a.pad('bay',(-.574,1.738,-.546),(.258,.116,.194),.032,1)
+        a.pin('alloy',-.662,1.674,-.507,.019,.177,0)
+        for side in SIDES:
+            u=-.574+.069*side
+            a.rod('ash',(u,1.674,-.507),(u,1.515,-.427),.014)
+        rim=[(-.574+dx,1.424+dy,-.414-.19*dy) for dx,dy in arc(.297,.185,.066,8)]
+        a.line('grey',.006,*rim,rim[0])
     # Join the sloping front header to the roof without covering the panes.
     for s in SIDES:
         a.loft(d.roof, [[(s*x,y,z),(s*x,y+.05,z),(s*x,y+.05,1.70),(s*x,y,1.70)]
@@ -196,6 +223,23 @@ def _seat(a,d,s):
                          for u,v in arc(width*n,depth,.036)])
         a.loft(mat,rows)
     a.pad(d.seat,(x,1.197,.614),(.318,.209,.143),.056,2,.028)
+    # Separate woven restraints, tongue adjusters and a turn-release buckle.
+    for b in SIDES:
+        a.loft('rubber',[[(x+b*t+dx,y,z+dz) for dx,dz in
+                          ((-.021,0),(.021,0),(.021,.006),(-.021,.006))]
+                         for t,y,z in ((.09,1.055,.606),(.101,1.007,.509),
+                                       (.138,.726,.469),(.163,.511,.418))])
+        a.pad('alloy',(x+b*.147,.651,.449),(.052,.059,.014),.007)
+        a.box('charcoal',(x+b*.147,.652,.441),(.039,.024,.005))
+        a.loft('bay',[[(x+b*t+dx,.512+dy,z-b*.68*dx) for dx,dy in
+                       ((-.018,0),(.018,0),(.018,.006),(-.018,.006))]
+                      for t,z in ((.172,.414),(.103,.31),(.019,.282))])
+    a.pin('alloy',x,.508,.28,.034,.014,1)
+    a.pin('charcoal',x,.522,.28,.024,.012,1)
+    a.box('grey',(x,.533,.28),(.053,.008,.019))
+    if d is C919:
+        a.pad('bone',(x,1.199,.575),(.324,.219,.105),.049,2,.022)
+        a.pad('bone',(x,.881,.662),(.41,.377,.045),.052)
     if d is ARJ:
         for i in range(-9,10):
             a.box('grey',(x+i*.018,.506,.295),(.002,.002,.377))
@@ -208,6 +252,15 @@ def _seat(a,d,s):
         for j in range(5):
             a.box('rubber',(u,.13+.023*j,-.59),(.108,.012,.014))
         a.pin('chrome',u-.066,.254,-.588,.018,.132,0)
+        for side in SIDES:
+            a.pin('charcoal',u+.066*side,.254,-.588,.011,.006*side,0)
+        if d is CRJ:
+            a.box('grey',(u,.099,-.588),(.124,.026,.045))
+        elif d in (E1,E2):
+            for j in range(3):
+                a.pin('ash',u+.031*(j-1),.106,-.596,.008,.007)
+        else:
+            a.pad('rubber',(u,.105,-.583),(.118,.033,.025),.009)
 
 
 def _knob(a,x,y,z,r=.015,mat='alloy'):
@@ -352,6 +405,10 @@ def _column(o,a,d,s):
                          (.022,.022,-.246,-.36,'ink')]:
         a.loft(m,[[(x+rr*cos(j*tau/24),y+rr*sin(j*tau/24),zz) for j in range(24)]
                   for rr,zz in ((r,z0),(R,z1))],False)
+        if z1<z0:
+            # A sleeve has an inward-facing bore.
+            faces=a.groups[m][1]
+            faces[-48:]=[(i,l,j) for i,j,l in faces[-48:]]
     b = Parts()
     b.pin('chrome',x,y,-.301,.018,.162)
     b.pin(mat,x,y,z-.028,.047,.058)
@@ -384,6 +441,10 @@ def _column(o,a,d,s):
         b.pin('ivory',x,y,z+.029,.031,.005)
     elif d is CRJ:
         b.pad('bezel',(x,y,z+.022),(.108,.166,.048),.016)
+        if o.id=='crj700':
+            b.box('ivory',(x,y+.003,z+.049),(.082,.107,.004))
+            for n in range(8):
+                b.box('grey',(x-.004,y+.042-.011*n,z+.052),(.059,.002,.002))
         b.box('alloy',(x,y+.063,z+.047),(.095,.012,.009))
         b.pin('amber',x+.039,y-.066,z+.045,.007,.005)
     else:
@@ -533,9 +594,18 @@ def _pedestal(o,d):
                 _keypad(a,s*.092,.332,6,3,.172,.112)
                 if d is E2:
                     _keypad(a,s*.09,.49,5,3,.169,.111)
-            if d is E1:
+            if o.id=='e170':
+                a.pad('suede',(0,.497,.586),(.379,.014,.273),.014,1)
+                for b in SIDES:
+                    for i in SIDES:
+                        a.pin('alloy',b*.17,.504,.586+i*.109,.006,.005,1)
+            elif d is E1:
                 _radio(a,-.106,.489)
                 _keypad(a,-.106,.635,8,6,.168,.145)
+            elif o.id=='e190e2':
+                a.box('ivory',(.103,.526,.654),(.155,.004,.214))
+                for i in range(10):
+                    a.box('ash',(.093,.529,.57+i*.017),(.11,.002,.003))
         elif d is CRJ:
             for s in SIDES:
                 _radio(a,s*.109,.128)
@@ -582,6 +652,9 @@ def _overhead(o,d):
     length = rows*depth
     mid = edge+length*.5
     a.pad('charcoal',(0,y+.09,mid),(2*w+.068,.197,length+.058),.048,1)
+    if d is C919:
+        a.pad('bay',(0,y+.05,edge+length+.082),(.906,.093,.126),.02,1)
+        a.pad('lamp',(0,y,edge+length+.076),(.673,.013,.027),.009,1)
     for s in SIDES:
         x = s*(w+.162)
         a.pad(d.roof,(x,y+.114,mid),(.278,.16,length-.064),.046,1)

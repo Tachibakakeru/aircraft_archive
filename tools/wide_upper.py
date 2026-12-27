@@ -97,8 +97,9 @@ def _liner(o,k,rows,end,door):
             _panels(b,'shell',[outer,rim(.134,0),rim(.083,-.012),rim(.054,-.01)],s)
             _panels(b,'pearl',[rim(.054,-.01),rim(.012,.043)],s)
             _panels(b,'alloy',[rim(.012,.043),rim(0,.051),rim(0,.075)],s)
-            # Recessed daylight behind the opening, no texture or environment required.
-            b.loft('udsky',[rim(0,.075),rim(.014,.083)])
+            # Continue the seal through the inclined outer return. Leave
+            # a genuine aperture on the upper level as on the main deck.
+            _panels(b,'bezel',[rim(0,.075),rim(.015,.087),rim(.042,.092)],s)
             b.box('pearl',(s*(wall(wy+hh/2)+.024),wy+hh/2,0),(.041,.019,.077))
             b.rod('pearl',(s*w,.68,-pitch/2),(s*top,1.47,-pitch/2),.0025,5)
         _save(o,b,'port bank '+str(n),[l+(i+.5)*pitch for i in range(n)])
@@ -114,6 +115,12 @@ def _liner(o,k,rows,end,door):
                 a.box('liner',(s*((x+w)/2-.008),.636,z),(w-x+.016,.028,d-.008))
                 a.box('fog',(s*(x+.025),.651,z),(.042,.003,.102))
                 a.box('shell',(s*(x+.017),.653,z),(.023,.004,.087))
+                # The visible edge of each lid has a recessed lever and
+                # two outboard hinge knuckles, clear of the window reveal.
+                a.box('udtin',(s*(x+.035),.656,z),(.022,.003,.061))
+                for side in SIDES:
+                    a.rod('alloy',(s*(w-.054),.651,z+.281*side*d-.043),
+                          (s*(w-.054),.651,z+.281*side*d+.043),.006,8)
                 if i%3==1:
                     for j in range(8):
                         a.box('fog',(s*(x-.002),.265+j*.023,z),(.005,.009,.212))

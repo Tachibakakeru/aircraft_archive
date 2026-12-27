@@ -219,7 +219,83 @@ def cockpit(o,k,s):
         if short:
             trim(a,'red',(0,h-.056,.098),(.089,.028,.134),.022,1)
             trim(a,'amber',(0,h-.075,-.183),(.072,.031,.087),.017,1)
+    if k=='citation':
+        # Suspended compass and its two fasteners above the windscreen post.
+        trim(a,'suede',(0,h-.071,-.703),(.141,.133,.109),.026)
+        a.pin('bezel',0,h-.076,-.656,.049,.019)
+        ring(a,'alloy',(0,h-.076,-.636),.047,.042,2)
+        for i in range(-4,5):
+            a.box('ivory',(i*.008,h-.075,-.635),(.002,.009 if i%2 else .017,.002))
+        a.box('red',(0,h-.091,-.633),(.003,.021,.003))
+        for side in SIDES:
+            a.pin('alloy',side*.054,h-.029,-.65,.005,.004)
+    if k=='f10x':
+        for side in SIDES:
+            x=side*s.seat
+            # The NeXus optical pods have paired gimbals beside the combiner.
+            for z in (-.419,-.303,-.061):
+                a.pin('alloy',x-.122,h-.065,z,.027,.244,0)
+                for d in SIDES:
+                    a.pin('bezel',x+d*.122,h-.065,z,.017,d*.006,0)
+            trim(a,'bezel',(x,h-.112,-.327),(.151,.026,.118),.017,1)
+            a.pin('alloy',x,h-.125,-.327,.049,-.012,1)
+            a.pin('jetOcean',x,h-.137,-.327,.039,-.003,1)
     o.save(a,'Windshield and cockpit')
+
+
+# Wheel positions on the selected panels. Local Z is the front of the
+# mounting plate. In the viewer 0 is gear down, 1 is up.
+GEAR_STATIONS={
+    'citation':(.205,.581,-.561,.021,.031,.061),
+    'hondajet':(-.18,.576,-.535,.018,.027,.054),
+    'f10x':(.235,.888,-.56,.024,.041,.064),
+    'acj220':(-.019,.815,-.558,.021,.036,.067),
+}
+
+
+def gear_handle(o,k,a):
+    x,y,z,r,throw,arm=GEAR_STATIONS[k]
+    # XLS+ to starboard of the upper CDU row, HA-420 by the left GTC.
+    # The A220 strip is in the middle. NeXus puts its slot on the right
+    # of the centre display. No emergency release is animated.
+    high=2*throw+.047
+    if k=='citation':
+        trim(a,'suede',(x+.008,y+.006,-.576),(.081,.145,.035),.012)
+        for dx,dy in ((0,.068),(-.019,.052),(.019,.052)):
+            a.pin('bezel',x+dx,y+dy,z-.004,.007,.006)
+            a.pin('green',x+dx,y+dy,z+.002,.004,.003)
+        a.box('red',(x+.029,y+.032,z+.002),(.014,.007,.004))
+    elif k=='hondajet':
+        trim(a,'jetIron',(x,y,-.562),(.066,.097,.054),.012)
+        for i in (-1,0,1):
+            a.box('fog',(x+.023,y+.024*i,z+.001),(.01,.005,.003))
+    elif k=='f10x':
+        trim(a,'grey',(x,y-.01,-.576),(.097,.227,.034),.013)
+        for d in SIDES:
+            trim(a,'bezel',(x+d*.018,y-.094,z+.004),(.027,.035,.007))
+            a.box('ivory',(x+d*.018,y-.094,z+.009),(.019,.004,.003))
+    else:
+        trim(a,'suede',(x+.016,y,-.575),(.111,.167,.036),.018)
+        for dy in (-.054,.054):
+            a.pin('bezel',x+.049,y+dy,z,.013,.009)
+            a.box('jetMilk',(x+.049,y+dy,z+.01),(.015,.003,.003))
+        trim(a,'jetIron',(x+.049,y,z+.004),(.031,.053,.009))
+    trim(a,'alloy',(x,y,z+.003),(.027,high,.007),.011)
+    trim(a,'ink',(x,y,z+.008),(.019,high-.009,.006),.008)
+    for d in SIDES:
+        for b in SIDES:
+            a.pin('chrome',x+.022*d,y+b*(high/2-.009),z+.001,.0025,.004)
+    lever=Parts()
+    pivot=(x,y,z+.02)
+    hub=(x,y-throw,z+.02+arm)
+    lever.rod('jetIron' if k in ('acj220','hondajet') else 'alloy',pivot,hub,.007)
+    lever.pin('chrome',x-.016,hub[1],hub[2],r*.59,.032,0)
+    width=.022 if k=='hondajet' else .027
+    lever.pin('jetMilk',x-width/2,hub[1],hub[2],r,width,0)
+    for d in SIDES:
+        lever.pin('jetIron',x+d*(width/2-.003),hub[1],hub[2],r+.0006,.002*d,0)
+        lever.pin('grey',x+d*.016,hub[1],hub[2],r*.32,.002*d,0)
+    o.joint(lever,'Landing gear '+k,'gear',pivot,X,-2*float(np.arctan2(throw,arm)))
 
 
 def panel(o,k,s):
@@ -247,7 +323,7 @@ def panel(o,k,s):
             for x in (.596,.632):
                 for y in (.693,.793,.898):
                     dial(a,x*side,y,-.586,.012)
-            for x in (.237,.298,.358):
+            for x in ((.237,.298,.358) if side<0 else (.274,.321,.368)):
                 dial(a,x*side,.589,-.586,.017)
         screen('standby',0,.872,.065,.059)
         for y in (.786,.714):
@@ -263,6 +339,15 @@ def panel(o,k,s):
             a.box('red',(.098*side,.954,-.545),(.043,.043,.018))
         screen('nav',0,.759,.326,.214)
         screen('standby',-.191,.924,.06,.058,-.538)
+        for side in SIDES:
+            # Twin red pushbuttons in deep bezels with adjacent status tiles.
+            x=side*.098
+            trim(a,'bezel',(x,.954,-.531),(.049,.047,.014))
+            trim(a,'red',(x,.954,-.521),(.034,.032,.009))
+            for d in (-1,0,1):
+                a.box('ivory',(x,.954+d*.005,-.516),(.018,.0015,.002))
+            for j in range(3):
+                a.box('bezel',(side*(.029+j*.017),.964,-.521),(.014,.011,.009))
     elif k=='pc24':
         screen('standby',-.638,.804,.074,.067)
         screen('nav',0,.832,.301,.203)
@@ -274,6 +359,14 @@ def panel(o,k,s):
             trim(a,'jetMilk',(.414*side,.592,-.578),(.442,.091,.023))
             dial(a,.28*side,.59,-.559,.018)
             a.pin('ink',side*.657,.654,-.583,.029,.016)
+            ring(a,'jetIce',(side*.657,.654,-.565),.032,.026,2)
+            for j in (-1,0,1):
+                a.box('alloy',(side*.657,.654+j*.011,-.564),(.042,.003,.008))
+            for i in range(6):
+                u=side*(.373+i*.042)
+                trim(a,'jetIron',(u,.589,-.563),(.029,.049,.011))
+                a.pin('bezel',u,.593,-.556,.01,.009)
+                a.box('fog',(u,.575,-.556),(.015,.003,.002))
     elif k=='f10x':
         screen('nav',0,.868,.349,.252)
         screen('standby',-.229,.957,.072,.07)
@@ -281,7 +374,6 @@ def panel(o,k,s):
             screen('pfd',side*.473,.868,.349,.252)
             screen('keys' if side<0 else 'sys',side*.785,.868,.187,.252)
             keys(a,.907*side,.74,-.582,2,1)
-        dial(a,.229,.92,-.586,.018)
     elif k=='acj220':
         for side in SIDES:
             screen('pfd',side*.747,.86,.386,.305)
@@ -289,7 +381,12 @@ def panel(o,k,s):
             a.pin('ink',side*.995,.974,-.584,.033,.013)
             keys(a,.982*side,.721,-.582,2,3)
             a.box('fog',(.59*side,.297,-.714),(.136,.589,.142))
-            a.pin('ink',.59*side,.479,-.637,.052,.012)
+            a.pin('ink',.59*side,.479,-.642,.052,.017)
+            ring(a,'jetIron',(.59*side,.479,-.624),.059,.047,2)
+            for i in range(-2,3):
+                a.box('alloy',(.59*side,.479+i*.016,-.621),(.079-.006*i*i,.005,.011))
+            for j in range(5):
+                a.box('suede',(.59*side,.331+j*.017,-.641),(.092,.009,.009))
         screen('standby',0,.954,.079,.089)
     else:
         for side in SIDES:
@@ -299,6 +396,12 @@ def panel(o,k,s):
             ring(a,'grey',(x,.618,-.573),.044,.039,2)
             for u in SIDES:
                 a.box('suede',(x,.618+u*.013,-.572),(.064,.006,.007))
+            # Tapered bright ring and thumb-operated centre vent vane.
+            ring(a,'chrome',(x,.618,-.57),.04,.037,2)
+            a.pin('jetIron',x,.618,-.574,.013,.018)
+            a.box('alloy',(x,.618,-.554),(.036,.008,.006))
+            for j in range(4):
+                a.box('jetIron',(x,.548-.018*j,-.585),(.054,.008,.008))
         for x,kind in zip((-.189,0,.189),('touch','keys','touch')):
             screen(kind,x,.445,.149,.093,-.546)
         for side in SIDES:
@@ -319,6 +422,8 @@ def panel(o,k,s):
                 keys(a,side*.589,y,-.517,4,2)
             elif k=='citation':
                 keys(a,side*.32,y,-.517,3,3,.019,.018)
+    if k in GEAR_STATIONS:
+        gear_handle(o,k,a)
     # Wheel-shaped handles on the ACE and SF50 lower panel.
     if k in ('pc24','visionjet'):
         x,y=(-.188,.584) if k=='pc24' else (.401,.451)
@@ -357,12 +462,37 @@ def pedals(o,k,s,a,side):
         a.box('alloy',(x,base-.041,reach),(.056,.04,.103))
         b.pin('chrome',x-.03,base,reach,.016,.06,0)
         b.line('alloy',.013,(x,base,reach),(x,base+.073,reach+.013),(x,y,z-.012))
-        trim(b,'alloy',(x,y,z),(wide,.131,.019),.02)
-        if k=='f10x':
-            for j in SIDES:
-                b.box('jetIron',(x+j*.037,y,z+.012),(.012,.128,.012))
-        for j in range(bars):
-            b.box('rubber',(x,y+.047-j*.089/(bars-1),z+.013),(wide*.84,.011,.01))
+        if k=='pc24':
+            # Six through apertures in the two columns visible in ACE photos.
+            for d in SIDES:
+                trim(b,'jetIron',(x+d*.046,y,z),(.012,.131,.023),.005)
+                b.rod('alloy',(x,y-.056,z-.015),(x+d*.042,y+.046,z-.015),.006)
+            trim(b,'jetIron',(x,y,z),(.011,.131,.024),.004)
+            for j in range(4):
+                trim(b,'jetIron',(x,y+.057-j*.037,z),(.088,.018,.023),.006)
+                b.box('grey',(x,y+.061-j*.037,z+.012),(.08,.003,.003))
+        elif k=='acj220':
+            # A220: four narrow vertical webs over the lower cross tube.
+            for j in range(4):
+                trim(b,'alloy',(x+(j-1.5)*.031,y+.007,z),(.014,.104,.021),.005)
+            for v in (-.044,.056):
+                trim(b,'grey',(x,y+v,z),(.112,.024,.026),.006)
+            for d in SIDES:
+                b.pin('charcoal',x+d*.05,y-.035,z,.019,d*.014,0)
+        elif k=='citation':
+            trim(b,'jetIron',(x,y,z),(wide,.127,.017),.011)
+            for j in range(7):
+                trim(b,'suede',(x+(j-3)*.013,y+.006,z+.011),(.007,.093,.008),.003)
+            for u in SIDES:
+                b.pin('chrome',x+u*.037,y-.046,z+.008,.005,.005)
+            b.pin('rubber',x-.051,y+.059,z+.008,.011,.102,0)
+        else:
+            trim(b,'alloy',(x,y,z),(wide,.131,.019),.02)
+            if k=='f10x':
+                for j in SIDES:
+                    b.box('jetIron',(x+j*.037,y,z+.012),(.012,.128,.012))
+            for j in range(bars):
+                b.box('rubber',(x,y+.047-j*.089/(bars-1),z+.013),(wide*.84,.011,.01))
         b.pin('rubber',x-wide/2,y-.057,z+.023,.012,wide,0)
         o.joint(b,('Left' if side<0 else 'Right')+' pedal '+str(foot),'rudder',
                 (x,base,reach),X,-foot*radians(11+bars))
@@ -846,6 +976,21 @@ def seat(a,k,x,z,back,width,base,total,hide,insert,crew=False):
         else:
             for i in range(3):
                 trim(p,'jetPiping',(0,base+.129+h*i*.17,rear-.081),(w*.733,.004,.006))
+    if not crew and k=='visionjet':
+        for d0 in SIDES:
+            arm=d0*w*.286
+            p.rod('alloy',(arm,base+.124*h,rear+.079),(arm,base+.176*h,rear+.124),.008)
+            p.pin('chrome',arm-.019,base+.154*h,rear+.135,.012,.038,0)
+        trim(p,'jetIron',(0,base+.446*h,rear+.142),(.051,.014,.016))
+        for j in (-1,1):
+            p.box('jetSaddle',(0,base+(.318+j*.148)*h,rear+.133),(w*.63,.004,.004))
+    if not crew and k=='pc24':
+        # Two-piece calf support with exposed side pins and a lower return.
+        for d0 in SIDES:
+            p.pin('chrome',d0*w*.417,base-.137,-.182,.023,d0*.016,0)
+            p.rod('alloy',(d0*.163,base-.143,-.218),(d0*.163,base-.32,-.206),.009)
+        p.pad(insert,(0,base-.32,-.219),(.377,.079,.105),.029)
+        trim(p,'jetStone',(0,base-.296,-.243),(.349,.006,.055),.002,1)
     headw=w*(.865 if k=='acj220' else .701 if k=='f10x' else .597)
     if not crew and k=='pc24':
         trim(p,'jetIron',(0,base+.828*h,rear+.048),(headw*.766,h*.244,.089),.039)
@@ -1034,6 +1179,44 @@ def salon(o,k,s,end):
             a.rod('jetLilac',(sign*.334,1.001,end-.112),(0,1.471,end-.112),.012)
         trim(a,'jetLilac',(0,2.081,7.163),(1.183,.018,2.4),.118,1)
         trim(a,'shell',(0,2.069,7.163),(1.152,.014,2.369),.107,1)
+    if k=='citation':
+        # Open folio on the port folding table in the XLS+ sales photographs.
+        for edge in SIDES:
+            a.loft('ivory',[[(-.426+edge*u,h+v,3.24+d) for d,v in
+                    ((-.122,0),(.122,0),(.122,.005),(-.122,.005))]
+                    for u,h in ((.001,.811),(.05,.828),(.109,.831),(.174,.818))])
+            for j in range(8):
+                a.rod('jetStone',(-.426+edge*.057,.834,3.178+.013*j),
+                      (-.426+edge*.109,.837,3.178+.013*j),.0013,5)
+    elif k=='hondajet':
+        # Inboard-facing controller in the rail between the paired cup recesses.
+        for side in SIDES:
+            v=s.opening[3]-s.opening[1]/2
+            for z in (2.346,3.075):
+                trim(a,'jetIron',(side*.651,v-.064,z),(.083,.017,.187),.017,1)
+                for j in range(4):
+                    a.pin('alloy',side*.651,v-.056,z+.038*j-.057,.011,.006,1)
+                    a.box('ink',(side*.651,v-.049,z+.038*j-.057),(.014,.002,.002))
+    elif k=='f10x':
+        for x in (-.829,-.213):
+            a.pad('jetNight',(x,.935,8.008),(.59,.489,.169),.078,2,.035)
+            a.rod('chrome',(x,1.241,8.202),(x,1.241,end),.018)
+            a.pin('jetIron',x,1.241,8.151,.039,.076)
+            a.pin('lamp',x,1.241,8.147,.03,.008)
+        for i in range(4):
+            a.rod('jetStone',(-1.08,.685,6.03+.017*i),(.101,.685,6.03+.017*i),.003)
+    elif k=='acj220':
+        for sign in SIDES:
+            for x in (.467,1.098):
+                for z in (3.692,4.167):
+                    u=sign*x
+                    for d0 in SIDES:
+                        a.rod('chrome',(u+d0*.185,.772,z-.083),(u+d0*.185,.772,z+.081),.006)
+                    trim(a,'alloy',(u-.185,.774,z+.084),(.024,.006,.061),.003,1)
+                    for j in (-1,0,1):
+                        a.box('chrome',(u+.185+j*.007,.773,z+.102),(.003,.005,.046))
+                    trim(a,'silk',(u,.788,z),(.082,.014,.186),.006,1)
+                    a.box('jetLilac',(u,.796,z),(.084,.003,.037))
     o.save(a,'Cabin '+s.deck+' furnishings')
     return 2+len(chairs)+extra
 
@@ -1090,6 +1273,10 @@ def cameras(o,k,s,end):
     view('方向舵腳蹬|Rudder pedals|ラダーペダル',(-c+.04,.329,-.192),(-c,.176,-.71),58)
     if k in ('f10x','acj220'):
         view('頂板|Overhead panel|天井パネル',(0,1.084,.282),(0,1.81,-.14),68)
+    if k in GEAR_STATIONS:
+        x,h,z,*_=GEAR_STATIONS[k]
+        view('起落架選擇器|Landing gear selector|脚操作レバー',
+             (x*.76,h+.094,-.238),(x,h,z+.041),44)
     return labels
 
 

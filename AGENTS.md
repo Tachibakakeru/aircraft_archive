@@ -734,3 +734,9 @@ A320neo 與 A321neo 共用建模程式。使用 Blender 依序執行 `tools/buil
 - 全庫 210 型都有機內入口。這批 40 型包含 38 型實機或原型配置、C929 的 2018 珠海 CR929 實尺寸展艙，以及 C939 的分區線框。後兩者不能標為量產實機。An-71 任務艙缺可信內部照片，An-74 展示跨次型配置，C-5C 有同系航電推估。逐型限制、照片和規格見 [40 型對照表](models/blender/archive-interiors.md) 及八份來源文件。
 - `data/<id>.json` 的 `interior: "archive"` 指向 `tools/archive_interiors.py` 及八支 `arc_*.py`。第六鏡位進客艙、任務區或展廊。操縱盤、推力、艙門和裝卸設備依外模通道連動，協和號俯仰沿用 elevons。An-178 吊鉤平移、索身伸縮，An-148／158 餐桌與 C-5A／B／M 第十九鏡位設備由內裝獨立驅動。C939 只開放剖面操作。
 - 變更需同步更新站內 JSON、Blender 及 GLB。使用 `check_executive_interiors.py` 的 101 點檢查、`check_interior_reuse.py` 的去色幾何比較和 `check_rotor_interiors.cjs` 的外模通道與儀表驗證。抽查不同站位，避免機械件和儀表開關誤連，近緣機型保留有依據的相同硬體。網頁動態儀表不隨 GLB 匯出。
+
+### 210 型機內操作與複檢（2026-12-28，v494）
+
+- 參考 `models/blender/interior-review.md` 與七份 `review-*.md`。按實際次型與用途區分，記錄共用及推估依據。C929 沿用 2018 展艙，C939 只有概念剖面。
+- `js/cockpit-drag.js` 共用手勢，`js/executive.js` 按第一個可見網格選取，抓取後固定拖曳軸，沿用既有輸入及連鎖。獨立 `cockpit-a359.html` 以 GLB 動畫從屬關係識別左右握把。新控制需保留滑桿、鍵盤和原按鈕，補可命中的實體幾何及預設鏡位。被動表針不做輸入。
+- 更新機內模型後同步匯出 JSON、Blender 與 GLB。依複檢索引執行 101 點行程、重複幾何、匯出回讀、鏡位視線與指標操作檢查。保留 `check_rotor_interiors.cjs` 的外模連動和儀表測試。

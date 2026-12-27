@@ -28,6 +28,11 @@ def tilt(part, angle, y, z):
 
 def ring(a, mat, x, y, z, r, bore, length, axis=2):
     # A through-bore for the moving shaft. No hidden cap inside the sleeve.
+    if length<0:
+        origin=[x,y,z]
+        origin[axis]+=length
+        x,y,z=origin
+        length=-length
     def loop(radius, d):
         u, v = (axis+1) % 3, (axis+2) % 3
         for n in range(32):
@@ -131,8 +136,11 @@ def shell(o, big, c, cap, liner):
                         (u+s*d, 2.14, t), (u+s*d, 2.14, 1.78), (x+s*d, 0, 1.78)]
                        for d in (0, .04)])
         # Arched liners roll up into the ceiling above the side glass.
-        a.loft(liner, [[(s*(abs(x)-.30+.30*cos(t)), y+(2.11-y)*sin(t), z)
-                        for t in np.linspace(0, pi*.5, 13)]+[(x, 2.11, z)]
+        # The cap fan has to originate at the square corner on both sides.
+        # Start counterclockwise to avoid flipping its anchor on the right.
+        angle = np.linspace(0, pi*.5, 13)
+        a.loft(liner, [[(x, 2.11, z)]+[(s*(abs(x)-.30+.30*cos(t)), y+(2.11-y)*sin(t), z)
+                        for t in (angle[::-1] if s>0 else angle)]
                        for x, y, z in upper[1:]+[(u, 1.62, 1.78)]])
         # Assist handles bolt into the raked header on both sides.
         start, end = [np.array(upper[0])*(1-u)+np.array(upper[1])*u for u in (.48, .76)]
@@ -151,6 +159,11 @@ def shell(o, big, c, cap, liner):
         a.pad('rubber', (x, .593, .328), (.039, .036, .268), .014, 1)
         for j in SIDES:
             a.pin('rubber', x, .575, .328+.101*j, .036, .039, 1)
+        if o.id in ('b37m','b3xm'):
+            a.pin('ash',x,.557,.059,.063,.012,1)
+            a.pin('ink',x,.569,.059,.051,.003,1)
+            a.line('rubber',.004,*[(x+s*.086+.008*cos(t),.585+.009*sin(t),.038+t*.0026)
+                                   for t in np.linspace(0,9*pi,66)])
         if s < 0 or big:
             hub = (s*(w-.276), .805, -.206)
             a.rod('charcoal', (s*(w-.061), .805, -.206), hub, .039)
@@ -161,7 +174,14 @@ def shell(o, big, c, cap, liner):
         for row in range(10):
             for col in range(9):
                 a.pin('rubber', s*.69+(col-4)*.05, .72+.084*row, 1.655, .012, -.036)
-        seat(a, s*c, big, cap)
+        seat(a, s*c, big, cap, o.id)
+    if o.id=='b3xm':
+        # Lowered head-up display frame on the photographed test article.
+        # Leave the combiner clear rather than painting a flight indication.
+        a.pad('charcoal',(-.564,1.765,-.439),(.233,.128,.264),.025)
+        a.rod('alloy',(-.564,1.717,-.461),(-.564,1.531,-.529),.018)
+        border=[(-.564+dx,1.432+dy,-.517-.167*dy) for dx,dy in arc(.281,.2,.064,7)]
+        a.line('ash',.006,*border,border[0])
     a.pad(liner, (0, 1.055, 1.797), (w*2, 2.16, .075), .156)
     a.pad(cap, (0, .956, 1.738), (.697, 1.935, .066), .04)
     a.pad(liner, (0, .955, 1.701), (.625, 1.855, .018), .025)
@@ -169,7 +189,7 @@ def shell(o, big, c, cap, liner):
     o.save(a, 'Flight shell')
 
 
-def seat(a, x, big, cap):
+def seat(a, x, big, cap, k):
     for s in SIDES:
         u = x+s*.145
         a.pad('alloy', (u, .017, .504), (.043, .038, 1.073), .012, 1)
@@ -178,7 +198,15 @@ def seat(a, x, big, cap):
             a.pin('ink', u, .034, .666+.051*j, .005, .004, 1)
     a.pad(cap, (x, .185, .374), (.351, .271, .42), .038, 1)
     a.pad('charcoal', (x, .32, .366), (.458, .084, .504), .068, 1)
-    a.pad('fleece', (x, .391, .338), (.449, .117, .505), .055, 1, .032)
+    # Notched fleece cushions on the 737 leave room for the control column.
+    if big:
+        a.pad('fleece', (x, .391, .338), (.449, .117, .505), .055, 1, .032)
+    else:
+        a.pad('fleece',(x,.393,.39),(.448,.118,.396),.053,1,.031)
+        for s in SIDES:
+            a.pad('fleece',(x+s*.139,.4,.176),(.17,.109,.207),.047,1,.023)
+    a.pin('alloy',x,.456,.297,.034,.013,1)
+    a.box('rubber',(x,.47,.298),(.059,.012,.026))
     # Sculpted, slightly reclined back and the shoulder restraint guides.
     sections = [(.379, .56, .394, .113), (.51, .57, .464, .16), (.664, .616, .445, .143),
                 (.89, .673, .448, .131), (1.035, .704, .447, .14), (1.095, .716, .396, .12)]
@@ -188,13 +216,33 @@ def seat(a, x, big, cap):
     a.pad(cap, (x, .771, .727), (.398, .633, .052), .049)
     for s in SIDES:
         u = x+s*.119
-        a.line('rubber', .017, (u, .933, .75), (u, 1.106, .758), (u, 1.11, .603),
-               (u, .972, .566), (u+s*.061, .513, .469))
+        # Flat webbing over the shoulder with a separate adjuster and lock.
+        a.loft('rubber',[[(x+s*d+dx,y,z+dz) for dx,dz in
+                         ((-.021,0),(.021,0),(.021,.006),(-.021,.006))]
+                         for d,y,z in ((.119,1.087,.621),(.119,1.039,.578),
+                                       (.13,.859,.542),(.18,.513,.457))])
+        a.box('rubber',(u,1.094,.683),(.043,.011,.144))
+        a.pad('alloy',(u+s*.012,.83,.532),(.055,.068,.018),.008)
+        a.box('charcoal',(u+s*.012,.83,.521),(.042,.036,.009))
+        a.loft('charcoal',[[(x+s*d+dx,y+dy,z-s*dx) for dx,dy in
+                           ((-.016,0),(.016,0),(.016,.005),(-.016,.005))]
+                           for d,y,z in ((.18,.495,.459),(.163,.455,.406),(.021,.456,.301))])
         a.pad('alloy', (u+s*.061, .512, .46), (.05, .071, .023), .008)
         u = x+s*.242
         a.pin('alloy', x+s*.194, .618, .553, .042, s*.061, 0)
         a.pad(cap, (u, .652, .391), (.069, .071, .373), .025, 1)
         a.pad('suede' if big else 'fleece', (u, .687, .386), (.072, .045, .385), .026, 1, .014)
+    if k in ('b37m','b3xm','b739','b39m'):
+        a.pad(cap,(x,1.168,.739),(.394,.211,.136),.044,2,.023)
+        a.pad('rubber',(x,1.171,.675),(.331,.172,.041),.037,2,.014)
+    if k in ('b37m','b3xm'):
+        a.pad('charcoal',(x,.771,.765),(.346,.389,.027),.031)
+        a.box('red',(x,1.19,.811),(.155,.032,.007))
+        a.box('ivory',(x,1.19,.816),(.101,.007,.004))
+        a.pad('suede',(x,.642,.81),(.329,.161,.086),.042)
+    if big:
+        for d in SIDES:
+            a.pad('b75cap',(x+.19*d,.799,.565),(.055,.417,.085),.026,0,.015)
 
 
 def screen(o, a, kind, x, y, z, w, h):
@@ -273,6 +321,11 @@ def instruments(o, big, modern, panel, cap):
         if o.id in ('b37m', 'b3xm'):
             a.pad('bezel', (0, 1.181, -.697), (.389, .082, .199), .008)
             a.box('ink', (0, 1.183, -.595), (.163, .051, .008))
+            for i in range(6):
+                u=(i-2.5)*.022
+                for v in (-.01,.01):
+                    a.box('red',(u+v*.691,1.185,-.59),(.002,.021,.004))
+                    a.box('red',(u,1.185+v,-.59),(.014,.002,.004))
             for s in SIDES:
                 rotary(a, s*.113, 1.181, -.597, .012, 'rubber')
                 for i in range(3):
@@ -332,6 +385,9 @@ def gear(a, x, y, z, scale=1):
     a.pad('bezel', (x, y, z), (.039, .162*scale, .012), .016)
     a.rod('alloy', (x, y-.039, z), (x, y-.055, z+.059), .008)
     a.pin('rubber', x-.022, y-.055, z+.059, .017, .044, 0)
+    for s in SIDES:
+        a.pin('alloy',x+s*.022,y-.055,z+.059,.011,s*.004,0)
+        a.pin('charcoal',x+s*.026,y-.055,z+.059,.005,s*.002,0)
     for dx, dy in ((0, .132), (-.017, .106), (.017, .106)):
         key(a, x+dx, y+dy*scale, z, .021, 'rubber', 'green')
 
@@ -345,6 +401,10 @@ def wheel(o, a, s, c, big, cap):
     y, z = (.719 if big else .758), -.22
     a.rod(cap, (x, .174, -.295), (x, y-.052, -.391), .044)
     a.pin('charcoal', x, .089, -.295, .081, .029, 1)
+    if o.id in ('b37m','b3xm'):
+        a.pin('orange',x,.117,-.295,.082,.117,1)
+        for level in (.122,.198,.226):
+            a.pin('alloy',x,level,-.295,.083,.005,1)
     ring(a, 'charcoal', x, y, -.476, .061, .028, .137)
     ring(a, 'alloy', x, y, -.35, .044, .027, .02)
     b = Parts()
@@ -388,6 +448,9 @@ def wheel(o, a, s, c, big, cap):
     # Rudder pedal arms and ribbed, inclined brake faces under the panel.
     for hand in SIDES:
         u = x+hand*.103
+        a.pad('charcoal',(u,.011,-.459),(.15,.022,.343),.03,1)
+        for j in range(8):
+            a.box('alloy',(u,.023,-.359-.021*j),(.126,.006,.009))
         a.pin('charcoal', u, -.003, -.638, .035, .12, 1)
         a.rod('alloy', (u, .098, -.638), (u, .184, -.556), .023)
         a.pin('charcoal', u-.07, .184, -.556, .019, .14, 0)
@@ -395,6 +458,9 @@ def wheel(o, a, s, c, big, cap):
                           for h, d in ((.101, -.509), (.187, -.544), (.277, -.594))])
         for j in range(7):
             a.box('alloy', (u, .123+j*.022, -.5-j*.011), (.105, .007, .012))
+        a.pin('rubber',u-.064,.277,-.589,.016,.128,0)
+        for d in SIDES:
+            a.pin('alloy',u+.064*d,.277,-.589,.009,.005*d,0)
 
 def cdu(o, a, s, x, panel, cap):
     # Keep screen vertical for the runtime texture. Keyboard sweeps down

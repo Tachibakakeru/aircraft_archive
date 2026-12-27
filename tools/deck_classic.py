@@ -241,6 +241,24 @@ def _seat(a, s, x):
         a.pad('alloy',(x+side*.167,.557,.378),(.06,.074,.013),.006)
         a.pin('chrome',x+side*.062,1.072,.589,.013,.121,1)
     a.pad(s.seat,(x,1.24,.592),(.308,.235,.162),.069,2,.038)
+    # Release hub and lap sections below the two shoulder adjusters.
+    for d in (-1,1):
+        a.loft('ash',[[(x+d*u+dx,y+dy,z-d*dx) for dx,dy in
+                      ((-.017,0),(.017,0),(.017,.006),(-.017,.006))]
+                      for u,y,z in ((.173,.509,.373),(.122,.513,.302),(.027,.509,.246))])
+        a.box('rubber',(x+.167*d,.557,.37),(.041,.039,.008))
+        a.pin('chrome',x+.192*d,.365,.306,.018,.038*d,0)
+        a.pin('charcoal',x+.229*d,.365,.306,.026,.012*d,0)
+    a.pin('alloy',x,.502,.25,.038,.017,1)
+    a.pin('charcoal',x,.519,.25,.028,.011,1)
+    a.box('alloy',(x,.532,.25),(.047,.008,.016))
+    if s.code=='DHC8':
+        for d in (-1,1):
+            a.pad('bone',(x+d*.189,.801,.444),(.064,.506,.09),.031,0,.019)
+            a.pin('charcoal',x+.189*d,.701,.391,.011,.052)
+    elif s is ATR:
+        for j in range(4):
+            a.box('grey',(x,.61+.09*j,.372+j*.016),(.308,.004,.007))
 
 
 def _dial(a, x, y, r, z=-.742, t=.47):
@@ -357,6 +375,13 @@ def _panel(o, s):
             _bank(a,x,.68,-.742,2,2,.029)
             if atr:
                 _bank(a,side*.752,.735,-.742,2,3,.034)
+                # Separate display brightness bezels and a slim row of
+                # legends along the lower instrument-panel lip.
+                for j in range(4):
+                    u=side*(.279+j*.092)
+                    a.pin('bezel',u,.586,-.74,.016,.014)
+                    a.pin('grey',u,.586,-.726,.011,.012)
+                    a.box('ivory',(u,.611,-.739),(.046,.004,.005))
             else:
                 a.pad('ash',(side*.425,.572,-.737),(.319,.075,.017),.012)
                 _bank(a,side*.425,.572,-.729,7,1,.032)
@@ -405,6 +430,14 @@ def _bae(o, a):
     for i in range(4):
         for j in range(5):
             _dial(a,-.213+.078*i,.665+j*.064,.030,t=(.62,-.28,.18,-.57,.06)[j])
+            x,y=-.213+.078*i,.665+j*.064
+            # Separate reference sectors and miniature lower data drums.
+            a.box('ash',(x,y-.013,-.722),(.026,.009,.003))
+            for v in (-.008,0,.008):
+                a.box('ivory',(x+v,y-.013,-.72),(.003,.005,.002))
+            for v in (1.18,1.32,1.46):
+                a.box('amber' if j<3 else 'green',(x+.025*sin(v),y+.025*cos(v),-.722),
+                      (.0025,.003,.003))
     _bank(a,.167,.705,-.742,5,9,.028)
     _bank(a,.172,.881,-.742,4,2,.029)
     a.pin('bezel',.274,.843,-.744,.022,.021)
@@ -429,6 +462,15 @@ def _controls(o, s):
             for j in range(6):
                 a.box('grey',(u,.087+j*.026,-.64-j*.0139),(.113,.008,.009))
             a.pin('dark',u-.064,.241,-.729,.02,.128,0)
+            for d in (-1,1):
+                a.pin('alloy',u+d*.064,.241,-.729,.014,d*.007,0)
+                a.pin('bezel',u+d*.071,.241,-.729,.007,d*.004,0)
+            if s is ATR:
+                a.box('grey',(u,.082,-.623),(.117,.018,.039))
+            elif s.code=='DHC8':
+                a.box('bezel',(u,.027,-.785),(.134,.025,.134))
+                for j in range(4):
+                    a.box('edge',(u,.042,-.838+j*.031),(.109,.006,.007))
         y = .69 if s.code == 'DHC8' else .668
         z = -.221
         mat = 'charcoal' if s.code in ('B717','DHC8') else 'alloy'
@@ -470,6 +512,12 @@ def _controls(o, s):
             g.pad('charcoal',pv,(.125,.136,.064),.039)
             g.pad('bezel',(x,y-.008,z+.038),(.109,.125,.018),.011)
             g.pad('alloy',(x,y+.047,z+.05),(.091,.013,.014),.005)
+            if s.code=='B717' or (s.code=='BAe146' and side<0):
+                # The reference 717 carries lists on both wheels.
+                g.box('ivory',(x,y-.029,z+.056),(.126,.138,.005))
+                g.pad('chrome',(x,y+.044,z+.062),(.096,.017,.013),.005)
+                for j in range(11):
+                    g.box('grey',(x-.006,y+.024-j*.01,z+.06),(.089,.002,.002))
             for j in (-1,1):
                 g.pin('chrome',x+j*.043,y-.057,z+.047,.003,.003)
         for j in (-1,1):
@@ -480,6 +528,9 @@ def _controls(o, s):
             g.pin('red' if j==side else 'grey',u,v,p+.027,.008,.006)
             if j==side:
                 g.box('alloy',(u,v+.025,p),(.026,.007,.022))
+                for d in (-1,1):
+                    g.box('rubber',(u+d*.007,v+.03,p),(.011,.009,.022))
+                g.rod('charcoal',(u,v-.017,p-.013),(u-.01*j,v-.046,p-.03),.007)
         o.joint(g,'Captain' if side<0 else 'First officer','ailerons',
                 pv,(0,0,1),-.72,[0,0,.042])
     o.save(a,'Control columns')

@@ -389,6 +389,15 @@ def face(o,k,s):
             array(a,side*c,cap-.064,f+.028,9,2,.021,.018)
             array(a,side*c,.602,f,7,3,.041,.036,'switch')
             rotary(a,side*.643,.824,f,.024)
+            # Paired lower radio/lighting knobs with an engraved index arc.
+            for n in range(2):
+                u=side*(.562+.057*n)
+                a.pin('cmSlate',u,.623,f,.025,.009)
+                rotary(a,u,.623,f+.009,.012)
+                for j in range(7):
+                    t=pi*(.12+j*.126)
+                    a.rod('cmCloud',(u+.018*cos(t),.623+.018*sin(t),f+.01),
+                          (u+.024*cos(t),.623+.024*sin(t),f+.01),.0013,5)
         panel_screen(o,a,'nav',0,cap-.181,z,.232,.164)
         panel_screen(o,a,'sys',0,cap-.383,z,.232,.164)
         panel_screen(o,a,'standby',-.187,.904,z,.064,.066)
@@ -413,12 +422,27 @@ def face(o,k,s):
             a.pin('green',.216+.018*j,.915,f+.017,.006,.005)
         block(a,'bezel',(.232,.813,f+.02),(.023,.102,.01))
         gear(o,.232,.775,f+.039)
+        # The L 410 has a light brow interrupted by a dark clock and
+        # standby recess. Separate the fasteners from the instrument faces.
+        for side in SIDES:
+            a.box('cmSlate',(side*.216,1.035,f+.01),(.116,.096,.012))
+            for i in SIDES:
+                for j in SIDES:
+                    a.pin('alloy',side*.216+i*.049,1.035+j*.039,f+.016,.004,.006)
+        for j in range(5):
+            a.box('cmCloud',(.268,.824+j*.014,f+.019),(.019,.003,.004))
     elif k in TEC:
         for side in SIDES:
             panel_screen(o,a,'pfd',side*c,.681,z,.198,.143,True)
             a.pin('rubber',side*.566,.506,f,.046,.021)
             ring(a,'alloy',(side*.566,.506,f+.021),.031,.044)
-            array(a,side*.546,.657,f,3,3,.028,.023)
+            if side>0:
+                array(a,side*.546,.657,f,3,3,.028,.023)
+            # The engine-specific left switch bank replaces, rather than
+            # sits on top of, the generic keypad at this station.
+            for d in SIDES:
+                a.box('alloy',(side*.566,.506+d*.011,f+.024),(.047,.004,.01))
+            a.pin('bezel',side*.566,.506,f+.018,.009,.017)
             array(a,side*.362,.466,f,6,2,.029,.023,'switch')
         panel_screen(o,a,'nav',0,.667,z,.211,.171,True)
         panel_screen(o,a,'standby',-.177,.727,z,.045,.066)
@@ -436,6 +460,9 @@ def face(o,k,s):
                     a.pin('green' if j==1 else 'alloy',u,.645+.026*j,f+.021,.007,.005)
                     a.box('ivory',(u,.635+.026*j,f+.022),(.017,.002,.002))
                 block(a,'red',(u,.722,f+.026),(.022,.015,.009))
+                for d in SIDES:
+                    a.box('cmSlate',(u+d*.016,.722,f+.027),(.006,.031,.025))
+                a.pin('alloy',u,.72,f+.029,.005,.013)
             for sign in SIDES:
                 a.box('red',(-.493+sign*.023,.541,f+.024),(.025,.029,.018))
                 a.pin('green',-.493+sign*.023,.572,f,.005,.009)
@@ -447,6 +474,10 @@ def face(o,k,s):
                 a.pin('red',-.553+i*.039,.681,f+.022,.008,.007)
                 rotary(a,-.553+i*.039,.647,f+.022,.009)
                 rotary(a,-.471+.04*i,.529,f,.014)
+                a.pin('cmSlate',-.553+i*.039,.681,f+.02,.014,.006)
+                for j in range(3):
+                    a.box('ivory',(-.471+.04*i,.562+.009*j,f+.003),(.025-j*.005,.003,.004))
+                a.pin('chrome',-.553+i*.039,.704,f+.021,.003,.005)
                 block(a,'red',(.158+.039*i,.578,f+.015),(.033,.029,.019))
     else:
         sky=k==SK
@@ -472,6 +503,30 @@ def face(o,k,s):
                         a.pin('bezel',sign*.699,.177+j*.038,-.541+i*.04,.01,-sign*.014,0)
         panel_screen(o,a,'standby',-.186,cap-.067,z+.004,.069,.061)
         eyebrow(a,0,cap-.064,f+.019,.193)
+        if sky:
+            # Guards and illuminated tabs flank the audio strips.
+            for d in SIDES:
+                for edge in SIDES:
+                    a.rod('alloy',(d*.197+edge*.028,.751,f+.019),
+                          (d*.197+edge*.028,.943,f+.019),.0035)
+                for j in range(5):
+                    a.box('cmCloud',(d*.197,.78+j*.038,f+.027),(.007,.003,.003))
+                for j in range(4):
+                    a.pin('alloy',d*(.611+j*.047),.622,f,.012,.008)
+                    a.rod('chrome',(d*(.611+j*.047),.622,f+.009),
+                          (d*(.611+j*.047),.639,f+.032),.004)
+        else:
+            # Denali switch strip and paired bezelled outlets.
+            for d in SIDES:
+                block(a,'bezel',(d*.565,.639,f+.005),(.116,.052,.015))
+                for j in range(3):
+                    u=d*(.531+.034*j)
+                    block(a,'cmSlate',(u,.641,f+.017),(.026,.035,.015))
+                    a.box('cmCloud',(u,.647,f+.026),(.017,.005,.003))
+                for j in range(2):
+                    u=d*(.582+j*.037)
+                    a.pin('bezel',u,cap-.204-j*.071,f+.024,.014,.01)
+                    a.box('cmCloud',(u,cap-.204-j*.071,f+.035),(.02,.003,.002))
         if not sky:
             a.box('bezel',(-.169,.569,f+.006),(.019,.115,.014))
             gear(o,-.169,.536,f+.034)
@@ -972,6 +1027,12 @@ def commuter(a,k,s,x,z,rear=False):
         block(a,'cmMarine',(x,.746,z+.278),(.283,.238,.023),.025)
         a.box('ivory',(x,.824,z+.288),(.204,.093,.011))
         a.box('cmSky',(x,.851,z+.295),(.147,.008,.004))
+        # Sewn lip, document visible in the pocket and tubular seat hinges.
+        a.box('cmMarine',(x,.713,z+.295),(.271,.14,.013))
+        tube(a,'cmSky',[(x-.131,.782,z+.301),(x,.76,z+.305),(x+.131,.782,z+.301)],.005)
+        for d in SIDES:
+            a.pin('alloy',x+d*.181,.39,z+.152,.027,d*.018,0)
+            a.pin('cmSlate',x+d*.199,.39,z+.152,.012,d*.005,0)
     else:
         backrest(a,'cmCream',x,z+.167,w,[(.383,0,.091,.872),(.521,0,.117,.986),
                  (.799,.035,.119,.965),(1.029,.063,.139,.907),(1.097,.07,.116,.77),(1.12,.074,.089,.57)])
@@ -982,6 +1043,11 @@ def commuter(a,k,s,x,z,rear=False):
                           (x+.073,.665,z+.074),(x+.127,.633,z+.072)],.004)
         block(a,'cmTaupe',(x,.721,z+.269),(.281,.222,.02),.023)
         a.box('cmCream',(x,.801,z+.283),(.234,.014,.01))
+        for d in SIDES:
+            tube(a,'cmCream',[(x+d*.126,.948,z+.115),(x+d*.123,1.038,z+.115),
+                 (x+d*.099,1.067,z+.118),(x+d*.064,1.079,z+.122),(x,1.08,z+.122)],.003)
+            tube(a,'cmTaupe',[(x+d*.134,.809,z+.274),(x+d*.147,.733,z+.278),
+                 (x+d*.129,.633,z+.276),(x+d*.098,.612,z+.273),(x,.608,z+.269)],.004)
 
 
 def lights(o,k,s,zlist):
@@ -1069,6 +1135,12 @@ def traveller_seat(a,x,z):
     block(a,'cmSlate',(x,.681,z+.285),(.273,.253,.032),.041)
     block(a,'charcoal',(x,.703,z+.303),(.206,.121,.017),.018)
     block(a,'chrome',(x,.657,z+.315),(.18,.015,.016))
+    # Inside edges of the seat-back telephone cradle, open to the top.
+    for d in SIDES:
+        block(a,'cmCoal',(x+d*.093,.705,z+.317),(.015,.109,.024),.005)
+        a.pin('alloy',x+d*.093,.67,z+.329,.004,.003)
+        tube(a,'cmHide',[(x+d*.135,.977,z+.148),(x+d*.098,.748,z+.118),
+             (x+d*.104,.598,z+.09),(x+d*.137,.449,z+.081)],.004)
     for j in SIDES:
         a.box('cmCloud',(x+j*.034,.573,z+.305),(.025,.014,.01))
         a.box('bezel',(x+j*.034,.573,z+.312),(.018,.008,.005))
@@ -1109,6 +1181,13 @@ def tecnam(o,k,s):
             a.box('ivory',(-.142,.398,z),(.023,.137,.186))
             for i in range(7):
                 a.box('bezel',(-.129,.389,z-.049+i*.016),(.005,.048,.009))
+            for i in SIDES:
+                # Bent strap keepers and the cam at the aisle edge of each case.
+                dz=z+i*.215
+                a.pin('alloy',-.093,.552,dz-.023,.009,.046)
+                a.rod('cmSlate',(-.091,.552,dz),(-.078,.498,dz),.008)
+                a.box('chrome',(-.079,.5,dz),(.009,.009,.04))
+                a.rod('alloy',(-.145,.786,dz-.029),(-.145,.786,dz+.029),.008)
             repeat(o,a,'combi freight modules',rows[:4])
         else:
             traveller_seat(a,sign*.39,rows[0])
@@ -1170,6 +1249,10 @@ def freighter(o,k,s):
     for i in SIDES:
         block(a,'red',(i*.771,.038,z),(.075,.052,.153),.013,1)
         block(a,'alloy',(i*.771,.064,z),(.05,.034,.104),.008,1)
+        a.pin('charcoal',i*.771-.031,.067,z+.027,.011,.062,0)
+        a.box('red',(i*.771,.085,z-.021),(.036,.012,.041))
+        for d in SIDES:
+            a.pin('chrome',i*.771,.062,z+d*.064,.006,.006,1)
     repeat(o,a,'load rollers and locks',[z+.271*j for j in range(25)])
     lights(o,k,s,[B+.558+1.153*j for j in range(6)])
     return 2
@@ -1192,6 +1275,13 @@ def club(a,x,z,reverse=False):
     a.pad('cmTruffle',(0,.534,.104),(.304,.194,.131),.046,2,.033)
     a.pad('cmTruffle',(0,1.042,.134),(.302,.197,.182),.059,2,.037)
     a.pad('suede',(0,1.049,.084),(.232,.181,.102),.041,2,.021)
+    # Adjustable headrest saddles and contrasting outline of the lumbar panel.
+    for d in SIDES:
+        a.pin('alloy',d*.093,.887,.129,.011,.114,1)
+        tube(a,'cmPearl',[(d*.12,.661,.066),(d*.126,.829,.064),(d*.102,.923,.062),
+             (d*.065,.952,.067),(0,.956,.072)],.003)
+        tube(a,'cmPearl',[(d*.096,.994,.033),(d*.106,1.051,.032),
+             (d*.077,1.12,.034),(0,1.128,.034)],.003)
     a.pin('chrome',-hand*.235,.61,.164,.04,-hand*.024,0)
     block(a,'cmTruffle',(-hand*.254,.613,.01),(.058,.071,.365),.033,0)
     belt(a,0,.451,0,.457,'cmCoal')

@@ -36,7 +36,7 @@
     <h1 id="deck-title">A350-900 駕駛艙</h1>
   </header>
   <model-viewer id="deck" src="models/glb/a359-cockpit.glb?v=7" alt="A350-900 駕駛艙"
-    poster="assets/a359-cockpit-preview.jpg?v=7" loading="eager" camera-controls
+    poster="assets/a359-cockpit-preview.jpg?v=7" loading="eager" camera-controls touch-action="none"
     camera-target="0m 1.03m -0.79m" camera-orbit="-2deg 78deg 3.14m" field-of-view="43deg"
     min-camera-orbit="auto 0deg 0.12m" max-camera-orbit="auto 180deg 8m" max-field-of-view="100deg"
     skybox-image="assets/a359-airfield.jpg?v=3" environment-image="neutral" exposure="0.88" interaction-prompt="none"></model-viewer>
@@ -58,6 +58,7 @@
     <button class="ed-entry" id="reset-controls">推力慢車、側桿置中</button>
   </details>
 </main>
+<script src="js/cockpit-drag.js?v=494"></script>
 <script src="js/a359-instruments.js?v=4"></script>
 <script>
   const deck = document.getElementById("deck");
@@ -69,7 +70,7 @@
     captain: phrase("機長座位","Captain’s seat","機長席"),
     runway: phrase("前方跑道","Runway ahead","前方滑走路"),
     "right-side": phrase("副駕駛側台","First officer’s side console","副操縦士席サイドコンソール"),
-    "controls-title": phrase("可動部件","Movable controls","可動部品"),
+    "controls-title": phrase("直接拖曳側桿、推力桿，或使用滑桿","Drag sticks and thrust levers or use the sliders","サイドスティックと推力レバーをドラッグ、またはスライダーで操作"),
     "reset-controls": phrase("推力慢車、側桿置中","Idle thrust and centre sticks","推力をアイドル、スティックを中立に戻す"),
     console: phrase("中央操縱台","Centre pedestal","センターペデスタル"),
     overhead: phrase("頂板","Overhead panel","オーバーヘッドパネル"),
@@ -159,6 +160,69 @@
       refreshReadings();
     });
   }
+  // Index animated descendants only. Two handles may share a glTF mesh.
+  const handles=new Map(), contacts=new Set();
+  let held=null;
+  function indexHandles(){
+    const model=deck.originalGltfJson;
+    if(!model)return;
+    handles.clear();
+    function visit(n,id){
+      const {children,mesh}=model.nodes[n];
+      if(mesh!=null){
+        if(!handles.has(mesh))handles.set(mesh,new Set());
+        handles.get(mesh).add(id);
+      }
+      for(const child of children||[])visit(child,id);
+    }
+    for(const clip of model.animations){
+      if(!controls.has(clip.name))continue;
+      for(const c of clip.channels)visit(c.target.node,clip.name.replace(/-(pitch|roll)$/,""));
+    }
+  }
+  const currentAxis=id=>controls.get(id).slider.valueAsNumber/100;
+  deck.addEventListener("pointerdown",e=>{
+    if(e.button!==0||!handles.size)return;
+    contacts.add(e.pointerId);
+    if(contacts.size>1){held=null;return;}
+    const surface=deck.surfaceFromPoint(e.clientX,e.clientY);
+    if(!surface)return;
+    const owners=handles.get(Number(surface.split(" ")[0]));
+    if(!owners)return;
+    let [id]=owners;
+    if(owners.size>1){
+      const hit=deck.positionAndNormalFromPoint(e.clientX,e.clientY);
+      if(!hit)return;
+      const left=hit.position.x<0;
+      id=id.startsWith("thrust")?(left?"thrust-left":"thrust-right"):(left?"captain":"officer");
+    }
+    const stick=!id.startsWith("thrust");
+    held={pointer:e.pointerId,id,stick,x:e.clientX,y:e.clientY,
+      start:currentAxis(stick?id+"-pitch":id),roll:stick?currentAxis(id+"-roll"):0,
+      span:CockpitDrag.span(deck.clientWidth,deck.clientHeight)};
+    e.stopImmediatePropagation();
+    deck.setPointerCapture(e.pointerId);
+  },true);
+  deck.addEventListener("pointermove",e=>{
+    if(held?.pointer!==e.pointerId)return;
+    e.stopImmediatePropagation();
+    const {id,stick,x,y,start,roll,span}=held;
+    if(stick){
+      const [r,p]=CockpitDrag.pair(roll,start,e.clientX-x,e.clientY-y,span);
+      moveAxis(id+"-roll",Math.round(100*r));
+      moveAxis(id+"-pitch",Math.round(100*p));
+    }else{
+      exteriorPose.delete(id.replace("thrust-","n1-"));
+      moveAxis(id,Math.round(100*Math.max(0,Math.min(1,start+(y-e.clientY)/span))));
+    }
+    refreshReadings();
+  },true);
+  for(const event of ["pointerup","pointercancel","lostpointercapture"]){
+    window.addEventListener(event,e=>{
+      contacts.delete(e.pointerId);
+      if(held?.pointer===e.pointerId)held=null;
+    },true);
+  }
   function moveAxis(id,v) {
     const {slider,value,min,max} = controls.get(id);
     slider.value = v;
@@ -199,6 +263,7 @@
     status.textContent = hint;
     if (axes.every(([clip]) => deck.availableAnimations.includes(clip))) {
       instruments?.dispose();
+      indexHandles();
       instruments = createA359Instruments(deck,document.getElementById("display-reading"),phrase,exteriorPose);
       panel.hidden = false;
       for (const [id,,min,max] of axes) {

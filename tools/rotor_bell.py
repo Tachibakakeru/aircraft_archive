@@ -382,6 +382,15 @@ def panel(o,k,p):
             for n in range(3):
                 rotary(a,s*(.039+.048*n),.565,-.498,.014)
         glass(o,a,'standby',-.027,.865,-.472,.101,.043,False)
+        # Raised, stepped louvre assembly, with centre control tab.
+        for s in SIDES:
+            x=s*.355
+            for j in SIDES:
+                a.box('bellInk',(x+j*.027,.685,-.473),(.008,.14,.031))
+            a.box('bellSlate',(x,.687,-.463),(.011,.114,.007))
+            a.pad('bellSteel',(x,.693,-.454),(.019,.012,.013),.005)
+            for j in range(3):
+                a.box('bellStone',(s*.193,.813+j*.005,-.491),(.04,.002,.004))
         stencil(a,'BELL505',-.223,.593,-.497,.013)
         a.pad('bellBoot',(0,.73,-.483),(.059,.192,.029),.006)
         for j in range(8):
@@ -405,7 +414,15 @@ def panel(o,k,p):
         a.pin('bellInk',-.202,.553,-.498,.026,.009)
         stencil(a,'407GXI',-.256,.557,-.496,.012,'bellInk')
         stencil(a,'ALT',.042,.867,-.474,.006)
-        bank(a,0,.691,-.498,1)
+        # Staggered inner GDU rotary encoders between the two displays.
+        for side in SIDES:
+            a.pad('bellSlate',(side*.015,.711,-.49),(.026,.16,.014),.004)
+            for n in range(3):
+                rotary(a,side*.015,.702+n*.035,-.482,.009)
+            for j in range(2):
+                a.box('bellBoot',(side*.015,.652+j*.018,-.48),(.021,.013,.012))
+        a.box('bellInk',(.089,.542,-.47),(.027,.047,.024))
+        a.box('red',(.089,.546,-.455),(.013,.023,.012))
     elif k=='bell429':
         hood([(0,.438,.958),(.145,.438,.955),(.381,.443,.921),
               (.485,.496,.885),(.537,.543,.831)],'bellSlate',.305)
@@ -413,8 +430,17 @@ def panel(o,k,p):
             glass(o,a,kind,x,.667,-.472,.157,.212)
         glass(o,a,'nav',.105,.675,-.472,.142,.137)
         glass(o,a,'touch',.105,.531,-.472,.142,.048,False)
+        # Three small standby instruments over the navigation stack.
+        a.pad('bellGraphite',(.105,.807,-.491),(.189,.065,.018),.009)
+        a.pin('bellBoot',.105,.808,-.48,.03,.012)
+        a.pin('bellSea',.105,.808,-.468,.025,.003)
+        for j in range(5):
+            y=-.0025-.005*j
+            a.box('bellOak',(.105,.808+y,-.464),(.049*cos(j*.31),.005,.002))
+        a.box('bellMoon',(.105,.808,-.462),(.047,.002,.002))
+        a.box('amber',(.105,.809,-.46),(.021,.004,.002))
         for s in SIDES:
-            dial(a,.106+s*.038,.808,-.498,.03,1.3*s)
+            dial(a,.105+s*.063,.808,-.48,.026,1.3*s)
             a.pad('bellGraphite',(s*.209,.871,-.489),(.354,.055,.026),.013)
             for n in range(3):
                 rotary(a,s*(.13+n*.088),.87,-.476)
@@ -439,6 +465,16 @@ def panel(o,k,p):
         glass(o,a,'standby',.031,.875,-.472,.103,.044,False)
         glass(o,a,'nav',0,.707,-.472,.146,.136)
         glass(o,a,'touch',0,.56,-.472,.146,.051,False)
+        # Outboard return panels below the corners of the wide hood.
+        for s in SIDES:
+            a.pad('bellSlate',(s*.627,.684,-.5),(.078,.216,.041),.017)
+            for j in range(2):
+                y=.638+.086*j
+                a.pin('bellBoot',s*.628,y,-.482,.031,.032)
+                a.pin('bellInk',s*.628,y,-.45,.022,.005)
+                a.box('bellSteel',(s*.628,y,-.444),(.035,.005,.004))
+            a.line('red',.008,(s*.628,.634,-.578),(s*.684,.629,-.563),
+                   (s*.724,.635,-.519))
     else:
         hood([(0,.553,.986),(.169,.553,.986),(.303,.553,.925),
               (.712,.553,.916),(.79,.614,.875)],'bellGraphite',.385)
@@ -453,6 +489,12 @@ def panel(o,k,p):
             a.box('red',(s*.047,.877,-.487),(.072,.035,.021))
             stencil(a,'FIRE',s*.047,.877,-.475,.012)
         glass(o,a,'standby',0,.943,-.472,.079,.045,False)
+        # Full-height central annunciator strip of the four-screen deck.
+        a.pad('bellBoot',(0,.73,-.486),(.052,.206,.025),.006)
+        for n in range(4):
+            a.box('bellSlate',(0,.687+n*.032,-.471),(.039,.025,.009))
+            for j in range(2):
+                a.box('bellPearl',(0,.684+n*.032+j*.006,-.466),(.019,.002,.002))
         for j in range(6):
             bank(a,0,.604+j*.041,-.493,2,.028)
     o.save(a,'Flight instruments')
@@ -482,6 +524,13 @@ def pedestal(o,k,p):
         # Two portrait GTC units on the angled console, with horizontal
         # dynamic surfaces on a short upright shelf under the instrument brow.
         a.pad('bellSlate',(0,.443,-.438),(.384,.207,.119),.027)
+        # Individual illuminated knobs below the two inset touch displays.
+        for side in SIDES:
+            for j in range(3):
+                x=side*(.072+.033*j)
+                a.pin('bellBoot',x,.354,-.382,.012,.018)
+                a.pin('bellMoss',x,.354,-.364,.01,.003)
+                a.pin('bellInk',x,.354,-.361,.008,.008)
         for s in SIDES:
             glass(o,a,'touch',s*.105,.445,-.353,.096,.141,False)
             rotary(a,s*.18,.433,-.378,.012)
@@ -827,11 +876,31 @@ def chair(k,p,w,crew=False):
     # Chassis and seat pan. The 505 aft pan hangs from the rear bulkhead.
     if floating:
         a.pad('bellSlate',(0,.397,.311),(w*.818,.552,.053),.029)
+        # Exposed wall pivots, spaced clevis plates and retaining bolts.
+        for s in SIDES:
+            x=s*w*.34
+            a.pad('bellGraphite',(x,.269,.276),(.059,.172,.049),.009)
+            for u in (-.021,.021):
+                a.box('bellSteel',(x+u,.287,.239),(.009,.077,.095))
+                a.pin('bellPearl',x+u,.287,.215,.013,.009*s,0)
+            a.pin('bellBoot',x-.031,.287,.215,.009,.062,0)
+            a.pin('bellPearl',x,.223,.251,.008,-.009)
         for s in SIDES:
             x=s*w*.34
             a.line('bellSteel',.018,(x,.139,.332),(x,b-.069,-.105),(x,b-.058,.298))
             a.pin('bellBoot',x-.021,b-.036,.186,.033,.042,0)
     elif bench:
+        # Vertical legs and a perforated cross-brace, including light
+        # through each hole. Cylinders on the ends of the folding tubes.
+        for side in SIDES:
+            u=side*(w/2-.05)
+            a.box('bellStone',(u,.166,.118),(.026,.243,.024))
+            a.pin('bellInk',side*w*.494,b-.052,-.162,.021,.005*side,0)
+        for yy in (.078,.12):
+            a.box('bellStone',(0,yy,.118),(w-.1,.013,.015))
+        for n in range(7):
+            u=(n-3)*(w-.117)/6
+            a.box('bellStone',(u,.099,.118),(.019,.035,.015))
         a.pin('bellGraphite',-w/2,b-.052,-.162,.026,w,0)
         a.pin('bellSteel',-w/2,b-.055,.154,.025,w,0)
         for s in SIDES:
@@ -855,6 +924,10 @@ def chair(k,p,w,crew=False):
         if k=='bell525':
             a.pad('bellGraphite',(0,b*.49,-.094),(w*.63,.184,.213),.029)
             a.pad('bellSea',(0,b*.49,-.196),(w*.56,.139,.026),.014)
+            for side in SIDES:
+                a.pad('bellMaroon',(w*.217*side,.184,-.211),(.031,.121,.008),.004)
+                a.box('bellSteel',(w*.217*side,.217,-.217),(.036,.019,.007))
+            a.box('bellMoon',(0,.225,-.211),(.091,.014,.003))
             a.box('bellApricot',(0,b*.51,-.214),(.095,.027,.009))
             a.line('bellBelt',.007,(-.044,b*.51,-.215),(0,b*.41,-.237),(.044,b*.51,-.215))
         elif k=='bell407':
@@ -919,6 +992,11 @@ def chair(k,p,w,crew=False):
     if not bench:
         for s in SIDES:
             a.pin('bellSteel',s*.063,shoulder-.012,.25,.011,.087,1)
+            if k=='bell429' and not crew:
+                # Twin individually bushed stems and the turned release button.
+                a.pin('bellGraphite',s*.063,shoulder-.011,.25,.021,.028,1)
+                a.pin('bellPearl',s*.063,shoulder+.017,.25,.019,.008,1)
+                a.pin('bellSteel',s*.063,shoulder+.005,.239,.006,-.013)
         hw=w*(.637 if k!='bell525' else .774)
         a.pad(edge,(0,top-.069,.245),(hw,.156,.128),.061,2,.029)
         a.pad(body,(0,top-.069,.198),(hw*.951,.142,.091),.056,2,.024)
@@ -1065,10 +1143,17 @@ def services(o,k,p):
         for s in SIDES:
             a.pin('bellSteel',s*.055,.583,1.252,.048,.007,1)
             a.pin('bellInk',s*.055,.590,1.252,.042,.002,1)
+            # Stepped liners and a narrow chrome rim on the drinks shelf.
+            a.pin('bellPearl',s*.055,.592,1.252,.043,.003,1)
+            a.pin('bellBoot',s*.055,.595,1.252,.039,.002,1)
+            a.pin('bellGraphite',s*.055,.597,1.252,.029,.001,1)
+            a.rod('bellTeal',(s*.109,.585,.857),(s*.109,.585,1.266),.004)
             a.box('bellSlate',(s*.369,h-.011,1.34),(.166,.029,1.483))
             for z in (.93,1.48):
                 vent(s*.369,z)
             tiedown(s*.519,1.359)
+        a.pad('bellTeal',(0,.589,1.078),(.175,.011,.186),.022,1)
+        a.pad('bellGraphite',(0,.595,1.078),(.151,.005,.159),.014,1)
         for j in range(3):
             a.box('bellGraphite',(0,.32+j*.052,1.09),(.172,.008,.017))
         lamp(0,1.382,.109,.375)
@@ -1221,6 +1306,21 @@ def cameras(o,k,p):
              '前鉸門與後滑門','Hinged entry and aft slider','前開き扉と後方スライドドア')
         view([.21,.303,3.429],[-.142,.172,3.842],74,
              '最後排與救生衣袋','Last row and vest pouches','最後列と救命胴衣収納')
+    if k=='bell505':
+        view([.028,.309,.533],[.433,.249,1.291],57,
+             '後座吊架','Aft seat brackets','後席取付金具')
+    elif k=='bell407':
+        view([-.211,.94,1.491],[0,.568,1.164],48,
+             '中央扶手與杯架','Centre armrest and cups','中央肘掛けとカップホルダー')
+    elif k=='bell429':
+        view([.143,.833,.019],[.102,.756,-.485],46,
+             '備用儀表列','Standby instruments','予備計器列')
+    elif k=='bell412':
+        view([-.162,.233,1.504],[-.561,.154,2.02],57,
+             '長椅底架','Bench bracing','ベンチの脚組み')
+    else:
+        view([.074,.846,.089],[0,.495,-.406],53,
+             '觸控台與旋鈕','Touch controllers','タッチパネルとノブ')
     return labels
 
 

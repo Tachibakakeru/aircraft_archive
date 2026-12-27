@@ -592,6 +592,92 @@ def overhead(o,d):
     o.save(a,'Overhead')
 
 
+def workstation(o,d,k):
+    """Flight bags, seat fittings and optics at the outside stations."""
+    a=Parts()
+    for s in SIDES:
+        x=d.seat*s
+        if d is DREAM:
+            # Two bearing blocks over the open combiner. N787BA has
+            # prominent overhead side vents. The -9 close-up shows the
+            # dark central grip and the frame around the projector lens.
+            for h in SIDES:
+                u=x+h*.089
+                a.pad('bezel',(u,1.602,-.564),(.058,.049,.078),.013,0)
+                a.pin('grey',u,1.593,-.567,.016,h*.036,0)
+                a.pin('alloy',u+h*.036,1.593,-.567,.008,h*.003,0)
+            a.pin('ink',x,1.587,-.53,.046,.007,1)
+            a.pin('bay',x,1.584,-.53,.028,.005,1)
+            if k=='b788':
+                a.pad('shell',(.973*s,1.731,.015),(.165,.181,.427),.062,0)
+                a.pin('alloy',.924*s,1.734,.116,.056,-s*.036,0)
+                for j in range(-4,5):
+                    a.box('rubber',(.888*s,1.734+j*.009,.116),(.006,.005,.084-.002*j*j))
+                a.pin('alloy',.922*s,1.731,-.065,.047,-s*.033,0)
+                a.pin('bezel',.889*s,1.731,-.065,.036,-s*.008,0)
+                a.pin('grey',.881*s,1.731,-.065,.024,-s*.009,0)
+            if k=='b789':
+                a.rod('charcoal',(x-.106,1.324,-.596),(x+.106,1.324,-.596),.004,8)
+                a.pad('grey',(x,1.321,-.596),(.052,.018,.014),.006)
+                for n in (-1,1):
+                    a.box('bezel',(x+n*.096,1.597,-.425),(.049,.017,.026))
+                    a.box('ivory',(x+n*.096,1.587,-.425),(.019,.004,.008))
+            if k=='b78x':
+                # Articulated tablet arm, window cable and the raised
+                # seam with latch on the upper seat-back compartment.
+                a.pin('charcoal',s*1.073,.865,-.424,.03,-s*.037,0)
+                a.pin('alloy',s*1.036,.865,-.424,.012,-s*.012,0)
+                a.line('ink',.004,(s*1.089,.919,-.441),(s*1.126,.909,-.437),
+                       (s*1.143,.744,-.384),(s*1.126,.615,-.354))
+                a.pad('ash',(x,.982,.825),(.385,.281,.032),.043)
+                a.box('bezel',(x,1.004,.842),(.331,.004,.004))
+                a.pad('charcoal',(x,1.008,.845),(.083,.023,.012),.008)
+                a.pin('chrome',x,1.006,.85,.008,.006)
+        else:
+            # Recessed window-side storage with the two edge rails and
+            # outboard sidestick elbow-rest adjuster.
+            u=s*((1.077 if d is SUPER else 1.014)+.092)
+            a.box('ink',(u,.65,.235),(.099,.01,.251))
+            for h in SIDES:
+                a.pad('grey',(u+h*.057,.653,.234),(.012,.022,.258),.005,1)
+                a.box(d.trim,(u,.654,.234+h*.12),(.109,.017,.013))
+            a.pin('bezel',x+s*.273,.64,.624,.038,s*.016,0)
+            a.pin('alloy',x+s*.289,.64,.624,.015,s*.009,0)
+            for n in range(10):
+                t=n*tau/10
+                a.pin('rubber',x+s*.288,.64+.028*cos(t),.624+.028*sin(t),.005,s*.006,0)
+            if d is XWB:
+                # F-WWYB shows the perforated demisting run along the sill.
+                for i in range(18):
+                    t=.135+.038*i
+                    a.box('charcoal',(s*(1.24+t*.094),.982+t*.057,t),(.029,.01,.014))
+                for j in (-1,1):
+                    a.box('bezel',(x+j*.117,.347,-.685),(.146,.041,.04))
+                    for u0 in (-.042,0,.042):
+                        a.box('alloy',(x+j*.117+u0,.345,-.662),(.008,.029,.007))
+                    # Isolate the heel pad at the bottom of each pedal.
+                    a.pin('alloy',x+j*.118-.076,.091,-.538,.011,.152,0)
+                    a.pin('rubber',x+j*.118-.061,.091,-.538,.012,.122,0)
+            else:
+                # A380: light-coloured drawer handles below the PFD and a
+                # hinged cover over the outboard control-bank opening.
+                a.pad('charcoal',(s*.58,.641,-.675),(.362,.052,.154),.019,1)
+                a.pad('fog',(s*.58,.646,-.587),(.251,.036,.044),.016,1)
+                a.box('bay',(s*.58,.642,-.562),(.131,.015,.008))
+                a.pad('ash',(u,.663,.272),(.098,.015,.122),.007,1)
+                a.pin('chrome',u-.056,.668,.211,.006,.112,0)
+    o.save(a,'Flight station accessories')
+    if d is DREAM and k!='b78x':
+        o.detail=('抬頭顯示器支架','HUD combiner mounts','HUD取付部',
+                  [-.346,1.337,.079],[-.55,1.465,-.555],57)
+    elif k=='a35k':
+        o.detail=('腳蹬與滑軌','Pedals and foot guides','ペダルとガイド',
+                  [.541,.385,.047],[.602,.216,-.608],58)
+    else:
+        o.detail=('左座窗側設備','Captain side station','機長席の窓側機器',
+                  [-.503,1.109,.313],[-1.012,.837,-.178],66)
+
+
 def build(o,k):
     name,d=TYPES[k]
     shell(o,d)
@@ -606,6 +692,7 @@ def build(o,k):
     instruments(o,d)
     pedestal(o,d)
     overhead(o,d)
+    workstation(o,d,k)
     o.view([0,1.379,.802],[0,.883,-.671],73)
     for s in SIDES:
         x=s*d.seat

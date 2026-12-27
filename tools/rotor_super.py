@@ -306,12 +306,30 @@ def instruments(o,s,k):
         soft(a,AL,(0,.798,-.536),(.101,.212,.02))
         a.box('superAir',(0,.752,-.524),(.089,.109,.006))
         soft(a,GREY,(0,.582,-.578),(.89,.147,.077))
+        # The lower control shelf is a separate plate, with a short red
+        # toggle on the left and a striped selector below the lamp bank.
+        soft(a,DEEP,(-.077,.582,-.541),(.465,.131,.012),.008)
+        for i in range(3):
+            for j in range(2):
+                a.box((GREEN,GOLD,BLACK)[(i+j)%3],(.003+i*.025,.627-j*.012,-.533),
+                      (.017,.006,.005))
         for sign in SIDES:
+            for d in SIDES:
+                a.pin(AL,sign*.418,.58+d*.057,-.541,.005,.007)
+                a.pin(LIGHT,sign*.063,.802+d*.095,-.542,.004,.005)
             a.pin(DEEP,sign*.386,.58,-.538,.057,.023)
-            a.pin(AL,sign*.386,.58,-.514,.035,.006)
-            for i in range(4):
-                a.box(BLACK,(sign*.386,.555+.016*i,-.507),(.045,.006,.004))
-        bank=(-.289,-.231,-.169,-.112,-.044,.021,.088,.137)
+            a.pin(AL,sign*.386,.58,-.514,.042,.006)
+            a.pin(BLACK,sign*.386,.58,-.508,.036,.005)
+            a.pin(GREY,sign*.386,.58,-.503,.023,.011)
+            a.pin(DEEP,sign*.386,.58,-.492,.015,.002)
+        a.pin(AL,-.269,.612,-.536,.017,.015)
+        a.rod(RED,(-.269,.612,-.522),(-.269,.629,-.502),.009)
+        a.box(BLACK,(-.269,.556,-.525),(.041,.034,.02))
+        a.box(GREEN,(-.269,.559,-.513),(.025,.01,.005))
+        a.pin(BLACK,-.039,.56,-.536,.022,.03)
+        for i in range(-1,2):
+            a.rod(GOLD,(-.05+.009*i,.569+.006*i,-.505),(-.03+.009*i,.551+.006*i,-.505),.002)
+        bank=(-.211,-.146,-.087,.026,.108)
     elif k=='h175':
         contour=[(0,1.099),(.184,1.095),(.269,1.053),(.561,.99),(.658,.972),(.68,.923)]
         pods=[(.29,.814,.157,.205),(.521,.814,.157,.205)]
@@ -320,7 +338,16 @@ def instruments(o,s,k):
         for sign in SIDES:
             a.pin(BLACK,sign*.155,1.01,-.561,.034,.035)
             a.pin(AL,sign*.155,1.01,-.526,.025,.007)
+            a.pin(DEEP,sign*.155,1.01,-.519,.022,.009)
+            for j in range(-1,2):
+                a.box(GREY,(sign*.155,1.01+j*.009,-.509),(.034,.003,.004))
+            for j in SIDES:
+                a.pin(AL,sign*.071,1.022+.01*j,-.533,.003,.006)
         a.box(DEEP,(0,1.022,-.545),(.162,.036,.029))
+        # Recess at the side of the central display holds a silver latch.
+        soft(a,BLACK,(-.177,.838,-.535),(.036,.145,.036),.008)
+        a.pin(GREY,-.177,.825,-.519,.013,.014)
+        a.rod(LIGHT,(-.177,.825,-.505),(-.142,.84,-.497),.005)
         bank=tuple(.045*i for i in range(-4,5))
     elif k=='h215':
         contour=[(0,1.089),(.382,1.065),(.624,1.022),(.689,.975),(.712,.897)]
@@ -328,6 +355,15 @@ def instruments(o,s,k):
         extras=[('nav',0,.861,.143,.111),('eng',0,.673,.142,.098),
                 ('standby',.158,.602,.056,.053)]
         y0=.55
+        # Quick reference card clipped alongside the right backup screen.
+        a.box(LIGHT,(.271,.598,-.551),(.062,.082,.014))
+        a.box(AL,(.271,.64,-.54),(.032,.013,.014))
+        for j in range(7):
+            a.box(GREY,(.27,.626-.009*j,-.543),(.044-.005*(j%3),.003,.002))
+        for side in SIDES:
+            a.box(DEEP,(side*.48,.967,-.548),(.113,.039,.022))
+            for j in range(4):
+                a.box(LIGHT,(side*.48+(j-1.5)*.021,.967,-.536),(.016,.004,.003))
         for u in range(-3,4):
             for v in range(4):
                 a.box(BLACK,(u*.024,.963+v*.019,-.539),(.021,.016,.028))
@@ -340,6 +376,17 @@ def instruments(o,s,k):
         y0=.514
         soft(a,DEEP,(0,1.003,-.551),(.277,.089,.035))
         a.box(RED,(.195,.982,-.538),(.085,.022,.022))
+        # Two rows of guarded selectors between the small lower displays.
+        a.box(BLACK,(0,.589,-.544),(.114,.093,.029))
+        for side in SIDES:
+            a.line(AL,.004,(side*.047,.553,-.531),(side*.047,.553,-.507),
+                   (side*.047,.627,-.507),(side*.047,.627,-.531))
+            for j in range(3):
+                x=(j-1)*.029
+                a.pin(GREY,x,.59+.018*side,-.531,.011,.014)
+                a.rod(AL,(x,.59+.018*side,-.518),(x,.584+.018*side,-.502),.004)
+            for i in range(4):
+                a.pin(AL,side*(.064+i*.126),1.065-i*.009,-.558,.004,.008)
         bank=(-.588,-.53,-.47,-.404,-.347,.347,.407,.465,.526,.583)
     else:
         contour=[(0,1.184),(.196,1.168),(.467,1.066),(.681,1.049),(.749,1.013),(.759,.94)]
@@ -351,6 +398,20 @@ def instruments(o,s,k):
         for j in (-1,0,1):
             a.box(RED,(j*.057,1.127,-.534),(.047,.032,.027))
             a.box(BLACK,(j*.057,1.127,-.519),(.038,.021,.006))
+        # Three standby instruments sit beneath the warning lights. The
+        # right-hand one has a two-colour horizon and pitch reference.
+        for side in SIDES:
+            gauge(a,.071*side-.071,1.043,-.557,.035)
+            a.pin(BLACK,.247*side,1.043,-.561,.032,.028)
+            a.pin(GREY,.247*side,1.043,-.533,.019,.006)
+        u=.142
+        a.pin(AL,u,1.043,-.557,.035,.012)
+        a.pin(BLACK,u,1.043,-.545,.031,.008)
+        for side,col in ((-1,'superPlum'),(1,'superSky')):
+            skin(a,col,[(u+.026*cos(t),1.043+side*.026*sin(t),-.537)
+                        for t in np.linspace(0,pi,12)],(0,0,.003))
+            a.box(LIGHT,(u+side*.013,1.043,-.532),(.019,.003,.002))
+        a.pin(GOLD,u,1.043,-.533,.003,.004)
         gauge(a,0,.582,-.542,.042)
         bank=()
     # Swept glare shield with eyebrow rolled over the panel face.
@@ -365,15 +426,15 @@ def instruments(o,s,k):
         for i,(u,y,w,h) in enumerate(pods):
             kind='pfd' if i else 'eng' if k=='s92' or (k=='h160' and sign<0) else 'nav'
             screen(o,a,kind,u*sign,y,-.512,w,h)
-        if k in ('h215','h225','s92'):
-            for u in ((.064,.147) if k=='s92' else (.289,.366)):
-                gauge(a,u*sign,1.041 if k=='s92' else .985 if k=='h215' else 1.009,-.557,.031)
+        if k in ('h215','h225'):
+            for u in (.289,.366):
+                gauge(a,u*sign,.985 if k=='h215' else 1.009,-.557,.031)
         for j in range(6):
             a.pin(AL,sign*(.08+j*.095),contour[0][1]-.027-j*.009,-.478,.003,.016)
     for kind,x,y,w,h in extras:
         screen(o,a,kind,x,y,-.505,w,h,False)
     for i,x in enumerate(bank):
-        y={'h160':.583,'h175':.666,'h215':.605,'h225':.586}[k]
+        y=(.564 if i==3 else .583) if k=='h160' else {'h175':.666,'h215':.605,'h225':.586}[k]
         z=-.533
         a.box(DEEP,(x,y,z-.014),(.047,.069,.039))
         if i%3==0:
@@ -1014,6 +1075,14 @@ def lounge(o,s,view):
         soft(a,AL,(0,.337,z),(.189,.524,.53),.069,0)
         soft(a,'superOcean',(0,.341,z-.008*sign),(.17,.525,.543),.071,0)
         soft(a,'superPearl',(0,.344,z-.017*sign),(.045,.529,.55),.075,0)
+        # Polished waterfall trim continues over the curved end of each console.
+        for d in SIDES:
+            a.line(AL,.006,*[(d*.03,.539+.069*sin(t),z-sign*(.227+.068*cos(t)))
+                             for t in np.linspace(0,pi/2,7)],(d*.03,.61,z+.061*sign))
+        for j in range(3):
+            a.box(AL,(0,.482-.056*j,z-.296*sign),(.052,.048,.011))
+            a.box(DEEP,(0,.482-.056*j,z-.303*sign),(.035,.026,.005))
+            a.box(LIGHT,(0,.481-.056*j,z-.306*sign),(.018,.004,.003))
         for side in SIDES:
             a.box(BLACK,(side*.05,.607,z-.131*sign),(.058,.01,.111))
             a.box('superMap',(side*.05,.613,z-.132*sign),(.048,.004,.096))
@@ -1028,8 +1097,6 @@ def lounge(o,s,view):
                 u=x+.263*d
                 soft(a,'superPearl',(u,.442,z),(.09,.415,.557),.084,0)
                 soft(a,'superWhite',(u,.642,z),(.092,.061,.463),.029,1)
-                a.pin(AL,u,.572,z-.28*sign,.021,-sign*.012)
-                a.box(LIGHT,(u,.572,z-.293*sign),(.012,.022,.005))
             a.loft('superPearl',[[(x+u,y,base+sign*off+v) for u,v in arc(w,.156,.062)]
                    for w,y,off in ((.51,.365,-.093),(.55,.685,-.05),(.484,.975,.014),
                                    (.451,1.069,.026),(.399,1.096,.031))])
@@ -1037,6 +1104,13 @@ def lounge(o,s,view):
             soft(a,'superPearl',(x,.744,base-.169*sign),(.324,.47,.018),.051)
             for d in SIDES:
                 a.pin(AL,x+.101*d,1.078,base,.011,.095,1)
+                a.line('superDove',.003,(x+d*.11,.512,base-.179*sign),
+                       (x+d*.131,.748,base-.179*sign),(x+d*.128,.967,base-.179*sign))
+                # Chrome rectangular armrest switches, with recessed ends.
+                u=x+.263*d
+                soft(a,AL,(u,.544,z-.283*sign),(.044,.107,.014),.012)
+                a.box(GREY,(u,.544,z-.291*sign),(.025,.075,.006))
+                a.box(LIGHT,(u,.554,z-.296*sign),(.019,.029,.007))
             soft(a,'superWhite',(x,1.197,base),(.365,.188,.172),.068)
             belt(a,WEB,[(x+v,.45+.044*abs(v),z+.05*sign) for v in (-.225,-.137,0,.137,.225)],.041,2)
             soft(a,AL,(x,.466,z+.049*sign),(.084,.029,.056),.021,1)
@@ -1046,6 +1120,7 @@ def lounge(o,s,view):
     view([.019,1.071,B+1.958],[0,.79,B+.222],80,'前排與駕駛艙','Forward pair','前列と操縦室')
     view([-.507,1.069,B+1.211],[.88,.761,B+.934],79,'全景滑門','Panoramic slider','パノラマドア')
     view([-.52,1.115,B+1.384],[.015,.477,B+2.03],72,'座間櫃與地毯','Centre cabinet','センターキャビネット')
+    view([.281,.812,B+1.356],[.009,.518,B+1.826],57,'扶手與控制面板','Armrest controls','肘掛けと操作パネル')
     return 6
 
 
@@ -1078,6 +1153,14 @@ def offshore(o,s,view):
                   ((-1,.144,1.006,.013),(-1,.091,1.201,.035),(-1,.077,1.216,.036),
                    (1,.077,1.216,.036),(1,.091,1.201,.035),(1,.144,1.006,.013))]
             a.line('superStrap',.031,*loop)
+            # Two sockets anchor the trapezoid, with separate belt rollers
+            # projecting through the top of the dark offshore seat back.
+            for side in SIDES:
+                u=x+.139*side
+                a.pin(GREY,u,.986,p+.018*sign,.036,.054,1)
+                a.pin(AL,u,1.008,p+.018*sign,.038,.013,1)
+                a.box(BLACK,(x+.109*side,.966,p-.079*sign),(.075,.043,.029))
+                a.pin(LIGHT,x+.109*side-.032,.953,p-.097*sign,.009,.064,0)
             harness(a,x,p-.023*sign,sign,.407,.547,.955,'superAir')
             soft(a,'superDenim',(x,.655,p+.079*sign),(.312,.223,.046),.019)
             a.box(AL,(x,.749,p+.105*sign),(.267,.016,.004))
@@ -1090,6 +1173,7 @@ def offshore(o,s,view):
     view([0,1.127,B+3.44],[0,.771,B+2.262],83,'後艙反向席','Aft facing seats','後ろ向きの座席')
     view([-.62,1.097,B+1.073],[1,.782,B+1.65],79,'海上運輸滑門','Offshore boarding','洋上輸送用ドア')
     view([.286,1.126,B+2.915],[-.461,.728,B+3.861],73,'頭枕與四點式安全帶','Harness and headrest','ヘッドレストとハーネス')
+    view([.409,1.117,.116],[.001,.863,-.523],61,'中央螢幕與通風口','Centre display and vents','中央画面と吹出口')
     return 18
 
 
@@ -1144,6 +1228,11 @@ def utility(o,s,view):
             a.rod(AL,(.036*d,.916,z0),(.036*d,.916,z1),.024)
             a.rod(GREY,(.036*d,.352,z0),(.036*d,.352,z1),.026)
             a.rod(AL,(.44*d,.394,z0),(.44*d,.394,z1),.021)
+            # Outer canvas wraps and clamp pairs at the end of each removable rail.
+            for t in (z0,z1):
+                a.pin(BLACK,.44*d,.394,t-.026,.027,.052)
+                a.pin(AL,.44*d,.394,t-.029,.017,.058)
+                a.line(AL,.012,(.439*d,.397,t),(.29*d,.536,t),(.043*d,.543,t))
         for i in range(count+1):
             z=z0+i*.478
             a.rod(AL,(0,.342,z),(0,.899,z),.019)
@@ -1157,6 +1246,10 @@ def utility(o,s,view):
                 if i==count:
                     continue
                 t=z+.239
+                for j in SIDES:
+                    a.pin('superStrap',.44*d,.394,t+.139*j-.056,.029,.112)
+                    a.box('superStrap',(.405*d,.415,t+.139*j),(.083,.011,.112))
+                    a.pin(AL,.403*d,.42,t+.139*j,.009,.007,1)
                 # Stitched, bowed fabric, with edge binding and top loops.
                 for vertical in (True,False):
                     path=[]
@@ -1186,6 +1279,11 @@ def utility(o,s,view):
                  'superSignal' if d>0 and not i else 'superQuilt')
         belt(a,GOLD,[(d*.734,.012,B+4.527),(d*.614,.805,B+4.527),(d*.097,.805,B+4.527),
                      (d*.04,.012,B+4.527)],.046,2)
+        for side in SIDES:
+            a.box(GREY,(d*.338,.829,B+4.527+side*.028),(.132,.05,.012))
+        a.pin(AL,d*.362,.841,B+4.486,.022,.082)
+        a.line(AL,.009,(d*.36,.84,B+4.496),(d*.247,.886,B+4.496),
+               (d*.247,.886,B+4.558),(d*.36,.84,B+4.558))
     rim(a,AL,(0,.011,B+1.974),.094)
     a.pin('superMap',0,.025,B+1.974,.058,.01,1)
     o.save(a,'Cabin sling seats and freight')
@@ -1194,6 +1292,7 @@ def utility(o,s,view):
     view([-.515,1.138,B+3.891],[-.281,.609,B+1.444],79,'帆布椅與繫帶','Sling seats','帆布シート')
     view([-.552,1.209,B+2.856],[.896,.88,B+2.526],81,'雙窗貨運滑門','Twin-light slider','二連窓のスライドドア')
     view([.23,1.113,B+3.632],[-.048,.454,B+4.731],75,'繫留貨箱與尾艙','Lashed freight','積荷と後部区画')
+    view([.642,.855,B+1.951],[.29,.388,B+1.47],68,'帆布椅固定架','Removable seat frame','着脱式座席の支持部')
     return 16
 
 
@@ -1273,7 +1372,20 @@ def sar(o,s,view):
             for d in SIDES:
                 a.rod(BLACK,(u,y,t+1.043*d),(u,y,t+.883*d),.026)
         soft(a,'superSignal',(-.453,y,t),(.56,.077,1.903),.083,1)
-        soft(a,'superLight',(-.453,y+.054,t),(.51,.068,1.826),.075,1)
+        soft(a,'superSignal',(-.453,y+.054,t),(.51,.068,1.826),.075,1)
+        # Open rectangular grips, end plates and the fixed support shoes on
+        # the three orange litter trays seen in the maker's SAR photograph.
+        for d in SIDES:
+            v=t+d*.97
+            for side in SIDES:
+                a.box('superMedic',(-.454+side*.135,y+.031,v),(.094,.145,.039))
+                a.pin(AL,-.454+side*.135,y+.037,v+d*.018,.021,d*.008)
+                a.box('superMedic',(-.454,y+.031+side*.057,v),(.187,.031,.039))
+            a.box(AL,(-.454,y-.063,v-d*.106),(.593,.024,.254))
+            a.box('superPearl',(-.735,y-.014,t+d*.804),(.083,.183,.111))
+            a.pin(GREY,-.738,y-.009,t+d*.855,.034,d*.021)
+            a.pin(BLACK,-.738,y-.009,t+d*.874,.018,d*.012)
+            a.line(AL,.014,(-.735,y-.089,t+d*.804),(-.638,y-.071,v),(-.183,y-.071,v))
         soft(a,'ivory',(-.453,y+.128,t+.692),(.383,.107,.295),.072,1)
         for offset in (-.586,.006,.479):
             belt(a,WEB,[(u,y+dy,t+offset) for u,dy in
@@ -1304,6 +1416,7 @@ def sar(o,s,view):
     view([-.065,1.071,B+1.291],[-.504,.847,B+.539],74,'光電任務站','Sensor console','センサー操作卓')
     view([.679,1.119,B+3.138],[-.455,.646,B+2.968],89,'三層擔架','Stacked stretchers','三段担架')
     view([.013,1.067,B+2.485],[.717,.801,B+3.078],89,'吊掛口與手控器','Hoist door and pendant','ホイスト扉と操作器')
+    view([-.16,.984,B+4.672],[-.461,.695,B+3.983],77,'擔架握把與支座','Litter grips and mounts','担架の取っ手と固定具')
     return 10
 
 
@@ -1337,6 +1450,13 @@ def ramp(o,s):
         a.box(WEB,(u,.849,end+.023),(.026,1.589,.013))
         for j in range(2):
             a.box(AL,(u,.436+j*.839,end+.014),(.047,.046,.016))
+            a.pin(BLACK,u,.436+j*.839,end+.006,.013,-.007)
+            a.box(WEB,(u,.402+j*.839,end+.001),(.018,.056,.006))
+        # Individual anchors and return loops between net and ramp ceiling.
+        a.line(WEB,.011,(u,1.613,end+.026),(u,1.67,end+.032),
+               (u,1.701,end+.088),(u,1.622,end+.079),(u,1.58,end+.025))
+        a.pin(AL,u-.032,1.692,end+.061,.018,.064,0)
+        a.box(GREY,(u,1.73,end+.076),(.081,.066,.04))
     for i in range(8):
         a.box(WEB,(0,.089+i*.216,end+.021),(1.66,.03,.015))
     a.box(GREY,(0,1.696,end),(.64,.095,.085))
@@ -1401,6 +1521,7 @@ def transport(o,s,view):
     view([.219,1.394,B+5.762],[.158,.863,B+1.569],78,'偏置走道','Offset aisle','偏心した通路')
     view([-.46,1.194,B+.929],[.929,.869,B+.491],79,'右舷登機口','Starboard entrance','右舷の乗降口')
     view([.209,1.435,B+5.156],[0,.775,B+6.119],79,'尾坡道與行李網','Rear ramp and cargo net','後部ランプと貨物ネット')
+    view([.281,1.239,.195],[.002,1.049,-.538],46,'備用儀表與警示燈','Standby instruments','予備計器と警告灯')
     return 21
 
 def build(o,k):

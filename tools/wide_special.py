@@ -20,17 +20,28 @@ def tube(p,m,r,*points,sides=6):
         u/=np.linalg.norm(u)
         v=np.cross(d,u)
         rows.append([point+r*(cos(a)*u+sin(a)*v) for a in np.arange(sides)*(2*pi/sides)])
+    # Cable loops can end behind their own first tangent. The ring
+    # frames already follow the local tangent at each plug.
+    faces=p.groups[m][1]
+    first=len(faces)
     p.loft(m,rows)
+    if np.dot(tangent[0],np.subtract(points[-1],points[0]))<0:
+        faces[first:]=[(i,k,j) for i,j,k in faces[first:]]
 
 
-def enclosure(p, w, h, front, rear, floor, wall, stair=False):
+def enclosure(p, w, h, front, rear, floor, wall, stair=False, ports=False):
     # Solid, overlapping returns around the full perimeter, including end caps.
     z = (front+rear)/2
     length = rear-front+.08
     p.box(floor, (0,-.025,z), (2*w+.1,.05,length))
     p.box(wall, (0,h+.025,z), (2*w+.1,.05,length))
     for s in (-1,1):
-        p.box(wall, (s*(w+.02),h/2,z), (.04,h+.04,length))
+        if ports:
+            # The 777-9 liner itself spans the window belt.
+            for lo,hi in ((-.02,.3),(1.55,h+.02)):
+                p.box(wall,(s*(w+.02),(lo+hi)/2,z),(.04,hi-lo,length))
+        else:
+            p.box(wall, (s*(w+.02),h/2,z), (.04,h+.04,length))
         if stair and s == 1:
             continue
         p.box(wall, (0,h/2,z+s*(length/2-.02)), (2*w+.04,h+.04,.04))
@@ -311,7 +322,7 @@ def tail_galley(o):
 
 def test_lab(o):
     p=Parts()
-    enclosure(p,2.91,2.64,21,26.86,'bay','shell')
+    enclosure(p,2.91,2.64,21,26.86,'bay','shell',ports=True)
     # Independent liners with exposed foil, frames and overhead wire runs.
     for s in (-1,1):
         p.box('dark',(s*2.85,.151,23.93),(.145,.3,5.86))
@@ -320,12 +331,24 @@ def test_lab(o):
                    (s*2.763,.1+i*.053,21.),(s*2.763,.1+i*.053,26.86))
         for i in range(9):
             z=21.33+i*.65
-            p.box('silk',(s*2.863,.925,z),(.12,1.25,.644))
-            for x,m,w,h in ((2.793,'chrome',.382,.535),(2.776,'alloy',.318,.474),
-                            (2.763,'ink',.303,.461),(2.755,'lamp',.279,.435)):
-                # Low-poly oval, opaque daylight backing at the window reveal.
-                p.loft(m,[[(s*u,1.084+y,z+a) for y,a in arc(h,w,.129,4)]
-                          for u in (x,x+.024)])
+            # The exposed liner, fixing flange, seal and exterior return
+            # form one hollow reveal. Only the outside of the frame is solid.
+            def loop(x,w,h,r,y=1.084):
+                return [(s*x,y+v,z+u) for u,v in arc(w,h,r,6)]
+            last=loop(2.805,.65,1.25,.004,.925)
+            for mat,ring in (('silk',loop(2.803,.409,.572,.161)),
+                             ('chrome',loop(2.784,.38,.539,.154)),
+                             ('alloy',loop(2.769,.318,.474,.143)),
+                             ('ink',loop(2.787,.291,.448,.134)),
+                             ('grey',loop(2.951,.285,.443,.13))):
+                v,f=p.groups[mat]
+                n,b=len(ring),len(v)
+                v.extend(last+ring)
+                for j in range(n):
+                    u,w=b+j,b+(j+1)%n
+                    for face in ((u,w,w+n),(u,w+n,u+n)):
+                        f.append(face if s>0 else face[::-1])
+                last=ring
             for j in range(3):
                 y=1.55+.272*j
                 x=2.89-.13*j-.034*j*j
