@@ -18,8 +18,10 @@ def collision(k, steps):
     light = m.get('light', False)
     airliner = m.get('airliner',False)
     rotor=m.get('rotor',False)
-    if rotor:
-        assert {'collective','yaw','crew_door'} <= channels
+    ga=m.get('ga',False)
+    limits={c['id']:c['min'] for c in exterior['controls']}
+    if ga or rotor:
+        if rotor:assert {'collective','yaw','crew_door'} <= channels
         assert len(m['views'])==len(m['labels'])>=8 and m['displays']
         assert all(0<view['fov']<110 for view in m['views'])
         assert len({e['name'] for e in m['meshes']})==len(m['meshes']), (k,'duplicate mesh names')
@@ -50,7 +52,18 @@ def collision(k, steps):
                 tris=xy[f]
                 faces.append((tris.min(1),tris.max(1),xy,f))
     assert set(parts)==set(joints)
-    if rotor:
+    if ga:
+        used={j['channel'] for j in m['rig']}
+        required={'display','light','ailerons','rudder'}
+        if 'flaps' in channels:required.add('flaps')
+        if m['group']=='sail':required.add('spoilers')
+        if m['engines']:required.add('power')
+        assert required <= used <= channels | {'display','light','power'}, (k,used,required)
+        assert used & {'crew_door','canopy','cabin_doors','cargo_aft','service_door'}, k
+        assert len(joints)==len(m['rig']) and m['seats']>0 and m['width']>0 and m['height']>0
+        assert all(j.get('pitch') or j.get('slide') for j in joints.values() if j['channel']=='ailerons')
+        assert all(len({label[i] for label in m['labels']})==len(m['views']) for i in range(3)), (k,'camera labels')
+    elif rotor:
         required={'display','light','ailerons','collective','yaw'}
         used={j['channel'] for j in m['rig']}
         assert required <= used <= required | {'power'} | ({'crew_door','cabin_doors'} & channels), (k,used)
@@ -136,7 +149,7 @@ def collision(k, steps):
         nearby_lo=np.array([x[0] for x in bounds]).reshape(-1,3)
         nearby_hi=np.array([x[1] for x in bounds]).reshape(-1,3)
         both=j['channel']=='ailerons'
-        for u in np.linspace(-1 if both or j['channel']=='yaw' else 0,1,steps):
+        for u in np.linspace(-1 if both or j['channel']=='yaw' or (ga and limits.get(j['channel'])==-1) else 0,1,steps):
             rot = np.array(Matrix.Rotation(u*j['angle'],3,Vector(j['ax'])))
             for tilt in ([-1,-.5,0,.5,1] if both else [0]):
                 aim=np.array(Matrix.Rotation(tilt*j.get('pitch',0),3,'X'))@rot

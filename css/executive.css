@@ -55,3 +55,28 @@ body.ex-active > :not(#scene,.ex-room,script) {visibility:hidden!important;point
   .ex-sliders label span{white-space:normal}
   .ex-sliders input{order:1;flex-basis:100%;margin:1px 0}
 }
+
+/* Compact cockpits can expose a canopy, a baggage door and eight axes.
+   Leave the sight line and the exterior exit accessible on a small screen. */
+.ex-ga .ex-actions{max-height:calc(100dvh - var(--strip-h,48px) - 92px);overflow:auto;overscroll-behavior:contain}
+.ex-ga .ex-sliders{width:100%;max-width:750px}
+.ex-ga .ex-sliders input{cursor:ew-resize;min-height:24px;margin:0}
+.ex-ga .ex-sliders label{min-width:0}
+@media (pointer:coarse){
+  .ex-ga button,.ex-ga .ex-sliders input{min-height:44px}
+  .ex-ga button{min-width:44px}
+}
+@media(max-height:570px),(max-width:680px){
+  .ex-ga .ex-strip{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;overscroll-behavior-x:contain}
+  .ex-ga .ex-strip button{flex:none}
+  .ex-ga .ex-actions{flex-direction:column-reverse;flex-wrap:nowrap;justify-content:flex-start}
+  .ex-ga .ex-sliders{flex:none;max-height:calc(100dvh - var(--strip-h,54px) - 162px);overflow:auto;overscroll-behavior:contain}
+  .ex-ga .ex-switches{flex:none;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}
+  .ex-ga .ex-switches button{flex:none}
+  .ex-ga .ex-sliders,.ex-ga .ex-switches{max-width:100%}
+  .ex-ga .ex-name{min-width:0}
+}
+@media(max-height:380px){
+  .ex-ga .ex-actions{max-height:calc(100dvh - var(--strip-h,54px) - 75px)}
+  .ex-ga .ex-sliders{max-height:max(64px,calc(100dvh - var(--strip-h,54px) - 143px))}
+}

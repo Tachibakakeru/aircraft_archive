@@ -1478,3 +1478,9 @@ node tools/check_takeoff.cjs ../models_src/qa309/node_modules/three/build/three.
 - [直升機內裝索引](rotor-interiors.md) 連到六份逐型資料。圖鑑外部 210／210，獨立雙艙模組 138／210。兩座機保留雙座和置物區，醫療、搜救、勤務、海上運輸、商務與試展示配置分開標示。席次含駕駛，不能用最大載客量推算座椅排數。
 - `python tools/rotor_interiors.py <id>` 建立公尺制艙內模型。`data/<id>.json` 用 `interior: "rotor"`，以 `viewer.html?model=h145&interior=1` 進入。各型依 `labels` 和 `views` 配對，後段可有額外飛控或艙門鏡位。旋翼轉速、總距、腳蹬與已綁定的門沿用外模通道。週期變距桿兩軸只在艙內使用，勿誤接外部水平安定面。
 - 驗收用 Blender 背景執行 `tools/check_executive_interiors.py`、`tools/export_executive_interiors.py`，在 `--` 後附機型。斜鉸鏈用單一軸角，雙軸桿另按駕駛艙 X 軸疊加俯仰。用 `node tools/check_rotor_interiors.cjs <Three.js r128 CommonJS 路徑>` 比對網頁變換，用 `python tools/check_interior_reuse.py` 檢查整艙、儀表台、中央台與原點移到鉸鏈後的操縱桿。安全帶跨越椅背時逐段調整帶面方向，窗框各角參數與門的開孔、行程要分開檢查。
+
+### 32 型商務、通航與滑翔機內裝（v487）
+
+- `data/<id>.json` 的 `interior: "ga"` 啟用逐型鏡位，`viewer.html?model=pc24&interior=2` 開啟 PC-24 全景。第六鏡為客艙、貨艙、座椅或後座。完整索引、參考照片、配置及重建方式見 [雙艙文件](ga-interiors.md)。本機獨立內裝共 170／210，未接這套入口的 40 型中包含舊式內部幾何及兩型概念示意。
+- `tools/ga_interiors.py` 依組別呼叫六支 `ga_*.py`。使用外模通道、實際正負範圍與門名。無動力滑翔機不顯示動力。串列雙座分開判斷副螢幕，`js/ga-instruments.js` 只以靜止展示配合目前操縱量，網頁才有動態儀表。維護時先檢查是哪個次型及哪一套選配，不能以載客上限決定展示座數。
+- 變更要同步重建內裝 JSON、Blender 和 GLB，跑 `check_executive_interiors.py`、`check_interior_reuse.py` 和 `check_rotor_interiors.cjs`（同時涵蓋 rotor 與 ga）。除駕駛艙、客艙完整幾何外，須把操縱件移回局部支點比較。保留同系硬體要註明依據，檢查前後座、側板的凹截面封端、門框、活動手柄與座墊間隙。

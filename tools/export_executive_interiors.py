@@ -60,6 +60,10 @@ def interior(path):
                 p.inputs['Emission Strength'].default_value = .75
         return mats[name]
 
+    signed = {'ailerons','yaw'}
+    if data.get('ga'):
+        exterior = json.loads((ROOT/'models'/path.name).read_bytes())
+        signed.update(c['id'] for c in exterior['controls'] if c['min'] < 0)
     for j in data['rig']:
         joint = link(j['id'])
         pivots[j['id']] = joint
@@ -73,7 +77,7 @@ def interior(path):
             keys[1:1]=[(17,.5,0)]
             keys[4:4]=[(75,.5,0)]
         for frame, u, pitch in keys:
-            if j['channel'] not in ('ailerons','yaw'):
+            if j['channel'] not in signed:
                 u = max(0, u)
             joint.location = blender(j['pv']) + (pitch if j['channel']=='ailerons' else u)*blender(j['slide'] or [0,0,0])
             joint.rotation_mode = 'QUATERNION'
@@ -113,7 +117,15 @@ def interior(path):
                 vs.append((x+(u+du*i-.5)*w,-z-layer*.00015,y+(v+dv*l-.5)*h))
             fs.append(tuple(range(index,index+4)))
             colors.append(c)
-        if d['kind']=='dial':
+        if d['kind']=='vario':
+            for i in range(41):
+                angle=(i-20)*.112
+                for j in range(3 if i%4==0 else 1):
+                    r=.414-.025*j
+                    tile(2,.491-r*math.cos(angle),.49+r*math.sin(angle),.018,.02)
+            tile(3,.124,.491,.38,.018,1)
+            tile(3,.47,.47,.06,.06,1)
+        elif d['kind']=='dial':
             for i in range(56):
                 angle=2.28+i*.089
                 for j in range(3 if i%5==0 else 1):
@@ -130,7 +142,7 @@ def interior(path):
                 for u in (.05,.885):
                     tile(2,u,.18+i*.079,.066,.009)
             tile(3,.29,.48,.42,.017,2)
-        elif d['kind']=='nav':
+        elif d['kind'] in ('nav','sail'):
             for i in range(16):
                 tile(2,.48+.12*math.sin(i*.4),.09+i*.049,.021,.033)
             tile(3,.44,.05,.12,.02)
