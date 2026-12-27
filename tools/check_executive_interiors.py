@@ -15,8 +15,11 @@ def collision(k, steps):
     m = json.loads((ROOT/'models/interiors'/(k+'.json')).read_bytes())
     exterior = json.loads((ROOT/'models'/(k+'.json')).read_bytes())
     channels = {c['id'] for c in exterior['controls']}
-    assert {'flaps', 'spoilers', 'gear', 'ailerons'} <= channels
-    assert len(m['views']) in [8, 9] and sum(d['kind']=='pfd' for d in m['displays']) == 2
+    light = m.get('light', False)
+    assert {'flaps', 'elevators', 'ailerons'} <= channels
+    if not light:
+        assert {'spoilers','gear'} <= channels
+    assert len(m['views']) in [8, 9] and sum(d['kind']=='pfd' for d in m['displays']) >= (1 if light else 2)
     joints = {r['id']: r for r in m['rig']}
     static, parts = [], {}
     faces=[]
@@ -35,18 +38,27 @@ def collision(k, steps):
             tris=v[f]
             faces.append((tris.min(1),tris.max(1),v,f))
     assert set(parts)==set(joints)
-    assert {'display','light','ailerons','flaps','spoilers','power','table'}=={j['channel'] for j in joints.values()}
-    assert len(joints)==8 and all(0 < view['fov'] < 110 for view in m['views'])
-    assert sum(e.get('joint')=='Club table' for e in m['meshes'])>=2
-    # Every actual cabin opening should be clear at its centre (irrespective of furnishings).
-    from executive_interiors import SPECS
-    spec=SPECS[k]
-    lining=[obj for name,_,_,obj in static if name in ('Club cabin shell','Club cabin bone','Club cabin edge','Club cabin chrome')]
-    for sign in (-1,1):
-        for i in range(spec.windows):
-            origin = Vector((sign*(spec.width*.5-.14),spec.height*.561+.065,2+(i+.5)*spec.length/spec.windows))
-            for obj in lining:
-                assert obj.ray_cast(origin, Vector((sign,0,0)),.26)[0] is None, (k,i,sign)
+    if light:
+        assert {'display','light','ailerons','flaps','power','vent'} == {j['channel'] for j in joints.values()}
+        assert len(joints)==8 and len(m['views'])==9 and m['gear']==('gear' in channels)
+        assert all(0 < view['fov'] < 110 for view in m['views'])
+        for origin in m['ports']:
+            for name,_,_,obj in static:
+                if name.startswith('Sidewall'):
+                    assert obj.ray_cast(Vector(origin),Vector((np.sign(origin[0]),0,0)),.21)[0] is None,(k,origin,name)
+    else:
+        assert {'display','light','ailerons','flaps','spoilers','power','table'}=={j['channel'] for j in joints.values()}
+        assert len(joints)==8 and all(0 < view['fov'] < 110 for view in m['views'])
+        assert sum(e.get('joint')=='Club table' for e in m['meshes'])>=2
+        # Every actual cabin opening should be clear at its centre (irrespective of furnishings).
+        from executive_interiors import SPECS
+        spec=SPECS[k]
+        lining=[obj for name,_,_,obj in static if name in ('Club cabin shell','Club cabin bone','Club cabin edge','Club cabin chrome')]
+        for sign in (-1,1):
+            for i in range(spec.windows):
+                origin = Vector((sign*(spec.width*.5-.14),spec.height*.561+.065,2+(i+.5)*spec.length/spec.windows))
+                for obj in lining:
+                    assert obj.ray_cast(origin, Vector((sign,0,0)),.26)[0] is None, (k,i,sign)
     for i, view in enumerate(m['views']):
         origin = Vector(view['eye'])
         look = (Vector(view['target'])-origin).normalized()
@@ -58,7 +70,7 @@ def collision(k, steps):
     upper_bounds=np.array([item[2] for item in static])
     for name, meshes in parts.items():
         j = joints[name]
-        points = []
+        sweeps = {}
         # Prune static triangles just once by the circumscribed sphere
         # of the full moving group, including telescoping travel.
         origin=np.asarray(j['pv'])
@@ -81,11 +93,16 @@ def collision(k, steps):
             rot = np.array(Matrix.Rotation(u*j['angle'],3,Vector(j['ax'])))
             for tilt in ([-1,-.5,0,.5,1] if both else [0]):
                 aim=np.array(Matrix.Rotation(tilt*j.get('pitch',0),3,'X'))@rot
-                offset=tilt*np.array(j.get('slide') or (0,0,0))
+                offset=(tilt if both else u)*np.array(j.get('slide') or (0,0,0))
                 for label,v,f in meshes:
                     moved=(v-j['pv'])@aim.T+j['pv']+offset
                     lo,hi = moved.min(0),moved.max(0)
-                    points.append((lo,hi))
+                    if label not in sweeps:
+                        sweeps[label]=[moved.copy(),moved.copy(),f]
+                    else:
+                        low,high,_=sweeps[label]
+                        np.minimum(low,moved,out=low)
+                        np.maximum(high,moved,out=high)
                     obj=None
                     overlap=np.all((lo<=nearby_hi)&(hi>=nearby_lo),axis=1)
                     for idx in np.flatnonzero(overlap):
@@ -96,10 +113,21 @@ def collision(k, steps):
                             obj=tree(moved,f)
                         if obj.overlap(other):
                             errors.add((label,mat))
-        swept[name]=(np.min([a for a,b in points],axis=0),np.max([b for a,b in points],axis=0))
-    for a,(lo,hi) in swept.items():
-        for b,(lower,upper) in swept.items():
-            if a<b and not ((lo>upper).any() or (hi<lower).any()):
+        # Bounds per triangle avoid treating a whole yoke and its narrow shaft as a solid box.
+        swept[name]=[(l[f].min(1),h[f].max(1)) for l,h,f in sweeps.values()]
+    def possible(a,b):
+        for al,ah in a:
+            for bl,bh in b:
+                if (al.min(0)>bh.max(0)).any() or (ah.max(0)<bl.min(0)).any():
+                    continue
+                candidates=np.all((al<=bh.max(0))&(ah>=bl.min(0)),axis=1)
+                for low,high in zip(al[candidates],ah[candidates]):
+                    if np.any(np.all((bl<=high)&(bh>=low),axis=1)):
+                        return True
+        return False
+    for a,vol in swept.items():
+        for b,other in swept.items():
+            if a<b and possible(vol,other):
                 errors.add((a+' envelope',b))
     return errors
 

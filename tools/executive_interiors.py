@@ -286,12 +286,24 @@ class Interior:
         else:
             ww=min(.43,2*W*.306)
             panes=[(-1,'pfd'),(0,'nav'),(1,'pfd')]
+        # The Prodigy panels sit in a continuous hood. The four-display
+        # Vision and EASy decks use different outboard spacing and centre stacks.
         for i,(ix,kind) in enumerate(panes):
             x=ix*(ww+(.061 if len(panes)==4 and s.deck in ('CL','XLS') else .004))
             if s.deck in ('DA','DAX','BD','BD7','E'):x=ix*max(ww+.055,W*.606)
+            if s.deck in ('BD','BD7'): x=ix*.51
+            if s.deck=='E': x=ix*.464
+            if s.deck=='P': x=ix*(ww+.018)
             width=ww-.028
+            if s.deck in ('BD','BD7'): width=.413
+            if s.deck=='E': width=.366
+            if s.deck=='P': width=.325
+            if s.deck=='CJ4':width=.35
             height=min(.253,width*(1.13 if s.deck in ('XLS','CL') else .724))
             self.display(a,kind,x,row,-.578,width,height)
+            if s.deck=='CJ4':
+                # PRIME uses direct touch rather than legacy soft-key rows.
+                continue
             for key in range(10):
                 a.box('bezel',(x+(key-4.5)*(width-.01)*.095,row-height*.5-.022,-.574),(.014,.014,.017))
                 a.box('fog',(x+(key-4.5)*(width-.01)*.095,row-height*.5-.022,-.565),(.009,.003,.002))
@@ -299,9 +311,26 @@ class Interior:
         # beside the outboard screens. Garmin controllers occupy this space.
         a.pad('charcoal',(0,row-.277,-.594),(.407,.278,.137),.036)
         if s.deck in ('DA','DAX','E','BD','BD7'):
-            self.display(a,'eng',0,row-.284,-.518,.341,.212)
+            lower={'DA':.341,'DAX':.353,'BD':.364,'BD7':.364,'E':.318}[s.deck]
+            self.display(a,'eng',0,row-.284,-.518,lower,.212)
+            if s.deck in ('BD','BD7'):
+                self.display(a,'standby',-.26,row-.232,-.538,.082,.075)
+            if s.deck in ('DA','DAX'):
+                # Individual engine start/protection controls for twins and trijets.
+                for n in range(s.engines):
+                    x=.259+.042*n
+                    a.pad('bezel',(x,row-.229,-.563),(.04,.072,.04),.007)
+                    a.pin('red',x,row-.229,-.541,.014,.008)
         else:
             for sign in (-1,1):
+                if s.deck in ('LAT','LON'):
+                    self.display(a,'touch',sign*(W-.131),row-.265,-.531,.126,.096)
+                if s.deck=='P':
+                    a.pad('bay',(sign*.089,row-.267,-.523),(.167,.19,.026),.016)
+                    self.display(a,'touch',sign*.089,row-.257,-.502,.128,.092)
+                    for x in [-.057,.057]:
+                        a.pin('alloy',sign*.089+x,row-.338,-.51,.011,.018)
+                    continue
                 self.display(a,'keys' if s.deck in ('XLS','CL') else 'touch',
                              sign*.082,row-.268,-.522,.124,.139)
         # Recessed trim around the central avionics console.
@@ -349,12 +378,27 @@ class Interior:
         # speedbrake gates clear of both throttle arcs.
         a.pad('bay',(0,.218,-.054),(.366,.434,1.04),.038,1)
         a.pad('charcoal',(0,.443,-.058),(.36,.024,1.04),.031,1)
-        for i in range(4):
-            a.pad('bay',(0,.46,.135+i*.084),(.323,.013,.077),.009,1)
-            for j in range(9):
-                x=(j-4)*.033
-                a.box('bezel',(x,.47,.133+i*.084),(.024,.012,.034))
-                a.box(('ivory','grey','cyan')[i%3],(x,.477,.125+i*.084),(.014,.002,.004))
+        if s.deck in ('DA','DAX','BD','BD7','E'):
+            # A low-profile, split keyboard with independent cursor rests.
+            for side in (-1,1):
+                x=.083*side
+                a.pad('bay',(x,.467,.339),(.159,.018,.16),.014,1)
+                cols=7 if s.deck in ('DA','DAX') else 9 if s.deck=='E' else 10
+                for i in range(6):
+                    for j in range(cols):
+                        xx=x+.143*((j+.5)/cols-.5)
+                        z=.282+i*.021
+                        a.box('bezel',(xx,.478,z),(.12/cols,.011,.016))
+                        a.box('ivory',(xx,.484,z),(.005,.002,.003))
+        else:
+            rows,cols={'P':(5,6),'CJ4':(3,8),'LON':(5,10),'LAT':(5,10)}.get(s.deck,(4,9))
+            for i in range(rows):
+                z=.098+(i+.5)*.336/rows
+                a.pad('bay',(0,.46,z),(.323,.013,.304/rows),.009,1)
+                for j in range(cols):
+                    x=(j-(cols-1)*.5)*.3/cols
+                    a.box('bezel',(x,.47,z),(.218/cols,.012,.034))
+                    a.box(('ivory','grey','cyan')[i%3],(x,.477,z-.008),(.014,.002,.004))
         count=s.engines
         for i in range(count):
             x=(i-(count-1)*.5)*.048
@@ -388,7 +432,14 @@ class Interior:
             if s.deck in ('GVII','GVIII','BD','BD7','DA','DAX','E'):
                 # Cursor control devices either side of the radio stack.
                 a.pad('charcoal',(sign*.119,.488,.163),(.094,.023,.158),.024,1)
-                a.pad('grey',(sign*.119,.5,.14),(.066,.009,.078),.016,1)
+                if s.deck in ('DA','DAX','BD','BD7'):
+                    a.pin('ink',sign*.119,.499,.138,.032,.008,1)
+                    a.pin('alloy',sign*.119,.507,.138,.023,.009,1)
+                    a.pin('grey',sign*.119,.516,.138,.016,.005,1)
+                    for side in [-1,1]:
+                        a.pad('bezel',(sign*.119+side*.036,.504,.135),(.012,.015,.056),.004,1)
+                else:
+                    a.pad('grey',(sign*.119,.5,.14),(.066,.009,.078),.016,1)
                 a.pad('rubber',(sign*.119,.509,.207),(.074,.037,.066),.029,1,.016)
             x=sign*c
             for j in [-1,1]:

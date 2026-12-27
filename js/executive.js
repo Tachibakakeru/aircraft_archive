@@ -57,6 +57,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       ["power",["推力","Power","推力"]],["ailerons",["滾轉","Roll","ロール"]],
       ["elevators",["俯仰","Pitch","ピッチ"]],["flaps",["襟翼","Flaps","フラップ"]],
       ["spoilers",["擾流板","Spoilers","スポイラー"]]]){
+    if(key!=="power"&&!flight[key])continue;
     const row=make(lever,"label","");
     label(make(row,"span",""),text);
     const meter=make(row,"input","");
@@ -97,6 +98,14 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
   const camera=new THREE.PerspectiveCamera(60,1,.007,440);
   const ray=new THREE.Raycaster();
   function build(m){
+    if(m.light){
+      for(const [i,words] of [
+        [3,["動力控制","Power controls","出力操作"]],[4,["儀表板","Instruments","計器盤"]],
+        [6,["向前看","Look forward","前方を見る"]],[7,["出風口","Air vents","吹出口"]],
+        [8,["側窗","Window","窓側"]]
+      ]) labels[i].splice(0,3,...words);
+      translations.find(([el])=>el===fold)[1]=["調整風向","Aim vents","風向調整"];
+    }
     root=new THREE.Group();scene.add(root);
     rig=new Map();panels=[];pool=[];
     const ambient=new THREE.HemisphereLight(0xfff7eb,0x8298ac,.92);
@@ -171,7 +180,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       hint.textContent=lang("載入艙內模型…","Loading interior…","機内を読み込み中…");
       hint.hidden=false;
       try {
-        if(!request)request=fetch("models/interiors/"+id+".json?v=471").then(r=>{
+        if(!request)request=fetch("models/interiors/"+id+".json?v=476").then(r=>{
           if(!r.ok)throw Error(r.status);return r.json();
         }).then(m=>{build(m);model=m;});
         await request;
@@ -188,6 +197,9 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       tab.hidden=j>=model.views.length;
       tab.setAttribute("aria-pressed",String(j===index));
     }
+    const current=tabs[index];
+    const room=nav.clientWidth;
+    if(nav.scrollWidth>room)nav.scrollLeft=current.offsetLeft-(room-current.offsetWidth)/2;
     const cabin=index>=5;
     avionics.hidden=mfd.hidden=controls.hidden=cabin;
     if(cabin||index===4||index===0)lever.hidden=true;
@@ -199,6 +211,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
   }
   function close(){
     if(!active)return;
+    fingers.clear();drag=null;
     active=false;deck.hidden=true;
     document.body.classList.remove("ex-active");
     const url=new URL(location.href);url.searchParams.delete("cabin");history.replaceState(null,"",url);
@@ -223,27 +236,40 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
   },true);
   let drag=null;
   const limit=THREE.MathUtils.clamp;
+  const fingers=new Map();
+  const span=()=>{
+    const [a,b]=fingers.values();
+    return Math.max(12,Math.hypot(a.x-b.x,a.y-b.y));
+  };
   surface.onpointerdown=e=>{
-    if(drag||e.button!==0)return;
+    if(e.button!==0||fingers.size>=2)return;
     surface.setPointerCapture(e.pointerId);
-    drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw,pitch,moved:false};
+    const pos={x:e.clientX,y:e.clientY};
+    fingers.set(e.pointerId,pos);
+    drag=fingers.size===2 ? {dist:span(),zoom,moved:true} :
+      {id:e.pointerId,...pos,yaw,pitch,moved:false};
   };
   surface.onpointermove=e=>{
-    if(!drag||drag.id!==e.pointerId)return;
+    if(!fingers.has(e.pointerId))return;
+    fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(fingers.size===2){
+      zoom=limit(drag.zoom*span()/drag.dist,.65,2.45);
+      return;
+    }
     const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
     if(Math.hypot(dx,dy)>4)drag.moved=true;
     if(!drag.moved)return;
     yaw=drag.yaw+dx*.004/zoom;
     pitch=limit(drag.pitch+dy*.004/zoom,-1.54,1.54);
   };
-  surface.onlostpointercapture=()=>{drag=null;};
-  surface.onpointerup=e=>{
-    if(!drag||drag.id!==e.pointerId)return;
-    const tap=!drag.moved;drag=null;
+  surface.onpointerup=surface.onpointercancel=surface.onlostpointercapture=e=>{
+    if(!fingers.delete(e.pointerId))return;
+    const tap=e.type==="pointerup"&&!drag.moved;
+    drag=fingers.size ? {...fingers.values().next().value,yaw,pitch,moved:true} : null;
     if(!tap||!model)return;
     ray.setFromCamera({x:2*e.clientX/innerWidth-1,y:1-2*e.clientY/innerHeight},camera);
     const action=ray.intersectObjects(pool,false)[0]?.object.userData.action;
-    if(action==="table")toggleTable();
+    if(action==="table"||action==="vent")toggleTable();
     if(action==="display")toggleAvionics();
     if(action==="light")toggleLight();
     if(action==="screen"){if(lit)toggleSystem();else toggleAvionics();}
@@ -252,7 +278,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     if(action==="ailerons")command(action,flight.ailerons.target>.4 ? -.65:flight.ailerons.target<-.4?0:.65);
   };
   surface.addEventListener("wheel",e=>{
-    e.preventDefault();zoom=limit(zoom*Math.exp(-limit(e.deltaY,-100,100)*.0014),.8,2.45);
+    e.preventDefault();zoom=limit(zoom*Math.exp(-limit(e.deltaY,-100,100)*.0014),.65,2.45);
   },{passive:false});
   function draw(dt){
     if(!active||!model)return false;
@@ -265,7 +291,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     }
     table+=(tableTarget-table)*(1-Math.exp(-7*dt));
     if(Math.abs(tableTarget-table)<.0005)table=tableTarget;
-    const state={table,power:power(),display:lit?0:1,light:lightOn?1:0};
+    const state={table,vent:table,spoilers:0,power:power(),display:lit?0:1,light:lightOn?1:0};
     for(const [ch,[bar,out]] of Object.entries(sliders)){
       const target=ch==="power"?state.power:flight[ch].target;
       if(ch!=="power")state[ch]=flight[ch].now;
@@ -277,9 +303,9 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     for(const {node,joint} of rig.values()){
       node.rotation.set(...joint.ax.map(x=>x*state[joint.channel]*joint.angle));
       if(joint.pitch)node.rotation.x=state.elevators*joint.pitch;
-      if(joint.slide)node.position.z=joint.pv[2]+state.elevators*joint.slide[2];
+      if(joint.slide)node.position.z=joint.pv[2]+(joint.channel==="power"?state.power:state.elevators)*joint.slide[2];
     }
-    if(index<5)for(const p of panels)p.update(state,system,lit,flight.gear.now);
+    if(index<5||model.light)for(const p of panels)p.update(state,system,lit,flight.gear?.now??0);
     renderer.render(scene,camera);
     return true;
   }
@@ -355,7 +381,21 @@ function executiveScreen(panel,model) {
         }
         fill(white,223,H*.81,34,4);fill(white,238,H*.76,4,H*.11);
         text("FPL",48,H-13,green);text("GS  0",420,H-13);
-        if(combined){
+        if(combined && model.light && H<260){
+          fill("#091b2a",0,H-42,W,42);
+          text(model.engine+"   PWR "+throttle+"%    FLP "+flap+"%",240,H-14,green,20);
+        }else if(combined && model.light){
+          const n=model.engines;
+          fill("#0c2034",0,45,113,H-51);
+          text(model.engine || "PWR",55,62,aqua,14);
+          text("PWR",55,H-47,aqua,15);
+          for(let i=0;i<n;i++){
+            const y=85+i*43;
+            text((n>1 ? (i+1)+"  ":"")+throttle+"%",55,y,green,17);
+            fill("#37566a",9,y+6,93,4);fill(green,9,y+6,.93*throttle,4);
+          }
+          text("FLP "+flap+"%",55,H-19,green,16);
+        }else if(combined){
           fill("#0c2034",0,50,119,H-88);
           text("PWR",59,79,aqua,19);
           for(let i=0;i<model.engines;i++){
@@ -367,6 +407,7 @@ function executiveScreen(panel,model) {
         }
       }else if(kind==="eng"||kind==="nav"){
         text(systems?"FLIGHT CONTROLS":"ENGINE   /   DEMO",240,29,aqua,22);
+        if(model.light)text(model.engine,240,Math.max(48,H*.16),aqua,16);
         if(!systems){
           for(let i=0;i<model.engines;i++){
             const x=240+(i-(model.engines-1)*.5)*152,y=H*.435;
@@ -375,9 +416,9 @@ function executiveScreen(panel,model) {
           }
         }else{
           text("AIL "+roll+"%    ELEV "+pitch+"%",240,H*.265);fill(white,98,H*.368,284,2);fill(green,235+roll*1.38,H*.335,10,H*.072);
-          text(gear<.01?"GEAR   DN   DN   DN":gear>.99?"GEAR   UP":"GEAR   TRANSIT",240,H*.565,green,21);
+          text(model.gear===false?"FIXED GEAR":gear<.01?"GEAR   DN   DN   DN":gear>.99?"GEAR   UP":"GEAR   TRANSIT",240,H*.565,green,21);
         }
-        text("FLAP   "+flap+"%",130,H*.78,green,21);text("SPLR   "+spoiler+"%",353,H*.78,green,21);
+        text("FLAP   "+flap+"%",130,H*.78,green,21);text(model.light?"PWR   "+throttle+"%":"SPLR   "+spoiler+"%",353,H*.78,green,21);
         fill("#385668",37,H*.85,402,6);fill(aqua,37,H*.85,flap*4.02,6);
       }else {
         text(kind==="keys"?"CDU":"HOME",240,45,aqua,35);

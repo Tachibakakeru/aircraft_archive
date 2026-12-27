@@ -313,49 +313,126 @@ const AptGlobe = (() => {
   }
 
   function wireControls(){
-    // moved 用「起點到目前位置」的直線距離（淨位移），不要用逐段位移累加——
-    // 累加會把滑鼠/觸控自然的細微抖動也算進去，正常點擊也常常一路累加到
-    // 超過門檻，導致 pick() 幾乎永遠不會被觸發。
-    let dragging = false, moved = 0, startX = 0, startY = 0, lastX = 0, lastY = 0, pinchDist = 0;
-    const pointers = new Map();
+    const wrap = canvas.parentElement;
+    const controls = wrap.querySelector(".apt-globe-controls");
+    const zoomBar = document.createElement("div");
+    zoomBar.className = "globe-zoom";
+    wrap.appendChild(zoomBar);
+    function button(parent, label, fn){
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = label;
+      b.addEventListener("click", fn);
+      parent.appendChild(b);
+      return b;
+    }
+    function zoom(factor,anchor){
+      flying = null;
+      pauseAutoRotate();
+      const before = radius;
+      radius = Math.max(RAD_MIN, Math.min(RAD_MAX, 1 + (radius - 1) * factor));
+      if (anchor && radius!==before){
+        // Preserve the pinch centre in the local tangent plane of the globe.
+        const r=canvas.getBoundingClientRect();
+        const scale=2*Math.tan(Math.PI/8)*(before-radius)/Math.max(1,r.height);
+        theta -= scale*(anchor.x-r.left-r.width*.5)/Math.max(.32,Math.sin(phi));
+        phi += scale*(anchor.y-r.top-r.height*.5);
+      }
+    }
+    function drag(dx,dy){
+      const gain = Math.min(.007, (radius - 1) * .88 / Math.max(canvas.clientHeight, 120));
+      theta += dx * gain / Math.max(.42,Math.sin(phi));
+      phi -= dy * gain;
+    }
+    const plus = button(zoomBar, "+", () => zoom(1 / 1.55));
+    const minus = button(zoomBar, "−", () => zoom(1.55));
+    let direct = false, touch = null, mouse = null;
+    const lock = button(controls, "", () => {
+      direct = !direct;
+      touch = null;
+      wrap.classList.toggle("map-direct", direct);
+      update();
+    });
+    lock.className = "globe-mode";
+    const help = document.createElement("span");
+    help.className = "globe-touch-help";
+    wrap.appendChild(help);
+    const word = (zh,en,ja) => I18N.field({zh,en,ja});
+    function update(){
+      plus.setAttribute("aria-label",word("放大地圖","Zoom in","地図を拡大"));
+      minus.setAttribute("aria-label",word("縮小地圖","Zoom out","地図を縮小"));
+      lock.setAttribute("aria-pressed", String(direct));
+      lock.textContent = direct ? word("恢復捲頁","Scroll page","スクロール") : word("操作地圖","Move map","地図を操作");
+      help.textContent = direct ?
+        word("單指旋轉 · 雙指縮放","Drag to rotate · Pinch to zoom","指で回転 · ピンチで拡大縮小") :
+        word("單指捲頁 · 雙指旋轉或縮放","Scroll with one finger · Move or pinch with two","1 本指でスクロール · 2 本指で回転・ズーム");
+    }
+    update();
+    document.addEventListener("langchange", update);
+    // Let the browser scroll on a single finger. Reserve only multi-touch or explicit map mode.
+    function sample(points){
+      const a = points[0], b = points[1] || a;
+      return { x:(a.clientX + b.clientX)/2, y:(a.clientY + b.clientY)/2,
+        d:Math.max(8,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)), n:points.length };
+    }
+    function start(e, fresh){
+      const p = sample(e.targetTouches);
+      if (p.n > 1 || direct){
+        if (e.cancelable) e.preventDefault();
+        flying = null;
+        pauseAutoRotate();
+      }
+      touch = { ...p, x0:p.x, y0:p.y, tap:fresh && p.n===1 };
+    }
+    canvas.addEventListener("touchstart", e => start(e,true), {passive:false});
+    canvas.addEventListener("touchmove", e => {
+      if (!touch) return;
+      const next = sample(e.targetTouches);
+      if (next.n !== touch.n) return start(e,false);
+      if (Math.hypot(next.x-touch.x0,next.y-touch.y0)>8) touch.tap = false;
+      if (direct || next.n>1){
+        if (e.cancelable) e.preventDefault();
+        if (next.n===2) zoom(touch.d / next.d,touch);
+        if (next.n<=2) drag(next.x-touch.x, next.y-touch.y);
+      }
+      Object.assign(touch,next);
+    }, {passive:false});
+    canvas.addEventListener("touchend", e => {
+      if (!touch) return;
+      if (e.targetTouches.length) return start(e,false);
+      if (touch.tap){
+        if (e.cancelable) e.preventDefault();
+        pauseAutoRotate();
+        pick(touch.x,touch.y);
+      }
+      touch = null;
+    }, {passive:false});
+    canvas.addEventListener("touchcancel", () => { touch=null; });
     canvas.addEventListener("pointerdown", e => {
-      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      dragging = true; moved = 0;
-      startX = lastX = e.clientX; startY = lastY = e.clientY;
+      if (e.pointerType==="touch" || e.button!==0) return;
+      mouse = {id:e.pointerId,x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,move:0};
       canvas.setPointerCapture(e.pointerId);
       flying = null;
       pauseAutoRotate();
     });
     canvas.addEventListener("pointermove", e => {
-      if (pointers.has(e.pointerId)) pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (pointers.size === 2){
-        const [a, b] = [...pointers.values()];
-        const d = Math.hypot(a.x - b.x, a.y - b.y);
-        if (pinchDist > 0) radius *= pinchDist / d;
-        pinchDist = d; moved = 99;
-        return;
-      }
-      if (!dragging) return;
-      const dx = e.clientX - lastX, dy = e.clientY - lastY;
-      theta += dx * 0.006; phi -= dy * 0.006;
-      lastX = e.clientX; lastY = e.clientY;
-      moved = Math.hypot(e.clientX - startX, e.clientY - startY);
+      if (e.pointerId!==mouse?.id) return;
+      const dx = e.clientX-mouse.x, dy = e.clientY-mouse.y;
+      drag(dx,dy);
+      mouse.move = Math.max(mouse.move,Math.hypot(e.clientX-mouse.x0,e.clientY-mouse.y0));
+      mouse.x=e.clientX; mouse.y=e.clientY;
     });
-    function endPointer(e){
-      pointers.delete(e.pointerId);
-      if (pointers.size < 2) pinchDist = 0;
-      if (pointers.size === 0){
-        dragging = false;
-        if (moved < 10) pick(e.clientX, e.clientY);
-      }
+    function release(e){
+      if (e.pointerId!==mouse?.id) return;
+      if (e.type==="pointerup" && mouse.move<10) pick(e.clientX,e.clientY);
+      mouse=null;
     }
-    canvas.addEventListener("pointerup", endPointer);
-    canvas.addEventListener("pointercancel", endPointer);
+    for (const name of ["pointerup","pointercancel","lostpointercapture"]) canvas.addEventListener(name,release);
     canvas.addEventListener("wheel", e => {
+      if (e.ctrlKey) return;
       e.preventDefault();
-      flying = null;
-      radius *= (1 + Math.sign(e.deltaY) * 0.1);
-    }, { passive: false });
+      zoom(Math.exp(Math.max(-.32, Math.min(.32,e.deltaY*(e.deltaMode ? .05 : .002)))));
+    }, {passive:false});
   }
 
   function projectMarker(m, rect, camDir){

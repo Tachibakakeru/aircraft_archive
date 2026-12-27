@@ -853,6 +853,7 @@ function openAirline(id){
 
   $("al-p-tagline").textContent = I18N.field(a.tagline) || I18N.t("airlines.detail.noData");
 
+  if(!panel.classList.contains("open")) panel.scrollTop=0;
   panel.classList.add("open");
   panel.setAttribute("aria-hidden", "false");
   history.replaceState(null, "", `?id=${encodeURIComponent(id)}`);

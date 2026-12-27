@@ -574,3 +574,9 @@ A320neo 與 A321neo 共用建模程式。使用 Blender 依序執行 `tools/buil
 ### 25 型商務機雙艙模組（v471）
 
 以 [逐型資料與重建指引](models/blender/executive-interiors.md) 為準。圖鑑資料 `interior: "executive"` 啟用 `js/executive.js`，由外部檢視器進入，網址 `viewer.html?model=g700&cabin=1` 直接進駕駛艙，6 是客艙。兩個獨立段使用公尺，與外部共用操縱狀態，保留原機身。重建順序為 `tools/executive_interiors.py`、Blender 背景執行 `tools/check_executive_interiors.py`、`tools/export_executive_interiors.py`。同步保存 `models/interiors/<id>.json` 和以 `_interior` 結尾的 Blender 及 GLB 檔。每次驗證五段俯仰與滾轉、兩側操縱器和套管、桌板全程、窗框開口、頂板開關、螢幕及機外聯動。不可用早期同名機或展示席數取代真機規格。
+
+### 通航雙艙、商務機複檢及手機觸控（2026-12-27）
+
+- `interior: "light"` 的 30 型駕駛艙和客艙是一個連續艙內展示空間。製作步驟、實機與選配限制見 [逐型資料](models/blender/light-interiors.md)。以 `python tools/light_interiors.py` 重建，和前批 25 型共用 Blender 驗收與匯出工具。網址 `viewer.html?model=pc12pro&cabin=1` 的視角 6 看客艙，8 看可動出風口。
+- 各批先跑 `python tools/check_interior_reuse.py`，再按照片覆核接近的儀表、備用表、動力控制、座位及窗距。須區分同系合理共用和跨型誤用，不能只換色、改滾邊或以網格不同當成驗收證明。發現近似時記錄差異與仍共用的部分。另驗證 101 個位置、雙座俯仰及滾轉、遮擋、窗口、網頁聯動和重讀匯出檔。
+- 手機與獨立安裝模式共用 `css/touch.css`。單指在地球上仍可捲頁，雙指操圖，「操作地圖」啟用單指轉動，再按「恢復捲頁」。衛星大圖單指平移，雙指以指間中心縮放。維護時執行 `node tools/check_touch.cjs`，另外驗證小螢幕的標題與內文都可捲動、背景鎖定、橫放及安全區。模擬觸控不等於手機實測。

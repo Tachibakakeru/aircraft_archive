@@ -47,3 +47,14 @@
 2. 執行 `blender -b --python-exit-code 1 -P tools/check_executive_interiors.py`，或在指令後加 `-- g700 f8x`。逐型檢查活動件對固定件、各組掃掠包圍盒、每扇舷窗中心及鏡頭前方。每個行程抽 101 點，滾轉另配五種俯仰，不能據此推斷靜態零件間、其他連續角度或真機淨空。
 3. 執行 `blender -b --python-exit-code 1 -P tools/export_executive_interiors.py`。Blender 與 GLB 的檔名為 `<id>_interior`，獨立保存機械示範動畫，單位公尺。Blender 保留攝影機。可攜檔的儀表為靜態參考，網頁另以 CanvasTexture 畫連動讀數。
 4. 開啟 `viewer.html?model=g700&cabin=1`，測試 1 至 9（Citation M2 與 Phenom 100EX 到 8），包括收放桌板、儀表、系統、燈光和回全機。進入艙內才下載對應的模型。若更新模組，調整 viewer.html、js/viewer.js 與 js/executive.js 相關快取版本。
+
+## 2026-12-27 近似組件複檢
+
+本輪 15 型只改艙內展示。保留商務機共用的操縱和螢幕繪製，依照片重新分配面板、控制器與鍵盤位置，按鍵數量及間距仍是近似。下列資料用於補充上表各型規格與照片。
+
+- Global 5500／6500、7500／8000 的 Vision 座艙，補右左獨立鍵盤、備用表、下中屏和游標控制裝置。參考 [Global 7500 試飛](<https://canadianaviationnews.wordpress.com/2020/05/26/flight-test-bombardier-global-7500-offers-world-travellers-creature-comforts/>)、[加拿大交通部評估](<https://tc.canada.ca/en/aviation/commercial-air-services/operational-evaluation-reports/bombardier-g7500>)，家族共用處依同世代儀表布局。
+- Falcon 2000LXS、900LX、6X、8X 的 [EASy 座艙](<https://www.dassaultfalcon.com/aircraft/easy-flight-deck/>)，調整軌跡球、分離鍵盤及雙發／三發控制位置。保留共同的 T 形配置。
+- Phenom 100EX、300E 的 Prodigy 連續遮光罩和雙觸控區，[300E 實機](<https://www.aircraft.com/aircraft/263044387/n48c-2023-embraer-phenom-300e>)。Praetor 500E、600E 的第四屏、雙鍵盤與手托配置參考 [600 試飛](<https://www.code7700.com/pdfs/bca/bca_pilot_report_embraer_praetor_600_2021-12.pdf>)，E 的個別面板依家族資料推估。
+- Citation CJ4 Gen3 移除舊實體軟鍵列，Latitude、Longitude 補外側控制器。參考 [CJ4 Gen3](<https://cessna.txtav.com/-/media/cessna/files/product-cards/citation/citation_cj4_gen3_product_card.ashx>)、[Garmin 操作資料](<https://static.garmin.com/pumac/190-02537-02_a.pdf>)。
+
+`python tools/check_interior_reuse.py` 核對 25 架，完整駕駛艙有 20 組幾何，儀表板及中央台各 14 組。G400／500／600、G700／800、Global 5500／6500、7500／8000 仍各自共用整套駕駛艙幾何。與通航批次相同，檔案不同或交聯比低都不能單獨證明機型精度。

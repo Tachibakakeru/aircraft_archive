@@ -306,7 +306,7 @@ function loadData(){
   if (local){
     try { return Promise.resolve(JSON.parse(local)); } catch {}
   }
-  return fetch(`data/${MODEL_ID}.json?v=471`).then(r => { if(!r.ok) throw 0; return r.json(); });
+  return fetch(`data/${MODEL_ID}.json?v=474`).then(r => { if(!r.ok) throw 0; return r.json(); });
 }
 
 // 3D 模型是可選的（尚未建模的機型只有規格文案，
@@ -1402,6 +1402,7 @@ function init(DATA, MODEL){
       factbox.style.display = "none";
     }
 
+    if(!panel.classList.contains("open")) panel.scrollTop=0;
     panel.classList.add("open");
     panel.setAttribute("aria-hidden", "false");
     coLabel.textContent = selected?.userData.internal ? I18N.spec(F(d.name)) : d.en || I18N.spec(F(d.name));
@@ -2625,7 +2626,7 @@ function init(DATA, MODEL){
       panOffset.fromArray(offset).clampLength(0, PAN_LIMIT);
     }
   }
-  const executive = DATA.interior==="executive" && has3D ? createExecutive(
+  const executive = ["executive","light"].includes(DATA.interior) && has3D ? createExecutive(
     MODEL_ID, DATA.title, renderer, articulation, ()=>engineSpeed/100,
     (ch,u)=> ch==="power" ? commandSpeed(u*100) : setChannel(ch,u,true),
     ()=>{

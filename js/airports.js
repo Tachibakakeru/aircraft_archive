@@ -1056,7 +1056,7 @@ const satFromGlobal = (x, y, z) => {
 };
 function openSatLightbox(lat, lon, zoom){
   const g = satToGlobal(lat, lon, zoom);
-  satState = { home: { lat, lon, z: zoom }, gx: g.x, gy: g.y, z: zoom, cur: null, req: 0, anim: false };
+  satState = { home: { lat, lon, z: zoom }, gx: g.x, gy: g.y, z: zoom, cur: null, req: 0, anim: false, scale: 1 };
   const box = $("sat-lightbox-grid");
   box.innerHTML = ""; box.classList.remove("loaded");
   $("sat-lightbox").hidden = false;
@@ -1065,7 +1065,8 @@ function openSatLightbox(lat, lon, zoom){
 }
 function satGeom(){
   const S = $("sat-lightbox-grid").clientWidth || 600;
-  return { S, f: S / (SAT_VIEW * SAT_TILE), C: S * SAT_RENDER / SAT_VIEW };   // f：每個圖磚像素在畫面上的 CSS 寬；C：canvas 的 CSS 邊長
+  const scale = satState?.scale ?? 1;
+  return { S, f: scale*S / (SAT_VIEW * SAT_TILE), C: scale*S * SAT_RENDER / SAT_VIEW };   // f：每個圖磚像素在畫面上的 CSS 寬；C：canvas 的 CSS 邊長
 }
 function satRender(){
   const st = satState; if (!st) return;
@@ -1074,8 +1075,9 @@ function satRender(){
   const N = 2 ** st.z * SAT_TILE;
   st.gy = Math.max(0, Math.min(N, st.gy));
   st.gx = ((st.gx % N) + N) % N;
-  $("sat-lightbox-zoom").textContent = "z" + st.z;
-  $("sat-lb-in").disabled = st.z >= SAT_ZMAX; $("sat-lb-out").disabled = st.z <= SAT_ZMIN;
+  const level = st.z + Math.log2(st.scale);
+  $("sat-lightbox-zoom").textContent = "z" + +level.toFixed(2);
+  $("sat-lb-in").disabled = level >= SAT_ZMAX; $("sat-lb-out").disabled = level <= SAT_ZMIN;
   const { lat, lon } = satFromGlobal(st.gx, st.gy, st.z);
   const built = buildSatCanvas(lat, lon, st.z, SAT_RENDER, (ctx, L1, T1) => {
     if (!old) return;
@@ -1088,7 +1090,7 @@ function satRender(){
   box.querySelectorAll("canvas,img").forEach(el => el.remove());
   box.appendChild(built.canvas);
   st.cur = { canvas: built.canvas, left: built.left, top: built.top, z: st.z };
-  built.done.then(() => { if (satState && satState.req === my) box.classList.add("loaded"); });
+  built.done.then(() => { if (satState === st && st.req === my) box.classList.add("loaded"); });
 }
 // 手勢預覽：只對目前 canvas 套 transform。O：縮放中心、T：平移（皆為相對方框中心的 CSS px）
 function satPreview(O, T, k, animate){
@@ -1098,36 +1100,53 @@ function satPreview(O, T, k, animate){
   c.style.transformOrigin = `${O.x + C / 2}px ${O.y + C / 2}px`;
   c.style.transform = `translate(${T.x}px, ${T.y}px) scale(${k})`;
 }
-// 手勢結束：算出現在畫面正中央對應的地點，換成最接近的整數縮放級別後重畫
+// 手勢結束：算出現在畫面正中央對應的地點，保留整數圖磚與手指縮放比例之間的差額
 function satCommit(O, T, k){
   const st = satState; if (!st) return;
   const { f } = satGeom();
   const q = { x: O.x - (T.x + O.x) / k, y: O.y - (T.y + O.y) / k };
-  const dz = Math.max(SAT_ZMIN - st.z, Math.min(SAT_ZMAX - st.z, Math.round(Math.log2(k))));
+  const dz = Math.max(SAT_ZMIN - st.z, Math.min(SAT_ZMAX - st.z, Math.floor(Math.log2(k * st.scale) + .25)));
   const m = 2 ** dz;
+  st.scale *= k / m;
   st.gx = (st.gx + q.x / f) * m; st.gy = (st.gy + q.y / f) * m; st.z += dz;
   satRender();
 }
 // 以某一點（相對方框中心）為中心縮放一級，帶短暫動畫
 function satZoomAt(O, dz){
   const st = satState; if (!st || st.anim) return;
-  dz = Math.max(SAT_ZMIN - st.z, Math.min(SAT_ZMAX - st.z, dz));
+  const level = st.z + Math.log2(st.scale);
+  dz = Math.max(SAT_ZMIN - level, Math.min(SAT_ZMAX - level, dz));
   if (!dz) return;
   st.anim = true;
   satPreview(O, { x: 0, y: 0 }, 2 ** dz, true);
-  setTimeout(() => { if (!satState) return; satState.anim = false; satCommit(O, { x: 0, y: 0 }, 2 ** dz); }, 190);
+  setTimeout(() => { if (st !== satState) return; st.anim = false; satCommit(O, { x: 0, y: 0 }, 2 ** dz); }, 190);
 }
 function satPan(dx, dy){
   const st = satState; if (!st || st.anim) return;
   st.anim = true;
   satPreview({ x: 0, y: 0 }, { x: dx, y: dy }, 1, true);
-  setTimeout(() => { if (!satState) return; satState.anim = false; satCommit({ x: 0, y: 0 }, { x: dx, y: dy }, 1); }, 190);
+  setTimeout(() => { if (st !== satState) return; st.anim = false; satCommit({ x: 0, y: 0 }, { x: dx, y: dy }, 1); }, 190);
 }
 function wireSatGestures(){
   const box = $("sat-lightbox-grid");
   const rel = e => { const r = box.getBoundingClientRect(); return { x: e.clientX - r.left - r.width / 2, y: e.clientY - r.top - r.height / 2 }; };
+  let width = 0;
+  new ResizeObserver(() => {
+    if (!satState || !box.clientWidth || box.clientWidth===width) return;
+    width = box.clientWidth;
+    const c=satState.cur?.canvas;
+    if (!c) return;
+    box.dispatchEvent(new Event("satclear"));
+    const {C} = satGeom();
+    const shift=(width-C)/2+"px";
+    Object.assign(c.style,{width:C+"px",height:C+"px",left:shift,top:shift,transform:"none",transition:"none"});
+  }).observe(box);
   const pts = new Map();
-  let g = null, lastTap = null;
+  let g = null, lastTap = null, multi = false;
+  box.addEventListener("satclear", () => {
+    pts.clear(); g = lastTap = null; multi = false;
+    box.classList.remove("dragging");
+  });
   const begin = () => {
     const a = [...pts.values()];
     if (a.length >= 2){
@@ -1142,6 +1161,7 @@ function wireSatGestures(){
     if (!satState || satState.anim || (e.pointerType === "mouse" && e.button !== 0)) return;
     box.setPointerCapture(e.pointerId);
     if (g) finish();
+    if (pts.size) { multi = true; lastTap = null; }
     pts.set(e.pointerId, rel(e));
     begin();
     box.classList.add("dragging");
@@ -1153,7 +1173,8 @@ function wireSatGestures(){
     if (g.pinch && a.length >= 2){
       const mid = { x: (a[0].x + a[1].x) / 2, y: (a[0].y + a[1].y) / 2 };
       const d = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y);
-      g.k = Math.max(1 / 8, Math.min(8, d / g.d0));
+      const level = satState.z + Math.log2(satState.scale);
+      g.k = Math.max(2 ** (SAT_ZMIN-level), Math.min(2 ** (SAT_ZMAX-level), d / g.d0));
       g.T = { x: mid.x - g.mid0.x, y: mid.y - g.mid0.y };
     } else if (!g.pinch){
       g.T = { x: a[0].x - g.start.x, y: a[0].y - g.start.y };
@@ -1166,17 +1187,19 @@ function wireSatGestures(){
     const p = pts.get(e.pointerId);
     pts.delete(e.pointerId);
     // 輕點兩下（觸控）＝在該點放大
-    if (g && !g.pinch && e.pointerType !== "mouse" && g.moved < 8 && performance.now() - g.t0 < 300){
+    if (e.type !== "pointerup") lastTap = null;
+    if (e.type === "pointerup" && !multi && g && !g.pinch && e.pointerType !== "mouse" && g.moved < 8 && performance.now() - g.t0 < 300){
       const now = performance.now();
       if (lastTap && now - lastTap.t < 320 && Math.hypot(p.x - lastTap.x, p.y - lastTap.y) < 30){ g = null; lastTap = null; satZoomAt(p, 1); }
       else lastTap = { t: now, x: p.x, y: p.y };
     }
     finish();
     if (pts.size) begin();          // 雙指放開一指後，剩下那一指繼續拖曳
-    else box.classList.remove("dragging");
+    else { multi = false; box.classList.remove("dragging"); }
   };
   box.addEventListener("pointerup", up);
   box.addEventListener("pointercancel", up);
+  box.addEventListener("lostpointercapture", up);
   box.addEventListener("dblclick", e => { e.preventDefault(); satZoomAt(rel(e), e.shiftKey ? -1 : 1); });
   box.addEventListener("wheel", e => {
     if (!satState) return;
@@ -1198,7 +1221,7 @@ function satRecenter(){
   st.gx = g.x; st.gy = g.y;
   satRender();
 }
-function closeSatLightbox(){ $("sat-lightbox").hidden = true; $("sat-lightbox-grid").innerHTML = ""; $("sat-lightbox-grid").classList.remove("loaded"); satState = null; }
+function closeSatLightbox(){ $("sat-lightbox-grid").dispatchEvent(new Event("satclear")); $("sat-lightbox").hidden = true; $("sat-lightbox-grid").innerHTML = ""; $("sat-lightbox-grid").classList.remove("loaded"); satState = null; }
 
 /* ── 機場備註／照片：檢視與編輯 ── */
 let editingImages = [];
@@ -1367,6 +1390,7 @@ async function openAirport(id){
   $("apt-p-wx").innerHTML = "";
   const rwEl = $("apt-p-runways");
   rwEl.innerHTML = `<div class="apt-empty" style="padding:20px 0">${I18N.t("viewer.loading")}</div>`;
+  if(!panel.classList.contains("open")) panel.scrollTop=0;
   panel.classList.add("open");
   panel.setAttribute("aria-hidden", "false");
 

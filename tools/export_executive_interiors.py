@@ -33,7 +33,7 @@ def interior(path):
     scene.world = bpy.data.worlds.new('Daylight')
     scene.world.color = (.56, .64, .76)
     scene['suite'] = data['suite']
-    scene['note'] = 'Display study in metres. Two separate sections. Ground indications only.'
+    scene['note'] = 'Display study in metres. Independent interior. Ground indications only.'
     mats, pivots = {}, {}
 
     def link(name, block=None):
@@ -65,7 +65,7 @@ def interior(path):
         for frame, u, pitch in [(1,0,0),(34,1,1),(60,1,0),(90,-1,-1),(121,0,0)]:
             if j['channel'] != 'ailerons':
                 u = max(0, u)
-            joint.location = blender(j['pv']) + pitch*blender(j['slide'] or [0,0,0])
+            joint.location = blender(j['pv']) + (pitch if j['channel']=='ailerons' else u)*blender(j['slide'] or [0,0,0])
             joint.rotation_mode = 'QUATERNION'
             joint.rotation_quaternion = (Quaternion((1,0,0),j.get('pitch',0)*pitch)
                                          @ Quaternion(axis, j['angle']*u))
