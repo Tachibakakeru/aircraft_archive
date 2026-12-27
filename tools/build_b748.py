@@ -176,6 +176,10 @@ class Wing:
                 strip('Krueger leaf',skin,'control','wing',k,True,True)
         for a,b in [(11.254,11.338),(13.401,13.475),(21.82,21.89)]:
             w.solid('Hinge cap',[a,b],.702,.735,'white','wing')
+        if LCF:
+            from transport456 import triple_slot
+            triple_slot(w, tag, self.geometry()[9], self.stroke)
+            return
         # Secondary flap segment, carried aft with the trailing surface.
         key='flap_'+tag+'_0'
         for ob in list(d.OBJECTS):

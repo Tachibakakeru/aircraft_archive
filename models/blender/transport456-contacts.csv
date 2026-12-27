@@ -1,0 +1,104 @@
+aircraft,joint A,component A,joint B,component B,interface
+dreamlifter,body_level_L,Body knuckle,body_steer_L,Body beam,Body truck trunnion and beam
+dreamlifter,body_level_L,Body knuckle,body_telescope_L,Sliding leg,Body oleo sliding joint
+dreamlifter,body_level_R,Body knuckle,body_steer_R,Body beam,Body truck trunnion and beam
+dreamlifter,body_level_R,Body knuckle,body_telescope_R,Sliding leg,Body oleo sliding joint
+dreamlifter,body_steer_L,Body beam,body_telescope_L,Sliding leg,Body truck trunnion and beam
+dreamlifter,body_steer_R,Body beam,body_telescope_R,Sliding leg,Body truck trunnion and beam
+dreamlifter,body_telescope_L,Sliding leg,gear_body_L,Body torque collar,Body oleo sliding joint
+dreamlifter,body_telescope_L,Sliding leg,gear_body_L,Body upper barrel,Body oleo sliding joint
+dreamlifter,body_telescope_R,Sliding leg,gear_body_R,Body torque collar,Body oleo sliding joint
+dreamlifter,body_telescope_R,Sliding leg,gear_body_R,Body upper barrel,Body oleo sliding joint
+dreamlifter,bogie_L,Truck beam L,gear_L,Piston L,Wing truck pitch hinge at piston base
+dreamlifter,bogie_R,Truck beam R,gear_R,Piston R,Wing truck pitch hinge at piston base
+dreamlifter,flap_L_0,Moving flap track fairing tail,rail_flap_L_0_0,Flap carriage rail,Sliding rail through internal end cap; see check_legacy_interfaces
+dreamlifter,flap_L_0,Moving flap track fairing tail,rail_flap_L_0_1,Flap carriage rail,Sliding rail through internal end cap; see check_legacy_interfaces
+dreamlifter,flap_L_1,Moving flap track fairing tail,rail_flap_L_1_2,Flap carriage rail,Sliding rail through internal end cap; see check_legacy_interfaces
+dreamlifter,flap_L_1,Moving flap track fairing tail,rail_flap_L_1_3,Flap carriage rail,Sliding rail through internal end cap; see check_legacy_interfaces
+dreamlifter,flap_R_0,Moving flap track fairing tail,rail_flap_R_0_4,Flap carriage rail,Sliding rail through internal end cap; see check_legacy_interfaces
+dreamlifter,flap_R_0,Moving flap track fairing tail,rail_flap_R_0_5,Flap carriage rail,Sliding rail through internal end cap; see check_legacy_interfaces
+dreamlifter,flap_R_1,Moving flap track fairing tail,rail_flap_R_1_6,Flap carriage rail,Sliding rail through internal end cap; see check_legacy_interfaces
+dreamlifter,flap_R_1,Moving flap track fairing tail,rail_flap_R_1_7,Flap carriage rail,Sliding rail through internal end cap; see check_legacy_interfaces
+dreamlifter,gear_nose,Brake line,steer_nose,Piston nose,Nose oleo and steering linkage
+dreamlifter,gear_nose,Torque link,steer_nose,Piston nose,Nose oleo and steering linkage
+dreamlifter,gear_nose,Upper oleo nose,steer_nose,Piston nose,Nose oleo and steering linkage
+dreamlifter,rail_flap_L_0_0,Flap carriage rail,hull,Fixed flap track fairing,Sliding rail through internal end cap; see check_legacy_interfaces
+dreamlifter,rail_flap_L_0_1,Flap carriage rail,hull,Fixed flap track fairing,Sliding rail through internal end cap; see check_legacy_interfaces
+dreamlifter,rail_flap_L_1_2,Flap carriage rail,hull,Fixed flap track fairing,Sliding rail through internal end cap; see check_legacy_interfaces
+dreamlifter,rail_flap_L_1_3,Flap carriage rail,hull,Fixed flap track fairing,Sliding rail through internal end cap; see check_legacy_interfaces
+dreamlifter,rail_flap_R_0_4,Flap carriage rail,hull,Fixed flap track fairing,Sliding rail through internal end cap; see check_legacy_interfaces
+dreamlifter,rail_flap_R_0_5,Flap carriage rail,hull,Fixed flap track fairing,Sliding rail through internal end cap; see check_legacy_interfaces
+dreamlifter,rail_flap_R_1_6,Flap carriage rail,hull,Fixed flap track fairing,Sliding rail through internal end cap; see check_legacy_interfaces
+dreamlifter,rail_flap_R_1_7,Flap carriage rail,hull,Fixed flap track fairing,Sliding rail through internal end cap; see check_legacy_interfaces
+dreamlifter,stabilizer,Horizontal stabilizer L,swing_fuselage,Swing tail fuselage,Tailplane trunnion inside swing tail
+dreamlifter,stabilizer,Horizontal stabilizer L,swing_hstab,Trim axle,Tailplane trunnion inside swing tail
+dreamlifter,stabilizer,Horizontal stabilizer R,swing_fuselage,Swing tail fuselage,Tailplane trunnion inside swing tail
+dreamlifter,stabilizer,Horizontal stabilizer R,swing_hstab,Trim axle,Tailplane trunnion inside swing tail
+dreamlifter,stabilizer,Stabilizer L fixed trailing edge,swing_fuselage,Swing tail fuselage,Tailplane trunnion inside swing tail
+dreamlifter,stabilizer,Stabilizer R fixed trailing edge,swing_fuselage,Swing tail fuselage,Tailplane trunnion inside swing tail
+dreamlifter,swing_fuselage,Hinge lug,hull,Pivot pin,Port hinge attachment and bearing
+dreamlifter,swing_fuselage,Swing joint,hull,Swing socket,Port hinge attachment and bearing
+dreamlifter,swing_fuselage,Swing socket,hull,Pivot pin,Port hinge attachment and bearing
+dreamlifter,swing_fuselage,Swing tail fuselage,hull,Swing socket,Port hinge attachment and bearing
+dreamlifter,swing_fuselage,Swing tail fuselage,swing_vstab,Fin heel,"Fixed fin attachment, same swing transform"
+dreamlifter,swing_fuselage,Swing tail fuselage,swing_vstab,Vertical stabilizer,"Fixed fin attachment, same swing transform"
+a321n,aft_L,Door seal,aft_L_arm,Door crank,Plug door crank at the seal and door skin
+a321n,aft_L,Door skin,aft_L_arm,Door crank,Plug door crank at the seal and door skin
+a321n,aft_R,Door seal,aft_R_arm,Door crank,Plug door crank at the seal and door skin
+a321n,aft_R,Door skin,aft_R_arm,Door crank,Plug door crank at the seal and door skin
+a321n,flap_L_0,Moving flap track fairing tail,rail_flap_L_0_0,Flap carriage rail,Sliding rail through internal end cap; see check_legacy_interfaces
+a321n,flap_L_1,Moving flap track fairing tail,rail_flap_L_1_1,Flap carriage rail,Sliding rail through internal end cap; see check_legacy_interfaces
+a321n,flap_L_1,Moving flap track fairing tail,rail_flap_L_1_2,Flap carriage rail,Sliding rail through internal end cap; see check_legacy_interfaces
+a321n,flap_R_0,Moving flap track fairing tail,rail_flap_R_0_3,Flap carriage rail,Sliding rail through internal end cap; see check_legacy_interfaces
+a321n,flap_R_1,Moving flap track fairing tail,rail_flap_R_1_4,Flap carriage rail,Sliding rail through internal end cap; see check_legacy_interfaces
+a321n,flap_R_1,Moving flap track fairing tail,rail_flap_R_1_5,Flap carriage rail,Sliding rail through internal end cap; see check_legacy_interfaces
+a321n,fore_L,Door seal,fore_L_arm,Door crank,Plug door crank at the seal and door skin
+a321n,fore_L,Door skin,fore_L_arm,Door crank,Plug door crank at the seal and door skin
+a321n,fore_R,Door seal,fore_R_arm,Door crank,Plug door crank at the seal and door skin
+a321n,fore_R,Door skin,fore_R_arm,Door crank,Plug door crank at the seal and door skin
+a321n,gear_L,Axle,wheel_L,Axle cap,Wheel bearing and axle interface
+a321n,gear_L,Axle,wheel_L,Flange,Wheel bearing and axle interface
+a321n,gear_L,Axle,wheel_L,L-1 hub,Wheel bearing and axle interface
+a321n,gear_L,Axle,wheel_L,L1 hub,Wheel bearing and axle interface
+a321n,gear_R,Axle,wheel_R,Axle cap,Wheel bearing and axle interface
+a321n,gear_R,Axle,wheel_R,Flange,Wheel bearing and axle interface
+a321n,gear_R,Axle,wheel_R,R-1 hub,Wheel bearing and axle interface
+a321n,gear_R,Axle,wheel_R,R1 hub,Wheel bearing and axle interface
+a321n,gear_nose,Polished piston,steer_nose,Axle,Steerable nose axle socket
+a321n,leading_edge_tracks_L,Slat guide L 0,hull,Wing torsion box L,Guide enters wing box or attaches to translating slat
+a321n,leading_edge_tracks_L,Slat guide L 0,slat_L_0,slat_L_0,Guide enters wing box or attaches to translating slat
+a321n,leading_edge_tracks_L,Slat guide L 1,hull,Wing torsion box L,Guide enters wing box or attaches to translating slat
+a321n,leading_edge_tracks_L,Slat guide L 1,slat_L_1,slat_L_1,Guide enters wing box or attaches to translating slat
+a321n,leading_edge_tracks_L,Slat guide L 2,hull,Wing torsion box L,Guide enters wing box or attaches to translating slat
+a321n,leading_edge_tracks_L,Slat guide L 2,slat_L_2,slat_L_2,Guide enters wing box or attaches to translating slat
+a321n,leading_edge_tracks_L,Slat guide L 3,hull,Wing torsion box L,Guide enters wing box or attaches to translating slat
+a321n,leading_edge_tracks_L,Slat guide L 3,slat_L_3,slat_L_3,Guide enters wing box or attaches to translating slat
+a321n,leading_edge_tracks_L,Slat guide L 4,hull,Wing torsion box L,Guide enters wing box or attaches to translating slat
+a321n,leading_edge_tracks_L,Slat guide L 4,slat_L_4,slat_L_4,Guide enters wing box or attaches to translating slat
+a321n,leading_edge_tracks_R,Slat guide R 0,hull,Wing torsion box R,Guide enters wing box or attaches to translating slat
+a321n,leading_edge_tracks_R,Slat guide R 0,slat_R_0,slat_R_0,Guide enters wing box or attaches to translating slat
+a321n,leading_edge_tracks_R,Slat guide R 1,hull,Wing torsion box R,Guide enters wing box or attaches to translating slat
+a321n,leading_edge_tracks_R,Slat guide R 1,slat_R_1,slat_R_1,Guide enters wing box or attaches to translating slat
+a321n,leading_edge_tracks_R,Slat guide R 2,hull,Wing torsion box R,Guide enters wing box or attaches to translating slat
+a321n,leading_edge_tracks_R,Slat guide R 2,slat_R_2,slat_R_2,Guide enters wing box or attaches to translating slat
+a321n,leading_edge_tracks_R,Slat guide R 3,hull,Wing torsion box R,Guide enters wing box or attaches to translating slat
+a321n,leading_edge_tracks_R,Slat guide R 3,slat_R_3,slat_R_3,Guide enters wing box or attaches to translating slat
+a321n,leading_edge_tracks_R,Slat guide R 4,hull,Wing torsion box R,Guide enters wing box or attaches to translating slat
+a321n,leading_edge_tracks_R,Slat guide R 4,slat_R_4,slat_R_4,Guide enters wing box or attaches to translating slat
+a321n,mid_L,Door seal,mid_L_arm,Door crank,Plug door crank at the seal and door skin
+a321n,mid_L,Door skin,mid_L_arm,Door crank,Plug door crank at the seal and door skin
+a321n,mid_R,Door seal,mid_R_arm,Door crank,Plug door crank at the seal and door skin
+a321n,mid_R,Door skin,mid_R_arm,Door crank,Plug door crank at the seal and door skin
+a321n,rail_flap_L_0_0,Flap carriage rail,hull,Fixed flap track fairing,Sliding rail through internal end cap; see check_legacy_interfaces
+a321n,rail_flap_L_1_1,Flap carriage rail,hull,Fixed flap track fairing,Sliding rail through internal end cap; see check_legacy_interfaces
+a321n,rail_flap_L_1_2,Flap carriage rail,hull,Fixed flap track fairing,Sliding rail through internal end cap; see check_legacy_interfaces
+a321n,rail_flap_R_0_3,Flap carriage rail,hull,Fixed flap track fairing,Sliding rail through internal end cap; see check_legacy_interfaces
+a321n,rail_flap_R_1_4,Flap carriage rail,hull,Fixed flap track fairing,Sliding rail through internal end cap; see check_legacy_interfaces
+a321n,rail_flap_R_1_5,Flap carriage rail,hull,Fixed flap track fairing,Sliding rail through internal end cap; see check_legacy_interfaces
+a321n,steer_nose,Axle,wheel_nose,Flange,Wheel bearing and axle interface
+a321n,steer_nose,Axle,wheel_nose,nose-1 hub,Wheel bearing and axle interface
+a321n,steer_nose,Axle,wheel_nose,nose1 hub,Wheel bearing and axle interface
+a321n,trim_L,Stabilizer root sleeve,hull,Pressure shell,Pivot root sleeve within tail cone
+a321n,trim_L,Stabilizer root sleeve,hull,Tail sweep,Pivot root sleeve within tail cone
+a321n,trim_R,Stabilizer root sleeve,hull,Pressure shell,Pivot root sleeve within tail cone
+a321n,trim_R,Stabilizer root sleeve,hull,Tail sweep,Pivot root sleeve within tail cone

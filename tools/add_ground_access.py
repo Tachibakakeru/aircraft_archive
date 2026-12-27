@@ -376,6 +376,8 @@ class Retrofit:
             if mode in ("ventral","underpanel"):
                 inset=pts.copy();inset[:,1]+=.08
                 back=inset.copy();back[:,1]+=1.28 if mode=="ventral" else .46
+            if self.name=="dreamlifter":
+                back[:,2] = .83 if mode=="plug" else -1.60
             n=len(pts)
             p=np.column_stack((np.vstack((inset,back)),np.zeros((2*n,2))))
             faces=np.concatenate((tris+n,np.column_stack((rim,rim[:,1]+n)),
@@ -389,6 +391,8 @@ class Retrofit:
         x=self.length/2-station
         boxes=[(0,1,x-width),(0,-1,x),(1,1,sill),(1,-1,sill+height),(2,side,side*.55)]
         def exterior(r):
+            if self.name=="dreamlifter":
+                return r["entry"].get("name","").startswith(("Flight deck and nose","Enlarged cargo","Crew door","Crew port","Crew handle"))
             if self.name!="concorde":return True
             return r["entry"].get("name","").startswith(("Fuselage pressure","Cabin stripe","Door port","Handle"))
         self.cut(key,channel,part,boxes,exterior,mode,side)

@@ -36,13 +36,16 @@ def check(k):
         tracks[doc['nodes'][target['node']]['name'],target['path']] = anim['samplers'][ch['sampler']]
     assert doc['meshes'] and tracks
     surfaces = {s['id']:s for s in model['surfaces']}
-    count = rails = arms = 0
+    count = rails = arms = vanes = 0
+    lcf = k=='dreamlifter' and model['meta'].get('revision',0)>=456
     for key,r in surfaces.items():
-        if 'travel' in r and (key.startswith('rail_flap_') or r['channel']=='cabin_doors'):
+        vane = lcf and key.startswith('flap_')
+        if 'travel' in r and (vane or key.startswith('rail_flap_') or r['channel']=='cabin_doors'):
             sm=tracks[key,'translation']
             time=read(sm['input'],1).ravel()*(60 if k in CLASSIC else 24)-1
             if r['channel']=='flaps':
-                rails+=1
+                if vane:vanes+=1
+                else:rails+=1
                 profile=[(0,0),(49,1),(96,.61),(134,0)] if k in CLASSIC else [(0,0),(60,1),(120,0)]
             else:
                 arms+=1
@@ -54,7 +57,8 @@ def check(k):
             delta=read(sm['output'],3)-(start+pos[:,None]*r['travel'])*LENGTH[k]/12
             diff=np.linalg.norm(delta,axis=1).max()
             assert diff<.00025,(k,key,'track',diff)
-        if r['channel']!='gear' and not (k=='concorde' and r['channel']=='nose'): continue
+        tail = lcf and r['channel']=='swingtail'
+        if not tail and r['channel']!='gear' and not (k=='concorde' and r['channel']=='nose'): continue
         for axis, width in [('rotation',4),('translation',3)]:
             if axis=='rotation' and not r['angle']:continue
             if axis=='translation' and not r.get('travel'):continue
@@ -63,7 +67,10 @@ def check(k):
             time=read(sm['input'],1).ravel()*fps-1
             end=135.6 if k in CLASSIC else 135 if k=='citation' else 120
             assert np.diff(time).max()<1.001 and time[-1]>=end
-            if k=='atr42':
+            if tail:
+                assert time[-1]>=4.97*fps-.001
+                u=np.minimum(time/fps-2.4,4.97-time/fps)/.94
+            elif k=='atr42':
                 u=np.minimum(time/40,(80-time)/30)
             else:
                 u=np.minimum(time,end-time)/60
@@ -82,8 +89,10 @@ def check(k):
                 diff=np.rad2deg(2*np.arccos(np.clip(np.abs((actual*ref).sum(axis=1)),0,1))).max()
                 assert diff<.005,(k,key,axis,diff)
             count+=1
+    if lcf:
+        assert vanes==12 and rails==8,(k,vanes,rails)
     assert count or k in ('pa28','ask21')
-    print(k,len(doc['meshes']),'meshes',len(tracks),'animation tracks',count,'gear/nose checks',rails,'rails',arms,'arms')
+    print(k,len(doc['meshes']),'meshes',len(tracks),'animation tracks',count,'gear/nose/tail checks',rails,'rails',arms,'arms',vanes,'LCF flap elements')
     return count
 
 if __name__=='__main__':

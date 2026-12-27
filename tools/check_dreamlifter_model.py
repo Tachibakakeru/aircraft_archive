@@ -46,7 +46,16 @@ def check():
         s['part'] == 'engine' and abs(abs(s['angle'])-math.radians(52)) < 1e-6
         for s in model['surfaces'] if s['channel'] == 'fan_cowl'
     )
-    assert counts['flaps'] == 14 and counts['gear'] == 31 and counts['spoilers'] == 12 and counts['slats'] == 28, counts
+    # v456 has three elements per assembly plus the eight telescoping rails.
+    triple = model['meta'].get('revision',0)>=456
+    if triple:
+        assert counts['swingtail']==4 and len(by_id['latch_pins']['e'])==21
+        for side in ('L','R'):
+            for i in (0,1):
+                key=f'flap_{side}_{i}'
+                for segment in ('_middle','_aft'):
+                    assert by_id[key+segment]['parent']==key
+    assert counts['flaps'] == (20 if triple else 14) and counts['gear'] == 31 and counts['spoilers'] == 12 and counts['slats'] == 28, counts
     assert counts['ailerons'] == 4 and counts['elevators'] == 4 and counts['rudder'] == 2, counts
     tyres = 0
     for s in model['surfaces']:

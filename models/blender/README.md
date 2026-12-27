@@ -1329,3 +1329,29 @@ python tools/check_model_inventory.py
 ## v454 全庫複檢
 
 [逐批處理狀態、來源與重跑方式](fleet454.md)。
+
+## Dreamlifter 與 A321neo v456
+
+### 重建順序
+
+用 Blender 背景模式從專案根目錄執行，兩個機型各自生成站內 v2、可編輯的 Blender 檔和含動畫 GLB。Dreamlifter 須跑完第二步才有地勤開口與反推。A321neo 的站內 ID 是 a321n，兩個可攜檔以 a321neo 命名。
+
+```powershell
+& D:/blender.exe -b --python-exit-code 1 -P tools/build_lcf454.py -- dreamlifter
+& D:/blender.exe -b --python-exit-code 1 -P tools/add_ground_access.py -- dreamlifter
+& D:/blender.exe -b --python-exit-code 1 -P tools/build_airframe_batch.py -- --export a321n
+& D:/blender.exe -b --python-exit-code 1 -P tools/check_transport456.py -- dreamlifter a321n
+& D:/blender.exe -b --python-exit-code 1 -P tools/check_legacy_interfaces.py -- dreamlifter a321n
+& D:/blender.exe -b --python-exit-code 1 -P tools/check_ground_access.py -- dreamlifter
+& D:/blender.exe -b --python-exit-code 1 -P tools/check_engine_access.py -- dreamlifter a321n --detail
+python tools/check_jet454.py dreamlifter a321n
+```
+
+### 對照基準與可見細節
+
+- **747-400 LCF** 參考 [波音母型尺寸圖](https://www.boeing.com/content/dam/boeing/boeingdotcom/company/about_bca/startup/pdf/freighters/747-400f.pdf)、[LCF 規格與實機照片](https://www.flugzeuginfo.net/acdata_php/acdata_boeing_747lcf_en.php)、[波音 Everett 照片](https://secure.boeingimages.com/archive/Dreamlifter-Large-Cargo-Freighter-at-the-Everett-Production-Facility-2F3XC5SLTAZ.html)、[艙內實拍](https://trafficnews.jp/photo/121831)、[Triumph 2007 年報第 6 頁](https://www.sec.gov/Archives/edgar/vprr/0706/07069263.pdf#page=6)及圖鑑原有機鼻、輪組與短艙實拍。保留 71.68 m 機長和 21.54 m 全高。站內翼展以 64.4 m 建構，與 64.44 m 的資料相差 4 cm。母型僅用於共通結構，不套用其機鼻貨門與翼尖小翼。
+- **LCF 機構** 21 組鎖銷作動器分別有軸套與接座。共用擺尾滑桿，先退銷，再讓尾段、尾翼及配平件繞左側樞軸轉開。關閉時相反。檢查主貨艙的滾輪軌、側牆面板、固定座、管路和下層貨艙的束網。四台 PW4062 各依 [GKN 的 PW4000-94 資料](https://www.gknaerospace.com/media/wcflcnw4/pw4000-94-fan-blade.pdf#page=1)建構 38 片葉片，有獨立風扇、開罩管線、接頭和扣件。兩組機身主輪與兩組翼下主輪有分開的支撐、煞車與管路。左右翼內外襟翼各有三段，滑軌從固定前罩接到隨動後罩。
+- **A321neo** 參考 [Airbus 尺寸](https://www.aircraft.airbus.com/en/aircraft/a320-family/a321neo)、[ACF 救援圖](https://www.aircraft.airbus.com/sites/default/files/2025-09/airbus-commercial-aircraft-arfc-a321-acf.pdf)、[Airbus AC 技術圖](https://www.aircraft.airbus.com/sites/g/files/jlcbta126/files/2023-02/Airbus-techdata-AC_A321_0322%20%282%29.pdf?pubDate=20250731#page=78)、[CFM LEAP](https://www.cfmaeroengines.com/leap)、[航空公司客艙圖例](https://www.lufthansa.com/content/dam/lh/documents/discover-lufthansa/lufthansa-fleet/321/202603_A321neo_215.pdf)及圖鑑原有的 A321neo 出口、機窗和發動機照片。長 44.51 m、翼展 35.80 m、高 11.76 m，主輪距 7.59 m、軸距 16.90 m。選用 LEAP-1A、ACF、啟用第三對艙門的配置。每具 LEAP 有 [18 片葉片](https://www.safran-group.com/pressroom/cfm56-reaches-record-production-rate-cfm-delivers-30000th-engine-2016-10-13)。
+- **A321neo 機構** 開啟客艙門可見入口、廚房、分隔板、座椅、行李櫃與走道。翼上兩處出口及第三對艙門位置留空。示意客艙 35 排共 210 席，並未複製某家航空公司的實際座位表。前後貨艙與散裝艙有裝載面、固定網、燈和定位件。另補主輪煞車、扭力連桿、支柱管路、滑行燈、引擎內側小翼與開罩附件。保留 A321neo 雙縫襟翼配置。
+- **驗收範圍** 站內網格逐通道每 1% 檢查並加入動作轉折點，旋轉件抽樣一週期，另檢查 51 個位置的組合動作。共用軸、鉸接、導軌等預期接合列於 `transport456-contacts.csv`，任何新增或消失的接合都需重查。用 `--report` 取得明細。以 `--geometry` 單獨檢查可見通道、翼根與地板和全收輪時每個輪胎頂點的上下左右遮蔽。另測試滑軌出入口和 GLB 動畫對位。裝配細節、截面輪廓、機匣附件、鎖銷分布及行程時間取展示近似。抽樣不涵蓋全部連續姿態，也不等於工程公差認證。
+- **收合與展開分開驗證** Dreamlifter 左右翼各兩片固定上蓋板銜接後樑和襟翼，收合時以兩側共 12 個翼展位置、各 14 條射線查漏光。滑軌行程另從翼下確認固定罩與隨動罩的間隙；滑軌插入罩內屬於導引接合。主貨艙入口從機尾朝前做 9 條視線檢查，A321neo 則沿客艙走道做 4 個高度的檢查。

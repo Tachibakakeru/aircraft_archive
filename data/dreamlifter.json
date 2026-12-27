@@ -255,6 +255,11 @@
           "zh": "下層貨艙仍可裝載一般貨物。",
           "en": "The lower hold can still carry conventional cargo.",
           "ja": "下部貨物室には通常貨物も積載できます。"
+        },
+        {
+          "zh": "沿擺尾接縫可找到 21 組鎖銷作動器。開啟時先退出鎖銷，尾段才向左轉開，露出主貨艙的滾輪與定位座。",
+          "en": "Look for 21 latch-pin actuators along the joint. The pins withdraw before the tail swings to port, exposing the rollers and restraints on the main deck.",
+          "ja": "尾部の接合部にはロックピン用のアクチュエーターが21基あります。ピンが抜けてから尾部が左へ開き、主貨物室のローラーと固定具が見えます。"
         }
       ],
       "name": {
@@ -301,6 +306,11 @@
           "zh": "圓形短艙保留 747-400 比例。",
           "en": "Round nacelles retain 747-400 proportions.",
           "ja": "円形ナセルは747-400の比率です。"
+        },
+        {
+          "zh": "從正面看，每具 94 吋級 PW4000 的風扇有 38 片鈦合金葉片。打開風扇整流罩後，可對照固定機匣和旋轉葉片的位置。",
+          "en": "Viewed head-on, each 94-inch PW4000 fan has 38 titanium blades. Open the fan cowls to locate the stationary case around the rotating blades.",
+          "ja": "正面から見ると、94インチ型のPW4000にはチタン製のファンブレードが38枚あります。カウルを開くと、回転するファンを囲む固定ケーシングの位置が分かります。"
         }
       ],
       "name": {
@@ -393,6 +403,11 @@
           "zh": "大型襟翼支援重型低速起降。",
           "en": "Large flaps support heavy low-speed operations.",
           "ja": "大型フラップが重量機の低速運用を支えます。"
+        },
+        {
+          "zh": "從翼後觀察，每側有內、外兩組後緣襟翼。放下時各組依次展開三段翼面，可看到翼下整流罩的後段跟著移動。",
+          "en": "From behind, look for the inboard and outboard flap assemblies on each wing. Three elements deploy in each assembly and the rear fairings travel with them.",
+          "ja": "後方から見ると左右の翼に内外の後縁フラップがあり、それぞれが3段に展開します。翼下のフェアリング後部も連動します。"
         }
       ],
       "name": {
@@ -531,6 +546,11 @@
           "zh": "總輪數為 18 輪。",
           "en": "Total wheel count is eighteen.",
           "ja": "総輪数は18輪です。"
+        },
+        {
+          "zh": "從機腹觀察轉向，靠近機身中線的兩組主輪架也會轉動，翼下兩組則維持方向。",
+          "en": "Look underneath during a turn. The two body trucks steer while the wing trucks remain aligned.",
+          "ja": "旋回時に下から見ると胴体側の2組の主脚は向きが変わり、翼側の2組は機体の前後方向を向いたままです。"
         }
       ],
       "name": {
@@ -563,5 +583,12 @@
     "vstab",
     "hstab",
     "gear"
+  ],
+  "sources": [
+    "https://www.sec.gov/Archives/edgar/vprr/0706/07069263.pdf#page=6",
+    "https://www.flugzeuginfo.net/acdata_php/acdata_boeing_747lcf_en.php",
+    "https://trafficnews.jp/photo/121831",
+    "https://secure.boeingimages.com/archive/Dreamlifter-Large-Cargo-Freighter-at-the-Everett-Production-Facility-2F3XC5SLTAZ.html",
+    "https://www.gknaerospace.com/media/wcflcnw4/pw4000-94-fan-blade.pdf#page=1"
   ]
 }

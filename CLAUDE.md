@@ -537,3 +537,8 @@ A320neo 與 A321neo 共用建模程式。使用 Blender 依序執行 `tools/buil
 - 以英航 100 席為示例。依 `models/blender/README.md` 分三步重建，在 Blender 背景依次跑 `tools/build_concorde_blender.py`（引用 `concorde_production.py`、`concorde_wells.py`）、`tools/add_ground_access.py -- concorde`，再載入新建的 `models/blender/concorde.blend` 跑 `tools/add_engine_bays.py`。最後一步才同步產出含機匣與地勤開口的 Blender、GLB、站內 JSON。
 - 網站 `truckHardware` 讓輪軸、煞車與擋水板跟隨輪架，`elevonMix` 合併升降和滾轉後限幅。機鼻與遮風罩按順序收放，`takeoffNose` 為 0.55 時下垂 5°。協和號沒有傳統襟翼。反推與地勤開口分時展示。
 - 驗收依序檢查 `check_concorde_model.py`、`check_legacy_exports.py concorde`、Blender 的 `check_concorde_clearance.py`、`check_ground_access.py -- concorde`、`check_engine_access.py -- concorde --detail` 與 `node tools/check_takeoff.cjs`。輪架只接受四組主輪軸與輪轂、前軸與叉、前軸與輪轂共六組機械接合。v454 歷史報告以 b118ce9 版本為準，後續重建使用新檢查結果。
+
+### Dreamlifter / A321neo v456
+
+- 以 `models/blender/README.md` 的 v456 指令為準。Dreamlifter 要先跑 `build_lcf454.py` 再跑 `add_ground_access.py`，A321neo 跑 `build_airframe_batch.py -- --export a321n`。新附件在 `tools/transport456.py`，不由初版的獨立試作腳本覆寫。
+- 驗收時需由打開的擺尾看穿貨艙、由登機口看進客艙並沿走道檢視翼根。輪艙、翼盒與機腹整流罩均不得突出地板。貨艙斷面僅封下層，先退銷再擺尾。檢查站內模型用 Blender 跑 `check_transport456.py` 及 `check_legacy_interfaces.py`，再以 `python tools/check_jet454.py dreamlifter a321n` 比對 GLB。記錄固定接合處的 `transport456-contacts.csv` 只用於這兩架，發現新接觸要核對機構和畫面，不直接擴大容許清單。

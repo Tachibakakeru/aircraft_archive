@@ -6,8 +6,12 @@
     "ja": "A320neoファミリーの長胴・大容量型で、中長距離路線に対応します。"
   },
   "sources": [
+    "https://www.aircraft.airbus.com/en/aircraft/a320-family/a321neo",
+    "https://www.aircraft.airbus.com/sites/default/files/2025-09/airbus-commercial-aircraft-arfc-a321-acf.pdf",
+    "https://www.cfmaeroengines.com/leap",
     "https://www.airbus.com/en/newsroom/stories/2022-09-the-only-way-is-up-flight-testing-the-a321xlr-gathers-pace",
-    "https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a320-family"
+    "https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a320-family",
+    "https://www.safran-group.com/pressroom/cfm56-reaches-record-production-rate-cfm-delivers-30000th-engine-2016-10-13"
   ],
   "specifications": {
     "機組員與載客": [
@@ -22,8 +26,28 @@
     ],
     "尺寸": [
       [
+        "全長",
+        "44.51 m"
+      ],
+      [
         "翼展",
-        "35.8 m"
+        "35.80 m"
+      ],
+      [
+        "機高",
+        "11.76 m"
+      ],
+      [
+        "機身寬度",
+        "3.95 m"
+      ],
+      [
+        "客艙長度",
+        "34.44 m"
+      ],
+      [
+        "客艙寬度",
+        "3.70 m"
       ]
     ],
     "性能": [
@@ -94,6 +118,11 @@
           "zh": "出口配置需依個別機體確認。",
           "en": "Confirm exits on the individual airframe.",
           "ja": "非常口配置は個別機体で確認。"
+        },
+        {
+          "zh": "本模型採 Cabin Flex（ACF）出口配置，以 35 排、每排 3＋3 席示意。注意翼上兩處出口和後方第三對艙門之間的間距，實際座位數依航空公司而異。",
+          "en": "This Cabin Flex (ACF) model illustrates 35 rows of six. Note the spacing between the two overwing exits and door 3 on each side. Seating varies by operator.",
+          "ja": "この模型はCabin Flex（ACF）仕様で、横6席を35列に配置した一例です。片側2か所の翼上出口と第3ドアの間隔に注目してください。座席数は航空会社によって異なります。"
         }
       ],
       "images": [
@@ -245,6 +274,11 @@
           "zh": "照片為 LEAP-1A 短艙。",
           "en": "Photograph shows a LEAP-1A nacelle.",
           "ja": "写真はLEAP-1Aナセル。"
+        },
+        {
+          "zh": "這架模型裝的是 LEAP-1A。從進氣口看可數到 18 片風扇葉片，從機身側看則可找到整流罩上的小翼。",
+          "en": "This model has LEAP-1A engines. Count the 18 blades through the inlet and look for the nacelle strake on the inboard side.",
+          "ja": "模型ではLEAP-1Aを搭載しています。吸入口からは18枚のファンブレード、機体側からはナセルのストレーキが見えます。"
         }
       ],
       "images": [
@@ -386,6 +420,11 @@
           "zh": "輪數、地上高度都明顯少於 757。",
           "en": "Wheel count and ground clearance are both lower than the 757's.",
           "ja": "輪数と地上高はいずれも757より小さいです。"
+        },
+        {
+          "zh": "左右主輪中心相距 7.59 公尺，前輪到主輪的軸距是 16.90 公尺。主輪向機身中線收起，前輪向前收。",
+          "en": "Main gear track is 7.59 m and wheelbase is 16.90 m. The main gear retracts inward and the nose gear folds forward.",
+          "ja": "主脚のトレッドは7.59 m、ホイールベースは16.90 mです。主脚は内側へ、前脚は前方へ格納されます。"
         }
       ],
       "images": [

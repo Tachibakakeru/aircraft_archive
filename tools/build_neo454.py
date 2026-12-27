@@ -97,16 +97,23 @@ def build(k):
         rows=span(6.15,exits[0]-.78,n1-1)+exits+span(exits[-1]+.67,extra-.978,11)+span(extra+.98,rear-1.22,n2-1)
     with settings((bd.air,dict(NEO=False,WIDE=False)),(ac,cfg),(d,dict(X=ac.station_x)),(bd,dict(ST=stations,L=L))):
         family.body(k,plan,middle=extra,bulk=bulk,window_rows=rows)
+        if k=='a321n':
+            import transport456
+            transport456.palette()
         if xlr:ac.build_rear_tank()
         for f,tag in bd.SIDES:
             bd.air.wing(f,tag,family.Wing('a321' if ceo else 'a320'))
             if extra:double_slot(f,tag,not xlr,ceo)
             if ceo:family.short_haul(bd.P(intake,5.75*f,1.708),tag,False,'white')
             else:leap(bd.P(intake,5.75*f,1.795),tag)
+            if k=='a321n':transport456.fan_detail(bd.P(intake,5.75*f,1.795),False,tag)
         family.tail(11.76)
         radius=.635 if xlr else .5842
         family.gear(wb,((.381,.22352,.25) if xlr else (.315,.185,.25),(radius,.455 if xlr else .4318,.46355)),
                     trunnion=(3.351,2.626) if xlr else (3.385,2.55))
+        if k=='a321n':
+            transport456.gear_detail(False)
+            transport456.airbus_cabin(bd)
         P=bd.P
         anchors=dict(cockpit=P(3.58,0,5.25),windshield=P(2.42,1.013,4.407),fuselage=P(8.657,1.991,3.778),
             gear=P(main,3.78,.869),engine=P(intake+.557,5.75,1.893),wing=P(main+.766,9,3.767),
@@ -127,7 +134,7 @@ def build(k):
     label='A321-200 / IAE V2500-A5' if ceo else (k.upper() if xlr else k[:4].upper()+'neo')+' / LEAP-1A'
     if ceo:anchors['wingtip']=bd.P(intake+11.28,16.98,4.934)
     d.export_model(k,'a321_gear' if ceo else k if xlr else k+'eo','SKY ARCHIVE / '+label,controls,anchors,bd.demo,
-         takeoff=dict(batch=454,revision=1,engines=2,wheelRadius=radius*c.SCALE,takeoffFlaps=.48,
+         takeoff=dict(batch=454,revision=456 if k=='a321n' else 1,engines=2,wheelRadius=radius*c.SCALE,takeoffFlaps=.48,
                      wheelCycleTurns=5,viewExtent=7.23 if k=='a319n' else 6.94 if k=='a320n' else 6.6,
                      fixedGear=False,tailwheel=False,concept=False,groundAccess=1))
 if __name__=='__main__':build(sys.argv[-1])

@@ -12,6 +12,7 @@ import build_dreamlifter_blender as d
 from light_wells import recess
 from airframe_parts import strip
 from build_c5m_blender import knuckle
+import transport456 as detail456
 d.LENGTH=71.68
 
 def build_engine(side, y, n):
@@ -20,18 +21,17 @@ def build_engine(side, y, n):
     s0=21.06 if n==1 else 30.44
     centre = (X(s0), side*y, zc)
     tag = f'{"L" if side > 0 else "R"}{n}'
-    revolve(f'Fixed inlet outer barrel {tag}',centre,[(.02,1.20),(0,1.27),(.1,1.36),(.5,1.45),
-            (.99,1.474)],'blue','engine')
+    revolve(f'Fixed inlet outer barrel {tag}',centre,[(.159,1.39),(.264,1.421),(.5,1.45),
+            (.793,1.467),(.99,1.474)],'blue','engine',sides=80)
     fan_cowl(centre,tag)
     revolve(f'Fixed aft nacelle shell {tag}',centre,[(2.18,1.477),(3.0,1.46),(3.9,1.36),
             (3.95,1.30)],'blue','engine')
-    revolve(f'Inlet lip {tag}', centre, [(0, 1.27), (.02, 1.20), (.25, 1.17), (.95, 1.16)], 'metal', 'engine')
-    revolve(f'Fan disc {tag}', centre, [(.95, 1.16), (.96, .32)], 'dark', 'engine')
+    revolve(f'Inlet lip {tag}', centre, [
+        (.159,1.39),(.087,1.361),(.044,1.337),(.011,1.304),(0,1.269),
+        (.006,1.235),(.035,1.209),(.083,1.192),(.25,1.17),(.95,1.16)],'metal','engine',sides=80)
+    revolve(f'Fan disc {tag}', centre, [(.95, 1.16), (.96, .288)], 'dark', 'engine',sides=80)
     fan = c.rotor(f'pw4062_rotor_{tag}',centre,29)
-    revolve(f'Spinner {tag}', centre, [(.97, .34), (.75, .27), (.5, .15), (.36, .01)], 'metal', 'engine', fan)
-    c.rotor_blades(f'PW4062 fan blade row {tag}',centre,
-                   [(.81,.28,-.050),(.72,1.12,.060),(.86,1.12,.102),(.90,.28,.031)],
-                   38,.030,M['metal'],fan)
+    detail456.fan_detail(centre,True,tag)
     revolve(f'Fan exit {tag}', centre, [(3.95, 1.30), (3.6, 1.26), (3.6, .96)], 'dark', 'engine')
     revolve(f'Core cowl {tag}', centre, [(3.6, .96), (4.3, .93), (5.5, .62), (5.55, .58)], 'metal', 'engine')
     revolve(f'Exhaust plug {tag}', centre, [(5.3, .56), (5.55, .42), (6.4, .16), (6.7, .01)], 'dark', 'engine')
@@ -68,31 +68,27 @@ def empennage():
         hs.side=side
         for part in ('in','out'):knuckle(hs,'elevator_'+tag+'_'+part,.72)
 
-def glazing():
-    # Flight deck glazing, the nose's main-deck window row and door outlines; all-white body, no logos.
-    for side in (-1, 1):
-        skin_patch('Windshield', 4.45, 5.55, 38, 86, 'glass', 'windshield', side)
-        skin_patch('Side window 1', 5.7, 6.45, 30, 62, 'glass', 'windshield', side)
-        skin_patch('Side window 2', 6.6, 7.2, 30, 56, 'glass', 'windshield', side)
-        for n in range(11):
-            skin_patch('Nose window', 2.2+n*.48, 2.42+n*.48, 11, 17, 'glass', 'cockpit', side, lift=.012, ns=1, na=1)
-        for s0, s1, a0, a1 in ((8.3, 8.35, -8, 26), (9.25, 9.3, -8, 26), (8.3, 9.3, 25, 26), (8.3, 9.3, -8, -7)):
-            skin_patch('Crew door outline', s0, s1, a0, a1, 'control', 'cockpit', side, lift=.012)
-
+def forebody(s,theta,lift=0.0):
+    """Use the lower 747 sections at the gear seals and fair into the LCF crown."""
+    if s>=14.6:return hull_point(s,theta,lift)
+    r,z,h=c.profile(base.HULL,s)
+    if math.sin(theta)>0:
+        crown,=c.profile([(0,5.38),(.167,5.822),(.626,6.407),(1.589,7.02),(2.91,7.48),
+            (4.38,7.963),(5.00,8.186),(5.57,8.984),(6.36,9.52),(7.75,9.83),
+            (9.6,9.917),(9.88,10.48),(10.71,11.29),(12.4,11.87),(14.61,12.1)],s)
+        h=crown-z
+    p=Vector((X(s),(r+lift)*math.cos(theta),z+(h+lift)*math.sin(theta)))
+    if s>9.6:
+        u=min(1,(s-9.6)/5)
+        p=p.lerp(hull_point(s,theta,lift),u*u*(3-2*u))
+    return p
 
 def barrel(name,a,b,part,hinge=None):
-    count=math.ceil((b-a)/.18)
-    rows=[[hull_point(s,k*math.tau/SIDES) for k in range(SIDES)] for s in base.span(a,b,count)]
+    count=math.ceil((b-a)/(.085 if part=='cockpit' else .18))
+    stations=base.span(a,b,count)
     if part=='cockpit':
-        # Replace the original circular lower lobe with the 747 nose-section
-        # stations used by the wheel door seals. Keep the raised upper deck.
-        for row in rows:
-            for i,pt in enumerate(row):
-                theta=i*math.tau/SIDES
-                if math.sin(theta)>=0:continue
-                r,z,h=c.profile(base.HULL,LENGTH/2-pt.x)
-                pt.y=r*math.cos(theta)
-                pt.z=z+h*math.sin(theta)
+        stations=sorted(set([*stations,.012,.032,.055,.167,.626]))
+    rows=[[forebody(s,k*math.tau/SIDES) for k in range(SIDES)] for s in stations]
     ob=mesh(name,[p for row in rows for p in row],grid_faces(len(rows),SIDES,caps=False),'white',part,hinge)
     bpy.context.view_layer.update()
     return ob
@@ -124,7 +120,7 @@ def bay():
         for side in (1,-1):
             for y in (.853,2.363):
                 for z in (-.167,.167):
-                    rod('Pallet rail',(X(a),side*y+z,5.15),(X(b),side*y+z,5.15),.044,M['metal'],'fuselage',j)
+                    rod('Pallet rail',(X(a),side*y+z,5.201),(X(b),side*y+z,5.201),.044,M['metal'],'fuselage',j)
                 for i in range(int((b-a)*1.73)):
                     x=X(a+.224+i/1.73)
                     rod('Cargo roller',(x,side*y-.142,5.178),(x,side*y+.142,5.178),.069,M['steel'],'fuselage',j,14)
@@ -137,7 +133,7 @@ def bay():
                 for dx,q in [(-.055,-.015),(-.055,-.111),(.055,-.111),(.055,-.015)]],'metal','fuselage',j)
         s=b-.058 if not j else a+.059
         strip('Swing joint',[[hull_point(s+u,k*math.tau/SIDES,q) for k in range(SIDES)] for u,q in
-              [(-.039,.023),(.039,.023),(.039,-.139),(-.039,-.139)]],'control','fuselage',j,True,True)
+              [(-.039,.023),(.039,.023),(.039,-.139),(-.039,-.139),(-.039,.023)]],'control','fuselage',j,True,False)
         s=54.25 if j else 14.85
         mesh('Pressure partition',[hull_point(s,k*math.tau/SIDES) for k in range(SIDES)],
              [tuple(range(SIDES))],'bay','fuselage',j)
@@ -150,12 +146,14 @@ def bay():
                 .183,M['blue'],'fuselage',j,28)
             rod('Hinge lug',(pivot[0],4.254,z+offset),(pivot[0]+(-.772 if j else .772),3.571,z+offset),
                 .114,M['white'],'fuselage',j)
-    glazing()
+    detail456.lcf_windows(forebody)
+    detail456.lcf_bay()
     empennage()
 
 def run():
     with setup(LENGTH,base.HULL,base.NOSE,base.MAIN,base.N,base.MID,11,base.R,.635,3.677,4.81):
         d.wheel=detail.wheel
+        detail456.palette()
         bay()
         for f,tag in air.SIDES:
             air.wing(f,tag,base.Wing())
@@ -163,7 +161,9 @@ def run():
             build_engine(f,21.,2)
         gear(base.kit,.284)
         for f,tag in air.SIDES:base.body_truck(f,tag)
+        detail456.clear_deck(True)
         detail.hardware()
+        detail456.gear_detail(True)
         for f,tag in air.SIDES:
             d.RIG['nose_door_fwd_'+tag].update(angle=-f*1.536,travel=(0,f*.26,-.06))
         detail.label()
@@ -172,6 +172,6 @@ def run():
             vstab=P(66,0,18),hstab=P(65,7,8.8),gear=P(base.MID,5.5,1))
     save('dreamlifter','747-400 LCF / PW4062',anchors,4,6.43,base.R,45,
         extra=dict(slats=('克魯格襟翼','Krueger flaps','クルーガーフラップ'),
-                   swingtail=('擺尾式貨艙門','Swing tail','スイングテール貨物扉')),nativeTrucks=True)
+                   swingtail=('擺尾式貨艙門','Swing tail','スイングテール貨物扉')),nativeTrucks=True,show=detail456.lcf_demo,revision=456)
 
 if __name__=='__main__':run()
