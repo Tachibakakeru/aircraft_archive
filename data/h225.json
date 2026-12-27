@@ -87,7 +87,13 @@
       },
       "specs": [],
       "fact": {},
-      "bullets": [],
+      "bullets": [
+        {
+          "zh": "這架採搜救配置。選「裝載設備」近看右側絞車，放索時導口固定，吊鉤向下移動。行程限於停機展示。",
+          "en": "In this rescue fit the right-side fairlead stays fixed as the hook descends. The model limits payout for ground display.",
+          "ja": "この救難仕様では機体右側のガイドを固定したままフックが降ります。繰り出し量は地上展示用に制限しています。"
+        }
+      ],
       "images": [
         {
           "src": "assets/reference/h225/fuselage.jpg?v=1d00ceb39cae",

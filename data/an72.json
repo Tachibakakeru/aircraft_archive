@@ -166,7 +166,13 @@
         "en": "Move the ramp slider right for ground loading or left to slide the ramp forward under the belly and clear the airdrop path.",
         "ja": "ランプのスライダーを右へ動かすと地上用に下がる。左へ動かすと胴体下へ前進し、空中投下用の開口ができる。"
       },
-      "bullets": [],
+      "bullets": [
+        {
+          "zh": "兩側座位收折後，中間空間可用來裝貨。近看頂部的電動吊車，試著改變吊鉤高度與沿軌位置。",
+          "en": "With the side seats folded, the centre aisle is clear for cargo. Inspect the travelling electric hoist and vary the hook height.",
+          "ja": "側面の座席を畳むと中央に貨物を積めます。天井の電動ホイストの走行位置とフックの高さを変えてみましょう。"
+        }
+      ],
       "images": []
     },
     "wing": {

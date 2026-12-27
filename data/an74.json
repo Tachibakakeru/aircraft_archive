@@ -169,7 +169,13 @@
         "en": "Move the cargo slider right to lower the ramp or left to stow it underneath. In this ground demonstration the supports at the back of the wheel pods extend first.",
         "ja": "貨物扉のスライダーは右でランプを降ろし、左で胴体下へ格納する。地上展示では主脚ポッド後部の支柱が先に出る。"
       },
-      "bullets": [],
+      "bullets": [
+        {
+          "zh": "兩側座位收折後，中間空間可用來裝貨。近看頂部的電動吊車，試著改變吊鉤高度與沿軌位置。",
+          "en": "With the side seats folded, the centre aisle is clear for cargo. Inspect the travelling electric hoist and vary the hook height.",
+          "ja": "側面の座席を畳むと中央に貨物を積めます。天井の電動ホイストの走行位置とフックの高さを変えてみましょう。"
+        }
+      ],
       "images": []
     },
     "cockpit": {

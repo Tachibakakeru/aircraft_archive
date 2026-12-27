@@ -184,7 +184,13 @@
         "en": "The operator’s drawing gives a width of 4.4 m, a level hold length of 26.4 m and a 6.3 m ramp. Ladder stowage and door timing are illustrative.",
         "ja": "運航会社の図面では、貨物室の幅は4.4 m、水平部の長さは26.4 m、ランプは6.3 mです。搭乗用はしごの収納方法と扉の作動順序は模型での表現です。"
       },
-      "bullets": [],
+      "bullets": [
+        {
+          "zh": "從「裝載設備」近看四個吊點。移動吊車時鏡頭跟隨前組，再放下吊鉤可看見捲筒轉動。四鉤同步為模型示範。",
+          "en": "Inspect the four lifting points in Load handling. The camera follows the forward pair. Lower the hooks to see the drums turn. The four hooks move together for demonstration.",
+          "ja": "「荷役装置」で4か所の吊り点を確認できます。カメラは前方の2基を追います。模型では4個のフックが同時に降り、ドラムが回ります。"
+        }
+      ],
       "images": []
     },
     "vstab": {

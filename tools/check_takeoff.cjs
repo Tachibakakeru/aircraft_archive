@@ -93,6 +93,31 @@ for (const {id} of JSON.parse(fs.readFileSync("data/fleet.json")).aircraft){
   }
   const model=JSON.parse(fs.readFileSync(path));
   const {airplane,support,smooth,manualFrame,setEngineSpeed,setChannel,articulation,applyDeploy,pivotById,engineRotors,btnTakeoff,frame,stopTakeoff,animateRotor,towLine,duration,preflight}=build(THREE,id,model,JSON.parse(fs.readFileSync("data/"+id+".json")).parts);
+  if (model.meta.equipmentViews){
+    const equipment = model.controls.filter(c=>["crane","hoist","load_panel"].includes(c.id));
+    const lines = model.surfaces.filter(s=>s.payout);
+    assert.equal(lines.length>0, !!articulation.hoist, id);
+    const settle = () => {for(let i=0;i<250;i++) manualFrame();};
+    for (const c of equipment) setChannel(c.id,1);
+    settle();
+    airplane.updateMatrixWorld(true);
+    for (const s of lines){
+      const cable = pivotById[s.id], hook = pivotById[s.id.replace(/line$/, "hook")];
+      assert(Math.abs(cable.scale.y-1-s.payout)<1e-6,id+" payout");
+      const h = hook.userData.base.clone().sub(cable.userData.base);
+      assert(cable.localToWorld(h).distanceTo(hook.getWorldPosition(new THREE.Vector3()))<1e-5, id+" cable detached");
+    }
+    if (articulation.load_panel) assert(Math.abs(pivotById.lift_selector.quaternion.angleTo(new THREE.Quaternion())-Math.PI/2)<.0001,id);
+    setChannel("gear",1);
+    for (let j=0;j<440;j++){
+      manualFrame();
+      if (articulation.gear.now) for (const c of equipment) assert.equal(articulation[c.id].now,0,id+" gear and handling");
+    }
+    assert.equal(articulation.gear.now,1,id);
+    setChannel("gear",0);
+    settle();
+    console.log(id,"equipment and landing gear interlocks checked");
+  }
   if(model.meta.pitchTrim){
     const driven=model.surfaces.filter(s=>s.channel==="trim" || s.pitchBias);
     assert(driven.length && articulation.trim,id);

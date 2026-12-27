@@ -548,3 +548,9 @@ A320neo 與 A321neo 共用建模程式。使用 Blender 依序執行 `tools/buil
 - An-225 以 v454 的機構為底，執行 tools/mriya457.py 再匯出。機鼻前段輪艙封邊分左右掛在 forward-bay，不能固定在 visor，否則前輪會掃到。An-124-100 單獨以 tools/build_an124.py 建造。吊車不能擋住裝載通道。
 - C-5A／B／C／M 共用 tools/build_c5m_blender.py 與 tools/galaxy457.py。C 型保留太空貨運改裝後的高貨艙，不能套用運兵艙。檢查後貨門內框對上緣與升降舵根部對方向舵，包含配平和反向極限組合。引擎附件要檢查對既有設備及開罩行程。
 - 用 Blender 背景執行 tools/check_airlift457.py，指令與資料來源見 models/blender/README.md。airlift457-contacts.csv 只涵蓋這六型。對照鉸鏈與網格判讀新增或消失的接合，保留全收輪遮蔽、貨艙視線、全行程和 GLB 動畫檢查。
+
+### 裝載設備與運兵艙 v458
+
+- 17 型清單、來源與重建指令見 models/blender/README.md。重建原機後要以同一版的 JSON、Blender 為底跑 tools/fit_airlift_equipment.py，不能直接對已裝配的模型重複套件。機腹尾門滑車和天花板吊車是兩組機構。
+- 吊車由 crane 移動母件，hoist 同步驅動捲筒、鉤組和鋼索。payout 僅沿鋼索局部 Y（Blender Z）伸長，導口不動。load_panel 只轉動選擇旋鈕。控制箱、吊軌和導口採各機型站位，不能穿越翼盒或艙門。An-132 要保留單軌雙車，An-178 要明示選配，C-5C 不可補上後段兵員艙。
+- 每次異動用 tools/check_airlift_equipment.py 比對站內動畫、Blender 和 GLB，連同 tools/check_takeoff.cjs 測收輪互鎖、復位與起飛。近看鏡頭使用 meta.equipmentViews，記得檢查跪姿、沿軌移動及返回全機。

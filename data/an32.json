@@ -164,7 +164,13 @@
         ]
       ],
       "fact": {},
-      "bullets": [],
+      "bullets": [
+        {
+          "zh": "頂上的吊車沿貨艙縱向運送貨物。它與機腹下方收納尾門的滑車各有軌道，可分別操作。",
+          "en": "The overhead hoist carries loads along the cabin. It has its own track, separate from the carriage that slides the rear ramp under the belly.",
+          "ja": "天井のホイストは貨物を前後に運びます。後部ランプを胴体下に収納する台車とは別のレールを使います。"
+        }
+      ],
       "images": []
     },
     "wing": {

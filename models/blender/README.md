@@ -1386,3 +1386,32 @@ foreach ($variant in 'c5a','c5b','c5c','c5m') {
 ```
 
 檢查按每 1% 行程與轉折點取樣，風扇與輪胎另取 25 個位置。六組聯動各 51 個位置，包含襟翼、滑軌、縫翼、擾流板、副翼、收輪、反推、開罩和尾翼配平。每架查九條貨艙通道視線、全收輪胎面頂點四向遮蔽與 GLB 軌道。可加 --portable 或 --geometry 分開檢查。--report 供比較新版本，輸出至 models_src/qa457。以 airlift457-contacts.csv 核對預期機構接合，包含轉軸、套筒、滑軌、固定結構嵌合與門緣。測試無法涵蓋所有連續姿態、同一網格內部的自交或還原工程公差。
+
+## v458 裝載設備與座艙局部精修
+
+在 v457 基礎上保留機體、起落架及原有時間軸。新增的 120 格依序展示控制箱旋鈕、吊車走行、放鉤與復位。C-5 只示範選擇旋鈕，H225 只示範外吊鉤，未裝設不存在的艙內吊車。站內從「可動部位 → 裝載設備」進入近看，管線、護架及其他儀表和按鍵為靜態。
+
+| 機型 | 配置依據及模型處理 |
+|---|---|
+| An-225、An-124 | [An-225 貨艙實拍與四點吊運說明](https://www.aviationwa.org.au/aircraft-photos-movements/2016-2/antonov-an-225-mriya-visits-perth-and-australia-for-the-first-time-15-17-may-2016/)、[An-124 營運商](https://group.volga-dnepr.com/en/fleet/an-124/)、[原廠裝載方式](https://antonov.com/file/V5hQc2hGrJGRs?inline=1#page=13)。前後各兩鉤，An-225 隨機身俯仰，An-124 保留機鼻作動筒。 |
+| An-22、An-70 | [An-22 原廠型錄](https://www.antonov.com/en/file/V5hQc2hGrJGRs#page=7)、[An-70 裝載機構](https://www.globalsecurity.org/military/world/ukraine/an-70.htm)。利用原雙軌，分別依各型截面安排四個吊點。 |
+| An-8、An-12 | [喀山聯邦大學航太論文集](https://kpfu.ru/portal/docs/F1444234243/APAAS.1_42_.V21.2016.rus.pdf#page=92)、[An-12 貨運資料](https://procharter.com/aircraft/aircraft-guide/cargo-aircraft-guide/antonov-an-12/)。示意上部吊運路徑，模型各展示一組。 |
+| An-26、An-32、An-132 | [聯合國報告圖 18](https://www.securitycouncilreport.org/atf/cf/%7B65BFCF9B-6D27-4E9C-8CD3-CF6E4FF96FF9%7D/s_2014_87.pdf#page=42)、[An-132 原廠型錄頁 5](https://www.antonov.com/en/file/lRX4O5ENZDN1s?inline=1#page=5)。軌道避開中央翼盒。An-132 單軌兩台，保留三型機腹尾門滑車。 |
+| An-72、An-74 | [系列機體說明](https://gvgoebel.nekoweb.org/av/avan72.html)。沿既有軌道移動，吊鉤走中央，保留兩側收折的座位。 |
+| An-178 | [原廠型錄頁 5](https://antonov.com/en/file/hADqQn7lEwEJs?inline=1#page=5)列出選配兩組吊車，不能推論每架均裝備。 |
+| C-5A／B／M、C-5C | [空軍後向座位實拍](https://www.afrc.af.mil/News/Photos/igphoto/2000982061/)、[裝載員操作盤](https://www.amc.af.mil/News/Photos/igphoto/2002245666/)、[太空貨運型](https://www.amc.af.mil/News/Article-Display/Article/872526/unique-c-5-completes-major-inspection/)。A、B、M 按 73 席示意，12 排各 6 席加一單席的位置為展示安排。C 型只收邊前段上層地板，維持後段淨高。 |
+| H225 | [Airbus 任務型錄](https://mediaassets.airbus.com/pm_38_379_379546-kkc8jtj990.pdf?fileName=brochure-h225.pdf#page=3)。沿用模型右側搜救配置，只展示停機時的短行程。 |
+
+資料用於辨識設備與配置，無法確定各批次的管線路徑、座椅間距、艙壁斷面、捲筒尺寸或控制盤電路。造型、走行、同步吊鉤與互鎖按本模型展示空間設定，不可用於實機操作。客運配置的 An-28／38 只有軌道，不加穿過座椅的吊鉤。其他機型若未裝設此類設備，不自動套用。
+
+### 重建及檢查
+
+以 5d49bba 的同一份原始 JSON 和 .blend 為輸入。將該版模型放到另一目錄，設定 SKY_EQUIPMENT_BASE 指向包含 models/ 的根目錄。輸出至目前工作樹。若省略環境變數，先以既有建模程序重建未加裝的基底。以 Blender 背景模式執行下列指令。
+
+```powershell
+& D:\blender.exe -b --python-exit-code 1 -P tools/fit_airlift_equipment.py -- an225 an124 an22 an70 an72 an74 an26 an32 an132 an12 an178 an8 h225 c5m c5a c5b c5c
+& D:\blender.exe -b --python-exit-code 1 -P tools/check_airlift_equipment.py
+& D:\blender.exe -b --python-exit-code 1 -P tools/check_airlift457.py -- --geometry an225 an124 c5m c5a c5b c5c
+```
+
+行程檢查在 31 個軌道位置檢查索長與鉤組，另加 21 個聯動位置及 15 個相鄰艙門或跪姿樣本。只接受同一組鋼索與捲筒、吊塊的接合。Blender 比對 10 個時間點的新增活動頂點，GLB 核對各通道的位移、旋轉或縮放。另以 tools/check_takeoff.cjs 驗證 Three.js 實際動作，檢查收輪前復位。

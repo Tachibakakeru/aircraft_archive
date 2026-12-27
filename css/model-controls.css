@@ -106,3 +106,12 @@
     box-sizing:border-box;
   }
 }
+
+/* Interior close-ups keep the equipment clear of labels and orbit hints. */
+.equipment-overview.ed-entry { display:none }
+.equipment-inspection .v-header, .equipment-inspection #hotspots { visibility:hidden }
+.equipment-inspection .equipment-overview.ed-entry {
+  display:inline-flex; position:fixed; z-index:12;
+  top:max(14px,env(safe-area-inset-top)); right:max(16px,env(safe-area-inset-right));
+  color:var(--text); background:var(--panel); border:1px solid var(--stroke);
+}

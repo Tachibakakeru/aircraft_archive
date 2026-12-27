@@ -306,7 +306,7 @@ function loadData(){
   if (local){
     try { return Promise.resolve(JSON.parse(local)); } catch {}
   }
-  return fetch(`data/${MODEL_ID}.json?v=457`).then(r => { if(!r.ok) throw 0; return r.json(); });
+  return fetch(`data/${MODEL_ID}.json?v=458`).then(r => { if(!r.ok) throw 0; return r.json(); });
 }
 
 // 3D 模型是可選的（尚未建模的機型只有規格文案，
@@ -315,7 +315,7 @@ function loadData(){
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetch(`models/${MODEL_ID}.json?v=457`).then(r => r.ok ? r.json() : null).catch(() => null)
+  fetch(`models/${MODEL_ID}.json?v=458`).then(r => r.ok ? r.json() : null).catch(() => null)
 ]).then(([DATA, MODEL]) => init(DATA, MODEL || { parts: {}, anchors: {}, meta: {} }))
   .catch(() => fail(I18N.t("viewer.loaderror").replace("{id}", MODEL_ID)));
 
@@ -644,6 +644,7 @@ function init(DATA, MODEL){
       }
       const host = s.parent && pivotById[s.parent];
       if (host) pivot.position.sub(host.userData.base);   // 母鉸鏈座標原點在它自己的樞紐
+      if (s.payout) pivot.userData.payout = s.payout;
       if (s.travel) pivot.userData.travel = {base: pivot.position.clone(), delta: new THREE.Vector3(...s.travel)};
       if (s.slide && host) {
         pivot.userData.slide = {delta: new THREE.Vector3(...s.slide), base: pivot.position.clone(),
@@ -723,6 +724,16 @@ function init(DATA, MODEL){
     if (cargo_aft) kneelDurations.set(cargo_aft, regionalAccess ? 1.45 : 3.2);
     kneelDurations.set(cabin_doors, 1.8);
     kneelDurations.set(gear, 2.4);
+  }
+  // Keep the hook at its fairlead before retracting the landing gear.
+  for (const [id, seconds] of [["crane",3.2],["hoist",2.1],["load_panel",.42]]){
+    const state = articulation[id], gear = articulation.gear;
+    if (!state) continue;
+    kneelDurations.set(state, seconds);
+    if (gear){
+      kneelLocks.set(gear, [...(kneelLocks.get(gear) || []), state]);
+      kneelLocks.set(state, [gear]);
+    }
   }
   function hingeTravel({ motion, start }, amount){
     if (motion){
@@ -806,6 +817,7 @@ function init(DATA, MODEL){
             const maxTravel = (MODEL.meta.aileronUpStop+droop)/pv.userData.angle;
             turn *= 1 + (maxTravel-1)*articulation.flaps.now;
           }
+          if (pv.userData.payout) pv.scale.y = 1 + turn * pv.userData.payout;
           const travel = pv.userData.travel;
           if (travel) pv.position.copy(travel.base).addScaledVector(travel.delta, turn);
           pv.quaternion.setFromAxisAngle(pv.userData.axis, pv.userData.angle * turn);
@@ -983,7 +995,15 @@ function init(DATA, MODEL){
   }
   let theta = 0.9, phi = 1.15, radius = initialRadius();
   // Native trim rigs and retrofit kits both need close-ups after panning.
-  const detailZoom = MODEL.meta?.takeoffNose || MODEL.meta?.pitchTrim || MODEL.controls?.some(c => c.id === "trim");
+  let equipmentView = null;
+  // Local inspection light inside dark holds, without changing exterior sky presets.
+  const inspectionLight = MODEL.meta?.equipmentViews ? new THREE.PointLight(0xfff5e6, 0, 2.1) : null;
+  if (inspectionLight) scene.add(inspectionLight);
+  function setInspection(view){
+    equipmentView = view;
+    document.body.classList.toggle("equipment-inspection", !!view);
+  }
+  const detailZoom = MODEL.meta?.equipmentViews || MODEL.meta?.takeoffNose || MODEL.meta?.pitchTrim || MODEL.controls?.some(c => c.id === "trim");
   const RAD_MIN = 5, RAD_MAX = gliderSpan ? 68 : MODEL.meta?.viewExtent ? 42 : MODEL.meta?.rotorcraft ? 29 : 26;
   let radiusMax = RAD_MAX;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -993,6 +1013,7 @@ function init(DATA, MODEL){
   applyScene();
 
   function panView(dx, dy){
+    setInspection(null);
     const worldPerPixel = 2 * radius * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) / Math.max(1, canvas.clientHeight);
     panOffset.addScaledVector(panAxis.setFromMatrixColumn(camera.matrixWorld, 0), -dx * worldPerPixel);
     panOffset.addScaledVector(panAxis.setFromMatrixColumn(camera.matrixWorld, 1), dy * worldPerPixel);
@@ -1004,13 +1025,27 @@ function init(DATA, MODEL){
     phi = Math.max(0.25, Math.min(Math.PI - 0.35, phi));
     // A panned inspection can focus on a cockpit control or a small tab.
     // Keep the original orbit limit when centred on the whole aircraft.
-    const minRadius = detailZoom && panOffset.lengthSq() > 0 ? .4 : RAD_MIN;
+    const minRadius = equipmentView && !takeoff ? .142 : detailZoom && panOffset.lengthSq() > 0 ? .4 : RAD_MIN;
     radius = Math.max(minRadius, Math.min(radiusMax, radius));
     // Preserve depth precision on thin seals, fan blades and glazing at
     // normal viewing distances. Keep the near plane close for detail views.
-    if (MODEL.meta?.viewExtent) {
-      const near = radius > 11 && panOffset.lengthSq() < 1 ? .85 : .1;
+    if (MODEL.meta?.viewExtent || MODEL.meta?.equipmentViews) {
+      const near = equipmentView && !takeoff ? .027 : radius > 11 && panOffset.lengthSq() < 1 ? .85 : .1;
       if (camera.near !== near) { camera.near = near; camera.updateProjectionMatrix(); }
+    }
+    if (equipmentView && !takeoff && !walk){
+      const {point,follow} = equipmentView;
+      panOffset.fromArray(point);
+      if (follow){
+        panOffset.x += follow[0] * (articulation.crane?.now || 0);
+        panOffset.y += follow[1] * articulation.hoist.now;
+      }
+      // The An-225 pitches on its own joint. Other kneeling types move the body group.
+      const hinge = pivotById["kneel-fuselage"];
+      if (hinge) panOffset.sub(hinge.userData.base);
+      const frame = hinge || body;
+      frame.updateWorldMatrix(true, false);
+      frame.localToWorld(panOffset).sub(target);
     }
     viewCenter.copy(target).add(panOffset);
     camera.position.set(
@@ -1018,6 +1053,10 @@ function init(DATA, MODEL){
       viewCenter.y + radius * Math.cos(phi),
       viewCenter.z + radius * Math.sin(phi) * Math.sin(theta)
     );
+    if (inspectionLight){
+      inspectionLight.intensity = equipmentView && !takeoff ? .87 : 0;
+      inspectionLight.position.copy(camera.position);
+    }
     camera.lookAt(viewCenter);
     sky.position.copy(camera.position);
   }
@@ -1377,6 +1416,7 @@ function init(DATA, MODEL){
   btnRotate.setAttribute("aria-pressed", String(autoRotate));
   btnRotate.addEventListener("click", () => {
     stopTakeoff();
+    setInspection(null);
     autoRotate = !autoRotate;
     btnRotate.setAttribute("aria-pressed", String(autoRotate));
   });
@@ -1401,6 +1441,7 @@ function init(DATA, MODEL){
   });
   document.getElementById("btn-reset").addEventListener("click", () => {
     stopTakeoff();
+    setInspection(null);
     theta = 0.9; phi = 1.15; radius = initialRadius();
     airplane.rotation.y = 0;
     panOffset.set(0,0,0);
@@ -1664,6 +1705,7 @@ function init(DATA, MODEL){
     btnTour.textContent = I18N.t("viewer.tour");
   }
   function startTour(){
+    setInspection(null);
     const list = visibleParts();
     if (!list.length) return;
     autoRotate = false; btnRotate.setAttribute("aria-pressed", "false");
@@ -1706,6 +1748,7 @@ function init(DATA, MODEL){
     if (panel && document.activeElement === trigger) panel.querySelector("summary")?.focus();
   }
   function startWalk(){
+    setInspection(null);
     stopTour(); stopTakeoff();
     autoRotate = false; btnRotate.setAttribute("aria-pressed", "false");
     panOffset.set(0, 0, 0);
@@ -1854,6 +1897,7 @@ function init(DATA, MODEL){
       [electric ? {zh:"電動馬達",en:"Electric motor",ja:"電動モーター"} : {zh:"引擎", en:"Engines", ja:"エンジン"}, ["engine-speed", "intake", "reverse", "fan_cowl", "engine_access", "cooling_L", "cooling_R", "pitch", "propbrake", "mast"]],
       [{zh:"雷達", en:"Radar", ja:"レーダー"}, ["radome"]],
       [{zh:"空中攝影", en:"Aerial survey", ja:"航空撮影"}, ["photo_ports"]],
+      [{zh:"裝載設備", en:"Load handling", ja:"荷役装置"}, ["crane","hoist","load_panel"]],
       [{zh:"貨艙", en:"Cargo", ja:"貨物室"}, ["loading", "nose_hatch", "swingtail", "cargo", "tailprop", "main_cargo", "cargo_fwd", "cargo_mid", "cargo_aft", "cargo_bulk", "bulk_door", "lower_hold"]],
       [{zh:"客艙", en:"Cabin", ja:"客室"}, ["cabin_doors","crew_door","service_door","stairs","canopy"]]
     ];
@@ -1987,6 +2031,36 @@ function init(DATA, MODEL){
       channelInputs.set(c.id, {slider, readout});
       setChannel(c.id, 0);
       labels.push([title, c.label]);
+    }
+    if (MODEL.meta?.equipmentViews){
+      const exit = document.createElement("button");
+      exit.type = "button";
+      exit.className = "equipment-overview ed-entry";
+      exit.addEventListener("click", () => document.getElementById("btn-reset").click());
+      document.body.append(exit);
+      labels.push([exit, {zh:"返回全機",en:"Full aircraft",ja:"全体表示"}]);
+      document.getElementById("btn-takeoff")?.addEventListener("click", () => {
+        if (equipmentView) document.getElementById("btn-reset").click();
+      }, true);
+    }
+    for (const view of MODEL.meta?.equipmentViews || []){
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.equipmentView = view.label.en;
+      button.addEventListener("click", () => {
+        stopTakeoff();
+        pauseViewForControls();
+        deselect();
+        airplane.rotation.y = 0;
+        setInspection(view);
+        [theta, phi, radius] = view.camera;
+        if (view.label.en === "Load panel") radius = Math.min(radius, .227);
+        camDirty = true;
+        applyCamera();
+        updateURL();
+      });
+      labels.push([button, {zh:"近看 · "+view.label.zh, en:"View · "+view.label.en, ja:"拡大 · "+view.label.ja}]);
+      (groups.get("hoist") || groups.get("load_panel") || details).append(button);
     }
     const reset = document.createElement("button");
     reset.type = "button";

@@ -157,7 +157,13 @@
         ]
       ],
       "fact": {},
-      "bullets": [],
+      "bullets": [
+        {
+          "zh": "貨艙頂部的單軌上有兩台吊車。選「裝載設備」可看兩組吊鉤沿同一軌道移動，並分開調整放索量與走行位置。",
+          "en": "Two carriages share one overhead rail. In Load handling, move the pair along the track or lower both hooks.",
+          "ja": "天井の単軌に2台のトロリーがあります。「荷役装置」で走行位置とフックの高さを別々に調整できます。"
+        }
+      ],
       "images": []
     },
     "cockpit": {

@@ -1,0 +1,95 @@
+﻿"""Blender -b -P tools/fit_airlift_equipment.py -- an225 c5m ...
+Set SKY_EQUIPMENT_BASE to the directory with the original models/ pair.
+"""
+import sys, json, os, math
+from pathlib import Path
+import bpy
+from mathutils import Vector
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from airlift_equipment import Equipment,ROOT,LENGTH,GALAXY,unpack
+from export_blender_glb import export
+
+def xyz(a):
+    x,y,z=a
+    return Vector((x,-z,y))
+
+def build(k):
+    base=Path(os.environ.get('SKY_EQUIPMENT_BASE',ROOT)).resolve()/'models'
+    out=ROOT/'models'
+    model=json.loads((base/f'{k}.json').read_bytes())
+    fit=Equipment(k,model).fit()
+    bpy.ops.wm.open_mainfile(filepath=str(base/'blender'/f'{k}.blend'))
+    scene=bpy.context.scene
+    scene.frame_set(1)
+    objects=bpy.data.objects
+    carrier={'an225':'kneel-fuselage','an124':'Loading attitude','an178':'Loading attitude'}
+    anchor='Kneeling airframe' if k in GALAXY else carrier.get(k)
+    body=objects[anchor] if anchor else None
+    bpy.data.batch_remove(ids=[objects[n] for n in fit.remove])
+    groups={}
+    materials={}
+    start=scene.frame_end
+    scene.frame_end=start+120
+
+    def create(name,data,parent):
+        obj=objects.new(name,data)
+        scene.collection.objects.link(obj)
+        if parent:
+            obj.parent=parent
+            obj.matrix_parent_inverse=parent.matrix_world.inverted()
+        return obj
+
+    for s in fit.nodes:
+        key=s['id']
+        obj=create(key,None,groups.get(s.get('parent'),body))
+        obj.empty_display_size=.1
+        obj.location=xyz(s['pv'])/fit.scale
+        bpy.context.view_layer.update()
+        groups[key]=obj
+    for e,s in fit.items+[(e,None) for e in fit.replace]:
+        v,f=unpack(e)
+        mesh=bpy.data.meshes.new(e['name'])
+        v=v[:,[0,2,1]]/fit.scale
+        v[:,1]*=-1
+        mesh.from_pydata(v.tolist(),[],f.tolist())
+        mesh.update()
+        mesh.polygons.foreach_set('use_smooth',[True]*len(mesh.polygons))
+        mesh.set_sharp_from_angle(angle=math.radians(48))
+        obj=create(e['name'],mesh,groups[s['id']] if s else body)
+        obj['partId']='fuselage'
+        col=tuple(e['c'])
+        if col not in materials:
+            mat=bpy.data.materials.new('Airlift '+e['name'].split()[-1])
+            mat.diffuse_color=col
+            mat.use_nodes=True
+            mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'].default_value=col
+            materials[col]=mat
+        mesh.materials.append(materials[col])
+    for s in fit.nodes:
+        obj=groups[s['id']]
+        obj['channel']=s['channel']
+        obj.rotation_mode='AXIS_ANGLE'
+        for frame in range(0,121,2):
+            t=min(frame,120-frame)
+            first,last={'crane':(12,38),'load_panel':(0,12),'hoist':(38,58)}[s['channel']]
+            a=max(0,min(1,(t-first)/(last-first)))
+            if s.get('travel'):
+                obj.location=(xyz(s['pv'])+a*xyz(s['travel']))/fit.scale
+                channel='location'
+            elif s.get('payout'):
+                obj.scale.z=1+a*s['payout']
+                channel='scale'
+            else:
+                obj.rotation_axis_angle=(s['angle']*a,*xyz(s['ax']))
+                channel='rotation_axis_angle'
+            obj.keyframe_insert(data_path=channel,frame=start+frame)
+    scene.frame_set(1)
+    bpy.context.preferences.filepaths.save_version=0
+    bpy.ops.wm.save_as_mainfile(filepath=str(out/'blender'/f'{k}.blend'),compress=True)
+    export()
+    (out/f'{k}.json').write_text(json.dumps(model,ensure_ascii=False,separators=(',',':')),encoding='utf8')
+    print('BUILT',k,len(fit.items),flush=True)
+
+if __name__=='__main__':
+    for key in sys.argv[sys.argv.index('--')+1:]:
+        build(key)

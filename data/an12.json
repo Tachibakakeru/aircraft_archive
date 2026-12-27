@@ -164,7 +164,13 @@
         ]
       ],
       "fact": {},
-      "bullets": [],
+      "bullets": [
+        {
+          "zh": "在「裝載設備」切換到貨艙頂部，觀察吊車沿軌前後移動。放下吊鉤時可看見捲筒轉動和鋼索伸長。",
+          "en": "In Load handling, follow the carriage along the ceiling rail. As the hook descends the drum turns and more cable pays out.",
+          "ja": "「荷役装置」で天井レールに沿って移動する台車を追えます。フックを下げるとドラムが回り、ワイヤーが繰り出されます。"
+        }
+      ],
       "images": []
     },
     "gear": {

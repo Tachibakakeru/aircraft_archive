@@ -903,3 +903,27 @@ c5c,visor_guide_1_barrel,visor_guide_1_barrel,hull,Lift jack clevis,"Visor actua
 c5c,visor_guide_1_barrel,visor_guide_1_barrel,visor_guide_1_piston,visor_guide_1_piston,"Visor actuator, rod and clevis"
 c5c,visor_guide_1_piston,visor_guide_1_piston,hull,Lift jack cap,"Visor actuator, rod and clevis"
 c5c,visor_guide_1_piston,visor_guide_1_piston,hull,Lift jack clevis,"Visor actuator, rod and clevis"
+an225,lift_0_0drum,Lift3 drum alloy,lift_0_0line,Lift4 wire chrome,Wire ends wound onto the handling drum
+an225,lift_0_0drum,Lift3 drum brass,lift_0_0line,Lift4 wire chrome,Wire ends wound onto the handling drum
+an225,lift_0_0hook,Lift5 lower block signal,lift_0_0line,Lift4 wire chrome,Wire ends seated in the moving hook block
+an225,lift_0_1drum,Lift7 drum alloy,lift_0_1line,Lift8 wire chrome,Wire ends wound onto the handling drum
+an225,lift_0_1drum,Lift7 drum brass,lift_0_1line,Lift8 wire chrome,Wire ends wound onto the handling drum
+an225,lift_0_1hook,Lift9 lower block signal,lift_0_1line,Lift8 wire chrome,Wire ends seated in the moving hook block
+an225,lift_1_0drum,Lift12 drum alloy,lift_1_0line,Lift13 wire chrome,Wire ends wound onto the handling drum
+an225,lift_1_0drum,Lift12 drum brass,lift_1_0line,Lift13 wire chrome,Wire ends wound onto the handling drum
+an225,lift_1_0hook,Lift14 lower block signal,lift_1_0line,Lift13 wire chrome,Wire ends seated in the moving hook block
+an225,lift_1_1drum,Lift16 drum alloy,lift_1_1line,Lift17 wire chrome,Wire ends wound onto the handling drum
+an225,lift_1_1drum,Lift16 drum brass,lift_1_1line,Lift17 wire chrome,Wire ends wound onto the handling drum
+an225,lift_1_1hook,Lift18 lower block signal,lift_1_1line,Lift17 wire chrome,Wire ends seated in the moving hook block
+an124,lift_0_0drum,Lift3 drum alloy,lift_0_0line,Lift4 wire chrome,Wire ends wound onto the handling drum
+an124,lift_0_0drum,Lift3 drum brass,lift_0_0line,Lift4 wire chrome,Wire ends wound onto the handling drum
+an124,lift_0_0hook,Lift5 lower block signal,lift_0_0line,Lift4 wire chrome,Wire ends seated in the moving hook block
+an124,lift_0_1drum,Lift7 drum alloy,lift_0_1line,Lift8 wire chrome,Wire ends wound onto the handling drum
+an124,lift_0_1drum,Lift7 drum brass,lift_0_1line,Lift8 wire chrome,Wire ends wound onto the handling drum
+an124,lift_0_1hook,Lift9 lower block signal,lift_0_1line,Lift8 wire chrome,Wire ends seated in the moving hook block
+an124,lift_1_0drum,Lift12 drum alloy,lift_1_0line,Lift13 wire chrome,Wire ends wound onto the handling drum
+an124,lift_1_0drum,Lift12 drum brass,lift_1_0line,Lift13 wire chrome,Wire ends wound onto the handling drum
+an124,lift_1_0hook,Lift14 lower block signal,lift_1_0line,Lift13 wire chrome,Wire ends seated in the moving hook block
+an124,lift_1_1drum,Lift16 drum alloy,lift_1_1line,Lift17 wire chrome,Wire ends wound onto the handling drum
+an124,lift_1_1drum,Lift16 drum brass,lift_1_1line,Lift17 wire chrome,Wire ends wound onto the handling drum
+an124,lift_1_1hook,Lift18 lower block signal,lift_1_1line,Lift17 wire chrome,Wire ends seated in the moving hook block

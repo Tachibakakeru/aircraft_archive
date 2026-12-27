@@ -183,7 +183,13 @@
         "en": "Look forward from behind the aircraft. The upper hatch rises into the roof, the ramp lowers, then two grip tracks extend. The sparse round ports contrast with an airliner's rows of windows.",
         "ja": "後方から見ると、上部扉は天井へ収まり、ランプが下がった後に滑り止め付きの板が2枚伸びます。客室窓の列に代わる少数の丸窓も特徴です。"
       },
-      "bullets": [],
+      "bullets": [
+        {
+          "zh": "模型展示原廠提供的雙吊車選配。選「裝載設備」移動吊車，再放下兩個吊鉤。實機依客戶選配而異。",
+          "en": "This model shows the optional pair of overhead cranes. Use Load handling to move the carriages and lower both hooks. Fit varies by customer.",
+          "ja": "メーカーオプションの天井クレーン2基を表示しています。「荷役装置」で走行とフックの昇降を試せます。装備は顧客によって異なります。"
+        }
+      ],
       "images": []
     },
     "cockpit": {

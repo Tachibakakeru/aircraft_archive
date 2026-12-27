@@ -30,6 +30,7 @@ def pose(surfaces, key, values):
         t*=np.interp(values.get('flaps',0),*zip(*table))
     m=np.eye(4)
     m[:3,:3]=Matrix.Rotation(s['angle']*t,3,Vector(s['ax']))
+    if 'payout' in s:m[1,1]=1+s['payout']*t
     p=np.array(s['pv'])
     m[:3,3]=p-m[:3,:3]@p+t*np.array(s.get('travel',(0,0,0)))
     if s.get('slide') and 'parent' in s:
