@@ -1450,3 +1450,7 @@ node tools/check_takeoff.cjs ../models_src/qa309/node_modules/three/build/three.
 ### 局部客艙、雙層座席與活動櫃門（v464）
 
 [19 型客艙對照表與重建指引](cabin-decks.md) 收錄單層及雙層的配置來源、可操作項目與限制。這批的 v2 JSON、Blender 與 GLB 採用同一組客艙幾何。重建時指定 1c4cc0f 版本的基底。A321 的 Blender 與 GLB 檔名沿用 a321_gear。
+
+### 25 型商務機雙艙模組（v471）
+
+以 [逐型資料與重建指引](executive-interiors.md) 為準。圖鑑資料 `interior: "executive"` 啟用 `js/executive.js`，由外部檢視器進入，網址 `viewer.html?model=g700&cabin=1` 直接進駕駛艙，6 是客艙。兩個獨立段使用公尺，與外部共用操縱狀態，保留原機身。重建順序為 `tools/executive_interiors.py`、Blender 背景執行 `tools/check_executive_interiors.py`、`tools/export_executive_interiors.py`。同步保存 `models/interiors/<id>.json` 和以 `_interior` 結尾的 Blender 及 GLB 檔。每次驗證五段俯仰與滾轉、兩側操縱器和套管、桌板全程、窗框開口、頂板開關、螢幕及機外聯動。不可用早期同名機或展示席數取代真機規格。

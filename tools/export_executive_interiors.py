@@ -1,0 +1,167 @@
+"""Build editable interior modules and one animated GLB per jet.
+blender -b --python-exit-code 1 -P tools/export_executive_interiors.py [-- g700 ...]
+"""
+import bpy
+import json
+import math
+from pathlib import Path
+import struct
+import sys
+
+import numpy as np
+from mathutils import Vector, Quaternion
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'tools'))
+from airlift_equipment import unpack
+from export_blender_glb import export
+
+
+def blender(vec):
+    x, y, z = vec
+    return Vector((x, -z, y))
+
+
+def interior(path):
+    data = json.loads(path.read_bytes())
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.context.preferences.filepaths.save_version = 0
+    scene = bpy.context.scene
+    scene.unit_settings.system = 'METRIC'
+    scene.frame_start, scene.frame_end = 1, 121
+    scene.render.fps = 30
+    scene.world = bpy.data.worlds.new('Daylight')
+    scene.world.color = (.56, .64, .76)
+    scene['suite'] = data['suite']
+    scene['note'] = 'Display study in metres. Two separate sections. Ground indications only.'
+    mats, pivots = {}, {}
+
+    def link(name, block=None):
+        obj = bpy.data.objects.new(name, block)
+        scene.collection.objects.link(obj)
+        return obj
+
+    def material(name, color):
+        if name not in mats:
+            m = mats[name] = bpy.data.materials.new(name)
+            m.diffuse_color = color
+            m.use_nodes = True
+            p = m.node_tree.nodes.get('Principled BSDF')
+            p.inputs['Base Color'].default_value = color
+            metal = name in ('chrome', 'alloy', 'champagne')
+            p.inputs['Metallic'].default_value = .68 if metal else 0
+            p.inputs['Roughness'].default_value = .27 if metal else .51
+            if name.startswith('LCD') or name in ('cream', 'lamp', 'cyan', 'green', 'amber'):
+                p.inputs['Emission Color'].default_value = color
+                p.inputs['Emission Strength'].default_value = .75
+        return mats[name]
+
+    for j in data['rig']:
+        joint = link(j['id'])
+        pivots[j['id']] = joint
+        joint['channel'] = j['channel']
+        joint.empty_display_size = .027
+        axis = blender(j['ax'])
+        for frame, u, pitch in [(1,0,0),(34,1,1),(60,1,0),(90,-1,-1),(121,0,0)]:
+            if j['channel'] != 'ailerons':
+                u = max(0, u)
+            joint.location = blender(j['pv']) + pitch*blender(j['slide'] or [0,0,0])
+            joint.rotation_mode = 'QUATERNION'
+            joint.rotation_quaternion = (Quaternion((1,0,0),j.get('pitch',0)*pitch)
+                                         @ Quaternion(axis, j['angle']*u))
+            joint.keyframe_insert(data_path='rotation_quaternion', frame=frame)
+            if j['slide']:
+                joint.keyframe_insert(data_path='location', frame=frame)
+
+    for e in data['meshes']:
+        v, f = unpack(e)
+        joint = e.get('joint')
+        if joint:
+            v = v - next(j['pv'] for j in data['rig'] if j['id']==joint)
+        mesh = bpy.data.meshes.new(e['name'])
+        coords = v[:, [0,2,1]] * [1,-1,1]
+        mesh.from_pydata(coords.tolist(), [], f.tolist())
+        mesh.update()
+        mesh.polygons.foreach_set('use_smooth', np.ones(len(f), dtype=bool))
+        mesh.set_sharp_from_angle(angle=math.radians(47))
+        obj = link(e['name'], mesh)
+        if joint:
+            obj.parent = pivots[joint]
+        mesh.materials.append(material(e['name'].split(' ')[-1], e['c']))
+
+    # A static avionics reference in portable files. The interactive version
+    # draws live LCD textures in JS instead of baking a particular flight state.
+    for d in data['displays']:
+        x,y,z=d['centre']
+        w,h=d['w'],d['h']
+        vs,fs,colors=[],[],[]
+        def tile(c, u, v, du, dv, layer=0):
+            index=len(vs)
+            for i,l in [(0,0),(1,0),(1,1),(0,1)]:
+                vs.append((x+(u+du*i-.5)*w,-z-layer*.00015,y+(v+dv*l-.5)*h))
+            fs.append(tuple(range(index,index+4)))
+            colors.append(c)
+        if d['kind'] in ('pfd','standby'):
+            tile(0,.17,.5,.66,.48)
+            tile(1,.17,.14,.66,.36)
+            for i in range(7):
+                tile(2,.42,.31+i*.062,.16,.006,1)
+            for i in range(10):
+                for u in (.05,.885):
+                    tile(2,u,.18+i*.079,.066,.009)
+            tile(3,.29,.48,.42,.017,2)
+        elif d['kind']=='nav':
+            for i in range(16):
+                tile(2,.48+.12*math.sin(i*.4),.09+i*.049,.021,.033)
+            tile(3,.44,.05,.12,.02)
+        elif d['kind']=='eng':
+            for i in range(data['engines']):
+                for j in range(22):
+                    a=math.pi*(j*.075-.31)
+                    tile(3,(i+.49)/data['engines']+.12*math.sin(a),.55+.188*math.cos(a),.012,.021)
+        elif d['kind']=='mcp':
+            for i in range(4):
+                for j in range(5):
+                    tile(3,.06+.25*i+.023*j,.29,.014,.43)
+        else:
+            for i in range(2):
+                for j in range(4):
+                    tile(4,.035+i*.48,.041+j*.238,.44,.21)
+                    tile(2,.12+i*.48,.13+j*.238,.24,.019,1)
+        mesh=bpy.data.meshes.new('LCD '+d['kind'])
+        mesh.from_pydata(vs, [], fs)
+        for index,c in enumerate(((.04,.28,.7),(.34,.14,.055),(.7,.9,1),(.1,.8,.52),(.03,.1,.17))):
+            mesh.materials.append(material('LCD '+str(index),[*c,1]))
+        for face,c in zip(mesh.polygons,colors):
+            face.material_index=c
+        link(mesh.name,mesh)
+
+    for i,view in enumerate(data['views']):
+        cam=link('View '+str(i+1), bpy.data.cameras.new('Lens'))
+        cam.location=blender(view['eye'])
+        cam.rotation_euler=(blender(view['target'])-cam.location).to_track_quat('-Z','Y').to_euler()
+        cam.data.sensor_fit='VERTICAL'
+        cam.data.angle=math.radians(view['fov'])
+        cam.data.clip_start=.007
+        if i==0:
+            scene.camera=cam
+    scene.frame_set(1)
+    out=ROOT/'models/blender'/(path.stem+'_interior.blend')
+    bpy.ops.wm.save_as_mainfile(filepath=str(out), compress=True)
+    export()
+    data_glb=(ROOT/'models/glb'/out.with_suffix('.glb').name).read_bytes()
+    magic,version,size,length=struct.unpack('<4sIII',data_glb[:16])
+    assert (magic,version,size)==(b'glTF',2,len(data_glb))
+    payload=json.loads(data_glb[20:20+length])
+    channels=payload['animations'][0]['channels']
+    animated={payload['nodes'][c['target']['node']]['name'] for c in channels}
+    assert not set(pivots)-animated, set(pivots)-animated
+    assert len(payload['meshes'])>=len(data['meshes'])
+    print('OK',path.stem,len(channels),'channels',size,'bytes',flush=True)
+
+
+if __name__=='__main__':
+    args=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
+    folder=ROOT/'models/interiors'
+    for path in ([folder/(k+'.json') for k in args] or sorted(folder.glob('*.json'))):
+        interior(path)

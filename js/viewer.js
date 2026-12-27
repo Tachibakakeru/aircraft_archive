@@ -306,7 +306,7 @@ function loadData(){
   if (local){
     try { return Promise.resolve(JSON.parse(local)); } catch {}
   }
-  return fetch(`data/${MODEL_ID}.json?v=464`).then(r => { if(!r.ok) throw 0; return r.json(); });
+  return fetch(`data/${MODEL_ID}.json?v=471`).then(r => { if(!r.ok) throw 0; return r.json(); });
 }
 
 // 3D 模型是可選的（尚未建模的機型只有規格文案，
@@ -1864,6 +1864,19 @@ function init(DATA, MODEL){
     btnWalk.setAttribute("aria-pressed", "false");
     btnWalk.textContent = I18N.t("viewer.walk");
   }
+  function pauseViewForControls(){
+    stopTour();
+    autoRotate = false;
+    btnRotate.setAttribute("aria-pressed", "false");
+    const captured = [...pointers.keys()];
+    pointers.clear();
+    pinchDist = 0;
+    dragging = false;
+    canvas.classList.remove("dragging");
+    for (const id of captured){
+      if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
+    }
+  }
   function closeViewPanels(trigger){
     const panel = trigger.closest("details");
     document.querySelectorAll(".viewer-dock-panel[open], .model-controls[open]").forEach(d => { d.open = false; });
@@ -2043,19 +2056,6 @@ function init(DATA, MODEL){
         content.append(group);
         labels.push([title, name]);
         for (const id of matches) groups.set(id, group);
-      }
-    }
-    function pauseViewForControls(){
-      stopTour();
-      autoRotate = false;
-      btnRotate.setAttribute("aria-pressed", "false");
-      const captured = [...pointers.keys()];
-      pointers.clear();
-      pinchDist = 0;
-      dragging = false;
-      canvas.classList.remove("dragging");
-      for (const id of captured){
-        if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
       }
     }
     details.addEventListener("pointerdown", pauseViewForControls);
@@ -2625,6 +2625,18 @@ function init(DATA, MODEL){
       panOffset.fromArray(offset).clampLength(0, PAN_LIMIT);
     }
   }
+  const executive = DATA.interior==="executive" && has3D ? createExecutive(
+    MODEL_ID, DATA.title, renderer, articulation, ()=>engineSpeed/100,
+    (ch,u)=> ch==="power" ? commandSpeed(u*100) : setChannel(ch,u,true),
+    ()=>{
+      stopTakeoff();
+      stopWalk();
+      pauseViewForControls();
+      deselect();
+      closeViewPanels(document.getElementById("executive-open"));
+    },updateURL
+  ) : null;
+  if (executive && params.has("cabin")) executive.open(Number(params.get("cabin"))-1);
   if (cabin && params.has("cabin")) {
     const index = Number(params.get("cabin"))-1;
     document.querySelectorAll("[data-equipment-view]")[index]?.click();
@@ -2756,6 +2768,7 @@ function init(DATA, MODEL){
     if (poseChanged) applyDeploy();
     if (takeoff) airplane.userData.seatOnRunway();
     if (walk) stepWalk(now);
+    if (executive?.draw(seconds)) return;
     station?.update(now,seconds);
     cabin?.update();
     applyCamera();

@@ -570,3 +570,7 @@ A320neo 與 A321neo 共用建模程式。使用 Blender 依序執行 `tools/buil
 
 - 新一批 19 型的站位、來源、選配與重建說明見 [客艙對照表](models/blender/cabin-decks.md)。加上 v462 共 59 型有局部客艙。以 tools/cabin_decks.py 定義配置，tools/passenger_cabins.py 建立幾何。保留原機身、起落架和翼面。重建這批採用 1c4cc0f 的乾淨來源，請勿將已有客艙的模型重複套用。
 - viewer.html 的 cabin=5 為行李櫃或 707 的開放式置物架，A380、747-400 與 747-8 另有 cabin=6／7 上層走道與座椅。主層單一示範櫃門使用 overhead_bin，上層為靜態。針對新內裝與相鄰活動件跑 tools/check_passenger_cabins.py，另以 tools/check_takeoff.cjs 驗證櫃門視線、操作及起飛回歸。
+
+### 25 型商務機雙艙模組（v471）
+
+以 [逐型資料與重建指引](models/blender/executive-interiors.md) 為準。圖鑑資料 `interior: "executive"` 啟用 `js/executive.js`，由外部檢視器進入，網址 `viewer.html?model=g700&cabin=1` 直接進駕駛艙，6 是客艙。兩個獨立段使用公尺，與外部共用操縱狀態，保留原機身。重建順序為 `tools/executive_interiors.py`、Blender 背景執行 `tools/check_executive_interiors.py`、`tools/export_executive_interiors.py`。同步保存 `models/interiors/<id>.json` 和以 `_interior` 結尾的 Blender 及 GLB 檔。每次驗證五段俯仰與滾轉、兩側操縱器和套管、桌板全程、窗框開口、頂板開關、螢幕及機外聯動。不可用早期同名機或展示席數取代真機規格。
