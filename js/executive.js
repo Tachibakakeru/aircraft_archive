@@ -86,6 +86,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
   if(airliner)for(const motion of Object.values(cabinParts)){
     motion.to=motion.now=0;
     motion.button=button(group,motion.words,()=>togglePart(motion));
+    motion.button.setAttribute("aria-pressed","false");
   }
   function togglePart(motion){
     motion.to=1-motion.to;
@@ -108,6 +109,15 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     tip.hidden=index!==4;
     if(!tip.hidden)tip.textContent=lang("左紅鍵切換儀表電源，右白鍵切換照明","Red switch · displays    /    White switch · lights","赤は計器電源、白は照明");
     if(!model)return;
+    if(index>=11 && model.extraLabels){
+      caption.textContent=lang(...labels[index])+lang(" · 獨立展示"," · Separate exhibit"," · 独立展示");
+      return;
+    }
+    if(index>=5 && model.widebody){
+      caption.textContent=model.layout.split("").join(" + ")+"   ·   "+model.seats+
+        lang(" 席展示"," sample seats"," 席の展示")+(id==="b779"?lang(" · 樣艙"," · Mock-up"," · モックアップ"):"");
+      return;
+    }
     caption.textContent=index<5 ? model.suite+"   ·   "+lang("地面示意","Ground demo","地上デモ")
       : model.width.toFixed(2)+" × "+model.height.toFixed(2)+" m   ·   "+model.seats+lang(" 席展示"," sample seats"," 席の展示");
   };
@@ -116,6 +126,11 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
   const camera=new THREE.PerspectiveCamera(60,1,.007,440);
   const ray=new THREE.Raycaster();
   function build(m){
+    for(const words of m.extraLabels||[]){
+      const i=labels.push(words)-1;
+      tabs.push(button(nav,words,()=>open(i)));
+    }
+    if(m.dimmable)cabinParts.blind.words.splice(0,3,"電子調光窗","Window tint","電子調光窓");
     if(m.airliner)translations.find(([el])=>el===fold)[1]=["收放餐桌","Fold table","テーブル開閉"];
     if(m.light){
       for(const [i,words] of [
@@ -148,6 +163,11 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       geo.setIndex(new THREE.BufferAttribute(new Uint16Array(bytes(part.i).buffer),1));
       geo.computeVertexNormals();
       const mat=part.name.split(" ").pop();
+      if(mat==="electro"){
+        cabinParts.blind.glass=new THREE.MeshBasicMaterial({color:new THREE.Color(...part.c),
+          transparent:true,depthWrite:false,opacity:.06});
+        materials.set(mat,cabinParts.blind.glass);
+      }
       if(!materials.has(mat)){
         const c=new THREE.Color(...part.c);
         if(["bay","charcoal","bezel","suede"].includes(mat)) c.multiplyScalar(1.64);
@@ -166,6 +186,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
         mesh.frustumCulled=false;
       }
       mesh.name=part.name;
+      if(part.name.startsWith("Tint glass "))mesh.userData.action="blind";
       if(part.joint){
         const {node,joint}=rig.get(part.joint);
         mesh.position.copy(node.position).negate();node.add(mesh);
@@ -193,7 +214,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     eye.position.copy(camera.position);
   }
   async function open(i){
-    if(!Number.isInteger(i)||i<0||i>=labels.length)return;
+    if(!Number.isInteger(i)||i<0||(model&&i>=labels.length))return;
     if(!active){
 
       enter();
@@ -207,7 +228,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       hint.textContent=lang("載入艙內模型…","Loading interior…","機内を読み込み中…");
       hint.hidden=false;
       try {
-        if(!request)request=readJson("models/interiors/"+id+".json?v=479")
+        if(!request)request=readJson("models/interiors/"+id+".json?v=482")
           .then(m=>{build(m);model=m;});
         await request;
       }catch(e){
@@ -327,6 +348,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       motion.now+=(motion.to-motion.now)*(1-Math.exp(-6*dt));
       if(Math.abs(motion.now-motion.to)<.0005)motion.now=motion.to;
       state[channel]=motion.now;
+      if(motion.glass)motion.glass.opacity=.06+.914*motion.now;
     }
     for(const {node,joint} of rig.values()){
       node.rotation.set(...joint.ax.map(x=>x*state[joint.channel]*joint.angle));
@@ -364,7 +386,7 @@ function executiveScreen(panel,model) {
   // Keep the secondary ECAM/EICAS/system display distinct from the map
   // and engine indications. The original display assignments vary by ship.
   const [station,height]=panel.centre;
-  const secondary=model.airliner && (
+  const secondary=model.airliner && (panel.kind==="sys" ||
     (panel.kind==="eng" && model.displays.some(p=>p.kind==="eng"&&
       (p.centre[1]>height+.01 || (p.centre[1]===height&&p.centre[0]<station)))) ||
     (panel.kind==="nav" && ((model.deck.startsWith("A320")&&station===0)||
@@ -391,6 +413,26 @@ function executiveScreen(panel,model) {
         for(let j=-3;j<=3;j++)fill(white,200,H*.49+j*H*.105,80,4);
         fill("#ffbf00",95,H*.48,115,10);fill("#ffbf00",270,H*.48,115,10);
         text("1013",240,H*.98,aqua,22);
+      }else if(kind==="pfd"&&model.id==="dc10"){
+        // ADI horizon behind a physical circular mask. Link to the demo
+        // controller like the side-stick cue, not a flight dynamics model.
+        ctx.save();
+        ctx.translate(240,H/2);
+        ctx.rotate(-roll*.005);
+        ctx.translate(0,pitch*1.17);
+        fill("#156397",-385,-500,770,500);fill("#835031",-385,0,770,500);
+        fill(white,-313,-2,626,4);
+        for(let j=-6;j<=6;j++)if(j){
+          const half=j%2?29:64;
+          fill(white,-half,j*36,2*half,3);
+          if(j%2===0)text(String(5*Math.abs(j)),half+23,j*36+7,white,19);
+        }
+        ctx.restore();
+        for(const dir of [-1,1]){
+          fill("#f9a321",240+dir*121-49,237,98,9);
+          fill("#f9a321",240+dir*77-5,237,10,33);
+        }
+        fill("#f9a321",234,234,12,12);
       }else if(kind==="pfd"){
         const mid=H*.455;
         fill("#1269ba",0,0,W,mid);fill("#855531",0,mid,W,H*.34);fill(white,0,mid,W,3);
@@ -471,10 +513,13 @@ function executiveScreen(panel,model) {
         text(systems?"FLIGHT CONTROLS":"ENGINE   /   DEMO",240,29,aqua,22);
         if(model.light)text(model.engine,240,Math.max(48,H*.16),aqua,16);
         if(!systems){
+          // Reserve all four gauge envelopes inside the 480-pixel display.
+          const step=model.engines>3?115:152;
+          const size=Math.min(1,step/128,H/279);
           for(let i=0;i<model.engines;i++){
-            const x=240+(i-(model.engines-1)*.5)*152,y=H*.435;
-            arc(x,y,56,white,2.4,6.82);arc(x,y,50,green,2.4,2.4+throttle*.044,9);
-            text(throttle+"%",x,y+9,green,25);text("ENG "+(i+1),x,y+43,white,16);
+            const x=240+(i-(model.engines-1)*.5)*step,y=H*.435;
+            arc(x,y,56*size,white,2.4,6.82);arc(x,y,50*size,green,2.4,2.4+throttle*.044,9*size);
+            text(throttle+"%",x,y+9*size,green,25*size);text("ENG "+(i+1),x,y+43*size,white,16*size);
           }
         }else{
           text("AIL "+roll+"%    ELEV "+pitch+"%",240,H*.265);fill(white,98,H*.368,284,2);fill(green,235+roll*1.38,H*.335,10,H*.072);

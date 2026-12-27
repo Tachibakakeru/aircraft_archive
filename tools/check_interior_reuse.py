@@ -20,6 +20,8 @@ GROUPS = (
     'cs100 cs300', 'a318 a319 a320 a321 a319n a320n a321n a321xlr',
     'b736 b737 b738 b739', 'b37m b38m b39m b3xm', 'b752 b753',
     'e170 e175 e190', 'e190e2 e195e2', 'crj700 crj900', 'atr42 atr72',
+    'a332 a333 a338 a339', 'a343 a346', 'a359 a35k', 'b788 b789 b78x',
+    'b744 b748', 'b772 b773', 'b762 b763 b764',
     'phenom100ex phenom300ev', 'praetor500e praetor600e',
 )
 family = {k: g for g in GROUPS for k in g.split()}
@@ -33,8 +35,8 @@ def cells(mesh):
     """Occupied 1 cm vertex bins in the shared interior coordinate system."""
     v = np.frombuffer(base64.b64decode(mesh['q']), '<u2').reshape(-1,3)
     xyz = np.rint((v * mesh['qs'] + mesh['qo']) * 100).astype(np.int64)
-    assert np.abs(xyz).max() < 2048
-    bins = set((xyz @ [4096**2,4096,1]).tolist())
+    assert np.abs(xyz).max() < 4096
+    bins = set((xyz @ [8192**2,8192,1]).tolist())
     return {q + round(z * 100) for z in mesh['repeatZ'] for q in bins} if 'repeatZ' in mesh else bins
 
 
@@ -67,7 +69,7 @@ def report():
         for mesh in data['meshes']:
             part = mesh['name'].rsplit(' ',1)[0]
             if kind == 'airliner' and part.startswith((
-                'Crown', 'Sidewall', 'Sun blind', 'Galley', 'Overhead lining',
+                'Annex ', 'Centre ', 'Service ', 'Tint ', 'Crown', 'Sidewall', 'Sun blind', 'Galley', 'Overhead lining',
                 'Carry on', 'Hand baggage', 'Right bins', 'Left bins', 'Seat row',
                 'Stowed trays', 'Aisle trays', 'Tray table', 'Tray mounts', 'Cabin light'
             )):
@@ -76,20 +78,28 @@ def report():
                 part = 'Cabin'
             if part == 'Cabin':
                 regions['cabin'][k].update(cells(mesh))
+                if data.get('widebody') and mesh['name'].startswith(('Seat row ', 'Centre bins ')):
+                    # Ignore repetition count, station pitch and materials.
+                    area='row' if mesh['name'].startswith('Seat') else 'centre bin'
+                    regions[area][k].update(cells(dict(mesh, repeatZ=[0])))
             elif part in ('Avionics','Flight instruments','Pedestal','Quadrant','Throttle'):
                 regions['panel + power'][k].update(cells(mesh))
             if part not in ['Cabin','Avionics','Flight instruments','Pedestal','Quadrant']:
                 part = 'Cockpit other'
             parts[part].append(digest([mesh[x] for x in ('q','qo','qs','i')] + [mesh.get('repeatZ')]))
         assert parts.get('Cabin') and regions['panel + power'][k], k
+        # Keep the original, combined airliner audit and also report this batch.
+        groups = [kind, 'widebody'] if data.get('widebody') else [kind]
         deck = []
         for part,mesh in parts.items():
             if part!='Cabin':
                 deck.extend(mesh)
             if part!='Cockpit other':
-                counters[(kind,part)][digest(sorted(mesh))].append(k)
-        counters[(kind,'Complete deck')][digest(sorted(deck))].append(k)
-        counters[(kind,'Both')][digest(sorted(deck+parts['Cabin']))].append(k)
+                for group in groups:
+                    counters[(group,part)][digest(sorted(mesh))].append(k)
+        for group in groups:
+            counters[(group,'Complete deck')][digest(sorted(deck))].append(k)
+            counters[(group,'Both')][digest(sorted(deck+parts['Cabin']))].append(k)
     errors=[]
     for (group,part),pairs in counters.items():
         shared=[g for g in pairs.values() if len(g)>1]

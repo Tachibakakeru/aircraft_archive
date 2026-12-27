@@ -20,7 +20,7 @@ def collision(k, steps):
     assert {'flaps', 'elevators', 'ailerons'} <= channels
     if not light and not airliner:
         assert {'spoilers','gear'} <= channels
-    assert len(m['views']) in ([11] if airliner else [8,9])
+    assert len(m['views']) in ([11+len(m.get("extraLabels",[]))] if airliner else [8,9])
     assert sum(d['kind']=='pfd' for d in m['displays']) >= (1 if light else 2)
     joints = {r['id']: r for r in m['rig']}
     static, parts = [], {}
@@ -48,7 +48,9 @@ def collision(k, steps):
         if airliner:
             required.update(('bin','blind','table'))
             if 'spoilers' in channels:required.add('spoilers')
-            assert len(joints)==len(required)+1
+            needles={name for name,j in joints.items() if ' needle ' in name and j['channel']=='power'}
+            assert len(needles)==(12 if k=='dc10' else 0)
+            assert len(joints)==len(required)+1+len(needles)
             assert m['seats']==m['rows']*sum(map(int,m['layout']))
         else:
             required.add('vent')
@@ -87,6 +89,16 @@ def collision(k, steps):
         for name, _, _, obj in static:
             if obj.ray_cast(origin, look, .145)[0] is not None:
                 errors.add(('camera '+str(i+1),name))
+    if m.get('widebody'):
+        assert len(m['layout'])==3 and len(m['aisles'])==2
+        assert all(len(a)==3 for a in m['extraLabels'])
+        assert m['views'][5]['eye'][0]<0<m['views'][6]['eye'][0]
+        for x in m['aisles']:
+            for side in (-.17,.17):
+                for y in (.23,.655,1.07,1.57):
+                    start=Vector((x+side,y,3.87))
+                    for name,_,_,obj in static:
+                        assert obj.ray_cast(start, Vector((0,0,1)), m['rows']*m['pitch']*.0254)[0] is None,(k,name,start)
     swept = {}
     lower_bounds=np.array([item[1] for item in static])
     upper_bounds=np.array([item[2] for item in static])

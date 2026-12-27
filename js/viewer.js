@@ -321,7 +321,7 @@ function loadData(){
   if (local){
     try { return Promise.resolve(JSON.parse(local)); } catch {}
   }
-  return fetchViewerJson(`data/${MODEL_ID}.json?v=477`);
+  return fetchViewerJson(`data/${MODEL_ID}.json?v=481`);
 }
 
 // 3D 模型是可選的（尚未建模的機型只有規格文案，

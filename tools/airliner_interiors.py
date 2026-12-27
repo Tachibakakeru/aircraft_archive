@@ -95,10 +95,10 @@ BAYS = {
 
 
 class Airliner(Interior):
-    def __init__(self,k):
+    def __init__(self,k,spec=None,bay=None):
         self.id=k
         self.meshes,self.rig,self.displays,self.views,self.ports=[],[],[],[],[]
-        self.s=s=FIT[k]
+        self.s=s=spec or FIT[k]
         self.w=s.width/2
         self.h=s.height
         self.dz=s.pitch*.0254
@@ -106,11 +106,12 @@ class Airliner(Interior):
         self.start=self.front+1.18
         self.z0=self.start+.53
         self.end=self.start+self.dz*s.rows+.42
-        self.depth,self.lip,self.inset,self.lamp,self.bay=BAYS[s.bin]
+        self.depth,self.lip,self.inset,self.lamp,self.bay=bay or BAYS[s.bin]
         self.pivot=s.bin in ('sky','cseries')
         self.aisle=.457 if s.bin=='b75' else .488 if s.width>=3 else .449
         self.step=(s.width-.165-self.aisle)/sum(map(int,s.layout))
         self.axis=(int(s.layout[0])-int(s.layout[1]))*self.step*.5
+        self.aisles=(self.axis,)
         self.narrow=s.width<3
         self.wy=1.067 if self.narrow else 1.115
         self.bottom=self.h-(.438 if self.narrow else .506)
@@ -145,9 +146,10 @@ class Airliner(Interior):
         # Taper from the widest portion to floor level; the aisle is intentionally
         # off centre on 2-3 cabins.
         for side in (-1,1):
-            x=self.axis+side*self.aisle/2
-            a.box('slate',(x,.002,mid),(.032,.004,length))
-            a.box('champagne',(x,.005,mid),(.007,.003,length))
+            for aisle in self.aisles:
+                x=aisle+side*self.aisle/2
+                a.box('slate',(x,.002,mid),(.032,.004,length))
+                a.box('champagne',(x,.005,mid),(.007,.003,length))
             a.loft('liner',[[(side*(w-r),y,z) for r,y in
                    [(.113,0),(.06,.16),(.017,.365),(0,.59),(0,.766),(-.046,.766),(-.046,0)]]
                    for z in (z0,z1)])
@@ -172,7 +174,7 @@ class Airliner(Interior):
         ww,hh,spacing=s.window
         count=round((z1-self.start)/spacing)
         spacing=(z1-self.start)/count
-        radius=min(ww,hh)*(.48 if s.bin in ('cseries','arno','dash','ej','e2') else .381)
+        radius=min(ww,hh)*(.48 if s.bin in ('cseries','arno','dash','ej','e2','dream','xwb','xwing') else .381)
         # Choose the opening closest to a sightline between adjacent seatbacks.
         # The seat pitch rarely coincides with the fuselage frame spacing.
         mids=[self.z0+.064+self.dz*(j+.5) for j in range(s.rows-1)]
@@ -197,8 +199,12 @@ class Airliner(Interior):
                 faces=b.groups[m][1]
                 faces[offset:]=[(i,k,j) for i,j,k in faces[offset:]]
             b.box('pearl',(side*(w-.001),1.093,-spacing*.5),(.002,.654,.003))
-            b.pad('bone',(side*(w+.017),self.wy+hh*.5-.004,0),(.027,.023,.072),.007,0)
+            if not getattr(self,'dimmable',False):b.pad('bone',(side*(w+.017),self.wy+hh*.5-.004,0),(.027,.023,.072),.007,0)
         self.repeat(b,'Sidewall',[self.start+(i+.5)*spacing for i in range(count)])
+        self.shade(ww,hh)
+
+    def shade(self,ww,hh):
+        w=self.w
         b=Parts()
         b.pad('liner',(w+.062,self.wy+hh+.024,self.shadeZ),(.015,hh+.068,ww+.077),.018,0)
         b.pad('fog',(w+.051,self.wy+hh*.5+.012,self.shadeZ),(.005,.016,.083),.004,0)
@@ -349,13 +355,20 @@ class Airliner(Interior):
                     mirror.groups[mat]=([(-x,y,z) for x,y,z in v],[(i,k,j) for i,j,k in f])
                 self.repeat(mirror,'Left bins',[z for i,z in enumerate(zlist) if i!=1])
 
+    def seat_blocks(self):
+        return [(-1,int(self.s.layout[0]),self.axis-self.aisle*.5),
+                (1,int(self.s.layout[1]),self.axis+self.aisle*.5)]
+
+    def tray_fittings(self,kit,x,width):
+        # Optional hardware attached directly to the rotating table.
+        pass
+
     def seats(self):
         s=self.s
         pitch=self.dz
         a=Parts()
         self.demoX=self.axis-self.aisle*.5-self.step*.5
-        for sign,num in [(-1,int(s.layout[0])),(1,int(s.layout[1]))]:
-            inner=self.axis+sign*self.aisle*.5
+        for sign,num,inner in self.seat_blocks():
             def tx(i):return inner+sign*self.step*i
             # Floor tracks, supports, and shared armrests. Rear seatback faces +Z.
             for j in (0.34,num-.34):
@@ -426,31 +439,38 @@ class Airliner(Interior):
                         a.line('edge',.002,(x+span*(j-3)*.106,.464,.096),(x+span*(j-3)*.122,.572,.096))
                 else:a.pad('ash',(x,.516,.09),(span*.878,.124,.025),.01)
                 a.box('edge',(x,.576,.098),(span*.89,.012,.014))
-                if s.ife:
-                    a.pad('bezel',(x,1.003,.111),(span*.791,.178,.031),.014)
-                    a.pad('ink',(x,1.002,.129),(span*.739,.144,.004),.002)
-                    a.box('sea',(x,1.00,.132),(span*.726,.141,.001))
-                    a.box('skytrim',(x,1.003,.133),(span*.526,.005,.001))
-                    a.pin('cream',x+.07,1.003,.134,.009,.002)
-                else:
-                    a.pad('edge',(x,.951,.11),(.073,.023,.018),.009)
-                    a.pin('chrome',x,.951,.12,.007,.006)
+                self.seatback(a,x,span,backtop)
         allz=[self.z0+j*pitch for j in range(s.rows)]
+        self.seat_trays(a,allz)
+
+    def seatback(self,a,x,span,backtop):
+        if self.s.ife:
+            a.pad('bezel',(x,1.003,.111),(span*.791,.178,.031),.014)
+            a.pad('ink',(x,1.002,.129),(span*.739,.144,.004),.002)
+            a.box('sea',(x,1.00,.132),(span*.726,.141,.001))
+            a.box('skytrim',(x,1.003,.133),(span*.526,.005,.001))
+            a.pin('cream',x+.07,1.003,.134,.009,.002)
+        else:
+            a.pad('edge',(x,.951,.11),(.073,.023,.018),.009)
+            a.pin('chrome',x,.951,.12,.007,.006)
+
+    def seat_trays(self,a,allz):
         self.repeat(a,'Seat row',allz)
         self.tablez=allz[1]
         tw=min(.352,self.step-.091)
         def tray(b,x):
             b.pad('liner',(x,.777,.141),(tw,.234,.022),.022,2,.006)
             b.pad('pearl',(x,.777,.152),(tw-.035,.201,.005),.016,2)
+            self.tray_fittings(b,x,tw)
             # Recessed cup circle on the passenger-facing surface once lowered.
             b.pin('edge',x+tw*.271,.812,.129,.039,-.004)
             b.pin('liner',x+tw*.271,.812,.124,.035,-.003)
             b.rod('alloy',(x-tw*.51,.653,.141),(x+tw*.51,.653,.141),.008)
         b=Parts()
-        for sign,num in [(-1,int(s.layout[0])),(1,int(s.layout[1]))]:
+        for sign,num,inner in self.seat_blocks():
             for i in range(num):
                 if sign<0 and i==0:continue
-                tray(b,self.axis+sign*(self.aisle*.5+self.step*(i+.5)))
+                tray(b,inner+sign*self.step*(i+.5))
         self.repeat(b,'Stowed trays',allz)
         b=Parts()
         tray(b,self.demoX)

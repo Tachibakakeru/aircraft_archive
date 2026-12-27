@@ -48,6 +48,10 @@ def interior(path):
             m.use_nodes = True
             p = m.node_tree.nodes.get('Principled BSDF')
             p.inputs['Base Color'].default_value = color
+            if name == 'electro':
+                # A light, translucent tint in the portable sample. Dynamic tint
+                # is a web material effect, the physical rocker is a rig joint.
+                p.inputs['Alpha'].default_value = .18
             metal = name in ('chrome', 'alloy', 'champagne')
             p.inputs['Metallic'].default_value = .68 if metal else 0
             p.inputs['Roughness'].default_value = .27 if metal else .51
@@ -62,7 +66,13 @@ def interior(path):
         joint['channel'] = j['channel']
         joint.empty_display_size = .027
         axis = blender(j['ax'])
-        for frame, u, pitch in [(1,0,0),(34,1,1),(60,1,0),(90,-1,-1),(121,0,0)]:
+        keys=[(1,0,0),(34,1,1),(60,1,0),(90,-1,-1),(121,0,0)]
+        if abs(j['angle'])>math.pi:
+            # Do not let quaternion interpolation take the short path
+            # across zero for the DC-10 engine needles.
+            keys[1:1]=[(17,.5,0)]
+            keys[4:4]=[(75,.5,0)]
+        for frame, u, pitch in keys:
             if j['channel'] != 'ailerons':
                 u = max(0, u)
             joint.location = blender(j['pv']) + (pitch if j['channel']=='ailerons' else u)*blender(j['slide'] or [0,0,0])
@@ -116,11 +126,15 @@ def interior(path):
             for i in range(16):
                 tile(2,.48+.12*math.sin(i*.4),.09+i*.049,.021,.033)
             tile(3,.44,.05,.12,.02)
+        elif d['kind']=='sys':
+            for i in range(4):
+                tile(3,.16,.19+.2*i,.68,.009)
+                tile(2,.34+.09*i,.19+.2*i,.028,.13)
         elif d['kind']=='eng':
             for i in range(data['engines']):
                 for j in range(22):
                     a=math.pi*(j*.075-.31)
-                    tile(3,(i+.49)/data['engines']+.12*math.sin(a),.55+.188*math.cos(a),.012,.021)
+                    tile(3,(i+.49)/data['engines']+min(.12,.43/data['engines'])*math.sin(a),.55+.188*math.cos(a),.012,.021)
         elif d['kind']=='mcp':
             for i in range(4):
                 for j in range(5):

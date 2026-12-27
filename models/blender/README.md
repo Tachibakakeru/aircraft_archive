@@ -1466,3 +1466,9 @@ node tools/check_takeoff.cjs ../models_src/qa309/node_modules/three/build/three.
 - `data/<id>.json` 新類別 `interior: airliner`，使用 `viewer.html?model=cs100&interior=1`。1 至 5 為駕駛艙、6 至 11 為客艙。33 型原有的機身剖視 `?cabin=1` 保留，A321neo 直接使用獨立內艙。light 與 executive 仍走 `?cabin=1`。原生 dialog 與全機共用畫布，網址在內艙模式由 executive.js 維護。
 - 開始前讀 `models/blender/airliner-interiors.md` 和 `deck-airbus.md`、`deck-boeing.md`、`deck-regional.md`、`deck-classic.md`。以 `python tools/airliner_interiors.py <id>` 組裝指定駕駛艙、客艙，Blender 背景執行 `tools/export_executive_interiors.py`、`tools/check_executive_interiors.py` 並在 `--` 後指定機型。與外部模型分檔，網頁動態儀表不烘進 GLB。
 - 椅列及側壁沿 Z 軸重複的網格用 repeatZ，網站採 InstancedMesh，Blender 共用底層網格。碰撞、重用檢查均需展開各站。每扇舷窗需同時檢查視線中心暢通與兩側內襯朝向艙內，窗邊鏡頭要避開頭枕。翻斗與掀蓋的行李櫃使用不同支點，行李必須跟對機構。每次檢查 `python tools/check_interior_reuse.py`，另核對高度相近的跨型座椅、窗位、頂板和儀表，排數、顏色或塗裝變化不能單獨證明結構差異。
+
+### 22 型廣體客機雙艙（v482）
+
+- 先讀 [廣體雙艙逐型對照](widebody-interiors.md) 及其中連結的四組駕駛艙、上層和特殊艙段紀錄。客艙採節段展示，真機或樣艙、試飛站與不同營運商選裝各自標明。C929、C939 仍保留概念模型。獨立雙艙現為 111／210 型，原有外部模型內的座椅與 A350-900 專用駕駛艙不重算。
+- 重建用 `python tools/widebody_interiors.py <id>`，接著以 Blender 背景模式執行 `tools/check_executive_interiors.py`、`tools/export_executive_interiors.py`，在 `--` 後傳入相同機型。側窗實際開孔、雙走道及所有座椅站位必須檢查。787 調光玻璃僅在網站改變透光度，DC-10 有額外十二支表針。可攜動畫遇到跨度超過半圈的樞軸須補途中關鍵格。
+- 入口 `viewer.html?model=a380&interior=1`。廣體的 1–11 鏡位與單走道一致，第 12 位起從 `extraLabels` 依序取得三語標題。保持既有 `cabin` 連結及獨立 A350-900 舊座艙。修改共用基底後比對單走道回歸。以 `python tools/check_interior_reuse.py` 分查主板、中央台、整艙、單排座位與中央櫃。排數、配色或機身加長不能單獨當成結構差異。
