@@ -61,7 +61,7 @@ def interior(path):
         return mats[name]
 
     signed = {'ailerons','yaw'}
-    if data.get('ga'):
+    if data.get('ga') or data.get('archive'):
         exterior = json.loads((ROOT/'models'/path.name).read_bytes())
         signed.update(c['id'] for c in exterior['controls'] if c['min'] < 0)
     for j in data['rig']:
@@ -80,11 +80,16 @@ def interior(path):
             if j['channel'] not in signed:
                 u = max(0, u)
             joint.location = blender(j['pv']) + (pitch if j['channel']=='ailerons' else u)*blender(j['slide'] or [0,0,0])
+            if 'bridgeZ' in j:
+                joint.location += blender([0, -u*j.get('drop',0), u*j['bridgeZ']])
+                if 'payout' in j:
+                    joint.scale.z=1+u*j['payout']
+                    joint.keyframe_insert(data_path='scale', frame=frame)
             joint.rotation_mode = 'QUATERNION'
             joint.rotation_quaternion = (Quaternion((1,0,0),j.get('pitch',0)*pitch)
                                          @ Quaternion(axis, j['angle']*u))
             joint.keyframe_insert(data_path='rotation_quaternion', frame=frame)
-            if j['slide']:
+            if j['slide'] or 'bridgeZ' in j:
                 joint.keyframe_insert(data_path='location', frame=frame)
 
     for e in data['meshes']:
@@ -125,7 +130,20 @@ def interior(path):
                     tile(2,.491-r*math.cos(angle),.49+r*math.sin(angle),.018,.02)
             tile(3,.124,.491,.38,.018,1)
             tile(3,.47,.47,.06,.06,1)
-        elif d['kind']=='dial':
+        elif d['kind'] in ('attitude','hsi'):
+            for i in range(36):
+                a=math.pi*i/18
+                tile(2,.491+.43*math.sin(a),.491+.43*math.cos(a),.018,.018)
+            if d['kind']=='attitude':
+                for j in range(30):
+                    size=math.sqrt(.36**2-(.0118*j)**2)
+                    tile(0,.5-size,.5+.0118*j,size*2,.012)
+                    tile(1,.5-size,.488-.0118*j,size*2,.012)
+                tile(2,.25,.494,.5,.012,1)
+            else:
+                tile(3,.493,.166,.014,.67)
+                tile(2,.33,.48,.34,.025,1)
+        elif d['kind']=='dial' or d['kind'].startswith('engine'):
             for i in range(56):
                 angle=2.28+i*.089
                 for j in range(3 if i%5==0 else 1):

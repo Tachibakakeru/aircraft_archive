@@ -728,3 +728,9 @@ A320neo 與 A321neo 共用建模程式。使用 Blender 依序執行 `tools/buil
 - `data/<id>.json` 的 `interior: "ga"` 啟用逐型鏡位，`viewer.html?model=pc24&interior=2` 開啟 PC-24 全景。第六鏡為客艙、貨艙、座椅或後座。完整索引、參考照片、配置及重建方式見 [雙艙文件](models/blender/ga-interiors.md)。本機獨立內裝共 170／210，未接這套入口的 40 型中包含舊式內部幾何及兩型概念示意。
 - `tools/ga_interiors.py` 依組別呼叫六支 `ga_*.py`。使用外模通道、實際正負範圍與門名。無動力滑翔機不顯示動力。串列雙座分開判斷副螢幕，`js/ga-instruments.js` 只以靜止展示配合目前操縱量，網頁才有動態儀表。維護時先檢查是哪個次型及哪一套選配，不能以載客上限決定展示座數。
 - 變更要同步重建內裝 JSON、Blender 和 GLB，跑 `check_executive_interiors.py`、`check_interior_reuse.py` 和 `check_rotor_interiors.cjs`（同時涵蓋 rotor 與 ga）。除駕駛艙、客艙完整幾何外，須把操縱件移回局部支點比較。保留同系硬體要註明依據，檢查前後座、側板的凹截面封端、門框、活動手柄與座墊間隙。
+
+### 40 型歷史客機、貨機、安托諾夫與概念內裝（v491）
+
+- 全庫 210 型都有機內入口。這批 40 型包含 38 型實機或原型配置、C929 的 2018 珠海 CR929 實尺寸展艙，以及 C939 的分區線框。後兩者不能標為量產實機。An-71 任務艙缺可信內部照片，An-74 展示跨次型配置，C-5C 有同系航電推估。逐型限制、照片和規格見 [40 型對照表](models/blender/archive-interiors.md) 及八份來源文件。
+- `data/<id>.json` 的 `interior: "archive"` 指向 `tools/archive_interiors.py` 及八支 `arc_*.py`。第六鏡位進客艙、任務區或展廊。操縱盤、推力、艙門和裝卸設備依外模通道連動，協和號俯仰沿用 elevons。An-178 吊鉤平移、索身伸縮，An-148／158 餐桌與 C-5A／B／M 第十九鏡位設備由內裝獨立驅動。C939 只開放剖面操作。
+- 變更需同步更新站內 JSON、Blender 及 GLB。使用 `check_executive_interiors.py` 的 101 點檢查、`check_interior_reuse.py` 的去色幾何比較和 `check_rotor_interiors.cjs` 的外模通道與儀表驗證。抽查不同站位，避免機械件和儀表開關誤連，近緣機型保留有依據的相同硬體。網頁動態儀表不隨 GLB 匯出。

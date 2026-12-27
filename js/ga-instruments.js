@@ -67,11 +67,53 @@ function createGADisplay(ctx,model,panel){
       label("VARIO",52,-48,27,cyan);
       label("0.0",55,-2,49,mint);label("m/s",55,46,24);
     }else{
-      label("PWR",0,96,21,cyan);label(pct(s.power)+"%",0,139,37,mint);
+      label(kind.startsWith("engine")?"ENG "+kind.slice(-1):"PWR",0,96,21,cyan);label(pct(s.power)+"%",0,139,37,mint);
     }
     const u=vario?0:s.power;
     path([at(u,-25),at(u,198)],vario?orange:"#fc6753",9);
     ring(0,0,10,grey,12);ctx.restore();
+  }
+  // Vintage instruments share a fixed, wings-level ground reference. The
+  // amber command bars show control deflection, never a fictitious attitude.
+  function gyro(s){
+    ctx.save();ctx.translate(W/2,H/2);ctx.scale(W/480,H/480);
+    box(-240,-240,480,480,ink);
+    const polar=(r,i)=>[r*Math.sin(i*tau/360),-r*Math.cos(i*tau/360)];
+    const compass=kind==="hsi";
+    if(compass){
+      for(let i=0;i<360;i+=5){
+        path([polar(215,i),polar(i%10?201:191,i)],white,i%10?2:4);
+        if(i%30===0){
+          const [x,y]=polar(164,i);
+          label(i%90?i/10:["N","E","S","W"][i/90],x,y,29);
+        }
+      }
+      const dx=s.rudder*62;
+      path([[0,-130],[0,-76]],mint,7);
+      path([[0,130],[0,76]],mint,7);
+      path([[dx,-65],[dx,65]],mint,6);
+      path([[-18,-105],[0,-132],[18,-105]],mint,6);
+      for(const yi of [-42,0,42])path([[-8,yi],[8,yi]],orange,4);
+      for(const x of [-98,-49,49,98])ring(x,0,5,white,3);
+      label("PED",0,104,17,grey);
+    }else{
+      ctx.save();ctx.beginPath();ctx.arc(0,0,174,0,tau);ctx.clip();
+      box(-180,-180,360,180,"#266ea9");box(-180,0,360,180,"#99542d");
+      for(let i=-5;i<=5;i++){
+        const w=!i?180:i%2?23:55;
+        path([[-w,i*25],[w,i*25]],white,3);
+        if(i&&!(i%2))label(Math.abs(i)*5,79,i*25,20);
+      }
+      path([[-90,60*s.elevators],[90,60*s.elevators]],magenta,6);
+      path([[65*s.ailerons,-90],[65*s.ailerons,90]],magenta,6);
+      for(const f of [-1,1])path([[f*145,0],[f*50,0],[f*50,20]],orange,10);
+      ctx.restore();
+      for(const i of [-60,-45,-30,-20,-10,0,10,20,30,45,60])
+        path([polar(185,i),polar(i%30?198:213,i)],white,4);
+      label("CMD",0,198,23,cyan);
+    }
+    path([[-11,-213],[11,-213],[0,-188]],orange,3,true);
+    ring(0,0,224,slate,7);ctx.restore();
   }
   function heading(text,right,c=cyan){
     const h=Math.min(42,H*.106);
@@ -101,8 +143,8 @@ function createGADisplay(ctx,model,panel){
     box(x,0,w,h,ink);
     label(digital?"MOTOR":"PWR",x+w/2,h*.12,Math.min(w*.20,h*.14),cyan);
     for(let i=0;i<engines;i++){
-      const y=h*(engines===1?.46:.33+i*.39);
-      const r=Math.min(w*.355,h*(engines===1?.25:.15));
+      const y=h*(engines===1?.46:.135+(i+.5)*.78/engines);
+      const r=Math.min(w*.355,h*(engines===1?.25:.3/engines));
       ring(x+w/2,y,r,slate,6,2.43,6.98);
       ring(x+w/2,y,r,mint,6,2.43,2.43+4.55*s.power);
       label(pct(s.power)+"%",x+w/2,y+2,Math.min(r*.62,25),white);
@@ -249,9 +291,10 @@ function createGADisplay(ctx,model,panel){
       }
       label("INPUT   /   DEMO",240,H*.926,Math.min(23,H*.064),cyan);
     }else{
-      label("FLAP  "+pct(s.flaps)+"%",125,H*.79,Math.min(H*.085,22),white);
+      label(id==="concorde"?"ELEVON "+pct(s.elevators)+"%":"FLAP  "+pct(s.flaps)+"%",125,H*.79,Math.min(H*.085,22),white);
       label(model.gear?(s.gear<.01?"GEAR DN":s.gear>.99?"GEAR UP":"IN TRANSIT"):"FIXED",353,H*.79,Math.min(H*.075,21),mint);
-      box(36,H*.89,408,5,slate);box(36,H*.89,408*Math.max(0,s.flaps),5,cyan);
+      box(36,H*.89,408,5,slate);if(id==="concorde")box(240,H*.89,204*s.elevators,5,cyan);
+      else box(36,H*.89,408*Math.max(0,s.flaps),5,cyan);
     }
   }
   function keypad(s){
@@ -276,7 +319,8 @@ function createGADisplay(ctx,model,panel){
   function draw(s,system){
     ctx.save();
     box(0,0,W,H,ink);
-    if(kind==="dial"||kind==="vario")dial(s,kind==="vario");
+    if(kind==="attitude"||kind==="hsi")gyro(s);
+    else if(kind==="dial"||kind==="vario"||kind.startsWith("engine"))dial(s,kind==="vario");
     else if(kind==="standby")primary(s);
     else if(system&&gaHasSystems(kind)&&(kind!=="pfd"||!auxiliary))controls(s);
     else if(kind==="pfd")primary(s);

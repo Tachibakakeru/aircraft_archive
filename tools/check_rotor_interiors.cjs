@@ -13,26 +13,34 @@ const X = new THREE.Vector3(1,0,0);
 let models=0,rotations=0,samples=0,doors=0;
 for(const file of fs.readdirSync("models/interiors").filter(f=>f.endsWith(".json"))){
   const model=read("models/interiors/"+file);
-  if(!model.rotor&&!model.ga)continue;
+  const fixed=model.ga||model.archive;
+  if(!model.rotor&&!fixed)continue;
   models++;
   const id=model.id,ext=read("models/"+file);
   const channels=new Set(model.rig.map(j=>j.channel));
-  const foreign=model.ga?["power","display","light"]:["power","display","light","ailerons"];
-  const required=model.ga?["rudder","ailerons","light","display"]:["yaw","collective","ailerons","light","display"];
-  assert.equal(read("data/"+file).interior,model.ga?"ga":"rotor");
+  const foreign=fixed?["power","display","light",...(model.trayView!=null?["table"]:[])]:["power","display","light","ailerons"];
+  const gallery=id==="c939"&&model.gallery;
+  if(model.station){
+    assert(model.archive && model.station.length===3 && channels.has("station"));
+    foreign.push("station");
+  }
+  const required=gallery?["light"]:fixed?["rudder","ailerons","light","display"]:["yaw","collective","ailerons","light","display"];
+  assert.equal(read("data/"+file).interior,model.archive?"archive":fixed?"ga":"rotor");
   for(const c of required)assert(channels.has(c),id+" "+c);
-  const entries=model.ga?["crew_door","cabin_doors","canopy","cargo_aft"]:["crew_door","cabin_doors"];
-  assert(entries.some(c=>channels.has(c)),id+" entrance");
+  const entries=fixed?["crew_door","cabin_doors","canopy","cargo_aft"]:["crew_door","cabin_doors"];
+  if(model.archive)entries.push("service_door","cargo_fwd","nose","loading","stairs","photo_ports","radome","swing_tail","cargo_door");
+  if(gallery)assert.deepEqual([...channels],["light"]);
+  else assert(entries.some(c=>channels.has(c)),id+" entrance");
   for(const ch of channels){
     if(foreign.includes(ch))continue;
     const control=ext.controls.find(c=>c.id===ch);
-    const signed=["yaw","ailerons","elevators","trim","rudder"].includes(ch)||(id==="explorer"&&ch==="flaps");
+    const signed=(model.archive&&control?.min===-1)||["yaw","ailerons","elevators","trim","rudder"].includes(ch)||(id==="explorer"&&ch==="flaps");
     assert(control&&control.max===1&&control.min===(signed?-1:0),id+" "+ch);
   }
-  if(model.ga){
+  if(fixed&&!gallery){
     assert.equal(model.gear,ext.controls.some(c=>c.id==="gear"));
     assert.equal(channels.has("power"),model.engines>0);
-    assert(ext.controls.some(c=>c.id==="elevators"&&c.min===-1));
+    assert(ext.controls.some(c=>c.id===(id==="concorde"?"elevons":"elevators")&&c.min===-1));
     for(const panel of model.displays)checkPanel(model,panel);
   }
   assert.equal(model.views.length,model.labels.length);
@@ -48,13 +56,18 @@ for(const file of fs.readdirSync("models/interiors").filter(f=>f.endsWith(".json
     rotations++;
     // Independent reference: pitch * hinge, in cockpit axes. Check midway
     // as well as at endpoints; reversed stick/pedal travel is meaningful.
-    for(let n=0;n<=100;n++)for(const tilt of dual?[-1,-.5,0,.5,1]:[0]){
+    for(let n=0;n<=100;n++)for(const tilt of dual?[-1,-.5,0,.5,1]:j.bridgeZ?[0,.25,.5,.75,1]:[0]){
       const u=signed?n/50-1:n/100;
-      pose(node,j,axis,{[j.channel]:u,elevators:tilt},X);
+      pose(node,j,axis,{crane:tilt,[j.channel]:u,elevators:tilt},X);
       node.updateMatrix();
       const ref=new THREE.Matrix4().makeRotationX((j.pitch||0)*tilt)
         .multiply(new THREE.Matrix4().makeRotationAxis(axis,j.angle*u));
       ref.setPosition(new THREE.Vector3(...j.pv).addScaledVector(new THREE.Vector3(...(j.slide||[0,0,0])),dual?tilt:u));
+      if(j.bridgeZ){
+        ref.elements[13]-=(j.drop||0)*u;
+        ref.elements[14]+=j.bridgeZ*tilt;
+        ref.scale(new THREE.Vector3(1,1+(j.payout||0)*u,1));
+      }
       assert(ref.elements.every((v,i)=>Math.abs(v-node.matrix.elements[i])<1e-7),id+" "+j.id);
       samples++;
     }
@@ -65,7 +78,7 @@ console.log({models,rotations,doors,samples,displays});
 
 function checkPanel(model,panel){
   displays++;
-  assert(gaHasSystems(panel.kind)||["dial","vario","standby"].includes(panel.kind),panel.kind);
+  assert(gaHasSystems(panel.kind)||["dial","vario","standby","attitude","hsi"].includes(panel.kind)||/^engine[1-6]$/.test(panel.kind),panel.kind);
   const height=Math.round(480*panel.h/panel.w);
   let depth=0,labels=[];
   const canvas=new Proxy({

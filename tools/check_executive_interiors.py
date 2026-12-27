@@ -18,9 +18,16 @@ def collision(k, steps):
     light = m.get('light', False)
     airliner = m.get('airliner',False)
     rotor=m.get('rotor',False)
-    ga=m.get('ga',False)
+    archive=m.get('archive',False)
+    ga=m.get('ga',False) or archive
     limits={c['id']:c['min'] for c in exterior['controls']}
-    if ga or rotor:
+    gallery=k=='c939' and m.get('gallery')
+    if gallery:
+        assert archive and not m['displays'] and not m['engines'] and not m['seats']
+        assert len(m['views'])==len(m['labels'])>=10 and len(m['study'])==3
+        assert {j['channel'] for j in m['rig']}=={'light'}
+        assert len({e['name'] for e in m['meshes']})==len(m['meshes'])
+    elif ga or rotor:
         if rotor:assert {'collective','yaw','crew_door'} <= channels
         assert len(m['views'])==len(m['labels'])>=8 and m['displays']
         assert all(0<view['fov']<110 for view in m['views'])
@@ -52,14 +59,26 @@ def collision(k, steps):
                 tris=xy[f]
                 faces.append((tris.min(1),tris.max(1),xy,f))
     assert set(parts)==set(joints)
-    if ga:
+    if gallery:
+        assert all(0<view['fov']<110 for view in m['views'])
+    elif ga:
         used={j['channel'] for j in m['rig']}
         required={'display','light','ailerons','rudder'}
         if 'flaps' in channels:required.add('flaps')
         if m['group']=='sail':required.add('spoilers')
         if m['engines']:required.add('power')
-        assert required <= used <= channels | {'display','light','power'}, (k,used,required)
-        assert used & {'crew_door','canopy','cabin_doors','cargo_aft','service_door'}, k
+        if 'trayView' in m:
+            assert 5 <= m['trayView'] < len(m['views'])
+            required.add('table')
+        if m.get('station'):
+            assert archive and len(m['station']) == 3
+            required.add('station')
+            channels = channels | {'station'}
+        assert required <= used <= channels | {'display','light','power'} | ({'table'} if 'trayView' in m else set()), (k,used,required)
+        entries={'crew_door','canopy','cabin_doors','cargo_aft','service_door'}
+        if archive:
+            entries.update(('cargo_fwd','nose','loading','stairs','photo_ports','radome','swing_tail','cargo_door'))
+        assert used & entries, k
         assert len(joints)==len(m['rig']) and m['seats']>0 and m['width']>0 and m['height']>0
         assert all(j.get('pitch') or j.get('slide') for j in joints.values() if j['channel']=='ailerons')
         assert all(len({label[i] for label in m['labels']})==len(m['views']) for i in range(3)), (k,'camera labels')
@@ -136,6 +155,10 @@ def collision(k, steps):
         origin=np.asarray(j['pv'])
         radius=max(np.linalg.norm(v-origin,axis=1).max() for _,v,_ in meshes)
         radius+=np.linalg.norm(j.get('slide') or [0,0,0])+.001
+        bridge=j.get('bridgeZ',0)
+        if bridge:
+            assert j['channel']=='hoist' and 'crane' in used and not j['angle'] and not j['slide']
+            radius+=abs(bridge)+j.get('drop',0)+radius*j.get('payout',0)
         nearby=[]; bounds=[]
         for idx,(lo,hi,v,tri) in enumerate(faces):
             if (lower_bounds[idx]>origin+radius).any() or (upper_bounds[idx]<origin-radius).any():
@@ -151,9 +174,12 @@ def collision(k, steps):
         both=j['channel']=='ailerons'
         for u in np.linspace(-1 if both or j['channel']=='yaw' or (ga and limits.get(j['channel'])==-1) else 0,1,steps):
             rot = np.array(Matrix.Rotation(u*j['angle'],3,Vector(j['ax'])))
-            for tilt in ([-1,-.5,0,.5,1] if both else [0]):
+            for tilt in ([-1,-.5,0,.5,1] if both else [0,.25,.5,.75,1] if bridge else [0]):
                 aim=np.array(Matrix.Rotation(tilt*j.get('pitch',0),3,'X'))@rot
                 offset=(tilt if both else u)*np.array(j.get('slide') or (0,0,0))
+                if bridge:
+                    offset += np.array([0.,-u*j.get('drop',0),tilt*bridge])
+                    aim[1,1]=1+u*j.get('payout',0)
                 for label,v,f in meshes:
                     moved=(v-j['pv'])@aim.T+j['pv']+offset
                     lo,hi = moved.min(0),moved.max(0)
@@ -187,7 +213,23 @@ def collision(k, steps):
         return False
     for a,vol in swept.items():
         for b,other in swept.items():
-            if a<b and possible(vol,other):
+            # The hook and its cable translate together. Test their relative
+            # clearance at both extrema. Each bound is affine in line payout.
+            if a<b and joints[a].get('bridgeZ') and joints[b].get('bridgeZ'):
+                ja,jb=joints[a],joints[b]
+                assert ja['bridgeZ']==jb['bridgeZ']
+                def bounds_at(j,t):
+                    xyz=np.concatenate([v for _,v,_ in parts[j['id']]]).copy()
+                    xyz[:,1]+=(xyz[:,1]-j['pv'][1])*t*j.get('payout',0)-t*j.get('drop',0)
+                    return np.array([xyz.min(0),xyz.max(0)])
+                clearance=[]
+                for t in (0,1):
+                    la,ha=bounds_at(ja,t)
+                    lb,hb=bounds_at(jb,t)
+                    clearance.append(np.r_[lb-ha,la-hb])
+                if not (np.minimum(*clearance)>0).any():
+                    errors.add((a+' relative envelope',b))
+            elif a<b and possible(vol,other):
                 errors.add((a+' envelope',b))
     return errors
 

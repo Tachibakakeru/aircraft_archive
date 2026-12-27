@@ -17,7 +17,8 @@ GROUPS = (
     'tbm910 tbm960', 'kodiak100 kodiak900', 'g400 g500 g600 g700 g800',
     'cl3500 cl650', 'global5500 global6500 global7500 global8000',
     'citationcj3 citationm2', 'citationlat citationlong',
-    'ask21 ask21b', 'p2012 p2012stol',
+    'an148 an158 an178', 'c5a c5b c5c c5m', 'an24 an26 an30 an32 an132',
+    'an71 an72 an74', 'an28 an38', 'an12 an10', 'ask21 ask21b', 'p2012 p2012stol',
     'r44 r44cadet', 'md500e md530f',
     'cs100 cs300', 'a318 a319 a320 a321 a319n a320n a321n a321xlr',
     'b736 b737 b738 b739', 'b37m b38m b39m b3xm', 'b752 b753',
@@ -69,16 +70,16 @@ def report():
     for path in sorted((ROOT/'models/interiors').glob('*.json')):
         data = json.loads(path.read_bytes())
         k = path.stem
-        kind = 'ga' if data.get('ga') else 'rotor' if data.get('rotor') else 'airliner' if data.get('airliner') else 'light' if data.get('light') else 'executive'
+        kind = 'archive' if data.get('archive') else 'ga' if data.get('ga') else 'rotor' if data.get('rotor') else 'airliner' if data.get('airliner') else 'light' if data.get('light') else 'executive'
         assert k==data['id'] and json.loads((ROOT/'data'/path.name).read_bytes())['interior']==kind
         parts = collections.defaultdict(list)
-        joints = {j['id']:j for j in data['rig']} if kind in ('rotor','ga') else {}
+        joints = {j['id']:j for j in data['rig']} if kind in ('rotor','ga','archive') else {}
         for mesh in data['meshes']:
             part = mesh['name'].rsplit(' ',1)[0]
-            if kind in ('rotor','ga'):
+            if kind in ('rotor','ga','archive'):
                 if part.startswith('Cabin '):
                     part = 'Cabin'
-                if kind=='ga':
+                if kind in ('ga','archive'):
                     # Include individually named left/right and tandem panel sections.
                     if part.startswith(('Avionics','Flight instruments')):
                         part = 'Flight instruments'
@@ -88,8 +89,8 @@ def report():
                     regions[kind+' mechanisms'][k].update(cells(mesh))
                     # A small station shift can disguise a duplicate lever.
                     j = joints[mesh['joint']]
-                    if kind=='ga' and j['channel'] in ('ailerons','power','rudder','flaps'):
-                        regions['ga local '+j['channel']][k].update(cells(mesh,j['pv']))
+                    if kind in ('ga','archive') and j['channel'] in ('ailerons','power','rudder','flaps'):
+                        regions[kind+' local '+j['channel']][k].update(cells(mesh,j['pv']))
                     elif j['channel'] in ('collective','ailerons'):
                         name = 'collective' if j['channel']=='collective' else 'cyclic'
                         regions['local '+name][k].update(cells(mesh,j['pv']))

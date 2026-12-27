@@ -318,7 +318,7 @@ async function fetchViewerJson(url){
 function loadData(){
   // 編輯器的本機暫存優先（讓「預覽」即時反映編輯結果）
   const local = localStorage.getItem("hangar_edit_" + MODEL_ID);
-  const url=`data/${MODEL_ID}.json?v=487`;
+  const url=`data/${MODEL_ID}.json?v=491`;
   if (local){
     try {
       const draft=JSON.parse(local);
@@ -2657,7 +2657,7 @@ function init(DATA, MODEL){
       panOffset.fromArray(offset).clampLength(0, PAN_LIMIT);
     }
   }
-  const executive = ["executive","light","airliner","rotor","ga"].includes(DATA.interior) && has3D ? createExecutive(
+  const executive = ["executive","light","airliner","rotor","ga","archive"].includes(DATA.interior) && has3D ? createExecutive(
     MODEL_ID, DATA.title, renderer, articulation, ()=>engineSpeed/100,
     (ch,u)=> ch==="power" ? commandSpeed(u*100) : setChannel(ch,u,true),
     ()=>{
@@ -2668,7 +2668,7 @@ function init(DATA, MODEL){
       closeViewPanels(document.getElementById("executive-open"));
     },updateURL, DATA.interior,fetchViewerJson
   ) : null;
-  const roomParam = ["airliner","rotor","ga"].includes(DATA.interior) ? "interior" : "cabin";
+  const roomParam = ["airliner","rotor","ga","archive"].includes(DATA.interior) ? "interior" : "cabin";
   if (executive && params.has(roomParam)) executive.open(Number(params.get(roomParam))-1);
   else if (cabin && params.has("cabin")) {
     const index = Number(params.get("cabin"))-1;
