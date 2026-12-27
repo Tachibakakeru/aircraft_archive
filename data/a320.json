@@ -68,6 +68,11 @@
           "zh": "艙門外形與圓鈍機鼻要搭配引擎、翼尖一起辨識。",
           "en": "Use door layout and the rounded nose together with engines and wingtips.",
           "ja": "ドア配置と丸い機首を、エンジン・翼端と合わせて判別します。"
+        },
+        {
+          "zh": "客艙近看收錄 6 排經濟艙示例，按 3–3 排列，示意座距 30 吋。從「可動部位」開啟「客艙」，可查看走道、靠窗座位並操作一張椅背餐桌。各航空公司的實際配置可能不同。",
+          "en": "The cabin preview shows 6 sample economy rows in a 3–3 layout with a 30-inch pitch. Open Cabin under Moving parts to inspect the aisles and window seats or unfold one tray table. Airline layouts vary.",
+          "ja": "客室にはエコノミークラス 6 列を 3–3 配列、シートピッチ 30 インチの例で再現。「可動部位」の「客室」で通路と窓側の座席を確認し、1 席のテーブルを開閉できます。実際の配置は航空会社によって異なります。"
         }
       ],
       "images": [

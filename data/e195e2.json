@@ -82,7 +82,13 @@
         "en": "",
         "ja": ""
       },
-      "bullets": [],
+      "bullets": [
+        {
+          "zh": "客艙近看收錄 8 排經濟艙示例，按 2–2 排列，示意座距 30 吋。從「可動部位」開啟「客艙」，可查看走道、靠窗座位並操作一張椅背餐桌。各航空公司的實際配置可能不同。",
+          "en": "The cabin preview shows 8 sample economy rows in a 2–2 layout with a 30-inch pitch. Open Cabin under Moving parts to inspect the aisles and window seats or unfold one tray table. Airline layouts vary.",
+          "ja": "客室にはエコノミークラス 8 列を 2–2 配列、シートピッチ 30 インチの例で再現。「可動部位」の「客室」で通路と窓側の座席を確認し、1 席のテーブルを開閉できます。実際の配置は航空会社によって異なります。"
+        }
+      ],
       "images": []
     },
     "cockpit": {

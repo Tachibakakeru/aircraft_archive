@@ -56,6 +56,11 @@
           "zh": "後機身沒有尾置引擎遮擋窗列。",
           "en": "No rear-mounted engines interrupt the aft fuselage.",
           "ja": "尾部エンジンがなく後部胴体が遮られません。"
+        },
+        {
+          "zh": "客艙近看收錄 4 排經濟艙示例，按 2–3 排列，示意座距 31 吋。從「可動部位」開啟「客艙」，可查看走道、靠窗座位並操作一張椅背餐桌。各航空公司的實際配置可能不同。",
+          "en": "The cabin preview shows 4 sample economy rows in a 2–3 layout with a 31-inch pitch. Open Cabin under Moving parts to inspect the aisles and window seats or unfold one tray table. Airline layouts vary.",
+          "ja": "客室にはエコノミークラス 4 列を 2–3 配列、シートピッチ 31 インチの例で再現。「可動部位」の「客室」で通路と窓側の座席を確認し、1 席のテーブルを開閉できます。実際の配置は航空会社によって異なります。"
         }
       ],
       "images": [

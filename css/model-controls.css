@@ -155,3 +155,35 @@
   flex:0 0 100%; box-sizing:border-box; font-variant-numeric:tabular-nums;
 }
 .loading-station[data-view="main"] output { min-width:12ch }
+
+.cabin-active .controls, .cabin-active .credit { visibility:hidden }
+/* The four cabin viewpoints stay accessible after the controls fold. */
+.cabin-inspection {
+  position:fixed; z-index:12; top:max(12px,env(safe-area-inset-top)); left:50%;
+  transform:translateX(-50%); display:flex; align-items:center; justify-content:center;
+  flex-wrap:wrap; gap:5px; width:max-content; max-width:calc(100vw - 255px);
+  color:#f2f8ff; background:#0b1d2ef2; border:1px solid #94bce350;
+  border-radius:14px; padding:6px; box-shadow:0 6px 24px #07182338;
+  font:13px var(--mono);
+}
+.cabin-inspection[hidden] { display:none }
+.cabin-inspection span { padding:0 8px; color:#9ed4ff; font-weight:600 }
+.cabin-inspection button {
+  font:inherit; background:transparent; color:inherit; padding:7px 9px;
+  min-height:36px; cursor:pointer; border:0; border-radius:8px;
+  transition:color .16s,background-color .16s;
+}
+.cabin-inspection button[aria-pressed=true] { color:#102335; background:#9ed4ff }
+.cabin-inspection output { min-width:4ch; color:#91efdb; text-align:right; margin-right:5px }
+@media (hover:hover) {
+  .cabin-inspection button[aria-pressed=false]:hover { background:#ffffff22 }
+}
+@media(max-width:1000px) {
+  .cabin-inspection { left:12px; transform:none; justify-content:flex-start;
+    max-width:calc(100vw - 130px); gap:2px; padding:4px; font-size:12px }
+  .cabin-inspection button { padding:7px; min-height:40px }
+}
+@media(max-width:640px) {
+  .cabin-inspection { top:auto; bottom:max(10px,env(safe-area-inset-bottom));
+    justify-content:center; width:calc(100vw - 24px); max-width:none }
+}

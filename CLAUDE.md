@@ -560,3 +560,8 @@ A320neo 與 A321neo 共用建模程式。使用 Blender 依序執行 `tools/buil
 
 - 16 型裝載操作盤使用 `meta.loadPanel` 與 `surfaces[].panel`。網頁按鍵及滑桿共用既有互鎖，`js/load-panel.js` 只驅動按壓、開關與燈號。指針從對應鉸鏈的 motion 和當前行程取值。檢查按鍵時要實測中途停止、復位、換視角、鏡頭跟隨及燈區。勿把模型控制方式當成實機操作程序。
 - 六型貨機有 `meta.freightChannel`，固定起落架的 C408 只驗貨門。先按 models/blender/README.md 選乾淨基底，再跑 tools/fit_airlift_equipment.py、check_airlift_equipment.py、check_freight_decks.py、check_takeoff.cjs（會呼叫 check_load_panel.cjs）。新貨艙須從艙內往兩端確認固定翼根、龍骨、輪艙、舊門框不堵住通道，並核對主門連續行程抽樣。
+
+### 經濟艙剖段（v462）
+
+- 客機的經濟艙示例以 `meta.cabinSection` 標示，四個 `meta.equipmentViews` 依序為走道向後、向前、靠窗、椅背餐桌。網址參數 `cabin=1` 至 `cabin=4`，按 Esc 返回全機。每型一個示範座位，`lift_tray` 與 `tray` 驅動實體餐桌，閱讀燈和選配的即時椅背螢幕由 `js/cabin-inspection.js` 處理。進入客艙才繪製固定內裝，沿用三語文字，避免截面遮擋全機的部位點選。
+- 在 `tools/passenger_cabins.py` 依個別機身調整排數、座距、艙段位置、窗框和曲面。用成對的乾淨機身 JSON、Blender 來源重建。參照 `models/blender/passenger-cabins.md` 執行 `tools/fit_airlift_equipment.py`、`tools/check_passenger_cabins.py` 及 `tools/check_takeoff.cjs`。檢查鏡頭、座位與窗框、隔簾、地板、機身與活動件淨空。不同年份及航空公司可選用不同設備，勿將示範排數與間距當成全機規格。

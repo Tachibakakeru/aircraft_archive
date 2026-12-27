@@ -56,6 +56,11 @@
           "zh": "不要將門框當作舷窗。",
           "en": "Do not confuse doors with cabin windows.",
           "ja": "扉枠と客室窓を混同しない。"
+        },
+        {
+          "zh": "客艙近看收錄 5 排經濟艙示例，按 3–3–3 排列，示意座距 32 吋。從「可動部位」開啟「客艙」，可查看走道、靠窗座位並操作一張椅背餐桌。各航空公司的實際配置可能不同。",
+          "en": "The cabin preview shows 5 sample economy rows in a 3–3–3 layout with a 32-inch pitch. Open Cabin under Moving parts to inspect the aisles and window seats or unfold one tray table. Airline layouts vary.",
+          "ja": "客室にはエコノミークラス 5 列を 3–3–3 配列、シートピッチ 32 インチの例で再現。「可動部位」の「客室」で通路と窓側の座席を確認し、1 席のテーブルを開閉できます。実際の配置は航空会社によって異なります。"
         }
       ],
       "images": [

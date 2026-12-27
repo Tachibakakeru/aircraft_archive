@@ -306,7 +306,7 @@ function loadData(){
   if (local){
     try { return Promise.resolve(JSON.parse(local)); } catch {}
   }
-  return fetch(`data/${MODEL_ID}.json?v=460`).then(r => { if(!r.ok) throw 0; return r.json(); });
+  return fetch(`data/${MODEL_ID}.json?v=462`).then(r => { if(!r.ok) throw 0; return r.json(); });
 }
 
 // 3D 模型是可選的（尚未建模的機型只有規格文案，
@@ -315,7 +315,7 @@ function loadData(){
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetch(`models/${MODEL_ID}.json?v=460`).then(r => r.ok ? r.json() : null).catch(() => null)
+  fetch(`models/${MODEL_ID}.json?v=462`).then(r => r.ok ? r.json() : null).catch(() => null)
 ]).then(([DATA, MODEL]) => init(DATA, MODEL || { parts: {}, anchors: {}, meta: {} }))
   .catch(() => fail(I18N.t("viewer.loaderror").replace("{id}", MODEL_ID)));
 
@@ -519,11 +519,42 @@ function init(DATA, MODEL){
     return [{batch:entries, c:[1,1,1,1]}];
   }
 
+  // Blender splits sharp edges. In v2 each horizontal strip of the lining
+  // also shares its vertices with the thin top/bottom caps. Average only
+  // the curved side faces across adjoining strips, never the end caps.
+  function smoothCabinWalls(geo, batch){
+    const pos = geo.attributes.position, normal = geo.attributes.normal;
+    const faces = geo.index.array;
+    const a = new THREE.Vector3(), b = new THREE.Vector3(), cross = new THREE.Vector3();
+    let start = 0;
+    for (const item of batch){
+      const end = start + item.index.length;
+      if (/^Lift1 cabin lining (ivory|liner)$/.test(item.name)){
+        const shared = new Map(), normals = new Map();
+        for (let j=start; j<end; j+=3){
+          const i=faces[j], u=faces[j+1], v=faces[j+2];
+          a.fromBufferAttribute(pos,i);
+          b.fromBufferAttribute(pos,u).sub(a);
+          cross.fromBufferAttribute(pos,v).sub(a).cross(b).negate();
+          if (Math.abs(cross.z) < 1e-9) continue;
+          for (const n of [i,u,v]){
+            const key = [pos.getX(n),pos.getY(n),pos.getZ(n)].join();
+            if (!shared.has(key)) shared.set(key,new THREE.Vector3());
+            normals.set(n, shared.get(key).add(cross));
+          }
+        }
+        for (const [i,n] of normals) normal.setXYZ(i,...n.normalize().toArray());
+      }
+      start = end;
+    }
+  }
+
   function makeMesh(e){
     const geo = new THREE.BufferGeometry();
+    let pieces;
     if (e.batch){
-      const pieces = e.batch.map(part => ({
-        pos:unpackPositions(part), colour:part.c,
+      pieces = e.batch.map(part => ({
+        name:part.name, pos:unpackPositions(part), colour:part.c,
         index:b64ToArray(part.i, part.iw === 4 ? Uint32Array : Uint16Array)
       }));
       const size = pieces.reduce((n, part) => n + part.pos.length, 0);
@@ -556,6 +587,7 @@ function init(DATA, MODEL){
     }
     if (!e.batch) geo.setIndex(new THREE.BufferAttribute(b64ToArray(e.i, e.iw === 4 ? Uint32Array : Uint16Array), 1));
     geo.computeVertexNormals();
+    if (e.cabin) smoothCabinWalls(geo,pieces);
     const alpha = e.c[3] !== undefined ? e.c[3] : 1;
     const m = new THREE.MeshStandardMaterial({
       vertexColors: !!e.batch, color: new THREE.Color(e.c[0], e.c[1], e.c[2]),
@@ -566,6 +598,7 @@ function init(DATA, MODEL){
     return new THREE.Mesh(geo, m);
   }
 
+  const cabinMeshes = [];
   for (const [pid, entries] of Object.entries(MODEL.parts)){
     const g = new THREE.Group();
     g.userData.partId = pid;
@@ -574,7 +607,22 @@ function init(DATA, MODEL){
     // Its hotspot and explanation chip stay reachable without blocking exterior picks.
     g.userData.internal = PARTS[pid]?.internal === true;
     g.visible = !g.userData.internal;
-    for (const e of drawEntries(entries)) {
+    let exterior=entries;
+    if (pid==="fuselage" && MODEL.meta?.cabinSection){
+      const inside=e=>/^Lift[124] (cabin lining|overhead|economy) /.test(e.name);
+      exterior=entries.filter(e=>!inside(e));
+      // Keep structural and cabin vertices separate so the interior can
+      // be culled as one draw during flight and exterior inspections.
+      const batch=entries.filter(inside);
+      if (batch.length){
+        const mesh=makeMesh({batch,c:[1,1,1,1],cabin:true});
+        mesh.visible=false;
+        mesh.raycast=()=>{};
+        cabinMeshes.push(mesh);
+        g.add(mesh);
+      }
+    }
+    for (const e of drawEntries(exterior)) {
       const mesh = makeMesh(e);
       if (g.userData.internal) {
         Object.assign(mesh.material, {
@@ -943,6 +991,14 @@ function init(DATA, MODEL){
     hemi.color.setHex(sp.hemi[0]); hemi.groundColor.setHex(sp.hemi[1]); hemi.intensity = sp.hemi[2];
     key.color.setHex(sp.key[0]); key.intensity = sp.key[1]; key.position.set(...sp.key[2]);
     rim.color.setHex(sp.rim[0]); rim.intensity = sp.rim[1];
+    if (cabin && equipmentView){
+      hemi.color.setHex(0xf4f9ff);
+      hemi.groundColor.setHex(0x536780);
+      hemi.intensity=.68;
+      key.intensity=.32;
+      key.color.setHex(0xfff5ef);
+      rim.intensity=.20;
+    }
     const skyColors = atmosphere.uniforms;
     skyColors.zenith.value.setHex(sp.sky[0]); skyColors.horizon.value.setHex(sp.sky[1]);
     skyColors.ground.value.setHex(sp.sky[2]); skyColors.glow.value.setHex(sp.sky[3]);
@@ -1001,7 +1057,8 @@ function init(DATA, MODEL){
   }
   let theta = 0.9, phi = 1.15, radius = initialRadius();
   // Native trim rigs and retrofit kits both need close-ups after panning.
-  let equipmentView = null, station = null;
+  let equipmentView = null, station = null, cabin = null;
+  const cabinEye = new THREE.Vector3();
   // Local inspection light inside dark holds, without changing exterior sky presets.
   const inspectionLight = MODEL.meta?.equipmentViews ? new THREE.PointLight(0xfff5e6, 0, 2.1) : null;
   if (inspectionLight) scene.add(inspectionLight);
@@ -1011,6 +1068,11 @@ function init(DATA, MODEL){
     hovered = null;
     canvas.classList.remove("hovering");
     station?.show(view);
+    if (cabin) {
+      for (const mesh of cabinMeshes) mesh.visible=!!view;
+      cabin.show(view);
+      applyScene();
+    }
     document.body.classList.toggle("equipment-inspection", !!view);
   }
   const detailZoom = MODEL.meta?.equipmentViews || MODEL.meta?.takeoffNose || MODEL.meta?.pitchTrim || MODEL.controls?.some(c => c.id === "trim");
@@ -1035,13 +1097,20 @@ function init(DATA, MODEL){
     phi = Math.max(0.25, Math.min(Math.PI - 0.35, phi));
     // A panned inspection can focus on a cockpit control or a small tab.
     // Keep the original orbit limit when centred on the whole aircraft.
-    const minRadius = equipmentView && !takeoff ? .142 : detailZoom && panOffset.lengthSq() > 0 ? .4 : RAD_MIN;
-    radius = Math.max(minRadius, Math.min(radiusMax, radius));
+    const inside = cabin && equipmentView && !takeoff && !walk;
+    const lens = inside ? equipmentView.camera[2] : 0;
+    const minRadius = inside ? lens*.37 : equipmentView && !takeoff ? .142 : detailZoom && panOffset.lengthSq() > 0 ? .4 : RAD_MIN;
+    radius = Math.max(minRadius, Math.min(inside ? lens*1.45 : radiusMax, radius));
     // Preserve depth precision on thin seals, fan blades and glazing at
     // normal viewing distances. Keep the near plane close for detail views.
     if (MODEL.meta?.viewExtent || MODEL.meta?.equipmentViews) {
-      const near = equipmentView && !takeoff ? .027 : radius > 11 && panOffset.lengthSq() < 1 ? .85 : .1;
-      if (camera.near !== near) { camera.near = near; camera.updateProjectionMatrix(); }
+      const near = inside ? .006 : equipmentView && !takeoff ? .027 : radius > 11 && panOffset.lengthSq() < 1 ? .85 : .1;
+      const zoom = inside ? (camera.aspect<1 ? .86 : equipmentView.label.en==="Seat tray" ? .49 : .62)*lens/radius : 1;
+      if (camera.near !== near || camera.zoom !== zoom) {
+        camera.near = near;
+        camera.zoom = zoom;
+        camera.updateProjectionMatrix();
+      }
     }
     if (equipmentView && !takeoff && !walk){
       const {point,follow} = equipmentView;
@@ -1063,8 +1132,16 @@ function init(DATA, MODEL){
       viewCenter.y + radius * Math.cos(phi),
       viewCenter.z + radius * Math.sin(phi) * Math.sin(theta)
     );
+    if (inside){
+      // Pan the line of sight about a fixed eye. Orbiting the distant end of
+      // an aisle would send the camera through the sidewall after a small drag.
+      const [a,b,r] = equipmentView.camera;
+      cabinEye.set(r*Math.sin(b)*Math.cos(a),r*Math.cos(b),r*Math.sin(b)*Math.sin(a)).add(viewCenter);
+      viewCenter.sub(camera.position).add(cabinEye);
+      camera.position.copy(cabinEye);
+    }
     if (inspectionLight){
-      inspectionLight.intensity = equipmentView && !takeoff ? MODEL.meta.freightChannel ? .47 : .87 : 0;
+      inspectionLight.intensity = inside ? .29 : equipmentView && !takeoff ? MODEL.meta.freightChannel ? .47 : .87 : 0;
       inspectionLight.position.copy(camera.position);
     }
     camera.lookAt(viewCenter);
@@ -1174,7 +1251,16 @@ function init(DATA, MODEL){
     remoteParts.get(group.userData.partId)?.forEach(highlight);
   }
 
+  function trayHit(x,y){
+    ndc.set(2*x/innerWidth-1, 1-2*y/innerHeight);
+    raycaster.setFromCamera(ndc,camera);
+    return cabin.hit(raycaster);
+  }
   function hoverCheck(e){
+    if (cabin && equipmentView){
+      canvas.classList.toggle("hovering",equipmentView.label.en==="Seat tray" && !!trayHit(e.clientX,e.clientY));
+      return;
+    }
     if (equipmentView?.panel){
       canvas.classList.toggle("hovering", !!station.hit(e.clientX,e.clientY,camera));
       return;
@@ -1189,6 +1275,10 @@ function init(DATA, MODEL){
   }
 
   function pickAt(cx, cy){
+    if (cabin && equipmentView){
+      if (equipmentView.label.en==="Seat tray") trayHit(cx,cy)?.();
+      return;
+    }
     if (station?.pick(cx,cy,camera)) return;
     const p = partAt(cx, cy);
     if (p) selectPart(p.userData.partId);
@@ -1668,6 +1758,18 @@ function init(DATA, MODEL){
     const tgt = e.target;
     if (tgt && tgt.closest && tgt.closest("input, textarea, select")) return;
     if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (cabin && equipmentView && ["ArrowLeft","ArrowRight","Escape","r","R"].includes(e.key)){
+      e.preventDefault();
+      if (e.key.startsWith("Arrow")){
+        const views=MODEL.meta.equipmentViews;
+        const i=views.indexOf(equipmentView)+(e.key==="ArrowLeft" ? -1 : 1);
+        document.querySelectorAll("[data-equipment-view]")[(i+views.length)%views.length].click();
+      } else {
+        document.getElementById("btn-reset").click();
+        if (e.key!=="Escape" && !autoRotate) btnRotate.click();
+      }
+      return;
+    }
     switch (e.key){
       case "ArrowRight": stepPart(1);  e.preventDefault(); break;
       case "ArrowLeft":  stepPart(-1); e.preventDefault(); break;
@@ -1705,6 +1807,11 @@ function init(DATA, MODEL){
     if (!GROUPED_CONTROLS) p.set("controls", "classic");
     p.set("model", MODEL_ID);
     if (selectedPartId) p.set("part", selectedPartId);
+    if (cabin && equipmentView) {
+      p.set("cabin",MODEL.meta.equipmentViews.indexOf(equipmentView)+1);
+      history.replaceState(null, "", `?${p.toString()}`);
+      return;
+    }
     if (camDirty) p.set("cam", camStr());
     if (panOffset.lengthSq() > 1e-6) p.set("pan", panOffset.toArray().map(v => v.toFixed(3)).join(","));
     history.replaceState(null, "", `?${p.toString()}`);
@@ -1914,7 +2021,7 @@ function init(DATA, MODEL){
       [{zh:"空中攝影", en:"Aerial survey", ja:"航空撮影"}, ["photo_ports"]],
       [{zh:"裝載設備", en:"Load handling", ja:"荷役装置"}, ["crane","hoist","load_panel"]],
       [{zh:"貨艙", en:"Cargo", ja:"貨物室"}, ["loading", "nose_hatch", "swingtail", "cargo", "tailprop", "main_cargo", "cargo_fwd", "cargo_mid", "cargo_aft", "cargo_bulk", "bulk_door", "lower_hold"]],
-      [{zh:"客艙", en:"Cabin", ja:"客室"}, ["cabin_doors","crew_door","service_door","stairs","canopy"]]
+      [{zh:"客艙", en:"Cabin", ja:"客室"}, ["cabin_doors","crew_door","service_door","stairs","canopy","tray"]]
     ];
     const content = document.createElement("div");
     if (GROUPED_CONTROLS){
@@ -2050,6 +2157,9 @@ function init(DATA, MODEL){
     if (MODEL.meta?.loadPanel){
       station = createLoadPanel(MODEL,pivotById,articulation,channelInputs,hingeTravel,F);
     }
+    if (MODEL.meta?.cabinSection){
+      cabin = createCabinInspection(MODEL,body,articulation,setChannel,labels,F,pivotById.lift_tray,DATA.title);
+    }
     if (MODEL.meta?.equipmentViews){
       const exit = document.createElement("button");
       exit.type = "button";
@@ -2070,7 +2180,8 @@ function init(DATA, MODEL){
         pauseViewForControls();
         deselect();
         airplane.rotation.y = 0;
-        if (view.panel || MODEL.meta?.freightChannel) closeViewPanels(button);
+        if (view.panel || MODEL.meta?.freightChannel || cabin) closeViewPanels(button);
+        if (cabin) setPan(false);
         setInspection(view);
         [theta, phi, radius] = view.camera;
         if (view.label.en === "Load panel") radius = Math.min(radius, .227);
@@ -2079,7 +2190,7 @@ function init(DATA, MODEL){
         updateURL();
       });
       labels.push([button, {zh:"近看 · "+view.label.zh, en:"View · "+view.label.en, ja:"拡大 · "+view.label.ja}]);
-      (groups.get("hoist") || groups.get("load_panel") || groups.get(MODEL.meta?.freightChannel) || details).append(button);
+      (groups.get("hoist") || groups.get("load_panel") || groups.get(MODEL.meta?.freightChannel) || groups.get("tray") || details).append(button);
     }
     const reset = document.createElement("button");
     reset.type = "button";
@@ -2087,6 +2198,7 @@ function init(DATA, MODEL){
       stopTakeoff();
       pauseViewForControls();
       station?.reset();
+      cabin?.reset();
       setEngineSpeed(0);
       deployTarget = 0;
       for (const id of Object.keys(articulation)) setChannel(id, 0);
@@ -2513,6 +2625,10 @@ function init(DATA, MODEL){
       panOffset.fromArray(offset).clampLength(0, PAN_LIMIT);
     }
   }
+  if (cabin && params.has("cabin")) {
+    const index = Number(params.get("cabin"))-1;
+    document.querySelectorAll("[data-equipment-view]")[index]?.click();
+  }
   const wantPart = params.get("part");
   if (wantPart && PARTS[wantPart]) selectPart(wantPart);
 
@@ -2641,6 +2757,7 @@ function init(DATA, MODEL){
     if (takeoff) airplane.userData.seatOnRunway();
     if (walk) stepWalk(now);
     station?.update(now,seconds);
+    cabin?.update();
     applyCamera();
     frameCutaway(blend);
     updateCallout();

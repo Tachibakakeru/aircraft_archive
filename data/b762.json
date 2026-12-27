@@ -56,6 +56,11 @@
           "zh": "客貨型門窗要分開比較。",
           "en": "Compare passenger and cargo doors separately.",
           "ja": "旅客・貨物型の窓扉を分けて比較。"
+        },
+        {
+          "zh": "客艙近看收錄 6 排經濟艙示例，按 2–3–2 排列，示意座距 32 吋。從「可動部位」開啟「客艙」，可查看走道、靠窗座位並操作一張椅背餐桌。各航空公司的實際配置可能不同。",
+          "en": "The cabin preview shows 6 sample economy rows in a 2–3–2 layout with a 32-inch pitch. Open Cabin under Moving parts to inspect the aisles and window seats or unfold one tray table. Airline layouts vary.",
+          "ja": "客室にはエコノミークラス 6 列を 2–3–2 配列、シートピッチ 32 インチの例で再現。「可動部位」の「客室」で通路と窓側の座席を確認し、1 席のテーブルを開閉できます。実際の配置は航空会社によって異なります。"
         }
       ],
       "images": [

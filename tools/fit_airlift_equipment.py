@@ -10,6 +10,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from airlift_equipment import Equipment,ROOT,LENGTH,GALAXY,unpack
 from export_blender_glb import export
 from freight_decks import Freight,FREIGHT
+from passenger_cabins import Cabin,LAYOUT
 
 def xyz(a):
     x,y,z=a
@@ -19,8 +20,10 @@ def build(k):
     base=Path(os.environ.get('SKY_EQUIPMENT_BASE',ROOT)).resolve()/'models'
     out=ROOT/'models'
     model=json.loads((base/f'{k}.json').read_bytes())
-    fit=(Freight if k in FREIGHT else Equipment)(k,model).fit()
-    bpy.ops.wm.open_mainfile(filepath=str(base/'blender'/f'{k}.blend'))
+    stem=k+'eo' if k in ('a319n','a320n') else k
+    builder=Cabin if k in LAYOUT else Freight if k in FREIGHT else Equipment
+    fit=builder(k,model).fit()
+    bpy.ops.wm.open_mainfile(filepath=str(base/'blender'/f'{stem}.blend'))
     scene=bpy.context.scene
     scene.frame_set(1)
     objects=bpy.data.objects
@@ -31,7 +34,7 @@ def build(k):
     groups={}
     materials={}
     start=scene.frame_end
-    if fit.nodes:scene.frame_end=start+120
+    if fit.nodes and k not in LAYOUT:scene.frame_end=start+120
 
     def create(name,data,parent):
         obj=objects.new(name,data)
@@ -72,6 +75,12 @@ def build(k):
         obj=groups[s['id']]
         obj['channel']=s['channel']
         obj.rotation_mode='AXIS_ANGLE'
+        if s['channel']=='tray':
+            # Open on the apron segment. Keep the airframe's original range.
+            for frame,value in [(1,0),(start-58,0),(start-39,1),(start-18,1),(start,0)]:
+                obj.rotation_axis_angle=(value*s['angle'],*xyz(s['ax']))
+                obj.keyframe_insert(data_path='rotation_axis_angle',frame=frame)
+            continue
         if 'gauge' in s:
             # Mirror the source hinge's actual motion during the loading clip.
             for u,value in s['motion']:
@@ -98,7 +107,7 @@ def build(k):
             obj.keyframe_insert(data_path=channel,frame=start+frame)
     scene.frame_set(1)
     bpy.context.preferences.filepaths.save_version=0
-    bpy.ops.wm.save_as_mainfile(filepath=str(out/'blender'/f'{k}.blend'),compress=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(out/'blender'/f'{stem}.blend'),compress=True)
     export()
     (out/f'{k}.json').write_text(json.dumps(model,ensure_ascii=False,separators=(',',':')),encoding='utf8')
     print('BUILT',k,len(fit.items),flush=True)

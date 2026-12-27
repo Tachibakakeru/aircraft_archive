@@ -93,7 +93,16 @@ for (const {id} of JSON.parse(fs.readFileSync("data/fleet.json")).aircraft){
   }
   const model=JSON.parse(fs.readFileSync(path));
   const {airplane,support,smooth,manualFrame,setEngineSpeed,setChannel,articulation,applyDeploy,pivotById,engineRotors,btnTakeoff,frame,stopTakeoff,animateRotor,towLine,duration,preflight}=build(THREE,id,model,JSON.parse(fs.readFileSync("data/"+id+".json")).parts);
-  if (model.meta.freightChannel){
+  if (model.meta.cabinSection){
+    assert.equal(model.meta.equipmentViews.length,4,id);
+    const tray = pivotById.lift_tray;
+    const rest = tray.quaternion.clone();
+    for (const value of [.5,1,0]){
+      setChannel("tray",value);
+      for(let j=0;j<260;j++) manualFrame();
+      assert(Math.abs(tray.quaternion.angleTo(rest)-value*Math.PI/2)<1e-4,id+" tray angle");
+    }
+  } else if (model.meta.freightChannel){
     const door=model.meta.freightChannel;
     assert(articulation[door] && model.meta.equipmentViews.length>=2,id);
     const poses=model.surfaces.filter(s=>s.channel===door).map(s=>pivotById[s.id]);
