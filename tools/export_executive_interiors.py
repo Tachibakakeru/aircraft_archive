@@ -84,9 +84,11 @@ def interior(path):
         mesh.update()
         mesh.polygons.foreach_set('use_smooth', np.ones(len(f), dtype=bool))
         mesh.set_sharp_from_angle(angle=math.radians(47))
-        obj = link(e['name'], mesh)
-        if joint:
-            obj.parent = pivots[joint]
+        for i,station in enumerate(e.get('repeatZ',[0])):
+            obj = link(e['name']+(f' #{i+1}' if i else ''), mesh)
+            obj.location.y = -station
+            if joint:
+                obj.parent = pivots[joint]
         mesh.materials.append(material(e['name'].split(' ')[-1], e['c']))
 
     # A static avionics reference in portable files. The interactive version

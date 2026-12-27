@@ -1,3 +1,5 @@
+dialog.ex-room{width:100%;height:100%;max-width:none;max-height:none;overflow:hidden;background:transparent;border:0;margin:0;padding:0;overscroll-behavior:contain}
+dialog.ex-room::backdrop{background:transparent;overflow:hidden;overscroll-behavior:contain}
 body.ex-active > :not(#scene,.ex-room,script) {visibility:hidden!important;pointer-events:none!important}
 .ex-room{position:fixed;inset:0;z-index:280;color:#f8fbff;pointer-events:none;--ex-glass:rgba(6,22,39,.91);font:13px var(--sans)}
 .ex-look{position:absolute;inset:0;touch-action:none;pointer-events:auto;cursor:grab}

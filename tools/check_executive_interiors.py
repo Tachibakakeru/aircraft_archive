@@ -16,10 +16,12 @@ def collision(k, steps):
     exterior = json.loads((ROOT/'models'/(k+'.json')).read_bytes())
     channels = {c['id'] for c in exterior['controls']}
     light = m.get('light', False)
+    airliner = m.get('airliner',False)
     assert {'flaps', 'elevators', 'ailerons'} <= channels
-    if not light:
+    if not light and not airliner:
         assert {'spoilers','gear'} <= channels
-    assert len(m['views']) in [8, 9] and sum(d['kind']=='pfd' for d in m['displays']) >= (1 if light else 2)
+    assert len(m['views']) in ([11] if airliner else [8,9])
+    assert sum(d['kind']=='pfd' for d in m['displays']) >= (1 if light else 2)
     joints = {r['id']: r for r in m['rig']}
     static, parts = [], {}
     faces=[]
@@ -32,17 +34,37 @@ def collision(k, steps):
         v, f = unpack(e)
         assert np.isfinite(v).all() and f.max() < len(v) <= 65535
         if e.get('joint'):
+            assert 'repeatZ' not in e
             parts.setdefault(e['joint'], []).append((e['name'],v,f))
         else:
-            static.append((e['name'],v.min(0),v.max(0),tree(v,f)))
-            tris=v[f]
-            faces.append((tris.min(1),tris.max(1),v,f))
+            for z in e.get('repeatZ',[0]):
+                xy=v+[0,0,z]
+                static.append((e['name'],xy.min(0),xy.max(0),tree(xy,f)))
+                tris=xy[f]
+                faces.append((tris.min(1),tris.max(1),xy,f))
     assert set(parts)==set(joints)
-    if light:
-        assert {'display','light','ailerons','flaps','power','vent'} == {j['channel'] for j in joints.values()}
-        assert len(joints)==8 and len(m['views'])==9 and m['gear']==('gear' in channels)
+    if light or airliner:
+        required={'display','light','ailerons','flaps','power'}
+        if airliner:
+            required.update(('bin','blind','table'))
+            if 'spoilers' in channels:required.add('spoilers')
+            assert len(joints)==len(required)+1
+            assert m['seats']==m['rows']*sum(map(int,m['layout']))
+        else:
+            required.add('vent')
+            assert len(joints)==8 and len(m['views'])==9 and m['gear']==('gear' in channels)
+        assert required == {j['channel'] for j in joints.values()}
         assert all(0 < view['fov'] < 110 for view in m['views'])
+        sidewalls=[obj for name,_,_,obj in static if name=='Sidewall liner']
         for origin in m['ports']:
+            if airliner:
+                # A hole test alone also passes a missing or inside-out wall.
+                # Probe the web on each side of the reveal from the seat.
+                direction=Vector((float(np.sign(origin[0])),0,0))
+                for offset in (-.215,.215):
+                    start=Vector(origin)+Vector((0,0,offset))
+                    hits=[b.ray_cast(start,direction,.21) for b in sidewalls]
+                    assert any(pt and n.dot(direction)<-.8 for pt,n,*_ in hits),(k,origin,offset)
             for name,_,_,obj in static:
                 if name.startswith('Sidewall'):
                     assert obj.ray_cast(Vector(origin),Vector((np.sign(origin[0]),0,0)),.21)[0] is None,(k,origin,name)

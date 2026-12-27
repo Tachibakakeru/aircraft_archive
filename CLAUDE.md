@@ -580,3 +580,10 @@ A320neo 與 A321neo 共用建模程式。使用 Blender 依序執行 `tools/buil
 - `interior: "light"` 的 30 型駕駛艙和客艙是一個連續艙內展示空間。製作步驟、實機與選配限制見 [逐型資料](models/blender/light-interiors.md)。以 `python tools/light_interiors.py` 重建，和前批 25 型共用 Blender 驗收與匯出工具。網址 `viewer.html?model=pc12pro&cabin=1` 的視角 6 看客艙，8 看可動出風口。
 - 各批先跑 `python tools/check_interior_reuse.py`，再按照片覆核接近的儀表、備用表、動力控制、座位及窗距。須區分同系合理共用和跨型誤用，不能只換色、改滾邊或以網格不同當成驗收證明。發現近似時記錄差異與仍共用的部分。另驗證 101 個位置、雙座俯仰及滾轉、遮擋、窗口、網頁聯動和重讀匯出檔。
 - 手機與獨立安裝模式共用 `css/touch.css`。單指在地球上仍可捲頁，雙指操圖，「操作地圖」啟用單指轉動，再按「恢復捲頁」。衛星大圖單指平移，雙指以指間中心縮放。維護時執行 `node tools/check_touch.cjs`，另外驗證小螢幕的標題與內文都可捲動、背景鎖定、橫放及安全區。模擬觸控不等於手機實測。
+
+
+### 單走道與支線客機 34 型雙艙（v480）
+
+- `data/<id>.json` 新類別 `interior: airliner`，使用 `viewer.html?model=cs100&interior=1`。1 至 5 為駕駛艙、6 至 11 為客艙。33 型原有的機身剖視 `?cabin=1` 保留，A321neo 直接使用獨立內艙。light 與 executive 仍走 `?cabin=1`。原生 dialog 與全機共用畫布，網址在內艙模式由 executive.js 維護。
+- 開始前讀 `models/blender/airliner-interiors.md` 和 `deck-airbus.md`、`deck-boeing.md`、`deck-regional.md`、`deck-classic.md`。以 `python tools/airliner_interiors.py <id>` 組裝指定駕駛艙、客艙，Blender 背景執行 `tools/export_executive_interiors.py`、`tools/check_executive_interiors.py` 並在 `--` 後指定機型。與外部模型分檔，網頁動態儀表不烘進 GLB。
+- 椅列及側壁沿 Z 軸重複的網格用 repeatZ，網站採 InstancedMesh，Blender 共用底層網格。碰撞、重用檢查均需展開各站。每扇舷窗需同時檢查視線中心暢通與兩側內襯朝向艙內，窗邊鏡頭要避開頭枕。翻斗與掀蓋的行李櫃使用不同支點，行李必須跟對機構。每次檢查 `python tools/check_interior_reuse.py`，另核對高度相近的跨型座椅、窗位、頂板和儀表，排數、顏色或塗裝變化不能單獨證明結構差異。
