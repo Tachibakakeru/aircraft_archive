@@ -306,7 +306,7 @@ function loadData(){
   if (local){
     try { return Promise.resolve(JSON.parse(local)); } catch {}
   }
-  return fetch(`data/${MODEL_ID}.json?v=458`).then(r => { if(!r.ok) throw 0; return r.json(); });
+  return fetch(`data/${MODEL_ID}.json?v=460`).then(r => { if(!r.ok) throw 0; return r.json(); });
 }
 
 // 3D 模型是可選的（尚未建模的機型只有規格文案，
@@ -315,7 +315,7 @@ function loadData(){
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetch(`models/${MODEL_ID}.json?v=458`).then(r => r.ok ? r.json() : null).catch(() => null)
+  fetch(`models/${MODEL_ID}.json?v=460`).then(r => r.ok ? r.json() : null).catch(() => null)
 ]).then(([DATA, MODEL]) => init(DATA, MODEL || { parts: {}, anchors: {}, meta: {} }))
   .catch(() => fail(I18N.t("viewer.loaderror").replace("{id}", MODEL_ID)));
 
@@ -735,6 +735,12 @@ function init(DATA, MODEL){
       kneelLocks.set(state, [gear]);
     }
   }
+  if (MODEL.meta?.loadPanel){
+    for (const [id,duration] of [["loading",4.2],["crew_door",1.8]]){
+      const state = articulation[id];
+      if (state && !kneelDurations.has(state)) kneelDurations.set(state,duration);
+    }
+  }
   function hingeTravel({ motion, start }, amount){
     if (motion){
       for (let i = 1; i < motion.length; i++){
@@ -995,12 +1001,16 @@ function init(DATA, MODEL){
   }
   let theta = 0.9, phi = 1.15, radius = initialRadius();
   // Native trim rigs and retrofit kits both need close-ups after panning.
-  let equipmentView = null;
+  let equipmentView = null, station = null;
   // Local inspection light inside dark holds, without changing exterior sky presets.
   const inspectionLight = MODEL.meta?.equipmentViews ? new THREE.PointLight(0xfff5e6, 0, 2.1) : null;
   if (inspectionLight) scene.add(inspectionLight);
   function setInspection(view){
     equipmentView = view;
+    if (hovered && hovered!==selected) setEmissive(hovered,0x000000,0);
+    hovered = null;
+    canvas.classList.remove("hovering");
+    station?.show(view);
     document.body.classList.toggle("equipment-inspection", !!view);
   }
   const detailZoom = MODEL.meta?.equipmentViews || MODEL.meta?.takeoffNose || MODEL.meta?.pitchTrim || MODEL.controls?.some(c => c.id === "trim");
@@ -1043,7 +1053,7 @@ function init(DATA, MODEL){
       // The An-225 pitches on its own joint. Other kneeling types move the body group.
       const hinge = pivotById["kneel-fuselage"];
       if (hinge) panOffset.sub(hinge.userData.base);
-      const frame = hinge || body;
+      const frame = hinge || (MODEL.meta.kneelDrop ? partGroups.fuselage : body);
       frame.updateWorldMatrix(true, false);
       frame.localToWorld(panOffset).sub(target);
     }
@@ -1054,7 +1064,7 @@ function init(DATA, MODEL){
       viewCenter.z + radius * Math.sin(phi) * Math.sin(theta)
     );
     if (inspectionLight){
-      inspectionLight.intensity = equipmentView && !takeoff ? .87 : 0;
+      inspectionLight.intensity = equipmentView && !takeoff ? MODEL.meta.freightChannel ? .47 : .87 : 0;
       inspectionLight.position.copy(camera.position);
     }
     camera.lookAt(viewCenter);
@@ -1154,7 +1164,7 @@ function init(DATA, MODEL){
     function highlight(o){
       if (o.isMesh){
         if (o.userData.partId && o.userData.partId !== group.userData.partId) return;
-        if (o.userData.spinnerPaint) return;
+        if (o.userData.spinnerPaint || o.userData.stationLamp) return;
         if (o.userData.rotorDisc){ o.material.uniforms.highlight.value = intensity; return; }
         o.material.emissive.setHex(hex);
         o.material.emissiveIntensity = intensity;
@@ -1165,6 +1175,10 @@ function init(DATA, MODEL){
   }
 
   function hoverCheck(e){
+    if (equipmentView?.panel){
+      canvas.classList.toggle("hovering", !!station.hit(e.clientX,e.clientY,camera));
+      return;
+    }
     const p = partAt(e.clientX, e.clientY);
     if (p !== hovered){
       if (hovered && hovered !== selected) setEmissive(hovered, 0x000000, 0);
@@ -1175,6 +1189,7 @@ function init(DATA, MODEL){
   }
 
   function pickAt(cx, cy){
+    if (station?.pick(cx,cy,camera)) return;
     const p = partAt(cx, cy);
     if (p) selectPart(p.userData.partId);
     else   deselect();
@@ -2032,6 +2047,9 @@ function init(DATA, MODEL){
       setChannel(c.id, 0);
       labels.push([title, c.label]);
     }
+    if (MODEL.meta?.loadPanel){
+      station = createLoadPanel(MODEL,pivotById,articulation,channelInputs,hingeTravel,F);
+    }
     if (MODEL.meta?.equipmentViews){
       const exit = document.createElement("button");
       exit.type = "button";
@@ -2052,6 +2070,7 @@ function init(DATA, MODEL){
         pauseViewForControls();
         deselect();
         airplane.rotation.y = 0;
+        if (view.panel || MODEL.meta?.freightChannel) closeViewPanels(button);
         setInspection(view);
         [theta, phi, radius] = view.camera;
         if (view.label.en === "Load panel") radius = Math.min(radius, .227);
@@ -2060,13 +2079,14 @@ function init(DATA, MODEL){
         updateURL();
       });
       labels.push([button, {zh:"近看 · "+view.label.zh, en:"View · "+view.label.en, ja:"拡大 · "+view.label.ja}]);
-      (groups.get("hoist") || groups.get("load_panel") || details).append(button);
+      (groups.get("hoist") || groups.get("load_panel") || groups.get(MODEL.meta?.freightChannel) || details).append(button);
     }
     const reset = document.createElement("button");
     reset.type = "button";
     reset.addEventListener("click", () => {
       stopTakeoff();
       pauseViewForControls();
+      station?.reset();
       setEngineSpeed(0);
       deployTarget = 0;
       for (const id of Object.keys(articulation)) setChannel(id, 0);
@@ -2620,6 +2640,7 @@ function init(DATA, MODEL){
     if (poseChanged) applyDeploy();
     if (takeoff) airplane.userData.seatOnRunway();
     if (walk) stepWalk(now);
+    station?.update(now,seconds);
     applyCamera();
     frameCutaway(blend);
     updateCallout();

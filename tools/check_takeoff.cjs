@@ -93,7 +93,23 @@ for (const {id} of JSON.parse(fs.readFileSync("data/fleet.json")).aircraft){
   }
   const model=JSON.parse(fs.readFileSync(path));
   const {airplane,support,smooth,manualFrame,setEngineSpeed,setChannel,articulation,applyDeploy,pivotById,engineRotors,btnTakeoff,frame,stopTakeoff,animateRotor,towLine,duration,preflight}=build(THREE,id,model,JSON.parse(fs.readFileSync("data/"+id+".json")).parts);
-  if (model.meta.equipmentViews){
+  if (model.meta.freightChannel){
+    const door=model.meta.freightChannel;
+    assert(articulation[door] && model.meta.equipmentViews.length>=2,id);
+    const poses=model.surfaces.filter(s=>s.channel===door).map(s=>pivotById[s.id]);
+    assert(poses.length,id);
+    const before=poses.map(p=>p.quaternion.clone());
+    setChannel(door,1);
+    for(let j=0;j<320;j++) manualFrame();
+    assert(poses.some((p,j)=>p.quaternion.angleTo(before[j])>.3),id+" closed cargo door");
+    setChannel(door,0);
+    for(let j=0;j<320;j++) manualFrame();
+    assert(poses.every((p,j)=>p.quaternion.angleTo(before[j])<1e-4),id+" did not reclose");
+    console.log(id,articulation.gear ? "main cargo cycle" : "fixed-gear cargo cycle");
+  } else if (model.meta.equipmentViews){
+    if (model.meta.loadPanel){
+      require('./check_load_panel.cjs')(THREE,model,pivotById,articulation,setChannel,manualFrame);
+    }
     const equipment = model.controls.filter(c=>["crane","hoist","load_panel"].includes(c.id));
     const lines = model.surfaces.filter(s=>s.payout);
     assert.equal(lines.length>0, !!articulation.hoist, id);

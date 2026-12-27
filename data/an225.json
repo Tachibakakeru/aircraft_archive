@@ -78,6 +78,11 @@
           "zh": "從「裝載設備」近看四個吊點。移動吊車時鏡頭跟隨前組，再放下吊鉤可看見捲筒轉動。四鉤同步為模型示範。",
           "en": "Inspect the four lifting points in Load handling. The camera follows the forward pair. Lower the hooks to see the drums turn. The four hooks move together for demonstration.",
           "ja": "「荷役装置」で4か所の吊り点を確認できます。カメラは前方の2基を追います。模型では4個のフックが同時に降り、ドラムが回ります。"
+        },
+        {
+          "zh": "點控制箱旋鈕切換吊鉤與吊車。按黑鍵收回、綠鍵作動、紅鍵中途停止，指示燈反映機構狀態。操作盤為互動示意。",
+          "en": "Select hook or trolley on the model panel. Black retracts, green extends and red stops motion. Lamps indicate the current state.",
+          "ja": "操作盤のつまみでフックと走行を選び、黒で戻し、緑で作動、赤で停止します。ランプは模型の動作状態を示します。"
         }
       ],
       "images": [

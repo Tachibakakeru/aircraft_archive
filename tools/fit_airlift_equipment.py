@@ -4,10 +4,12 @@ Set SKY_EQUIPMENT_BASE to the directory with the original models/ pair.
 import sys, json, os, math
 from pathlib import Path
 import bpy
+import numpy as np
 from mathutils import Vector
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from airlift_equipment import Equipment,ROOT,LENGTH,GALAXY,unpack
 from export_blender_glb import export
+from freight_decks import Freight,FREIGHT
 
 def xyz(a):
     x,y,z=a
@@ -17,7 +19,7 @@ def build(k):
     base=Path(os.environ.get('SKY_EQUIPMENT_BASE',ROOT)).resolve()/'models'
     out=ROOT/'models'
     model=json.loads((base/f'{k}.json').read_bytes())
-    fit=Equipment(k,model).fit()
+    fit=(Freight if k in FREIGHT else Equipment)(k,model).fit()
     bpy.ops.wm.open_mainfile(filepath=str(base/'blender'/f'{k}.blend'))
     scene=bpy.context.scene
     scene.frame_set(1)
@@ -29,7 +31,7 @@ def build(k):
     groups={}
     materials={}
     start=scene.frame_end
-    scene.frame_end=start+120
+    if fit.nodes:scene.frame_end=start+120
 
     def create(name,data,parent):
         obj=objects.new(name,data)
@@ -56,7 +58,8 @@ def build(k):
         mesh.polygons.foreach_set('use_smooth',[True]*len(mesh.polygons))
         mesh.set_sharp_from_angle(angle=math.radians(48))
         obj=create(e['name'],mesh,groups[s['id']] if s else body)
-        obj['partId']='fuselage'
+        obj['partId']=next((part for part,entries in model['parts'].items()
+                            if any(item is e for item in entries)), 'fuselage') if not s else 'fuselage'
         col=tuple(e['c'])
         if col not in materials:
             mat=bpy.data.materials.new('Airlift '+e['name'].split()[-1])
@@ -69,10 +72,20 @@ def build(k):
         obj=groups[s['id']]
         obj['channel']=s['channel']
         obj.rotation_mode='AXIS_ANGLE'
+        if 'gauge' in s:
+            # Mirror the source hinge's actual motion during the loading clip.
+            for u,value in s['motion']:
+                obj.rotation_axis_angle=(value*s['angle'],*xyz(s['ax']))
+                for key in (91+60*u,181-30*u):
+                    obj.keyframe_insert(data_path='rotation_axis_angle',frame=key)
+            continue
+        if s.get('panel'):
+            obj['panel']=json.dumps(s['panel'])
         for frame in range(0,121,2):
             t=min(frame,120-frame)
             first,last={'crane':(12,38),'load_panel':(0,12),'hoist':(38,58)}[s['channel']]
             a=max(0,min(1,(t-first)/(last-first)))
+            if s.get('motion'):a=float(np.interp(a,*zip(*s['motion'])))
             if s.get('travel'):
                 obj.location=(xyz(s['pv'])+a*xyz(s['travel']))/fit.scale
                 channel='location'

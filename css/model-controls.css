@@ -115,3 +115,43 @@
   top:max(14px,env(safe-area-inset-top)); right:max(16px,env(safe-area-inset-right));
   color:var(--text); background:var(--panel); border:1px solid var(--stroke);
 }
+
+.loading-station {
+  position:fixed; z-index:11; top:max(12px,env(safe-area-inset-top)); left:50%; transform:translateX(-50%);
+  display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:5px;
+  width:max-content; max-width:min(490px,100vw - 250px); padding:7px;
+  background:#0b1d2ef2; color:#ebf5ff; border:1px solid #91b5ce66;
+  box-shadow:0 4px 20px #07182345; border-radius:12px; font:13px var(--mono);
+}
+.loading-station output { text-align:center; padding:2px 6px; color:#8eecc0 }
+.loading-station[data-signal="busy"] output { color:#ffd480 }
+.loading-station[data-signal="held"] output { color:#ffafa6 }
+.loading-station button {
+  padding:6px 10px; border-radius:6px; min-width:38px; min-height:34px;
+  background:#183754; color:inherit; border:1px solid #527698; cursor:pointer; font:inherit;
+}
+.loading-station button[data-station="stop"] { background:#803e36 }
+.loading-station button:hover, .loading-station button[aria-pressed="true"] { background:#1868a6; border-color:#86ccff }
+.loading-station button:active { transform:translateY(2px) }
+@media(max-width:680px) {
+  .loading-station { top:max(58px,env(safe-area-inset-top) + 48px); max-width:calc(100vw - 38px); gap:4px }
+  .loading-station button { padding-inline:6px; min-height:38px }
+}
+
+.loading-station[data-view="zones"] {
+  display:grid; grid-template-columns:auto repeat(7,minmax(0,1fr));
+  max-width:calc(100vw - 32px);
+}
+.loading-station[data-view="zones"] output { grid-row:span 2 }
+@media(max-width:470px) {
+  .loading-station[data-view="zones"] { grid-template-columns:repeat(7,minmax(0,1fr)) }
+  .loading-station[data-view="zones"] output { grid-column:1/-1 }
+  .loading-station[data-view="zones"] button { min-width:0 }
+}
+
+/* Keep stop under the pointer as the number of digits changes. */
+.loading-station[data-view="gauges"] { width:min(470px,calc(100vw - 40px)) }
+.loading-station[data-view="gauges"] output {
+  flex:0 0 100%; box-sizing:border-box; font-variant-numeric:tabular-nums;
+}
+.loading-station[data-view="main"] output { min-width:12ch }

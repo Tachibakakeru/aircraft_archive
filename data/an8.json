@@ -206,6 +206,11 @@
           "zh": "在「裝載設備」切換到貨艙頂部，觀察吊車沿軌前後移動。放下吊鉤時可看見捲筒轉動和鋼索伸長。",
           "en": "In Load handling, follow the carriage along the ceiling rail. As the hook descends the drum turns and more cable pays out.",
           "ja": "「荷役装置」で天井レールに沿って移動する台車を追えます。フックを下げるとドラムが回り、ワイヤーが繰り出されます。"
+        },
+        {
+          "zh": "點控制箱旋鈕切換吊鉤與吊車。按黑鍵收回、綠鍵作動、紅鍵中途停止，指示燈反映機構狀態。操作盤為互動示意。",
+          "en": "Select hook or trolley on the model panel. Black retracts, green extends and red stops motion. Lamps indicate the current state.",
+          "ja": "操作盤のつまみでフックと走行を選び、黒で戻し、緑で作動、赤で停止します。ランプは模型の動作状態を示します。"
         }
       ],
       "images": []

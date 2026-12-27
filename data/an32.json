@@ -169,6 +169,11 @@
           "zh": "頂上的吊車沿貨艙縱向運送貨物。它與機腹下方收納尾門的滑車各有軌道，可分別操作。",
           "en": "The overhead hoist carries loads along the cabin. It has its own track, separate from the carriage that slides the rear ramp under the belly.",
           "ja": "天井のホイストは貨物を前後に運びます。後部ランプを胴体下に収納する台車とは別のレールを使います。"
+        },
+        {
+          "zh": "點控制箱旋鈕切換吊鉤與吊車。按黑鍵收回、綠鍵作動、紅鍵中途停止，指示燈反映機構狀態。操作盤為互動示意。",
+          "en": "Select hook or trolley on the model panel. Black retracts, green extends and red stops motion. Lamps indicate the current state.",
+          "ja": "操作盤のつまみでフックと走行を選び、黒で戻し、緑で作動、赤で停止します。ランプは模型の動作状態を示します。"
         }
       ],
       "images": []

@@ -173,6 +173,11 @@
           "zh": "上層後段有 73 個朝後座位，模型的排法為示意。選「裝載設備」可切換兵員艙和裝載操作盤視角，並轉動旋鈕。",
           "en": "The aft upper deck has 73 rear-facing seats. The row layout is illustrative. Use Load handling to inspect the seating and turn the selector on the main deck.",
           "ja": "後部上階には後ろ向きの座席が73席あります。配列は模式的です。「荷役装置」で兵員室と主貨物室の操作盤を見比べ、つまみを回せます。"
+        },
+        {
+          "zh": "點選裝載控制箱的旋鈕可切換裝卸與人員門。四錶依序表示機鼻、前坡道、尾門、後坡道的位置。兩側開關連接 14 個示意燈區。",
+          "en": "Turn the model selector to operate loading or the crew door. The four dials track the visor, front ramp, aft door and rear ramp. Both banks control 14 illustrative lighting zones.",
+          "ja": "模型のつまみで荷役と乗員扉を切り替えます。4つの計器は機首、前ランプ、尾扉、後ランプの位置を示します。左右のスイッチで14区画の照明を操作できます。"
         }
       ],
       "images": [

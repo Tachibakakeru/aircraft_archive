@@ -87,7 +87,13 @@
         "en": "",
         "ja": ""
       },
-      "bullets": [],
+      "bullets": [
+        {
+          "zh": "左前主貨門內的萬向滾珠讓貨盤轉向，再沿滾輪軌道向機尾移動。近看黑色動力滾輪及側邊止擋。",
+          "en": "The forward left door opens onto a ball mat. Pallets can turn here and travel aft over roller trays. Look for the dark drive rollers and side restraints.",
+          "ja": "左前方の貨物扉の内側でパレットの向きを変え、ローラーで後方へ送ります。黒い駆動ローラーと側面ガイドも見られます。"
+        }
+      ],
       "images": [
         {
           "src": "assets/reference/b763f/fuselage.jpg?v=3c56dc37d846",

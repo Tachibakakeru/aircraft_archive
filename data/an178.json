@@ -188,6 +188,11 @@
           "zh": "模型展示原廠提供的雙吊車選配。選「裝載設備」移動吊車，再放下兩個吊鉤。實機依客戶選配而異。",
           "en": "This model shows the optional pair of overhead cranes. Use Load handling to move the carriages and lower both hooks. Fit varies by customer.",
           "ja": "メーカーオプションの天井クレーン2基を表示しています。「荷役装置」で走行とフックの昇降を試せます。装備は顧客によって異なります。"
+        },
+        {
+          "zh": "點控制箱旋鈕切換吊鉤與吊車。按黑鍵收回、綠鍵作動、紅鍵中途停止，指示燈反映機構狀態。操作盤為互動示意。",
+          "en": "Select hook or trolley on the model panel. Black retracts, green extends and red stops motion. Lamps indicate the current state.",
+          "ja": "操作盤のつまみでフックと走行を選び、黒で戻し、緑で作動、赤で停止します。ランプは模型の動作状態を示します。"
         }
       ],
       "images": []

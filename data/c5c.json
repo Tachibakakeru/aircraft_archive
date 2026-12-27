@@ -186,6 +186,11 @@
           "zh": "在「裝載設備」近看控制盤，轉動選擇旋鈕。加高貨艙視角可以看到上層地板在前段結束。",
           "en": "Use Load handling to turn the selector. In the tall-bay view, look for the end of the forward upper deck.",
           "ja": "「荷役装置」で操作盤のセレクターを回せます。拡張貨物室からは上部デッキが前方で終わる様子が見えます。"
+        },
+        {
+          "zh": "點選裝載控制箱的旋鈕可切換裝卸與人員門。四錶依序表示機鼻、前坡道、尾門、後坡道的位置。兩側開關連接 14 個示意燈區。",
+          "en": "Turn the model selector to operate loading or the crew door. The four dials track the visor, front ramp, aft door and rear ramp. Both banks control 14 illustrative lighting zones.",
+          "ja": "模型のつまみで荷役と乗員扉を切り替えます。4つの計器は機首、前ランプ、尾扉、後ランプの位置を示します。左右のスイッチで14区画の照明を操作できます。"
         }
       ],
       "images": [

@@ -83,7 +83,13 @@
         "en": "",
         "ja": ""
       },
-      "bullets": [],
+      "bullets": [
+        {
+          "zh": "左前貨門內側示範兩組貨盤、固定網與拉緊接頭。放大門檻可看滾輪與貨盤的高度差。",
+          "en": "Two illustrative loads behind the forward left door show netting and tension fittings. Inspect the sill to compare roller and pallet heights.",
+          "ja": "左前方の貨物扉の内側には固定ネットと金具を備えた貨物を2つ配置。入口でローラーとパレットの高さを比較できます。"
+        }
+      ],
       "images": [
         {
           "src": "assets/reference/atr72f/fuselage.jpg?v=b1acb20c2132",

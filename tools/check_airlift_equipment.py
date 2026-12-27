@@ -1,5 +1,5 @@
 ﻿"""Blender background. Sweep the equipment and check attachments in aircraft coordinates."""
-import sys, json, struct
+import sys, json, struct, re
 from pathlib import Path
 import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parent))
@@ -35,13 +35,16 @@ def portable(k,m,rig,moving):
     for name in moving:
         s=rig.s[name]
         prop='translation' if 'travel' in s else 'scale' if 'payout' in s else 'rotation'
+        if 'led' in s.get('panel',{}):continue
         path=tracks[name,prop]
         assert np.allclose(path[0],path[-1],atol=1e-5),(k,name)
         if prop=='translation':
-            assert np.allclose(np.ptp(path,axis=0),np.abs(s['travel'])*LENGTH[k]/12,atol=.001),(k,name)
+            # The momentary button's closest sampled key is 6/12 (peak at .52).
+            peak=np.interp(.5,*zip(*s['motion'])) if 'button' in s.get('panel',{}) else 1
+            assert np.allclose(np.ptp(path,axis=0),peak*np.abs(s['travel'])*LENGTH[k]/12,atol=.0001),(k,name)
         elif prop=='scale':
             assert np.allclose(path.max(axis=0),[1,1+s['payout'],1],atol=.001),(k,name)
-        else:assert np.ptp(path,axis=0).max()>.6,(k,name)
+        else:assert np.ptp(path,axis=0).max()>(.45 if 'zone' in s.get('panel',{}) else .6),(k,name)
     for f in (0,12,26,38,48,58,60,72,108,120):
         scene.frame_set(scene.frame_end-120+f)
         t=min(f,120-f)
@@ -69,13 +72,22 @@ def inspect(k):
     src=ROOT.parent/'models_src/qa458' if '--trial' in sys.argv else ROOT
     m=json.loads((src/(k+'.json')).read_bytes())
     rig=Rig(m)
-    moving=[n for n in rig.data if rig.s[n]['channel'] in ('crane','hoist','load_panel')]
+    moving=[n for n in rig.data if rig.s[n]['channel'] in ('crane','hoist','load_panel') or rig.s[n].get('gauge')]
     if '--trial' not in sys.argv:portable(k,m,rig,moving)
     static=[e for row in m['parts'].values() for e in row]
     if k=='an225': static+=rig.s['kneel-fuselage']['e']
     v,f=geometry(static)
     names=np.repeat([e['name'].split('.')[0] for e in static],[len(geometry([e])[1]) for e in static])
     hits=set()
+    def seat(key,label,fixture):
+        # Cap/socket, LED/bezel, switch/pivot or ceiling light/housing.
+        meta=rig.s[key].get('panel',{})
+        if not meta:return False
+        if '/' in meta.get('button',''):return fixture in ('Mriya handling dark','Load control box')
+        if 'zone' in meta:return ' desk dark' in label and ' service rack ivory' in fixture
+        if ' desk lamp' in label:return ' service rack steel' in fixture
+        return ' station grey' in fixture
+
     # Only fixed triangles in the possible swept volume need to enter the tree.
     part=[rig.at(n,dict(hoist=t,crane=t))[0] for t in (0,1) for n in moving]
     pts=np.vstack(part)
@@ -89,7 +101,8 @@ def inspect(k):
                 if u and not key.endswith(('hook','line','drum')):continue
                 a,b,l=rig.at(key,q)
                 for i,j in tree(a,b).overlap(solid):
-                    hits.add((str(l[i]),str(names[j])))
+                    if not seat(key,str(l[i]),str(names[j])):
+                        hits.add((str(l[i]),str(names[j])))
                 if key.endswith('line'):
                     s=rig.s[key]
                     hook=rig.at(key[:-4]+'hook',q)[0]
@@ -112,8 +125,10 @@ def inspect(k):
     for key,left,other,right in rig.contacts:
         if other.endswith('line') and (' drum ' in left or ' lower block ' in left):
             if key[:-4]==other[:-4] and ' wire ' in right:continue
+        if other=='hull' and seat(key,left,right):continue
+        if key=='kneel-fuselage' and seat(other,right,left):continue
         hits.add((key,left,other,right))
-    print('TEST',k,len(moving),sorted(hits)[:12],flush=True)
+    print('TEST',k,len(moving),sorted({tuple(re.sub(r"Lift[0-9]+", "Lift",str(i)) for i in hit) for hit in hits}),flush=True)
     return hits
 
 if __name__=='__main__':

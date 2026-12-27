@@ -87,7 +87,13 @@
         "en": "",
         "ja": ""
       },
-      "bullets": [],
+      "bullets": [
+        {
+          "zh": "左後主貨門開啟後，可從後往前看主艙。門區的滾珠可讓貨盤轉向，長滾輪軌道與止擋沿機身配置。",
+          "en": "Look forward from the aft left cargo door. A ball transfer mat allows pallets to turn before entering the longitudinal roller lanes.",
+          "ja": "左後方の主貨物扉から前方を見渡せます。扉付近のボールマットでパレットを転向し、機軸方向のローラーに載せます。"
+        }
+      ],
       "images": [
         {
           "src": "assets/reference/b77f/fuselage.jpg?v=1d3b4a33775a",

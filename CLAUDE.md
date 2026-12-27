@@ -554,3 +554,9 @@ A320neo 與 A321neo 共用建模程式。使用 Blender 依序執行 `tools/buil
 - 17 型清單、來源與重建指令見 models/blender/README.md。重建原機後要以同一版的 JSON、Blender 為底跑 tools/fit_airlift_equipment.py，不能直接對已裝配的模型重複套件。機腹尾門滑車和天花板吊車是兩組機構。
 - 吊車由 crane 移動母件，hoist 同步驅動捲筒、鉤組和鋼索。payout 僅沿鋼索局部 Y（Blender Z）伸長，導口不動。load_panel 只轉動選擇旋鈕。控制箱、吊軌和導口採各機型站位，不能穿越翼盒或艙門。An-132 要保留單軌雙車，An-178 要明示選配，C-5C 不可補上後段兵員艙。
 - 每次異動用 tools/check_airlift_equipment.py 比對站內動畫、Blender 和 GLB，連同 tools/check_takeoff.cjs 測收輪互鎖、復位與起飛。近看鏡頭使用 meta.equipmentViews，記得檢查跪姿、沿軌移動及返回全機。
+
+
+### 裝載按鍵、指針與主貨艙（v460）
+
+- 16 型裝載操作盤使用 `meta.loadPanel` 與 `surfaces[].panel`。網頁按鍵及滑桿共用既有互鎖，`js/load-panel.js` 只驅動按壓、開關與燈號。指針從對應鉸鏈的 motion 和當前行程取值。檢查按鍵時要實測中途停止、復位、換視角、鏡頭跟隨及燈區。勿把模型控制方式當成實機操作程序。
+- 六型貨機有 `meta.freightChannel`，固定起落架的 C408 只驗貨門。先按 models/blender/README.md 選乾淨基底，再跑 tools/fit_airlift_equipment.py、check_airlift_equipment.py、check_freight_decks.py、check_takeoff.cjs（會呼叫 check_load_panel.cjs）。新貨艙須從艙內往兩端確認固定翼根、龍骨、輪艙、舊門框不堵住通道，並核對主門連續行程抽樣。

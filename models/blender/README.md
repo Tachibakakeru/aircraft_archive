@@ -1415,3 +1415,30 @@ foreach ($variant in 'c5a','c5b','c5c','c5m') {
 ```
 
 行程檢查在 31 個軌道位置檢查索長與鉤組，另加 21 個聯動位置及 15 個相鄰艙門或跪姿樣本。只接受同一組鋼索與捲筒、吊塊的接合。Blender 比對 10 個時間點的新增活動頂點，GLB 核對各通道的位移、旋轉或縮放。另以 tools/check_takeoff.cjs 驗證 Three.js 實際動作，檢查收輪前復位。
+
+
+## v460 · 裝載操作盤與六型貨機
+
+本次使用 v458 的 16 型操作盤基底及六架原有貨機。每型的外部尺寸與裝備配置沿用各自的來源。參照前節逐型資料及下列公開資料，沒有匯入參考照片的像素、商標或原廠網格。座距、內襯厚度、站位、電氣邏輯、燈具數及操縱刻度為示意，沒有可逐型確證的工廠佈線與校準資料。
+
+| 機型 | 參考與對應處理 |
+|---|---|
+| An-225、An-124 | [實機裝載走訪](https://www.speakinglogistics.com/taking-a-tour-of-an-antonov/)和上節各型貨艙資料。保留原吊點及行程。兩型各七個分站，分別為四列與三列。主箱黑、綠、紅鍵控制回程、作動、停止。分站綠、白、紅鍵由上往下控制作動、回程、停止。An-225 另有照明列。 |
+| An-22、70、26、32、132、8、12、72、74、178 | 保留上節逐機的天車、單軌、鉤組和可用淨空。另對照 [An-22 貨艙](https://commons.wikimedia.org/wiki/File:Antonov_an-22_cargobay.jpg)、[An-132](https://antonov.com/en/aircraft/an-132)與 [An-178](https://antonov.com/en/aircraft/an-178)。共用按鍵邏輯，沒有複製大型機的分站。 |
+| C-5A、B、C、M | [美國空軍裝載員訓練設備](https://www.amc.af.mil/News/Photos/igphoto/2002245666/)。兩側操作盤連動 14 個燈區。四枚指針跟隨機鼻、前坡道、左後瓣門與後坡道的鉸鏈。C 型維持特殊貨艙。刻度是位置百分比。 |
+| A300-600ST | [實機貨艙](https://commons.wikimedia.org/wiki/File:Cargo_bay_A300-600ST_Beluga.jpg)。依原有四軌與艙內斷面補骨架、運輸架止擋、燈帶與線槽。 |
+| A330-743L | [Airbus 說明](https://www.airbus.com/sites/g/files/jlcbta136/files/e71804a5b731355ed435e0740bb0d900_BelugaXL_FF_Media_Presentation.pdf#page=10)、[技術簡報與貨艙照片](https://www.raes-hamburg.de/media/files/Text_2020_01_23_BelugaXL-2.pdf#page=11)。依 XL 原有六軌與較寬斷面另作定位。兩型都將垂尾根部移到艙頂內襯外。 |
+| 767-300F | [Boeing 767](https://www.boeing.com/content/dam/boeing/v2/airports/acaps/767_REV_K.pdf#page=41)、[Telair 貨物裝載系統及照片](https://telair.com/wp-content/uploads/2020/02/Telair_infosheet_196100_B767.pdf)。前段左側門內有萬向滾珠及動力滾輪。 |
+| 777F | [Boeing 777](https://www.boeing.com/content/dam/boeing/boeingdotcom/commercial/airports/acaps/777_2lr_3er_f.pdf#page=32)、[Lufthansa Cargo 照片](https://www.lufthansa-cargo.com/documents/20184/38783/LCAG_777_en.pdf/2bd0950f-3b7f-45d8-807c-bc6f94f9480f?t=1425509175000#page=5)。左後側門、較高斷面。兩種波音都移除淺背板、限縮門框、清除伸入通道的翼根及輪艙頂面，重建門區與延伸艙段。模型範圍有限，沒有模擬完整配載或貨物移動。 |
+| ATR 72-600F | [原廠貨機資料](https://www.atr-aircraft.com/wp-content/uploads/2022/06/ATR_Fiche72-600F-3.pdf#page=2)。既有兩件示範貨物增加獨立綁網與鎖扣，補門檻滾輪及照明。 |
+| Cessna 408 | [Textron 貨運型選配滾輪地板](https://cessna.txtav.com/-/media/cessna/files/product-cards/turboprop/skycourier_freighter_product_card.ashx#page=2)。加裝側面繫留、貨櫃止擋、照明與端牆。 |
+
+在上節的 5d49bba 乾淨基底執行同一組 Blender 指令可重建 16 型（H225 救援絞車無此操作盤，本次未變）。六型貨機可用 dfb7074 對應的 models 目錄當基底，將 SKY_EQUIPMENT_BASE 指到它的上層目錄。
+
+```powershell
+& D:\blender.exe -b --python-exit-code 1 -P tools/fit_airlift_equipment.py -- beluga belugaxl b763f b77f atr72f c408
+& D:\blender.exe -b --python-exit-code 1 -P tools/check_freight_decks.py
+node tools/check_takeoff.cjs ../models_src/qa309/node_modules/three/build/three.js
+```
+
+最後一行可改給 Three.js r128 CommonJS 檔案的絕對路徑。檢查器分開處理置入基座的燈罩、按鈕與軸心和真正的穿模，另查主貨門 101 個姿態、相鄰通道 17 個姿態以及波音兩型主通道翼根。匯出三種格式都保留同一網格。Blender、GLB 保留時間軸示範，按鍵互動與燈光狀態由網頁執行。

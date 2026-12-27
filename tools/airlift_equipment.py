@@ -1,7 +1,7 @@
 ﻿"""Apply after the clean base aircraft build. Dimensions in metres, +Y up, +X forward.
 Blender and v2 receive the same meshes. No edits to the underlying flight animation.
 """
-import sys,base64
+import sys,base64,math
 from pathlib import Path
 from math import sin,cos,pi,tau
 import numpy as np
@@ -29,7 +29,7 @@ INSTALL={
 GALAXY=('c5m','c5a','c5b','c5c')
 LENGTH={k:v[0] for k,v in INSTALL.items()}|dict.fromkeys(GALAXY,75.3)|{'h225':19.5}
 DROP={
- 'an124':('Hoist carriage','Drum','Hook','Trolley roller','Trolley axle','Winch cheek','Hoist motor','Rope winding','Throat catch'),
+ 'an124':('Hoist carriage','Drum','Hook','Trolley roller','Trolley axle','Winch cheek','Hoist motor','Rope winding','Throat catch','Load switch'),
  'an22':('Chain hoist',),'an70':('Winch','Lifting cable','Hook'),
  'h225':('Cable','Hook stop','Hook'),
  **dict.fromkeys(GALAXY,('Seat frame','Troop cushion','Rear facing seat back','Troop side lining'))
@@ -46,6 +46,8 @@ def clean_mriya(e):
     v,f=unpack(e)
     x,h,z=(v[f].mean(axis=1)*7).T
     cut=(h>5.97)&(h<7.16)&((abs(x-22.76)<.415)|(abs(x-18.27)<.415))&(abs(z)<2.22)
+    if e['name'] in ('Mriya handling red','Mriya handling lamp','Mriya handling olive'):
+        cut|=(h>4.8)&(h<5.14)&(abs(z)<2.93)&(abs(z)>2.89)
     if not cut.any():return e
     if cut.all():return None
     idx,faces=np.unique(f[~cut].flatten(),return_inverse=True)
@@ -107,6 +109,79 @@ class Equipment:
         self.m['surfaces'].append(s)
         return s
 
+    def panel_part(self,kit,kind,key,pt,delta=None,**kwargs):
+        s=self.hinge('desk_'+str(len(self.nodes)), 'load_panel',pt,delta,**kwargs)
+        s['panel']={kind:key}
+        # A short press during the standalone selector animation. The viewer
+        # drives each key independently, including stop at intermediate travel.
+        if kind=='button':
+            s['motion']=[[0,0],[.28,0],[.52,1],[.83,0],[1,0]]
+        self.add(kit,'desk',s)
+        return s
+
+    def repeater(self):
+        # These are the original An-124 and An-225 distributed control stations.
+        mriya=self.k=='an225'
+        xs=(-7.5,4.3,16.1,26.72) if mriya else (20.15,8.95,-2.25,-8.75)
+        z=2.922 if mriya else 3.142
+        y=4.85 if mriya else 3.638
+        rows=['red','lamp','olive'] if mriya else ['red','ivory','teal']
+        columns=['crane','hoist','loading']+(['lights'] if mriya else [])
+        for side in (-1,1):
+            for x in xs:
+                if side==-1 and x==self.panel[0]:continue
+                for i,ch in enumerate(columns):
+                    for j,op in enumerate(['stop','back','go']):
+                        a=x+(i-(len(columns)-1)/2)*(.102 if mriya else .1)
+                        b=y+j*(.118 if mriya else .11)
+                        cap=Kit()
+                        cap.rod(rows[j],(a,b,z*side),(a,b,(z-.026)*side),.025,16)
+                        self.panel_part(cap,'button',ch+'/'+op,(a,b,z*side),(0,0,side*.009))
+        self.view('分站按鍵','Remote keys','副操作盤',(xs[1],y+.114,-z),[pi/2,pi/2,.15])
+        self.views[-1]['panel']='remote'
+
+    def switch_bank(self,kit,side):
+        # Two linked panels, seven lighting stations per side. Indicators
+        # are separate from switches. All readings show position, not pressure.
+        for j,row in enumerate((3.672,3.83)):
+            kit.box('steel',(20.915,row,2.418*side),(.84,.121,.066))
+            for i,x in enumerate(np.linspace(20.578,21.252,7)):
+                pos=(x,row,2.368*side)
+                kit.rod('ivory',(x,row,2.392*side),pos,.028,16)
+                lever=Kit()
+                lever.rod('dark',pos,(x,row-.026,2.329*side),.009,12)
+                lever.rod('chrome',(x,row-.021,2.338*side),(x,row-.034,2.317*side),.014,16)
+                self.panel_part(lever,'zone',j*7+i,pos,axis=(1,0,0),angle=side*1.18)
+        for j,x in enumerate((20.564,21.262)):
+            for i in range(7):
+                y=4.125+.104*i
+                kit.box('alloy',(x,y,2.239*side),(.072,.061,.016))
+                lamp=Kit()
+                lamp.box('teal' if y<4.62 else 'signal',(x,y,2.219*side),(.053,.021,.024))
+                self.panel_part(lamp,'led',j*7+i,(x,y,2.219*side))
+        for i,x in enumerate(np.linspace(20.68,21.15,4)):
+            origin=(x,4.822,2.205*side)
+            kit.rod('steel',(x,4.822,2.249*side),(x,4.822,2.22*side),.062,28)
+            kit.rod('ivory',(x,4.822,2.22*side),(x,4.822,2.211*side),.05,32)
+            for j,t in enumerate(np.linspace(-pi*.69,pi*.69,11)):
+                r=.035 if j%5==0 else .041
+                kit.rod('dark',(x+side*r*sin(t),4.822+r*cos(t),2.2105*side),
+                        (x+side*.047*sin(t),4.822+.047*cos(t),2.2105*side),.0016,6)
+            needle=Kit()
+            needle.rod('red',origin,(x+side*.034,4.799,2.205*side),.0028,10)
+            needle.rod('steel',(x,4.822,2.208*side),(x,4.822,2.201*side),.006,12)
+            name=('visor','forward_ramp','aft_petal_L','aft_ramp')[i]
+            dial=self.hinge('gauge_'+name+str(side),'loading',origin,angle=side*4.33)
+            dial['motion']=next(s['motion'] for s in self.m['surfaces'] if s['id']==name)
+            dial['gauge']=name
+            self.add(needle,'needle',dial)
+        for i,x in enumerate(np.linspace(17.,-10.,7)):
+            lamp=Kit()
+            y=6.881
+            kit.box('steel',(x,y,side*2.378),(.562,.128,.116))
+            lamp.box('lamp',(x,y-.029,side*2.303),(.492,.079,.041))
+            self.panel_part(lamp,'led',i+(7 if side>0 else 0),(x,y,side*2.303))
+
     def station(self,x,y,z,d=1):
         # A safety guard, recessed rotary selector and conduit runs.
         base,arm=Kit(),Kit()
@@ -120,9 +195,13 @@ class Equipment:
                 base.rod('chrome',at(u,v,.086),at(u,v,.101),.012*d,8)
         for i in range(-1,2):
             base.box('grey',at(.12*i,.153,.094),(.078*d,.048*d,.009*d))
-            base.box(('teal','signal','red')[i+1],at(.12*i,.153,.102),(.061*d,.031*d,.009*d))
+            lamp=Kit()
+            lamp.box(('teal','signal','red')[i+1],at(.12*i,.153,.102),(.061*d,.031*d,.009*d))
             base.rod('grey',at(.12*i,-.141,.088),at(.12*i,-.141,.114),.038*d,16)
-            base.rod(('rubber','teal','red')[i+1],at(.12*i,-.141,.114),at(.12*i,-.141,.14),.025*d,16)
+            self.panel_part(lamp,'led',('ready','busy','held')[i+1],at(.12*i,.153,.102))
+            cap=Kit()
+            cap.rod(('rubber','teal','red')[i+1],at(.12*i,-.141,.114),at(.12*i,-.141,.14),.025*d,16)
+            self.panel_part(cap,'button',('back','go','stop')[i+1],at(.12*i,-.141,.114),(0,0,.012*d*sign))
         for i in range(9):
             t=pi*(.22+.07*i)
             base.rod('ivory',at(.107*cos(t),.107*sin(t),.092),at(.107*cos(t),.107*sin(t),.099),.006*d)
@@ -138,8 +217,13 @@ class Equipment:
             base.rod('brass',at(.088*j,.25,.047),at(.088*j,.295,.047),.027*d,12)
         self.add(base,'station')
         switch=self.hinge('selector','load_panel',at(0,0,0),angle=-pi*.5)
+        switch['panel']=dict(button='select')
         self.add(arm,'selector',switch)
         self.view('控制箱','Load panel','操作盤',at(0,0,.11),[-sign*1.57,1.57,max(.4,1.29*d*self.scale)])
+        self.views[-1]['panel']='main'
+        self.views[-1]['camera'][2]=max(.159,1.53*d*self.scale if self.k in GALAXY else 1.12*d*self.scale)
+        self.m['meta']['loadPanel']=['loading','crew_door'] if self.k in GALAXY else ['hoist','crane']
+        if self.k in ('an124','an225'):self.repeater()
         self.control('load_panel','裝載控制箱選擇旋鈕','Load panel selector','荷役操作盤セレクター')
 
     def block(self,n,x,h,z,g,drop,parent,rescue=False):
@@ -266,7 +350,7 @@ class Equipment:
                     kit.box('zinc',(a,y,z+.07*side),(.042,.042,.11))
             for x in (20.36,21.47):
                 kit.box('grey',(x,4.58,side*2.408),(.098,2.28,.108))
-            for h in (3.62,5.49):
+            for h in (3.54,5.49):
                 kit.box('zinc',(20.915,h,side*2.408),(1.07,.095,.114))
             kit.box('sage',(20.915,4.55,side*2.465),(1.04,1.84,.038))
             for j in range(6):
@@ -299,6 +383,12 @@ class Equipment:
             self.view('上層運兵艙','Aft troop deck','上部兵員室',(-6.44,8.523,0),[3.10,1.491,.58])
         self.add(kit,'lining')
         self.station(20.915,4.384,-2.30,1.12)
+        self.view('分區燈光開關','Light switches','照明スイッチ',(20.915,3.75,-2.348),[pi/2,pi/2,.174])
+        self.views[-1]['panel']='zones'
+        self.view('裝卸位置錶','Position gauges','位置計',(20.915,4.822,-2.205),[pi/2,pi/2,.148])
+        self.views[-1]['panel']='gauges'
+        self.view('貨艙燈區總覽','Cargo lights','貨物室照明',(12.32,5.35,0),[0,1.626,1.193])
+        self.views[-1]['panel']='zones'
 
     def seats(self):
         # Visual cabin layout, not a seat map. Round the upholstered shoulders.
@@ -345,19 +435,7 @@ class Equipment:
                     kit.rod('steel',(x,4.36,2.27*side),(x,4.36,2.462*side),.032,12)
                 kit.box('grey',(20.915,4.473,2.323*side),(.929,1.028,.125))
                 kit.box('navy',(20.915,4.451,2.253*side),(.864,.946,.019))
-                for row in (3.672,3.83):
-                    kit.box('steel',(20.915,row,2.418*side),(.84,.121,.066))
-                    for x in np.linspace(20.578,21.252,7):
-                        kit.rod('ivory',(x,row,2.392*side),(x,row,2.368*side),.028)
-                        kit.rod('dark',(x,row,2.368*side),(x,row+.024,2.331*side),.01)
-                for x in (20.564,21.262):
-                    for y in np.arange(4.125,4.82,.104):
-                        kit.box('alloy',(x,y,2.239*side),(.072,.061,.016))
-                        kit.box('teal' if y<4.62 else 'signal',(x,y,2.219*side),(.053,.021,.024))
-                for x in np.linspace(20.68,21.15,4):
-                    kit.rod('steel',(x,4.822,2.249*side),(x,4.822,2.22*side),.062,18)
-                    kit.rod('ivory',(x,4.822,2.22*side),(x,4.822,2.211*side),.049,18)
-                    kit.rod('rubber',(x,4.822,2.205*side),(x+.027,4.851,2.205*side),.005,6)
+                self.switch_bank(kit,side)
             self.add(kit,'service rack')
             return
         _,h,deck,r,stations,drop,x,w=INSTALL[k]

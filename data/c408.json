@@ -95,7 +95,13 @@
         "en": "",
         "ja": ""
       },
-      "bullets": [],
+      "bullets": [
+        {
+          "zh": "模型選用貨運型的選配滾輪地板，從後側門查看 LD3 貨櫃的導軌、側面繫留座與止擋。",
+          "en": "This freighter illustrates the optional roller floor. Inspect the LD3 guides, side fittings and stops through the aft cargo door.",
+          "ja": "貨物型のオプションであるローラー床を再現。後方の扉からLD3用のガイド、固定金具とストッパーが見えます。"
+        }
+      ],
       "images": []
     },
     "wing": {

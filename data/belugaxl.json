@@ -94,7 +94,13 @@
         "en": "",
         "ja": ""
       },
-      "bullets": [],
+      "bullets": [
+        {
+          "zh": "XL 的上層貨艙加寬。沿模型的六條滾輪軌道可見兩側止擋、線槽與艙壁站位標記。",
+          "en": "The wider upper hold shows six model roller tracks with outboard stops, service channels and frame markers.",
+          "ja": "幅を広げた上部貨物室には模型の6列のローラー、外側のストッパー、配線溝と位置標識があります。"
+        }
+      ],
       "images": []
     },
     "cockpit": {
