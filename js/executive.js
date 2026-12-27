@@ -1,13 +1,22 @@
 // Cutaway, in metres. Share the exterior flight controls but keep its
 // geometry out of the flight deck, so looking outside never crosses a shell.
-function createExecutive(id, title, renderer, flight, power, command, enter, leave, airliner, readJson) {
+function createExecutive(id, title, renderer, flight, power, command, enter, leave, interiorType, readJson) {
+  const airliner=interiorType==="airliner",rotor=interiorType==="rotor";
+  // Keep cyclic inputs local. An exterior elevator, if fitted, is a separate surface.
+  const cyclic=rotor ? {ailerons:{now:0,target:0},elevators:{now:0,target:0}} : {};
+  const inputs=rotor ? {...flight,...cyclic} : flight;
+  function send(key,value){
+    if(cyclic[key])cyclic[key].target=limit(value,-1,1);
+    else command(key,value);
+  }
   const lang = (zh,en,ja) => I18N.field({zh,en,ja});
   const labels = [
     ["駕駛艙","Flight deck","操縦室"],["機長席","Captain","機長席"],["副駕駛","First officer","副操縦席"],
     ["中央台","Pedestal","中央コンソール"],["頂板","Overhead","天井パネル"],
     ["客艙","Cabin","客室"],["走道","Aisle","通路"],["摺桌","Club table","テーブル"],["後艙","Aft lounge","後部客室"]
   ];
-  const urlKey=airliner?"interior":"cabin";
+  if(rotor)labels.length=0;
+  const urlKey=rotor||airliner?"interior":"cabin";
   if(airliner){
     labels[6]=["向前看","Forward aisle","通路前方"];
     labels[7]=["餐桌","Tray table","テーブル"];
@@ -53,25 +62,32 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
   access.id="executive-open";
   access.className="tool-btn";
   document.getElementById("deck-interior").after(access);
-  label(access,["駕駛艙／客艙","Deck / Cabin","操縦室・客室"]);
+  label(access,rotor?["駕駛艙／機內","Cockpit / Interior","操縦席・機内"]:["駕駛艙／客艙","Deck / Cabin","操縦室・客室"]);
   access.onclick=()=>open(0);
   const tabs=labels.map((words,i)=>button(nav,words,()=>open(i)));
   const lever=make(actions,"div","ex-sliders");
   const group=make(actions,"div","ex-switches");
   const sliders = {};
-  for (const [key,text] of [
+  const channels=rotor ? [
+      ["power",["旋翼轉速","Rotor RPM","ローター回転数"]],["collective",["總距","Collective","コレクティブ"]],
+      ["yaw",["腳蹬","Pedals","ペダル"]],["ailerons",["桿左右","Cyclic L/R","桿 左右"]],
+      ["elevators",["桿前後","Cyclic F/A","桿 前後"]]] : [
       ["power",["推力","Power","推力"]],["ailerons",["滾轉","Roll","ロール"]],
       ["elevators",["俯仰","Pitch","ピッチ"]],["flaps",["襟翼","Flaps","フラップ"]],
-      ["spoilers",["擾流板","Spoilers","スポイラー"]]]){
-    if(key!=="power"&&!flight[key])continue;
+      ["spoilers",["擾流板","Spoilers","スポイラー"]]];
+  for (const [key,text] of channels){
+    if(key!=="power"&&!inputs[key])continue;
     const row=make(lever,"label","");
     label(make(row,"span",""),text);
     const meter=make(row,"input","");
-    meter.type="range";meter.min=["ailerons","elevators"].includes(key)?-100:0;meter.max=100;
+    meter.type="range";meter.min=["ailerons","elevators","yaw"].includes(key)?-100:0;meter.max=100;
     const out=make(row,"output","");
-    meter.oninput=()=>command(key,Number(meter.value)/100);
+    meter.oninput=()=>send(key,Number(meter.value)/100);
     sliders[key]=[meter,out];
   }
+  if(rotor)button(lever,["桿與腳蹬置中","Centre cyclic & pedals","桿・ペダル中立"],()=>{
+    for(const key of ["ailerons","elevators","yaw"])send(key,0);
+  });
   function toggleLight(){lightOn=!lightOn;lights();}
   function toggleTable(){tableTarget=1-tableTarget;lights();}
   function toggleSystem(){system=!system;lights();}
@@ -79,6 +95,10 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
   const avionics=button(group,["儀表","Displays","計器"],toggleAvionics);
   const mfd=button(group,["系統頁","Systems","システム"],toggleSystem);
   const lamp=button(group,["照明","Light","照明"],toggleLight);
+  const doors=new Map();
+  function toggleDoor(ch){
+    send(ch,inputs[ch].target>.5?0:1);
+  }
   const cabinParts={
     bin:{view:8,words:["開關行李櫃","Move bin","荷物棚の開閉"]},
     blind:{view:9,words:["升降遮光板","Move shade","日よけの開閉"]}
@@ -96,7 +116,10 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
   const controls=button(group,["操作桿","Controls","操作"],()=>{
     lever.hidden=!lever.hidden;lights();
   });
+  lever.id="ex-controls";
+  controls.setAttribute("aria-controls",lever.id);
   function lights(){
+    controls.setAttribute("aria-expanded",String(!lever.hidden));
     for(const [el,v] of [[avionics,lit],[mfd,system],[lamp,lightOn],[fold,tableTarget],[controls,!lever.hidden]])
       el.setAttribute("aria-pressed",String(!!v));
     mfd.disabled=!lit;
@@ -105,10 +128,14 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
   const updateLabels=()=>{
     for(const [el,text] of translations)el.textContent=lang(...text);
     line.textContent=I18N.field(title);
-    deck.setAttribute("aria-label",line.textContent+" · "+lang(...labels[index]));
-    tip.hidden=index!==4;
-    if(!tip.hidden)tip.textContent=lang("左紅鍵切換儀表電源，右白鍵切換照明","Red switch · displays    /    White switch · lights","赤は計器電源、白は照明");
     if(!model)return;
+    deck.setAttribute("aria-label",line.textContent+" · "+lang(...labels[index]));
+    tip.hidden=rotor||index!==4;
+    if(!tip.hidden)tip.textContent=lang("左紅鍵切換儀表電源，右白鍵切換照明","Red switch · displays    /    White switch · lights","赤は計器電源、白は照明");
+    if(rotor&&index>=5){
+      caption.textContent=lang(...labels[index])+" · "+model.seats+lang(" 席含駕駛"," seats incl. crew"," 席（操縦席含む）");
+      return;
+    }
     if(index>=11 && model.extraLabels){
       caption.textContent=lang(...labels[index])+lang(" · 獨立展示"," · Separate exhibit"," · 独立展示");
       return;
@@ -123,10 +150,20 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
   };
   document.addEventListener("langchange",updateLabels);
   const scene=new THREE.Scene();
+  const pitchAxis=new THREE.Vector3(1,0,0);
   const camera=new THREE.PerspectiveCamera(60,1,.007,440);
   const ray=new THREE.Raycaster();
   function build(m){
-    for(const words of m.extraLabels||[]){
+    if(rotor){
+      for(const [key,text] of [
+        ["crew_door",["駕駛艙門","Crew doors","操縦席ドア"]],
+        ["cabin_doors",["客艙門","Cabin doors","客室ドア"]]
+      ]){
+        if(inputs[key]&&m.rig.some(j=>j.channel===key))
+          doors.set(key,button(group,text,()=>toggleDoor(key)));
+      }
+    }
+    for(const words of (rotor?m.labels:m.extraLabels)||[]){
       const i=labels.push(words)-1;
       tabs.push(button(nav,words,()=>open(i)));
     }
@@ -151,7 +188,8 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     scene.add(light,eye);
     for(const joint of m.rig){
       const node=new THREE.Group();node.position.fromArray(joint.pv);
-      rig.set(joint.id,{node,joint});root.add(node);
+      const axis=rotor ? new THREE.Vector3(...joint.ax).normalize() : null;
+      rig.set(joint.id,{node,joint,axis});root.add(node);
     }
     const materials=new Map();
     const bytes=str=>Uint8Array.from(atob(str),c=>c.charCodeAt(0));
@@ -200,7 +238,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       root.add(draw.plane);pool.push(draw.plane);
       draw.plane.userData.action="screen";
     }
-    executiveApron(scene);
+    executiveApron(scene,rotor);
   }
   function orient(){
     if(!model)return;
@@ -228,7 +266,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       hint.textContent=lang("載入艙內模型…","Loading interior…","機内を読み込み中…");
       hint.hidden=false;
       try {
-        if(!request)request=readJson("models/interiors/"+id+".json?v=482")
+        if(!request)request=readJson("models/interiors/"+id+".json?v=485")
           .then(m=>{build(m);model=m;});
         await request;
       }catch(e){
@@ -248,14 +286,16 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     const room=nav.clientWidth;
     if(nav.scrollWidth>room)nav.scrollLeft=current.offsetLeft-(room-current.offsetWidth)/2;
     const cabin=index>=5;
-    avionics.hidden=controls.hidden=cabin;
-    mfd.hidden=cabin||!model.displays.some(p=>p.kind==="eng"||p.kind==="nav");
+    // Some rotorcraft have extra overhead, pedal or cyclic stations after
+    // the rear views. Keep the controls accessible from those stations too.
+    avionics.hidden=controls.hidden=cabin&&!rotor;
+    mfd.hidden=(cabin&&!rotor)||!model.displays.some(p=>rotor?!["dial","standby","mcp"].includes(p.kind):p.kind==="eng"||p.kind==="nav");
     if(cabin||index===4||index===0)lever.hidden=true;
-    fold.hidden=index!==7;
+    fold.hidden=rotor||index!==7;
     if(airliner)for(const motion of Object.values(cabinParts))motion.button.hidden=index!==motion.view;
     updateLabels();lights();orient();
     const url=new URL(location.href);
-    if(airliner)url.searchParams.delete("cabin");
+    if(airliner||rotor)url.searchParams.delete("cabin");
     url.searchParams.set(urlKey,index+1);
     history.replaceState(null,"",url);
   }
@@ -316,10 +356,18 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     if(airliner&&cabinParts[action])togglePart(cabinParts[action]);
     if(action==="display")toggleAvionics();
     if(action==="light")toggleLight();
-    if(action==="screen"){if(lit)toggleSystem();else toggleAvionics();}
+    if(action==="screen"){
+      if(!lit)toggleAvionics();
+      else if(!rotor||!mfd.hidden)toggleSystem();
+    }
     if(action==="power")command("power",power()>.1?0:.72);
     if(action==="flaps"||action==="spoilers")command(action,flight[action].target>.5?0:1);
-    if(action==="ailerons")command(action,flight.ailerons.target>.4 ? -.65:flight.ailerons.target<-.4?0:.65);
+    if(doors.has(action))toggleDoor(action);
+    if(action==="collective")send(action,inputs[action].target>.5?0:.78);
+    if(action==="ailerons"||action==="yaw"){
+      const value=inputs[action].target;
+      send(action,value>.4?-.65:value<-.4?0:.65);
+    }
   };
   surface.addEventListener("wheel",e=>{
     e.preventDefault();zoom=limit(zoom*Math.exp(-limit(e.deltaY,-100,100)*.0014),.65,2.45);
@@ -335,14 +383,26 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     }
     table+=(tableTarget-table)*(1-Math.exp(-7*dt));
     if(Math.abs(tableTarget-table)<.0005)table=tableTarget;
-    const state={table,vent:table,spoilers:0,power:power(),display:lit?0:1,light:lightOn?1:0};
+    const state={table,vent:table,flaps:0,spoilers:0,power:power(),display:lit?0:1,light:lightOn?1:0};
+    if(rotor){
+      for(const axis of Object.values(cyclic)){
+        axis.now+=(axis.target-axis.now)*(1-Math.exp(-9*dt));
+        if(Math.abs(axis.target-axis.now)<.0005)axis.now=axis.target;
+      }
+      for(const [key,el] of doors){
+        state[key]=inputs[key].now;
+        const open=String(inputs[key].target>.5);
+        if(el.getAttribute("aria-pressed")!==open)el.setAttribute("aria-pressed",open);
+      }
+    }
     for(const [ch,[bar,out]] of Object.entries(sliders)){
-      const target=ch==="power"?state.power:flight[ch].target;
-      if(ch!=="power")state[ch]=flight[ch].now;
+      const target=ch==="power"?state.power:inputs[ch].target;
+      if(ch!=="power")state[ch]=inputs[ch].now;
       const value=Math.round(state[ch]*100);
       if(out.value!==value+"%")out.value=value+"%";
       const desired=Math.round(target*100);
       if(bar.valueAsNumber!==desired)bar.value=desired;
+      if(bar.getAttribute("aria-valuetext")!==desired+"%")bar.setAttribute("aria-valuetext",desired+"%");
     }
     if(airliner)for(const [channel,motion] of Object.entries(cabinParts)){
       motion.now+=(motion.to-motion.now)*(1-Math.exp(-6*dt));
@@ -350,7 +410,11 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       state[channel]=motion.now;
       if(motion.glass)motion.glass.opacity=.06+.914*motion.now;
     }
-    for(const {node,joint} of rig.values()){
+    for(const {node,joint,axis} of rig.values()){
+      if(rotor){
+        poseRotorJoint(node,joint,axis,state,pitchAxis);
+        continue;
+      }
       node.rotation.set(...joint.ax.map(x=>x*state[joint.channel]*joint.angle));
       if(joint.pitch)node.rotation.x=state.elevators*joint.pitch;
       if(joint.slide){
@@ -359,7 +423,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
         for(let j=0;j<3;j++)node.position.setComponent(j,joint.pv[j]+v*joint.slide[j]);
       }
     }
-    if(index<5||model.light)for(const p of panels)p.update(state,system,lit,flight.gear?.now??0);
+    if(index<5||model.light||rotor)for(const p of panels)p.update(state,system,lit,flight.gear?.now??0);
     renderer.render(scene,camera);
     return true;
   }
@@ -367,13 +431,33 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
 }
 
 
+// Rotation about one unit hinge, in the same order as the Blender rig.
+// The pitch axis stays in cockpit coordinates when the cyclic is rolled.
+function poseRotorJoint(node,joint,axis,state,pitchAxis){
+  const travel=state[joint.channel];
+  node.quaternion.setFromAxisAngle(axis,travel*joint.angle);
+  if(joint.pitch)node.rotateOnWorldAxis(pitchAxis,state.elevators*joint.pitch);
+  if(joint.slide){
+    const u=joint.channel==="ailerons"?state.elevators:travel;
+    for(let i=0;i<3;i++)node.position.setComponent(i,joint.pv[i]+u*joint.slide[i]);
+  }
+}
+
 function executiveScreen(panel,model) {
   const surface=document.createElement("canvas"),ctx=surface.getContext("2d");
   const W=surface.width=panel.kind==="mcp"?1280:480;
   const H=surface.height=Math.round(W*panel.h/panel.w);
   const map=new THREE.CanvasTexture(surface);
-  map.minFilter=THREE.LinearFilter;map.generateMipmaps=false;
-  const plane=new THREE.Mesh(new THREE.PlaneGeometry(panel.w,panel.h),new THREE.MeshBasicMaterial({map}));
+  // Small, high-density helicopter displays are often viewed obliquely.
+  if(model.rotor){
+    map.minFilter=THREE.LinearMipmapLinearFilter;
+    map.generateMipmaps=true;
+  }else{
+    map.minFilter=THREE.LinearFilter;map.generateMipmaps=false;
+  }
+  const face=panel.kind==="dial"?new THREE.CircleGeometry(panel.w/2,64).scale(1,panel.h/panel.w,1)
+                                :new THREE.PlaneGeometry(panel.w,panel.h);
+  const plane=new THREE.Mesh(face,new THREE.MeshBasicMaterial({map}));
   plane.position.fromArray(panel.centre);
   const white="#e2f6ff",green="#4be9aa",aqua="#61cbfc",pink="#ff71ed",black="#061120";
   function fill(c,x,y,w,h){ctx.fillStyle=c;ctx.fillRect(x,y,w,h);}
@@ -383,6 +467,142 @@ function executiveScreen(panel,model) {
   function arc(x,y,r,c,from=0,to=2*Math.PI,width=2){
     ctx.strokeStyle=c;ctx.lineWidth=width;ctx.beginPath();ctx.arc(x,y,r,from,to);ctx.stroke();
   }
+  // Helicopter ground artwork. Show measured control travel and selected
+  // rotor %, never infer torque, airspeed or a flight attitude from a lever.
+  const helionix=model.rotor&&model.suite.includes("Helionix");
+  const garmin=model.rotor&&/Garmin|G[1-5][0-9]+H/.test(model.suite);
+  const hasAux=model.rotor&&model.displays.some(d=>["sys","eng","nav","touch","keys"].includes(d.kind));
+  function helicopter(kind,systems,nr,roll,pitch,collective,pedal){
+    const amber="#ffd35c",slate="#416078";
+    if(kind==="dial"){
+      const r=219;
+      ctx.save();ctx.translate(240,H/2);ctx.scale(1,H/480);
+      arc(0,0,r,"#454c50",0,Math.PI*2,8);
+      for(let i=0;i<=55;i++){
+        const a=2.28+i*.089,c=Math.cos(a),s=Math.sin(a);
+        ctx.save();ctx.rotate(a);
+        fill(white,i%5?190:170,-2,i%5?17:37,i%5?3:6);
+        ctx.restore();
+        if(i%5===0)text(2*i,139*c,139*s+9,white,26);
+      }
+      text("ROTOR",0,90,white,28);text("%",0,124,white,28);
+      ctx.rotate(2.28+nr*.0445);fill(white,-52,-6,237,12);
+      fill(amber,135,-6,55,12);arc(0,0,16,"#787c85",0,Math.PI*2,18);
+      ctx.restore();return;
+    }
+    if(kind==="mcp"||H<115){
+      text("NR  "+nr+"%    COL  "+collective+"%",W/2,H*.68,green,Math.min(H*.53,W/17));return;
+    }
+    // Scale vector artwork to fit portrait, landscape and square screens.
+    ctx.save();
+    ctx.scale(1,H/380);
+    function bar(x,y,width,label,value,unipolar=false){
+      text(label,x+width/2,y-17,white,20);
+      fill(slate,x,y,width,5);
+      for(let i=0;i<5;i++)fill(white,x+i*width/4-1,y-5,2,14);
+      fill(green,x+width*(unipolar?value/100:.5+value/200)-5,y-9,10,24);
+    }
+    function compass(cx,cy,r){
+      ctx.save();ctx.translate(cx,cy);ctx.scale(r/100,r/100);
+      arc(0,0,96,white,0,Math.PI*2,1.8);
+      for(let i=0;i<36;i++){
+        ctx.save();ctx.rotate(i*Math.PI/18);fill(white,-1,-97,2,i%3?6:10);ctx.restore();
+      }
+      for(const [x,y,t] of [[0,-68,"N"],[0,81,"S"],[-74,7,"W"],[74,7,"E"]])text(t,x,y,white,18);
+      fill(pink,-2,-57,4,112);fill(green,-25,-2,50,5);fill(green,-3,-19,6,40);
+      ctx.restore();
+    }
+    if((kind==="keys"||kind==="touch")&&!systems){
+      const cols=kind==="keys"?4:3,rows=kind==="keys"?4:2;
+      const w=462/cols,h=321/rows;
+      text("GND     /     DEMO",240,39,aqua,28);
+      for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+        const x=9+i*w,y=51+j*h;
+        fill("#173950",x,y,w-6,h-6);
+        text(kind==="keys"?"1234567890.-NSEW"[j*cols+i]:
+          ["COM","NAV","MAP","FPL","SYS","AUX"][j*cols+i],x+w*.48,y+h*.55,white,33);
+      }
+      ctx.restore();return;
+    }
+    if(kind==="standby"||(kind==="pfd"&&(!systems||hasAux))){
+      ctx.save();
+      const main=kind!=="standby";
+      if(main&&garmin)ctx.translate(60,9);
+      if(main)ctx.scale(garmin ? .86 : 1,helionix ? .65 : garmin ? .81 : .88);
+      fill(helionix?"#098ac5":"#1064a0",0,0,480,161);
+      fill(helionix?"#3d983f":"#855131",0,161,480,147);
+      for(let i=-5;i<=5;i++){
+        const w=!i?390:i%2?46:100,y=161+i*21;
+        fill(white,240-w/2,y,w,2);
+        if(i&&!(i%2))text(Math.abs(i*5),171,y+5,white,15);
+      }
+      arc(240,161,135,white,3.83,5.59);
+      for(let i=-4;i<=4;i++){
+        ctx.save();ctx.translate(240,161);ctx.rotate(i*.17);fill(white,-2,-148,4,i%2?8:14);ctx.restore();
+      }
+      for(const x of [12,389]){
+        fill("#02192dda",x,22,79,272);
+        for(let i=-4;i<=4;i++)text(x<240?Math.max(0,-i*10):100-20*i,x+40,167+30*i,white,16);
+        fill(black,x,146,79,33);text(x<240?"0":"100",x+40,171,green,24);
+      }
+      for(const x of [137,276])fill(amber,x,158,67,7);
+      fill(amber,235,156,10,10);
+      if(kind!=="standby"){
+        // A crosshair follows cyclic input while parked, not a moving horizon.
+        const x=240+roll*.83,y=161+pitch*.81;
+        fill(pink,x-18,y-2,36,4);fill(pink,x-2,y-18,4,36);
+      }
+      ctx.restore();
+      if(main&&helionix){
+        fill("#23572f",0,201,480,141);
+        compass(240,271,68);
+        fill(black,0,343,480,37);
+        text("FND",47,368,aqua,22);text("NR "+nr+"%",240,368,white,23);text("GND",423,368,green,22);
+      }else if(main&&garmin){
+        fill("#011522",0,0,61,380);
+        text("NR",31,35,white,22);text(nr,31,67,green,23);
+        fill(slate,28,86,6,211);fill(green,16,291-nr*2.08,30,7);
+        for(let j=0;j<=10;j++)fill(white,36,88+j*20.7,j%5?5:11,2);
+        text("%",31,331,aqua,21);
+        compass(266,284,84);
+        text("GND",118,342,white,22);text("1013",421,342,aqua,20);
+      }else{
+        if(main)compass(240,300,72);
+        text("GND",53,349,green,23);text("NR "+nr+"%",139,349,white,18);text("1013",427,349,aqua,22);
+      }
+    }else if(kind==="nav"&&!systems){
+      for(const r of [62,127,192])arc(240,207,r,slate,0,Math.PI*2,1);
+      for(let i=0;i<36;i++){
+        ctx.save();ctx.translate(240,207);ctx.rotate(i*Math.PI/18);fill(white,-1,-185,2,i%3?7:13);ctx.restore();
+      }
+      text("MAP",45,28,aqua);text("N",240,52,white,22);text("DEMO",428,28,green);
+      ctx.beginPath();ctx.moveTo(240,207);ctx.lineTo(323,136);ctx.lineTo(286,75);
+      ctx.strokeStyle=pink;ctx.lineWidth=3;ctx.stroke();
+      for(const [x,y] of [[323,136],[286,75]]){
+        arc(x,y,18,green);fill(black,x-10,y-12,20,23);text("H",x,y+8,green,22);
+      }
+      fill(white,219,205,42,4);fill(white,238,191,4,38);
+      text("GS  0",48,355,white);text("H1",430,355,aqua);
+    }else if((kind==="sys")!==systems){
+      text("CONTROLS",240,36,aqua,22);
+      arc(133,171,93,slate);fill(white,38,170,190,2);fill(white,132,76,2,190);
+      arc(133+roll*.81,171+pitch*.81,8,pink,0,Math.PI*2,6);
+      text("CYCLIC",133,296,white,20);
+      bar(279,136,166,"COL "+collective+"%",collective,true);
+      bar(279,228,166,"PED "+pedal+"%",pedal);
+      text("NR  "+nr+"%",241,346,green,27);
+    }else{
+      text(helionix?"VMS   /   DEMO":"ROTOR  /  DEMO",240,37,aqua,24);
+      for(const [x,tag,v,color] of [[128,"NR",nr,green],[352,"COL",collective,aqua]]){
+        arc(x,162,84,white,2.43,7.0);
+        arc(x,162,75,color,2.43,2.43+v*.0457,10);
+        text(v+"%",x,172,color,32);text(tag,x,221,white,21);
+      }
+      bar(80,331,320,"PEDALS",pedal);
+    }
+    ctx.restore();
+  }
+
   // Keep the secondary ECAM/EICAS/system display distinct from the map
   // and engine indications. The original display assignments vary by ship.
   const [station,height]=panel.centre;
@@ -398,13 +618,16 @@ function executiveScreen(panel,model) {
     const throttle=Math.round(100*state.power),roll=Math.round(100*state.ailerons);
     const flap=Math.round(100*state.flaps),spoiler=Math.round(100*state.spoilers);
     const pitch=Math.round(100*state.elevators);
-    const key=[throttle,roll,pitch,flap,spoiler,systems,on,Math.round(gear*100)].join(",");
+    const collective=Math.round(100*(state.collective||0)),pedal=Math.round(100*(state.yaw||0));
+    const key=[throttle,roll,pitch,flap,spoiler,collective,pedal,systems,on,Math.round(gear*100)].join(",");
     if(cache===key)return;
     cache=key;
     fill(on?black:"#06090d",0,0,W,H);
     if(on){
       const kind=panel.kind;
-      if(kind==="mcp"){
+      if(model.rotor){
+        helicopter(kind,systems,throttle,roll,pitch,collective,pedal);
+      }else if(kind==="mcp"){
         for(const [i,s] of ["SPD  ---","HDG  230","ALT  05000", "VS    0000"].entries())
           text(s,161+i*317,H*.76,green,Math.min(H*.71,38));
       }else if(kind==="standby"){
@@ -545,18 +768,66 @@ function executiveScreen(panel,model) {
 
 // Simple apron in front of the open windscreen, independent of the outer
 // camera and the real-time departure simulation.
-function executiveApron(scene){
+function executiveApron(scene,rotor){
   scene.background=new THREE.Color(0x89c8ed);
   scene.fog=new THREE.Fog(0xcfe0e7,28,232);
   const block=new THREE.BoxGeometry();
-  const colors=new Map();
+  const colors=new Map(),batches=new Map();
   function box(x,y,z,w,h,d,color){
     if(!colors.has(color))colors.set(color,new THREE.MeshLambertMaterial({color}));
+    if(rotor){
+      if(!batches.has(color))batches.set(color,[]);
+      batches.get(color).push(new THREE.Matrix4().makeScale(w,h,d).setPosition(x,y,z));
+      return;
+    }
     const mesh=new THREE.Mesh(block,colors.get(color));
     mesh.position.set(x,y,z);mesh.scale.set(w,h,d);scene.add(mesh);
   }
   box(0,-1.82,-55,460,.06,310,0x59785f);
   box(0,-1.72,-4,180,.06,135,0x909ba1);
+  if(rotor){
+    // An independent display apron. Leave the horizon visible through chin windows.
+    box(0,-.86,0,82,.22,65,0x727f82);
+    // Three-dimensional apron furniture at eye level: hangar doors, window
+    // mullions and the operations tower are also visible from the rear seats.
+    for(const side of [-1,1]){
+      for(let i=-4;i<=4;i++){
+        const x=side*46.37,z=3+7*i;
+        box(x,1.42,z,1.1,4.37,6.8,0x526978);
+        for(const h of [.68,1.75,2.82])box(x-side*.59,h,z,.09,.046,6.8,0x97a9b0);
+        for(let j=-2;j<=2;j++)box(x-side*.57,2.33,z+j*1.25,.09,.51,1.12,0x213e53);
+      }
+      for(let i=-2;i<=2;i++){
+        box(side*24,-.688,12+i*2.65,1,.11,2,0x505e63);
+        box(side*24,-.623,12+i*2.65,.11,.02,2,0xffdc64);
+      }
+      for(let i=-3;i<=3;i++){
+        const x=i*5.6;
+        box(x,.83,side*46,5.58,4.91,8.1,0xc4cfd3);
+        box(x,2.16,side*41.89,5.34,1.04,.19,0x3a5664);
+        box(x,3.37,side*46,5.65,.28,8.45,0x496781);
+      }
+    }
+    box(-12,.57,-13,.072,2.6,.072,0xe1e0d8);
+    for(let i=0;i<6;i++){
+      const cloth=new THREE.CylinderGeometry(.155-i*.016,.139-i*.016,.19,24,1,true);
+      const sock=new THREE.Mesh(cloth,new THREE.MeshLambertMaterial({color:i%2?0xf7f3ed:0xed6228,side:THREE.DoubleSide}));
+      sock.rotation.z=-Math.PI/2+.22;
+      sock.position.set(-12-i*.184,1.87-i*.041,-13);scene.add(sock);
+    }
+    const marking=new THREE.MeshBasicMaterial({color:0xffdc64});
+    const ring=new THREE.RingGeometry(5.97,6.22,80);
+    for(const [x,z] of [[0,0],[18,-10],[-18,-10]]){
+      const pad=new THREE.Mesh(ring,marking);
+      pad.rotation.x=-Math.PI/2;pad.position.set(x,-.737,z);scene.add(pad);
+      for(const dx of [-1.25,1.25])box(x+dx,-.74,z,.47,.015,4.7,0xf4f4ee);
+      box(x,-.74,z,2.06,.015,.48,0xf4f4ee);
+      for(let i=0;i<12;i++){
+        const a=i*Math.PI/6;
+        box(x+7.6*Math.sin(a),-.71,z+7.6*Math.cos(a),.17,.1,.17,0x80e3bb);
+      }
+    }
+  }
   box(0,-1.65,-94,36,.07,180,0x535e65);
   for(let j=0;j<13;j++){
     box(0,-1.604,-14-j*13,.32,.013,6,0xfaf7df);
@@ -590,4 +861,9 @@ function executiveApron(scene){
   box(-26,6,-71,3,16,3,0xe1d6bb);
   box(-26,14,-71,7,1,6,0xd4dbe2);box(-26,16,-71,6.4,3,5.5,0x243b49);
   box(-26,17.7,-71,7.6,.46,6.3,0x697783);box(-26,20,-71,.14,5,.14,0xe5eef6);
+  for(const [color,placements] of batches){
+    const group=new THREE.InstancedMesh(block,colors.get(color),placements.length);
+    placements.forEach((matrix,i)=>group.setMatrixAt(i,matrix));
+    group.frustumCulled=false;scene.add(group);
+  }
 }

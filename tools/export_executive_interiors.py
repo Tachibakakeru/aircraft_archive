@@ -73,7 +73,7 @@ def interior(path):
             keys[1:1]=[(17,.5,0)]
             keys[4:4]=[(75,.5,0)]
         for frame, u, pitch in keys:
-            if j['channel'] != 'ailerons':
+            if j['channel'] not in ('ailerons','yaw'):
                 u = max(0, u)
             joint.location = blender(j['pv']) + (pitch if j['channel']=='ailerons' else u)*blender(j['slide'] or [0,0,0])
             joint.rotation_mode = 'QUATERNION'
@@ -113,7 +113,15 @@ def interior(path):
                 vs.append((x+(u+du*i-.5)*w,-z-layer*.00015,y+(v+dv*l-.5)*h))
             fs.append(tuple(range(index,index+4)))
             colors.append(c)
-        if d['kind'] in ('pfd','standby'):
+        if d['kind']=='dial':
+            for i in range(56):
+                angle=2.28+i*.089
+                for j in range(3 if i%5==0 else 1):
+                    r=.422-.023*j
+                    tile(2,.494+r*math.cos(angle),.49-r*math.sin(angle),.012,.023)
+            for i in range(28):
+                tile(3,.486-.009*i,.49-.0105*i,.023,.024,1)
+        elif d['kind'] in ('pfd','standby'):
             tile(0,.17,.5,.66,.48)
             tile(1,.17,.14,.66,.36)
             for i in range(7):

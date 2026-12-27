@@ -17,11 +17,18 @@ def collision(k, steps):
     channels = {c['id'] for c in exterior['controls']}
     light = m.get('light', False)
     airliner = m.get('airliner',False)
-    assert {'flaps', 'elevators', 'ailerons'} <= channels
-    if not light and not airliner:
-        assert {'spoilers','gear'} <= channels
-    assert len(m['views']) in ([11+len(m.get("extraLabels",[]))] if airliner else [8,9])
-    assert sum(d['kind']=='pfd' for d in m['displays']) >= (1 if light else 2)
+    rotor=m.get('rotor',False)
+    if rotor:
+        assert {'collective','yaw','crew_door'} <= channels
+        assert len(m['views'])==len(m['labels'])>=8 and m['displays']
+        assert all(0<view['fov']<110 for view in m['views'])
+        assert len({e['name'] for e in m['meshes']})==len(m['meshes']), (k,'duplicate mesh names')
+    else:
+        assert {'flaps', 'elevators', 'ailerons'} <= channels
+        if not light and not airliner:
+            assert {'spoilers','gear'} <= channels
+        assert len(m['views']) in ([11+len(m.get("extraLabels",[]))] if airliner else [8,9])
+        assert sum(d['kind']=='pfd' for d in m['displays']) >= (1 if light else 2)
     joints = {r['id']: r for r in m['rig']}
     static, parts = [], {}
     faces=[]
@@ -43,7 +50,13 @@ def collision(k, steps):
                 tris=xy[f]
                 faces.append((tris.min(1),tris.max(1),xy,f))
     assert set(parts)==set(joints)
-    if light or airliner:
+    if rotor:
+        required={'display','light','ailerons','collective','yaw'}
+        used={j['channel'] for j in m['rig']}
+        assert required <= used <= required | {'power'} | ({'crew_door','cabin_doors'} & channels), (k,used)
+        assert len(joints)==len(m['rig'])
+        assert all(j.get('pitch') or j.get('slide') for j in joints.values() if j['channel']=='ailerons')
+    elif light or airliner:
         required={'display','light','ailerons','flaps','power'}
         if airliner:
             required.update(('bin','blind','table'))
@@ -123,7 +136,7 @@ def collision(k, steps):
         nearby_lo=np.array([x[0] for x in bounds]).reshape(-1,3)
         nearby_hi=np.array([x[1] for x in bounds]).reshape(-1,3)
         both=j['channel']=='ailerons'
-        for u in np.linspace(-1 if both else 0,1,steps):
+        for u in np.linspace(-1 if both or j['channel']=='yaw' else 0,1,steps):
             rot = np.array(Matrix.Rotation(u*j['angle'],3,Vector(j['ax'])))
             for tilt in ([-1,-.5,0,.5,1] if both else [0]):
                 aim=np.array(Matrix.Rotation(tilt*j.get('pitch',0),3,'X'))@rot

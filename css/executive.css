@@ -46,3 +46,12 @@ body.ex-active > :not(#scene,.ex-room,script) {visibility:hidden!important;point
   .ex-actions{bottom:calc(var(--strip-h,44px) + 6px)}
   .ex-room button{min-height:30px}
 }
+
+.ex-switches{max-width:100%;flex-wrap:wrap;justify-content:center}
+.ex-sliders>button{border:1px solid #a5d3f245;color:#c0e1fa;white-space:normal;line-height:1.15;min-height:30px}
+@media(max-width:420px){
+  .ex-sliders{padding:5px;gap:4px 7px}
+  .ex-sliders label{min-width:0;flex-wrap:wrap;justify-content:space-between}
+  .ex-sliders label span{white-space:normal}
+  .ex-sliders input{order:1;flex-basis:100%;margin:1px 0}
+}

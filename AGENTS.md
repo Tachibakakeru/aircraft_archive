@@ -716,3 +716,9 @@ A320neo 與 A321neo 共用建模程式。使用 Blender 依序執行 `tools/buil
 - 先讀 [廣體雙艙逐型對照](models/blender/widebody-interiors.md) 及其中連結的四組駕駛艙、上層和特殊艙段紀錄。客艙採節段展示，真機或樣艙、試飛站與不同營運商選裝各自標明。C929、C939 仍保留概念模型。獨立雙艙現為 111／210 型，原有外部模型內的座椅與 A350-900 專用駕駛艙不重算。
 - 重建用 `python tools/widebody_interiors.py <id>`，接著以 Blender 背景模式執行 `tools/check_executive_interiors.py`、`tools/export_executive_interiors.py`，在 `--` 後傳入相同機型。側窗實際開孔、雙走道及所有座椅站位必須檢查。787 調光玻璃僅在網站改變透光度，DC-10 有額外十二支表針。可攜動畫遇到跨度超過半圈的樞軸須補途中關鍵格。
 - 入口 `viewer.html?model=a380&interior=1`。廣體的 1–11 鏡位與單走道一致，第 12 位起從 `extraLabels` 依序取得三語標題。保持既有 `cabin` 連結及獨立 A350-900 舊座艙。修改共用基底後比對單走道回歸。以 `python tools/check_interior_reuse.py` 分查主板、中央台、整艙、單排座位與中央櫃。排數、配色或機身加長不能單獨當成結構差異。
+
+### 27 型直升機雙艙（v485）
+
+- [直升機內裝索引](models/blender/rotor-interiors.md) 連到六份逐型資料。圖鑑外部 210／210，獨立雙艙模組 138／210。兩座機保留雙座和置物區，醫療、搜救、勤務、海上運輸、商務與試展示配置分開標示。席次含駕駛，不能用最大載客量推算座椅排數。
+- `python tools/rotor_interiors.py <id>` 建立公尺制艙內模型。`data/<id>.json` 用 `interior: "rotor"`，以 `viewer.html?model=h145&interior=1` 進入。各型依 `labels` 和 `views` 配對，後段可有額外飛控或艙門鏡位。旋翼轉速、總距、腳蹬與已綁定的門沿用外模通道。週期變距桿兩軸只在艙內使用，勿誤接外部水平安定面。
+- 驗收用 Blender 背景執行 `tools/check_executive_interiors.py`、`tools/export_executive_interiors.py`，在 `--` 後附機型。斜鉸鏈用單一軸角，雙軸桿另按駕駛艙 X 軸疊加俯仰。用 `node tools/check_rotor_interiors.cjs <Three.js r128 CommonJS 路徑>` 比對網頁變換，用 `python tools/check_interior_reuse.py` 檢查整艙、儀表台、中央台與原點移到鉸鏈後的操縱桿。安全帶跨越椅背時逐段調整帶面方向，窗框各角參數與門的開孔、行程要分開檢查。

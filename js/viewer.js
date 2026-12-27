@@ -318,10 +318,20 @@ async function fetchViewerJson(url){
 function loadData(){
   // 編輯器的本機暫存優先（讓「預覽」即時反映編輯結果）
   const local = localStorage.getItem("hangar_edit_" + MODEL_ID);
+  const url=`data/${MODEL_ID}.json?v=485`;
   if (local){
-    try { return Promise.resolve(JSON.parse(local)); } catch {}
+    try {
+      const draft=JSON.parse(local);
+      if(draft && typeof draft==="object"){
+        // Older edits predate the cutaway. Keep local text and photos, and
+        // look up only the installation flag. Never rewrite the local draft.
+        if(draft.interior)return Promise.resolve(draft);
+        return fetchViewerJson(url).then(data=>data.interior ? {...draft,interior:data.interior} : draft)
+          .catch(()=>draft);
+      }
+    } catch {}
   }
-  return fetchViewerJson(`data/${MODEL_ID}.json?v=481`);
+  return fetchViewerJson(url);
 }
 
 // 3D 模型是可選的（尚未建模的機型只有規格文案，
@@ -2647,7 +2657,7 @@ function init(DATA, MODEL){
       panOffset.fromArray(offset).clampLength(0, PAN_LIMIT);
     }
   }
-  const executive = ["executive","light","airliner"].includes(DATA.interior) && has3D ? createExecutive(
+  const executive = ["executive","light","airliner","rotor"].includes(DATA.interior) && has3D ? createExecutive(
     MODEL_ID, DATA.title, renderer, articulation, ()=>engineSpeed/100,
     (ch,u)=> ch==="power" ? commandSpeed(u*100) : setChannel(ch,u,true),
     ()=>{
@@ -2656,9 +2666,9 @@ function init(DATA, MODEL){
       pauseViewForControls();
       deselect();
       closeViewPanels(document.getElementById("executive-open"));
-    },updateURL, DATA.interior==="airliner",fetchViewerJson
+    },updateURL, DATA.interior,fetchViewerJson
   ) : null;
-  const roomParam = DATA.interior==="airliner" ? "interior" : "cabin";
+  const roomParam = ["airliner","rotor"].includes(DATA.interior) ? "interior" : "cabin";
   if (executive && params.has(roomParam)) executive.open(Number(params.get(roomParam))-1);
   else if (cabin && params.has("cabin")) {
     const index = Number(params.get("cabin"))-1;

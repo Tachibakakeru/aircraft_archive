@@ -17,6 +17,7 @@ GROUPS = (
     'tbm910 tbm960', 'kodiak100 kodiak900', 'g400 g500 g600 g700 g800',
     'cl3500 cl650', 'global5500 global6500 global7500 global8000',
     'citationcj3 citationm2', 'citationlat citationlong',
+    'r44 r44cadet', 'md500e md530f',
     'cs100 cs300', 'a318 a319 a320 a321 a319n a320n a321n a321xlr',
     'b736 b737 b738 b739', 'b37m b38m b39m b3xm', 'b752 b753',
     'e170 e175 e190', 'e190e2 e195e2', 'crj700 crj900', 'atr42 atr72',
@@ -31,10 +32,13 @@ def digest(value):
     return hashlib.sha256(json.dumps(value,sort_keys=True).encode()).hexdigest()
 
 
-def cells(mesh):
+def cells(mesh, origin=None):
     """Occupied 1 cm vertex bins in the shared interior coordinate system."""
     v = np.frombuffer(base64.b64decode(mesh['q']), '<u2').reshape(-1,3)
-    xyz = np.rint((v * mesh['qs'] + mesh['qo']) * 100).astype(np.int64)
+    points = v * mesh['qs'] + mesh['qo']
+    if origin is not None:
+        points -= origin
+    xyz = np.rint(points * 100).astype(np.int64)
     assert np.abs(xyz).max() < 4096
     bins = set((xyz @ [8192**2,8192,1]).tolist())
     return {q + round(z * 100) for z in mesh['repeatZ'] for q in bins} if 'repeatZ' in mesh else bins
@@ -53,7 +57,8 @@ def similar(regions):
                 closest.append((score,a,b))
             elif score >= .90:
                 print(f'  Related {region}: {a} / {b} {score:.1%}')
-        for score,a,b in sorted(closest,reverse=True)[:5]:
+        for i,(score,a,b) in enumerate(sorted(closest,reverse=True)):
+            if i>=5 and score<.85:continue
             print(f'  Review {region}: {a} / {b} {score:.1%}')
 
 
@@ -63,11 +68,25 @@ def report():
     for path in sorted((ROOT/'models/interiors').glob('*.json')):
         data = json.loads(path.read_bytes())
         k = path.stem
-        kind = 'airliner' if data.get('airliner') else 'light' if data.get('light') else 'executive'
+        kind = 'rotor' if data.get('rotor') else 'airliner' if data.get('airliner') else 'light' if data.get('light') else 'executive'
         assert k==data['id'] and json.loads((ROOT/'data'/path.name).read_bytes())['interior']==kind
         parts = collections.defaultdict(list)
+        joints = {j['id']:j for j in data['rig']} if kind=='rotor' else {}
         for mesh in data['meshes']:
             part = mesh['name'].rsplit(' ',1)[0]
+            if kind == 'rotor':
+                if part.startswith('Cabin '):
+                    part = 'Cabin'
+                if mesh.get('joint'):
+                    regions['rotor mechanisms'][k].update(cells(mesh))
+                    # A small station shift can disguise a duplicate lever.
+                    j = joints[mesh['joint']]
+                    if j['channel'] in ('collective','ailerons'):
+                        name = 'collective' if j['channel']=='collective' else 'cyclic'
+                        regions['local '+name][k].update(cells(mesh,j['pv']))
+                else:
+                    region = 'rotor cabin' if part=='Cabin' else 'rotor cockpit'
+                    regions[region][k].update(cells(mesh))
             if kind == 'airliner' and part.startswith((
                 'Annex ', 'Centre ', 'Service ', 'Tint ', 'Crown', 'Sidewall', 'Sun blind', 'Galley', 'Overhead lining',
                 'Carry on', 'Hand baggage', 'Right bins', 'Left bins', 'Seat row',
