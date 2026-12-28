@@ -186,6 +186,8 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       if(pedalViews.has(index)){
         if(ground?.mode==="caster")
           caption.textContent=lang("前輪自由偏轉 · 差動煞車","Free caster · differential brakes","前輪自由偏向・差動ブレーキ");
+        else if(ground?.caption)
+          caption.textContent=I18N.field(ground.caption);
         else if(ground?.illustrative)
           caption.textContent=lang("腳蹬連動前輪 · 行程示意","Pedal steering · illustrative travel","ペダルと前輪が連動・動作例");
         else if(ground?.ratio)

@@ -15,18 +15,20 @@ const records=log.toString(log[0]===0xff?"utf16le":"utf8").replace(/^\uFEFF/,"")
   .split(/\r?\n/).filter(l=>l.startsWith("SIGHT ")).map(l=>JSON.parse(l.slice(6)));
 assert(records.length,"No sightline records. Run check_interior_sightlines.py first.");
 
-// v504 audit. Test the actual exported hinges separately from the UI's
+// v504–505 audit. Test the actual exported hinges separately from the UI's
 // normalized travel. These are scene limits, not operating data.
-for(const [id,degrees,ratio] of [
+for(const [id,degrees,ratio,lowSpeed=false] of [
   ["archerlx",20,1],["archerdx",20,1],["c182t",35,15/35],["m700",30,1],
+  ["citationxls",20,1],["praetor500e",62,1,true],["praetor600e",62,1,true],
   ["kingair360",12,1],["kingair360er",12,1],["p2012stol",30,null],
 ]){
   const model=load("models/"+id+".json");
   const ground=flight.pedalSetup(id,model);
   assert.equal(ground.mode,ratio?"pedals":"separate",id);
-  assert.equal(!!ground.illustrative,!!ratio,id);
+  assert.equal(!!ground.caption,lowSpeed,id);
+  assert.equal(!!ground.illustrative,!!ratio&&!lowSpeed,id);
   const labels=model.controls.find(c=>c.id==="steer").label;
-  for(const lang of ["zh","en","ja"])assert(labels[lang]&&!labels[lang].includes("°"),id);
+  for(const lang of ["zh","en","ja"])assert(labels[lang]&&(lowSpeed?labels[lang].includes("±"+degrees+"°"):!labels[lang].includes("°")),id);
   const fork=model.surfaces.find(s=>s.channel==="steer");
   assert(Math.abs(Math.abs(fork.angle)*180/Math.PI-degrees)<.001,id);
   const sign=flight.rightSign(model);
@@ -34,6 +36,8 @@ for(const [id,degrees,ratio] of [
     const x=i/50;
     const link=(axis,t,gear,load)=>flight.linkedInput(ground.ratio,sign,axis,t,gear,load);
     assert.equal(link("rudder",x,{now:.5,target:0}),undefined,id);
+    assert.equal(link("rudder",x,{now:0,target:1}),undefined,id);
+    assert.equal(link("rudder",x,undefined,{target:0,now:.5}),undefined,id);
     assert.equal(link("rudder",x,undefined,{target:1,now:0}),undefined,id);
     if(!ratio){
       assert.equal(link("rudder",x),undefined,id);
@@ -46,8 +50,11 @@ for(const [id,degrees,ratio] of [
     assert(Math.abs(link("steer",x)[1])<=1,id);
   }
 }
-for(const id of ["citationxls","citationm2","citationcj3","citationcj4","praetor500e","praetor600e","f6x","f10x","denali","pc12pro"]){
-  assert.equal(flight.pedalSetup(id,load("models/"+id+".json")).mode,"separate",id);
+for(const id of ["citationm2","citationcj3","citationcj4","f6x","f10x","denali","pc12pro"]){
+  const ground=flight.pedalSetup(id,load("models/"+id+".json"));
+  assert.equal(ground.mode,"separate",id);
+  assert.equal(!!ground.caption,id==="f6x"||id==="f10x",id);
+  if(ground.caption)for(const lang of ["zh","en","ja"])assert(ground.caption[lang],id);
 }
 assert.equal(new Set(records.map(r=>r.id)).size,records.length,"Duplicate sightline records");
 for(const r of records){
@@ -170,7 +177,7 @@ for(const {id,hits:points} of records){
           for(const fin of exterior.surfaces.filter(s=>s.channel==="rudder")){
             assert(fin.angle*fin.ax[1]>0,id+" fin sign");
           }
-          const angle=({tbm910:20,tbm960:20,kodiak100:17.5,citation:20,c182:11,c208:15,an14:10})[id];
+          const angle=({citationxls:20,praetor500e:62,praetor600e:62,tbm910:20,tbm960:20,kodiak100:17.5,citation:20,c182:11,c208:15,an14:10})[id];
           if(angle)assert(Math.abs(Math.abs(u*pivot.angle)*180/Math.PI-angle)<.001,id);
         }else{
           assert.equal(link("rudder",side),undefined);

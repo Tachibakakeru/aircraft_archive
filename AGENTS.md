@@ -765,3 +765,8 @@ A320neo 與 A321neo 共用建模程式。使用 Blender 依序執行 `tools/buil
 
 - [17 型逐機查核](models/blender/steering-17.md) 接續 v503。Archer LX、DX、M700 依維修手冊，T182T、King Air 360、360ER 依適用零件或序號交叉判讀，六型腳蹬在地面驅動前輪，三語顯示行程示意。原 48 型現為 33 型腳蹬連動、4 型自由偏轉、11 型獨立示意。無新增手輪。P2012 STOL 原廠系列型錄的 30° 包含煞車，先保留獨立，待 AFM 2012/888。
 - T182T 的轉向環、銷釘、剪式連桿及活塞須跟隨 fork。勿再將 182T 自然進氣版的手冊角度寫成增壓版實測。重建用 Blender 背景執行 tools/build_airframe_batch.py -- --export c182t。以 tools/check_pedal_steering.py 驗證 10 型全行程，再用 tools/check_detail_motion.py、tools/check_cockpit_drag.cjs 驗證操縱面、輪叉、腳蹬及地面限制。
+
+## 地面轉向 v505 · 2026-12-29 00:59
+
+- [11 型來源與腳蹬視角](models/blender/steering-11.md)。原 48 型中 36 型腳蹬連動、4 型自由偏轉、8 型獨立。Praetor 500E／600E 依 FAA TC00062IB 第 9 頁的內裝變更及試飛報告展示低速 ±62°。XLS Gen2 依序號、56XFMB 適用性與訓練教材交叉判讀，限行程示意。Falcon 6X／10X 可標明數位控制，但輸入端未確認，維持前輪獨立。
+- 勿由座艙照缺少手輪、差異表未提到轉向或舊版手冊的開放式序號直接推定新型機構。檢查轉向時，固定件也須依模型的 motion、parent 與 gear=0 求出放輪姿態，尤其是 Citation 原始網格關閉的輪艙門。Blender 背景執行 tools/check_pedal_steering.py，配合 tools/check_cockpit_drag.cjs 檢查控制方向、回正及機構限制。

@@ -37,18 +37,19 @@ const FlightControls=(()=>{
     return steer*Math.max(0,1-gear/.15);
   }
   // Low-speed demonstrator only. Source and variant limits are recorded
-  // in models/blender/steering-48.md and steering-17.md. Never infer an input
+  // in models/blender/steering-{48,17,11}.md. Never infer an input
   // from a steerable wheel or from a neighbouring aircraft in the family.
   const pedalTypes=new Set([
     "citation","phenom100ex","phenom300ev","c408","an14",
     "c182","c206","c208","bonanza","baron","kingair260",
     "pa28","pilot100i","seminole","m350","m500","da42","da62","tbm910","tbm960",
     "kodiak100","kodiak900","p2012","velise","explorer","sling2","slingtsi",
-    "archerlx","archerdx","m700","c182t","kingair360","kingair360er"
+    "archerlx","archerdx","m700","c182t","kingair360","kingair360er",
+    "praetor500e","praetor600e","citationxls"
   ]);
   const casterTypes=new Set(["da50","sr20","sr22","sr22t"]);
   const separateTypes=new Set([
-    "citationxls","citationm2","citationcj3","citationcj4","praetor500e","praetor600e",
+    "citationm2","citationcj3","citationcj4",
     "f6x","f10x","denali","pc12pro","p2012stol"
   ]);
   // [pedal authority, total range] in degrees. No tow limits. Some POHs
@@ -57,12 +58,15 @@ const FlightControls=(()=>{
     citation:[20,20],an14:[10,10],c182:[11,29],c206:[15,35],
     c208:[15,56],pa28:[20,20],pilot100i:[20,20],kodiak100:[17.5,55],
     tbm910:[20,28],tbm960:[20,28],
-    p2012:[30,30]
+    p2012:[30,30],
+    // FAA TC00062IB note on the E interiors. Low-speed range only.
+    praetor500e:[62,62],praetor600e:[62,62]
   };
   // Mechanism confirmed, but no variant-specific pedal-only angle. Keep
   // these normalized animations distinct from calibrated pedal authority.
   const pedalDemo={
     archerlx:{arc:20},archerdx:{arc:20}, // PA-28-181 combined arc including brakes
+    citationxls:{arc:20}, // 560XL training chapters 27/32. FSB groups Gen2 with XLS+.
     m700:{}, // 32-50-00: pushrods, bellcrank and bungee
     c182t:{ratio:15/35}, // preserve the original rig's shorter pedal stroke as an illustration
     kingair360:{},kingair360er:{} // B300 rig excludes additional brake-assisted caster
@@ -75,14 +79,19 @@ const FlightControls=(()=>{
       return {mode:"caster"};
     }
     if(separateTypes.has(id)){
-      control.label={zh:"前輪轉向 · 獨立示意",en:"Nose gear · separate demo",ja:"前輪操向・単独表示"};
+      // Dassault confirms digital control, but not which pilot input
+      // commands the steering angle. Keep both controls independent.
+      const dfcs=id==="f6x"||id==="f10x";
+      control.label=dfcs
+        ?{zh:"數位前輪轉向 · 獨立示意",en:"Digital steering · separate demo",ja:"デジタル前輪操向・単独表示"}
+        :{zh:"前輪轉向 · 獨立示意",en:"Nose gear · separate demo",ja:"前輪操向・単独表示"};
       // 30° in the P2012 brochure includes differential braking. Do not
       // assign it to the pedals without the STOL AFM (2012/888).
       if(id==="p2012stol"){
         const fork=model.surfaces.find(s=>s.channel==="steer");
         if(fork)fork.angle=Math.sign(fork.angle)*Math.PI/6;
       }
-      return {mode:"separate"};
+      return {mode:"separate",caption:dfcs?control.label:null};
     }
     if(!pedalTypes.has(id))return model.meta?.pedalSteering?{mode:"pedals",ratio:1}:null;
     const pivot=model.surfaces.find(s=>s.channel==="steer");
@@ -103,14 +112,17 @@ const FlightControls=(()=>{
     // TBM and Kodiak extended arcs have separate mesh clearance checks.
     const arc=total||max;
     if(total)pivot.angle=Math.sign(pivot.angle)*arc*Math.PI/180;
+    const lowSpeed=id==="praetor500e"||id==="praetor600e";
     if(pedal){
       const degrees=" ±"+pedal+"°";
       const combined=degrees+" / ±"+total+"°";
-      control.label=total>pedal
+      control.label=lowSpeed
+        ?{zh:"低速腳蹬轉向"+degrees,en:"Low-speed pedal steering"+degrees,ja:"低速ペダル操向"+degrees}
+        :total>pedal
         ?{zh:"腳蹬／含煞車"+combined,en:"Pedals / with brakes"+combined,ja:"ペダル／制動併用"+combined}
         :{zh:"腳蹬轉向"+degrees,en:"Pedal steering"+degrees,ja:"ペダル操向"+degrees};
     }
-    return {mode:"pedals",ratio:pedal?Math.min(1,pedal/arc):1};
+    return {mode:"pedals",caption:lowSpeed?control.label:null,ratio:pedal?Math.min(1,pedal/arc):1};
   }
   function pedalSides(cabin){
     // Flight decks face -Z. A foot on the right of each pair travels
