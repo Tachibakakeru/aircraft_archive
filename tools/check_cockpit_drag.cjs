@@ -4,7 +4,7 @@
 const assert=require("node:assert/strict"), fs=require("node:fs");
 const THREE=require(process.argv[2]||"three");
 const script=fs.readFileSync("js/executive.js","utf8");
-const src=fs.readFileSync("js/cockpit-drag.js","utf8");
+const src=fs.readFileSync("js/cockpit-drag.js","utf8")+"\n"+fs.readFileSync("js/thrust.js","utf8");
 const from=(a,b)=>script.slice(script.indexOf(a),script.indexOf(b,script.indexOf(a)));
 const load=file=>JSON.parse(fs.readFileSync(file,"utf8"));
 const log=fs.readFileSync(process.argv[3]);
@@ -27,10 +27,16 @@ const run=Function("THREE","m","inputs","camera","pool","assert",src+"\n"+`
  const doors=new Map(),equipment=new Set(),cabinParts={},sliders={},cyclic={},fold={},lamp={},avionics={};
  for(const k of ["table","blind","bin","station"])cabinParts[k]={to:0,button:{setAttribute(){}}};
  const power=()=>engine,lights=()=>{},toggleTable=()=>{},toggleLight=()=>{},toggleAvionics=()=>{lit=!lit},toggleSystem=()=>{system=!system};
- const send=(k,u)=>{if(k==="power")engine=u;else inputs[k].target=u;};
+ if(m.thrust&&m.thrust.reverse!=="none")inputs.reverse={now:0,target:0};
+ const write=(k,u)=>{if(k==="power")engine=u;else inputs[k].target=u;};
+ const quadrant=m.thrust?ThrustQuadrant.create(m.thrust,inputs,power,write):null;
+ const send=(k,u)=>{
+   if(quadrant&&["power","reverse","toga"].includes(k))quadrant.command(k,u);
+   else write(k,u);
+ };
  const command=(k,u)=>{taps++;send(k,u)};
  ${from("  let drag=null;",'  surface.addEventListener("wheel"')}
- return {surface,getStroke,grab,setStroke,held:()=>drag?.stroke,
+ return {surface,getStroke,grab,setStroke,quadrant,held:()=>drag?.stroke,
          camera:()=>[yaw,pitch,zoom],taps:()=>taps,system:()=>system};
 `);
 // A horizontal gesture changes one page; a vertical swipe can still pan the view.
@@ -61,8 +67,9 @@ const run=Function("THREE","m","inputs","camera","pool","assert",src+"\n"+`
   const deck={...sink,originalGltfJson:gltf,clientWidth:390,clientHeight:570,
     surfaceFromPoint:()=>mesh+" 0 0 1 2 0 0 1",positionAndNormalFromPoint:()=>({position:{x:side}}),
     setPointerCapture(){}};
+  values.set("reverse",{slider:{valueAsNumber:0}});
   const handles=Function("deck","window","controls","moveAxis","refreshReadings","exteriorPose",
-    src+"\n"+body+"\nindexHandles();return handles;")(deck,sink,values,
+    src+"\nlet demand=0;const push=moveAxis,liftCommand=v=>moveAxis('reverse',Math.max(0,Math.min(100,v)));\n"+body+"\nindexHandles();return handles;")(deck,sink,values,
     (id,v)=>{values.get(id).slider.valueAsNumber=v},()=>{},new Map());
   const e={pointerId:3,pointerType:"touch",button:0,clientX:180,clientY:220,stopImmediatePropagation(){}};
   const observed=new Set();
@@ -71,8 +78,8 @@ const run=Function("THREE","m","inputs","camera","pool","assert",src+"\n"+`
       for(const c of values.values())c.slider.valueAsNumber=0;
       mesh=index;side=name==="captain"||name==="thrust-left"?-1:1;
       listeners.pointerdown(e);
-      listeners.pointermove({...e,clientX:285,clientY:110});
-      const stick=!name.startsWith("thrust");
+      listeners.pointermove({...e,clientX:285,clientY:name==="reverse"?330:110});
+      const stick=name!=="reverse"&&!name.startsWith("thrust");
       for(const [id,v] of values){
         const expected=stick?(id===name+"-roll"?100:id===name+"-pitch"?-100:0):(id===name?100:0);
         assert.equal(v.slider.valueAsNumber,expected,"A359 "+mesh+" "+id);
@@ -82,8 +89,8 @@ const run=Function("THREE","m","inputs","camera","pool","assert",src+"\n"+`
       assert.equal(values.get(stick?name+"-roll":name).slider.valueAsNumber,100);
     }
   }
-  assert.equal(observed.size,4);
-  console.log("A359 GLB",handles.size,"animated meshes, both sticks and both thrust levers OK");
+  assert.equal(observed.size,5);
+  console.log("A359 GLB",handles.size,"animated meshes, both sticks, forward levers and reverse grips OK");
 }
 for(const {id,hits:points} of records){
   const m=load("models/interiors/"+id+".json");
@@ -116,6 +123,7 @@ for(const {id,hits:points} of records){
   const cam=new THREE.PerspectiveCamera(60,1.6,.007,440);
   const t=run(THREE,m,inputs,cam,pool,assert),s=t.surface;
   for(const [name,[vi,...pt]] of Object.entries(points)){
+    if(t.quadrant){inputs.reverse&&(inputs.reverse.target=0);t.quadrant.sync();}
     const j=m.rig.find(j=>j.id===name);
     if(/needle|tape bugs/i.test(name))continue;
     const speed=name==="Rotor speed display";
@@ -144,6 +152,9 @@ for(const {id,hits:points} of records){
       assert.equal(t.getStroke("elevators")[0],-1);
       move(-300,300);assert.equal(t.getStroke(key)[0],-1);
       assert.equal(t.getStroke("elevators")[0],1);
+    }else if(key==="toga"){
+      move(0,-32);assert(t.quadrant.status().toga>0,id+" "+name);
+      t.quadrant.sync();
     }else{
       move(400*h.x,400*h.y);assert.equal(t.getStroke(key)[0],max,id+" "+name);
       move(-400*h.x,-400*h.y);assert.equal(t.getStroke(key)[0],min,id+" "+name);

@@ -1493,3 +1493,7 @@ node tools/check_takeoff.cjs ../models_src/qa309/node_modules/three/build/three.
 
 ### 機內第二輪複檢（v494）
 [210 型操作、逐型來源、共用和驗收索引](interior-review.md) 包含各組展示限制、直接拖曳、輸出回讀及從預設鏡位重投影的測試命令。A350 獨立展示的互動在網頁端處理。
+
+### 機內推力台（v496）
+
+[操作、範圍及逐型取材](thrust-controls.md) 包含 177 型機內推力操作和 123 型反推／反槳。A350-900 獨立 GLB 亦含兩支活動反推柄。

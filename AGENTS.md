@@ -740,3 +740,9 @@ A320neo 與 A321neo 共用建模程式。使用 Blender 依序執行 `tools/buil
 - 參考 `models/blender/interior-review.md` 與七份 `review-*.md`。按實際次型與用途區分，記錄共用及推估依據。C929 沿用 2018 展艙，C939 只有概念剖面。
 - `js/cockpit-drag.js` 共用手勢，`js/executive.js` 按第一個可見網格選取，抓取後固定拖曳軸，沿用既有輸入及連鎖。獨立 `cockpit-a359.html` 以 GLB 動畫從屬關係識別左右握把。新控制需保留滑桿、鍵盤和原按鈕，補可命中的實體幾何及預設鏡位。被動表針不做輸入。
 - 更新機內模型後同步匯出 JSON、Blender 與 GLB。依複檢索引執行 101 點行程、重複幾何、匯出回讀、鏡位視線與指標操作檢查。保留 `check_rotor_interiors.cjs` 的外模連動和儀表測試。
+
+### 機內推力台、TO/GA 與反推（2026-12-28 05:33 臺北）
+
+- [推力台逐型索引](models/blender/thrust-controls.md) 分開記錄定位槽、自動推力鍵、僅重飛指引、手動動力與反槳。新增機型先確認發動機版本、航電選配、反推引擎及實際操作件。不能把所有 GA 鍵都接成自動加速。
+- 機內產生器經 tools/thrust_*.py 增加 thrust 設定及跟隨主桿的關節。js/thrust.js 供座艙輸入與狀態顯示，js/viewer.js 控制外部機構和轉速限制。改動時須驗證直接拖曳、動作中取消、反推收妥才恢復正推、動作順序、各引擎顯示和外部鏡頭同步。
+- 執行 node tools/check_thrust.cjs，連同機內 101 點、視線、拖曳、匯出回讀和全機起飛檢查。獨立 A350-900 GLB 另驗證雙手柄、雙側桿與反推，勿把網頁邏輯誤當成 GLB 動畫。

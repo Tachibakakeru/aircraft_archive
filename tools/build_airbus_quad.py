@@ -308,5 +308,6 @@ def build():
             wing=P(M+.88,15.38,5.96),wingtip=P(L*.652,B/2-.11,8.44),
             vstab=P(L-7.15,0,H*.745),hstab=P(L-5,7.35,9 if BIG else 7.71))
     save(ID,{'a343':'Airbus A340-300','a346':'Airbus A340-600','a380':'Airbus A380-800'}[ID]+' / '+fan[0],
-        anchors,4,6.76,R,kit.tilt,revision=1)
+        anchors,4,6.76,R,kit.tilt,revision=2 if ID=='a343' else 1,
+        extra={'reverse':('翻門式反推','Pivoting reverser doors','反転ドア式逆噴射')} if ID=='a343' else None)
 if __name__=='__main__':build()

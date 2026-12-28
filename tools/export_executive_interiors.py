@@ -64,22 +64,35 @@ def interior(path):
     if data.get('ga') or data.get('archive'):
         exterior = json.loads((ROOT/'models'/path.name).read_bytes())
         signed.update(c['id'] for c in exterior['controls'] if c['min'] < 0)
+    rest = {j['id']:blender(j['pv']) for j in data['rig']}
     for j in data['rig']:
         joint = link(j['id'])
         pivots[j['id']] = joint
         joint['channel'] = j['channel']
         joint.empty_display_size = .027
+        origin = rest[j['id']]
+        if j.get('parent'):
+            joint.parent = pivots[j['parent']]
+            origin = origin - rest[j['parent']]
         axis = blender(j['ax'])
         keys=[(1,0,0),(34,1,1),(60,1,0),(90,-1,-1),(121,0,0)]
+        aft=data.get('thrust',{}).get('aft',0)
+        if j['channel']=='power' and aft:
+            keys=[(1,0,0),(34,1,1),(60,1,0),(90,0,0),(94,0,0),(104,-aft,0),(109,-aft,0),(118,0,0),(121,0,0)]
+        if j['channel']=='reverse':
+            # Wait for the forward levers to reach idle before lifting the triggers.
+            keys=[(1,0,0),(90,0,0),(104,1,0),(109,1,0),(121,0,0)]
+        elif j['channel']=='toga':
+            keys=[(1,0,0),(7,0,0),(11,1,0),(15,0,0),(121,0,0)]
         if abs(j['angle'])>math.pi:
             # Do not let quaternion interpolation take the short path
             # across zero for the DC-10 engine needles.
             keys[1:1]=[(17,.5,0)]
             keys[4:4]=[(75,.5,0)]
         for frame, u, pitch in keys:
-            if j['channel'] not in signed:
+            if j['channel'] not in signed and not (j['channel']=='power' and aft):
                 u = max(0, u)
-            joint.location = blender(j['pv']) + (pitch if j['channel']=='ailerons' else u)*blender(j['slide'] or [0,0,0])
+            joint.location = origin + (pitch if j['channel']=='ailerons' else u)*blender(j['slide'] or [0,0,0])
             if 'bridgeZ' in j:
                 joint.location += blender([0, -u*j.get('drop',0), u*j['bridgeZ']])
                 if 'payout' in j:

@@ -352,6 +352,33 @@ def engine(side,*,cf34=False,installation=None,target=False,suffix="",reverse=Tr
                     vertices.append((x-depth,y+radius*math.cos(a),z+sign*radius*math.sin(a)))
             d.mesh('Target door '+key,vertices,d.grid_faces(4,41,False,False),'white','engine',key)
         return
+    if inlet=='CFM56-5C':
+        # A340-200/300 AC 7-2 and Airbus Safety First 03, pp. 1-2.
+        # Four sector doors around the fan duct. The pins stay on the
+        # fixed beams, with the forward lip swinging away from the core.
+        assert reverse and installation
+        def pt(s,r,t):
+            return (x-s*axial,y+r*radial*math.sin(t),z+r*radial*math.cos(t))
+        def panel(name,outline,a,b,mat,hinge=None):
+            verts=[pt(s,r,a+(b-a)*j/22) for s,r in outline for j in range(23)]
+            d.mesh(name+' '+tag,verts,d.grid_faces(len(outline),23,False,False),mat,'engine',hinge)
+        shell_ring('Reverser forward flange',[(2.051,1.231),(2.102,1.227),(2.102,1.155)],'white')
+        for i in range(4):
+            t=math.pi*(.25+i*.5)
+            key=f'reverse_{tag}_{i}'
+            d.joint(key,pt(2.97,1.007,t),(0,-math.cos(t),math.sin(t)),rad(42),'reverse','engine')
+            profile=[(2.12,1.225),(2.58,1.197),(2.97,1.158),(3.133,1.138)]
+            cross=profile+[(s,r-.045) for s,r in reversed(profile)]+profile[:1]
+            panel('Pivot door',cross,t-.541,t+.541,'white',key)
+            a,b=t+.55,t+math.pi/2-.55
+            panel('Fixed reverser beam',[(2.103,1.227),(2.58,1.197),(3.19,1.131)],a,b,'white')
+            panel('Beam lining',[(2.12,1.16),(3.19,1.06)],a+.034,b-.034,'trim')
+        shell_ring('Common nozzle',[(3.19,1.131),(3.53,1.103),(4.06,1.03),(4.65,.852)],'white')
+        shell_ring('Exhaust rim',[(4.65,.852),(4.73,.821),(4.73,.779)],'steel')
+        shell_ring('Exhaust liner',[(4.73,.779),(4.04,.695),(3.87,.44)],'dark')
+        shell_ring('Exhaust cone',[(3.92,.36),(4.32,.21),(4.54,.018)],'steel')
+        d.extrude('Engine pylon '+tag,[(x-a,y,b) for a,b in pylon],(0,.345*radial,0),'white','engine')
+        return
     k='reverse_'+tag
     if reverse:d.joint(k,pos,(1,0,0),0,'reverse','engine')
     else:k=None

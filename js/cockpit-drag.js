@@ -9,6 +9,8 @@ const CockpitDrag = (() => {
   function axis(action,joint,point,camera,width,height){
     // For an end-on plunger or a very short switch throw use a consistent
     // control convention instead of amplifying tiny perspective errors.
+    if(action==="reverse")return [0,1];
+    if(action==="toga")return [0,-1];
     const down=["flaps","spoilers","blind","hoist","table","tray","vent","display"].includes(action);
     const fallback=action==="yaw"||action==="rudder" ? [1,0] : [0,down?1:-1];
     if(!joint||action==="hoist"||action==="power")return fallback;
@@ -30,7 +32,7 @@ const CockpitDrag = (() => {
     const entry=get(action);
     if(!entry)return null;
     const [value,min,max]=entry;
-    const dist=action==="light"||action==="display"?40:span(width,height);
+    const dist=action==="toga"?24:action==="light"||action==="display"?40:span(width,height);
     const [x,y]=axis(action,joint,hit.point,camera,width,height);
     const dual=action==="ailerons"&&(joint?.pitch||joint?.slide)&&get("elevators");
     const pitch=dual?get("elevators")[0]:0;
@@ -50,7 +52,7 @@ const CockpitDrag = (() => {
           else projection=[x,y];
         }
         const d=(dx*projection[0]+dy*projection[1])/dist;
-        set(action,clamp(value+d,min,max));
+        set(action,action==="toga"?clamp(Math.hypot(dx,dy)/dist,0,1):clamp(value+d,min,max));
       }
     };
   }

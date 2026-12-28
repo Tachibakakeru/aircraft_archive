@@ -8,7 +8,12 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
   const cyclic=rotor ? {ailerons:{now:0,target:0},elevators:{now:0,target:0}} : {};
   const delta=archive&&id==="concorde";
   const inputs=rotor ? {...flight,...cyclic} : delta ? {...flight,elevators:flight.elevons} : flight;
+  let quadrant,thrustUI;
   function send(key,value){
+    if(quadrant&&["power","reverse","toga"].includes(key)){
+      quadrant.command(key,value);
+      return;
+    }
     if(cyclic[key])cyclic[key].target=limit(value,-1,1);
     else command(delta&&key==="elevators"?"elevons":key,value);
   }
@@ -97,6 +102,10 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       meter.setAttribute("aria-labelledby",name.id);
       const out=make(row,"output","");
       meter.oninput=()=>send(key,Number(meter.value)/100);
+      // Arrow keys move by 1% without being trapped by a nearby notch.
+      if(key==="power")meter.onpointerup=()=>{
+        if(quadrant)send(key,ThrustQuadrant.snap(quadrant.config.gates,meter.valueAsNumber/100));
+      };
       sliders[key]=[meter,out];
     }
   }
@@ -161,6 +170,10 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       clearTimeout(introTimer);
       introTimer=setTimeout(dismissIntro,4600);
     }else tip.hidden=true;
+    if(thrustUI&&!thrustUI.rail.hidden&&showIntro&&!tip.hidden){
+      tip.textContent=lang("上推加速，按鍵可點按或拖曳","Push forward for power · tap or drag a switch","前へ動かして加速・ボタンはタップまたはドラッグ")
+        +(model.thrust.reverse!=="none"?lang("，向下拉動反推桿"," · pull down for reverse","・下に引いて逆推力"):"");
+    }
     if(archive){
       const foot=model.study ? lang(...model.study) : index<5 ? model.suite+" · "+lang("地面示意","Ground demo","地上デモ")
           : lang(...model.labels[index])+" · "+lang("機內配置示例","Sample layout","機内配置例");
@@ -199,7 +212,75 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
   function showsRotorSpeed(kind){
     return ["eng","sys","dial","pfd","mcp"].includes(kind);
   }
+  function fitQuadrant(config){
+    quadrant=ThrustQuadrant.create(config,flight,power,command);
+    const rail=make(actions,"section","ex-thrust");
+    const strip=make(rail,"div","ex-stops");
+    const pitchOnly=config.reverse==="beta";
+    const manual=config.mode==="manual";
+    const display=make(rail,"div","ex-power");
+    const status=make(display,"span","ex-mode");
+    const telemetry=make(display,"span","ex-n1");
+    const gates=config.gates.map(([at,name])=>{
+      const b=button(strip,[name,name,name],()=>send("power",at));
+      return [at,b];
+    });
+    const hasButton=["ga","button"].includes(config.mode);
+    const btn=hasButton?button(strip,config.mode==="ga"?["GA 指引","GA · FD","GA 誘導"]:["TO/GA","TO/GA","TO/GA"],()=>send("toga",1)):null;
+    let reverse,arm,reading;
+    if(config.reverse!=="none"){
+      arm=button(strip,config.reverse==="beta"?["反槳","BETA","逆ピッチ"]:["反推","REV","逆推力"],()=>send("reverse",quadrant.status().demand?0:1));
+      arm.className="ex-rev";
+      const row=make(display,"label","ex-lift");
+      label(make(row,"span",""),["拉桿","Lever","レバー"]);
+      reverse=make(row,"input","");
+      reverse.type="range";reverse.min=0;reverse.max=100;reverse.step=1;
+      reverse.oninput=()=>send("reverse",reverse.valueAsNumber/100);
+      reading=make(row,"output","");
+    }
+    actions.prepend(rail);
+    deck.classList.add("ex-equipped");
+    // Keep the mode readout visible even with the general sliders folded.
+    function describeRail(){
+      rail.title=manual?lang("手動動力，百分比為展示轉速","Manual power · illustrative RPM","手動出力・回転数は展示値"):
+        pitchOnly?lang("拉桿調整反槳，百分比為展示轉速","Drag to change reverse pitch · illustrative RPM","逆ピッチ操作・回転数は展示値"):
+        lang("百分比為展示轉速","Illustrative RPM","回転数は展示値");
+    }
+    describeRail();
+    document.addEventListener('langchange',describeRail);
+    function update(s){
+      const pc=n=>Math.round(n*100)+"%";
+      const put=(el,value)=>{if(el.textContent!==value)el.textContent=value;};
+      const press=(el,v)=>{
+        if(el&&el.getAttribute("aria-pressed")!==String(v))el.setAttribute("aria-pressed",String(v));
+      };
+      for(const [at,b] of gates)press(b,!s.phase&&!s.selected&&Math.abs(s.lever-at)<.0001);
+      press(btn,s.selected);
+      press(arm,!!s.demand);
+      if(reverse){
+        const v=Math.round(s.demand*100);
+        if(reverse.valueAsNumber!==v)reverse.value=v;
+        put(reading,pc(s.reverse));
+      }
+      const tone=s.warning||s.phase&&!s.locked?"wait":"ready";
+      if(status.dataset.tone!==tone)status.dataset.tone=tone;
+      const mode=s.warning==="ground"?lang("地面連鎖","INHIBIT","地上制限"):
+        s.warning==="stow"?lang("先收回","STOW FIRST","格納待ち"):
+        s.phase?s.phase==="IDLE"?lang("降至慢車","TO IDLE","アイドルへ"):
+        (s.phase==="TRANSIT"?"REV":s.phase)+" "+pc(s.travel):
+        s.selected?s.annunciation:s.gate||"FWD "+pc(s.lever);
+      put(status,mode);
+      put(telemetry,lang("轉速 ","RPM ","回転 ")+pc(s.rpm));
+
+    }
+    return {rail,update};
+  }
+
   function build(m){
+    if(m.thrust){
+      thrustUI=fitQuadrant(m.thrust);
+      lever.hidden=true;
+    }
     if(ga&&!m.gallery){
       // Fit only the controls installed in this aircraft. A pure glider has
       // dive brakes and no engine. Its rider can see the opposite grip move.
@@ -243,7 +324,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       const extra=[];
       for(const {channel:key} of m.rig){
         const input=inputs[key];
-        if(!input||sliders[key]||doors.has(key)||equipment.has(key))continue;
+        if(key==="reverse"||!input||sliders[key]||doors.has(key)||equipment.has(key))continue;
         const {zh,en,ja}=input.label;
         equipment.add(key);
         extra.push([key,[zh,en,ja]]);
@@ -276,8 +357,8 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     scene.add(light,eye);
     for(const joint of m.rig){
       const node=new THREE.Group();node.position.fromArray(joint.pv);
-      const axis=custom ? new THREE.Vector3(...joint.ax).normalize() : null;
-      rig.set(joint.id,{node,joint,axis});root.add(node);
+      const axis=new THREE.Vector3(...joint.ax).normalize();
+      rig.set(joint.id,{node,joint,axis,rest:node.position.clone()});root.add(node);
     }
     const materials=new Map();
     const bytes=str=>Uint8Array.from(atob(str),c=>c.charCodeAt(0));
@@ -324,6 +405,13 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       } else root.add(mesh);
       pool.push(mesh);
     }
+    // Mesh positions and pivots are authored in the neutral metre frame.
+    // Parent the trigger after attaching its mesh, preserving the rest pose.
+    for(const {node,joint} of rig.values())if(joint.parent){
+      const parent=rig.get(joint.parent);
+      parent.node.add(node);
+      node.position.sub(parent.node.position);
+    }
     for(const panel of m.displays){
       const draw=executiveScreen(panel,m);
       panels.push(draw);
@@ -360,7 +448,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       hint.textContent=lang("載入艙內模型…","Loading interior…","機内を読み込み中…");
       hint.hidden=false;
       try {
-        if(!request)request=readJson("models/interiors/"+id+".json?v=494")
+        if(!request)request=readJson("models/interiors/"+id+".json?v=497")
           .then(m=>{build(m);model=m;});
         await request;
       }catch(e){
@@ -379,7 +467,9 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     const current=tabs[index];
     const room=nav.clientWidth;
     if(nav.scrollWidth>room)nav.scrollLeft=current.offsetLeft-(room-current.offsetWidth)/2;
-    const cabin=index>=5;
+    const pedestal=thrustUI&&/thrust|power|quadrant|pedestal|throttle|推力|動力|反推|go.around|復飛|重飛|TO.?GA|反槳/i.test(labels[index].join(" "));
+    const cabin=index>=5&&!pedestal;
+    if(thrustUI)thrustUI.rail.hidden=cabin;
     // Some rotorcraft have extra overhead, pedal or cyclic stations after
     // the rear views. Keep the controls accessible from those stations too.
     avionics.hidden=controls.hidden=!!model.gallery||cabin&&!custom;
@@ -387,7 +477,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       translations.find(([el])=>el===lamp)[1]=["展開剖面","Expand section","断面を開く"];
     }
     mfd.hidden=(cabin&&!custom)||!model.displays.some(p=>ga?gaHasSystems(p.kind):rotor?!["dial","standby","mcp"].includes(p.kind):p.kind==="eng"||p.kind==="nav");
-    if(!ga&&(cabin||index===4||index===0))lever.hidden=true;
+    if(pedestal||(!ga&&(cabin||index===4||index===0)))lever.hidden=true;
     fold.hidden=model.trayView!=null ? index!==model.trayView : custom||index!==7;
     for(const motion of Object.values(cabinParts))motion.button.hidden=index!==motion.view;
     updateLabels();lights();orient();
@@ -443,6 +533,9 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     return CockpitDrag.start(hit,camera,r.width,r.height,getStroke);
   }
   function getStroke(key){
+    if(quadrant&&key==="power")return [quadrant.status().lever,0,1];
+    if(quadrant&&key==="reverse")return [quadrant.status().demand,0,1];
+    if(quadrant&&key==="toga")return [0,0,1];
     if(key==="power")return [power(),0,1];
     if(key==="table"||key==="vent")return [tableTarget,0,1];
     if(key==="light")return [+lightOn,0,1];
@@ -461,7 +554,9 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     }else if(cabinParts[key]){
       const m=cabinParts[key];
       m.to=value;m.button.setAttribute("aria-pressed",String(value>.5));
-    }else send(key,value);
+    }else if(key==="toga"){
+      if(value>=.5&&!drag.pressed){drag.pressed=true;send("toga",1);}
+    }else send(key,quadrant&&key==="power"?ThrustQuadrant.snap(quadrant.config.gates,value):value);
   }
   function describe(stroke){
     readout.hidden=!stroke;
@@ -474,6 +569,8 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       return;
     }
     function info(k){
+      if(k==="toga")return quadrant.config.mode==="ga"?"GA":"TO/GA";
+      if(k==="reverse")return "REV "+Math.round(getStroke(k)[0]*100)+"%";
       const label=sliders[k]?.[0].previousElementSibling||cabinParts[k]?.button||doors.get(k)||
         (k==="light"?lamp:k==="display"?avionics:fold);
       const v=getStroke(k)[0];
@@ -551,7 +648,9 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       if(!lit)toggleAvionics();
       else if(!custom||!mfd.hidden)toggleSystem();
     }
-    if(action==="power")command("power",power()>.1?0:.72);
+    if(action==="power")send("power",getStroke("power")[0]>.1?0:.72);
+    if(action==="toga")send("toga",1);
+    if(action==="reverse")send("reverse",getStroke("reverse")[0]?0:1);
     if((action==="flaps"||action==="spoilers")&&flight[action])command(action,flight[action].target>.5?0:1);
     if(doors.has(action))toggleDoor(action);
     if(equipment.has(action))send(action,inputs[action].target>.5?0:1);
@@ -588,10 +687,16 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
         if(el.getAttribute("aria-pressed")!==open)el.setAttribute("aria-pressed",open);
       }
     }
+    if(quadrant){
+      state.thrust=quadrant.status();
+      state.toga=state.thrust.toga;
+      state.reverse=state.thrust.reverse;
+      thrustUI.update(state.thrust);
+    }
     for(const [ch,[bar,out]] of Object.entries(sliders)){
-      const target=ch==="power"?state.power:inputs[ch].target;
+      const target=ch==="power"?(state.thrust?.lever??state.power):inputs[ch].target;
       if(ch!=="power")state[ch]=inputs[ch].now;
-      const value=Math.round(state[ch]*100);
+      const value=Math.round((ch==="power"?target:state[ch])*100);
       if(out.value!==value+"%")out.value=value+"%";
       const desired=Math.round(target*100);
       if(bar.valueAsNumber!==desired)bar.value=desired;
@@ -604,30 +709,31 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       if(motion.glass)motion.glass.opacity=.06+.914*motion.now;
     }
     for(const {node,joint,axis} of rig.values()){
-      if(custom){
-        poseRotorJoint(node,joint,axis,state,pitchAxis);
-        continue;
+      const arm=state.thrust&&joint.channel==="power"&&!/needle|tape bugs/i.test(joint.id);
+      const aft=model.thrust?.aft||0;
+      const u=arm?state.thrust.lever-aft*Math.max(0,(state.reverse-.18)/.82):state[joint.channel];
+      if(custom)poseRotorJoint(node,joint,axis,state,pitchAxis,u);
+      else{
+        node.quaternion.setFromAxisAngle(axis,u*joint.angle);
+        if(joint.pitch)node.rotation.x=state.elevators*joint.pitch;
+        if(joint.slide){
+          const v=joint.channel==="ailerons"?state.elevators:u;
+          for(let j=0;j<3;j++)node.position.setComponent(j,joint.pv[j]+v*joint.slide[j]);
+        }
       }
-      node.rotation.set(...joint.ax.map(x=>x*state[joint.channel]*joint.angle));
-      if(joint.pitch)node.rotation.x=state.elevators*joint.pitch;
-      if(joint.slide){
-        const v=joint.channel==="ailerons"?state.elevators:state[joint.channel];
-        node.position.fromArray(joint.pv);
-        for(let j=0;j<3;j++)node.position.setComponent(j,joint.pv[j]+v*joint.slide[j]);
-      }
+      if(joint.parent&&joint.slide)node.position.sub(rig.get(joint.parent).rest);
     }
-    if(index<5||model.light||custom)for(const p of panels)p.update(state,system,lit,flight.gear?.now??0);
+    if(index<5||model.light||custom||thrustUI&&!thrustUI.rail.hidden)for(const p of panels)p.update(state,system,lit,flight.gear?.now??0);
     renderer.render(scene,camera);
     return true;
   }
-  return {open,draw,get active(){return active;}};
+  return {open,draw,stepThrust:dt=>quadrant?.tick(dt),syncThrust:()=>quadrant?.sync(),get active(){return active;}};
 }
 
 
 // Rotation about one unit hinge, in the same order as the Blender rig.
 // The pitch axis stays in cockpit coordinates when the cyclic is rolled.
-function poseRotorJoint(node,joint,axis,state,pitchAxis){
-  const travel=state[joint.channel];
+function poseRotorJoint(node,joint,axis,state,pitchAxis,travel=state[joint.channel]){
   node.quaternion.setFromAxisAngle(axis,travel*joint.angle);
   if(joint.pitch)node.rotateOnWorldAxis(pitchAxis,state.elevators*joint.pitch);
   // A travelling hoist carries the moving cable and the rigid hook block.
@@ -813,13 +919,17 @@ function executiveScreen(panel,model) {
   const showSpoilers=!model.airliner||model.rig.some(j=>j.channel==="spoilers");
   const gaDisplay=model.ga||model.archive?createGADisplay(ctx,model,panel):null;
   const combined=panel.kind==="nav"&&!model.displays.some(d=>d.kind==="eng");
+  // Changing RPM need not upload fresh textures for standby instruments,
+  // the keypad, or a dedicated navigation / primary flight display.
+  const showsPower=!!(model.rotor||gaDisplay||combined||panel.kind==="eng");
   let cache="";
   function update(state,systems,on,gear){
     const throttle=Math.round(100*state.power),roll=Math.round(100*state.ailerons);
     const flap=Math.round(100*state.flaps),spoiler=Math.round(100*state.spoilers);
     const pitch=Math.round(100*state.elevators);
     const collective=Math.round(100*(state.collective||0)),pedal=Math.round(100*(state.yaw||0));
-    const key=[throttle,roll,pitch,flap,spoiler,collective,pedal,systems,on,Math.round(gear*100),gaDisplay?.key(state)].join(",");
+    const thr=state.thrust;
+    const key=[thr?.annunciation,thr?.locked,thr?.travel>0,thr?.phase,showsPower?throttle:0,roll,pitch,flap,spoiler,collective,pedal,systems,on,Math.round(gear*100),gaDisplay?.key(state)].join(",");
     if(cache===key)return;
     cache=key;
     fill(on?black:"#06090d",0,0,W,H);
@@ -943,8 +1053,15 @@ function executiveScreen(panel,model) {
           const size=Math.min(1,step/128,H/279);
           for(let i=0;i<model.engines;i++){
             const x=240+(i-(model.engines-1)*.5)*step,y=H*.435;
-            arc(x,y,56*size,white,2.4,6.82);arc(x,y,50*size,green,2.4,2.4+throttle*.044,9*size);
-            text(throttle+"%",x,y+9*size,green,25*size);text("ENG "+(i+1),x,y+43*size,white,16*size);
+            const enabled=model.id==="a380"?i===1||i===2:
+              model.id==="f8x"||model.id==="f900lx"?i===1:true;
+            const reversing=thr&&thr.travel>0;
+            const rpm=reversing&&!enabled?Math.min(18,throttle):throttle;
+            arc(x,y,56*size,white,2.4,6.82);arc(x,y,50*size,green,2.4,2.4+rpm*.044,9*size);
+            text(rpm+"%",x,y+9*size,green,25*size);
+            const annunciator=reversing&&enabled;
+            text(annunciator?"REV "+(i+1):"ENG "+(i+1),x,y+43*size,
+                 annunciator?(thr.locked?green:"#ffbe4a"):white,16*size);
           }
         }else{
           text("AIL "+roll+"%    ELEV "+pitch+"%",240,H*.265);fill(white,98,H*.368,284,2);fill(green,235+roll*1.38,H*.335,10,H*.072);
@@ -962,6 +1079,16 @@ function executiveScreen(panel,model) {
                17+w*(i+.5),70+h*(j+.5),green,27);
         }
       }
+    }
+    if(on&&thr?.annunciation&&["pfd","eng","sys","engine1","engine2","engine3","engine4"].includes(panel.kind)){
+      const disc=panel.kind.startsWith("engine")||model.id==="dc10";
+      const w=disc?142:144,h=Math.min(27,H*.105);
+      const x=panel.kind==="eng"&&!disc?W-76:240,y=disc?H*.24:h*.54;
+      fill("#061724",x-w/2,y-h/2,w,h);
+      const caption=model.id==="concorde"&&thr.gate==="MAX FWD"&&!thr.phase?"GO-AROUND":
+        thr.locked&&model.id==="a380"?"REV 2/3":
+        thr.locked&&["f8x","f900lx"].includes(model.id)?"REV 2":thr.annunciation;
+      text(caption,x,y+h*.28,thr.phase&&!thr.locked?"#ffbe4a":green,Math.min(h*.81,w/(caption.length*.66)));
     }
     map.needsUpdate=true;
   }

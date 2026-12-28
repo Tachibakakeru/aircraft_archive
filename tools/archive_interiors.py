@@ -53,5 +53,7 @@ if __name__ == '__main__':
     out.mkdir(exist_ok=True)
     for k in sys.argv[1:] or BUILDERS:
         model = Archive(k).build()
+        from thrust_archive import fit as fit_thrust
+        fit_thrust(k, model)
         (out/(k+'.json')).write_bytes(json.dumps(model,separators=(',',':')).encode())
         print(k, model['deck'], len(model['views']), len(model['rig']), model['seats'], flush=True)

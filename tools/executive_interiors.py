@@ -748,14 +748,12 @@ def _exec_quadrant(o,a):
     gulf=deck.startswith('GV')
     vision=deck in ('BD','BD7')
     falcon=deck in ('DA','DAX')
-    # Paired short tabs on Symmetry, barrel grips on EASy, cast uprights
-    # on the smaller Garmins. The reverser ears follow the lever as a unit.
+    # Silver shoulders on Symmetry, barrel grips on EASy, cast uprights
+    # on the smaller Garmins. Instrumented rails, TO/GA switches and
+    # reversible finger lifts are separate meshes in thrust_executive.fit.
     b=Parts()
     for i in range(s.engines):
         x=(i-(s.engines-1)*.5)*.048
-        a.box('ink',(x,.456,-.174),(.023,.003,.217))
-        for j in range(8):
-            a.box('fog',(x+.017,.456,-.25+j*.023),(.009,.002,.003))
         if falcon:
             b.loft('alloy',[[(x+dx,y,z+dz) for dx,dz in arc(w,t,.004,3)]
                 for y,z,w,t in ((.469,-.17,.012,.018),(.513,-.181,.013,.021),
@@ -767,7 +765,7 @@ def _exec_quadrant(o,a):
                     b.box('bezel',(x,.603,z),(.038,.003,.011))
                 d=-1 if i==0 else 1
                 b.pin('alloy',x+d*.021,.566,-.168,.022,.01*d,0)
-                b.pin('ink',x+d*.031,.566,-.168,.013,.004*d,0)
+                # The end button travels on its own pivot.
             else:
                 b.pin('charcoal',x-.023,.572,-.17,.03,.046,0)
                 b.pin('bone' if deck=='DA' else 'grey',x-.021,.572,-.17,.032,.042,0)
@@ -787,21 +785,36 @@ def _exec_quadrant(o,a):
             elif vision:
                 b.pin('grey',x-.021,.578,-.155,.023,.042,0)
                 b.pin('bezel',x-.019,.578,-.155,.025,.038,0)
-                b.pad('alloy',(x,.548,-.211),(.03,.014,.048),.006,1)
                 b.box('ivory',(x,.603,-.155),(.023,.002,.005))
             else:
-                b.pad('grey',(x,.586,-.16),(.042,.034,.059),.014,0)
-                b.pad('rubber',(x,.554,-.213),(.031,.03,.028),.009)
-                b.pin('chrome',x-.016,.552,-.217,.006,.032,0)
+                # Praetor A/T DISC is in the end of the grip. The TO/GA
+                # actuator is lower down on the step of the lever arm.
+                side=1 if i else -1
+                b.pin('bezel',x-.022,.579,-.163,.026,.044,0)
+                b.pin('charcoal',x+side*.022,.579,-.163,.021,.003*side,0)
+                b.pin('alloy',x+side*.025,.579,-.163,.007,.004*side,0)
+                b.pad('charcoal',(x+side*.014,.542,-.15),(.036,.024,.038),.009,0)
         else:
             # Level sloping grip on Prodigy, broad top on Pro Line, and
             # the narrower paired Garmin Citation handles.
             b.pad('alloy',(x,.517,-.17),(.018,.097,.022),.006)
-            if deck=='P':
+            if o.id=='phenom100ex':
+                b.pin('alloy',x-.022,.569,-.169,.023,.044,0)
+                b.pin('silk',x-.021,.569,-.169,.025,.042,0)
+                b.box('grey',(x,.594,-.169),(.023,.002,.003))
+            elif deck=='P':
                 b.loft('bezel',[[(x+u,v+y,z) for u,v in arc(.043,t,.009,4)]
                     for y,z,t in ((.535,-.213,.024),(.557,-.19,.041),
                                   (.566,-.148,.042),(.565,-.132,.026))])
                 b.box('chrome',(x,.587,-.153),(.032,.003,.015))
+            elif o.id in ('cl650','citationlong'):
+                # Cylindrical handle and switches on the forward face.
+                # The outboard TO/GA plunger is a separate child.
+                b.pin('rubber',x-.022,.580,-.165,.029,.044,0)
+                b.pin('bezel',x-.019,.580,-.165,.0295,.038,0)
+                b.pin('grey',x,.577,-.192,.009,-.005)
+                b.pin('ink',x,.577,-.197,.006,-.002)
+                b.box('ivory',(x,.609,-.162),(.022,.002,.004))
             elif deck in ('CL','XLS'):
                 b.pad('rubber',(x,.571,-.175),(.043,.059,.088),.018,0)
                 b.pin('grey',x-.02,.588,-.162,.017,.04,0)
@@ -812,9 +825,6 @@ def _exec_quadrant(o,a):
                 b.pad('bezel',(x,.572,-.17),(.044,.044,.087),.016,0)
                 b.box('ivory',(x,.594,-.16),(.035,.002,.006))
                 b.box('grey',(x,.561,-.123),(.03,.013,.023))
-                if deck in ('CJ4','LAT','LON'):
-                    b.pad('grey',(x,.546,-.211),(.027,.017,.04),.007)
-                    b.pin('bezel',x-.019,.556,-.227,.009,.038,0)
     o.joint(b,'Throttle','power',(0,.46,-.17),(1,0,0),-.57)
     for sign in (-1,1):
         x=sign*.127
@@ -1813,5 +1823,7 @@ if __name__=='__main__':
     out.mkdir(exist_ok=True)
     for key in sys.argv[1:] or SPECS:
         data=Interior(key).build()
+        from thrust_executive import fit as fit_thrust
+        fit_thrust(key, data)
         (out/(key+'.json')).write_bytes(json.dumps(data,ensure_ascii=False,separators=(',',':')).encode())
         print(key,len(data['meshes']),'meshes')

@@ -134,7 +134,9 @@ function reverseSequence(reverse, speed, elapsed, blocked=false){
   let position=reverse?.now ?? 0;
   if (reverse && speed<=limit && (!blocked || !reverse.target)){
     const diff=reverse.target-position;
-    position=Math.abs(diff)<=elapsed*1.35 ? reverse.target : position+Math.sign(diff)*elapsed*1.35;
+    const travel=elapsed/(reverse.seconds||1/1.35);
+    if (!reverse.target || !reverse.waitIdle)
+      position=Math.abs(diff)<=travel ? reverse.target : position+Math.sign(diff)*travel;
   }
   return {speed:Math.min(speed,next), position};
 }
@@ -340,7 +342,7 @@ function loadData(){
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetchViewerJson(`models/${MODEL_ID}.json?v=464`).catch(() => null)
+  fetchViewerJson(`models/${MODEL_ID}.json?v=${MODEL_ID==="a343"?496:464}`).catch(() => null)
 ]).then(([DATA, MODEL]) => init(DATA, MODEL || { parts: {}, anchors: {}, meta: {} }))
   .catch(error => {
     console.error("Viewer initialization failed",MODEL_ID,error);
@@ -358,6 +360,20 @@ function init(DATA, MODEL){
     document.addEventListener("langchange", label);
   }
   const has3D = !!(MODEL.parts && Object.keys(MODEL.parts).length);
+  // Feathering and beta are opposite rotations about the same blade grip.
+  // Preserve the old blade meshes and neutral pose for the ATR series and An-132 demonstrator.
+  if (["atr42","atr72","atr72f","an132"].includes(MODEL_ID) && MODEL.surfaces &&
+      !MODEL.controls.some(c=>c.id==="reverse")){
+    MODEL.meta.betaProp=true;
+    MODEL.controls.push({id:"reverse",min:0,max:1,step:.01,
+      label:{zh:"反槳",en:"Reverse pitch",ja:"リバースピッチ"}});
+    MODEL.surfaces=MODEL.surfaces.flatMap(j=>{
+      if(j.channel!=="pitch")return [j];
+      const id="beta-"+j.id;
+      return [{id,channel:"reverse",part:j.part,pv:j.pv,ax:j.ax,parent:j.parent,
+        angle:-Math.sign(j.angle)*Math.PI/6,e:[]},{...j,parent:id}];
+    });
+  }
   // Span in viewer units. The original ASK 21 predates the sailplane metadata.
   const gliderSpan = MODEL.meta?.sailplane || (MODEL_ID === "ask21" ? 24.38 : 0);
   const PARTS = DATA.parts || {};
@@ -731,7 +747,9 @@ function init(DATA, MODEL){
       (host || parent).add(pivot);
       if (s.id) pivotById[s.id] = pivot;
       if (Number.isFinite(s.rpm) && s.rpm !== 0){
-        engineRotors.push({pivot, id:s.id, bladeCount:s.bladeCount, phase: 0, brakeChannel: s.brakeChannel, rate: s.rpm * Math.PI / 30});
+        const reversible=MODEL_ID==="a380" ? s.id==="fan_L1"||s.id==="fan_R1" :
+          MODEL_ID==="f900lx"||MODEL_ID==="f8x" ? s.id==="fan_C" : true;
+        engineRotors.push({pivot, id:s.id, reversible, bladeCount:s.bladeCount, phase: 0, brakeChannel: s.brakeChannel, rate: s.rpm * Math.PI / 30});
       } else {
         surfaces.push(pivot);
       }
@@ -1548,6 +1566,7 @@ function init(DATA, MODEL){
     const wasRunning = engineSpeed > 0;
     stopTakeoff();
     commandSpeed(wasRunning ? 0 : resumeEngineSpeed);
+    executive?.syncThrust();
   });
   btnRotate.setAttribute("aria-pressed", String(autoRotate));
   btnRotate.addEventListener("click", () => {
@@ -2124,6 +2143,7 @@ function init(DATA, MODEL){
         pauseViewForControls();
         if (value > 0) resumeEngineSpeed = value;
         commandSpeed(value);
+        executive?.syncThrust();
       });
       label.append(heading, engineSpeedInput);
       (groups.get("engine-speed") || details).append(label);
@@ -2167,6 +2187,7 @@ function init(DATA, MODEL){
           }
         }
         setGroundChannel(c.id, value);
+        if (["reverse","gear","loading","fan_cowl","engine_access","mast","pitch","wing_fold","propbrake"].includes(c.id)) executive?.syncThrust();
         if (deployChannels.includes(c.id) || (c.id==="steer" && MODEL.meta?.pedalSteering)) syncDeploy();
       });
       let readout;
@@ -2612,7 +2633,7 @@ function init(DATA, MODEL){
       const pair = ["n1-left","n1-right"].map(k=>Number(pose.get(k)));
       if (pair.every(n=>Number.isFinite(n) && n>=0 && n<=100)) {
         // A forward-thrust command from the A350 cockpit cancels reverse.
-        if (Math.max(...pair)>18 && articulation.reverse) {
+        if (Math.max(...pair)>18 && articulation.reverse && !(pose.get("rev-locked")==="1" && articulation.reverse.target===1 && Math.max(...pair)<=70)) {
           articulation.reverse.now=0;
           setChannel("reverse",0);
         }
@@ -2625,10 +2646,12 @@ function init(DATA, MODEL){
     function prepareInteriorLink() {
       const next = new URLSearchParams();
       for (const [id,st] of Object.entries(articulation)) next.set(id,st.target.toFixed(3));
-      const rpm = articulation.reverse?.target ? [18,18] : splitThrust || [engineSpeed,engineSpeed];
+      const reverse=articulation.reverse;
+      const rpm = reverse?.target && reverse.now!==1 ? [18,18] : splitThrust || [engineSpeed,engineSpeed];
+      if(reverse?.target===1&&reverse.now===1)next.set("rev-locked","1");
       for (const [i,side] of ["left","right"].entries()) {
         next.set("n1-"+side,rpm[i].toFixed(2));
-        next.set("thrust-"+side,Math.round(THREE.MathUtils.clamp((rpm[i]-22)/.76,0,100)));
+        next.set("thrust-"+side,reverse?.target?0:Math.round(THREE.MathUtils.clamp((rpm[i]-22)/.76,0,100)));
       }
       for (const [axis,channel] of [["pitch","elevators"],["roll","ailerons"]]) {
         const input=Math.round(articulation[channel].target*100);
@@ -2659,7 +2682,12 @@ function init(DATA, MODEL){
   }
   const executive = ["executive","light","airliner","rotor","ga","archive"].includes(DATA.interior) && has3D ? createExecutive(
     MODEL_ID, DATA.title, renderer, articulation, ()=>engineSpeed/100,
-    (ch,u)=> ch==="power" ? commandSpeed(u*100) : setChannel(ch,u,true),
+    (ch,u)=>{
+      if(ch==="power")return commandSpeed(u*100);
+      if(u && ["gear","loading","fan_cowl","engine_access","mast","propbrake"].includes(ch) && articulation.reverse)
+        setChannel("reverse",0);
+      setChannel(ch,u,true);
+    },
     ()=>{
       stopTakeoff();
       stopWalk();
@@ -2699,6 +2727,7 @@ function init(DATA, MODEL){
     const seconds = Math.max(0, (now-lastFrame)/1000);
     const elapsed = Math.min(.05, seconds);
     lastFrame = now;
+    if(!takeoff) executive?.stepThrust(seconds);
     airplane.userData.updateTakeoff?.(now);
     const {reverse,gear} = articulation;
     const speed=splitThrust ? Math.max(...splitThrust) : engineSpeed;
@@ -2733,7 +2762,8 @@ function init(DATA, MODEL){
       (MODEL.meta?.baggageSliderLock && (articulation.cargo_aft?.now || articulation.engine_access?.now));
     if (!document.hidden && (engineSpeed > 0 || MODEL.meta?.rotorcraft || propellerTrails)){
       for (const rotor of engineRotors){
-        const speed = splitThrust ? splitThrust[rotor.pivot.userData.base.z < 0 ? 0 : 1] : engineSpeed;
+        const demand = splitThrust ? splitThrust[rotor.pivot.userData.base.z < 0 ? 0 : 1] : engineSpeed;
+        const speed = reverse?.now && !rotor.reversible ? Math.min(18,demand) : demand;
         const brake = articulation[rotor.brakeChannel]?.now ?? 0;
         animateRotor(rotor, blocked || entryOpen ? 0 : speed/100 * (1-brake), seconds);
       }
@@ -2801,6 +2831,7 @@ function init(DATA, MODEL){
     if (poseChanged) applyDeploy();
     if (takeoff) airplane.userData.seatOnRunway();
     if (walk) stepWalk(now);
+    if(takeoff) executive?.syncThrust();
     if (executive?.draw(seconds)) return;
     station?.update(now,seconds);
     cabin?.update();

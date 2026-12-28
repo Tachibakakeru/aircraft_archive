@@ -421,23 +421,19 @@ def quadrant(o,a,d,y):
     for i in range(count+1):
         x=(i-count/2)*step
         a.pad('alloy',(x,y+.042,z),(.009,.029,.244),.012,0)
-        for j in range(5):
-            a.box('ivory',(x,y+.057,z-.087+j*.044),(.008,.002,.007))
     b=Parts()
     for i in range(count):
         x=(i-(count-1)/2)*step
         a.box('ink',(x,y+.034,z),(.027,.003,.224))
         # Four separately formed Airbus grips or two lobed ivory Boeing
-        # handles. The paired reverse catches move with the thrust group.
-        b.pad('charcoal',(x,y+.102,z+.026),(step*.65,.117,.061),.019,0)
+        # handles. Place the main pivot inside the ribs; reverse handles
+        # and the switch paddles are added separately by thrust_wide.
+        b.pad('charcoal',(x,y+.102,z+.026),(step*.65,.12,.061),.019,0)
         b.rod('bezel',(x,y+.106,z+.036),(x,y+r+.037,z+.056),step*.288)
         mat='ivory' if boeing else 'bezel'
         b.loft(mat,[[(x+step*u,y+r+.033+q*cos(t*tau/16),z+.052+q*sin(t*tau/16))
                      for t in range(16)] for u,q in ((-.484,.026),(-.37,.026),(-.19,.022),
                                                       (.19,.022),(.37,.026),(.484,.026))])
-        if count==2 or i in (1,2):  # A380 reverse on the two inboards
-            b.rod('alloy' if boeing else 'rubber',(x,y+.119,z+.005),(x,y+r+.047,z-.042),.009)
-            b.pin(mat,x-step*.408,y+r+.047,z-.042,.014,step*.816,0)
         if i in (0,count-1):
             sign=1 if i else -1
             b.pin('bezel' if boeing else 'red',x+sign*step*.482,y+r+.033,z+.052,.009,.006*sign,0)
@@ -445,7 +441,7 @@ def quadrant(o,a,d,y):
         a.pad('rubber',(x,y+.011,z+.176),(.036,.022,.049),.006,1)
         a.pin('chrome',x,y+.019,z+.176,.006,.024,1)
         a.box('charcoal',(x,y+.047,z+.176),(.029,.017,.016))
-    o.joint(b,'Throttle','power',(0,y+.079,z),(1,0,0),-.756)
+    o.joint(b,'Throttle','power',(0,y+.046,z),(1,0,0),-.756)
     for s in SIDES:
         x=s*(.114 if boeing else .196 if d is SUPER else .159)
         v=z+.024 if boeing else .265

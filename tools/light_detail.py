@@ -207,8 +207,8 @@ def grip(o,b,x,y,z,symbol,n):
     d=o.s.deck
     c={'T':'bezel','P':'blue','C':'red','R':'red'}[symbol]
     if symbol=='T' and o.id=='bonanza':
-        b.pin('bezel',x-.036,y,z,.021,.072,0)
-        b.pin('grey',x-.035,y,z,.022,.032,0)
+        b.pin('bezel',x-.030,y,z,.021,.066,0)
+        b.pin('grey',x-.029,y,z,.022,.026,0)
         b.pin('charcoal',x-.002,y,z,.023,.004,0)
     elif symbol=='T' and o.id=='baron':
         # Black paired Beech handles, with a short return towards the crew.
@@ -222,7 +222,12 @@ def grip(o,b,x,y,z,symbol,n):
         if d=='diamond':
             b.pin('alloy',x-.004,y,z,radius+.001,.008,0)
         if d=='king':
-            b.pin('grey',x-.009,y-.029,z+.02,.007,.018,0)
+            # Power handles sit on black triangular housings.
+            b.loft('bezel',[[(x+u,y+v,z+t) for v,t in
+                    ((-.014,-.017),(-.042,-.006),(-.042,.006),(-.014,.017))]
+                    for u in (-.009,.009)])
+            for j in (-1,1):
+                b.pin('zinc',x-.0095,y-.031,z+j*.005,.002,.019,0)
     elif symbol=='T' and d in ('pilatus','tbm'):
         width=.078 if d=='pilatus' else .058
         b.pad(c,(x,y,z),(width,.048,.064),.019,0,.009)
@@ -230,17 +235,14 @@ def grip(o,b,x,y,z,symbol,n):
         if d=='pilatus':
             for u in SIDES:
                 b.pad('alloy',(x+u*.033,y,z),(.007,.052,.066),.017,0)
-        else:
-            b.pin('amber',x-width*.5-.003,y,z,.007,.005,0)
         b.pad('alloy',(x,y-.027,z+.019),(width*.728,.012,.029),.005,1)
     elif symbol=='T' and d=='malibu' and o.s.power=='TC':
         b.rod(c,(x-.041,y,z),(x+.008,y,z),.023)
         b.pin('grey',x-.044,y,z,.012,.004,0)
-        b.pin('red',x-.045,y,z,.005,.002,0)
     elif symbol=='T' and d=='cirrus':
         b.pad('bezel',(x-.014,y,z),(.051,.038,.079),.018,0,.012)
         b.pad('alloy',(x-.014,y+.02,z),(.041,.006,.054),.012,1)
-        b.pin('bezel',x-.04,y,z,.008,.005,0)
+        # The G7+ TO/GA switch is under the grip.
     elif symbol=='T' and d=='malibu':
         b.pin('bezel',x-.028,y,z,.023,.039,0)
         b.pin('chrome',x-.025,y,z,.024,.006,0)
@@ -248,10 +250,11 @@ def grip(o,b,x,y,z,symbol,n):
         b.pad('bezel',(x-.017,y,z),(.052,.042,.048),.016,1)
         b.pin('grey',x-.045,y,z,.011,.008,0)
         b.box('chrome',(x-.015,y+.021,z-.011),(.038,.003,.005))
-    elif symbol=='T':
-        b.pad(c,(x,y,z),(.021,.035,.056),.012,0)
-        b.pad('rubber',(x-.011,y+.012,z),(.035,.02,.052),.008,1)
-        for i in range(3):b.box('grey',(x-.012,y+.023,z+(i-1)*.009),(.023,.002,.003))
+    elif symbol=='T' and d in ('kodiak','kodiak9'):
+        b.pin('charcoal',x-.048,y,z,.021,.056,0)
+        b.pin('alloy',x+.006,y,z,.022,.003,0)
+        for i in range(3):
+            b.pin('bezel',x-.045+i*.016,y,z,.0216,.003,0)
     elif symbol=='P':
         b.pad(c,(x,y,z),(.022,.052,.036),.009,0)
         b.box('ivory',(x,y+.017,z+.019),(.014,.004,.002))

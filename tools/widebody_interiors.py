@@ -704,5 +704,7 @@ if __name__=='__main__':
     out.mkdir(exist_ok=True)
     for k in sys.argv[1:] or FIT:
         data=Widebody(k).build()
+        from thrust_wide import fit as fit_thrust
+        fit_thrust(k, data)
         (out/(k+'.json')).write_bytes(json.dumps(data,separators=(',',':')).encode())
         print(k,data['deck'],len(data['meshes']),len(data['rig']),data['seats'],flush=True)

@@ -12,13 +12,17 @@
     h1 { font:600 clamp(20px,3vw,32px)/1.1 var(--display); margin:0; }
     header a, footer a { color:var(--amber); }
     header a { margin-inline-end:auto; }
-    model-viewer { width:100%; height:100%; min-height:0; background:#adc4d3 url('assets/a359-cockpit-preview.jpg?v=7') center / contain no-repeat; }
+    model-viewer { width:100%; height:100%; min-height:0; background:#adc4d3 url('assets/a359-cockpit-preview.jpg?v=8') center / contain no-repeat; }
     model-viewer.ready { background:#adc4d3; }
     button[aria-pressed="true"] { color:var(--amber); border-color:currentColor; }
     footer { font-size:13px; }
     #deck-status { margin-inline-start:auto; }
     details { background:var(--panel); border-top:1px solid var(--stroke); padding:8px clamp(14px,4vw,54px); }
     summary { cursor:pointer; width:fit-content; color:var(--amber); }
+    #detents{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px}
+    #detents button,#lift{min-height:42px}
+    #lift{accent-color:#f5ab56}
+    #interlock{color:var(--warn)}
     .axes { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:10px 24px; margin:12px 0; }
     .axes label { display:grid; grid-template-columns:1fr auto; font-size:13px; gap:3px 8px; }
     .axes input { grid-column:1/-1; width:100%; margin:0; accent-color:var(--amber); }
@@ -35,8 +39,8 @@
     <a href="viewer.html?model=a359" id="exterior">← A350-900 機型頁</a>
     <h1 id="deck-title">A350-900 駕駛艙</h1>
   </header>
-  <model-viewer id="deck" src="models/glb/a359-cockpit.glb?v=7" alt="A350-900 駕駛艙"
-    poster="assets/a359-cockpit-preview.jpg?v=7" loading="eager" camera-controls touch-action="none"
+  <model-viewer id="deck" src="models/glb/a359-cockpit.glb?v=8" alt="A350-900 駕駛艙"
+    poster="assets/a359-cockpit-preview.jpg?v=8" loading="eager" camera-controls touch-action="none"
     camera-target="0m 1.03m -0.79m" camera-orbit="-2deg 78deg 3.14m" field-of-view="43deg"
     min-camera-orbit="auto 0deg 0.12m" max-camera-orbit="auto 180deg 8m" max-field-of-view="100deg"
     skybox-image="assets/a359-airfield.jpg?v=3" environment-image="neutral" exposure="0.88" interaction-prompt="none"></model-viewer>
@@ -48,18 +52,20 @@
     <button class="ed-entry" id="overhead" aria-pressed="false">頂板</button>
     <button class="ed-entry" id="lateral" aria-pressed="false">機長側台</button>
     <button class="ed-entry" id="right-side" aria-pressed="false">副駕駛側台</button>
-    <a href="models/glb/a359-cockpit.glb?v=7" download>GLB ↓</a>
+    <a href="models/glb/a359-cockpit.glb?v=8" download>GLB ↓</a>
     <span id="deck-status" role="status"></span>
   </footer>
   <details id="control-panel" hidden>
     <summary id="controls-title">可動部件</summary>
+    <div id="detents"><button class="ed-entry" id="grip">REV 0%</button><input type="range" min="0" max="100" value="0" id="lift" aria-label="REV"><span id="interlock" role="status"></span></div>
     <div class="axes"></div>
     <p id="display-reading"></p>
     <button class="ed-entry" id="reset-controls">推力慢車、側桿置中</button>
   </details>
 </main>
-<script src="js/cockpit-drag.js?v=494"></script>
-<script src="js/a359-instruments.js?v=4"></script>
+<script src="js/thrust.js?v=498"></script>
+<script src="js/cockpit-drag.js?v=496"></script>
+<script src="js/a359-instruments.js?v=498"></script>
 <script>
   const deck = document.getElementById("deck");
   const phrase = (zh,en,ja) => I18N.field({zh,en,ja});
@@ -148,18 +154,80 @@
     panel.querySelector(".axes").append(label);
     controls.set(clip,{slider,value,min,max});
     slider.addEventListener("input",() => {
-      if (clip === master) {
-        for (const side of ["left","right"]) {
-          exteriorPose.delete("n1-"+side);
-          moveAxis("thrust-"+side,slider.valueAsNumber);
-        }
-      } else {
-        if (clip.startsWith("thrust-")) exteriorPose.delete(clip.replace("thrust-","n1-"));
-        moveAxis(clip,slider.valueAsNumber);
-      }
+      if(clip.startsWith("thrust-"))push(clip,slider.valueAsNumber);
+      else moveAxis(clip,slider.valueAsNumber);
       refreshReadings();
     });
   }
+  // A350 has two reverse grips. The exterior exposes a single paired
+  // actuator, so either grip operates the pair, independent of forward split.
+  const stops=[[0,"IDLE"],[.54545,"CL"],[.80364,"FLX/MCT"],[1,"TOGA"]];
+  const grip=document.getElementById("grip"), lift=document.getElementById("lift");
+  const seat=document.getElementById("detents");
+  const warning=document.getElementById("interlock");
+  const inhibit=()=>["gear","fan_cowl","engine_access"].some(k=>Number(exteriorPose.get(k))>0);
+  let demand=0, position=0, handle=0, last=0, anim=0;
+  const moveGrip=ThrustQuadrant.gripMotion();
+  const inReverse=()=>!!(demand||position||handle);
+  function liftCommand(v){
+    if(v>0&&inhibit()){
+      warning.textContent=phrase("地面連鎖，請確認起落架與整流罩位置","Check gear and cowls on exterior","脚とカウルの状態を確認");
+      lift.value=0;
+      return;
+    }
+    if(warning.textContent)warning.textContent="";
+    demand=Math.max(0,Math.min(100,v));
+    if(lift.valueAsNumber!==demand)lift.value=demand;
+    for(const side of ["left","right"]){
+      exteriorPose.delete("n1-"+side);
+      if(demand&&controls.get("thrust-"+side).slider.valueAsNumber)moveAxis("thrust-"+side,0);
+    }
+    if(!anim)anim=requestAnimationFrame(travel);
+  }
+  function showHandle(moved=true){
+    if(moved)for(const side of ["left","right"])setPose("reverse-"+side,handle/100);
+    grip.textContent="REV "+Math.round(position)+"%";
+    grip.setAttribute("aria-pressed",String(!!demand));
+    lift.setAttribute("aria-valuetext",Math.round(handle)+"%");
+  }
+  function travel(t){
+    const dt=last?Math.min(.15,(t-last)/1000):0;
+    last=t;
+    const step=(v,to,rate)=>v+Math.sign(to-v)*Math.min(Math.abs(to-v),dt*rate);
+    const unlocked=(instruments?.speed()??0)<=22.5;
+    if(unlocked||demand&&position===100)position=step(position,demand?100:0,100/2.1);
+    const before=handle;
+    const next=moveGrip(handle/100,demand/100,position/100,dt);
+    handle=next===demand/100?demand:next*100;
+    showHandle(handle!==before);
+    refreshReadings();
+    if(position!==(demand?100:0)||handle!==demand)anim=requestAnimationFrame(travel);
+    else last=anim=0;
+  }
+  function push(id,v){
+    if(inReverse()){
+      if(!v)liftCommand(0);
+      else warning.textContent=phrase("請先收回反推","Stow reverse first","逆推力を先に格納");
+      controls.get(id).slider.value=0;
+      return;
+    }
+    warning.textContent="";
+    const u=100*ThrustQuadrant.snap(stops,v/100);
+    for(const side of ["left","right"])if(id===master||id==="thrust-"+side){
+      exteriorPose.delete("n1-"+side);
+      moveAxis("thrust-"+side,Math.round(u));
+    }
+  }
+  for(const [at,name] of stops){
+    const b=document.createElement("button");
+    b.className="ed-entry";b.textContent=name;
+    b.onclick=()=>{push(master,100*at);refreshReadings();};
+    seat.insertBefore(b,grip);
+  }
+
+  lift.oninput=()=>liftCommand(lift.valueAsNumber);
+  grip.onclick=()=>liftCommand(demand?0:100);
+
   // Index animated descendants only. Two handles may share a glTF mesh.
   const handles=new Map(), contacts=new Set();
   let held=null;
@@ -167,7 +235,11 @@
     const model=deck.originalGltfJson;
     if(!model)return;
     handles.clear();
+    const roots=new Map();
+    for(const clip of model.animations)for(const c of clip.channels)
+      if(clip.name.startsWith("reverse-"))roots.set(c.target.node,"reverse");
     function visit(n,id){
+      id=roots.get(n)||id;
       const {children,mesh}=model.nodes[n];
       if(mesh!=null){
         if(!handles.has(mesh))handles.set(mesh,new Set());
@@ -196,9 +268,9 @@
       const left=hit.position.x<0;
       id=id.startsWith("thrust")?(left?"thrust-left":"thrust-right"):(left?"captain":"officer");
     }
-    const stick=!id.startsWith("thrust");
+    const stick=id!=="reverse"&&!id.startsWith("thrust");
     held={pointer:e.pointerId,id,stick,x:e.clientX,y:e.clientY,
-      start:currentAxis(stick?id+"-pitch":id),roll:stick?currentAxis(id+"-roll"):0,
+      start:id==="reverse"?demand/100:currentAxis(stick?id+"-pitch":id),roll:stick?currentAxis(id+"-roll"):0,
       span:CockpitDrag.span(deck.clientWidth,deck.clientHeight)};
     e.stopImmediatePropagation();
     deck.setPointerCapture(e.pointerId);
@@ -211,9 +283,11 @@
       const [r,p]=CockpitDrag.pair(roll,start,e.clientX-x,e.clientY-y,span);
       moveAxis(id+"-roll",Math.round(100*r));
       moveAxis(id+"-pitch",Math.round(100*p));
+    }else if(id==="reverse"){
+      liftCommand(Math.round(100*(start+(e.clientY-y)/span)));
+      return; // travel() renders the last requested position once per frame.
     }else{
-      exteriorPose.delete(id.replace("thrust-","n1-"));
-      moveAxis(id,Math.round(100*Math.max(0,Math.min(1,start+(y-e.clientY)/span))));
+      push(id,Math.round(100*Math.max(0,Math.min(1,start+(y-e.clientY)/span))));
     }
     refreshReadings();
   },true);
@@ -226,7 +300,8 @@
   function moveAxis(id,v) {
     const {slider,value,min,max} = controls.get(id);
     slider.value = v;
-    value.value = min === 0 && v === 0 ? "IDLE" : min === 0 && v === 100 ? "TOGA" : v+"%";
+    value.value=(min===0&&stops.find(([u])=>Math.round(u*100)===v)?.[1])||v+"%";
+    slider.setAttribute("aria-valuetext",value.value);
     setPose(id,(v-min)/(max-min));
   }
   function refreshReadings() {
@@ -237,12 +312,19 @@
     value.value = left === right ? controls.get("thrust-left").value.value : left+"% / "+right+"%";
     slider.setAttribute("aria-valuetext",value.value);
     const pose = new URLSearchParams(exteriorPose);
+    pose.set("reverse",(position/100).toFixed(4));
+    if(position===100&&demand)pose.set("rev-locked","1");
+    else pose.delete("rev-locked");
+    current.rev=position;
+    current.lift=handle;
+    current.locked=position===100&&demand>0;
+    current.fma=left===100&&right===100?"MAN TOGA":left===right?controls.get("thrust-left").value.value:"";
     for (const side of ["left","right"]) {
       const id="n1-"+side;
       const incoming=exteriorPose.has(id)?Number(exteriorPose.get(id)):NaN;
-      current[id]=Number.isFinite(incoming)?Math.max(0,Math.min(100,incoming)):22+.76*current["thrust-"+side];
+      current[id]=inReverse()?(current.locked?18+52*Math.max(0,(handle-28)/72):18):Number.isFinite(incoming)?Math.max(0,Math.min(100,incoming)):22+.76*current["thrust-"+side];
     }
-    for (const [id,v] of Object.entries(current)) pose.set(id,v);
+    for (const [id,v] of Object.entries(current)) if(id.includes("-"))pose.set(id,v);
     for (const [axis,channel] of [["pitch","elevators"],["roll","ailerons"]]) {
       const combined=current["captain-"+axis]+current["officer-"+axis];
       pose.set(channel,Math.max(-1,Math.min(1,combined/100)));
@@ -251,6 +333,7 @@
     instruments?.update(current);
   }
   function resetControls() {
+    liftCommand(0);
     exteriorPose.delete("n1-left");
     exteriorPose.delete("n1-right");
     for (const [id] of axes) moveAxis(id,0);
@@ -270,6 +353,11 @@
         const v=Number(exteriorPose.get(id));
         moveAxis(id,Number.isFinite(v) ? Math.min(max,Math.max(min,v)) : 0);
       }
+      position=inhibit()?0:Math.max(0,Math.min(100,Number(exteriorPose.get("reverse"))*100||0));
+      demand=handle=position===100?Math.round(28+72*Math.max(0,Math.min(1,(Number(exteriorPose.get("n1-left"))-18)/52))):Math.min(position,28);
+      lift.value=demand;
+      showHandle();
+      if(position&&position!==100)liftCommand(demand);
       refreshReadings();
     }
   });

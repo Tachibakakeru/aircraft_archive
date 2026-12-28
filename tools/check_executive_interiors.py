@@ -39,6 +39,17 @@ def collision(k, steps):
         assert len(m['views']) in ([11+len(m.get("extraLabels",[]))] if airliner else [8,9])
         assert sum(d['kind']=='pfd' for d in m['displays']) >= (1 if light else 2)
     joints = {r['id']: r for r in m['rig']}
+    assert len(joints)==len(m['rig'])
+    accessories={'toga','reverse'}
+    option = m.get('thrust',{})
+    extra = {n for n,j in joints.items() if j['channel'] in accessories}
+    assert bool([n for n in extra if joints[n]['channel']=='toga'])==(option.get('mode') in ('button','ga')),k
+    assert bool([n for n in extra if joints[n]['channel']=='reverse'])==(option.get('reverse','none')!='none'),k
+    for n in extra:
+        parent=joints[n].get('parent')
+        if parent:
+            assert joints[parent]['channel'] in ('power','ailerons')
+    base={n:j for n,j in joints.items() if n not in extra}
     static, parts = [], {}
     faces=[]
     errors = set()
@@ -74,7 +85,7 @@ def collision(k, steps):
             assert archive and len(m['station']) == 3
             required.add('station')
             channels = channels | {'station'}
-        assert required <= used <= channels | {'display','light','power'} | ({'table'} if 'trayView' in m else set()), (k,used,required)
+        assert required <= used <= channels | accessories | {'display','light','power'} | ({'table'} if 'trayView' in m else set()), (k,used,required)
         entries={'crew_door','canopy','cabin_doors','cargo_aft','service_door'}
         if archive:
             entries.update(('cargo_fwd','nose','loading','stairs','photo_ports','radome','swing_tail','cargo_door'))
@@ -95,12 +106,12 @@ def collision(k, steps):
             if 'spoilers' in channels:required.add('spoilers')
             needles={name for name,j in joints.items() if ' needle ' in name and j['channel']=='power'}
             assert len(needles)==(12 if k=='dc10' else 0)
-            assert len(joints)==len(required)+1+len(needles)
+            assert len(base)==len(required)+1+len(needles)
             assert m['seats']==m['rows']*sum(map(int,m['layout']))
         else:
             required.add('vent')
-            assert len(joints)==8 and len(m['views'])==9 and m['gear']==('gear' in channels)
-        assert required == {j['channel'] for j in joints.values()}
+            assert len(base)==8 and len(m['views'])==9 and m['gear']==('gear' in channels)
+        assert required == {j['channel'] for j in base.values()}
         assert all(0 < view['fov'] < 110 for view in m['views'])
         sidewalls=[obj for name,_,_,obj in static if name=='Sidewall liner']
         for origin in m['ports']:
@@ -116,8 +127,8 @@ def collision(k, steps):
                 if name.startswith('Sidewall'):
                     assert obj.ray_cast(Vector(origin),Vector((np.sign(origin[0]),0,0)),.21)[0] is None,(k,origin,name)
     else:
-        assert {'display','light','ailerons','flaps','spoilers','power','table'}=={j['channel'] for j in joints.values()}
-        assert len(joints)==8 and all(0 < view['fov'] < 110 for view in m['views'])
+        assert {'display','light','ailerons','flaps','spoilers','power','table'}=={j['channel'] for j in base.values()}
+        assert len(base)==8 and all(0 < view['fov'] < 110 for view in m['views'])
         assert sum(e.get('joint')=='Club table' for e in m['meshes'])>=2
         # Every actual cabin opening should be clear at its centre (irrespective of furnishings).
         from executive_interiors import SPECS
@@ -144,6 +155,74 @@ def collision(k, steps):
                     start=Vector((x+side,y,3.87))
                     for name,_,_,obj in static:
                         assert obj.ray_cast(start, Vector((0,0,1)), m['rows']*m['pitch']*.0254)[0] is None,(k,name,start)
+    # All of the branches of a pedestal move in one physical frame. Include
+    # the negative travel of a combined lever and the motion of its children.
+    shaft = {n for n,j in joints.items() if j['channel']=='power' and 'needle' not in n.lower()}
+    carriers={joints[n]['parent'] for n in extra if joints[n].get('parent')}
+    linked = shaft | extra | carriers
+    def path(name):
+        chain=[]
+        while name:
+            assert name not in chain and name in linked
+            chain.append(name)
+            name=joints[name].get('parent')
+        return chain
+    def stroke(ch,forward,rev,button):
+        if ch=='ailerons':return forward
+        if ch=='power':return forward-option.get('aft',0)*max(0,(rev-.18)/.82)
+        return rev if ch=='reverse' else button
+    def transform(v, chain, pose):
+        for key in chain:
+            j=joints[key]
+            u=stroke(j['channel'],*pose)
+            slide=pose[1] if j['channel']=='ailerons' else u
+            if not u and not slide:continue
+            rot=np.array(Matrix.Rotation(u*j['angle'],3,Vector(j['ax'])))
+            v=(v-j['pv'])@rot.T+j['pv']+slide*np.array(j.get('slide') or (0,0,0))
+        return v
+    def samples(chain):
+        channels={joints[n]['channel'] for n in chain}
+        seq=np.linspace(0,1,steps)
+        if 'ailerons' in channels:
+            for t in seq:
+                for pitch in [-1,-.5,0,.5,1]:
+                    for pressed in [0,1]:
+                        yield 2*t-1,pitch,pressed
+            for t in seq:yield 0,0,t
+            return
+        if 'power' in channels:
+            for t in seq:yield t,0,0
+        if 'reverse' in channels or 'power' in channels and option.get('aft'):
+            for r in seq:yield 0,r,0
+        if 'toga' in channels:
+            for t in ([0,.5,1] if 'power' in channels else [0]):
+                for b in seq:yield t,0,b
+            if 'power' in channels:
+                for t in seq:yield t,0,1
+    def relative(a,b):
+        # Test the parts at the SAME instant. Intersecting swept boxes are
+        # common when two pieces ride the same arm, even with a clear gap.
+        left,right=path(a),path(b)
+        while left and right and left[-1]==right[-1]:
+            left.pop()
+            right.pop()
+        for l,v,f in parts[a]:
+            for r,x,tri in parts[b]:
+                if not left and not right:continue
+                if any(np.allclose(joints[n]['ax'],(1,0,0)) for n in left+right):
+                    dx=sum(abs((joints[n]['slide'] or [0])[0]) for n in left+right)
+                    if all(abs(joints[n]['ax'][0])>.99999 or not joints[n]['angle'] for n in left+right):
+                        if v[:,0].min()>x[:,0].max()+dx or x[:,0].min()>v[:,0].max()+dx:continue
+                attached=bool(tree(v,f).overlap(tree(x,tri)))
+                for pose in samples(left+right):
+                    vl,xr=transform(v,left,pose),transform(x,right,pose)
+                    if np.any(vl.min(0)>xr.max(0)) or np.any(xr.min(0)>vl.max(0)):continue
+                    if tree(vl,f).overlap(tree(xr,tri)):
+                        # Captive switches may be embedded in the grip at rest.
+                        if attached and (not left or not right):break
+                        errors.add((l,r))
+                        break
+
     swept = {}
     lower_bounds=np.array([item[1] for item in static])
     upper_bounds=np.array([item[2] for item in static])
@@ -155,6 +234,11 @@ def collision(k, steps):
         origin=np.asarray(j['pv'])
         radius=max(np.linalg.norm(v-origin,axis=1).max() for _,v,_ in meshes)
         radius+=np.linalg.norm(j.get('slide') or [0,0,0])+.001
+        parent=joints.get(j.get('parent'))
+        if parent:
+            for n in path(name)[1:]:
+                par=joints[n]
+                radius+=2*np.linalg.norm(origin-par['pv'])+np.linalg.norm(par['slide'] or [0,0,0])
         bridge=j.get('bridgeZ',0)
         if bridge:
             assert j['channel']=='hoist' and 'crane' in used and not j['angle'] and not j['slide']
@@ -172,7 +256,12 @@ def collision(k, steps):
         nearby_lo=np.array([x[0] for x in bounds]).reshape(-1,3)
         nearby_hi=np.array([x[1] for x in bounds]).reshape(-1,3)
         both=j['channel']=='ailerons'
-        for u in np.linspace(-1 if both or j['channel']=='yaw' or (ga and limits.get(j['channel'])==-1) else 0,1,steps):
+        if name in linked and (parent or (name in shaft and option.get('aft'))):
+            chain=path(name)
+            poses=((stroke(j['channel'],*t),t) for t in samples(chain))
+        else:
+            poses=((u,None) for u in np.linspace(-1 if both or j['channel']=='yaw' or (ga and limits.get(j['channel'])==-1) else 0,1,steps))
+        for u,pose in poses:
             rot = np.array(Matrix.Rotation(u*j['angle'],3,Vector(j['ax'])))
             for tilt in ([-1,-.5,0,.5,1] if both else [0,.25,.5,.75,1] if bridge else [0]):
                 aim=np.array(Matrix.Rotation(tilt*j.get('pitch',0),3,'X'))@rot
@@ -182,6 +271,8 @@ def collision(k, steps):
                     aim[1,1]=1+u*j.get('payout',0)
                 for label,v,f in meshes:
                     moved=(v-j['pv'])@aim.T+j['pv']+offset
+                    if parent:
+                        moved=transform(moved,chain[1:],pose)
                     lo,hi = moved.min(0),moved.max(0)
                     if label not in sweeps:
                         sweeps[label]=[moved.copy(),moved.copy(),f]
@@ -230,6 +321,9 @@ def collision(k, steps):
                 if not (np.minimum(*clearance)>0).any():
                     errors.add((a+' relative envelope',b))
             elif a<b and possible(vol,other):
+                if a in linked and b in linked and (a in extra or b in extra):
+                    relative(a,b)
+                    continue
                 errors.add((a+' envelope',b))
     return errors
 

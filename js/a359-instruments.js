@@ -53,6 +53,10 @@ function createA359Instruments(deck, reading, phrase, pose) {
       const x=155+i*330;
       text(c,"ENG "+(i+1)+"   N1 %",x-66,79,20,cyan);
       gauge(c,x,168,n[i]);
+      if(s.rev||s.lift){
+        text(c,"REV "+Math.round(s.rev)+"%",x-48,159,20,s.locked?green:amber);
+        c.beginPath();c.arc(x-58+s.lift*1.16,219,6,0,2*Math.PI);c.strokeStyle=cyan;c.stroke();
+      }
       text(c,i===0?"CAPT STICK":"F/O STICK",x-65,246,19);
       c.strokeStyle="#617684"; c.strokeRect(x-64,261,128,94);
       line(c,x,262,x,354,"#42525c"); line(c,x-63,308,x+63,308,"#42525c");
@@ -63,6 +67,7 @@ function createA359Instruments(deck, reading, phrase, pose) {
   function flight(c,s,right) {
     clear(c);
     text(c,"GROUND   /   SIDESTICK INPUT",18,33,22,green);
+    if(!s.rev&&s.fma)text(c,s.fma,442,33,22,cyan);
     const off=right?320:0, nd=right?0:320;
     c.fillStyle="#3579af"; c.fillRect(off+28,78,262,110);
     c.fillStyle="#815036"; c.fillRect(off+28,188,262,110);
@@ -112,9 +117,16 @@ function createA359Instruments(deck, reading, phrase, pose) {
     else last=0;
   }
   return {
+    speed(){return Math.max(...n1);},
     update(values) {
       if (!state) { n1[0]=values["n1-left"]; n1[1]=values["n1-right"]; }
-      state=values; inputsChanged=true;
+      // Reverser travel and fan speed affect the engine display only.
+      // Redraw the two flight displays when their indications change.
+      if(!state||!!state.rev!==!!values.rev||state.fma!==values.fma||
+        state["captain-roll"]!==values["captain-roll"]||state["captain-pitch"]!==values["captain-pitch"]||
+        state["officer-roll"]!==values["officer-roll"]||state["officer-pitch"]!==values["officer-pitch"])
+        inputsChanged=true;
+      state=values;
       if (!frame) frame=requestAnimationFrame(draw);
     },
     dispose() { cancelAnimationFrame(frame); }

@@ -410,10 +410,10 @@ quadrant = group("Thrust quadrant",(0,.18,.641),12)
 box("Quadrant housing",(0,0,0),(.29,.34,.085),blue,.033,quadrant)
 for dx in (-.066,.066):
     box("Thrust lever gate",(dx,0,.044),(.036,.253,.01),rubber,parent=quadrant)
-for i,mark in enumerate(("TOGA","FLX","CL","IDLE")):
-    lettering(mark,(0,.104-i*.07,.05),.015,quadrant)
+for mark,y in (("TOGA",.104),("FLX MCT",.058),("CL",.011),("IDLE",-.106)):
+    lettering(mark,(0,y,.052),.011 if len(mark)>4 else .015,quadrant)
     for sign in (-1,1):
-        box("Detent scale mark",(sign*.038,.104-i*.07,.046),(.018,.003,.002),light,parent=quadrant)
+        box("Detent scale mark",(sign*.038,y,.048),(.018,.003,.002),light,parent=quadrant)
 for side in (-1,1):
     keyboard = group("Keyboard and cursor control",(side*.245,.25,.64),12)
     box("Keyboard surround",(0,0,0),(.164,.35,.036),blue,parent=keyboard)
@@ -433,8 +433,11 @@ for side in (-1,1):
         for x in (-.019,.019)],edge,lever)
     grip("Thrust grip",(0,.021,.188),[(-.06,0,.026,.04),(-.054,0,.036,.055),
          (.033,.002,.039,.059),(.054,.002,.035,.053),(.060,0,.025,.04)],edge,lever,"X")
-    beam("Reverse latch link",(0,.074,.162),(0,.11,.121),.018,.016,metal,lever)
-    box("Reverse latch",(0,.112,.122),(.096,.024,.025),rubber,parent=lever)
+    latch=group(("Left" if side<0 else "Right")+" reverse grip",(0,.074,.162),parent=lever)
+    control_axis(latch,"reverse-left" if side<0 else "reverse-right",0,0,35)
+    beam("Reverse latch link",(0,0,0),(0,.036,-.041),.018,.016,metal,latch)
+    box("Reverse latch",(0,.038,-.040),(.096,.024,.025),rubber,.009,parent=latch)
+    box("Trigger inlay",(0,.037,-.027),(.068,.003,.001),light,.0004,parent=latch)
 for side, name in [(-1,"Speed brake"),(1,"Flap selector")]:
     x = side*.24
     guide = group(name+" quadrant",(x,-.475,.62))

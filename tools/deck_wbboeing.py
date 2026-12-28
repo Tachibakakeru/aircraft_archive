@@ -458,13 +458,9 @@ def thrust(o,a,d):
                        f=(-1,.5),g=(0,0))[j]
             b.box('ink',(x+.004*u,y+.215+.007*v,z+(.1045 if d.jumbo else .106)),
                   (.009 if not u else .0016,.0017 if not u else .007,.002))
-        b.rod('charcoal',(x,y+.158,z+.039),(x,y+.244,z-.049),.009)
-        spool(b,x,y+.244,z-.049,pitch-.003,.018)
         if i in (0,d.engines-1):
             h = np.sign(x)
             b.pin('bezel',x+h*(pitch/2-.003),y+.213,z+.084,.012,.009*h,0)
-        if abs(x)<pitch:
-            b.pad('rubber',(x,y+.212,z+.018),(.027,.021,.031),.006)
         # On the downward sloping aft face, above the radio console.
         a.pin('bezel',x,.512,.083,.018,.021,1)
         a.rod('chrome',(x,.531,.083),(x,.558,.098),.007)

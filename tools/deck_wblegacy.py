@@ -221,13 +221,9 @@ def quadrant(o,a,boeing,dc,panel,cap):
                             for h,d,t in ((.016,.002,.03),(.105,.029,.046),(.201,.052,.041))])
             b.pin('bone',x-.037,y+.2,z+.052,.029,.074,0)
             b.pin('charcoal',x+np.sign(x)*.035,y+.2,z+.052,.022,np.sign(x)*.012,0)
-            b.rod('charcoal',(x,y+.155,z+.027),(x*.7,y+.223,z-.038),.011)
-            b.pin('ivory',x*.7-.021,y+.223,z-.038,.016,.042,0)
         else:
             b.rod('charcoal',(x,y+.015,z+.002),(x,y+.208,z+.027),.01)
-            b.rod('rubber',(x,y+.151,z+.019),(x,y+.214,z-.033),.009)
-            b.pad('bezel',(x,y+.218,z-.034),(.055,.027,.029),.009)
-            b.loft('rubber' if dc else 'alloy',
+            b.loft('rubber' if dc else 'bone',
                    [[(x+u,y+.202+r*cos(t),z+.028+r*sin(t)) for t in np.arange(20)*tau/20]
                     for u,r in ((-.031,.024),(-.023,.029),(0,.023),(.023,.029),(.031,.024))])
             b.pin('chrome',x-.032,y+.202,z+.028,.012,.064,0)

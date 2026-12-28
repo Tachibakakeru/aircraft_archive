@@ -578,7 +578,11 @@ class Light(Interior):
             for i,symbol in enumerate(ch for ch in s.power for _ in range(s.engines)):
                 x=-.041 if s.deck=='pilatus' else (i-(count-1)*.5)*.024
                 if self.id=='bonanza':x=(i-1)*.047
-                a.box('ink',(x,top+.012,base-.038),(.014,.004,.116))
+                if symbol!='T':
+                    a.box('ink',(x,top+.012,base-.038),(.014,.004,.116))
+                elif s.deck=='king':
+                    # Room between right AT disconnect and blue propeller levers.
+                    x-=.008
                 moving=b if symbol=='T' else a
                 ht=.103 if symbol=='T' else .077
                 z=base if symbol=='T' else base-.058
@@ -781,5 +785,7 @@ class Light(Interior):
 if __name__=='__main__':
     for key in sys.argv[1:] or FITS:
         data=Light(key).build()
+        from thrust_light import fit as fit_thrust
+        fit_thrust(key, data)
         (ROOT/'models/interiors'/(key+'.json')).write_bytes(json.dumps(data,separators=(',',':')).encode())
         print(key,len(data['meshes']),flush=True)

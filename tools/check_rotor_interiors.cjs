@@ -20,6 +20,7 @@ for(const file of fs.readdirSync("models/interiors").filter(f=>f.endsWith(".json
   const channels=new Set(model.rig.map(j=>j.channel));
   const foreign=fixed?["power","display","light",...(model.trayView!=null?["table"]:[])]:["power","display","light","ailerons"];
   const gallery=id==="c939"&&model.gallery;
+  if(model.thrust)foreign.push("toga","reverse");
   if(model.station){
     assert(model.archive && model.station.length===3 && channels.has("station"));
     foreign.push("station");

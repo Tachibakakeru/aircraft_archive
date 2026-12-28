@@ -3,7 +3,7 @@
 See models/blender/deck-wbairbus.md for individual reference ships.
 Only small geometry primitives are shared with the single-aisle decks.
 """
-from math import cos, sin, pi, tau
+from math import cos, sin, pi, tau, radians
 
 import numpy as np
 
@@ -429,9 +429,6 @@ def _quadrant(o,a,n):
                          [(u,h+.053*cos(t),z+.131*sin(t))
                           for t in np.linspace(pi/2,-pi/2,19)]
                          for u in (x-.006,x+.006)])
-        if i in (0,n):
-            for t in np.linspace(-1.16,1.16,9):
-                a.box('ivory',(x,h+.053*cos(t),z+.131*sin(t)),(.011,.003,.004))
     for i in range(n):
         x = (i-(n-1)*.5)*step
         w = step-.022
@@ -439,8 +436,9 @@ def _quadrant(o,a,n):
         g.pin('rubber',x-w/2,h,z,.017,w,0)
         g.pad('charcoal',(x,h+.077,z),(w,.157,.047),.009,0)
         g.pin('bezel',x-step*.47,h+.169,z,.024,step*.94,0)
-        g.pad('rubber',(x,h+.129,z+.029),(step*.81,.024,.056),.008,0)
-        g.box('chrome',(x,h+.14,z+.044),(step*.69,.005,.019))
+        # Finger moulding aft. Reverse handles and the detent index are
+        # installed as separate moving assemblies in thrust_wide.
+        g.pad('rubber',(x,h+.129,z+.029),(step*.81,.024,.046),.008,0)
         if n==4:
             _digits(g,x,h+.09,z+.024,str(i+1),.012)
         if i in (0,n-1):
@@ -452,7 +450,11 @@ def _quadrant(o,a,n):
         a.pin('chrome',u,.494,.021,.006,.037,1)
         a.pad('bezel',(u,.53,.021),(.033,.025,.032),.006)
         _digits(a,u,.53,.038,str(i+1),.012)
-    o.joint(g,'Throttle','power',(0,h,z),(1,0,0),-.604)
+    # Rest pose is the aft end of the arc, not its vertical midpoint.
+    for verts,_ in g.groups.values():
+        verts[:]=[(x,h+(y-h)*cos(.42)-(v-z)*sin(.42),
+                   z+(y-h)*sin(.42)+(v-z)*cos(.42)) for x,y,v in verts]
+    o.joint(g,'Throttle','power',(0,h,z),(1,0,0),-radians(55))
     for s in SIDES:
         x = s*(.126 if n==4 else .104)
         a.pin('alloy',x-.013,.455,z,.117,.026,0)

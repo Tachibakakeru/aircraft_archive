@@ -88,3 +88,37 @@ body.ex-active > :not(#scene,.ex-room,script) {visibility:hidden!important;point
   pointer-events:none;box-shadow:0 3px 14px #05132133
 }
 .ex-room:has(.ex-drag:not([hidden])) .ex-tip{visibility:hidden}
+
+/* The thrust strip stays on the pedestal side of the camera controls. */
+.ex-thrust,.ex-stops,.ex-power,.ex-lift{display:flex;align-items:center;gap:5px;min-width:0}
+.ex-thrust{flex:1 0 100%;max-width:100%;justify-content:center;flex-wrap:wrap;padding:3px 5px;border-bottom:1px solid #96d6ff29}
+.ex-stops{flex-wrap:wrap;justify-content:center}
+.ex-room .ex-stops button{padding:6px 11px;background:#72bcfa17;color:#bde1ff;font:600 12px var(--mono);min-height:36px}
+.ex-room .ex-stops button[aria-pressed=true]{background:#a7edda;color:#08291f}
+.ex-room .ex-stops .ex-rev{color:#ffcf8e;background:#dc953122}
+.ex-room .ex-stops .ex-rev[aria-pressed=true]{background:#ffc77a;color:#342111}
+.ex-power{gap:10px;justify-content:center;flex:1 1 auto;max-width:374px}
+.ex-mode,.ex-lift output,.ex-n1{font:600 12px var(--mono);white-space:nowrap}
+.ex-mode{color:#86efd3;min-width:9ch;text-align:center}
+.ex-mode[data-tone=wait]{color:#ffcc81}
+.ex-n1{color:#c4e0ff;min-width:8ch}
+.ex-lift{font-size:12px;white-space:nowrap}
+.ex-lift output{min-width:4ch;color:#ffcf94}
+.ex-lift input{width:clamp(62px,12vw,125px);min-width:0;margin:0;accent-color:#ffc57e;height:32px}
+.ex-room.ex-equipped .ex-actions{max-height:calc(100dvh - var(--strip-h,48px) - 85px);overflow:auto;overscroll-behavior:contain}
+@media(pointer:coarse){.ex-room .ex-stops button,.ex-lift input{min-height:44px}}
+@media(max-width:680px),(max-height:570px){
+  .ex-thrust{flex:none;width:100%;gap:2px;padding:1px 2px}
+  .ex-room .ex-stops button{padding:4px 7px;font-size:11px}
+  .ex-stops{gap:3px}
+  .ex-power{gap:6px}
+  .ex-lift{gap:3px}
+  .ex-lift input{width:clamp(52px,20vw,122px)}
+  .ex-room.ex-equipped .ex-strip{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}
+  .ex-room.ex-equipped .ex-strip button{flex:none}
+}
+@media(max-height:460px){
+  .ex-room.ex-equipped .ex-actions{max-height:44dvh}
+  .ex-thrust{order:-1}
+  .ex-room .ex-stops button,.ex-lift input{min-height:33px}
+}

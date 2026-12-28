@@ -22,15 +22,20 @@ def verify(file):
             assert obj.data.users >= len(part["repeatZ"]), (name, part["name"])
     joints = [bpy.data.objects[j["id"]] for j in data["rig"]]
     scene.frame_set(1)
-    start = [o.matrix_world.copy() for o in joints]
-    for frame in (34, 121):
+    for obj,j in zip(joints,data["rig"]):
+        assert (obj.parent.name if obj.parent else None) == j.get('parent'), (name,obj.name)
+    start = [o.matrix_local.copy() for o in joints]
+    frames = {'toga':11, 'reverse':104}
+    for frame in (11,34,104,121):
         scene.frame_set(frame)
         for obj, first in zip(joints, start):
-            pose = obj.matrix_world
+            peak = frames.get(obj["channel"],34)
+            if frame not in (peak,121) and not (frame==34 and peak==104): continue
+            pose = obj.matrix_local
             angle = pose.to_quaternion().rotation_difference(first.to_quaternion()).angle
             dist = (pose.translation - first.translation).length
-            if frame == 34:
-                assert angle > .01 or dist > .005, (name, obj.name, "stationary")
+            if frame == peak:
+                assert angle > .01 or dist > (.0001 if peak!=34 else .005), (name, obj.name, "stationary")
             else:
                 assert angle < .002 and dist < .001, (name, obj.name, "did not return")
     glb = (ROOT / "glb" / (name + ".glb")).read_bytes()
