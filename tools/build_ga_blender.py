@@ -68,7 +68,8 @@ REFINED=UTILITY or SLEEK or VEL or ID in ('p2010','archerdx','archerlx')
 TTAIL=ID.startswith('da') or VEL
 GULL=SR or ID in ('slingtsi','rv10')
 TRAVEL={}
-# Magnitudes in degrees, per side. The first figure is pedal-only.
+# Magnitudes per side. T182T retains the old illustrative rig travel only;
+# the cited 182T POH does not establish pedal limits for the turbo variant.
 # Ground steering evidence and modelling limits: models/blender/detail-inspection.md
 PEDAL_LIMITS={'c172':(10,30),'c182':(11,29),'c182t':(15,35),
               'c206':(15,35),'c208':(15,56),'c208b':(15,51.5)}
@@ -1174,6 +1175,9 @@ for side,tag in SIDES:
 # wheel spins inside. No retract, no well doors and no truck pitch.
 # Fork hardware and brake plumbing in metres. All brake carriers stay on
 # the axle, not the spinning hub. The nose fork follows steering.
+# Keep the Turbo Skylane steering collar below the intake. The dimensions
+# of this exposed section are illustrative, not strut service dimensions.
+strut_base=axis-(.615 if ID=='c182t' else .48)
 def gear_fittings():
     def lug(q,radius,half,mat='pearl',pivot=None):
         bar('Cross pin',q-Vector((0,half,0)),q+Vector((0,half,0)),radius,mat,'gear',pivot)
@@ -1189,27 +1193,28 @@ def gear_fittings():
             lug(u,.017,.023,'rim',j)
             lug(u,.010,.026,'chrome',j)
             tube('Fork web',[u,u+Vector((.033,0,.83*r)),q],.012,'white','gear',j)
-        bottom=axis-.48
-        t=Vector((x,0,bottom))
+        t=Vector((x,0,strut_base))
         shock=CAR or ID in ('c172','c182','c182t','c206','kodiak900','slingtsi')
         if shock:
-            # Fixed shock barrel and polished piston, with articulated-looking
-            # links around the aft side. No separate suspension slider.
+            # The T182T collar turns the lower piston via both torque links.
+            # Keep their end pins on the same steering pivot as the fork.
+            steer_joint=j if ID=='c182t' else None
             b=.103 if CAR else .060
             for h,m,rr in ((0,'rim',1.07),(.024,'pearl',1.15),(.081,'rim',1.04)):
-                bar('Gland',t+Vector((0,0,h)),t+Vector((0,0,h+.014)),b*rr,m,'gear')
-            root=t+Vector((-b*.88,0,.036))
+                collar=steer_joint if h==.024 else None
+                bar('Steering collar' if collar else 'Gland',t+Vector((0,0,h)),t+Vector((0,0,h+.014)),b*rr,m,'gear',collar)
+            root=t+Vector((-b*(1.28 if steer_joint else .88),0,.036))
             end=q+Vector((-.022,0,0))
             knee=root.lerp(end,.5)+Vector((-b*1.82,0,0))
             for a0 in (root,end,knee):
-                lug(a0,b*.24,b*.66)
-                lug(a0,b*.135,b*.78,'rim')
+                lug(a0,b*.24,b*.66,pivot=steer_joint)
+                lug(a0,b*.135,b*.78,'rim',steer_joint)
             for i in (-1,1):
                 delta=Vector((0,i*b*.42,0))
-                tube('Torque scissors',[root+delta,knee+delta,end+delta],b*.142,'pearl','gear')
+                tube('Torque scissors',[root+delta,knee+delta,end+delta],b*.142,'pearl','gear',steer_joint)
             for i in range(3):
                 a0=root.lerp(knee,(i+1)/4)
-                lug(a0,b*.095,b*.525,'rim')
+                lug(a0,b*.095,b*.525,'rim',steer_joint)
         else:
             # Free caster and spring leg, no exposed hydraulic scissors.
             for h in (0,.019,.038):
@@ -1275,8 +1280,10 @@ for side,tag in (*SIDES,(0,'N')):
         joint(j,P(s-FORK_TRAIL,0,r),(0,0,1),rad(STEER_ANGLE),'steer','gear')
         for sy in (-1,1):
             tube('Nose fork',[p+Vector((0,sy*fork_width,0)),p+Vector((.037,sy*fork_width,r*1.07)),p+Vector((FORK_TRAIL,0,r*1.71))],.016,'pearl','gear',j)
-        bar('Oleo',p+Vector((FORK_TRAIL,0,1.6*r)),P(s-FORK_TRAIL,0,axis-.10),.036 if not CAR else .067,'chrome','gear')
-        bar('Trunnion',P(s-FORK_TRAIL,0,axis-.48),P(s-FORK_TRAIL,0,axis-.07),.06 if not CAR else .103,'white','gear')
+        piston_top=strut_base+.008 if ID=='c182t' else axis-.10
+        barrel_top=axis-(.22 if ID=='c182t' else .07)
+        bar('Oleo',p+Vector((FORK_TRAIL,0,1.6*r)),P(s-FORK_TRAIL,0,piston_top),.036 if not CAR else .067,'chrome','gear',j if ID=='c182t' else None)
+        bar('Trunnion',P(s-FORK_TRAIL,0,strut_base),P(s-FORK_TRAIL,0,barrel_top),.06 if not CAR else .103,'white','gear')
     else:
         base=Vector(P(s-(.31 if CAR else .15),y*.88 if PA else side*W*.43,a.belly+.11))
         foot=p+Vector((0,-side*r*(.724 if ID=='pa28' else max(.628,.49+.05/r) if DETAIL_GEAR else .456),.0))
@@ -1401,7 +1408,9 @@ if ID=='velise':
                   engine_access=('馬達檢查蓋','Motor inspection cover','モーター点検口'))
 if DETAIL_GEAR:
     deg=f'±{STEER_ANGLE:g}°'
-    if ID in PEDAL_LIMITS:
+    if ID=='c182t':
+        labels['steer']=('腳蹬轉向 · 行程示意','Pedal steering · illustrative travel','ペダル操向・動作例')
+    elif ID in PEDAL_LIMITS:
         pedal=PEDAL_LIMITS[ID][0]
         labels['steer']=(f'腳舵 ±{pedal}° · 含差動煞車 {deg}',f'Pedals ±{pedal}° · with brakes {deg}',f'ペダル ±{pedal}° · 差動ブレーキ併用 {deg}')
     elif ID=='da40':

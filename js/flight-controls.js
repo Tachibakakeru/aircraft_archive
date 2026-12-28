@@ -37,19 +37,19 @@ const FlightControls=(()=>{
     return steer*Math.max(0,1-gear/.15);
   }
   // Low-speed demonstrator only. Source and variant limits are recorded
-  // individually in models/blender/steering-48.md. Never infer an input
+  // in models/blender/steering-48.md and steering-17.md. Never infer an input
   // from a steerable wheel or from a neighbouring aircraft in the family.
   const pedalTypes=new Set([
     "citation","phenom100ex","phenom300ev","c408","an14",
     "c182","c206","c208","bonanza","baron","kingair260",
     "pa28","pilot100i","seminole","m350","m500","da42","da62","tbm910","tbm960",
-    "kodiak100","kodiak900","p2012","velise","explorer","sling2","slingtsi"
+    "kodiak100","kodiak900","p2012","velise","explorer","sling2","slingtsi",
+    "archerlx","archerdx","m700","c182t","kingair360","kingair360er"
   ]);
   const casterTypes=new Set(["da50","sr20","sr22","sr22t"]);
   const separateTypes=new Set([
     "citationxls","citationm2","citationcj3","citationcj4","praetor500e","praetor600e",
-    "f6x","f10x","denali","c182t","kingair360","kingair360er","archerlx","archerdx",
-    "m700","pc12pro","p2012stol"
+    "f6x","f10x","denali","pc12pro","p2012stol"
   ]);
   // [pedal authority, total range] in degrees. No tow limits. Some POHs
   // give only a combined range. In those cases travel is illustrative.
@@ -58,6 +58,14 @@ const FlightControls=(()=>{
     c208:[15,56],pa28:[20,20],pilot100i:[20,20],kodiak100:[17.5,55],
     tbm910:[20,28],tbm960:[20,28],
     p2012:[30,30]
+  };
+  // Mechanism confirmed, but no variant-specific pedal-only angle. Keep
+  // these normalized animations distinct from calibrated pedal authority.
+  const pedalDemo={
+    archerlx:{arc:20},archerdx:{arc:20}, // PA-28-181 combined arc including brakes
+    m700:{}, // 32-50-00: pushrods, bellcrank and bungee
+    c182t:{ratio:15/35}, // preserve the original rig's shorter pedal stroke as an illustration
+    kingair360:{},kingair360er:{} // B300 rig excludes additional brake-assisted caster
   };
   function pedalSetup(id,model){
     const control=model.controls?.find(c=>c.id==="steer");
@@ -68,6 +76,12 @@ const FlightControls=(()=>{
     }
     if(separateTypes.has(id)){
       control.label={zh:"前輪轉向 · 獨立示意",en:"Nose gear · separate demo",ja:"前輪操向・単独表示"};
+      // 30° in the P2012 brochure includes differential braking. Do not
+      // assign it to the pedals without the STOL AFM (2012/888).
+      if(id==="p2012stol"){
+        const fork=model.surfaces.find(s=>s.channel==="steer");
+        if(fork)fork.angle=Math.sign(fork.angle)*Math.PI/6;
+      }
       return {mode:"separate"};
     }
     if(!pedalTypes.has(id))return model.meta?.pedalSteering?{mode:"pedals",ratio:1}:null;
@@ -77,6 +91,12 @@ const FlightControls=(()=>{
       // The original twin fin normals turn the trailing edges to port for
       // positive rudder. The interior's right pedal already moves forward.
       for(const s of model.surfaces)if(s.channel==="rudder")s.angle=Math.abs(s.angle);
+    }
+    const demo=pedalDemo[id];
+    if(demo){
+      if(demo.arc)pivot.angle=Math.sign(pivot.angle)*demo.arc*Math.PI/180;
+      control.label={zh:"腳蹬轉向 · 行程示意",en:"Pedal steering · illustrative travel",ja:"ペダル操向・動作例"};
+      return {mode:"pedals",ratio:demo.ratio??1,illustrative:true};
     }
     const [pedal,total]=authority[id]||[];
     const max=Math.abs(pivot.angle)*180/Math.PI;

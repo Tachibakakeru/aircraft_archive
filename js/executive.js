@@ -184,11 +184,14 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     }
     if(!taxi.hidden){
       if(pedalViews.has(index)){
-        caption.textContent=ground?.mode==="caster"
-          ?lang("前輪自由偏轉 · 差動煞車","Free caster · differential brakes","前輪自由偏向・差動ブレーキ")
-          :ground?.ratio
-            ?lang("腳蹬連動前輪 · 點按回正","Pedal steering · Tap to center","ペダルで前輪操向・タップで中立")
-            :lang("方向舵腳蹬 · 前輪獨立示意","Pedals · separate nosewheel demo","ラダーペダル・前輪は単独表示");
+        if(ground?.mode==="caster")
+          caption.textContent=lang("前輪自由偏轉 · 差動煞車","Free caster · differential brakes","前輪自由偏向・差動ブレーキ");
+        else if(ground?.illustrative)
+          caption.textContent=lang("腳蹬連動前輪 · 行程示意","Pedal steering · illustrative travel","ペダルと前輪が連動・動作例");
+        else if(ground?.ratio)
+          caption.textContent=lang("腳蹬連動前輪 · 點按回正","Pedal steering · Tap to center","ペダルで前輪操向・タップで中立");
+        else
+          caption.textContent=lang("方向舵腳蹬 · 前輪獨立示意","Pedals · separate nosewheel demo","ラダーペダル・前輪は単独表示");
       }else caption.textContent=lang("拖曳握把或在握把上滾動 · 點按回正","Drag or scroll on the grip · Tap to center","グリップをドラッグ・スクロール · タップで中立");
       tip.hidden=true;
       return;

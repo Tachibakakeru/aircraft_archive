@@ -342,7 +342,7 @@ function loadData(){
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetchViewerJson(`models/${MODEL_ID}.json?v=${MODEL_ID==="citationlat"?502:MODEL_ID==="a343"?496:464}`).catch(() => null)
+  fetchViewerJson(`models/${MODEL_ID}.json?v=${MODEL_ID==="c182t"?504:MODEL_ID==="citationlat"?502:MODEL_ID==="a343"?496:464}`).catch(() => null)
 ]).then(([DATA, MODEL]) => init(DATA, MODEL || { parts: {}, anchors: {}, meta: {} }))
   .catch(error => {
     console.error("Viewer initialization failed",MODEL_ID,error);

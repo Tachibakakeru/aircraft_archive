@@ -14,6 +14,41 @@ const log=fs.readFileSync(process.argv[3]);
 const records=log.toString(log[0]===0xff?"utf16le":"utf8").replace(/^\uFEFF/,"")
   .split(/\r?\n/).filter(l=>l.startsWith("SIGHT ")).map(l=>JSON.parse(l.slice(6)));
 assert(records.length,"No sightline records. Run check_interior_sightlines.py first.");
+
+// v504 audit. Test the actual exported hinges separately from the UI's
+// normalized travel. These are scene limits, not operating data.
+for(const [id,degrees,ratio] of [
+  ["archerlx",20,1],["archerdx",20,1],["c182t",35,15/35],["m700",30,1],
+  ["kingair360",12,1],["kingair360er",12,1],["p2012stol",30,null],
+]){
+  const model=load("models/"+id+".json");
+  const ground=flight.pedalSetup(id,model);
+  assert.equal(ground.mode,ratio?"pedals":"separate",id);
+  assert.equal(!!ground.illustrative,!!ratio,id);
+  const labels=model.controls.find(c=>c.id==="steer").label;
+  for(const lang of ["zh","en","ja"])assert(labels[lang]&&!labels[lang].includes("°"),id);
+  const fork=model.surfaces.find(s=>s.channel==="steer");
+  assert(Math.abs(Math.abs(fork.angle)*180/Math.PI-degrees)<.001,id);
+  const sign=flight.rightSign(model);
+  for(let i=-50;i<=50;i++){
+    const x=i/50;
+    const link=(axis,t,gear,load)=>flight.linkedInput(ground.ratio,sign,axis,t,gear,load);
+    assert.equal(link("rudder",x,{now:.5,target:0}),undefined,id);
+    assert.equal(link("rudder",x,undefined,{target:1,now:0}),undefined,id);
+    if(!ratio){
+      assert.equal(link("rudder",x),undefined,id);
+      assert.equal(link("steer",x),undefined,id);
+      continue;
+    }
+    const [,u]=link("rudder",x);
+    assert(Math.abs(u-sign*ratio*x)<1e-9,id);
+    assert(Math.abs(link("steer",u)[1]-x)<1e-9,id);
+    assert(Math.abs(link("steer",x)[1])<=1,id);
+  }
+}
+for(const id of ["citationxls","citationm2","citationcj3","citationcj4","praetor500e","praetor600e","f6x","f10x","denali","pc12pro"]){
+  assert.equal(flight.pedalSetup(id,load("models/"+id+".json")).mode,"separate",id);
+}
 assert.equal(new Set(records.map(r=>r.id)).size,records.length,"Duplicate sightline records");
 for(const r of records){
   assert.equal(Object.keys(r.hits).length,r.targets,r.id+" hidden "+r.hidden);

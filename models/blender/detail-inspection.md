@@ -25,7 +25,7 @@
 |---|---|
 | [C172](<https://www.purdueaviationllc.com/storage/app/media/Forms/172S%20POH%20and%20AFM.compressed.pdf#page=235>) | 172S 腳舵 10°，含煞車 30° |
 | [C182](<https://spartanflightacademy.com/wp-content/uploads/2025/10/182T-poh.pdf#page=247>) | 182T 腳舵 11°，含煞車 29° |
-| [C182T](<https://americanflightschools.com/wp-content/uploads/2020/10/Cessna-182T-POH.pdf#page=191>) | T182T 腳舵 15°，含煞車 35° |
+| [C182T](<https://americanflightschools.com/wp-content/uploads/2020/10/Cessna-182T-POH.pdf#page=191>) | 原連結為 182T 手冊。T182T 只採示意比例，見 [v504](steering-17.md) |
 | [C206](<https://manualzz.com/doc/26615557/model-t206h>) | T206H 腳舵 15°，含煞車 35° |
 | [C208](<https://c-98.vilsystem.com/INSP_C-98/operacoes/POH%20C-98%20Caravinha/section%207%20-%20Airplane%20and%20Systems%20Descriptions.pdf#page=19>) | 208 腳舵 [15°](<https://pdfcoffee.com/mtm-cessna-c208-caravan-i-pdf-free.html>)，含煞車 56°，依手冊版本 |
 | [C208B](<https://africair.com/wp-content/uploads/2016/03/SD-Grand-Caravan-EX-Unit-5265-to-TBD-2016-Feb.pdf#page=12>) | 208B EX 腳舵 15°，含煞車 51.5° |
@@ -55,7 +55,7 @@
 | Aircraft Industries L 410 NG (`l410ng`) | 複核 | 主輪斜撐及扭力連桿補管路、接頭，H85 維修口增濾筒、凸緣細節。後貨門與客門共用控制。 | 襟翼 · 檢查蓋 · 輪艙門 · 客門 · 輪組 | [參考照片](https://www.e15.cz/byznys/doprava-a-logistika/aero-vodochody-bude-dodavat-podvozky-pro-kunovicke-letouny-l-410-1362026) |
 | Cessna 172 Skyhawk (`c172`) | 更新 | 輪罩內的前叉與軸套、減震支柱剪式連桿、主輪煞車管及行李艙繫留點。腳舵 ±10° · 含差動煞車 ±30°。 | 襟翼 · 檢查蓋 · 後艙門 · 客門 · 輪組 | [參考照片](https://www.controller.com/listing/for-sale/255069401/2019-cessna-172s-skyhawk-sp-piston-single-aircraft) |
 | Cessna 182 Skylane (`c182`) | 更新 | 核對前輪叉與轉向間隙，補輪圈、剪式連桿、煞車卡鉗及行李艙地板。腳舵 ±11° · 含差動煞車 ±29°。 | 襟翼 · 檢查蓋 · 後艙門 · 客門 · 輪組 | [參考照片](https://pilotweb.aero/aircraft/flight-test-cessna-182c-8377762/) |
-| Cessna Turbo Skylane (`c182t`) | 更新 | 核對前輪罩、剪式連桿、主輪煞車油管與行李艙內襯。腳舵 ±15° · 含差動煞車 ±35°。 | 襟翼 · 檢查蓋 · 後艙門 · 客門 · 輪組 | [參考照片](https://aircraftexchange.com/jet-aircraft-for-sale/details/7746/2006-cessna-182t-skylane-for-sale) |
+| Cessna Turbo Skylane (`c182t`) | 更新 | 轉向環與剪式連桿隨輪叉旋轉，腳蹬行程示意。 | 襟翼 · 檢查蓋 · 後艙門 · 客門 · 輪組 | [參考照片](https://commons.wikimedia.org/wiki/File:Cessna_T182T_Turbo_Skylane_cockpit_AERO_Friedrichshafen_2025-0675.jpg) |
 | Cessna Turbo Stationair HD (`c206`) | 更新 | 外露輪圈、前叉與支柱、煞車管夾及後艙繫留點。腳舵 ±15° · 含差動煞車 ±35°。 | 襟翼 · 檢查蓋 · 後艙門 · 客門 · 輪組 | [參考照片](https://www.hangar67.com/aircraft/1967-cessna-p206/39996) |
 | Cessna Caravan (`c208`) | 更新 | 前輪減震柱、叉臂與煞車管路。重定位引擎檢修蓋鉸鏈，複查後艙內襯。腳舵 ±15° · 含差動煞車 ±56°。 | 襟翼 · 檢查蓋 · 後艙門 · 客門 · 輪組 | [參考照片](https://www.aopa.org/news-and-media/all-news/2025/december/pilot/tricked-out-caravan) |
 | Cessna Grand Caravan EX (`c208b`) | 更新 | 加長機身與貨艙繫留點、前叉與剪式連桿。修正開蓋末段擦碰。腳舵 ±15° · 含差動煞車 ±51.5°。 | 襟翼 · 檢查蓋 · 前艙門 · 後艙門 · 客門 · 輪組 | [參考照片](https://www.arrowtrading.com/product-page/cessna-caravan-208b?lang=pt) |

@@ -760,3 +760,8 @@ A320neo 與 A321neo 共用建模程式。使用 Blender 依序執行 `tools/buil
 - [48 型逐架複核](models/blender/steering-48.md) 對照原先待查 5 型和同族 43 型。地面轉向分成腳蹬連動、自由偏轉、獨立示意。未能核實特定次型輸入裝置時保留獨立示意，不能根據前輪會轉動、官方宣傳圖或同系列資料推斷裝有手輪。
 - js/flight-controls.js 的 pedalSetup 在建立外部鉸鏈前設定低速轉角及符號。linkedInput 處理地面雙向輸入，收輪時腳蹬不放下起落架。保留 Latitude 的手輪與腳蹬混合。內部腳蹬按座位的實際左右順序處理推動方向，向上拖或滾表示踩下該側，單擊回正。切換左右座、回到機外應維持輸入。窄螢幕要確認兩支踏板與下方滑桿同時可見。
 - 重建用 tools/light_detail.py、tools/light_interiors.py、tools/executive_interiors.py，An-14 的踏桿接件在 tools/arc_regional.py。核對每一個活動踏板的全行程、近景和機外方向，再重匯座艙 Blender 與 GLB。擴大機外轉向行程要用 tools/check_pedal_steering.py 檢查中間角度的輪胎及輪叉接觸。驗證命令和證據限制見上表。
+
+## 地面轉向 v504 · 2026-12-28 20:17
+
+- [17 型逐機查核](models/blender/steering-17.md) 接續 v503。Archer LX、DX、M700 依維修手冊，T182T、King Air 360、360ER 依適用零件或序號交叉判讀，六型腳蹬在地面驅動前輪，三語顯示行程示意。原 48 型現為 33 型腳蹬連動、4 型自由偏轉、11 型獨立示意。無新增手輪。P2012 STOL 原廠系列型錄的 30° 包含煞車，先保留獨立，待 AFM 2012/888。
+- T182T 的轉向環、銷釘、剪式連桿及活塞須跟隨 fork。勿再將 182T 自然進氣版的手冊角度寫成增壓版實測。重建用 Blender 背景執行 tools/build_airframe_batch.py -- --export c182t。以 tools/check_pedal_steering.py 驗證 10 型全行程，再用 tools/check_detail_motion.py、tools/check_cockpit_drag.cjs 驗證操縱面、輪叉、腳蹬及地面限制。
