@@ -33,6 +33,30 @@ def handwheel(o, fixed, x, y, z, kind='bow', radius=.067, travel=1.16):
             (x,y+.015,z),(0,1,0),travel)
 
 
+def latitude_tiller(o, fixed, x, y, z):
+    # 680A pilot's ledge. A short fore/aft grip rather than an airliner rim.
+    # The wheel authority is specified separately in build_light_aircraft.
+    from executive_interiors import Parts
+    # Close-up camera: smooth the visible bezel and keep its index exposed.
+    for mat,bottom,top,r in [('charcoal',-.002,.009,.057),
+                             ('alloy',.009,.012,.054),
+                             ('bezel',.012,.015,.051)]:
+        fixed.rod(mat,(x,y+bottom,z),(x,y+top,z),r,48)
+    for i in range(-3,4):
+        t=i*.39
+        def tick(r):
+            return x+r*sin(t),y+.0155,z-r*cos(t)
+        fixed.rod('ivory' if i==0 else 'grey',tick(.034 if not i else .041),tick(.049),.0015,10)
+    g=Parts()
+    g.rod('dark',(x,y+.016,z),(x,y+.032,z),.026,36)
+    g.pad('bezel',(x,y+.034,z),(.042,.023,.082),.016,1,.006)
+    g.pad('rubber',(x,y+.048,z),(.039,.024,.093),.018,1,.008)
+    for side in (-1,1):
+        g.pad('alloy',(x,y+.045,z+side*.043),(.027,.016,.010),.005,1,.003)
+    g.pad('ivory',(x,y+.060,z-.030),(.004,.002,.015),.001,1,.0005)
+    o.joint(g,'Captain tiller','steer',(x,y+.016,z),(0,1,0),1.16)
+
+
 def fit_station(o, group):
     # Geometry in the local flight-deck frame. Different airframes in the
     # same family have different column positions and instrument heights.
@@ -147,6 +171,8 @@ def closeup(key,joint):
         dx,dy,dz=.06,.32,-.06
     elif key=='q400':
         dx,dy,dz=-.045,.15,-.105
+    elif key=='citationlat':
+        dx,dy,dz=.105,.281,.073
     elif key=='an71':
         dx,dy,dz=.012,.28,.018
     return dict(eye=[dx if x<0 else -dx,dy,dz],

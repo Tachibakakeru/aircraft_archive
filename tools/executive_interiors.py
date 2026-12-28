@@ -207,7 +207,11 @@ class Interior:
             if s.stick:
                 a.pad('bay',(sign*(w-.197),.619,-.281),(.178,.23,.335),.042,1)
             else:
-                a.pad('bay',(sign*(w-.05),.619,-.265),(.095,.23,.332),.028,1)
+                if self.id=='citationlat' and sign<0:
+                    # The outboard console ends below the pilot's steering ledge.
+                    a.pad('bay',(sign*(w-.05),.573,-.265),(.095,.138,.332),.028,1)
+                else:
+                    a.pad('bay',(sign*(w-.05),.619,-.265),(.095,.23,.332),.028,1)
             # Lower selector bank under the outboard displays.
             for n in range(3):
                 x=sign*(w*.79-n*.053)
@@ -1235,7 +1239,7 @@ def _exec_console(o,a):
     for d in (-1,1):
         # Sunken chart bin and interphone panel outboard of the seat.
         # Use the armrest mounting height for the side-stick versions.
-        x=d*(o.half-.081)
+        x=d*(o.half-(.113 if d<0 and k=='citationlat' else .081))
         if s.stick:
             a.pad('bay',(x,.558,.039),(.126,.354,.648),.033,1)
             a.pad('charcoal',(x,.732,.042),(.129,.031,.606),.021,1)
@@ -1245,6 +1249,9 @@ def _exec_console(o,a):
         y=.748 if s.stick else .679
         # Tiller-equipped flight decks only. Keep the swept grip outboard
         # of the stick and forward of the controller on the side ledge.
+        if d<0 and k=='citationlat':
+            from steering import latitude_tiller
+            latitude_tiller(o,a,x,y,-.178)
         if d<0 and k in ('g400','g500','g600','g700','g800','cl3500','cl650',
                          'global5500','global6500','global7500','global8000',
                          'f2000lxs','f900lx','citationlong'):
@@ -1276,9 +1283,10 @@ def _exec_console(o,a):
                         a.box('alloy',(x+.024*(i-1),y+.028,-.092+j*.027),(.017,.012,.019))
             a.pad('dark',(x,y+.036,.022),(.073,.037,.061),.021,1,.011)
         else:
+            start_z=-.070 if d<0 and k=='citationlat' else -.144
             for j in range(3):
-                a.pin('rubber',x,y,-.144+j*.051,.019,.018,1)
-                a.pin('grey',x,y+.016,-.144+j*.051,.012,.008,1)
+                a.pin('rubber',x,y,start_z+j*.051,.019,.018,1)
+                a.pin('grey',x,y+.016,start_z+j*.051,.012,.008,1)
         # Hood trim and dedicated vents outboard of the Pro Line faces.
         if typ in ('BD','BD7','CL','XLS','P','CJ','CJ4','LAT','LON'):
             wing=typ in ('P','CJ','CJ4','LAT','LON')

@@ -27,6 +27,15 @@ const FlightControls=(()=>{
     const s=model.surfaces?.find(s=>s.channel==="steer" && !/body|rear/i.test(s.id));
     return s && s.ax[1]*s.angle>0?-1:1;
   }
+  // Input and output use the external pivot's sign. Only aircraft with
+  // documented independent pedal authority add it to the tiller input.
+  function axleTravel(limits, steer, pedal, gear){
+    if(limits){
+      const degrees=steer*limits.tiller-pedal*limits.pedals;
+      steer=Math.max(-limits.limit,Math.min(limits.limit,degrees))/limits.tiller;
+    }
+    return steer*Math.max(0,1-gear/.15);
+  }
   function parts(details){
     const rows=[...details.querySelectorAll(".model-controls-group label")];
     if(!rows.length)return;
@@ -147,5 +156,5 @@ const FlightControls=(()=>{
     document.body.classList.add("axis-adjusting");
   },true);
   for(const name of ["pointerup","pointercancel","blur"])window.addEventListener(name,release);
-  return {parts,views,rightSign,taxiView};
+  return {parts,views,rightSign,taxiView,axleTravel};
 })();

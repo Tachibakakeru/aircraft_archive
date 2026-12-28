@@ -33,7 +33,7 @@ def local(v, scale=1):
     return Vector((v[0], -v[2], v[1])) * scale
 
 
-def pose(t):
+def pose(t, steer=0):
     result = {None: Matrix.Identity(4)}
     for k, s in rig.items():
         f = t
@@ -44,7 +44,7 @@ def pose(t):
         if id in LINES and s["channel"] in ("elevators","rudder","ailerons","trim"):
             f=2*t-1
         if s["channel"] in ("steer", "wheels"):
-            f = 0
+            f = steer if s["channel"] == "steer" else 0
         p = local(s["pv"], spec.size[0] / 12)
         transform = (
             result[s.get("parent")]
@@ -175,6 +175,19 @@ if id in LINES:
 pairs = [(x, y) for x, y in pairs if groups[x] and groups[y]]
 tables = {k: baked(groups[k]) for pair in pairs for k in pair}
 static = {k: tree(data, pose(0)) for k, data in tables.items() if set(data) == {None}}
+if id == 'citationlat':
+    angles = model['meta']['noseSteering']
+    assert angles == dict(tiller=81, pedals=7, limit=85)
+    assert abs(rig['steer']['angle'] * 180 / 3.141592653589793 - angles['tiller']) < .001
+    assert rig['leg_N']['motion'][1][0] >= .15  # Steering is neutral before folding.
+    axle = baked([o for o in objs if o.get('joint') in ('steer', 'wheel_N')])
+    obstacles = baked(group('Nose bay leaf', 'Cabin loft', 'Nose bay wall'))
+    assert set(axle) == {'steer','wheel_N'} and group('Nose bay leaf') and group('Cabin loft')
+    fixed = tree(obstacles, pose(0))
+    for degree in range(-angles['limit'], angles['limit'] + 1):
+        assert not fixed.overlap(tree(axle, pose(0, degree / angles['tiller']))), (id, degree)
+    print('PASS nose steering, -85 to +85 degrees')
+
 errors = {}
 for n in range(101):
     m = pose(n / 100)

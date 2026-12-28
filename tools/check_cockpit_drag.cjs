@@ -7,6 +7,9 @@ const script=fs.readFileSync("js/executive.js","utf8");
 const src=fs.readFileSync("js/cockpit-drag.js","utf8")+"\n"+fs.readFileSync("js/thrust.js","utf8");
 const from=(a,b)=>script.slice(script.indexOf(a),script.indexOf(b,script.indexOf(a)));
 const load=file=>JSON.parse(fs.readFileSync(file,"utf8"));
+const events={addEventListener(){}};
+const flight=Function("matchMedia","document","window",
+  fs.readFileSync("js/flight-controls.js","utf8")+"\nreturn FlightControls;")(()=>({}),events,events);
 const log=fs.readFileSync(process.argv[3]);
 const records=log.toString(log[0]===0xff?"utf16le":"utf8").replace(/^\uFEFF/,"")
   .split(/\r?\n/).filter(l=>l.startsWith("SIGHT ")).map(l=>JSON.parse(l.slice(6)));
@@ -113,12 +116,28 @@ for(const {id,hits:points} of records){
   if(id==="concorde")inputs.elevators=inputs.elevons;
   if(inputs.steer){
     const pivot=exterior.surfaces.find(s=>s.channel==="steer"&&!/body|rear/i.test(s.id));
-    inputs.steer.rightSign=pivot&&pivot.ax[1]*pivot.angle>0?-1:1;
+    const sign=inputs.steer.rightSign=flight.rightSign(exterior);
+    const spec=exterior.meta.noseSteering;
+    if(id==="citationlat"){
+      assert.deepEqual(spec,{tiller:81,pedals:7,limit:85});
+      assert.deepEqual(m.rig.filter(j=>j.channel==="steer").map(j=>j.id),["Captain tiller"]);
+      const degrees=(grip,pedal,gear=0)=>
+        -flight.axleTravel(spec,grip*sign,pedal,gear)*pivot.angle*180/Math.PI;
+      for(const side of [-1,1]){
+        for(const [grip,pedal,angle] of [[1,0,81],[0,1,7],[1,1,85],[1,-1,74],[.5,.5,44]]){
+          assert(Math.abs(degrees(grip*side,pedal*side)-side*angle)<1e-6);
+        }
+        assert(Math.abs(degrees(side,side,.075)-side*42.5)<1e-6);
+        assert(degrees(side,side,.15)===0);
+      }
+    }else if(!spec){
+      assert.equal(flight.axleTravel(spec,sign,1,0),sign);
+      assert(flight.axleTravel(spec,sign,1,.15)===0);
+    }
     let existing=m.labels?.some(words=>/tiller|轉向手輪/i.test(words.join(" ")));
     for(const j of m.rig.filter(j=>j.channel==="steer"&&j.view)){
       if(existing){existing=false;continue;}
-      const abs=pos=>pos.map((u,i)=>u+j.pv[i]);
-      m.views.push({eye:abs(j.view.eye),target:abs(j.view.target),fov:j.view.fov});
+      m.views.push(flight.taxiView(j));
     }
   }
   const wanted=new Set(m.rig.filter(j=>!/needle|tape bugs/i.test(j.id)).map(j=>j.channel));

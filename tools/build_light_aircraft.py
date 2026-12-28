@@ -1246,7 +1246,7 @@ def gear(side, tag):
     if front:
         rod("Wheel well clevis", p, p + Vector((0, 0, 0.137)), 0.065, "trim", "gear")
         rod("Trunnion", p - Vector((0, 0.15, 0)), p + Vector((0, 0.15, 0)), 0.046, "trim", "gear", k)
-        joint("steer", p, (0, 0, 1), rad(26), "steer", "gear", parent=k)
+        joint("steer", p, (0, 0, 1), rad(81 if MODEL=="citationlat" else 26), "steer", "gear", parent=k)
         k = "steer"
     leg = p.lerp(hub, .39 if POCKET and not front else .56)
     link = hub + Vector((0.52 * r if not front else 0, 0, r * (1.186 if POCKET or PILOT else .89)))
@@ -1427,6 +1427,9 @@ opts = dict(
     betaProp=TURBOPROP,
     takeoffFlaps=0.36,
 )
+if MODEL=="citationlat":
+    # 680A Specification & Description (PDF p. 13). Nose wheel angles, in degrees.
+    opts["noseSteering"] = dict(tiller=81, pedals=7, limit=85)
 if not JET:
     opts["propellerBlades"] = a.prop[0]
 c.SCALE = 12 / L

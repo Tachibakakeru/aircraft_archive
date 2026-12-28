@@ -342,7 +342,7 @@ function loadData(){
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetchViewerJson(`models/${MODEL_ID}.json?v=${MODEL_ID==="a343"?496:464}`).catch(() => null)
+  fetchViewerJson(`models/${MODEL_ID}.json?v=${MODEL_ID==="citationlat"?502:MODEL_ID==="a343"?496:464}`).catch(() => null)
 ]).then(([DATA, MODEL]) => init(DATA, MODEL || { parts: {}, anchors: {}, meta: {} }))
   .catch(error => {
     console.error("Viewer initialization failed",MODEL_ID,error);
@@ -900,8 +900,9 @@ function init(DATA, MODEL){
             amount = Math.max(amount, assist, articulation.ground.now);
           }
           if (pv.userData.channel === "steer" && articulation.gear) {
-            // Keep the axle centred while the leg is folding into the well.
-            amount *= Math.max(0, 1 - articulation.gear.now / .15);
+            // Centre the axle before folding, even if the rudder is still held.
+            amount = FlightControls.axleTravel(MODEL.meta?.noseSteering, amount,
+                articulation.rudder?.now || 0, articulation.gear.now);
           }
           // Released-stick pitch trim moves neutral, not the physical stops.
           if (pv.userData.pitchBias && articulation.trim) {
