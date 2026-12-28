@@ -15,18 +15,23 @@ const records=log.toString(log[0]===0xff?"utf16le":"utf8").replace(/^\uFEFF/,"")
   .split(/\r?\n/).filter(l=>l.startsWith("SIGHT ")).map(l=>JSON.parse(l.slice(6)));
 assert(records.length,"No sightline records. Run check_interior_sightlines.py first.");
 
-// v504–505 audit. Test the actual exported hinges separately from the UI's
+// v504–506 audit. Test the actual exported hinges separately from the UI's
 // normalized travel. These are scene limits, not operating data.
 for(const [id,degrees,ratio,lowSpeed=false] of [
   ["archerlx",20,1],["archerdx",20,1],["c182t",35,15/35],["m700",30,1],
   ["citationxls",20,1],["praetor500e",62,1,true],["praetor600e",62,1,true],
-  ["kingair360",12,1],["kingair360er",12,1],["p2012stol",30,null],
+  ["kingair360",12,1],["kingair360er",12,1],["p2012stol",30,1],
 ]){
   const model=load("models/"+id+".json");
   const ground=flight.pedalSetup(id,model);
-  assert.equal(ground.mode,ratio?"pedals":"separate",id);
-  assert.equal(!!ground.caption,lowSpeed,id);
-  assert.equal(!!ground.illustrative,!!ratio&&!lowSpeed,id);
+  assert.equal(ground.mode,"pedals",id);
+  assert.equal(!!ground.caption,lowSpeed||id==="p2012stol",id);
+  if(id==="p2012stol"){
+    assert.match(ground.caption.zh,/含煞車/);
+    assert.match(ground.caption.en,/brake/);
+    assert.match(ground.caption.ja,/制動/);
+  }
+  assert.equal(!!ground.illustrative,!lowSpeed,id);
   const labels=model.controls.find(c=>c.id==="steer").label;
   for(const lang of ["zh","en","ja"])assert(labels[lang]&&(lowSpeed?labels[lang].includes("±"+degrees+"°"):!labels[lang].includes("°")),id);
   const fork=model.surfaces.find(s=>s.channel==="steer");
@@ -39,11 +44,6 @@ for(const [id,degrees,ratio,lowSpeed=false] of [
     assert.equal(link("rudder",x,{now:0,target:1}),undefined,id);
     assert.equal(link("rudder",x,undefined,{target:0,now:.5}),undefined,id);
     assert.equal(link("rudder",x,undefined,{target:1,now:0}),undefined,id);
-    if(!ratio){
-      assert.equal(link("rudder",x),undefined,id);
-      assert.equal(link("steer",x),undefined,id);
-      continue;
-    }
     const [,u]=link("rudder",x);
     assert(Math.abs(u-sign*ratio*x)<1e-9,id);
     assert(Math.abs(link("steer",u)[1]-x)<1e-9,id);
@@ -51,9 +51,17 @@ for(const [id,degrees,ratio,lowSpeed=false] of [
   }
 }
 for(const id of ["citationm2","citationcj3","citationcj4","f6x","f10x","denali","pc12pro"]){
-  const ground=flight.pedalSetup(id,load("models/"+id+".json"));
+  const model=load("models/"+id+".json");
+  const ground=flight.pedalSetup(id,model);
   assert.equal(ground.mode,"separate",id);
-  assert.equal(!!ground.caption,id==="f6x"||id==="f10x",id);
+  for(const key of ["rudder","steer"])for(const value of [-1,0,1])
+    assert.equal(flight.linkedInput(ground.ratio,flight.rightSign(model),key,value),undefined,id);
+  assert.equal(!!ground.caption,["f6x","f10x","pc12pro"].includes(id),id);
+  if(id==="pc12pro"){
+    const fork=model.surfaces.find(s=>s.channel==="steer");
+    assert(Math.abs(fork.angle*180/Math.PI-53.82)<.01,id);
+    assert.match(ground.caption.zh,/獨立.*煞車/);
+  }
   if(ground.caption)for(const lang of ["zh","en","ja"])assert(ground.caption[lang],id);
 }
 assert.equal(new Set(records.map(r=>r.id)).size,records.length,"Duplicate sightline records");

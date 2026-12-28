@@ -19,7 +19,7 @@ ranges = dict(tbm910=28, tbm960=28, kodiak100=55, c182t=35, m700=30,
               archerlx=20, archerdx=20, kingair360=12, kingair360er=12, p2012stol=30,
               praetor500e=62, praetor600e=62, citationxls=20,
               citationm2=26, citationcj3=26, citationcj4=26,
-              f6x=60, f10x=60, denali=17, pc12pro=12)
+              f6x=60, f10x=60, denali=17, pc12pro=53.82)
 # These are display travel limits. No ground input is implied by this sweep.
 attachments = {
     'kingair360': {('Oleo', 'Hydraulic ram')},
@@ -62,6 +62,21 @@ for k,angle in ranges.items():
         for i in range(-100,101):
             t=pose(rig,part,{'steer':i/100})
             pos=v@t[:3,:3].T+t[:3,3]
+            if k=='pc12pro' and part=='wheel_N' and abs(i)==100:
+                # Recover the turning centre from the projected front axle
+                # and the main wheels. Radii are for steering WITH braking.
+                scale=m['meta']['overall']/12
+                axle=t[:3,:3]@np.array(rig[part]['ax'])
+                x,_,z=(t@np.array([*rig[part]['pv'],1]))[:3]
+                mains=np.array([rig['wheel_'+side]['pv'] for side in 'LR'])
+                cx=mains[:,0].mean()
+                cz=z+(cx-x)*axle[2]/axle[0]
+                radius=max(abs(mains[:,2]-cz))*scale
+                tip,_=geometry(m['parts']['wingtip'])
+                wing=max(np.hypot(tip[:,0]-cx,tip[:,2]-cz))*scale
+                print(k,i,'outside main / wing tip (m)',round(radius,4),round(wing,4),flush=True)
+                assert abs(radius-5.03)<.01, (k,i,radius)
+                assert abs(wing-10.86)<.05, (k,i,wing)
             h=tree(pos,f).overlap(bvh)
             if by_name:
                 hits[i]={(moving[a],static[b]) for a,b in h}

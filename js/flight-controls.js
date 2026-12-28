@@ -37,7 +37,7 @@ const FlightControls=(()=>{
     return steer*Math.max(0,1-gear/.15);
   }
   // Low-speed demonstrator only. Source and variant limits are recorded
-  // in models/blender/steering-{48,17,11}.md. Never infer an input
+  // in models/blender/steering-{48,17,11,8}.md. Never infer an input
   // from a steerable wheel or from a neighbouring aircraft in the family.
   const pedalTypes=new Set([
     "citation","phenom100ex","phenom300ev","c408","an14",
@@ -45,12 +45,12 @@ const FlightControls=(()=>{
     "pa28","pilot100i","seminole","m350","m500","da42","da62","tbm910","tbm960",
     "kodiak100","kodiak900","p2012","velise","explorer","sling2","slingtsi",
     "archerlx","archerdx","m700","c182t","kingair360","kingair360er",
-    "praetor500e","praetor600e","citationxls"
+    "praetor500e","praetor600e","citationxls","p2012stol"
   ]);
   const casterTypes=new Set(["da50","sr20","sr22","sr22t"]);
   const separateTypes=new Set([
     "citationm2","citationcj3","citationcj4",
-    "f6x","f10x","denali","pc12pro","p2012stol"
+    "f6x","f10x","denali","pc12pro"
   ]);
   // [pedal authority, total range] in degrees. No tow limits. Some POHs
   // give only a combined range. In those cases travel is illustrative.
@@ -67,6 +67,8 @@ const FlightControls=(()=>{
   const pedalDemo={
     archerlx:{arc:20},archerdx:{arc:20}, // PA-28-181 combined arc including brakes
     citationxls:{arc:20}, // 560XL training chapters 27/32. FSB groups Gen2 with XLS+.
+    // P2012 AMM 32-20-00. The 30° brochure arc includes brake assist.
+    p2012stol:{arc:30,combined:true},
     m700:{}, // 32-50-00: pushrods, bellcrank and bungee
     c182t:{ratio:15/35}, // preserve the original rig's shorter pedal stroke as an illustration
     kingair360:{},kingair360er:{} // B300 rig excludes additional brake-assisted caster
@@ -85,11 +87,24 @@ const FlightControls=(()=>{
       control.label=dfcs
         ?{zh:"數位前輪轉向 · 獨立示意",en:"Digital steering · separate demo",ja:"デジタル前輪操向・単独表示"}
         :{zh:"前輪轉向 · 獨立示意",en:"Nose gear · separate demo",ja:"前輪操向・単独表示"};
-      // 30° in the P2012 brochure includes differential braking. Do not
-      // assign it to the pedals without the STOL AFM (2012/888).
-      if(id==="p2012stol"){
+      if(id==="pc12pro"){
+        // Pilatus, Technical Data p. 38: a 5.03 m OUTSIDE main-wheel
+        // turning radius with brakes. This is a rolling-path illustration,
+        // not pedal travel or a measured steering stop. Project the
+        // inclined kingpin onto the horizontal plane (see steering-8.md).
         const fork=model.surfaces.find(s=>s.channel==="steer");
-        if(fork)fork.angle=Math.sign(fork.angle)*Math.PI/6;
+        const nose=model.surfaces.find(s=>s.id==="wheel_N");
+        const main=model.surfaces.find(s=>s.id==="wheel_R");
+        if(fork&&nose&&main){
+          const scale=model.meta.overall/12;
+          const wheelbase=Math.abs(nose.pv[0]-main.pv[0])*scale;
+          const radius=5.03-Math.abs(main.pv[2])*scale;
+          if(wheelbase>0&&radius>0&&Math.abs(fork.ax[1])>0){
+            fork.angle=Math.sign(fork.angle)*Math.atan2(wheelbase,radius*Math.abs(fork.ax[1]));
+            control.label={zh:"前輪迴轉 · 含煞車示意",en:"Turning path · brake assist",ja:"前輪旋回・制動併用例"};
+            return {mode:"separate",caption:{zh:"前輪獨立 · 含煞車示意",en:"Separate steering · brake assist",ja:"前輪は単独表示・制動併用例"}};
+          }
+        }
       }
       return {mode:"separate",caption:dfcs?control.label:null};
     }
@@ -104,6 +119,10 @@ const FlightControls=(()=>{
     const demo=pedalDemo[id];
     if(demo){
       if(demo.arc)pivot.angle=Math.sign(pivot.angle)*demo.arc*Math.PI/180;
+      if(demo.combined){
+        control.label={zh:"腳蹬轉向 · 含煞車示意",en:"Pedal steering · brake assist demo",ja:"ペダル操向・制動併用例"};
+        return {mode:"pedals",ratio:1,illustrative:true,caption:control.label};
+      }
       control.label={zh:"腳蹬轉向 · 行程示意",en:"Pedal steering · illustrative travel",ja:"ペダル操向・動作例"};
       return {mode:"pedals",ratio:demo.ratio??1,illustrative:true};
     }
