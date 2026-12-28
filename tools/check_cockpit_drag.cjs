@@ -24,7 +24,7 @@ const keys=new Set();
 const tellsNR=Function(from("  function showsRotorSpeed(","  function build(m)")+";return showsRotorSpeed;")();
 let hits=0,pairs=0,rotations=0,nr=0,tillers=0;
 const run=Function("THREE","m","inputs","camera","pool","assert",src+"\n"+`
-  const tillerViews=new Set([1]),surface={style:{},addEventListener(k,fn){this[k]=fn},setPointerCapture(){},getBoundingClientRect:()=>({left:21,top:14,width:1120,height:700})};
+  const index=1,pedalViews=new Set([1]),tillerViews=new Set([1]),surface={style:{},addEventListener(k,fn){this[k]=fn},setPointerCapture(){},getBoundingClientRect:()=>({left:21,top:14,width:1120,height:700})};
  const rightSign=inputs.steer?.rightSign??1;
  const model=m,active=true,deck={},dismissIntro=()=>{},custom=false,mfd={hidden:false},ga=false,flight=inputs,make=()=>({setAttribute(){}}),ray=new THREE.Raycaster();
  let system=false,zoom=1,pitch=0,yaw=0,lit=true,lightOn=false,tableTarget=0,engine=0,taps=0;
@@ -111,12 +111,38 @@ const run=Function("THREE","m","inputs","camera","pool","assert",src+"\n"+`
 for(const {id,hits:points} of records){
   const m=load("models/interiors/"+id+".json");
   const exterior=load("models/"+id+".json");
+  const ground=flight.pedalSetup(id,exterior);
+  if(ground)flight.pedalSides(m);
   const inputs=Object.fromEntries(exterior.controls.map(c=>[c.id,{...c,target:0}]));
   if(m.rotor)for(const k of ["ailerons","elevators"])inputs[k]={min:-1,max:1,target:0};
   if(id==="concorde")inputs.elevators=inputs.elevons;
   if(inputs.steer){
     const pivot=exterior.surfaces.find(s=>s.channel==="steer"&&!/body|rear/i.test(s.id));
     const sign=inputs.steer.rightSign=flight.rightSign(exterior);
+    if(ground){
+      const pedals=m.rig.filter(j=>j.channel==="rudder");
+      assert.equal(pedals.length,id==='an14'?2:4,id);
+      const link=(key,u,gear)=>flight.linkedInput(ground.ratio,sign,key,u,gear);
+      for(const side of [-1,1]){
+        assert.equal(link("rudder",side,{target:1,now:0}),undefined);
+        assert.equal(link("rudder",side,{target:0,now:.2}),undefined);
+        if(ground.mode==="pedals"){
+          const [key,u]=link("rudder",side);
+          assert.equal(key,"steer");
+          assert(-side*u*pivot.angle*pivot.ax[1]>0,id+" wrong fork direction");
+          assert.equal(link("steer",u)[1],side);
+          assert.equal(link("steer",side*sign)[1],side);
+          for(const fin of exterior.surfaces.filter(s=>s.channel==="rudder")){
+            assert(fin.angle*fin.ax[1]>0,id+" fin sign");
+          }
+          const angle=({tbm910:20,tbm960:20,kodiak100:17.5,citation:20,c182:11,c208:15,an14:10})[id];
+          if(angle)assert(Math.abs(Math.abs(u*pivot.angle)*180/Math.PI-angle)<.001,id);
+        }else{
+          assert.equal(link("rudder",side),undefined);
+          assert.equal(link("steer",side),undefined);
+        }
+      }
+    }
     const spec=exterior.meta.noseSteering;
     if(id==="citationlat"){
       assert.deepEqual(spec,{tiller:81,pedals:7,limit:85});
@@ -210,6 +236,32 @@ for(const {id,hits:points} of records){
     s.onpointermove({...second,clientX:down.clientX+109});s.onpointercancel(second);
     move(46,0);s.onlostpointercapture(down);
     assert.equal(t.getStroke(key)[0],start);
+    if(ground&&key==="rudder"){
+      const foot=down;
+      const wheel={...foot,timeStamp:hits*500,deltaMode:0,deltaY:-100,preventDefault(){}};
+      const order=m.rig.filter(r=>r.channel==="rudder").sort((a,b)=>a.pv[0]-b.pv[0]);
+      const direction=order.indexOf(j)%2?1:-1;
+      // The plate, including overhead pivots and the sliding An-14,
+      // must move away from the seat when pressed.
+      let travel=0;
+      for(const m of pool.filter(mesh=>mesh.userData.joint===j)){
+        const position=m.geometry.getAttribute("position");
+        for(let i=0;i<position.count;i++){
+          const v=new THREE.Vector3().fromBufferAttribute(position,i);
+          const z=v.z;
+          v.sub(new THREE.Vector3(...j.pv)).applyAxisAngle(new THREE.Vector3(...j.ax),j.angle*direction);
+          const displacement=v.z+j.pv[2]-z+(j.slide?.[2]||0)*direction;
+          if(Math.abs(displacement)>Math.abs(travel))travel=displacement;
+        }
+      }
+      assert(travel<-.01,id+" pedal geometry "+name);
+      const before=t.camera();
+      s.wheel(wheel);
+      assert.equal(t.getStroke(key)[0],direction*.1,id+" wheel up "+name);
+      s.wheel({...wheel,deltaY:100,timeStamp:wheel.timeStamp+50});
+      assert.equal(t.getStroke(key)[0],0,id+" wheel down "+name);
+      assert.deepEqual(t.camera(),before);
+    }
     if(key==="steer"){
       const camera=t.camera();
       const wheel={...down,timeStamp:10,deltaMode:0,deltaY:-100,preventDefault(){}};

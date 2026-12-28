@@ -372,6 +372,8 @@ def pedals(o,c,side):
             for u in seq(-.05,.05,12):
                 p.pin('rubber',a+u,y,z,.024,.004,0)
             p.line('arSage',.011,(a-d*.064,y,z),(a-d*.064,.244,z-.073),(a-d*.039,.329,z-.089))
+            # A short return carries the toe tube to the inboard crank.
+            p.rod('arSage',(a-d*.064,.244,z-.073),(a-d*.037,y+.134,z-.06),.011)
             p.pin('arMetal',a-.041,y+.134,z-.06,.013,.082,0)
         elif c in (COLT,CASH):
             p.pin(RIM,a-width/2,y,z,.021,width,0)

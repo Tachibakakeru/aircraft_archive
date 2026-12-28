@@ -631,3 +631,9 @@ A320neo 與 A321neo 共用建模程式。使用 Blender 依序執行 `tools/buil
 - 手輪與輪胎角度為展示比例。改建時檢查手輪全行程、相鄰桿件與固定板、視線和可拖曳範圍，重跑 check_executive_interiors.py、check_interior_sightlines.py、check_cockpit_drag.cjs 和 check_thrust.cjs。航空小知識 tiller 直達 A380 手輪視角，調整順序後須重測該連結。
 - v501 手輪拖曳及滾輪以抓到的握把在畫面上的移動方向為準，依鉸鏈、轉向符號與視角換算，勿將兩席鏡像握把一律設成同一方向。滑桿仍以機體左負右正表示。檢查 A380 第 19、20 視角與獨立 A350-900，空白處仍應可縮放。
 - v502 起，機內外是否有轉向滑桿與座艙是否裝有獨立手輪分開統計。證據與待核對機型見 [前輪轉向手輪查核](models/blender/steering-audit.md)。Latitude 680A 的第 10 個座艙鏡位是機長側手輪。手輪、方向舵腳蹬與合用時的 ±81°、±7°、±85° 均指前輪角度。以 meta.noseSteering 和 FlightControls.axleTravel 在前輪混合，保留手輪的獨立位置。其他機型不直接套用這組數據。
+
+### v503 座艙腳蹬和地面轉向
+
+- [48 型逐架複核](models/blender/steering-48.md) 對照原先待查 5 型和同族 43 型。地面轉向分成腳蹬連動、自由偏轉、獨立示意。未能核實特定次型輸入裝置時保留獨立示意，不能根據前輪會轉動、官方宣傳圖或同系列資料推斷裝有手輪。
+- js/flight-controls.js 的 pedalSetup 在建立外部鉸鏈前設定低速轉角及符號。linkedInput 處理地面雙向輸入，收輪時腳蹬不放下起落架。保留 Latitude 的手輪與腳蹬混合。內部腳蹬按座位的實際左右順序處理推動方向，向上拖或滾表示踩下該側，單擊回正。切換左右座、回到機外應維持輸入。窄螢幕要確認兩支踏板與下方滑桿同時可見。
+- 重建用 tools/light_detail.py、tools/light_interiors.py、tools/executive_interiors.py，An-14 的踏桿接件在 tools/arc_regional.py。核對每一個活動踏板的全行程、近景和機外方向，再重匯座艙 Blender 與 GLB。擴大機外轉向行程要用 tools/check_pedal_steering.py 檢查中間角度的輪胎及輪叉接觸。驗證命令和證據限制見上表。

@@ -1,6 +1,6 @@
 // Cutaway, in metres. Share the exterior flight controls but keep its
 // geometry out of the flight deck, so looking outside never crosses a shell.
-function createExecutive(id, title, renderer, flight, power, command, enter, leave, interiorType, readJson, rightSign=1) {
+function createExecutive(id, title, renderer, flight, power, command, enter, leave, interiorType, readJson, rightSign=1, ground=null) {
   const airliner=interiorType==="airliner",rotor=interiorType==="rotor",archive=interiorType==="archive";
   const ga=interiorType==="ga"||archive;
   const custom=rotor||ga;
@@ -83,10 +83,10 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
   access.onclick=()=>open(0);
   const tabs=labels.map((words,i)=>button(nav,words,()=>open(i)));
   const refreshViews=FlightControls.views(deck,nav,tabs,labels,open);
-  const tillerViews=new Set();
+  const tillerViews=new Set(),pedalViews=new Set();
   const taxi=make(actions,"div","ex-taxi");
   taxi.hidden=true;
-  const centreSteering=button(taxi,["回正","Straight","直進"],()=>send("steer",0));
+  const centreSteering=button(taxi,["回正","Straight","直進"],()=>send(pedalViews.has(index)?"rudder":"steer",0));
   const lever=make(actions,"div","ex-sliders");
   const group=make(actions,"div","ex-switches");
   const sliders = {};
@@ -105,6 +105,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       const meter=make(row,"input","");
       meter.type="range";meter.min=(inputs[key]?.min??(cyclic[key]?-1:0))*100;meter.max=100;
       name.id="ex-label-"+key;
+      meter.value=0;
       meter.setAttribute("aria-labelledby",name.id);
       const out=make(row,"output","");
       meter.oninput=()=>send(key,Number(meter.value)/100);
@@ -182,7 +183,13 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
         +(model.thrust.reverse!=="none"?lang("，向下拉動反推桿"," · pull down for reverse","・下に引いて逆推力"):"");
     }
     if(!taxi.hidden){
-      caption.textContent=lang("拖曳握把或在握把上滾動 · 點按回正","Drag or scroll on the grip · Tap to center","グリップをドラッグ・スクロール · タップで中立");
+      if(pedalViews.has(index)){
+        caption.textContent=ground?.mode==="caster"
+          ?lang("前輪自由偏轉 · 差動煞車","Free caster · differential brakes","前輪自由偏向・差動ブレーキ")
+          :ground?.ratio
+            ?lang("腳蹬連動前輪 · 點按回正","Pedal steering · Tap to center","ペダルで前輪操向・タップで中立")
+            :lang("方向舵腳蹬 · 前輪獨立示意","Pedals · separate nosewheel demo","ラダーペダル・前輪は単独表示");
+      }else caption.textContent=lang("拖曳握把或在握把上滾動 · 點按回正","Drag or scroll on the grip · Tap to center","グリップをドラッグ・スクロール · タップで中立");
       tip.hidden=true;
       return;
     }
@@ -289,6 +296,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
   }
 
   function build(m){
+    if(ground)FlightControls.pedalSides(m);
     if(m.thrust){
       thrustUI=fitQuadrant(m.thrust);
       lever.hidden=true;
@@ -328,6 +336,20 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
         doors.set(key,button(group,label?.zh?[label.zh,label.en,label.ja]:text,()=>toggleDoor(key)));
       }
     }
+    if(!custom&&!m.airliner&&m.rig.some(j=>j.channel==="rudder")){
+      addSliders([["rudder",["方向舵腳蹬","Rudder pedals","ラダーペダル"]]]);
+      // The eight-view decks have one unused tab. Reuse it before appending.
+      const seats=[["左座腳蹬","Left seat pedals","左席ペダル"],["右座腳蹬","Right seat pedals","右席ペダル"]];
+      seats.forEach((words,seat)=>{
+        const i=m.views.length-2+seat;
+        pedalViews.add(i);
+        if(tabs[i])labels[i].splice(0,3,...words);
+        else {
+          labels[i]=words;
+          tabs[i]=button(nav,words,()=>open(i));
+        }
+      });
+    }
     const wheel=m.rig.find(j=>j.channel==="steer");
     const tillerWords=["前輪轉向手輪","Steering tiller","前輪操向ハンドル"];
     if(inputs.steer&&!m.gallery){
@@ -353,6 +375,9 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     for(const words of (custom?m.labels:m.extraLabels)||[]){
       const i=labels.push(words)-1;
       tabs.push(button(nav,words,()=>open(i)));
+    }
+    if(custom&&ground&&sliders.rudder){
+      labels.forEach(([zh],i)=>{if(zh.includes("腳蹬"))pedalViews.add(i);});
     }
     if(wheel&&inputs.steer){
       const existing=labels.findIndex(words=>/tiller|轉向手輪/i.test(words.join(" ")));
@@ -462,6 +487,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     zoom=1;
     light.position.set(view.eye[0],view.eye[1]+.12,view.eye[2]-.07);
     eye.position.copy(camera.position);
+    eye.intensity=pedalViews.has(index) ? .78 : .25;
   }
   async function open(i){
     if(!Number.isInteger(i)||i<0||(model&&i>=labels.length))return;
@@ -478,7 +504,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       hint.textContent=lang("載入艙內模型…","Loading interior…","機内を読み込み中…");
       hint.hidden=false;
       try {
-        if(!request)request=readJson("models/interiors/"+id+".json?v="+(id==="citationlat"?502:500))
+        if(!request)request=readJson("models/interiors/"+id+".json?v=503")
           .then(m=>{build(m);model=m;});
         await request;
       }catch(e){
@@ -495,15 +521,17 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       tab.setAttribute("aria-pressed",String(j===index));
     }
     const atWheel=tillerViews.has(index)||tillerViews.size>0&&/窗側設備|側桿與窗側台/.test(labels[index][0]);
-    taxi.hidden=!atWheel;
-    if(sliders.steer){
-      const row=sliders.steer[0].parentNode;
-      if(atWheel)taxi.insertBefore(row,centreSteering);
+    const atPedals=pedalViews.has(index);
+    taxi.hidden=!(atWheel||atPedals);
+    for(const key of ["steer","rudder"]){
+      if(!sliders[key])continue;
+      const row=sliders[key][0].parentNode;
+      if(key==="steer"?atWheel:atPedals)taxi.insertBefore(row,centreSteering);
       else if(row.parentNode===taxi)lever.insertBefore(row,lever.querySelector("button"));
     }
     const pedestal=thrustUI&&/thrust|power|quadrant|pedestal|throttle|推力|動力|反推|go.around|復飛|重飛|TO.?GA|反槳/i.test(labels[index].join(" "));
     const cabin=index>=5&&!pedestal&&!atWheel;
-    if(thrustUI)thrustUI.rail.hidden=cabin||atWheel;
+    if(thrustUI)thrustUI.rail.hidden=cabin||atWheel||atPedals;
     // Some rotorcraft have extra overhead, pedal or cyclic stations after
     // the rear views. Keep the controls accessible from those stations too.
     avionics.hidden=controls.hidden=!!model.gallery||cabin&&!custom;
@@ -511,7 +539,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       translations.find(([el])=>el===lamp)[1]=["展開剖面","Expand section","断面を開く"];
     }
     mfd.hidden=(cabin&&!custom)||!model.displays.some(p=>ga?gaHasSystems(p.kind):rotor?!["dial","standby","mcp"].includes(p.kind):p.kind==="eng"||p.kind==="nav");
-    if(atWheel||pedestal||(!ga&&(cabin||index===4||index===0)))lever.hidden=true;
+    if(atWheel||atPedals||pedestal||(!ga&&(cabin||index===4||index===0)))lever.hidden=true;
     fold.hidden=model.trayView!=null ? index!==model.trayView : custom||index!==7;
     for(const motion of Object.values(cabinParts))motion.button.hidden=index!==motion.view;
     updateLabels();lights();orient();
@@ -676,6 +704,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     drag=fingers.size ? {...fingers.values().next().value,yaw,pitch,moved:true} : null;
     describe(null);
     if(!tap||!model||!action)return;
+    if(action==="rudder"&&pedalViews.has(index)){send("rudder",0);return;}
     if(action==="steer")send("steer",0);
     if(action==="table"||action==="vent")toggleTable();
     if(cabinParts[action])togglePart(cabinParts[action]);
@@ -698,13 +727,13 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       send(action,value>.4?-.65:value<-.4?0:.65);
     }
   };
-  const turnWheel=CockpitDrag.steeringWheel(grab,delta=>{
-    send("steer",limit(getStroke("steer")[0]+delta,-1,1));
+  const turnWheel=CockpitDrag.steeringWheel(grab,(delta,key)=>{
+    send(key,limit(getStroke(key)[0]+delta,-1,1));
   });
   surface.addEventListener("wheel",e=>{
     e.preventDefault();
     if(drag)return;
-    if(inputs.steer&&tillerViews.size&&turnWheel(e)){
+    if((inputs.steer&&tillerViews.size||pedalViews.has(index))&&turnWheel(e)){
       describe(null);
       return;
     }
@@ -715,7 +744,11 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     const view=model.views[index];
     const aspect=innerWidth/innerHeight;
     camera.rotation.set(pitch,yaw,0,"YXZ");
-    const fov=Math.min(99,view.fov+(aspect<1?21:0));
+    // Keep the full swept pair in frame on narrow screens. A normal
+    // cockpit view has much more distance to the nearest control.
+    const halfWidth=pedalViews.has(index)&&!custom ? (model.deck==="diamond"?1.43:.93) : 0;
+    const fov=Math.max(Math.min(99,view.fov+(aspect<1?21:0)),
+      Math.min(152,2*Math.atan(halfWidth/aspect)*180/Math.PI));
     if(camera.fov!==fov||camera.aspect!==aspect||camera.zoom!==zoom){
       camera.fov=fov;camera.aspect=aspect;camera.zoom=zoom;camera.updateProjectionMatrix();
     }

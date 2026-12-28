@@ -36,6 +36,75 @@ const FlightControls=(()=>{
     }
     return steer*Math.max(0,1-gear/.15);
   }
+  // Low-speed demonstrator only. Source and variant limits are recorded
+  // individually in models/blender/steering-48.md. Never infer an input
+  // from a steerable wheel or from a neighbouring aircraft in the family.
+  const pedalTypes=new Set([
+    "citation","phenom100ex","phenom300ev","c408","an14",
+    "c182","c206","c208","bonanza","baron","kingair260",
+    "pa28","pilot100i","seminole","m350","m500","da42","da62","tbm910","tbm960",
+    "kodiak100","kodiak900","p2012","velise","explorer","sling2","slingtsi"
+  ]);
+  const casterTypes=new Set(["da50","sr20","sr22","sr22t"]);
+  const separateTypes=new Set([
+    "citationxls","citationm2","citationcj3","citationcj4","praetor500e","praetor600e",
+    "f6x","f10x","denali","c182t","kingair360","kingair360er","archerlx","archerdx",
+    "m700","pc12pro","p2012stol"
+  ]);
+  // [pedal authority, total range] in degrees. No tow limits. Some POHs
+  // give only a combined range. In those cases travel is illustrative.
+  const authority={
+    citation:[20,20],an14:[10,10],c182:[11,29],c206:[15,35],
+    c208:[15,56],pa28:[20,20],pilot100i:[20,20],kodiak100:[17.5,55],
+    tbm910:[20,28],tbm960:[20,28],
+    p2012:[30,30]
+  };
+  function pedalSetup(id,model){
+    const control=model.controls?.find(c=>c.id==="steer");
+    if(!control)return null;
+    if(casterTypes.has(id)){
+      control.label={zh:"前輪自由偏轉 · 差動煞車示意",en:"Free caster · differential braking",ja:"前輪自由偏向・左右ブレーキ差の例"};
+      return {mode:"caster"};
+    }
+    if(separateTypes.has(id)){
+      control.label={zh:"前輪轉向 · 獨立示意",en:"Nose gear · separate demo",ja:"前輪操向・単独表示"};
+      return {mode:"separate"};
+    }
+    if(!pedalTypes.has(id))return model.meta?.pedalSteering?{mode:"pedals",ratio:1}:null;
+    const pivot=model.surfaces.find(s=>s.channel==="steer");
+    if(!pivot||!model.controls.some(c=>c.id==="rudder"))return null;
+    if(id==="an14"){
+      // The original twin fin normals turn the trailing edges to port for
+      // positive rudder. The interior's right pedal already moves forward.
+      for(const s of model.surfaces)if(s.channel==="rudder")s.angle=Math.abs(s.angle);
+    }
+    const [pedal,total]=authority[id]||[];
+    const max=Math.abs(pivot.angle)*180/Math.PI;
+    // TBM and Kodiak extended arcs have separate mesh clearance checks.
+    const arc=total||max;
+    if(total)pivot.angle=Math.sign(pivot.angle)*arc*Math.PI/180;
+    if(pedal){
+      const degrees=" ±"+pedal+"°";
+      const combined=degrees+" / ±"+total+"°";
+      control.label=total>pedal
+        ?{zh:"腳蹬／含煞車"+combined,en:"Pedals / with brakes"+combined,ja:"ペダル／制動併用"+combined}
+        :{zh:"腳蹬轉向"+degrees,en:"Pedal steering"+degrees,ja:"ペダル操向"+degrees};
+    }
+    return {mode:"pedals",ratio:pedal?Math.min(1,pedal/arc):1};
+  }
+  function pedalSides(cabin){
+    // Flight decks face -Z. A foot on the right of each pair travels
+    // forward for right rudder, regardless of overhead or floor pivots.
+    const pedals=cabin.rig.filter(j=>j.channel==="rudder").sort((a,b)=>a.pv[0]-b.pv[0]);
+    if(pedals.length===2||pedals.length===4)
+      pedals.forEach((joint,i)=>{joint.foot=i%2?1:-1;});
+  }
+  function linkedInput(ratio,sign,key,value,gear,loading){
+    if(!ratio)return;
+    if(key==="steer")return ["rudder",Math.max(-1,Math.min(1,value*sign/ratio))];
+    if(key==="rudder"&&!gear?.target&&!gear?.now&&!loading?.target&&!loading?.now)
+      return ["steer",value*sign*ratio];
+  }
   function parts(details){
     const rows=[...details.querySelectorAll(".model-controls-group label")];
     if(!rows.length)return;
@@ -156,5 +225,5 @@ const FlightControls=(()=>{
     document.body.classList.add("axis-adjusting");
   },true);
   for(const name of ["pointerup","pointercancel","blur"])window.addEventListener(name,release);
-  return {parts,views,rightSign,taxiView,axleTravel};
+  return {parts,views,rightSign,taxiView,axleTravel,pedalSetup,pedalSides,linkedInput};
 })();

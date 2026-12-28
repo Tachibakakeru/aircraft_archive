@@ -4,7 +4,7 @@ Dimensions in metres, looking ahead along -Z. Use the parent's kits so that
 all the small fittings of a given material share one draw call per assembly.
 """
 from math import sin, cos, pi, tau
-from executive_interiors import arc
+from executive_interiors import arc, Parts
 
 SIDES=(-1,1)
 PISTON=('sky','skylane','station')
@@ -26,9 +26,19 @@ def taper(a,mat,x,y,z,w,h,wt,depth,corner=.012):
                 for dy,width in ((-h/2,w),(-h*.36,w),(h*.32,wt),(h/2,wt*.9))])
 
 
+PEDAL_DECKS={
+    'c182','c182t','c206','c208','bonanza','baron',
+    'kingair260','kingair360','kingair360er',
+    'archerlx','archerdx','pilot100i','seminole','m350','m500','m700',
+    'sr20','sr22','sr22t','da42','da50','da62',
+    'tbm910','tbm960','kodiak100','kodiak900','pc12pro',
+}
+
+
 def footwell(o,a,side):
-    """Pedals in front of the firewall returns. The archives have no light
-    rudder channel. The heel rests, stirrups and pivots are stationary."""
+    """Keep the floor pads and adjustment rail still during rudder travel."""
+    fixed=a
+    moving=o.id in PEDAL_DECKS
     d=o.s.deck
     piper=d in ('pa28','pa44')
     diamond=d=='diamond'
@@ -40,15 +50,17 @@ def footwell(o,a,side):
     span=.079 if piper else .087 if diamond else .082
     z=-.466 if diamond else -.449
     if o.id in ('da50','da62'):
-        # Adjustable pedal carrier, kept static in the light viewer.
+        # Move tread aft of the bulkhead at -.530 even at full deflection.
+        z=-.431
         a.box('ink',(base,.013,-.392),(.078,.01,.259))
         a.pin('alloy',base,.072,-.521,.026,.216)
         a.pin('bezel',base,.072,-.362,.032,.072)
-        a.pin('zinc',base-.144,.071,-.463,.017,.288,0)
-        a.pin('alloy',base-.102,.113,-.462,.011,.204,0)
+        a.pin('zinc',base-.144,.071,-.506,.017,.288,0)
+        a.pin('alloy',base-.102,.113,-.518,.011,.204,0)
     for lr in SIDES:
         x=base+lr*span
-        a.box('zinc',(x,.019,z+.078),(.099,.013,.083))
+        fixed.box('zinc',(x,.019,z+.078),(.099,.013,.083))
+        a=Parts() if moving else fixed
         for u in SIDES:
             a.rod('charcoal',(x+.038*u,.023,z-.041),(x+.048*u,.181,z),.011)
         a.pin('alloy',x-.059,.097,z-.008,.011,.118,0)
@@ -98,6 +110,8 @@ def footwell(o,a,side):
             for j in range(6):a.box('charcoal',(x,.09+j*.025,z+.017),(.124,.006,.006))
             for j in (-1,0,1):a.box('charcoal',(x+j*.037,.15,z+.017),(.006,.144,.006))
             a.pin('bezel',x-.068,.071,z+.013,.014,.136,0)
+        if moving:
+            o.pedal(a,side,lr,(x,.023,z-.041),.155)
 
 
 def wheel(o,b,pv,r):

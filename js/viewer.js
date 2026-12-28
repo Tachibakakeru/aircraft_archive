@@ -375,6 +375,7 @@ function init(DATA, MODEL){
     });
   }
   // Span in viewer units. The original ASK 21 predates the sailplane metadata.
+  const ground=FlightControls.pedalSetup(MODEL_ID, MODEL);
   const gliderSpan = MODEL.meta?.sailplane || (MODEL_ID === "ask21" ? 24.38 : 0);
   const PARTS = DATA.parts || {};
   const PART_ORDER = DATA.partOrder || Object.keys(PARTS);
@@ -2047,11 +2048,9 @@ function init(DATA, MODEL){
   }
   function setGroundChannel(id, value, animate = false){
     setChannel(id, value, animate);
-    // Opposite hinge signs point the fork and rudder trailing edge to the
-    // same side. Only apply to ground inputs, never to a saved flight pose.
-    if (MODEL.meta?.pedalSteering && (id === "steer" || id === "rudder")){
-      setChannel(id === "steer" ? "rudder" : "steer", -value, animate);
-    }
+    // Follow only deliberate ground inputs. A stored airborne pose must not lower the gear.
+    const link=FlightControls.linkedInput(ground?.ratio,steeringSign,id,value,articulation.gear,articulation.loading);
+    if(link)setChannel(link[0],link[1],animate);
   }
   function showReverseTravel(state){
     const control=channelInputs.get("reverse");
@@ -2202,7 +2201,7 @@ function init(DATA, MODEL){
         }
         setGroundChannel(c.id, value);
         if (["reverse","gear","loading","fan_cowl","engine_access","mast","pitch","wing_fold","propbrake"].includes(c.id)) executive?.syncThrust();
-        if (deployChannels.includes(c.id) || (c.id==="steer" && MODEL.meta?.pedalSteering)) syncDeploy();
+        if (deployChannels.includes(c.id) || (c.id==="steer" && ground?.ratio)) syncDeploy();
       });
       let readout;
       if (GROUPED_CONTROLS){
@@ -2718,7 +2717,7 @@ function init(DATA, MODEL){
       pauseViewForControls();
       deselect();
       closeViewPanels(document.getElementById("executive-open"));
-    },updateURL, DATA.interior,fetchViewerJson,steeringSign
+    },updateURL, DATA.interior,fetchViewerJson,steeringSign,ground
   ) : null;
   const roomParam = ["airliner","rotor","ga","archive"].includes(DATA.interior) ? "interior" : "cabin";
   if (executive && params.has(roomParam)) executive.open(Number(params.get(roomParam))-1);

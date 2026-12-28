@@ -23,6 +23,7 @@ def collision(k, steps):
     ga=m.get('ga',False) or archive
     limits={c['id']:c['min'] for c in exterior['controls']}
     gallery=k=='c939' and m.get('gallery')
+    pedals={j['id'] for j in m['rig'] if j['channel']=='rudder' and not (ga or rotor or airliner)}
     if gallery:
         assert archive and not m['displays'] and not m['engines'] and not m['seats']
         assert len(m['views'])==len(m['labels'])>=10 and len(m['study'])==3
@@ -37,7 +38,7 @@ def collision(k, steps):
         assert {'flaps', 'elevators', 'ailerons'} <= channels
         if not light and not airliner:
             assert {'spoilers','gear'} <= channels
-        assert len(m['views']) in ([11+len(m.get("extraLabels",[]))] if airliner else [8,9])
+        assert len(m['views']) in ([11+len(m.get("extraLabels",[]))] if airliner else [10,11] if pedals else [8,9])
         assert sum(d['kind']=='pfd' for d in m['displays']) >= (1 if light else 2)
     joints = {r['id']: r for r in m['rig']}
     assert len(joints)==len(m['rig'])
@@ -53,7 +54,12 @@ def collision(k, steps):
     steering={n for n,j in joints.items() if j['channel']=='steer'}
     if steering:
         assert 'steer' in channels and all(0<abs(joints[n]['angle'])<math.pi for n in steering)
-    base={n:j for n,j in joints.items() if n not in extra and n not in steering}
+    if pedals:
+        assert len(pedals)==4 and limits['rudder']==-1
+        for side in (-1,1):
+            pair=sorted((joints[n] for n in pedals if joints[n]['pv'][0]*side>0),key=lambda j:j['pv'][0])
+            assert len(pair)==2 and pair[0]['angle']==-pair[1]['angle']>0
+    base={n:j for n,j in joints.items() if n not in extra|steering|pedals}
     static, parts = [], {}
     faces=[]
     errors = set()
@@ -114,7 +120,7 @@ def collision(k, steps):
             assert m['seats']==m['rows']*sum(map(int,m['layout']))
         else:
             required.add('vent')
-            assert len(base)==8 and len(m['views'])==9 and m['gear']==('gear' in channels)
+            assert len(base)==8 and len(m['views'])==9+2*bool(pedals) and m['gear']==('gear' in channels)
         assert required == {j['channel'] for j in base.values()}
         assert all(0 < view['fov'] < 110 for view in m['views'])
         sidewalls=[obj for name,_,_,obj in static if name=='Sidewall liner']
@@ -264,7 +270,7 @@ def collision(k, steps):
             chain=path(name)
             poses=((stroke(j['channel'],*t),t) for t in samples(chain))
         else:
-            poses=((u,None) for u in np.linspace(-1 if both or j['channel'] in ('yaw','steer') or (ga and limits.get(j['channel'])==-1) else 0,1,101 if j['channel']=='steer' else steps))
+            poses=((u,None) for u in np.linspace(-1 if both or j['channel'] in ('yaw','steer','rudder') or (ga and limits.get(j['channel'])==-1) else 0,1,101 if name in steering|pedals else steps))
         for u,pose in poses:
             rot = np.array(Matrix.Rotation(u*j['angle'],3,Vector(j['ax'])))
             for tilt in ([-1,-.5,0,.5,1] if both else [0,.25,.5,.75,1] if bridge else [0]):

@@ -89,6 +89,7 @@ class Light(Interior):
         self.controls()
         self.cabin()
         self.angles()
+        self.pedal_views()
         equipment=json.loads((ROOT/'data'/(self.id+'.json')).read_bytes())
         engine=equipment['specifications']['發動機'][0][1].split(' (')[0].split(' /')[0].split()[-1]
         return dict(engine=engine,format=2,id=self.id,light=True,units='m',width=s.width,height=s.height,

@@ -135,10 +135,26 @@ class Interior:
     def build(self):
         self.flightdeck()
         self.saloon()
+        self.pedal_views()
         return dict(format=2,id=self.id,units='m',suite=self.s.suite,deck=self.s.deck,
                     stick=self.s.stick,engines=self.s.engines,views=self.views,
                     width=self.s.width,height=self.s.height,seats=len(self.chairs),
                     displays=self.displays,rig=self.rig,meshes=self.meshes)
+
+    def pedal(self,kit,seat,foot,pivot,angle):
+        # Forward is -Z. Positive rudder pushes the right foot away.
+        name=('Captain' if seat<0 else 'First officer')+(' left pedal' if foot<0 else ' right pedal')
+        self.joint(kit,name,'rudder',pivot,(1,0,0),-foot*angle)
+
+    def pedal_views(self):
+        for side in (-1,1):
+            pair=[j['pv'] for j in self.rig if j['channel']=='rudder' and j['pv'][0]*side>0]
+            if pair:
+                x=sum(pt[0] for pt in pair)/len(pair)
+                if self.s.deck=='diamond':
+                    self.view([x,.244,-.293],[x,.138,-.466],94)
+                else:
+                    self.view([x,.258,-.228],[x,.143,-.448],82)
 
     def view(self,eye,target,fov):
         self.views.append(dict(eye=eye,target=target,fov=fov))
@@ -902,13 +918,24 @@ def _exec_feet(o,a,x):
     """Pedal mounts, pivot pins, footplates and floor wear strips."""
     deck=o.s.deck
     large=deck in ('GVII','GVIII','CL','BD','BD7','DA','DAX')
+    fixed=a
+    moving=o.id in {
+        'citationxls','citationm2','citationcj3','citationcj4',
+        'phenom100ex','phenom300ev','praetor500e','praetor600e','f6x'
+    }
     for j in (-1,1):
+        a=fixed
         u=x+j*(.084 if large else .075)
         a.pad('alloy',(u,.005,-.366),(.115,.009,.364),.019,1)
         a.pad('dark',(u,.012,-.337),(.088,.009,.219),.014,1)
         a.box('charcoal',(u,.047,-.511),(.084,.085,.071))
         for d in (-1,1):
-            a.rod('alloy',(u+.031*d,.067,-.508),(u+.031*d,.115,-.456),.011,8)
+            post=u+(.019 if moving else .031)*d
+            if moving:
+                a.rod('alloy',(post,.108,-.48),(post,.108,-.4683),.011,8)
+            tip=(.108,-.48) if moving else (.115,-.456)
+            a.rod('alloy',(post,.067,-.508),(post,*tip),.011,8)
+        if moving:a=Parts()
         a.pin('chrome',u-.059,.108,-.452,.016,.118,0)
         if o.id=='f8x':
             # SN 469 shows daylight through the braking plates and a bright
@@ -937,6 +964,8 @@ def _exec_feet(o,a,x):
             else:
                 for n in range(6):
                     a.box('alloy',(u,.099+n*.024,-.416-n*.0072),(w*.79,.006,.007))
+        if moving:
+            o.pedal(a,x,j,(u,.108,-.452),.20)
 
 
 def _exec_grip(o,g,x,sign):

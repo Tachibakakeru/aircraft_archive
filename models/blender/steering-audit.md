@@ -2,6 +2,8 @@
 
 2026-12-28。範圍為 9ccded0 的 210 型中，機內沒有獨立手輪關節的 103 型。涵蓋名單以模型 ID 為準。手輪指地面轉向操縱器，不含操縱盤、配平輪、前輪鎖或螢幕上的轉向滑桿。
 
+最新進度見 [48 型逐架複核](steering-48.md)。下列數目為 v502 時的盤點，保留作為前後對照。
+
 ## Citation Latitude 680A
 
 - [機長側手輪近景](../../viewer.html?model=citationlat&cabin=10) 與 [機外輪組](../../viewer.html?model=citationlat)。[規格書第 13–14 頁](<https://tadistributors.com/wp-content/uploads/2016/03/SD-Latitude-Unit-0031-to-TBD-2015-Oct.pdf#page=13>) 指明機長側台一支手輪，並記載兩種輸入與前輪液壓轉向機構相連。以 [FLYING 試飛紀錄](<https://www.flyingmag.com/aircraft-jets-we-fly-cessna-citation-latitude/>)、[原廠照片集](<https://media.txtav.com/assets/225551/>)、[左側台全景](<https://i.insider.com/646da6186f9a48001873543f?auto=webp&format=jpeg&width=800>) 和 [G5000 座艙實拍](<https://www.globalair.com/articles/citation-latitude-achieves-faa-certification-for-garmin-g5000-avionics/11287>) 對照位置、握把方向、端部和旁邊的螢幕。未複製照片至網站。

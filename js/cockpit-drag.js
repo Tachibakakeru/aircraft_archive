@@ -31,10 +31,10 @@ const CockpitDrag = (() => {
         x=e.clientX;y=e.clientY;
       }
       last=e.timeStamp;
-      if(stroke?.action!=="steer")return false;
+      if(stroke?.action!=="steer"&&!stroke?.foot)return false;
       const units=e.deltaMode===1?32:e.deltaMode===2?100:1;
       const delta=clamp(e.deltaY*units,-100,100)*.001;
-      step(delta*(Math.sign(stroke.y)||1));
+      step(delta*(Math.sign(stroke.y)||1),stroke.action);
       return true;
     };
   }
@@ -46,6 +46,8 @@ const CockpitDrag = (() => {
     const down=["flaps","spoilers","blind","hoist","table","tray","vent","display"].includes(action);
     const fallback=action==="steer"||action==="yaw"||action==="rudder" ? [1,0] : [0,down?1:-1];
     if(!joint||action==="hoist"||action==="power")return fallback;
+    // Even a grab near the axle should push the selected foot forward.
+    if(action==="rudder"&&joint.foot)return [0,-joint.foot];
     const p=new THREE.Vector3(...joint.pv);
     const r=point.clone().sub(p);
     const tangent=new THREE.Vector3(...joint.ax).normalize().cross(r).multiplyScalar(joint.angle*sign);
@@ -72,7 +74,7 @@ const CockpitDrag = (() => {
     // A horizontal-only stroke remains useful when the viewer is looking
     // down the axis of a fore/aft handle. Lock the chosen axis for the drag.
     let projection;
-    return {action,dual:!!dual,x,y,
+    return {action,dual:!!dual,x,y,foot:joint?.foot,
       change(dx,dy,set){
         if(dual){
           const [roll,fore]=pair(value,pitch,dx,dy,dist);
