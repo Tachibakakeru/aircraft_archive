@@ -172,8 +172,10 @@ def shell(o, d):
         # Steering tillers and sloped document / EFB cradles.
         hub = (s*1.024,.796,-.233)
         a.rod(d.trim,(t,.608,-.26),hub,.038)
-        a.line('charcoal',.015,hub,*[(hub[0],hub[1]+.102*sin(f),hub[2]+.106*cos(f))
+        grip=Parts()
+        grip.line('charcoal',.015,hub,*[(hub[0],hub[1]+.102*sin(f),hub[2]+.106*cos(f))
                                     for f in np.linspace(-1.34,1.34,17)],hub)
+        o.joint(grip,('Captain tiller' if s<0 else 'First officer tiller'),'steer',hub,(-s,0,0),1.2)
         x = s*1.056
         b = Parts()
         b.pad(d.panel,(x,0,-.11),(.286,.327,.23),.028)

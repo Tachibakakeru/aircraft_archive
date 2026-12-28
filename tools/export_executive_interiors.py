@@ -60,7 +60,7 @@ def interior(path):
                 p.inputs['Emission Strength'].default_value = .75
         return mats[name]
 
-    signed = {'ailerons','yaw'}
+    signed = {'ailerons','yaw','steer'}
     if data.get('ga') or data.get('archive'):
         exterior = json.loads((ROOT/'models'/path.name).read_bytes())
         signed.update(c['id'] for c in exterior['controls'] if c['min'] < 0)

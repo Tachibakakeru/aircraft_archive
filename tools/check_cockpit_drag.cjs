@@ -19,9 +19,10 @@ for(const r of records){
 }
 const keys=new Set();
 const tellsNR=Function(from("  function showsRotorSpeed(","  function build(m)")+";return showsRotorSpeed;")();
-let hits=0,pairs=0,rotations=0,nr=0;
+let hits=0,pairs=0,rotations=0,nr=0,tillers=0;
 const run=Function("THREE","m","inputs","camera","pool","assert",src+"\n"+`
-  const surface={style:{},setPointerCapture(){},getBoundingClientRect:()=>({left:21,top:14,width:1120,height:700})};
+  const tillerViews=new Set([1]),surface={style:{},addEventListener(k,fn){this[k]=fn},setPointerCapture(){},getBoundingClientRect:()=>({left:21,top:14,width:1120,height:700})};
+ const rightSign=inputs.steer?.rightSign??1;
  const model=m,active=true,deck={},dismissIntro=()=>{},custom=false,mfd={hidden:false},ga=false,flight=inputs,make=()=>({setAttribute(){}}),ray=new THREE.Raycaster();
  let system=false,zoom=1,pitch=0,yaw=0,lit=true,lightOn=false,tableTarget=0,engine=0,taps=0;
  const doors=new Map(),equipment=new Set(),cabinParts={},sliders={},cyclic={},fold={},lamp={},avionics={};
@@ -32,10 +33,10 @@ const run=Function("THREE","m","inputs","camera","pool","assert",src+"\n"+`
  const quadrant=m.thrust?ThrustQuadrant.create(m.thrust,inputs,power,write):null;
  const send=(k,u)=>{
    if(quadrant&&["power","reverse","toga"].includes(k))quadrant.command(k,u);
-   else write(k,u);
+   else write(k,k==="steer"?u*rightSign:u);
  };
  const command=(k,u)=>{taps++;send(k,u)};
- ${from("  let drag=null;",'  surface.addEventListener("wheel"')}
+ ${from("  let drag=null;","  function draw(dt)")}
  return {surface,getStroke,grab,setStroke,quadrant,held:()=>drag?.stroke,
          camera:()=>[yaw,pitch,zoom],taps:()=>taps,system:()=>system};
 `);
@@ -65,12 +66,14 @@ const run=Function("THREE","m","inputs","camera","pool","assert",src+"\n"+`
   const values=new Map(gltf.animations.map(a=>[a.name,{slider:{valueAsNumber:0}}]));
   let mesh,side;
   const deck={...sink,originalGltfJson:gltf,clientWidth:390,clientHeight:570,
-    surfaceFromPoint:()=>mesh+" 0 0 1 2 0 0 1",positionAndNormalFromPoint:()=>({position:{x:side}}),
+    surfaceFromPoint:()=>mesh+" 0 0 1 2 0 0 1",positionAndNormalFromPoint:()=>({position:{x:side*1.4+.07,y:.95,z:0}}),
+    getCameraOrbit:()=>({theta:0,phi:Math.PI/4,radius:3}),
+    getCameraTarget:()=>({x:side*1.4+.07,y:.95,z:0}),
     setPointerCapture(){}};
   values.set("reverse",{slider:{valueAsNumber:0}});
   const handles=Function("deck","window","controls","moveAxis","refreshReadings","exteriorPose",
     src+"\nlet demand=0;const push=moveAxis,liftCommand=v=>moveAxis('reverse',Math.max(0,Math.min(100,v)));\n"+body+"\nindexHandles();return handles;")(deck,sink,values,
-    (id,v)=>{values.get(id).slider.valueAsNumber=v},()=>{},new Map());
+    (id,v)=>{values.get(id).slider.valueAsNumber=Math.max(-100,Math.min(100,v))},()=>{},new Map());
   const e={pointerId:3,pointerType:"touch",button:0,clientX:180,clientY:220,stopImmediatePropagation(){}};
   const observed=new Set();
   for(const [index,ids] of handles){
@@ -78,8 +81,8 @@ const run=Function("THREE","m","inputs","camera","pool","assert",src+"\n"+`
       for(const c of values.values())c.slider.valueAsNumber=0;
       mesh=index;side=name==="captain"||name==="thrust-left"?-1:1;
       listeners.pointerdown(e);
-      listeners.pointermove({...e,clientX:285,clientY:name==="reverse"?330:110});
-      const stick=name!=="reverse"&&!name.startsWith("thrust");
+      listeners.pointermove({...e,clientX:285,clientY:name==="reverse"||name==="steer"?330:110});
+      const stick=name!=="steer"&&name!=="reverse"&&!name.startsWith("thrust");
       for(const [id,v] of values){
         const expected=stick?(id===name+"-roll"?100:id===name+"-pitch"?-100:0):(id===name?100:0);
         assert.equal(v.slider.valueAsNumber,expected,"A359 "+mesh+" "+id);
@@ -87,9 +90,19 @@ const run=Function("THREE","m","inputs","camera","pool","assert",src+"\n"+`
       observed.add(name);listeners.pointercancel(e);
       listeners.pointermove(e);
       assert.equal(values.get(stick?name+"-roll":name).slider.valueAsNumber,100);
+      if(name==="steer"){
+        const slider=values.get("steer").slider;
+        slider.valueAsNumber=0;
+        listeners.wheel({...e,deltaMode:0,deltaY:-100,timeStamp:100,preventDefault(){}});
+        assert.equal(slider.valueAsNumber,-10);
+        listeners.pointerdown(e);listeners.pointermove({...e,clientY:110});
+        assert.equal(slider.valueAsNumber,-100);
+        listeners.pointercancel(e);
+      }
     }
   }
-  assert.equal(observed.size,5);
+  assert(observed.has("steer"));
+  assert.equal(observed.size,6);
   console.log("A359 GLB",handles.size,"animated meshes, both sticks, forward levers and reverse grips OK");
 }
 for(const {id,hits:points} of records){
@@ -98,6 +111,16 @@ for(const {id,hits:points} of records){
   const inputs=Object.fromEntries(exterior.controls.map(c=>[c.id,{...c,target:0}]));
   if(m.rotor)for(const k of ["ailerons","elevators"])inputs[k]={min:-1,max:1,target:0};
   if(id==="concorde")inputs.elevators=inputs.elevons;
+  if(inputs.steer){
+    const pivot=exterior.surfaces.find(s=>s.channel==="steer"&&!/body|rear/i.test(s.id));
+    inputs.steer.rightSign=pivot&&pivot.ax[1]*pivot.angle>0?-1:1;
+    let existing=m.labels?.some(words=>/tiller|轉向手輪/i.test(words.join(" ")));
+    for(const j of m.rig.filter(j=>j.channel==="steer"&&j.view)){
+      if(existing){existing=false;continue;}
+      const abs=pos=>pos.map((u,i)=>u+j.pv[i]);
+      m.views.push({eye:abs(j.view.eye),target:abs(j.view.target),fov:j.view.fov});
+    }
+  }
   const wanted=new Set(m.rig.filter(j=>!/needle|tape bugs/i.test(j.id)).map(j=>j.channel));
   if(!m.gallery&&(m.archive||m.ga))for(const k of ["gear","mast"])if(inputs[k])assert(wanted.has(k),id+"/"+k);
   if(m.rotor)wanted.add("power");
@@ -168,8 +191,54 @@ for(const {id,hits:points} of records){
     s.onpointermove({...second,clientX:down.clientX+109});s.onpointercancel(second);
     move(46,0);s.onlostpointercapture(down);
     assert.equal(t.getStroke(key)[0],start);
+    if(key==="steer"){
+      const camera=t.camera();
+      const wheel={...down,timeStamp:10,deltaMode:0,deltaY:-100,preventDefault(){}};
+      const sign=Math.sign(h.y)||1;
+      s.wheel(wheel);
+      assert.equal(t.getStroke("steer")[0],-.1*sign,id+" wheel up "+name);
+      s.wheel({...wheel,deltaY:100,timeStamp:50});
+      assert.equal(t.getStroke("steer")[0],0,id+" wheel down "+name);
+      s.onpointerdown(down);move(0,-90);
+      assert(t.getStroke("steer")[0]*sign<0,id+" drag up "+name);
+      move(0,90);assert(t.getStroke("steer")[0]*sign>0,id+" drag down "+name);
+      move(0,0);s.onpointercancel(down);
+      assert.deepEqual(t.camera(),camera);
+      s.wheel({...wheel,deltaY:100,ctrlKey:true});
+      assert(t.camera()[2]<camera[2]);
+      assert.equal(t.getStroke("steer")[0],0);
+      tillers++;
+    }
     rotations++;
+  }
+  if(id==="a380"){
+    // Aim at the outboard end of each real grip, not the hinge. Their
+    // mirrored handles must move up on screen under opposite commands.
+    for(const side of [-1,1]){
+      const view=m.views[side<0?18:19];
+      cam.fov=view.fov;cam.updateProjectionMatrix();
+      cam.position.fromArray(view.eye);cam.lookAt(...view.target);cam.updateMatrixWorld();
+      const tip=new THREE.Vector3(.989*side,.766,-.344);
+      const pos=tip.clone().project(cam);
+      const down={button:0,pointerId:1,clientX:581+pos.x*560,clientY:364-pos.y*350};
+      const w={...down,timeStamp:4000,deltaY:-100,deltaMode:0,preventDefault(){}};
+      const old=t.camera();
+      s.wheel(w);
+      assert.equal(t.getStroke("steer")[0],side*.1,"A380 up "+side);
+      const j=m.rig.find(j=>j.channel==="steer"&&Math.sign(j.pv[0])===side);
+      const p=new THREE.Vector3(...j.pv);
+      const after=tip.clone().sub(p).applyAxisAngle(new THREE.Vector3(...j.ax),inputs.steer.target*j.angle).add(p).project(cam);
+      assert(after.y>pos.y,"A380 grip should rise");
+      s.wheel({...w,timeStamp:4090,deltaY:100});
+      assert.equal(t.getStroke("steer")[0],0);
+      assert.deepEqual(t.camera(),old);
+      s.onpointerdown(down);s.onpointermove({...down,clientY:down.clientY-60});
+      assert.equal(Math.sign(t.getStroke("steer")[0]),side);
+      s.onpointermove(down);s.onpointercancel(down);
+      s.wheel({...w,clientX:22,clientY:15,deltaY:100});
+      assert(t.camera()[2]<old[2]);
+    }
   }
   assert.equal(wanted.size,0,id+" missing visible control "+[...wanted]);
 }
-console.log({aircraft:records.length,hits,pairs,nr,rotations,channels:keys.size});
+console.log({aircraft:records.length,hits,pairs,nr,rotations,tillers,channels:keys.size});

@@ -1,6 +1,6 @@
 // Cutaway, in metres. Share the exterior flight controls but keep its
 // geometry out of the flight deck, so looking outside never crosses a shell.
-function createExecutive(id, title, renderer, flight, power, command, enter, leave, interiorType, readJson) {
+function createExecutive(id, title, renderer, flight, power, command, enter, leave, interiorType, readJson, rightSign=1) {
   const airliner=interiorType==="airliner",rotor=interiorType==="rotor",archive=interiorType==="archive";
   const ga=interiorType==="ga"||archive;
   const custom=rotor||ga;
@@ -14,6 +14,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       quadrant.command(key,value);
       return;
     }
+    if(key==="steer")value*=rightSign;
     if(cyclic[key])cyclic[key].target=limit(value,-1,1);
     else command(delta&&key==="elevators"?"elevons":key,value);
   }
@@ -81,6 +82,11 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
   label(access,archive&&id==="c939"?["機內概念展廊","Concept gallery","構想展示"]:custom?["駕駛艙／機內","Cockpit / Interior","操縦席・機内"]:["駕駛艙／客艙","Deck / Cabin","操縦室・客室"]);
   access.onclick=()=>open(0);
   const tabs=labels.map((words,i)=>button(nav,words,()=>open(i)));
+  const refreshViews=FlightControls.views(deck,nav,tabs,labels,open);
+  const tillerViews=new Set();
+  const taxi=make(actions,"div","ex-taxi");
+  taxi.hidden=true;
+  const centreSteering=button(taxi,["回正","Straight","直進"],()=>send("steer",0));
   const lever=make(actions,"div","ex-sliders");
   const group=make(actions,"div","ex-switches");
   const sliders = {};
@@ -111,7 +117,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
   }
   addSliders(channels);
   if(custom)button(lever,["桿與腳蹬置中",ga?"Centre controls & pedals":"Centre cyclic & pedals","桿・ペダル中立"],()=>{
-    for(const key of ["ailerons","elevators",rotor?"yaw":"rudder"])send(key,0);
+    for(const key of ["ailerons","elevators",rotor?"yaw":"rudder","steer"])if(key!=="steer"||inputs.steer)send(key,0);
   });
   function toggleLight(){lightOn=!lightOn;lights();}
   function toggleTable(){tableTarget=tableTarget>.5?0:1;lights();}
@@ -156,6 +162,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     for(const [el,text] of translations)el.textContent=lang(...text);
     line.textContent=I18N.field(title);
     if(!model)return;
+    refreshViews(index,model.views.length);
     deck.setAttribute("aria-label",line.textContent+" · "+lang(...labels[index]));
     const guidance=lang("拖曳操縱件調整，拖空白處環視，雙指縮放","Drag controls to adjust, empty space to look around. Pinch to zoom.","操作部品をドラッグ、空白部分で見回し、ピンチでズーム");
     surface.setAttribute("aria-label",guidance);
@@ -173,6 +180,11 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     if(thrustUI&&!thrustUI.rail.hidden&&showIntro&&!tip.hidden){
       tip.textContent=lang("上推加速，按鍵可點按或拖曳","Push forward for power · tap or drag a switch","前へ動かして加速・ボタンはタップまたはドラッグ")
         +(model.thrust.reverse!=="none"?lang("，向下拉動反推桿"," · pull down for reverse","・下に引いて逆推力"):"");
+    }
+    if(!taxi.hidden){
+      caption.textContent=lang("拖曳握把或在握把上滾動 · 點按回正","Drag or scroll on the grip · Tap to center","グリップをドラッグ・スクロール · タップで中立");
+      tip.hidden=true;
+      return;
     }
     if(archive){
       const foot=model.study ? lang(...model.study) : index<5 ? model.suite+" · "+lang("地面示意","Ground demo","地上デモ")
@@ -316,6 +328,12 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
         doors.set(key,button(group,label?.zh?[label.zh,label.en,label.ja]:text,()=>toggleDoor(key)));
       }
     }
+    const wheel=m.rig.find(j=>j.channel==="steer");
+    const tillerWords=["前輪轉向手輪","Steering tiller","前輪操向ハンドル"];
+    if(inputs.steer&&!m.gallery){
+      const {zh,en,ja}=inputs.steer.label;
+      addSliders([["steer",wheel?tillerWords:[zh,en,ja]]]);
+    }
     if(archive){
       if(m.station){
         cabinParts.station={view:18,words:m.station};
@@ -335,6 +353,18 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     for(const words of (custom?m.labels:m.extraLabels)||[]){
       const i=labels.push(words)-1;
       tabs.push(button(nav,words,()=>open(i)));
+    }
+    if(wheel&&inputs.steer){
+      const existing=labels.findIndex(words=>/tiller|轉向手輪/i.test(words.join(" ")));
+      for(const j of m.rig.filter(j=>j.channel==="steer"&&j.view)){
+        if(j===wheel&&existing>=0){tillerViews.add(existing);continue;}
+        const i=m.views.length;
+        const words=j===wheel?tillerWords:["副駕駛轉向手輪","First officer tiller","副操縦士側ハンドル"];
+        labels[i]=words;
+        tabs[i]=button(nav,words,()=>open(i));
+        tillerViews.add(i);
+        m.views.push(FlightControls.taxiView(j));
+      }
     }
     if(m.dimmable)cabinParts.blind.words.splice(0,3,"電子調光窗","Window tint","電子調光窓");
     if(m.airliner)translations.find(([el])=>el===fold)[1]=["收放餐桌","Fold table","テーブル開閉"];
@@ -448,7 +478,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       hint.textContent=lang("載入艙內模型…","Loading interior…","機内を読み込み中…");
       hint.hidden=false;
       try {
-        if(!request)request=readJson("models/interiors/"+id+".json?v=497")
+        if(!request)request=readJson("models/interiors/"+id+".json?v=500")
           .then(m=>{build(m);model=m;});
         await request;
       }catch(e){
@@ -464,12 +494,16 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       tab.hidden=j>=model.views.length;
       tab.setAttribute("aria-pressed",String(j===index));
     }
-    const current=tabs[index];
-    const room=nav.clientWidth;
-    if(nav.scrollWidth>room)nav.scrollLeft=current.offsetLeft-(room-current.offsetWidth)/2;
+    const atWheel=tillerViews.has(index)||tillerViews.size>0&&/窗側設備|側桿與窗側台/.test(labels[index][0]);
+    taxi.hidden=!atWheel;
+    if(sliders.steer){
+      const row=sliders.steer[0].parentNode;
+      if(atWheel)taxi.insertBefore(row,centreSteering);
+      else if(row.parentNode===taxi)lever.insertBefore(row,lever.querySelector("button"));
+    }
     const pedestal=thrustUI&&/thrust|power|quadrant|pedestal|throttle|推力|動力|反推|go.around|復飛|重飛|TO.?GA|反槳/i.test(labels[index].join(" "));
-    const cabin=index>=5&&!pedestal;
-    if(thrustUI)thrustUI.rail.hidden=cabin;
+    const cabin=index>=5&&!pedestal&&!atWheel;
+    if(thrustUI)thrustUI.rail.hidden=cabin||atWheel;
     // Some rotorcraft have extra overhead, pedal or cyclic stations after
     // the rear views. Keep the controls accessible from those stations too.
     avionics.hidden=controls.hidden=!!model.gallery||cabin&&!custom;
@@ -477,7 +511,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       translations.find(([el])=>el===lamp)[1]=["展開剖面","Expand section","断面を開く"];
     }
     mfd.hidden=(cabin&&!custom)||!model.displays.some(p=>ga?gaHasSystems(p.kind):rotor?!["dial","standby","mcp"].includes(p.kind):p.kind==="eng"||p.kind==="nav");
-    if(pedestal||(!ga&&(cabin||index===4||index===0)))lever.hidden=true;
+    if(atWheel||pedestal||(!ga&&(cabin||index===4||index===0)))lever.hidden=true;
     fold.hidden=model.trayView!=null ? index!==model.trayView : custom||index!==7;
     for(const motion of Object.values(cabinParts))motion.button.hidden=index!==motion.view;
     updateLabels();lights();orient();
@@ -542,6 +576,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     if(key==="display")return [+!lit,0,1];
     if(cabinParts[key])return [cabinParts[key].to,0,1];
     const ch=inputs[key];
+    if(key==="steer"&&ch)return [ch.target*rightSign||0,-1,1,rightSign];
     return ch?[ch.target,ch.min??(cyclic[key]?-1:0),ch.max??1]:null;
   }
   function setStroke(key,value){
@@ -583,13 +618,14 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       (vertical?"↕ ":"↔ ")+info(stroke.action);
   }
   function release(){
-    drag=null;fingers.clear();describe(null);
+    drag=null;fingers.clear();turnWheel(null);describe(null);
   }
   let lastProbe=-Infinity;
   surface.onpointerleave=()=>{if(!drag)describe(null);};
   surface.onpointerdown=e=>{
     if(e.button!==0||fingers.size>=2)return;
     dismissIntro();
+    turnWheel(null);
     surface.setPointerCapture(e.pointerId);
     const pos={x:e.clientX,y:e.clientY};
     fingers.set(e.pointerId,pos);
@@ -640,6 +676,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     drag=fingers.size ? {...fingers.values().next().value,yaw,pitch,moved:true} : null;
     describe(null);
     if(!tap||!model||!action)return;
+    if(action==="steer")send("steer",0);
     if(action==="table"||action==="vent")toggleTable();
     if(cabinParts[action])togglePart(cabinParts[action]);
     if(action==="display")toggleAvionics();
@@ -661,8 +698,17 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       send(action,value>.4?-.65:value<-.4?0:.65);
     }
   };
+  const turnWheel=CockpitDrag.steeringWheel(grab,delta=>{
+    send("steer",limit(getStroke("steer")[0]+delta,-1,1));
+  });
   surface.addEventListener("wheel",e=>{
-    e.preventDefault();zoom=limit(zoom*Math.exp(-limit(e.deltaY,-100,100)*.0014),.65,2.45);
+    e.preventDefault();
+    if(drag)return;
+    if(inputs.steer&&tillerViews.size&&turnWheel(e)){
+      describe(null);
+      return;
+    }
+    zoom=limit(zoom*Math.exp(-limit(e.deltaY,-100,100)*.0014),.65,2.45);
   },{passive:false});
   function draw(dt){
     if(!active||!model)return false;
@@ -696,9 +742,10 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     for(const [ch,[bar,out]] of Object.entries(sliders)){
       const target=ch==="power"?(state.thrust?.lever??state.power):inputs[ch].target;
       if(ch!=="power")state[ch]=inputs[ch].now;
-      const value=Math.round((ch==="power"?target:state[ch])*100);
+      const sign=ch==="steer"?rightSign:1;
+      const value=Math.round((ch==="power"?target:state[ch])*100*sign);
       if(out.value!==value+"%")out.value=value+"%";
-      const desired=Math.round(target*100);
+      const desired=Math.round(target*100*sign);
       if(bar.valueAsNumber!==desired)bar.value=desired;
       if(bar.getAttribute("aria-valuetext")!==desired+"%")bar.setAttribute("aria-valuetext",desired+"%");
     }

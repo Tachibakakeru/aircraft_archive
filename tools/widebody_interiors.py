@@ -659,7 +659,8 @@ class Widebody(Airliner):
         key=self.id
         name=next(n for n,group in DECKS.items() if key in group.split())
         head=import_module('deck_'+name).build(self,key)
-        assert len(self.views)==5 and len(self.rig)==(19 if key=="dc10" else 7)
+        assert len(self.views)==5 and sum(j["channel"]!="steer" for j in self.rig)==(19 if key=="dc10" else 7)
+        assert any(j["channel"]=="steer" for j in self.rig)
         self.cabin()
         if self.dimmable:
             # Frame the rocker below the sill, clear of the bottom toolbar.

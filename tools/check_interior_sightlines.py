@@ -20,6 +20,18 @@ from airlift_equipment import unpack
 
 def probe(k):
     m = json.loads((ROOT / "models/interiors" / (k + ".json")).read_bytes())
+    # The viewer appends close-ups after the original numbered stations.
+    existing = any('tiller' in words[1].lower() or '轉向手輪' in words[0]
+                   for words in m.get('labels',m.get('extraLabels',[])))
+    for joint in m['rig']:
+        if joint['channel']!='steer' or not joint.get('view'):
+            continue
+        if existing:
+            existing=False
+            continue
+        view=joint['view']
+        m['views'].append(dict(eye=np.add(joint['pv'],view['eye']),
+                               target=np.add(joint['pv'],view['target']),fov=view['fov']))
     points, faces, index, targets = [], [], [], defaultdict(list)
     count = 0
 

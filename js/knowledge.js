@@ -106,6 +106,7 @@ const SYSTEMS_TOPICS = [
   { id: "winglets",        label: "WINGLET" },
   { id: "wing-parts",      label: "WING" },
   { id: "flap-track-fairing", label: "TRACK" },
+  { id: "tiller", label: "TILLER" },
   { id: "mel",             label: "MEL" },
   { id: "ground-effect",   label: "GE" },
   { id: "fly-by-wire",     label: "FBW" },
@@ -443,6 +444,12 @@ const NAV_DECOR = {
     <rect x="${cx - 27}" y="${cy - 13}" width="54" height="26" rx="4" class="kn-squawk-box"/><path d="M ${cx - 17} ${cy - 4} H ${cx + 17} M ${cx - 17} ${cy + 5} H ${cx + 6}" class="kn-fl-line"/>`,
 };
 const SYSTEMS_DECOR = {
+  tiller: (cx,cy) => `
+    <g transform="translate(${cx} ${cy})" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-28 -5 A29 29 0 0 1 28 -5 M-29 -12 L-28 -5 L-21 -8 M29 -12 L28 -5 L21 -8"/>
+      <circle r="6" cy="7"/><path d="M-21 -4 Q-22 23 0 23 T21 -4 M-19 2 L-6 6 M19 2 L6 6 M0 13 V23" stroke-width="4"/>
+      <path d="M0 -22 V-16 M-13 -18 L-10 -13 M13 -18 L10 -13"/>
+    </g>`,
   squawk: (cx, cy) => `
     <rect x="${cx - 24}" y="${cy - 12}" width="48" height="24" rx="3" class="kn-squawk-box"/>
     <text x="${cx}" y="${cy + 6}" class="kn-squawk-text">7700</text>`,
@@ -726,6 +733,12 @@ function openDetail(id){
   $("kn-view-sources").innerHTML = (t.sources || []).filter(source => /^https:\/\//.test(source.url)).map(source =>
     `<a href="${escText(source.url)}" target="_blank" rel="noopener noreferrer">${escText(F(source.label))}</a>`
   ).join(" · ");
+  if(t.id==="tiller"){
+    const demo=document.createElement("a");
+    demo.href="viewer.html?model=a380&interior=19";
+    demo.textContent=F({zh:"操作 A380 的 3D 手輪",en:"Try the A380 tiller in 3D",ja:"A380のティラーを3Dで操作"});
+    $("kn-view-sources").prepend(demo," · ");
+  }
   const imgs = (t.images || []).filter(im => im.src);
   function renderFigure(im){
     const caption = F(im.caption);
@@ -910,7 +923,7 @@ function downscaleImg(file, maxW, quality){
 async function boot(){
   let data;
   try {
-    const res = await fetch("data/knowledge.json?v=197");
+    const res = await fetch("data/knowledge.json?v=500");
     if (!res.ok) throw new Error();
     data = await res.json();
   } catch {

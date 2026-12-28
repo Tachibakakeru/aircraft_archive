@@ -167,8 +167,10 @@ def _stations(o, k):
         o.rig[-1]['pitch'] = .254
         # Nosewheel tiller and recessed cup holder.
         a.pin('bay',x,.649,-.363,.065,.025,1)
-        a.line('charcoal',.017,(x,.67,-.363),(x,.733,-.363),
+        grip=Parts()
+        grip.line('charcoal',.017,(x,.67,-.363),(x,.733,-.363),
                (x-.063*s,.766,-.333),(x-.062*s,.822,-.333))
+        o.joint(grip,('Captain tiller' if s<0 else 'First officer tiller'),'steer',(x,.674,-.363),(0,1,0),1.23)
         a.pin('bezel',s*1.081,.651,.35,.073,.008,1)
         _ring(a,'chrome',(s*1.081,.66,.35),.068,.062,.006,1)
         if k=='a338' or (k=='a346' and s>0):

@@ -182,8 +182,10 @@ def stick(o,a,s,d):
             (x,.701,z),(0,0,1),-.314)
     o.rig[-1]['pitch']=.245
     a.pin('charcoal',x,.635,-.377,.059,.026,1)
-    a.line('bezel',.019,(x,.644,-.377),(x,.711,-.377),(x-s*.064,.724,-.359),
+    grip=Parts()
+    grip.line('bezel',.019,(x,.644,-.377),(x,.711,-.377),(x-s*.064,.724,-.359),
            (x-s*.097,.751,-.338))
+    o.joint(grip,('Captain tiller' if s<0 else 'First officer tiller'),'steer',(x,.655,-.377),(0,1,0),1.17)
     a.pad('bezel',(x+s*.092,.64,.233),(.126,.012,.272),.032,1)
     a.pin('rubber',x-s*.074,.631,.24,.039,.124,1)
 
@@ -226,8 +228,10 @@ def wheel(o,a,s,d,k):
     # Sill-mounted tiller, panel-mounted EFB or window tablet.
     a.pad('alloy',(s*1.027,.306,-.09),(.316,.61,1.024),.054,1)
     a.pin('bay',s*.991,.608,-.206,.098,.019,1)
-    a.line('rubber',.019,(s*.991,.623,-.206),(s*.927,.681,-.229),
+    grip=Parts()
+    grip.line('rubber',.019,(s*.991,.623,-.206),(s*.927,.681,-.229),
            (s*.991,.703,-.286),(s*1.049,.681,-.229),(s*.991,.623,-.206))
+    o.joint(grip,('Captain tiller' if s<0 else 'First officer tiller'),'steer',(s*.991,.625,-.206),(0,1,0),1.26)
     a.pin('ink',s*1.016,.61,.086,.055,.006,1)
     if k=='b78x':
         a.line('bezel',.016,(s*1.104,.643,-.447),(s*1.073,.87,-.424),

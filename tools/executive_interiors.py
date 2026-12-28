@@ -123,7 +123,13 @@ class Interior:
             self.meshes.append(mesh)
 
     def joint(self,kit,name,ch,pv,ax,angle,slide=None):
+        if ch=='steer':
+            from steering import mount
+            pv=mount(self,kit,name,pv,ax)
         self.rig.append(dict(id=name,channel=ch,pv=pv,ax=ax,angle=angle,slide=slide))
+        if ch=='steer':
+            from steering import closeup
+            self.rig[-1]['view']=closeup(self.id,self.rig[-1])
         self.save(kit,name,name)
 
     def build(self):
@@ -1237,6 +1243,16 @@ def _exec_console(o,a):
             a.pad('bay',(x,.446,.067),(.117,.418,.661),.029,1)
             a.pad('charcoal',(x,.662,.067),(.127,.033,.671),.017,1)
         y=.748 if s.stick else .679
+        # Tiller-equipped flight decks only. Keep the swept grip outboard
+        # of the stick and forward of the controller on the side ledge.
+        if d<0 and k in ('g400','g500','g600','g700','g800','cl3500','cl650',
+                         'global5500','global6500','global7500','global8000',
+                         'f2000lxs','f900lx','citationlong'):
+            from steering import handwheel
+            falcon=k.startswith('f')
+            handwheel(o,a,x,y,-.186 if s.stick else -.224,
+                      'rim' if falcon else 'crank' if k.startswith('global') else 'bow',
+                      .045,-1.02 if falcon else 1.15)
         a.pad('ink',(x,y,.204),(.079,.009,.223),.014,1)
         a.pad('dark',(x,y+.006,.205),(.059,.006,.208),.011,1)
         if k in ('g500','global5500','cl3500','citationcj3','phenom100ex','f2000lxs'):

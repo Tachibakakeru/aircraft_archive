@@ -39,7 +39,7 @@
     <a href="viewer.html?model=a359" id="exterior">← A350-900 機型頁</a>
     <h1 id="deck-title">A350-900 駕駛艙</h1>
   </header>
-  <model-viewer id="deck" src="models/glb/a359-cockpit.glb?v=8" alt="A350-900 駕駛艙"
+  <model-viewer id="deck" src="models/glb/a359-cockpit.glb?v=9" alt="A350-900 駕駛艙"
     poster="assets/a359-cockpit-preview.jpg?v=8" loading="eager" camera-controls touch-action="none"
     camera-target="0m 1.03m -0.79m" camera-orbit="-2deg 78deg 3.14m" field-of-view="43deg"
     min-camera-orbit="auto 0deg 0.12m" max-camera-orbit="auto 180deg 8m" max-field-of-view="100deg"
@@ -52,7 +52,7 @@
     <button class="ed-entry" id="overhead" aria-pressed="false">頂板</button>
     <button class="ed-entry" id="lateral" aria-pressed="false">機長側台</button>
     <button class="ed-entry" id="right-side" aria-pressed="false">副駕駛側台</button>
-    <a href="models/glb/a359-cockpit.glb?v=8" download>GLB ↓</a>
+    <a href="models/glb/a359-cockpit.glb?v=9" download>GLB ↓</a>
     <span id="deck-status" role="status"></span>
   </footer>
   <details id="control-panel" hidden>
@@ -64,7 +64,7 @@
   </details>
 </main>
 <script src="js/thrust.js?v=498"></script>
-<script src="js/cockpit-drag.js?v=496"></script>
+<script src="js/cockpit-drag.js?v=501"></script>
 <script src="js/a359-instruments.js?v=498"></script>
 <script>
   const deck = document.getElementById("deck");
@@ -121,6 +121,7 @@
   const exteriorPose = new URLSearchParams(location.hash.slice(1));
   let instruments;
   const axes = [
+    ["steer",phrase("前輪轉向手輪","Steering tiller","前輪操向ハンドル"),-100,100],
     ["thrust-left",phrase("左推力桿","Left thrust lever","左スラストレバー"),0,100],
     ["thrust-right",phrase("右推力桿","Right thrust lever","右スラストレバー"),0,100],
     ["captain-pitch",phrase("機長側桿 · 前推／後拉","Captain · forward / aft","機長席 · 前／後"),-100,100],
@@ -248,12 +249,47 @@
       for(const child of children||[])visit(child,id);
     }
     for(const clip of model.animations){
+      if(clip.name==="steer-right"){
+        for(const c of clip.channels)visit(c.target.node,"steer");
+        continue;
+      }
       if(!controls.has(clip.name))continue;
       for(const c of clip.channels)visit(c.target.node,clip.name.replace(/-(pitch|roll)$/,""));
     }
   }
   const currentAxis=id=>controls.get(id).slider.valueAsNumber/100;
+  // The separate model-viewer has its own camera. Project the tangent
+  // of the GLB's -Y rotation at the grabbed point into that camera.
+  function gripAxis(e){
+    const hit=deck.positionAndNormalFromPoint(e.clientX,e.clientY);
+    if(!hit)return {action:"steer",x:1,y:1};
+    const {x,y,z}=hit.position;
+    const {theta,phi,radius}=deck.getCameraOrbit(),target=deck.getCameraTarget();
+    const st=Math.sin(theta),ct=Math.cos(theta),sp=Math.sin(phi),cp=Math.cos(phi);
+    const dx=x-target.x,dy=y-target.y,dz=z-target.z;
+    const tx=-z,tz=x-Math.sign(x)*1.4;
+    const radial=dx*st+dz*ct,t=tx*st+tz*ct;
+    const scale=t*sp/Math.max(.001,radius-radial*sp-dy*cp);
+    const u=tx*ct-tz*st+scale*(dx*ct-dz*st);
+    const v=t*cp+scale*(radial*cp-dy*sp);
+    const mag=Math.hypot(u,v);
+    return mag>.001?{action:"steer",x:u/mag,y:v/mag}:{action:"steer",x:1,y:1};
+  }
+  const turnWheel=CockpitDrag.steeringWheel(e=>{
+    const surface=deck.surfaceFromPoint(e.clientX,e.clientY);
+    return surface&&handles.get(Number(surface.split(" ")[0]))?.has("steer")?gripAxis(e):null;
+  },delta=>{
+    moveAxis("steer",Math.round(100*(currentAxis("steer")+delta)));
+    refreshReadings();
+  });
+  deck.addEventListener("wheel",e=>{
+    if(!held&&handles.size&&turnWheel(e)){
+      e.stopImmediatePropagation();
+      e.preventDefault();
+    }
+  },{capture:true,passive:false});
   deck.addEventListener("pointerdown",e=>{
+    turnWheel(null);
     if(e.button!==0||!handles.size)return;
     contacts.add(e.pointerId);
     if(contacts.size>1){held=null;return;}
@@ -268,10 +304,14 @@
       const left=hit.position.x<0;
       id=id.startsWith("thrust")?(left?"thrust-left":"thrust-right"):(left?"captain":"officer");
     }
-    const stick=id!=="reverse"&&!id.startsWith("thrust");
+    const stick=id!=="steer"&&id!=="reverse"&&!id.startsWith("thrust");
     held={pointer:e.pointerId,id,stick,x:e.clientX,y:e.clientY,
       start:id==="reverse"?demand/100:currentAxis(stick?id+"-pitch":id),roll:stick?currentAxis(id+"-roll"):0,
       span:CockpitDrag.span(deck.clientWidth,deck.clientHeight)};
+    if(id==="steer"){
+      const axis=gripAxis(e);
+      held.turn=CockpitDrag.steeringDrag(axis.x,axis.y);
+    }
     e.stopImmediatePropagation();
     deck.setPointerCapture(e.pointerId);
   },true);
@@ -283,6 +323,8 @@
       const [r,p]=CockpitDrag.pair(roll,start,e.clientX-x,e.clientY-y,span);
       moveAxis(id+"-roll",Math.round(100*r));
       moveAxis(id+"-pitch",Math.round(100*p));
+    }else if(id==="steer"){
+      moveAxis("steer",Math.round(100*(start+held.turn(e.clientX-x,e.clientY-y)/span)));
     }else if(id==="reverse"){
       liftCommand(Math.round(100*(start+(e.clientY-y)/span)));
       return; // travel() renders the last requested position once per frame.
@@ -299,10 +341,12 @@
   }
   function moveAxis(id,v) {
     const {slider,value,min,max} = controls.get(id);
+    v=Math.max(min,Math.min(max,v));
     slider.value = v;
     value.value=(min===0&&stops.find(([u])=>Math.round(u*100)===v)?.[1])||v+"%";
     slider.setAttribute("aria-valuetext",value.value);
     setPose(id,(v-min)/(max-min));
+    if(id==="steer")setPose("steer-right",(v-min)/(max-min));
   }
   function refreshReadings() {
     const current = Object.fromEntries(axes.map(([id]) => [id,controls.get(id).slider.valueAsNumber]));
@@ -312,6 +356,8 @@
     value.value = left === right ? controls.get("thrust-left").value.value : left+"% / "+right+"%";
     slider.setAttribute("aria-valuetext",value.value);
     const pose = new URLSearchParams(exteriorPose);
+    pose.set("steer",-current.steer/100);
+    if(current.steer)pose.set("gear",0);
     pose.set("reverse",(position/100).toFixed(4));
     if(position===100&&demand)pose.set("rev-locked","1");
     else pose.delete("rev-locked");
@@ -344,13 +390,13 @@
     deck.classList.add("ready");
     for (const id of Object.keys(views)) document.getElementById(id).disabled = false;
     status.textContent = hint;
-    if (axes.every(([clip]) => deck.availableAnimations.includes(clip))) {
+    if (deck.availableAnimations.includes("steer-right") && axes.every(([clip]) => deck.availableAnimations.includes(clip))) {
       instruments?.dispose();
       indexHandles();
       instruments = createA359Instruments(deck,document.getElementById("display-reading"),phrase,exteriorPose);
       panel.hidden = false;
       for (const [id,,min,max] of axes) {
-        const v=Number(exteriorPose.get(id));
+        const v=Number(exteriorPose.get(id))*(id==="steer"?-100:1);
         moveAxis(id,Number.isFinite(v) ? Math.min(max,Math.max(min,v)) : 0);
       }
       position=inhibit()?0:Math.max(0,Math.min(100,Number(exteriorPose.get("reverse"))*100||0));

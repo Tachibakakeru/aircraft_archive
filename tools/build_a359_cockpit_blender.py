@@ -6,6 +6,7 @@ Uses the system Python with Pillow for the packed, original panel graphics.
 import math
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 
 import bpy
@@ -289,6 +290,8 @@ for side, station in [(-1,"Captain"),(1,"First officer")]:
         box("Demister slat",(0,(j-8.5)*.020,.015),(.049,.004,.009),blue,.002,vent)
     tiller = group(station+" steering tiller",(side*1.40,.00,.891))
     knob("Tiller base",(0,0,0),.057,.036,tiller,edge)
+    tiller = group(station+" rotating handle",(0,0,0),parent=tiller)
+    control_axis(tiller,"steer" if side<0 else "steer-right",2,67,-67)
     grip("Steering hand grip",(0,0,.052),[(-.083,0,.018,.023),(-.055,.024,.026,.027),
          (0,.039,.020,.023),(.053,.024,.024,.028),(.083,0,.016,.016)],edge,tiller,"X")
     lettering("PEDAL DISC",(0,.052,.070),.009,tiller)
@@ -620,4 +623,5 @@ bpy.ops.wm.save_as_mainfile(filepath=str(blend),compress=True)
 bpy.ops.export_scene.gltf(filepath=str(ROOT/"models/glb/a359-cockpit.glb"),export_format="GLB",
                           export_yup=True,export_animations=True,export_animation_mode="ACTIONS",
                           export_merge_animation="NONE",export_apply=True)
-bpy.ops.render.render(write_still=True)
+if "--no-render" not in sys.argv:
+    bpy.ops.render.render(write_still=True)

@@ -124,12 +124,14 @@ def deck_shell(o,k):
         for x in (.675,1.1):
             a.pin('chrome',d*x,1.748,-.657,.013,.053)
     # Port tiller, three spokes, hand knob and index.
-    rim(a,'rubber',-1.367,.906,-.382,.125,.013,1)
+    grip=Parts()
+    rim(grip,'rubber',-1.367,.906,-.382,.125,.013,1)
     a.pin('gxDark',-1.367,.809,-.382,.041,.112,1)
     for i in range(3):
         t=tau*i/3+.53
-        a.rod('dark',(-1.367,.908,-.382),(-1.367+.123*cos(t),.906,-.382+.123*sin(t)),.011)
-    a.pin('alloy',-1.292,.908,-.48,.021,.035,1)
+        grip.rod('dark',(-1.367,.908,-.382),(-1.367+.123*cos(t),.906,-.382+.123*sin(t)),.011)
+    grip.pin('alloy',-1.292,.908,-.48,.021,.035,1)
+    o.joint(grip,'Captain tiller','steer',(-1.367,.906,-.382),(0,1,0),1.21)
     a.pad('gxPanel',(-1.147,.559,1.635),(.7,1.1,1.68),.049)
     a.box('gxDark',(-1.123,1.13,1.615),(.732,.046,1.713))
     for j in range(4):

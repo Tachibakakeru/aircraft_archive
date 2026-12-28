@@ -5,6 +5,7 @@ The flight deck and main hold occupy separate demonstration stations. Cargo
 frames and floor hardware are instanced along Z, never the entire hold.
 """
 from math import pi, sin, cos, radians, tau
+import numpy as np
 from typing import NamedTuple
 
 from executive_interiors import Parts, PALETTE, arc
@@ -122,6 +123,19 @@ def glazing(o,k,s):
         a.box(s.panel,(side*(w-.187),.345,.111),(.317,.685,1.438))
         a.pad(t,(side*(w-.182),.676,.124),(.32,.067,1.372),.055,1)
         a.box('rubber',(side*(w-.182),.711,.13),(.246,.015,1.209))
+        # The tablet stays forward of the handwheel and the XL sidestick.
+        if side<0 or k!=ATR:
+            from steering import handwheel
+            if k in (ST,XL,ATR):
+                handwheel(o,a,side*(w-.239),.719,-.286 if k==XL else -.081,
+                          'crank' if k==ATR else 'grip',.058,-1 if k==ATR else 1.23)
+            else:
+                hub=(side*(w-.302),.848,-.095)
+                a.rod('charcoal',(side*(w-.25),.717,-.095),hub,.027)
+                grip=Parts()
+                grip.line('rubber',.013,hub,*[(hub[0],hub[1]+.084*sin(t),hub[2]+.09*cos(t))
+                                               for t in np.linspace(-1.21,1.21,19)],hub)
+                o.joint(grip,('Captain' if side<0 else 'First officer')+' tiller','steer',hub,(-side,0,0),1.21)
         # Window latch, grip, recessed headset jack and a document slot.
         u=side*(w-.116)
         a.line('charcoal',.013,(u,.746,.28),(u,.812,.302),(u,.812,.518),(u,.742,.522))
@@ -133,7 +147,7 @@ def glazing(o,k,s):
         # The XL photo shows a perforated mounting plate. The two
         # production Boeing freighters show a tablet mounted in its place.
         if k in (XL,B6,B7,ATR):
-            x=side*(w-.223)
+            x=side*(w-(.137 if k==XL else .223))
             a.rod('alloy',(x,.708,-.33),(x,.865,-.33),.021)
             block(a,'charcoal',(x,.934,-.33),(.041,.232,.261),.023,0)
             if k in (XL,ATR):

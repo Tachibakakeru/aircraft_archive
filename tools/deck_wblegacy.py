@@ -123,8 +123,10 @@ def shell(o, boeing, dc, c, cap):
         if boeing or s<0:
             hub=(x-s*.108,.772,-.173)
             a.rod('charcoal',(x+s*.085,.772,-.173),hub,.038)
-            a.line('rubber',.016,hub,*[(hub[0],hub[1]+.107*sin(t),hub[2]+.104*cos(t))
+            grip=Parts()
+            grip.line('rubber',.016,hub,*[(hub[0],hub[1]+.107*sin(t),hub[2]+.104*cos(t))
                                         for t in np.linspace(-1.18,1.18,20)],hub)
+            o.joint(grip,('Captain tiller' if s<0 else 'First officer tiller'),'steer',hub,(-s,0,0),1.25)
         chair(a,s*c,boeing,dc,cap)
     a.pad(lining,(0,1.05,1.822),(2.92,2.154,.08),.125)
     a.pad(cap,(0,.959,1.756),(.716,1.922,.061),.041)

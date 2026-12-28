@@ -152,12 +152,12 @@ def _shell(o, s):
             a.box('alloy', (x, .855+j*.083, 1.355), (.496,.045,.016))
             for i in range(10):
                 a.pin('bezel', x+(i-4.5)*.048, .855+j*.083, 1.349, .011, -.022)
-        _side(a, s, side)
+        _side(o, a, s, side)
         _seat(a, s, side*s.pilot)
     o.save(a, 'Flight shell')
 
 
-def _side(a, s, side):
+def _side(o, a, s, side):
     # Upper lip follows the narrowing sidewall. Louver, map pocket and
     # outboard power panel attach to the inner face.
     w = s.wall
@@ -175,12 +175,14 @@ def _side(a, s, side):
         a.pin('red' if i == 1 else 'grey', x+i*.044,.734,-.414,.021,.019,1)
     if s is ATR and side < 0:
         a.pin('charcoal', x,.715,-.32,.044,.026,1)
-        a.rod('bezel', (x,.738,-.32),(x-.094,.786,-.341),.017)
-        a.pin('bezel',x-.094,.762,-.341,.021,.067,1)
+        grip=Parts()
+        grip.rod('bezel', (x,.738,-.32),(x-.094,.786,-.341),.017)
+        grip.pin('bezel',x-.094,.762,-.341,.021,.067,1)
+        o.joint(grip,'Captain tiller','steer',(x,.741,-.32),(0,1,0),-.86)
     elif s is ATR:
         a.pad('ink',(x,.723,-.318),(.155,.017,.097),.008,1)
         a.box('red',(x,.733,-.318),(.105,.004,.006))
-    else:
+    elif side>0 or s.code=='BAe146':
         for i in range(3):
             a.pin('rubber',x+(i-1)*.05,.714,-.322,.019,.028,1)
     if s is ATR:
@@ -197,12 +199,17 @@ def _side(a, s, side):
     elif s.code=='BAe146':
         u = x-side*.134
         a.pin('bezel',u,.544,-.231,.036,-side*.045,0)
+        grip=Parts()
         for i in range(3):
             t = tau*i/3
-            a.rod('rubber',(u-side*.042,.544,-.231),
+            grip.rod('rubber',(u-side*.042,.544,-.231),
                   (u-side*.042,.544+.095*sin(t),-.231+.095*cos(t)),.012)
-        a.line('rubber',.012,*[(u-side*.042,.544+.095*sin(t),-.231+.095*cos(t))
+        grip.line('rubber',.012,*[(u-side*.042,.544+.095*sin(t),-.231+.095*cos(t))
                                for t in np.linspace(0,tau,25)])
+        o.joint(grip,('Captain tiller' if side<0 else 'First officer tiller'),'steer',(u-side*.042,.544,-.231),(-side,0,0),1.09)
+    elif side < 0:
+        from steering import handwheel
+        handwheel(o,a,x,.71,-.32,'crank' if s.code=='DHC8' else 'bow',.065)
     x = side*(w-.142)
     a.pad('charcoal', (x,.711,.202), (.188,.022,.323), .016, 1)
     for i in range(12):

@@ -148,7 +148,9 @@ def _shell(o, d):
             a.pin('bezel',x-s*.029,.91,tray-.158+.079*j,.013,-s*.009,0)
         if d is C919:
             a.pin('rubber',u,.69,-.389,.05,.031,1)
-            a.line('charcoal',.014,(u,.707,-.388),(u,.846,-.411),(u-s*.048,.865,-.421))
+            grip=Parts()
+            grip.line('charcoal',.014,(u,.707,-.388),(u,.846,-.411),(u-s*.048,.865,-.421))
+            o.joint(grip,('Captain tiller' if s<0 else 'First officer tiller'),'steer',(u,.72,-.389),(0,1,0),1.15)
         else:
             a.pad(d.finish,(u,.692,-.197),(width-.012,.014,.42),.021,1)
             for j in range(3):
@@ -156,8 +158,10 @@ def _shell(o, d):
             if s<0:
                 a.pin('bezel',u,.694,-.272,.062,.027,1)
                 a.pin('alloy',u,.717,-.272,.023,.045,1)
-                a.line('rubber',.014,(u,.751,-.272),(u-.077,.785,-.30),
+                grip=Parts()
+                grip.line('rubber',.014,(u,.751,-.272),(u-.077,.785,-.30),
                        (u,.798,-.354),(u+.077,.785,-.30),(u,.751,-.272))
+                o.joint(grip,'Captain tiller','steer',(u,.762,-.272),(0,1,0),1.07)
             else:
                 a.pad('bay',(u,.70,-.262),(.18,.011,.223),.017,1)
                 a.box('chrome',(u,.712,-.182),(.074,.014,.018))

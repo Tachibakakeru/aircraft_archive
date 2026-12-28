@@ -1,6 +1,7 @@
 """Blender -b --python-exit-code 1 -P tools/check_executive_interiors.py [-- g700 ...]."""
 from pathlib import Path
 import json
+import math
 import sys
 import numpy as np
 from mathutils import Matrix, Vector
@@ -49,7 +50,10 @@ def collision(k, steps):
         parent=joints[n].get('parent')
         if parent:
             assert joints[parent]['channel'] in ('power','ailerons')
-    base={n:j for n,j in joints.items() if n not in extra}
+    steering={n for n,j in joints.items() if j['channel']=='steer'}
+    if steering:
+        assert 'steer' in channels and all(0<abs(joints[n]['angle'])<math.pi for n in steering)
+    base={n:j for n,j in joints.items() if n not in extra and n not in steering}
     static, parts = [], {}
     faces=[]
     errors = set()
@@ -260,7 +264,7 @@ def collision(k, steps):
             chain=path(name)
             poses=((stroke(j['channel'],*t),t) for t in samples(chain))
         else:
-            poses=((u,None) for u in np.linspace(-1 if both or j['channel']=='yaw' or (ga and limits.get(j['channel'])==-1) else 0,1,steps))
+            poses=((u,None) for u in np.linspace(-1 if both or j['channel'] in ('yaw','steer') or (ga and limits.get(j['channel'])==-1) else 0,1,101 if j['channel']=='steer' else steps))
         for u,pose in poses:
             rot = np.array(Matrix.Rotation(u*j['angle'],3,Vector(j['ax'])))
             for tilt in ([-1,-.5,0,.5,1] if both else [0,.25,.5,.75,1] if bridge else [0]):

@@ -30,6 +30,8 @@ class GA(Interior):
         meta = import_module('ga_' + group).build(self, self.id)
         controls = json.loads((ROOT/'models'/(self.id+'.json')).read_bytes())['controls']
         meta['gear'] = any(c['id']=='gear' for c in controls)
+        from steering import fit_station
+        fit_station(self,group)
         labels = meta['labels']
         assert len(self.views) == len(labels) >= 8, self.id
         assert all(len(words)==3 and all(words) for words in labels)

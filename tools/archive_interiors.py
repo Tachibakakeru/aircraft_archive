@@ -40,6 +40,8 @@ class Archive(GA):
         meta['gear'] = any(c['id']=='gear' for c in controls)
         if self.id in STUDIES:
             meta['study'] = STUDIES[self.id]
+        from steering import fit_station
+        fit_station(self,group)
         labels = meta['labels']
         assert len(self.views) == len(labels) >= 10, self.id
         assert all(len(words)==3 and all(words) for words in labels)

@@ -216,10 +216,15 @@ def _stations(o, fusion):
             a.pin('fog',x,.667,.058,.026,.006,1)
             for dx in (-.036,0,.036):
                 a.box('bezel',(x+dx,.651,.13),(.025,.012,.023))
-        if not fusion:
+        if fusion:
+            from steering import handwheel
+            handwheel(o,a,x,.634,-.342, radius=.063)
+        else:
             a.pin('bezel',x,.632,-.34,.043,.031,1)
-            a.line('rubber',.015,(x,.661,-.34),(x,.698,-.34),(x-s*.048,.714,-.318),
+            grip=Parts()
+            grip.line('rubber',.015,(x,.661,-.34),(x,.698,-.34),(x-s*.048,.714,-.318),
                    (x-s*.048,.768,-.31))
+            o.joint(grip,('Captain tiller' if s<0 else 'First officer tiller'),'steer',(x,.663,-.34),(0,1,0),1.24)
         g=Parts()
         _profile(g,'charcoal',x,-.157,[
             (.642,.029,.029,.014,0,0),(.656,.052,.052,.025,0,0),

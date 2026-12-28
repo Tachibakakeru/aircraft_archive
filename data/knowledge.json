@@ -1892,6 +1892,85 @@
           }
         }
       ]
+    },
+    {
+      "id": "tiller",
+      "hotspot": "tiller",
+      "category": "systems",
+      "name": {
+        "zh": "前輪轉向手輪（Tiller）",
+        "en": "Nosewheel steering tiller",
+        "ja": "前輪操向ハンドル（ティラー）"
+      },
+      "summary": {
+        "zh": "客機沿著滑行道轉進停機位時，飛行員怎麼讓機鼻拐過大彎？許多客機在駕駛座靠窗的一側設有前輪轉向手輪（nosewheel steering tiller，也稱鼻輪轉向手柄）。轉動它，就能透過前輪轉向系統（NWS）改變機鼻輪的朝向。",
+        "en": "How does an airliner make a tight turn into a stand? Many aircraft have a small handwheel or handle beside the pilot’s outboard armrest. This tiller commands the nosewheel steering system (NWS) to turn the nose wheels on the ground.",
+        "ja": "旅客機が誘導路から駐機位置へ大きく曲がるとき、操縦士は何を使うのでしょう。多くの旅客機では操縦席の窓側に小さな前輪操向ハンドル（ティラー）があります。これを回すと、前輪操向装置（NWS）が地上で機首の車輪の向きを変えます。"
+      },
+      "fact": {
+        "zh": "以加拿大運輸安全委員會報告中的波音 737NG 為例，方向舵腳蹬可讓前輪向左右各偏轉約 7°，手輪則可達各 78°。這是輪子偏轉的角度。手輪本身的轉角、兩套輸入如何配合，以及轉向限制，都因機型而異。",
+        "en": "On the Boeing 737NG described by the Transportation Safety Board of Canada, pedal inputs steer the nose wheels about 7° either way. The tiller allows up to 78° each way. These are wheel angles. Handle travel, steering limits and how inputs combine depend on the aircraft.",
+        "ja": "カナダ運輸安全委員会の報告にあるボーイング737NGでは、ペダルによる前輪の操向角は左右各約7°、ティラーでは左右各最大78°です。これは前輪の角度です。ハンドルの回転角、操向限界、入力の組み合わせは機種によって異なります。"
+      },
+      "sections": [
+        {
+          "title": {
+            "zh": "窗邊的兩支握把怎麼分？",
+            "en": "Which handle is which?",
+            "ja": "窓側の二つのハンドルの違い"
+          },
+          "body": {
+            "zh": "以 A380 為例，較高、帶紅色按鈕的是控制俯仰與滾轉的側桿。前方較低、繞底座左右轉動的是手輪。其他機型的手輪也可能是半圓形，只設在機長側，或左右座各有一支。",
+            "en": "In the A380 the taller sidestick with a red button controls pitch and roll. The lower handle ahead of it rotates about its base for steering. Some aircraft have a semicircular tiller. It can be fitted on the captain’s side only or on both sides.",
+            "ja": "A380では赤いボタンが付いた背の高いサイドスティックでピッチとロールを操作します。その前方の低いハンドルがティラーです。半円形のものもあり、機長席のみの機体や左右両席に備える機体があります。"
+          }
+        },
+        {
+          "title": {
+            "zh": "手輪、腳蹬與前輪",
+            "en": "From the controls to the nose gear",
+            "ja": "ティラー、ペダルと前脚"
+          },
+          "body": {
+            "zh": "低速滑行需要較大轉角時，手輪能讓前輪明顯偏轉。有些飛機也把方向舵腳蹬連到前輪，適合較小的方向修正。飛行中的方向舵靠氣流產生偏航力矩，地面轉彎則有輪胎與鋪面之間的側向力。",
+            "en": "The tiller gives a large steering angle for tight turns at low taxi speeds. On some aircraft the rudder pedals also steer the nose wheels for smaller corrections. In flight, airflow over the rudder produces a yawing moment. On the ground, the tyres can exert a lateral force against the pavement.",
+            "ja": "低速で大きく曲がるときはティラーで前輪を大きく切れます。方向舵ペダルでも前輪を小さく動かせる機種があります。飛行中の方向舵は気流からヨーイングモーメントを得ますが、地上ではタイヤと路面の間にも横力が生じます。"
+          },
+          "imageSrc": "assets/reference/a320n/gear.jpg"
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/reference/a320n/gear.jpg",
+          "caption": {
+            "zh": "A320neo 前起落架實拍。轉向時，兩個輪胎一起改變朝向。",
+            "en": "A320neo nose gear. Both tyres change heading together when steered.",
+            "ja": "A320neoの前脚。操向時には二つのタイヤが一緒に向きを変えます。"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:A320neo_Nose_Landing_Gear.jpg",
+          "credit": "Gabriel Resende Veiga · resized",
+          "licenseName": "CC BY-SA 4.0",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://tsb.gc.ca/eng/rapports-reports/aviation/2010/a10q0213/a10q0213.html",
+          "label": {
+            "zh": "加拿大 TSB｜737NG 前輪轉向",
+            "en": "TSB Canada · 737NG steering",
+            "ja": "カナダ TSB・737NGの操向装置"
+          }
+        },
+        {
+          "url": "https://www.ttsb.gov.tw/media/3698/asc-aor-19-04-001.pdf#page=71",
+          "label": {
+            "zh": "運安會｜鼻輪與方向舵踏板轉向",
+            "en": "TTSB · Nosewheel and pedal steering",
+            "ja": "台湾運輸安全委員会・前輪とペダルの操向"
+          }
+        }
+      ]
     }
   ]
 }

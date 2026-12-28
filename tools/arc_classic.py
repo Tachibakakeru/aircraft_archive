@@ -762,13 +762,15 @@ def structure(o,k,s):
             # Steering wheel / tiller on the left wall.
             hub=(x,.846,-.271)
             a.pin('acCoal',x,.805,-.271,.031,.055,1)
+            grip=Parts()
             if boeing:
                 points=[(x+.076*cos(t),.865,-.271+.113*sin(t)) for t in np.arange(24)*tau/24]
-                a.line('bezel',.012,*points,points[0])
+                grip.line('bezel',.012,*points,points[0])
                 for j in (0,8,16):
-                    a.rod('acSteel',hub,points[j],.009)
+                    grip.rod('acSteel',hub,points[j],.009)
             else:
-                a.line('bezel',.014,hub,(x+.049,.895,-.258),(x+.055,.899,-.163))
+                grip.line('bezel',.014,hub,(x+.049,.895,-.258),(x+.055,.899,-.163))
+            o.joint(grip,'Captain tiller','steer',hub,(0,1,0),1.16)
         elif k=='md80':
             trim(a,'acIvory',(x,.812,.391),(.174,.014,.194),.006,1)
             for j in range(9):

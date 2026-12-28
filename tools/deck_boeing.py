@@ -169,7 +169,9 @@ def shell(o, big, c, cap, liner):
             a.rod('charcoal', (s*(w-.061), .805, -.206), hub, .039)
             path = [(hub[0], hub[1]+.098*sin(t), hub[2]+.103*cos(t))
                     for t in np.linspace(-1.23, 1.23, 20)]
-            a.line('bezel', .016, hub, *path, hub)
+            grip=Parts()
+            grip.line('bezel', .016, hub, *path, hub)
+            o.joint(grip,('Captain tiller' if s<0 else 'First officer tiller'),'steer',hub,(-s,0,0),1.36)
         a.pad(cap, (s*.69, 1.066, 1.709), (.551, 1.167, .125), .045)
         for row in range(10):
             for col in range(9):

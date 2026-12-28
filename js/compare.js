@@ -14,6 +14,24 @@ const $ = id => document.getElementById(id);
   fleet = await (await fetch("data/fleet.json?v=462")).json();
   fleet.aircraft.sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true, sensitivity: "base" }));
 
+  const params=new URLSearchParams(location.search);
+  const origin=craftMeta(params.get("from"));
+  if(origin){
+    const target=new URLSearchParams({model:origin.id});
+    for(const [name,n] of [["cam",4],["pan",3]]){
+      const vector=params.get(name)?.split(",");
+      if(vector?.length===n && vector.every(x=>x.trim() && Number.isFinite(+x))) target.set(name,vector.join(","));
+    }
+    if(/^[\w-]+$/.test(params.get("part")||"")) target.set("part",params.get("part"));
+    if(params.get("controls")==="classic") target.set("controls","classic");
+    const back=$("return-viewer");
+    back.href="viewer.html?"+target;
+    const translate=()=>back.textContent="← "+I18N.field({zh:"返回模型",en:"Back to 3D",ja:"機体に戻る"})+" · "+origin.name;
+    translate();
+    document.addEventListener("langchange",translate);
+    back.hidden=false;
+  }
+
   // 初始：網址帶 ?ids=a320,b738 或預設兩架
   const urlIds = (new URLSearchParams(location.search).get("ids") || "").split(",").filter(Boolean);
   selected = urlIds.length ? urlIds : ["a320", "b738"];
@@ -260,7 +278,9 @@ function renderPickers(){
 }
 
 function syncUrl(){
-  history.replaceState(null, "", `?ids=${selected.join(",")}`);
+  const url=new URL(location.href);
+  url.searchParams.set("ids",selected.join(","));
+  history.replaceState(null,"",url);
 }
 
 // ── 比較表 ──

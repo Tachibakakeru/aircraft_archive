@@ -1852,6 +1852,18 @@ function init(DATA, MODEL){
     const y = ((airplane.rotation.y % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
     return [theta.toFixed(2), phi.toFixed(2), radius.toFixed(1), y.toFixed(2)].join(",");
   }
+  // Carry the origin independently of the comparison slots. The user can
+  // replace both aircraft and still return to this camera and part.
+  const compareLink=document.getElementById("viewer-compare");
+  function linkComparison(){
+    const p=new URLSearchParams({ids:MODEL_ID+","+(MODEL_ID==="a320"?"b738":"a320"),from:MODEL_ID,cam:camStr()});
+    if (selectedPartId) p.set("part",selectedPartId);
+    if (panOffset.lengthSq()>1e-6) p.set("pan",panOffset.toArray().map(v=>v.toFixed(3)).join(","));
+    if (!GROUPED_CONTROLS) p.set("controls","classic");
+    compareLink.href="compare.html?"+p;
+  }
+  linkComparison();
+  for(const ev of ["focus","pointerdown","click","contextmenu"]) compareLink.addEventListener(ev,linkComparison);
   function updateURL(){
     if(document.body.classList.contains("ex-active"))return;
     const p = new URLSearchParams();
@@ -1993,6 +2005,7 @@ function init(DATA, MODEL){
   const legacyDeploy = surfaces.some(({userData: s}) => !s.channel && Object.hasOwn(DEPLOY, s.type));
   const deployChannels = [...new Set(surfaces.map(s => s.userData.channel))]
     .filter(id => Object.hasOwn(deployPreset, id) && Object.hasOwn(articulation, id));
+  const steeringSign=FlightControls.rightSign(MODEL);
   const channelInputs = new Map();
   function setChannel(id, value, animateDeploy = false){
     const state = articulation[id];
@@ -2019,7 +2032,7 @@ function init(DATA, MODEL){
     state.animateDeploy = animateDeploy;
     const control = channelInputs.get(id);
     if (!control) return;
-    control.slider.value = value;
+    control.slider.value = id==="steer" ? value*steeringSign : value;
     const u = control.slider.valueAsNumber;
     let display = `${Math.round(u * 100)}%`;
     if (id === "nose" && MODEL.meta?.takeoffNose && pivotById.nose){
@@ -2156,7 +2169,7 @@ function init(DATA, MODEL){
       slider.min = c.min; slider.max = c.max; slider.step = c.step; slider.value = 0;
       slider.dataset.control = c.id;
       slider.addEventListener("input", () => {
-        const value = slider.valueAsNumber;
+        const value = slider.valueAsNumber * (c.id==="steer" ? steeringSign : 1);
         stopTakeoff();
         pauseViewForControls();
         if ((articulation.steer && articulation.gear) && value !== 0){
@@ -2272,6 +2285,7 @@ function init(DATA, MODEL){
     syncControls();
     document.addEventListener("langchange", syncControls);
     document.querySelector(".controls").prepend(details);
+    if (GROUPED_CONTROLS) FlightControls.parts(details);
   }
 
   if (GROUPED_CONTROLS){
@@ -2625,6 +2639,10 @@ function init(DATA, MODEL){
         setChannel(id,st.now);
       }
     }
+    if (articulation.gear?.target && articulation.steer?.target){
+      articulation.steer.now=0;
+      setChannel("steer",0);
+    }
     if (articulation.reverse?.target && ["gear","fan_cowl","engine_access"].some(k=>articulation[k]?.target)){
       articulation.reverse.now=0;
       setChannel("reverse",0);
@@ -2686,7 +2704,12 @@ function init(DATA, MODEL){
       if(ch==="power")return commandSpeed(u*100);
       if(u && ["gear","loading","fan_cowl","engine_access","mast","propbrake"].includes(ch) && articulation.reverse)
         setChannel("reverse",0);
-      setChannel(ch,u,true);
+      if (u && ch==="gear" && articulation.steer) setChannel("steer",0,true);
+      if (u && ch==="steer") {
+        if (articulation.gear) setChannel("gear",0,true);
+        if (articulation.loading) setChannel("loading",0,true);
+      }
+      setGroundChannel(ch,u,true);
     },
     ()=>{
       stopTakeoff();
@@ -2694,7 +2717,7 @@ function init(DATA, MODEL){
       pauseViewForControls();
       deselect();
       closeViewPanels(document.getElementById("executive-open"));
-    },updateURL, DATA.interior,fetchViewerJson
+    },updateURL, DATA.interior,fetchViewerJson,steeringSign
   ) : null;
   const roomParam = ["airliner","rotor","ga","archive"].includes(DATA.interior) ? "interior" : "cabin";
   if (executive && params.has(roomParam)) executive.open(Number(params.get(roomParam))-1);
