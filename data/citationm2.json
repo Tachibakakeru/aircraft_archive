@@ -8,7 +8,10 @@
   },
   "sources": [
     "https://cessna.txtav.com/en/citation/m2",
-    "https://africair.com/wp-content/uploads/2016/03/SD-M2-Unit-0900-to-TBD-2015-Oct.pdf#page=8"
+    "https://africair.com/wp-content/uploads/2016/03/SD-M2-Unit-0900-to-TBD-2015-Oct.pdf#page=8",
+    "https://media.txtav.com/266480-cessna-citation-m2-gen3-takes-first-flight-advancing-next-generation-light-jet-program/",
+    "https://www.aerotime.aero/articles/cessna-citation-m2-gen3-completes-first-flight",
+    "https://tadistributors.com/wp-content/uploads/2016/03/SD-M2-Unit-0900-to-TBD-2015-Oct.pdf#page=13"
   ],
   "specifications": {
     "機組員與載客": [
@@ -353,7 +356,11 @@
         "ja": "前脚は前方、主脚は内側に格納されます。"
       },
       "specs": [],
-      "fact": {},
+      "fact": {
+        "zh": "M2 Gen3 首飛照片裡，機鼻下方的前輪已經收起。早期 M2 的規格書記載腳蹬可使前輪向左右各轉 20°，這個數值尚未在 Gen3 上核實。",
+        "en": "In the M2 Gen3 first-flight photo the nosewheel is already stowed. The earlier M2 specification gives 20° of pedal steering to each side. That limit has yet to be verified for Gen3.",
+        "ja": "M2 Gen3の初飛行写真では前輪はすでに格納されています。初期型M2の仕様書にはペダルによる前輪操向が左右各20°とありますが、Gen3での上限は未確認です。"
+      },
       "bullets": [],
       "images": [
         {

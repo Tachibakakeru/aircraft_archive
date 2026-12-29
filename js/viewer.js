@@ -320,7 +320,7 @@ async function fetchViewerJson(url){
 function loadData(){
   // 編輯器的本機暫存優先（讓「預覽」即時反映編輯結果）
   const local = localStorage.getItem("hangar_edit_" + MODEL_ID);
-  const url=`data/${MODEL_ID}.json?v=491`;
+  const url=`data/${MODEL_ID}.json?v=507`;
   if (local){
     try {
       const draft=JSON.parse(local);
@@ -376,6 +376,7 @@ function init(DATA, MODEL){
   }
   // Span in viewer units. The original ASK 21 predates the sailplane metadata.
   const ground=FlightControls.pedalSetup(MODEL_ID, MODEL);
+  const wingSign=FlightControls.wingSign(MODEL_ID,MODEL);
   const gliderSpan = MODEL.meta?.sailplane || (MODEL_ID === "ask21" ? 24.38 : 0);
   const PARTS = DATA.parts || {};
   const PART_ORDER = DATA.partOrder || Object.keys(PARTS);
@@ -880,6 +881,9 @@ function init(DATA, MODEL){
         if (state){
           if (pv.userData.visibleFrom != null) pv.visible = state.now >= pv.userData.visibleFrom;
           let amount = state.now;
+          if (pv.userData.channel==="ailerons"){
+            amount=wingSign*FlightControls.rollTravel(MODEL_ID,amount,articulation.rudder?.now||0);
+          }
           if (MODEL.meta?.elevonMix && pv.userData.channel==="ailerons"){
             // Inboard pair responds to pitch only. The two outer pairs
             // share pitch and command opposite roll, limited at each stop.

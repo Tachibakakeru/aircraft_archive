@@ -107,7 +107,7 @@ let diffOnly = false;
 
 async function loadData(id){
   if (dataCache[id]) return dataCache[id];
-  const d = await (await fetch(`data/${id}.json?v=464`)).json();
+  const d = await (await fetch(`data/${id}.json?v=507`)).json();
   dataCache[id] = d;
   return d;
 }

@@ -13,7 +13,10 @@
     "https://www.dassaultfalcon.com/news/dassaults-falcon-10x-makes-maiden-flight/",
     "https://www.rolls-royce.com/products-and-services/civil-aerospace/business-aviation/pearl-10x.aspx",
     "https://www.liebherr.com/en-gb/aerospace-and-transportation-systems/markets/engines-and-nacelles/case-studies/pearl%C2%AE10x-engine-7172839",
-    "https://static.wixstatic.com/media/b7a7e5_5b05ff37c4eb42c1a99902e268c956cb~mv2.jpg/v1/fill/w_764%2Ch_430%2Cal_c%2Cq_80%2Cenc_avif%2Cquality_auto/b7a7e5_5b05ff37c4eb42c1a99902e268c956cb~mv2.jpg"
+    "https://static.wixstatic.com/media/b7a7e5_5b05ff37c4eb42c1a99902e268c956cb~mv2.jpg/v1/fill/w_764%2Ch_430%2Cal_c%2Cq_80%2Cenc_avif%2Cquality_auto/b7a7e5_5b05ff37c4eb42c1a99902e268c956cb~mv2.jpg",
+    "https://www.dassault-aviation.com/wp-content/blogs.dir/1/files/2026/06/Falcon-10X-backgrounder-information-19-June-26.pdf#page=5",
+    "https://www.safran-group.com/sites/default/files/2026-04/SAFRAN_DEU_2025_US_PDF%20MEL_0204.pdf#page=51",
+    "https://www.jetphotos.com/photo/12217667"
   ],
   "specifications": {
     "機組員與載客": [
@@ -220,7 +223,11 @@
         "ja": "主脚は内側へ格納され、その後で青緑色の内側扉が閉じます。脚の寸法、回転軸、開閉順序は試作機の映像に基づく推定です。"
       },
       "specs": [],
-      "fact": {},
+      "fact": {
+        "zh": "Falcon 10X 把地面的前輪轉向和空中的襟翼、縫翼、擾流板都整合進數位飛控。轉向、煞車和收放起落架各有不同的任務，從系統整合方式無法判斷駕駛員用哪個操縱件轉向。",
+        "en": "On the Falcon 10X, the digital flight control system includes nosewheel steering as well as flaps, slats and spoilers. Steering, braking and gear retraction have distinct jobs. The system description leaves the pilot’s steering input device unspecified.",
+        "ja": "Falcon 10Xでは前輪操向もフラップ、スラット、スポイラーと同じデジタル飛行制御システムに統合されています。操向、制動、脚の格納はそれぞれ別の機能です。制御系の説明だけでは操向に使う操作器は特定できません。"
+      },
       "bullets": [],
       "images": []
     }

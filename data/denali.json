@@ -11,7 +11,9 @@
     "https://beechcraft.txtav.com/-/media/beechcraft/files/product-card/denali_product_card.ashx#page=2",
     "https://cessna.txtav.com/-/media/beechcraft/files/brochures/txtav_beechcraft_denali_brochure.pdf",
     "https://fly.txtav.com/2020_02_CN_TP-Denali-Insider-Landing-Page_Landing-Page.html?values=Denali",
-    "https://txtav.com/events/oshkosh"
+    "https://txtav.com/events/oshkosh",
+    "https://fly.txtav.com/2020_02_CN_TP-Denali-Insider-Landing-Page_Landing-Page-Beech-Denali.html",
+    "https://photorecon.net/beechcrafts-denali-displayed-at-the-2023-eaa-airventure-oshkosh/"
   ],
   "specifications": {
     "機組員與載客": [
@@ -283,7 +285,11 @@
         "ja": "前輪式の 3 点支持です。模型では前脚が後方へ格納されてから左右の扉が閉じ、主脚は支柱カバーとともに翼根側へ移動します。リンク形状と動作順は写真からの推定です。"
       },
       "specs": [],
-      "fact": {},
+      "fact": {
+        "zh": "Denali 採用後拖臂式起落架。從側面看，輪軸在拖臂支點後方。接地受力時，拖臂繞支點擺動，配合減震支柱吸收衝擊。前輪轉向是另一套機構。",
+        "en": "The Denali uses trailing-link landing gear. In side view, the axle sits behind the arm’s pivot. On touchdown the arm swings about that pivot and the shock absorber cushions the impact. Nosewheel steering is a separate mechanism.",
+        "ja": "Denaliはトレーリングリンク式の脚を採用しています。横から見ると車軸はアームの支点より後方にあります。接地時にはアームが支点を中心に動き、緩衝装置が衝撃を吸収します。前輪操向は別の機構です。"
+      },
       "bullets": [],
       "images": [
         {

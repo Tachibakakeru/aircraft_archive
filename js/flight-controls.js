@@ -37,7 +37,7 @@ const FlightControls=(()=>{
     return steer*Math.max(0,1-gear/.15);
   }
   // Low-speed demonstrator only. Source and variant limits are recorded
-  // in models/blender/steering-{48,17,11,8}.md. Never infer an input
+  // in models/blender/steering-{48,17,11,8,7}.md. Never infer an input
   // from a steerable wheel or from a neighbouring aircraft in the family.
   const pedalTypes=new Set([
     "citation","phenom100ex","phenom300ev","c408","an14",
@@ -102,7 +102,7 @@ const FlightControls=(()=>{
           if(wheelbase>0&&radius>0&&Math.abs(fork.ax[1])>0){
             fork.angle=Math.sign(fork.angle)*Math.atan2(wheelbase,radius*Math.abs(fork.ax[1]));
             control.label={zh:"前輪迴轉 · 含煞車示意",en:"Turning path · brake assist",ja:"前輪旋回・制動併用例"};
-            return {mode:"separate",caption:{zh:"前輪獨立 · 含煞車示意",en:"Separate steering · brake assist",ja:"前輪は単独表示・制動併用例"}};
+            return {mode:"separate",caption:{zh:"腳蹬帶動駕駛盤 · 前輪獨立",en:"Pedals move yoke · steering separate",ja:"ペダルと操縦輪が連動・前輪は独立"}};
           }
         }
       }
@@ -142,6 +142,24 @@ const FlightControls=(()=>{
         :{zh:"腳蹬轉向"+degrees,en:"Pedal steering"+degrees,ja:"ペダル操向"+degrees};
     }
     return {mode:"pedals",caption:lowSpeed?control.label:null,ratio:pedal?Math.min(1,pedal/arc):1};
+  }
+  // These exported wing hinges take a left-roll-positive command. The
+  // cockpit, like the viewer slider, takes a right-positive command.
+  // Keep this rig convention separate from any steering classification.
+  const leftPositiveRoll=new Set([
+    "citationm2","citationcj3","citationcj4","f6x","f10x","denali","pc12pro"
+  ]);
+  function wingSign(id,model){
+    if(!leftPositiveRoll.has(id))return 1;
+    const right=model.surfaces?.find(s=>s.id==="aileron_R");
+    return right?.ax[2]*right?.angle>0?-1:1;
+  }
+  // The PC-12 PRO flight report describes the yoke following a pedal
+  // input at taxi. The spring response is illustrative. Do not feed it
+  // back into the commanded slider, saved pose, or nosewheel.
+  function rollTravel(id,roll,rudder){
+    if(id!=="pc12pro")return roll;
+    return roll+.16*rudder*(1-Math.abs(roll));
   }
   function pedalSides(cabin){
     // Flight decks face -Z. A foot on the right of each pair travels
@@ -276,5 +294,5 @@ const FlightControls=(()=>{
     document.body.classList.add("axis-adjusting");
   },true);
   for(const name of ["pointerup","pointercancel","blur"])window.addEventListener(name,release);
-  return {parts,views,rightSign,taxiView,axleTravel,pedalSetup,pedalSides,linkedInput};
+  return {parts,views,rightSign,wingSign,rollTravel,taxiView,axleTravel,pedalSetup,pedalSides,linkedInput};
 })();

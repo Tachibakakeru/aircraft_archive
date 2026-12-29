@@ -787,6 +787,9 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       if(bar.valueAsNumber!==desired)bar.value=desired;
       if(bar.getAttribute("aria-valuetext")!==desired+"%")bar.setAttribute("aria-valuetext",desired+"%");
     }
+    // Sliders show pilot commands. Yokes and displays follow the resulting
+    // control position, including the spring bias on the PC-12 PRO.
+    if(id==="pc12pro")state.ailerons=FlightControls.rollTravel(id,inputs.ailerons.now,inputs.rudder.now);
     for(const [channel,motion] of Object.entries(cabinParts)){
       motion.now+=(motion.to-motion.now)*(1-Math.exp(-6*dt));
       if(Math.abs(motion.now-motion.to)<.0005)motion.now=motion.to;

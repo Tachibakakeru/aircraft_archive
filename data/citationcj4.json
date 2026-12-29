@@ -8,7 +8,10 @@
   },
   "sources": [
     "https://cessna.txtav.com/en/citation/cj4",
-    "https://tadistributors.com/wp-content/uploads/2016/03/SD-CJ4-Unit-0200-to-TBD-2015-Oct.pdf#page=8"
+    "https://tadistributors.com/wp-content/uploads/2016/03/SD-CJ4-Unit-0200-to-TBD-2015-Oct.pdf#page=8",
+    "https://media.txtav.com/242706-cessna-citation-cj4-gen3-prototype-aircraft-takes-flight-propelling-the-program-into-advanced-testing/",
+    "https://aviationweek.com/business-aviation/aircraft-propulsion/cessna-citation-gen3-light-jets-progress-toward-2027",
+    "https://tadistributors.com/wp-content/uploads/2016/03/SD-CJ4-Unit-0200-to-TBD-2015-Oct.pdf#page=13"
   ],
   "specifications": {
     "機組員與載客": [
@@ -353,7 +356,11 @@
         "ja": "前脚は前方、主脚は内側に格納されます。"
       },
       "specs": [],
-      "fact": {},
+      "fact": {
+        "zh": "留意 CJ4 Gen3 在跑道上的前輪。收放柄控制起落架伸出和收起，滑行時的轉向另有控制。舊版 CJ4 手冊記載的腳蹬轉向範圍尚未在 Gen3 上核實。",
+        "en": "Look at the nosewheel in runway photos of the CJ4 Gen3. The gear handle selects extension or retraction. Steering during taxi is a separate function. The earlier CJ4 pedal steering range remains unverified for Gen3.",
+        "ja": "CJ4 Gen3の滑走路上の写真では前輪に注目してください。脚の出し入れは脚レバーで行い、地上走行中の前輪操向は別の操作です。従来型CJ4のペダル操向範囲がGen3にも当てはまるかは未確認です。"
+      },
       "bullets": [],
       "images": [
         {

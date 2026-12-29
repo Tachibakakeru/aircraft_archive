@@ -12,7 +12,9 @@
     "https://www.easa.europa.eu/en/downloads/7348/en#page=34",
     "https://www.aopa.org/news-and-media/all-news/2025/march/28/pilatus-moves-to-garmin-for-new-pc-12-pro",
     "https://pilatusowners.org/wp-content/uploads/2014/09/POPA-FALL-2014.pdf#page=25",
-    "https://studylib.net/doc/27610947/pilatus-pc-12-ngx-pilot-s-information-manual"
+    "https://studylib.net/doc/27610947/pilatus-pc-12-ngx-pilot-s-information-manual",
+    "https://www.flyingmag.com/we-fly-pilatus-pc-12-pro/",
+    "https://www.pilatus-aircraft.com/en/news/first-pc12-pro-handover"
   ],
   "specifications": {
     "機組員與載客": [
@@ -258,7 +260,11 @@
         "ja": "前輪は後ろへ格納され扉が閉じます。トレーリングリンク式の主脚は内側に畳まれ、下面からは支柱のカバーとタイヤの外側が見えます。"
       },
       "specs": [],
-      "fact": {},
+      "fact": {
+        "zh": "PC-12 PRO 的副翼與方向舵有連動機構。試飛員在滑行時發現，踩方向舵腳蹬，駕駛盤也會輕微轉動。原廠列出的 5.03 m 是使用煞車時外側主輪的迴轉半徑。模型的駕駛盤連動幅度為示意，前輪可另外操作。",
+        "en": "The PC-12 PRO interconnects the ailerons and rudder. During taxi, a pilot reviewing the aircraft noticed the yoke moving with rudder input. Pilatus quotes a 5.03 m turning radius at the outside main wheel with braking. The model illustrates the yoke response and lets you steer the nosewheel separately.",
+        "ja": "PC-12 PROでは補助翼と方向舵が連動します。試乗したパイロットは地上走行中、方向舵ペダルを踏むと操縦輪もわずかに動くことに気付きました。公称5.03 mはブレーキ併用時の外側主輪の旋回半径です。操縦輪の動きは模式的で、前輪は別に操作できます。"
+      },
       "bullets": [],
       "images": [
         {

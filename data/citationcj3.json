@@ -8,7 +8,10 @@
   },
   "sources": [
     "https://cessna.txtav.com/en/citation/cj3",
-    "https://tadistributors.com/wp-content/uploads/2016/03/SD-CJ3-Unit-0451-to-TBD-2015-Oct.pdf#page=8"
+    "https://tadistributors.com/wp-content/uploads/2016/03/SD-CJ3-Unit-0451-to-TBD-2015-Oct.pdf#page=8",
+    "https://investor.textron.com/news-releases/news-details/2026/Cessna-Citation-CJ3-Gen3-Achieves-First-Flight-Advancing-Next-Generation-Light-Jet-Toward-Certification/default.aspx",
+    "https://skiesmag.com/press-releases/cessna-citation-cj3-gen3-achieves-first-flight/",
+    "https://tadistributors.com/wp-content/uploads/2016/03/SD-CJ3-Unit-0451-to-TBD-2015-Oct.pdf#page=13"
   ],
   "specifications": {
     "機組員與載客": [
@@ -350,9 +353,9 @@
       },
       "specs": [],
       "fact": {
-        "zh": "主輪輪距 4.88 m。向內收起前，左右支柱上的小型整流片會隨輪架一起轉動。",
-        "en": "The main gear has a 4.88 m track. Small leg fairings move with the inward-folding struts.",
-        "ja": "主脚の輪距は4.88 m。小さな脚カバーが主脚と一緒に内側へ回ります。"
+        "zh": "主輪輪距 4.88 m。向內收起前，左右支柱上的小型整流片會隨輪架一起轉動。 在 CJ3 Gen3 的離地照片中，可以對照前輪和左右主輪的位置。早期 CJ3+ 也是 525B 系列，規格書列出腳蹬操縱前輪。Gen3 的轉向連桿配置仍待確認。",
+        "en": "The main gear has a 4.88 m track. Small leg fairings move with the inward-folding struts. The CJ3 Gen3 liftoff photos show the nose and main gear positions. The earlier CJ3+, also a 525B, has documented pedal steering. The Gen3 steering linkage remains unverified.",
+        "ja": "主脚の輪距は4.88 m。小さな脚カバーが主脚と一緒に内側へ回ります。 CJ3 Gen3の離陸写真で前脚と左右の主脚の位置を見比べられます。同じ525B系列のCJ3+にはペダルによる前輪操向の記載があります。Gen3の操向リンクの構成は未確認です。"
       },
       "bullets": [],
       "images": [

@@ -13,7 +13,10 @@
     "https://openairdocs.org/tcds/T00065IB",
     "https://www.dassaultfalcon.com/news/falcon-6x-2-2/",
     "https://www.bjtonline.com/business-jet-news/a-pilot-reviews-dassaults-falcon-6x",
-    "https://images.dassault-aviation.com/w_2000%2Cf_auto%2Cq_auto%2Cg_center%2Cdpr_auto%2Cc_fill/wp-auto-upload/1/files/2021/06/DA00044598_S-1.jpg"
+    "https://images.dassault-aviation.com/w_2000%2Cf_auto%2Cq_auto%2Cg_center%2Cdpr_auto%2Cc_fill/wp-auto-upload/1/files/2021/06/DA00044598_S-1.jpg",
+    "https://tangosix.rs/2025/18/04/trenutno-najmoderniji-avion-u-srbiji-novi-falkon-6x-drzavne-avio-sluzbe/",
+    "https://www.dassaultfalcon.com/news/digital-flight-control-system-dfcs/",
+    "https://www.faa.gov/aircraft/draft_docs/mmel/MMEL_DA-6X_Rev_2_Draft.pdf#page=103"
   ],
   "specifications": {
     "機組員與載客": [
@@ -285,7 +288,11 @@
         "ja": "各脚に車輪が2個。前脚は前方へ、主脚は内側へ格納します。主脚の動きに合わせて外側の小さなフェアリングも収まります。"
       },
       "specs": [],
-      "fact": {},
+      "fact": {
+        "zh": "Falcon 6X 的數位飛控也管理前輪轉向。轉向液壓控制模組設有壓力開關，讓系統監測液壓狀態。訊號以數位方式傳遞，帶動輪組的力量仍來自液壓。",
+        "en": "The Falcon 6X digital flight control system also manages nosewheel steering. A pressure switch monitors the steering hydraulic control module. Commands are digital, while hydraulic pressure supplies the force to turn the wheels.",
+        "ja": "Falcon 6Xのデジタル飛行制御システムは前輪操向も管理します。操向用の油圧制御モジュールには圧力スイッチがあります。指令はデジタルで伝わり、実際に前輪を動かす力は油圧で生まれます。"
+      },
       "bullets": [],
       "images": [
         {

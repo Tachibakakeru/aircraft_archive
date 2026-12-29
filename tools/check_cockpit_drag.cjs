@@ -57,10 +57,41 @@ for(const id of ["citationm2","citationcj3","citationcj4","f6x","f10x","denali",
   for(const key of ["rudder","steer"])for(const value of [-1,0,1])
     assert.equal(flight.linkedInput(ground.ratio,flight.rightSign(model),key,value),undefined,id);
   assert.equal(!!ground.caption,["f6x","f10x","pc12pro"].includes(id),id);
+  for(let step=-100;step<=100;step++){
+    const pedal=step/100;
+    const response=flight.rollTravel(id,0,pedal);
+    assert(Math.abs(response-(id==="pc12pro"?.16*pedal:0))<1e-8,id);
+    for(const roll of [-1,-.5,0,.5,1]){
+      assert(Math.abs(flight.rollTravel(id,roll,pedal))<=1,id);
+      assert.equal(flight.rollTravel(id,roll,0),roll,id);
+    }
+  }
+  // Sample the actual trailing edges, including asymmetric travel.
+  for(const side of ["L","R"]){
+    const s=model.surfaces.find(s=>s.id==="aileron_"+side);
+    const pivot=new THREE.Vector3().fromArray(s.pv);
+    const axis=new THREE.Vector3().fromArray(s.ax).normalize();
+    let tail;
+    for(const e of s.e){
+      const q=Buffer.from(e.q,"base64");
+      for(let off=0;off<q.length;off+=6){
+        const v=j=>q.readUInt16LE(off+2*j)*e.qs[j]+e.qo[j];
+        if(!tail||v(0)<tail.x)tail=new THREE.Vector3(v(0),v(1),v(2));
+      }
+    }
+    assert(tail.x<pivot.x,id);
+    for(const roll of [-1,-.5,.5,1]){
+      const t=flight.wingSign(id,model)*roll;
+      const gain=s.motion?Math.abs((t>0?s.motion.at(-1):s.motion[0])[1]):1;
+      const moved=tail.clone().sub(pivot).applyAxisAngle(axis,t*gain*s.angle).add(pivot);
+      assert((moved.y-tail.y)*pivot.z*roll>0,id+" "+side+" roll "+roll);
+    }
+  }
   if(id==="pc12pro"){
     const fork=model.surfaces.find(s=>s.channel==="steer");
     assert(Math.abs(fork.angle*180/Math.PI-53.82)<.01,id);
-    assert.match(ground.caption.zh,/獨立.*煞車/);
+    assert.match(ground.caption.zh,/駕駛盤.*獨立/);
+    assert.match(model.controls.find(c=>c.id==="steer").label.zh,/煞車/);
   }
   if(ground.caption)for(const lang of ["zh","en","ja"])assert(ground.caption[lang],id);
 }
