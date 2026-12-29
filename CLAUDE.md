@@ -659,3 +659,8 @@ A320neo 與 A321neo 共用建模程式。使用 Blender 依序執行 `tools/buil
 
 - 見 [七型來源與操作限制](models/blender/steering-7.md)。PC-12 PRO 試飛記錄支持方向舵輸入帶動駕駛盤。FlightControls.rollTravel 供座艙與機翼共用，0.16 是展示增益，不能回寫滾轉指令或連到前輪。7 型前輪仍獨立展示，未核實手輪或腳蹬轉向。全站 108 型共 147 支可動手輪。
 - Citation M2／CJ3／CJ4 Gen3、Falcon 6X／10X、Denali、PC-12 PRO 的機外正向需由 FlightControls.wingSign 對應座艙。重匯出後跑 tools/check_cockpit_drag.cjs，比對兩翼後緣頂點。右滾時右副翼上、左副翼下。
+
+### 2026-12-29 14:03 · v508 全機隊操縱方向
+
+- [逐架清單、方向基準及驗證](models/blender/flight-motion.md)。以 FlightControls.surfaceSigns 取代 v507 的 wingSign 七型清單。在行程插值前統一主舵面輸入，保持原生配平偏置、非對稱角度與附屬連桿。右滾時右副翼上、左副翼下。襟翼下垂時相對相同襟翼設定的中性位置判斷。
+- 座艙用 cockpitAxes 統一駕駛盤與操縱桿，pedalSides 按座位前後、左右配對腳蹬。修改控制或重匯出後執行 tools/check_flight_motion.cjs、tools/check_cockpit_drag.cjs 和 tools/check_thrust.cjs。另作視覺與干涉檢查。

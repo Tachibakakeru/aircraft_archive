@@ -143,16 +143,66 @@ const FlightControls=(()=>{
     }
     return {mode:"pedals",caption:lowSpeed?control.label:null,ratio:pedal?Math.min(1,pedal/arc):1};
   }
-  // These exported wing hinges take a left-roll-positive command. The
-  // cockpit, like the viewer slider, takes a right-positive command.
-  // Keep this rig convention separate from any steering classification.
-  const leftPositiveRoll=new Set([
-    "citationm2","citationcj3","citationcj4","f6x","f10x","denali","pc12pro"
-  ]);
-  function wingSign(id,model){
-    if(!leftPositiveRoll.has(id))return 1;
-    const right=model.surfaces?.find(s=>s.id==="aileron_R");
-    return right?.ax[2]*right?.angle>0?-1:1;
+  // Pilot commands are right roll, pitch up and right yaw. An exported
+  // hinge can point either way. Read one primary surface for each axis
+  // ONCE and reverse input before interpolation, preserving asymmetric
+  // limits, secondary links, servo tabs and the original neutral position.
+  function surfaceSigns(model){
+    const signs=Object.create(null);
+    if(model.meta?.rotorcraft)return signs;
+    const parts=model.surfaces||[];
+    const parents=new Map(parts.map(s=>[s.id,s]));
+    for(const s of parts){
+      const key=s.channel;
+      if(!key || signs[key] || !s.angle)continue;
+      const parent=parents.get(s.parent);
+      const end=s.motion?s.motion[s.motion.length-1][1]:1;
+      const up=-s.ax[2]*s.angle*end; // +X forward, +Y up, +Z starboard
+      const right=s.ax[1]*s.angle*end;
+      switch(key){
+        case "ailerons":
+          // Concorde's elevons already mix pitch and signed spanwise roll.
+          if(model.meta?.elevonMix || s.pv[2]<=0 || parent?.channel===key ||
+             /spoiler|interceptor/i.test(s.id))continue;
+          signs[key]=Math.sign(up);
+          break;
+        case "elevators":
+          if(parent?.channel!==key)signs[key]=Math.sign(up);
+          break;
+        case "rudder":
+          if(parent?.channel!==key && !/fork|tiller/i.test(s.id))signs[key]=Math.sign(right);
+          break;
+        case "trim": case "pitchtrim":
+          // Relative trim input deflects a tab opposite to the desired
+          // elevator response. A variable-incidence tail moves directly.
+          if(model.meta?.pitchTrim==="force")continue;
+          signs[key]=Math.sign(up)*(parent?.channel==="elevators"?-1:1);
+          break;
+        case "yawtrim": case "yaw_trim": signs[key]=-Math.sign(right);break;
+        case "rolltrim": case "roll_trim": case "ail_trim":
+          signs[key]=-Math.sign(up*s.pv[2]);break;
+        case "spoilers":
+          // Signed single-wing interceptor. Symmetric speed brakes and
+          // clamshells keep their own opening direction.
+          if(model.controls?.some(c=>c.id===key && c.min<0) && s.pv[2] && end)
+            signs[key]=Math.sign(s.pv[2]);
+          break;
+        case "wheels":
+          // Rolling toward +X, the bottom of a tire moves aft relative
+          // to the hub. This also applies to the takeoff demonstration.
+          signs[key]=Math.sign(up);
+          break;
+      }
+    }
+    return signs;
+  }
+  function cockpitAxes(cabin){
+    // The cockpit looks along -Z. Right stick travel and a clockwise
+    // yoke turn are both negative rotations around the local +Z axis.
+    for(const joint of cabin.rig){
+      if(joint.channel==="ailerons" && joint.ax[2]*joint.angle>0)
+        joint.angle=-joint.angle;
+    }
   }
   // The PC-12 PRO flight report describes the yoke following a pedal
   // input at taxi. The spring response is illustrative. Do not feed it
@@ -164,7 +214,10 @@ const FlightControls=(()=>{
   function pedalSides(cabin){
     // Flight decks face -Z. A foot on the right of each pair travels
     // forward for right rudder, regardless of overhead or floor pivots.
-    const pedals=cabin.rig.filter(j=>j.channel==="rudder").sort((a,b)=>a.pv[0]-b.pv[0]);
+    // Pair tandem seats by depth first. Sorting only by width interleaves
+    // the front and rear pedals in gliders and tandem trainers.
+    const pedals=cabin.rig.filter(j=>j.channel==="rudder"||j.channel==="yaw")
+      .sort((a,b)=>a.pv[2]-b.pv[2] || a.pv[0]-b.pv[0]);
     if(pedals.length===2||pedals.length===4)
       pedals.forEach((joint,i)=>{joint.foot=i%2?1:-1;});
   }
@@ -294,5 +347,5 @@ const FlightControls=(()=>{
     document.body.classList.add("axis-adjusting");
   },true);
   for(const name of ["pointerup","pointercancel","blur"])window.addEventListener(name,release);
-  return {parts,views,rightSign,wingSign,rollTravel,taxiView,axleTravel,pedalSetup,pedalSides,linkedInput};
+  return {parts,views,rightSign,surfaceSigns,cockpitAxes,rollTravel,taxiView,axleTravel,pedalSetup,pedalSides,linkedInput};
 })();

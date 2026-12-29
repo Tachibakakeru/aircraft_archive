@@ -47,7 +47,7 @@ const CockpitDrag = (() => {
     const fallback=action==="steer"||action==="yaw"||action==="rudder" ? [1,0] : [0,down?1:-1];
     if(!joint||action==="hoist"||action==="power")return fallback;
     // Even a grab near the axle should push the selected foot forward.
-    if(action==="rudder"&&joint.foot)return [0,-joint.foot];
+    if((action==="rudder"||action==="yaw")&&joint.foot)return [0,-joint.foot];
     const p=new THREE.Vector3(...joint.pv);
     const r=point.clone().sub(p);
     const tangent=new THREE.Vector3(...joint.ax).normalize().cross(r).multiplyScalar(joint.angle*sign);

@@ -81,7 +81,7 @@ for(const id of ["citationm2","citationcj3","citationcj4","f6x","f10x","denali",
     }
     assert(tail.x<pivot.x,id);
     for(const roll of [-1,-.5,.5,1]){
-      const t=flight.wingSign(id,model)*roll;
+      const t=flight.surfaceSigns(model).ailerons*roll;
       const gain=s.motion?Math.abs((t>0?s.motion.at(-1):s.motion[0])[1]):1;
       const moved=tail.clone().sub(pivot).applyAxisAngle(axis,t*gain*s.angle).add(pivot);
       assert((moved.y-tail.y)*pivot.z*roll>0,id+" "+side+" roll "+roll);
@@ -193,7 +193,12 @@ for(const {id,hits:points} of records){
   const m=load("models/interiors/"+id+".json");
   const exterior=load("models/"+id+".json");
   const ground=flight.pedalSetup(id,exterior);
-  if(ground)flight.pedalSides(m);
+  flight.cockpitAxes(m);
+  flight.pedalSides(m);
+  for(const joint of m.rig.filter(j=>j.channel==="ailerons")){
+    assert(joint.angle*joint.ax[2]<0,id+" right roll "+joint.id);
+    assert((joint.pitch||joint.slide?.[2])>0,id+" pull back "+joint.id);
+  }
   const inputs=Object.fromEntries(exterior.controls.map(c=>[c.id,{...c,target:0}]));
   if(m.rotor)for(const k of ["ailerons","elevators"])inputs[k]={min:-1,max:1,target:0};
   if(id==="concorde")inputs.elevators=inputs.elevons;
@@ -317,11 +322,11 @@ for(const {id,hits:points} of records){
     s.onpointermove({...second,clientX:down.clientX+109});s.onpointercancel(second);
     move(46,0);s.onlostpointercapture(down);
     assert.equal(t.getStroke(key)[0],start);
-    if(ground&&key==="rudder"){
+    if(key==="rudder"||key==="yaw"){
       const foot=down;
       const wheel={...foot,timeStamp:hits*500,deltaMode:0,deltaY:-100,preventDefault(){}};
-      const order=m.rig.filter(r=>r.channel==="rudder").sort((a,b)=>a.pv[0]-b.pv[0]);
-      const direction=order.indexOf(j)%2?1:-1;
+      const direction=j.foot;
+      assert.equal(h.y,-direction,id+" pedal drag "+name);
       // The plate, including overhead pivots and the sliding An-14,
       // must move away from the seat when pressed.
       let travel=0;

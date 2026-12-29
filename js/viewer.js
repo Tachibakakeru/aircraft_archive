@@ -376,7 +376,7 @@ function init(DATA, MODEL){
   }
   // Span in viewer units. The original ASK 21 predates the sailplane metadata.
   const ground=FlightControls.pedalSetup(MODEL_ID, MODEL);
-  const wingSign=FlightControls.wingSign(MODEL_ID,MODEL);
+  const surfaceSigns=FlightControls.surfaceSigns(MODEL);
   const gliderSpan = MODEL.meta?.sailplane || (MODEL_ID === "ask21" ? 24.38 : 0);
   const PARTS = DATA.parts || {};
   const PART_ORDER = DATA.partOrder || Object.keys(PARTS);
@@ -703,9 +703,9 @@ function init(DATA, MODEL){
         base: new THREE.Vector3(s.pv[0], s.pv[1], s.pv[2]) };
       // Keep each panel, jack and piston on the same side of the roll mixer.
       if (MODEL.meta?.rollSpoilersAt && s.channel === "spoilers")
-        pivot.userData.rollSide = s.id.startsWith("brake_L") ? 1 : -1;
+        pivot.userData.rollSide = s.id.startsWith("brake_R") ? 1 : -1;
       if (MODEL.meta?.rollSpoilerDeadband != null && s.channel === "spoilers")
-        pivot.userData.rollSide = /^brake_\d+L/.test(s.id) ? 1 : -1;
+        pivot.userData.rollSide = /^brake_\d+R/.test(s.id) ? 1 : -1;
       // Fixed-pitch propellers have no pitch pivot. Batch the spinner and
       // hardware separately so the shaft stays solid at full speed.
       const fixedBlade = e => /^(?:Catto|Erosion strip|Sensenich blade|AS2F1 blade|Prop blade)(?:\.|$)/.test(e.name);
@@ -841,6 +841,8 @@ function init(DATA, MODEL){
   }
   function hingeTravel({ motion, start }, amount){
     if (motion){
+      // An-72/74 ramp carriers repeat their first stop at -1.
+      if (amount <= motion[0][0]) return motion[0][1];
       for (let i = 1; i < motion.length; i++){
         const [end, target] = motion[i];
         if (amount <= end){
@@ -880,10 +882,12 @@ function init(DATA, MODEL){
         const state = articulation[pv.userData.channel];
         if (state){
           if (pv.userData.visibleFrom != null) pv.visible = state.now >= pv.userData.visibleFrom;
-          let amount = state.now;
-          if (pv.userData.channel==="ailerons"){
-            amount=wingSign*FlightControls.rollTravel(MODEL_ID,amount,articulation.rudder?.now||0);
-          }
+          const key=pv.userData.channel;
+          const input=key==="ailerons"
+            ? FlightControls.rollTravel(MODEL_ID,state.now,articulation.rudder?.now||0)
+            : state.now;
+          // pitchBias is expressed in native hinge coordinates.
+          let amount=(surfaceSigns[key]||1)*input;
           if (MODEL.meta?.elevonMix && pv.userData.channel==="ailerons"){
             // Inboard pair responds to pitch only. The two outer pairs
             // share pitch and command opposite roll, limited at each stop.

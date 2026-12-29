@@ -301,7 +301,8 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
   }
 
   function build(m){
-    if(ground)FlightControls.pedalSides(m);
+    FlightControls.cockpitAxes(m);
+    FlightControls.pedalSides(m);
     if(m.thrust){
       thrustUI=fitQuadrant(m.thrust);
       lever.hidden=true;
@@ -738,7 +739,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
   surface.addEventListener("wheel",e=>{
     e.preventDefault();
     if(drag)return;
-    if((inputs.steer&&tillerViews.size||pedalViews.has(index))&&turnWheel(e)){
+    if((inputs.steer&&tillerViews.size||inputs.rudder||inputs.yaw)&&turnWheel(e)){
       describe(null);
       return;
     }
@@ -1088,7 +1089,7 @@ function executiveScreen(panel,model) {
           }
           text(gear<.01?"DOWN":gear>.99?"UP":"TRANSIT",240,H*.87,green,24);
         }else{
-          const bars=[["AIL L",roll],["AIL R",-roll],["ELEV",pitch],["FLAP",flap]];
+          const bars=[["AIL L",-roll],["AIL R",roll],["ELEV",pitch],["FLAP",flap]];
           for(const [i,[tag,value]] of bars.entries()){
             const y=H*(.25+i*.19);
             text(tag,74,y+7,white,21);
