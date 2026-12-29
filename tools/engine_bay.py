@@ -9,8 +9,8 @@ import build_dreamlifter_blender as d
 
 PT6 = {"kodiak100","tbm910","tbm960","pc12pro","denali","m700","m500", "c208", "c208b", "kodiak900"}
 DIESEL = {"archerdx", "da40", "p2010"}
-SIX = {"m350", "bonanza", "c182", "c182t", "c206", "sr22", "sr22t", "rv10"}
-FOUR = {"explorer","sling2","pilot100i", "c172", "archerlx", "pa28", "da20", "sr20", "rv14", "pmentor", "slingtsi"}
+SIX = {"dakota", "m350", "bonanza", "c182", "c182t", "c206", "sr22", "sr22t", "rv10"}
+FOUR = {"warrior2", "arrow3", "explorer","sling2","pilot100i", "c172", "archerlx", "pa28", "da20", "sr20", "rv14", "pmentor", "slingtsi"}
 
 
 def powerplant(model, x, start, end, width, axis):
@@ -165,6 +165,18 @@ def powerplant(model, x, start, end, width, axis):
                     cylinder("casing" if j%2 else "flange",y,y+.016,.207 if j<6 else .222)
                 box("gearbox" if rotax else "casing",t,.749*sign,.045,.137,.20,.38)
                 box("flange",t,.847*sign,.045,.119,.027,.32)
+                if model in {'warrior2','dakota','arrow3'}:
+                    # Exposed rocker box flange, paired pushrod shrouds
+                    # and return pipes. Relative positions are illustrative.
+                    for dx in (-.048,.048):
+                        for dz in (-.084,.174):
+                            tube("gasket",(t+dx,.859*sign,dz),(t+dx,.874*sign,dz),.012,6)
+                        tube("flange",(t+dx,.19*sign,.268),(t+dx,.725*sign,.183),.021,12)
+                        tube("gasket",(t+dx,.656*sign,.193),(t+dx,.701*sign,.187),.026,12)
+                    pipe("bronze",.014,(t,.76*sign,-.116),(t,.71*sign,-.18),(t,.27*sign,-.195))
+                    if model=='arrow3':
+                        pipe("bronze",.009,(.475,0,.445),(t,.21*sign,.414),
+                             (t-.01,.641*sign,.317),(t-.01,.68*sign,.194))
                 for h in (-.04,.133):
                     cylinder_y=.875*sign
                     tube("gasket",(t,.84*sign,h),(t,cylinder_y,h),.026,6)
@@ -181,6 +193,9 @@ def powerplant(model, x, start, end, width, axis):
             for height in (-.35, .38):
                 tube("flange", (.81, .205*side, .09), (.974, .64*side, height), .032)
                 tube("gasket", (.951, .59*side, height*.91), (.974, .64*side, height), .057)
+    if model=='arrow3':
+        tube("flange",(.475,0,.34),(.475,0,.451),.081,18)
+        tube("bronze",(.475,0,.451),(.475,0,.471),.052,16)
     if model in DIESEL:
         if model == "da40":
             # Upper charge hose, clamps and inspection-side oil filler.

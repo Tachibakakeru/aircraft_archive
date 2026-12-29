@@ -7,7 +7,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
   // Keep cyclic inputs local. An exterior elevator, if fitted, is a separate surface.
   const cyclic=rotor ? {ailerons:{now:0,target:0},elevators:{now:0,target:0}} : {};
   const delta=archive&&id==="concorde";
-  const inputs=rotor ? {...flight,...cyclic} : delta ? {...flight,elevators:flight.elevons} : flight;
+  const inputs=rotor ? {...flight,...cyclic} : delta ? {...flight,elevators:flight.elevons} : ga ? {...flight} : flight;
   let quadrant,thrustUI;
   function send(key,value){
     if(quadrant&&["power","reverse","toga"].includes(key)){
@@ -15,7 +15,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       return;
     }
     if(key==="steer")value*=rightSign;
-    if(cyclic[key])cyclic[key].target=limit(value,-1,1);
+    if(cyclic[key])cyclic[key].target=limit(value,cyclic[key].min??-1,1);
     else command(delta&&key==="elevators"?"elevons":key,value);
   }
   const lang = (zh,en,ja) => I18N.field({zh,en,ja});
@@ -312,6 +312,9 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       // dive brakes and no engine. Its rider can see the opposite grip move.
       deck.classList.add("ex-ga");
       const linked=new Set(m.rig.map(j=>j.channel));
+      // The mixture lever is a cockpit-only illustration. Do not feed its
+      // position into propeller RPM or the exterior takeoff demonstrator.
+      if(linked.has("mixture"))inputs.mixture=cyclic.mixture={min:0,max:1,target:0,now:0};
       const items=[
         ["power",["動力","Power","出力"]],
         ["ailerons",["滾轉","Roll","ロール"]],
@@ -322,6 +325,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
         ["gear",["收輪","Gear up","脚上げ"]],
         ["trim",["配平","Trim","トリム"]],
         ["pitch",["槳距","Prop pitch","ピッチ角"]],
+        ["mixture",["混合比桿","Mixture lever","ミクスチャー"]],
         ["mast",["收回電動馬達","Stow motor","モーター収納"]]
       ];
       addSliders(items.filter(([key])=>key==="power"?m.engines>0:
@@ -510,7 +514,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       hint.textContent=lang("載入艙內模型…","Loading interior…","機内を読み込み中…");
       hint.hidden=false;
       try {
-        if(!request)request=readJson("models/interiors/"+id+".json?v=526.2")
+        if(!request)request=readJson("models/interiors/"+id+".json?v=529")
           .then(m=>{build(m);model=m;});
         await request;
       }catch(e){
@@ -727,7 +731,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     if(doors.has(action))toggleDoor(action);
     if(equipment.has(action))send(action,inputs[action].target>.5?0:1);
     if(action==="collective")send(action,inputs[action].target>.5?0:.78);
-    if(ga&&["gear","mast","pitch"].includes(action))send(action,inputs[action].target>.5?0:1);
+    if(ga&&["gear","mast","pitch","mixture"].includes(action))send(action,inputs[action].target>.5?0:1);
     if(action==="ailerons"||action==="yaw"||action==="rudder"||action==="trim"){
       const value=inputs[action].target;
       send(action,value>.4?-.65:value<-.4?0:.65);
@@ -839,7 +843,8 @@ function poseRotorJoint(node,joint,axis,state,pitchAxis,travel=state[joint.chann
 
 function executiveScreen(panel,model) {
   const surface=document.createElement("canvas"),ctx=surface.getContext("2d");
-  const W=surface.width=panel.kind==="mcp"?1280:480;
+  const piper=/^pa(?:Gear|Unsafe|Radio|Dial|Scale|Plate)$/.test(panel.kind);
+  const W=surface.width=panel.kind==="mcp"?1280:panel.kind==="paGear"?64:piper?384:480;
   const H=surface.height=Math.round(W*panel.h/panel.w);
   const map=new THREE.CanvasTexture(surface);
   // Small, high-density helicopter displays are often viewed obliquely.
@@ -849,7 +854,7 @@ function executiveScreen(panel,model) {
   }else{
     map.minFilter=THREE.LinearFilter;map.generateMipmaps=false;
   }
-  const face=/^(dial|attitude|hsi|engine[1-6])$/.test(panel.kind)?new THREE.CircleGeometry(panel.w/2,64).scale(1,panel.h/panel.w,1)
+  const face=/^(dial|attitude|hsi|engine[1-6]|paDial|paGear)$/.test(panel.kind)?new THREE.CircleGeometry(panel.w/2,64).scale(1,panel.h/panel.w,1)
                                 :new THREE.PlaneGeometry(panel.w,panel.h);
   const plane=new THREE.Mesh(face,new THREE.MeshBasicMaterial({map}));
   plane.position.fromArray(panel.centre);
@@ -1013,6 +1018,19 @@ function executiveScreen(panel,model) {
   const showsPower=!!(model.rotor||gaDisplay||combined||panel.kind==="eng");
   let cache="";
   function update(state,systems,on,gear){
+    if(piper){
+      // These are printed faces and lamps, not a bank of EFIS screens.
+      // Upload only when their own light state changes. Mechanical gauges
+      // and wheel warning lights are independent of the avionics switch.
+      const phase=gear<=.0005?"down":gear>=.9995?"up":"transit";
+      const key=panel.kind==="paRadio"?String(on):
+        panel.kind==="paGear"||panel.kind==="paUnsafe"?phase:"printed";
+      if(cache===key)return;
+      cache=key;
+      gaDisplay.drawPiper(phase,on);
+      map.needsUpdate=true;
+      return;
+    }
     const throttle=Math.round(100*state.power),roll=Math.round(100*state.ailerons);
     const flap=Math.round(100*state.flaps),spoiler=Math.round(100*state.spoilers);
     const pitch=Math.round(100*state.elevators);

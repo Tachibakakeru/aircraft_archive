@@ -42,7 +42,7 @@ const FlightControls=(()=>{
   const pedalTypes=new Set([
     "citation","phenom100ex","phenom300ev","c408","an14",
     "c182","c206","c208","bonanza","baron","kingair260",
-    "pa28","pilot100i","seminole","m350","m500","da42","da62","tbm910","tbm960",
+    "pa28","warrior2","dakota","arrow3","pilot100i","seminole","m350","m500","da42","da62","tbm910","tbm960",
     "kodiak100","kodiak900","p2012","velise","explorer","sling2","slingtsi",
     "archerlx","archerdx","m700","c182t","kingair360","kingair360er",
     "praetor500e","praetor600e","citationxls","p2012stol"
@@ -56,7 +56,7 @@ const FlightControls=(()=>{
   // give only a combined range. In those cases travel is illustrative.
   const authority={
     citation:[20,20],an14:[10,10],c182:[11,29],c206:[15,35],
-    c208:[15,56],pa28:[20,20],pilot100i:[20,20],kodiak100:[17.5,55],
+    c208:[15,56],pa28:[20,20],arrow3:[30,30],pilot100i:[20,20],kodiak100:[17.5,55],
     tbm910:[20,28],tbm960:[20,28],
     p2012:[30,30],
     // FAA TC00062IB note on the E interiors. Low-speed range only.
@@ -65,6 +65,7 @@ const FlightControls=(()=>{
   // Mechanism confirmed, but no variant-specific pedal-only angle. Keep
   // these normalized animations distinct from calibrated pedal authority.
   const pedalDemo={
+    warrior2:{arc:20},dakota:{arc:30},
     archerlx:{arc:20},archerdx:{arc:20}, // PA-28-181 combined arc including brakes
     citationxls:{arc:20}, // 560XL training chapters 27/32. FSB groups Gen2 with XLS+.
     // P2012 AMM 32-20-00. The 30° brochure arc includes brake assist.

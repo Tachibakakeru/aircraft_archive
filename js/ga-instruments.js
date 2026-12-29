@@ -360,5 +360,81 @@ function createGADisplay(ctx,model,panel){
     else keypad(s);
     ctx.restore();
   }
-  return {key,draw};
+  // Printed faces for the PA-28. The aircraft is parked, so there is no
+  // invented speed, climb, heading change, or simulated engine telemetry.
+  function drawPiper(phase,on){
+    const ivory="#e7e6d9", dark="#14191e";
+    box(0,0,W,H,dark);
+    if(kind==="paGear"){
+      box(0,0,W,H,phase==="down"?"#28ec81":"#143829");
+      ring(W/2,H/2,W*.43,phase==="down"?"#acffbf":"#111d16",3);
+    }else if(kind==="paUnsafe"){
+      const lit=phase==="transit";
+      box(0,0,W,H,lit?"#cc2023":"#39191c");
+      label("GEAR UNSAFE",W/2,H/2,H*.50,lit?"#fff3e2":"#a57e74",W*.92);
+    }else if(kind==="paPlate"){
+      label(panel.legend,W/2,H/2,H*.72,ivory,W*.94);
+    }else if(kind==="paScale"){
+      ["FUEL L","OIL T","OIL P","FUEL P","FUEL R"].forEach((s,i)=>{
+        const x=(i+.5)*W/5;
+        label(s,x,.74*H,13,ivory,60);
+        ring(x,36,31,"#76a981",4,4.24,5.18);
+        path([[x-20,16],[x-21,9]],ivory,3);
+      });
+    }else if(kind==="paRadio"){
+      box(0,0,W,H,"#0c1418");
+      if(on){
+        const row=["COM 1    STBY","NAV 1    STBY","COM 2    STBY","NAV 2    STBY","ADF      STBY"][panel.slot];
+        label(row,W/2,H/2,H*.61,panel.slot%2?orange:mint,W*.91);
+      }
+    }else{
+      const face=panel.face;
+      ctx.save();ctx.translate(W/2,H/2);ctx.scale(W/400,H/400);
+      const point=(deg,r)=>[r*Math.sin(tau*deg/360),-r*Math.cos(tau*deg/360)];
+      const pointer=(deg,r,c=ivory,w=6)=>path([point(deg,-24),point(deg,r)],c,w);
+      if(face==="AI"){
+        box(-200,-200,400,200,"#427b9e");box(-200,0,400,200,"#845138");
+        for(let i=-4;i<=4;i++)path([[-(i%2?26:51),i*19],[i%2?26:51,i*19]],ivory,3);
+        for(const d of [-1,1])path([[d*143,0],[d*49,0],[d*27,21],[0,1]],orange,9);
+        for(let a=-60;a<=60;a+=10)path([point(a,169),point(a,a%30?154:140)],ivory,4);
+      }else if(face==="TURN"){
+        path([[-128,-16],[128,-16]],ivory,9);
+        path([[0,-77],[0,0]],ivory,10);
+        path([[-76,-38],[76,-38]],ivory,6);
+        label("L          R",0,23,27);
+        ring(0,-197,293,grey,28,1.2,1.94);ring(0,95,10,ink,11);
+        label("2 MIN",0,142,18);
+      }else{
+        const compass=["NAV 1","NAV 2","COMP","HDG","ADF"].includes(face);
+        const count=compass?72:face==="UTC"?60:50;
+        const arc=compass||face==="ALT"||face==="UTC"?360:face==="VSI"?306:284;
+        const start=face==="VSI"?-243:arc===360?0:-142;
+        const major=compass?6:5;
+        for(let i=0;i<=count;i++){
+          const a=start+arc*i/count,big=i%major===0;
+          path([point(a,178),point(a,big?152:165)],ivory,big?5:2.5);
+          if(!big||(arc===360&&i===count))continue;
+          const value=compass?(i%18?i/2:["N","E","S","W"][i/18]):
+            face==="VSI"?Math.abs(i-25)/2.5:face==="ASI"?i*4:face==="UTC"?(i/5||12):i/5;
+          label(value,...point(a,126),big?22:17,ivory,52);
+        }
+        if(face==="UTC"){pointer(0,102);pointer(0,63,ivory,10);}
+        else if(face.startsWith("NAV")){
+          for(let i=-4;i<=4;i++)ring(i*23,0,3,grey,3);
+          path([[0,-99],[0,99]],ivory,5);
+          if(face==="NAV 1")path([[-90,0],[90,0]],ivory,4);
+        }else if(face==="HDG"||face==="COMP"){
+          path([[0,-82],[0,83],[-34,83],[34,83]],orange,6);
+          path([[-76,-12],[76,-12]],orange,8);
+        }else{
+          pointer(face==="VSI"?-90:face==="ALT"||face==="ADF"?0:start,141);
+          if(face==="ALT")pointer(0,78,ivory,10);
+        }
+        label(({ASI:"KNOTS",VSI:"100 FT/MIN",ALT:"ALT",HDG:"",COMP:""})[face]??face,0,65,19,ivory,120);
+      }
+      ring(0,0,10,grey,6);ring(0,0,193,"#363b40",9);
+      ctx.restore();
+    }
+  }
+  return {key,draw,drawPiper};
 }

@@ -984,3 +984,14 @@ Original Commons files. Detail views are framed at display time. N450AX is a tan
 - [assets/reference/dc10classic/series-9.jpg](https://commons.wikimedia.org/wiki/File:DC10_OH-LHA_cockpit.jpg) · Tapio Tillander · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - [assets/reference/dc10classic/series-10.jpg](https://commons.wikimedia.org/wiki/File:McDonnell_Douglas_DC-10-10_N450AX_T-910_flight_deck.JPG) · Fireman1994 / Altair78 · [Public domain](https://commons.wikimedia.org/wiki/File:McDonnell_Douglas_DC-10-10_N450AX_T-910_flight_deck.JPG)
 - [assets/reference/dc10classic/DC10cockpit.jpg](https://commons.wikimedia.org/wiki/File:DC10cockpit.jpg) · K's (uploader), DC-10-40D, 2000-12-17 · [Public domain (PD-self)](https://commons.wikimedia.org/wiki/Template:PD-self) · original
+
+## Piper classics · v527
+
+Original files. Per-part framing is applied in the browser.
+
+- [warrior2.jpg](https://commons.wikimedia.org/wiki/File:Piper_PA-28-161_Warrior_II_(cn_28-8016365,_D-EMOY)_2018-05-19_Andre_Gerwing_Collection_ID_014520.jpg) · André Gerwing · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- [warrior2-side.jpg](https://commons.wikimedia.org/wiki/File:Piper_PA28-161_Warrior_II_%E2%80%98G-BFWB%E2%80%99_(41116861444).jpg) · Alan Wilson · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+- [dakota.jpg](https://commons.wikimedia.org/wiki/File:Pa-28-236_Dakota_-_A742442.jpg) · Rjcastillo · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- [dakota-side.jpg](https://commons.wikimedia.org/wiki/File:G-CSBD_Piper_PA28_CVT_(31288706997).jpg) · Rob Hodgkins · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+- [arrow3.jpg](https://commons.wikimedia.org/wiki/File:Piper_PA-28R-201_Arrow_III_(c-n_28R-7737066,_D-EMRY)_2017-09-02_Andre_Gerwing_Collection_ID_014566.jpg) · André Gerwing · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- [arrow3-side.jpg](https://commons.wikimedia.org/wiki/File:Piper_PA-28R-201_Arrow_(cn_28-44123,_D-EAVY)_2012-09-15_Andre_Gerwing_Collection_ID_014470.jpg) · André Gerwing · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)

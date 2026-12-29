@@ -12,7 +12,7 @@ from executive_interiors import Interior, ROOT
 GROUPS = {
     'jet': 'citation hondajet f10x pc24 acj220 visionjet',
     'commute': 'dhc6-400 c408 l410ng p2012 p2012stol denali',
-    'train': 'pa28 da20 pmentor p2010 p2006t',
+    'train': 'pa28 warrior2 dakota arrow3 da20 pmentor p2010 p2006t',
     'sport': 'xcub carboncub extrang icona5 velise explorer',
     'home': 'rv10 rv14 sling2 slingtsi',
     'sail': 'ask21 ask21b arcus ventus3 as33me',

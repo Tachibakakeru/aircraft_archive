@@ -1612,3 +1612,7 @@ node tools/check_takeoff.cjs ../models_src/qa309/node_modules/three/build/three.
 
 - 保留上述流程。再執行 `BL tools/check_dc10_series.py`，在 Blender 中才會對四片方向舵與固定垂尾做 401 個位置的交叉檢查。手動檢視時分別看兩型的方向舵偏轉、內外升降舵和配平、三具發動機、客貨門、機腹、工程師席、頭枕及窗框。動作抽樣不能證明任意控制組合都無干涉。
 - 共用檢查以公尺長度還原網格尺寸，忽略名稱、顏色與位置，以量化頂點、索引和毫米尺度的外框分組。相同機件多次出現只算一次。此數值辨識原樣複用，不能量化所有輪廓的相似程度。來源和示意限制見 [雙型第二輪](arc-classic.md#dc-10-第二輪-v526)。
+
+## Piper PA-28 · v528
+
+[Warrior II、Dakota、Arrow III 的來源、構型、驗收及重建](piper-classics.md)

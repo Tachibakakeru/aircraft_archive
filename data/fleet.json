@@ -1791,6 +1791,69 @@
       "iata": ""
     },
     {
+      "id": "warrior2",
+      "name": "Piper Warrior II",
+      "manufacturer": "Piper",
+      "category": {
+        "zh": "通用航空",
+        "en": "General aviation",
+        "ja": "ゼネラルアビエーション"
+      },
+      "firstFlight": "—",
+      "span": "10.67 m",
+      "seats": "4",
+      "tagline": {
+        "zh": "從外露的固定輪和兩支引擎操縱桿，辨認 160 馬力的四座教練機。",
+        "en": "Exposed fixed wheels and a two-lever quadrant distinguish this 160 hp trainer.",
+        "ja": "固定脚と2本のエンジンレバーを備えた160馬力の4席練習機。"
+      },
+      "thumb": "assets/thumb_warrior2.png",
+      "icao": "P28A",
+      "iata": ""
+    },
+    {
+      "id": "dakota",
+      "name": "Piper Dakota",
+      "manufacturer": "Piper",
+      "category": {
+        "zh": "通用航空",
+        "en": "General aviation",
+        "ja": "ゼネラルアビエーション"
+      },
+      "firstFlight": "—",
+      "span": "10.80 m",
+      "seats": "4",
+      "tagline": {
+        "zh": "長機鼻容納六缸引擎，三個輪罩包覆固定式起落架。",
+        "en": "A long six-cylinder nose and three wheel fairings on fixed gear.",
+        "ja": "長い機首に6気筒エンジンを搭載し、固定脚を3個のフェアリングで覆います。"
+      },
+      "thumb": "assets/thumb_dakota.png",
+      "icao": "P28B",
+      "iata": ""
+    },
+    {
+      "id": "arrow3",
+      "name": "Piper Arrow III",
+      "manufacturer": "Piper",
+      "category": {
+        "zh": "通用航空",
+        "en": "General aviation",
+        "ja": "ゼネラルアビエーション"
+      },
+      "firstFlight": "—",
+      "span": "10.80 m",
+      "seats": "4",
+      "tagline": {
+        "zh": "收起主輪，觀察常規平尾的 Arrow III 如何把輪胎平放在低翼內。",
+        "en": "Watch this conventional-tail Arrow III fold its wheels flat into the low wing.",
+        "ja": "通常尾翼のArrow IIIで主輪を低翼内に横向きに格納する仕組みを観察できます。"
+      },
+      "thumb": "assets/thumb_arrow3.png",
+      "icao": "P28R",
+      "iata": ""
+    },
+    {
       "id": "ask21",
       "name": "Schleicher ASK 21",
       "manufacturer": "Schleicher",

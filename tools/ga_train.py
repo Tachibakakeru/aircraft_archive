@@ -40,7 +40,15 @@ DIAMOND=Cell('DA20-C1','Garmin G500 TXi',.55,1.094,.264,.202,-.611,0,.932,C,T,'t
 MENTOR=Cell('P-Mentor','Garmin G3X · GTN 650Xi',.575,1.166,.286,.273,-.642,0,1.035,F,'trSlate',T)
 DIESEL=Cell('P2010 TDI','Garmin G1000 NXi · CD-170',.57,1.244,.282,.32,-.625,.813,1.72,C,F,'trSlate')
 TWIN=Cell('P2006T NG','Garmin G1000 NXi · GCU 477',.61,1.287,.30,.335,-.666,.847,1.925,D,'trCloud','trCaramel')
-CELLS=dict(pa28=PIPER,da20=DIAMOND,pmentor=MENTOR,p2010=DIESEL,p2006t=TWIN)
+WARRIOR=Cell('PA-28-161 Warrior II','NAV/COM · O-320',.531,1.207,.251,.303,-.58,.718,1.564,'trCloud','trCadet','trFog')
+DAKOTA=Cell('PA-28-236 Dakota','MP · RPM · O-540',.533,1.222,.254,.319,-.579,.757,1.614,'trBuff','trCaramel','trBuff')
+ARROW=Cell('PA-28R-201 Arrow III','RG · IO-360',.532,1.215,.252,.31,-.577,.741,1.601,'trPaper','trSteel','trSlate')
+CLASSICS=(WARRIOR,DAKOTA,ARROW)
+
+def family(s):
+    return PIPER if s in CLASSICS else s
+
+CELLS=dict(warrior2=WARRIOR,dakota=DAKOTA,arrow3=ARROW,pa28=PIPER,da20=DIAMOND,pmentor=MENTOR,p2010=DIESEL,p2006t=TWIN)
 
 
 def steps(a,b,n):
@@ -84,7 +92,7 @@ def roof(p,m,w,low,h,a,b,limit=1):
     p.loft(m,rows)
 
 
-def reveal(p,m,x,a,b,lo,hi,sill,r,lean=0,taper=0):
+def reveal(p,m,x,a,b,lo,hi,sill,r,lean=0,taper=0,continuous=False):
     """Liner around an open port. Matched inner and outer contours are
     bridged by individual closed strips. No backing across the opening."""
     span=b-a
@@ -124,6 +132,24 @@ def reveal(p,m,x,a,b,lo,hi,sill,r,lean=0,taper=0):
     rims=[[project(loop,t) for t in angles] for loop in rings]
     for j,(mat,dx) in enumerate(((m,0),(T,-.003),(B,-.005))):
         outer,inner=rims[j:j+2]
+        if continuous:
+            # One flat annulus per face, with separate edge returns. Shared normals
+            # on capped radial wedges used to cast spokes across the flat trim.
+            def band(a,b,x0,x1,reverse):
+                vs,fs=p.groups[mat]
+                n=len(a)
+                offset=len(vs)
+                vs.extend((x+sign*depth,y,z)for loop,depth in ((a,x0),(b,x1))for y,z in loop)
+                for i in range(n):
+                    start=offset+i
+                    end=offset+(i+1)%n
+                    for face in ((start,end,end+n),(start,end+n,start+n)):
+                        fs.append(face[::-1] if reverse else face)
+            band(outer,inner,dx,dx,sign>0)
+            band(outer,inner,.022,.022,sign<0)
+            band(inner,inner,dx,.022,sign>0)
+            band(outer,outer,dx,(.022,0,-.003)[j],sign<0)
+            continue
         for i in range(len(inner)):
             corners=(outer[i-1],outer[i],inner[i],inner[i-1])
             p.loft(mat,[[(x+sign*d,y,z) for y,z in corners] for d in (dx,.022)])
@@ -133,21 +159,34 @@ def reveal(p,m,x,a,b,lo,hi,sill,r,lean=0,taper=0):
 def hatch(o,s,sign,a,b,back,ch,angle):
     p=Parts()
     x=sign*s.w
-    top=s.h-(.16 if s is PIPER else .137)
+    top=s.h-(.16 if family(s) is PIPER else .137)
     sill=.611 if s is TWIN else .569 if s is DIESEL else .596
     r=.126 if s is TWIN else .087 if s is DIESEL else .058
     reveal(p,s.liner,x,a,b,.066,top,sill,r,.107 if not back else .012,
-           .132 if back and s is TWIN else .055 if back else .008)
+           .132 if back and s is TWIN else .055 if back else .008,continuous=s in CLASSICS)
     z=(a+b)/2
     # Separate moulded inserts, contrasting pull and release.
-    p.pad(s.hide if s is PIPER else G,(x-sign*.007,.324,z),(.012,.437,b-a-.053),.044,0)
-    if s is PIPER:
+    p.pad(s.hide if family(s) is PIPER else G,(x-sign*.007,.324,z),(.012,.437,b-a-.053),.044,0)
+    if family(s) is PIPER:
         for y in (.238,.252,.478,.492):
             p.box('trTweed',(x-.015*sign,y,z),(.006,.005,b-a-.065))
-        if sign<0:
+        if sign<0 and (s not in CLASSICS or not back):
             pane=[(x,.76+y,a+.197+zz) for zz,y in arc(.197,.137,.044)]
             p.line(T,.004,*pane,pane[0])
             p.box(M,(x+.01,.836,a+.197),(.023,.015,.035))
+        if s in CLASSICS:
+            # Moulded passenger-side pockets and a stitched sill. On the
+            # ingress side the whole assembly belongs to the opening door.
+            inner=x-sign*.027
+            panel=s.fabric if s is not DAKOTA else 'trTweed'
+            if back or sign>0:
+                length=(b-a)*(.58 if s is WARRIOR else .71)
+                p.pad(panel,(inner,.223,z),(.021,.148,length),.027,0)
+                p.pad(B,(inner-sign*.008,.299,z),(.017,.007,length-.034),.003,1)
+                p.rod(s.hide,(inner-sign*.011,.29,z-length/2),(inner-sign*.011,.29,z+length/2),.007)
+                for dz in (-1,1):
+                    p.pin(M,inner-sign*.013,.27,z+dz*(length/2-.023),.005,.006,0)
+            p.pad(s.hide,(x-sign*.013,.566,z),(.036,.029,b-a-.066),.012,0)
     else:
         p.pad(F if s is DIESEL else D,(x-.015*sign,.244,z),(.01,.21,b-a-.118),.057,0)
         p.line(T,.005,(x-.021*sign,.336,a+.09),(x-.021*sign,.358,z),(x-.021*sign,.381,b-.093))
@@ -156,7 +195,7 @@ def hatch(o,s,sign,a,b,back,ch,angle):
         p.line(M,.011,(x-.026*sign,.502,a+.119),(x-.036*sign,.491,a+.147),
                (x-.034*sign,.511,a+.228))
     grip=.039 if s is TWIN else .034 if s is DIESEL else .023
-    p.line(s.hide if s is PIPER else D,.015,(x-.01*sign,.436,z-.105),
+    p.line(s.hide if family(s) is PIPER else D,.015,(x-.01*sign,.436,z-.105),
            (x-sign*grip,.409,z-.071),(x-sign*grip,.399,z+.139),(x-sign*.01,.42,z+.166))
     tag=('Rear' if back else 'Front')+(' right' if sign>0 else ' left')
     if ch:
@@ -169,11 +208,11 @@ def high_shell(o,s):
     # PA-28 has a single entry and three lights per side. High-wing
     # Tecnams have a separate aft-right boarding door and no centre mullion.
     p=Parts()
-    pa=s is PIPER
+    pa=family(s) is PIPER
     a,b,c,d,angles={
-        PIPER:(-.488,.235,.302,.929,(67,0)),
+        PIPER:(-.488,.235,.302,.929,(62 if s in CLASSICS else 67,0)),
         DIESEL:(-.531,.259,.327,1.143,(59,56)),
-        TWIN:(-.544,.204,.299,1.202,(64,53))}[s]
+        TWIN:(-.544,.204,.299,1.202,(64,53))}[family(s)]
     top=s.h-(.16 if pa else .137)
     roof(p,s.liner,s.w,top+.008,s.h,a+.125,s.end)
     for z in (a+.139,b+.031,d+.045):
@@ -194,7 +233,12 @@ def high_shell(o,s):
         p.line(s.liner,.022,(x,.697,-.916),(x,top+.015,a-.041))
         p.rod(B,(x-.019*hand,.693,-.908),(x-.019*hand,top+.01,a-.04),.008)
         if pa:
-            reveal(p,s.liner,x,d+.009,s.end,0,top,.601,.091,0,.273)
+            reveal(p,s.liner,x,d+.009,s.end,0,top,.601,.091,0,.273,continuous=s in CLASSICS)
+            if s in CLASSICS:
+                p.pad(s.liner,(x+.013*hand,top+.014,(a+s.end)/2),(.037,.021,s.end-a),.008,0)
+                p.box(s.liner,(x+.01*hand,top*.5,d+.004),(.03,top,.014))
+                p.pad(s.hide,(x-.019*hand,.295,s.rear),(.041,.062,.358),.028,0)
+                p.box(T,(x-.014*hand,.47,s.rear),(.01,.012,.309))
         else:
             p.pad(s.liner,(x+.009*hand,top/2,(d+s.end)/2),(.034,top,s.end-d-.017),.028,0)
             p.line(T,.009,(x,.593,d+.037),(x,.661,s.end-.064))
@@ -210,9 +254,20 @@ def high_shell(o,s):
     if pa:
         p.rod(D,(0,.75,-.982),(0,s.h-.01,a+.068),.021)
         p.rod(T,(0,.769,-.96),(0,s.h-.02,a+.082),.006)
-        p.box('trWine',(-.512,.32,-.617),(.021,.173,.156))
-        p.pin(B,-.508,.32,-.617,.064,.015,0)
-        p.rod(R,(-.484,.32,-.617),(-.484,.362,-.634),.011)
+        if s not in CLASSICS:
+            p.box('trWine',(-.512,.32,-.617),(.021,.173,.156))
+            p.pin(B,-.508,.32,-.617,.064,.015,0)
+            p.rod(R,(-.484,.32,-.617),(-.484,.362,-.634),.011)
+        else:
+            # Finish the glare shield corners and sun visor pivots.
+            for side in SIDES:
+                x=side*(s.w-.021)
+                p.pad(s.liner,(x,.767,-.652),(.038,.094,.288),.027,0)
+                p.rod(M,(side*.148,s.h-.058,-.446),(side*.351,s.h-.105,-.446),.006)
+                p.pad(F if s is WARRIOR else s.hide,(side*.226,s.h-.087,-.374),
+                      (.216,.014,.151),.027,1)
+                for u in (.151,.302):
+                    p.pin(M,side*u,s.h-.103,-.421,.008,.017,1)
     if s is TWIN:
         p.pad(G,(0,s.h-.018,.485),(.26,.05,.302),.085,1)
         p.pin(R,0,s.h-.058,.485,.076,.021,1)
@@ -275,7 +330,7 @@ def cushion(p,m,x,z,base,tilt,stations):
                for dx,dz in arc(width,depth,.034,6)] for u,width,depth,extra in stations])
 
 
-def belt(p,x,y,z,tilt,top,hand,paired):
+def belt(p,x,y,z,tilt,top,hand,paired,classic=False):
     # Park each lap strap on the seat and run the webbing over the bolsters.
     for d in SIDES:
         p.line('trWeb',.006,(x+.172*d,y-.041,z-.205),(x+.163*d,y+.019,z-.194))
@@ -284,8 +339,10 @@ def belt(p,x,y,z,tilt,top,hand,paired):
                          for u,h,v in ((.166,.019,-.194),(.121,.031,-.175),(.018,.077,-.143))])
         if d==hand or paired:
             off=.076 if paired else .13
+            # Keep the strap in front of the full depth of the raised
+            # side rolls and the Dakota's upper transverse seam.
             shoulder_webbing(p,'trWeb',[(x+d*off,y+top-.03,z+tilt*top-.077),
-                                       (x+d*off,y+top-.114,z+tilt*(top-.114)-.089),
+                                       (x+d*off,y+top-.114,z+tilt*(top-.114)-(.104 if classic else .089)),
                                        (x+d*.066,y+.231,z+tilt*.231-.112),
                                        (x+d*.011,y+.082,z-.143)],.036,.004)
             p.pad('alloy',(x+d*off,y+top-.031,z+tilt*top-.066),(.053,.026,.03),.007)
@@ -299,16 +356,23 @@ def seats(o,s,rear=False):
     row=s.rear if rear else 0
     top,tilt,width={
         PIPER:(.471,.178,.424),DIAMOND:(.542,.383,.435),MENTOR:(.688,.216,.441),
-        DIESEL:(.725,.148,.434),TWIN:(.748,.177,.464)}[s]
+        DIESEL:(.725,.148,.434),TWIN:(.748,.177,.464)}[family(s)]
     y=s.pan+(.026 if rear else 0)
-    if rear and s is PIPER:
+    if rear and family(s) is PIPER:
         p.pad(s.hide,(0,y-.061,row),(.918,.111,.398),.058,1,.031)
-        p.pad(s.hide,(0,y+.163,row+.224),(.91,.473,.11),.066,2,.031)
+        if s in CLASSICS:
+            # The upholstery already supplies two complete backs. The old
+            # bench mesh protruded through both. Keep the cross member low.
+            p.pad(s.hide,(0,y+.018,row+.208),(.917,.119,.077),.033,2,.012)
+            p.pad(s.hide,(0,y+.064,row+.166),(.068,.196,.088),.022)
+            for hand in SIDES:
+                p.pad(D,(hand*.231,.111,row-.01),(.38,.22,.297),.025)
+        else:p.pad(s.hide,(0,y+.163,row+.224),(.91,.473,.11),.066,2,.031)
     if s is DIAMOND:
         p.pad(C,(0,.068,.06),(.972,.137,.341),.049,1)
         p.pad(C,(0,.314,.408),(.975,.619,.107),.048)
     for side in SIDES:
-        x=side*(s.c if not rear else (.224 if s is PIPER else s.c-.031))
+        x=side*(s.c if not rear else (.224 if family(s) is PIPER else s.c-.031))
         z=row+(.196 if s is DIAMOND else .167)
         if s is not DIAMOND:
             for d in SIDES:
@@ -325,27 +389,62 @@ def seats(o,s,rear=False):
                 p.pad(s.fabric,(x+.138*d,y-.006,row-.111),(.09,.037,.178),.028,1,.018)
             p.pad(s.fabric,(x,y-.012,row+.058),(.317,.036,.263),.024,1,.011)
         else:
-            if not rear or s is not PIPER:
+            if not rear or family(s) is not PIPER:
                 p.pad(s.hide,(x,y-.064,row),(width,.115,.426),.062,1,.031)
             p.pad(s.fabric,(x,y-.014,row-.006),(width*.744,.033,.375),.031,1,.012)
-        if s is PIPER:
-            cushion(p,s.hide,x,z,y,tilt,[(-.08,.393,.09,0),(.024,.423,.12,0),
-                    (.381,.421,.117,0),(.449,.374,.1,0),(.47,.32,.055,0)])
+        if family(s) is PIPER:
+            profiles={
+                WARRIOR:[(-.08,.39,.092,0),(.052,.409,.10,0),(.272,.402,.104,0),
+                         (.39,.387,.096,0),(.448,.339,.081,0),(.47,.265,.047,0)],
+                DAKOTA:[(-.08,.394,.095,0),(.063,.432,.132,0),(.18,.425,.136,0),
+                        (.345,.419,.134,0),(.407,.398,.121,0),(.451,.356,.096,0),(.474,.293,.047,0)],
+                ARROW:[(-.08,.39,.096,0),(.065,.421,.116,0),(.195,.395,.117,0),
+                       (.308,.422,.124,0),(.399,.394,.112,0),(.452,.329,.091,0),(.474,.241,.049,0)]}
+            cushion(p,s.hide,x,z,y,tilt,profiles.get(s,[(-.08,.393,.09,0),(.024,.423,.12,0),
+                    (.381,.421,.117,0),(.449,.374,.1,0),(.47,.32,.055,0)]))
             cushion(p,s.fabric,x,z,y,tilt,[(.019,.258,.041,-.052),(.058,.302,.061,-.05),
                     (.387,.301,.061,-.05),(.419,.246,.037,-.052)])
-            for u in steps(-.119,.119,9):
+            if s is DAKOTA:
+                for v in steps(.079,.364,6):
+                    p.line(s.hide,.004,(x-.138,y+v,z-.08+v*.157),(x,y+v+.018,z-.078+v*.157),
+                           (x+.138,y+v,z-.08+v*.157))
+                if not rear:
+                    p.pad(s.fabric,(x,y+.157,z+.131),(.334,.227,.021),.025)
+                    p.rod(s.hide,(x-.151,y+.235,z+.145),(x+.151,y+.235,z+.145),.008)
+            elif s is ARROW:
+                for u in (-.113,.113):
+                    cushion(p,s.hide,x+u,z,y,tilt,[(.033,.071,.071,-.062),(.21,.081,.082,-.056),(.368,.058,.054,-.053)])
+                    p.pad(s.hide,(x+u,y-.006,row-.008),(.071,.042,.364),.028,1,.014)
+            if s in CLASSICS:
+                for d in SIDES:
+                    p.rod(s.hide,(x+d*.169,y-.009,row-.178),(x+d*.169,y-.009,row+.141),.01)
+                if s is not DAKOTA and not rear:
+                    p.pad(s.fabric,(x,y+.162,z+.113),(.293,.193,.022),.026,2,.009)
+                    for i in range(2):
+                        p.pad(T,(x,y+.226+i*.011,z+.129),(.223,.008,.019),.003)
+                    p.pad(s.hide,(x,y+.149,z+.142),(.307,.149,.026),.023,2,.009)
+            for u in steps(-.119,.119,5 if s is WARRIOR else 2 if s in (DAKOTA,ARROW) else 9):
+                if s is ARROW and u:continue  # keep the raised leather rolls clear
                 p.rod(s.hide,(x+u,y+.053,z-.072),(x+u,y+.387,z-.012),.0029)
                 p.rod(s.hide,(x+u,y+.004,row-.178),(x+u,y+.004,row+.12),.0027)
             if not rear:
                 for d in SIDES:
                     p.pin(M,x+d*.051,y+.443,z+.082,.008,.118,1)
-                p.pad(s.hide,(x,y+.574,z+.089),(.271,.115,.108),.042,2,.021)
+                p.pad(s.hide,(x,y+.574,z+.089),(.302 if s is DAKOTA else .271,.148 if s is ARROW else .115,.108),.042,2,.021)
                 p.pad(s.fabric,(x,y+.574,z+.041),(.244,.1,.031),.036,2,.007)
             for d in SIDES:
                 # The cloth channels turn around a separate welt at the shoulder.
-                p.line('trBuff',.003,(x+d*.189,y+.029,z-.046),
-                       (x+d*.188,y+.374,z+.013),(x+d*.169,y+.429,z+.031),
-                       (x+d*.139,y+.455,z+.044),(x,y+.461,z+.046))
+                if s in CLASSICS:
+                    # Follow the front tangent of each loft station. A straight
+                    # chord passes inside the convex backrest at the shoulder.
+                    edge=[(x+d*(w/2-.034),y+u,z+tilt*u-depth/2-.0007)
+                          for u,w,depth,_ in profiles[s][1:-1]]
+                    _,h,v=edge[-1]
+                    p.line('trPaper' if s is DAKOTA else 'trBuff',.0026,*edge,(x,h,v))
+                else:
+                    p.line('trBuff',.003,(x+d*.189,y+.029,z-.046),
+                           (x+d*.188,y+.374,z+.013),(x+d*.169,y+.429,z+.031),
+                           (x+d*.139,y+.455,z+.044),(x,y+.461,z+.046))
                 p.line(s.hide,.004,(x+d*.15,y+.001,row+.126),
                        (x+d*.15,y+.001,row-.166),(x+d*.135,y-.024,row-.198))
         elif s is DIAMOND:
@@ -441,7 +540,7 @@ def seats(o,s,rear=False):
                     p.pad(W,(x+.037,y+.267,z+.115),(.144,.096,.008),.007)
                     for j in range(3):
                         p.box(T,(x+.037,y+.286+j*.008,z+.12),(.103,.002,.002))
-        belt(p,x,y,z,tilt,top if s in (DIAMOND,PIPER) else top-.236,side,s is DIAMOND)
+        belt(p,x,y,z,tilt,top if family(s) in (DIAMOND,PIPER) else top-.236,side,s is DIAMOND,s in CLASSICS)
     if s is MENTOR:
         p.pad(F,(0,.223,.111),(.092,.144,.229),.027,1)
         p.pad(D,(0,.298,.108),(.087,.044,.242),.016,1)
@@ -456,7 +555,7 @@ def seats(o,s,rear=False):
 def baggage(o,s):
     p=Parts()
     a=s.rear+.413 if s.rear else .464
-    y={DIAMOND:.496,MENTOR:.362,PIPER:.314,DIESEL:.244,TWIN:.186}[s]
+    y={DIAMOND:.496,MENTOR:.362,PIPER:.314,DIESEL:.244,TWIN:.186}[family(s)]
     b=s.end-.047
     z=(a+b)/2
     width=2*s.w-(.105 if s.rear else .204)
@@ -465,8 +564,14 @@ def baggage(o,s):
     p.pad(s.liner,(0,(s.h-.185)/2,s.end),(s.w*(1.927 if s.rear else 1.62),s.h-.185,.037),.117)
     if s.rear:
         p.pad(s.liner,(0,s.h-.174,s.end),(s.w*1.79,.345,.041),.146)
+        # Return the aft jamb into the curved crown. Its sill is fixed but
+        # the upper joint follows each PA-28's individual headliner height.
+        jamb_top=s.h-.128 if s in CLASSICS else 1.028
         for d in SIDES:
-            p.pad(s.liner,(d*(s.w-.045),.518,s.end),(.103,1.02,.053),.027)
+            p.pad(s.liner,(d*(s.w-.045),(jamb_top+.008)/2,s.end),
+                  (.103,jamb_top-.008,.053),.027)
+            if s in CLASSICS:
+                p.box(s.liner,(d*(s.w-.053),s.h-.162,s.end+.004),(.114,.054,.034))
         p.loft(s.liner,[[(s.w*sin(t),s.h-.163+.164*cos(t),z)
                     for t in steps(-pi/2,pi/2,24)] for z in (s.end-.018,s.end+.024)])
     for d in SIDES:
@@ -501,7 +606,7 @@ def baggage(o,s):
 
 def student_controls(o,s):
     p=Parts()
-    da,pm,pa,ng=s is DIAMOND,s is MENTOR,s is PIPER,s is TWIN
+    da,pm,pa,ng=s is DIAMOND,s is MENTOR,family(s) is PIPER,s is TWIN
     for side in SIDES:
         x=side*s.c
         tag='Left' if side<0 else 'Right'
@@ -763,7 +868,112 @@ def fascia(p,s,low,outline,material):
     p.line(D,.005,*[(x,y+.005,z+.058) for x,y in pts[::2]])
 
 
+def classics_panel(o,s):
+    # A representative panel for each period. Positions in photos vary by radio fit.
+    p=Parts()
+    z=s.face
+    arrow=s is ARROW
+    dak=s is DAKOTA
+    fascia(p,s,.416,lambda x:.847-.171*x*x,'trGraphite' if dak else F if arrow else 'trSlate')
+    p.pad(G,(0,.511,z+.002),(.922,.192,.018),.038)
+    def overlay(kind,x,y,w,h,depth,**info):
+        # The portable model retains the engraved physical dial and pointer.
+        # The browser adds stencilled faces on top of the physical meshes.
+        o.displays.append(dict(kind=kind,centre=[x,y,z+depth],w=w,h=h,**info))
+    def instrument(x,y,r,face,idx,depth=0):
+        gauge(p,x,y,z+depth,r,idx)
+        overlay('paDial',x,y,r*1.798,r*1.798,.019+depth,face=face)
+        for a in SIDES:
+            for b in SIDES:
+                p.pin(M,x+r*.81*a,y+r*.81*b,z+depth,.0025,.006)
+    def radio(x,y,n,w):
+        stack(p,x,y,z,n,w)
+        for j in range(n):
+            overlay('paRadio',x,y-j*.043+.006,.098,.016,.026,slot=j)
+    # PA-28-161 Fig 7-15 and PA-28-236 Fig 7-15. The flight six-pack
+    # remains in front of the left seat. An ADF and clock sit outboard.
+    for j,(top,bottom) in enumerate((('ASI','TURN'),('AI','HDG'),('ALT','VSI'),('NAV 1','NAV 2'))):
+        x=(-.346 if arrow else -.337 if dak else -.331)+j*(.086 if arrow else .087)
+        for row,(y,face) in enumerate(((.752,top),(.662,bottom))):
+            instrument(x,y,.0405,face,j+4*row)
+    instrument(-.421,.656,.037,'ADF',4)
+    instrument(-.423,.733,.026,'UTC',2)
+    radio(.044,.777,4 if s is WARRIOR else 5,.15)
+    for i in range(3):
+        p.pad(B,(-.104+i*.021,.807,z+.005),(.018,.012,.008),.003)
+        p.box('amber' if i==2 else 'trWine',(-.104+i*.021,.807,z+.009),(.014,.007,.002))
+    for j in range(5):
+        x=-.376+j*.066
+        p.box(D,(x,.593,z+.019),(.063,.031,.012))
+        for d in SIDES:p.pin(T,x+.025*d,.593,z+.024,.002,.003)
+    overlay('paScale',-.244,.593,.309,.028,.027)
+    if s is WARRIOR:
+        # The fixed-pitch trainer carries an RPM dial, not a prop lever.
+        p.pad(T,(.239,.714,z+.008),(.193,.161,.016),.016)
+        for y in (.657,.706,.766):
+            p.pad(G,(.239,y,z+.018),(.176,.038,.009),.006)
+            for x in (.166,.312):p.pin(M,x,y,z+.024,.004,.004)
+        instrument(.391,.749,.032,'VAC',9)
+        p.pad(B,(.392,.663,z+.007),(.088,.036,.01),.005)
+        overlay('paPlate',.392,.663,.084,.026,.014,legend='HOURS')
+        radio(-.367,.463,1,.147)
+    else:
+        if arrow:
+            instrument(.179,.728,.041,'MP',9)
+            instrument(.269,.728,.038,'FUEL',10)
+            selector(o,p,.157,.559,z+.011,True)
+            # 761-639 VII: three green lamps BELOW the lever, unsafe
+            # light at the top of the instrument panel, not a fourth green.
+            for x,y in ((.148,.479),(.17,.479),(.159,.5)):
+                p.pin(B,x,y,z+.013,.009,.008)
+                p.pin('trGrass',x,y,z+.021,.006,.005)
+                overlay('paGear',x,y,.014,.014,.027)
+            p.pad(B,(.164,.805,z+.007),(.073,.023,.014),.005)
+            p.box('trWine',(.164,.805,z+.015),(.066,.018,.002))
+            overlay('paUnsafe',.164,.805,.066,.018,.017)
+            radio(.385,.753,2,.112)
+            p.pad(D,(.37,.64,z+.017),(.144,.047,.012),.007)
+            overlay('paPlate',.37,.64,.133,.031,.025,legend='PA-28R-201')
+        else:
+            radio(.225,.777,2,.161)
+            instrument(.37,.748,.035,'VAC',9)
+            p.pad(D,(.229,.67,z+.011),(.165,.068,.019),.011)
+            p.pad(T,(.229,.67,z+.021),(.09,.057,.008),.007)
+            p.pin(B,.226,.68,z+.026,.011,.009)
+            p.box(B,(.226,.657,z+.027),(.072,.007,.004))
+            # Engine-control instruments straddle the left control column.
+            instrument(-.158,.47,.035,'MP',9,.012)
+            p.pad(F,(.324,.572,z+.015),(.219,.061,.018),.011)
+            for j in range(3):p.pin(B,.233+j*.037,.571,z+.022,.011,.024)
+            for dy in (-.009,.009):
+                p.box(G,(.376,.571+dy,z+.025),(.082,.006,.003))
+                p.box(B,(.372+dy,.571+dy,z+.032),(.013,.012,.016))
+    tach(o,p,-.167,.548,z+.013,.039)
+    if not arrow:instrument(.169,.458,.029,'AMPS',8,.013)
+    if s is WARRIOR:instrument(-.158,.463,.029,'OIL',9,.013)
+    if arrow:instrument(-.365,.468,.029,'AMPS',8,.013)
+    p.pin(B,-.235,.461,z+.012,.019,.022)
+    p.pin(M,-.235,.461,z+.034,.013,.007)
+    p.rod(T,(-.235,.461,z+.04),(-.225,.443,z+.071),.003)
+    p.pad(B,(-.222,.438,z+.074),(.016,.021,.009),.005)
+    for j in range(7):
+        rocker(o,p,-.081+j*.03,.544,z+.012,W if j>1 else R,{1:'display',5:'light'}.get(j))
+    breakers(p,.21,.441,z+.012,11 if dak else 10,2,.022)
+    vent(p,-.403,.548,z+.012)
+    if not dak:vent(p,.398,.548,z+.012)
+    overlay('paPlate',.008,.573,.212,.013,.027,legend='BAT  ALT  FUEL  BCN  NAV  LTS  PITOT')
+    overlay('paPlate',.322,.498,.23,.014,.026,legend='CIRCUIT BREAKERS')
+    p.pin(T,0,.826,z-.091,.017,.058,1)
+    instrument(0,.90,.039,'COMP',4,-.064)
+    p.pin(G,0,.90,z-.128,.043,.065)
+    p.pin(B,-s.w+.014,.276,-.374,.074,.019,0)
+    p.pin(T,-s.w+.034,.276,-.374,.053,.006,0)
+    p.rod(R,(-s.w+.051,.261,-.41),(-s.w+.051,.299,-.332),.009)
+    o.save(p,'Flight instruments '+s.deck)
+
+
 def piper_panel(o,s):
+    if s in CLASSICS:return classics_panel(o,s)
     p=Parts()
     z=s.face
     fascia(p,s,.416,lambda x:.846-.171*x*x,F)
@@ -969,32 +1179,54 @@ def garmin_pair(o,s):
 
 def pedestal(o,s):
     p=Parts()
-    if s is PIPER:
+    if family(s) is PIPER:
         # Manual flap lever, button, notched quadrant and trim wheel.
-        p.pad(G,(0,.071,-.008),(.133,.14,.581),.026,1)
+        if s in CLASSICS:
+            # Real recess, rather than burying the rotating rim in a solid box.
+            p.pad(G,(.026,.071,-.008),(.068,.14,.581),.011,1)
+            p.pad(G,(-.033,.028,-.008),(.050,.055,.581),.009,1)
+            for z0,z1 in ((-.298,-.243),(-.088,.279)):
+                p.pad(G,(-.032,.097,(z0+z1)/2),(.047,.087,z1-z0),.011,1)
+        else:
+            p.pad(G,(0,.071,-.008),(.133,.14,.581),.026,1)
         p.box(B,(.014,.141,-.026),(.037,.009,.368))
         q=Parts()
         q.line(T,.012,(.006,.169,.128),(.014,.183,-.063),(.014,.198,-.124))
         q.rod(B,(.014,.198,-.118),(.014,.209,-.218),.018)
         q.rod(M,(.014,.209,-.218),(.014,.209,-.229),.01)
         o.joint(q,'Ratchet handle','flaps',(.006,.169,.128),X,.755)
-        p.pin(B,-.048,.129,-.109,.067,.021,0)
+        wheel=Parts() if s in CLASSICS else p
+        wheel.pin(B,-.048,.129,-.109,.067,.021,0)
         for a in steps(.41,2.73,12):
-            p.pin(T,-.047,.129+.066*sin(a),-.109+.066*cos(a),.004,.019,0)
+            wheel.pin(T,-.047,.129+.066*sin(a),-.109+.066*cos(a),.004,.019,0)
         p.pad(D,(0,.381,-.521),(.168,.128,.12),.041,0)
         p.pin(G,-.079,.4,-.463,.065,.158,0)
-        for x,m in ((-.019,B),(.046,R)):
-            t=Parts() if m==B else p
+        if s in CLASSICS:
+            for u in steps(.41,2.73,12):
+                wheel.rod(T,(-.049,.129+.048*sin(u),-.109+.048*cos(u)),(-.049,.129+.062*sin(u),-.109+.062*cos(u)),.0018)
+            wheel.pin(W,-.049,.184,-.109,.006,.023,0)
+            for vertices,_ in wheel.groups.values():
+                for i,(x,y,z) in enumerate(vertices):
+                    vertices[i]=(x+.013,y+.02,z-.056)
+            o.joint(wheel,'Pitch trim wheel','trim',(-.025,.149,-.165),X,-1.24)
+        levers=((-.049,B),(.005,A),(.057,R)) if s in (ARROW,DAKOTA) else ((-.019,B),(.046,R))
+        for x,m in levers:
+            t=Parts() if m in (B,A) or s in CLASSICS else p
             t.rod(T,(x,.464,-.414),(x,.533,-.365),.008)
             t.pin(m,x-.023,.535,-.364,.023,.046,0)
             t.pin(M,x-.024,.535,-.364,.012,.003,0)
-            if m==B:o.joint(t,'Archer throttle','power',(x,.4,-.463),X,-.908)
+            if m==A:o.joint(t,'Propeller governor','pitch',(x,.4,-.463),X,-.88)
+            if m==B:o.joint(t,s.deck+' throttle' if s in CLASSICS else 'Archer throttle','power',(x,.4,-.463),X,-.908)
+            if m==R and s in CLASSICS:
+                t.pin(R,x-.021,.535,-.364,.025,.009,0)
+                t.pin(R,x+.011,.535,-.364,.025,.009,0)
+                o.joint(t,'Mixture lever','mixture',(x,.4,-.463),X,-.845)
         p.pin(M,-.117,.443,s.face,.007,.068)
         p.pin(B,-.117,.443,s.face+.065,.013,.028)
     else:
         da,pm,ng=s is DIAMOND,s is MENTOR,s is TWIN
         h,width,z={DIAMOND:(.224,.132,-.225),MENTOR:(.271,.133,-.296),
-                   DIESEL:(.284,.141,-.326),TWIN:(.301,.187,-.354)}[s]
+                   DIESEL:(.284,.141,-.326),TWIN:(.301,.187,-.354)}[family(s)]
         p.loft(C if da else D,[[(u*w,v,t) for u,v in ((-1,.004),(1,.004),(1,a),(-1,a))]
                 for t,w,a in ((s.face-.029,width*.5,h+.139),(s.face+.109,width*.5,h+.039),
                               (z-.132,width*.5,h),(z+.138,width*.5,h),(.103,.056,h-.088))])
@@ -1078,14 +1310,14 @@ def cameras(o,s):
           DIAMOND:'TXi 與發動機錶|TXi and engine gauges|TXi とエンジン計器',
           MENTOR:'G3X 與備用儀表|G3X and standby|G3X と予備計器',
           DIESEL:'雙屏與備用姿態儀|Displays and attitude|二画面と予備姿勢計',
-          TWIN:'雙屏與收輪開關|Displays and gear switch|二画面と脚スイッチ'}[s],
+          TWIN:'雙屏與收輪開關|Displays and gear switch|二画面と脚スイッチ'}[family(s)],
           (-.097,v+.176,-.207),(-.084,v+.042,s.face),58)
     view({PIPER:'油門與手動襟翼|Throttle and manual flaps|スロットルと手動フラップ',
           DIAMOND:'油門與混合比|Throttle and mixture|スロットルとミクスチャー',
           MENTOR:'油門與槳距|Throttle and propeller|スロットルとプロペラ',
           DIESEL:'柴油單桿|Diesel power lever|ディーゼル単一レバー',
-          TWIN:'航電鍵盤與雙發操縱|GCU and twin quadrant|GCU と双発レバー'}[s],
-          (.045,.774,.097) if s is PIPER else (.065,.756,.029),(0,.384 if s is PIPER else .318 if s is not TWIN else .418,-.285 if s is not PIPER else -.226),63)
+          TWIN:'航電鍵盤與雙發操縱|GCU and twin quadrant|GCU と双発レバー'}[family(s)],
+          (.045,.774,.097) if family(s) is PIPER else (.065,.756,.029),(0,.384 if family(s) is PIPER else .318 if s is not TWIN else .418,-.285 if family(s) is not PIPER else -.226),63)
     view('方向舵腳蹬|Rudder pedals|ラダーペダル',(-s.c+.048,.276,-.369),(-s.c,.174,s.face-.16),54)
     if s.rear:
         view('後排雙座|Rear seating|後席',(0,s.h-.206,.36),(0,.656,s.rear+.18),78)
@@ -1101,6 +1333,12 @@ def cameras(o,s):
         view('艙罩與滑軌|Canopy rails|キャノピーのレール' if s is MENTOR else
              '後掀艙罩|Hinged canopy|後方開閉キャノピー',
              (-.252,.735,-.15),(.46,.818,.166),76)
+    if s is ARROW:
+        view('收輪選擇器|Gear selector|脚セレクター',(.083,.707,-.164),(.163,.536,s.face),44)
+    if s is DAKOTA:
+        view('動力錶組|Engine instruments|エンジン計器',(.147,.817,-.164),(.274,.695,s.face),51)
+    if s is WARRIOR:
+        view('學員側儀表|Student panel|訓練生席の計器',(-.233,.849,-.146),(-.238,.671,s.face),55)
     return labels
 
 
@@ -1124,7 +1362,7 @@ def build(o,k):
     baggage(o,s)
     student_controls(o,s)
     {PIPER:piper_panel,DIAMOND:diamond_panel,MENTOR:mentor_panel,
-     DIESEL:garmin_pair,TWIN:garmin_pair}[s](o,s)
+     DIESEL:garmin_pair,TWIN:garmin_pair}[family(s)](o,s)
     pedestal(o,s)
     return dict(suite=s.suite,deck=s.deck,engines=2 if s is TWIN else 1,
                 width=s.w*2,height=s.h,seats=4 if s.rear else 2,labels=cameras(o,s))

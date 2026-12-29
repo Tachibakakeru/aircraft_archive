@@ -1,0 +1,616 @@
+{
+  "interior": "ga",
+  "title": "Piper Arrow III",
+  "sub": {
+    "zh": "PA-28R-201 · 點選機體部位查看解說",
+    "en": "PA-28R-201 · Select a part to explore",
+    "ja": "PA-28R-201 · 部位を選んで解説を表示"
+  },
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ],
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "en": "OVERVIEW",
+      "summary": {
+        "zh": "收起主輪，觀察常規平尾的 Arrow III 如何把輪胎平放在低翼內。",
+        "en": "Watch this conventional-tail Arrow III fold its wheels flat into the low wing.",
+        "ja": "通常尾翼のArrow IIIで主輪を低翼内に横向きに格納する仕組みを観察できます。"
+      },
+      "fact": {
+        "zh": "這是自然進氣、低位全動平尾的 PA-28R-201。Turbo Arrow III 和 T 尾 Arrow IV 另有不同構型。",
+        "en": "The PA-28R-201 shown has a normally aspirated engine and a low stabilator. The Turbo Arrow III and T-tail Arrow IV are distinct variants.",
+        "ja": "自然吸気のPA-28R-201で、低い位置に全遊動式水平尾翼があります。ターボ型やT尾翼のArrow IVとは異なります。"
+      },
+      "specs": [
+        [
+          "型號",
+          "PA-28R-201"
+        ],
+        [
+          "全長",
+          "7.52 m"
+        ],
+        [
+          "翼展",
+          "10.80 m"
+        ],
+        [
+          "機高",
+          "2.39 m"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/piper-classics/arrow3.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_PA-28R-201_Arrow_III_(c-n_28R-7737066,_D-EMRY)_2017-09-02_Andre_Gerwing_Collection_ID_014566.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "caption": {
+            "zh": "PA-28R-201 · 整體外型 · André Gerwing",
+            "en": "PA-28R-201 · Overall profile · André Gerwing",
+            "ja": "PA-28R-201 · 全体外観 · André Gerwing"
+          },
+          "viewBox": [
+            0,
+            360,
+            3438,
+            1793,
+            3438,
+            2292
+          ]
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "COCKPIT",
+      "summary": {
+        "zh": "駕駛盤旁的輪形選擇器控制收放起落架，中央另有油門、螺旋槳及混合比三支操縱桿。",
+        "en": "A wheel-shaped selector commands gear extension and retraction. The centre quadrant carries throttle, propeller and mixture levers.",
+        "ja": "車輪形セレクターで脚を上下し、中央にはスロットル、プロペラ、混合比の3本のレバーがあります。"
+      },
+      "fact": {
+        "zh": "選擇桿下方三盞綠燈分別代表前輪和兩側主輪放下並鎖定。模型收放途中會點亮上方的紅色 GEAR UNSAFE 燈，收妥後熄滅。模型僅示意正常收放。",
+        "en": "Three green lights below the selector indicate that the nose and both main gears are down and locked. The red GEAR UNSAFE light above is shown in transit and goes dark when retracted. This shows a normal cycle only.",
+        "ja": "レバー下の緑灯3個は前脚と左右主脚のダウンロックを示します。この展示では作動中に上部の赤い GEAR UNSAFE 灯が点灯し、格納が完了すると消灯します。正常動作のみの再現です。"
+      },
+      "specs": [
+        [
+          "座位配置",
+          "2 + 2"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/piper-classics/arrow3.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_PA-28R-201_Arrow_III_(c-n_28R-7737066,_D-EMRY)_2017-09-02_Andre_Gerwing_Collection_ID_014566.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "caption": {
+            "zh": "PA-28R-201 · 駕駛艙 · André Gerwing",
+            "en": "PA-28R-201 · Cockpit · André Gerwing",
+            "ja": "PA-28R-201 · コックピット · André Gerwing"
+          },
+          "viewBox": [
+            598,
+            622,
+            1498,
+            917,
+            3438,
+            2292
+          ]
+        }
+      ]
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "en": "WINDSHIELD",
+      "summary": {
+        "zh": "從側面看，斜向前風擋連到前排側窗。後方較小的三角狀側窗沿機身收窄。",
+        "en": "A raked windshield meets the front side light. The small aft window follows the taper of the cabin.",
+        "ja": "傾斜した風防から前席側窓へ続き、後部の小窓は胴体に沿って細まります。"
+      },
+      "fact": {
+        "zh": "可用前側窗的小通風窗辨認左座。",
+        "en": "Look for the small vent window on the pilot’s side.",
+        "ja": "前側窓の小さな換気窓が左席の目印です。"
+      },
+      "specs": [
+        [
+          "型號",
+          "PA-28R-201"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/piper-classics/arrow3-side.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_PA-28R-201_Arrow_(cn_28-44123,_D-EAVY)_2012-09-15_Andre_Gerwing_Collection_ID_014470.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "caption": {
+            "zh": "PA-28R-201 · 駕駛艙外窗 · André Gerwing",
+            "en": "PA-28R-201 · Cockpit windows · André Gerwing",
+            "ja": "PA-28R-201 · コックピット窓 · André Gerwing"
+          },
+          "viewBox": [
+            528,
+            638,
+            1958,
+            1178,
+            3872,
+            2642
+          ]
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "FUSELAGE",
+      "summary": {
+        "zh": "右側主門與行李門分開開啟，機腹前段留給可收放的前輪。",
+        "en": "Separate cabin and baggage doors open on the right. A nose wheel bay occupies the forward underside.",
+        "ja": "右側の乗降口と荷物室扉は別々に開きます。機首下面に前脚格納部があります。"
+      },
+      "fact": {
+        "zh": "上掀的小門通往後排座椅後面的行李區。",
+        "en": "The upward-opening hatch serves the baggage area behind the rear seats.",
+        "ja": "上に開く扉の奥が後席後方の荷物室です。"
+      },
+      "specs": [
+        [
+          "全長",
+          "7.52 m"
+        ],
+        [
+          "座位配置",
+          "2 + 2"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/piper-classics/arrow3.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_PA-28R-201_Arrow_III_(c-n_28R-7737066,_D-EMRY)_2017-09-02_Andre_Gerwing_Collection_ID_014566.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "caption": {
+            "zh": "PA-28R-201 · 機身 · André Gerwing",
+            "en": "PA-28R-201 · Fuselage · André Gerwing",
+            "ja": "PA-28R-201 · 胴体 · André Gerwing"
+          },
+          "viewBox": [
+            540,
+            458,
+            2742,
+            1359,
+            3438,
+            2292
+          ]
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎",
+        "en": "Engine",
+        "ja": "エンジン"
+      },
+      "en": "ENGINE",
+      "summary": {
+        "zh": "自然進氣的噴射供油四缸引擎與雙葉定速槳搭配。從下方可看見引擎與前輪艙分層配置。",
+        "en": "A normally aspirated, fuel-injected flat four drives a two-blade constant-speed propeller. The nose wheel stows beneath the engine.",
+        "ja": "自然吸気・燃料噴射式の水平対向4気筒と定速プロペラを組み合わせ、機関の下に前脚を収納します。"
+      },
+      "fact": {
+        "zh": "藍桿設定調速器的目標轉速。模型用葉片轉角示意調速效果。",
+        "en": "The blue lever sets governor RPM. Blade rotation illustrates pitch control.",
+        "ja": "青いレバーで調速機の目標回転数を設定します。模型はブレードの角度変化を示します。"
+      },
+      "specs": [
+        [
+          "型號",
+          "Lycoming IO-360-C1C6"
+        ],
+        [
+          "功率",
+          "200 hp · 2,700 rpm"
+        ],
+        [
+          "螺旋槳",
+          "McCauley · 74 in"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/piper-classics/arrow3-side.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_PA-28R-201_Arrow_(cn_28-44123,_D-EAVY)_2012-09-15_Andre_Gerwing_Collection_ID_014470.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "caption": {
+            "zh": "PA-28R-201 · 引擎 · André Gerwing",
+            "en": "PA-28R-201 · Engine · André Gerwing",
+            "ja": "PA-28R-201 · エンジン · André Gerwing"
+          },
+          "viewBox": [
+            0,
+            826,
+            1628,
+            1277,
+            3872,
+            2642
+          ]
+        }
+      ]
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖小翼",
+        "en": "Wingtip device",
+        "ja": "翼端装置"
+      },
+      "en": "WINGTIP",
+      "summary": {
+        "zh": "外翼的前後緣逐漸靠攏，翼尖端蓋銜接航行燈。",
+        "en": "The leading and trailing edges converge toward the tip fairing and navigation light.",
+        "ja": "前縁と後縁は翼端に近づくにつれて接近し、翼端灯へ続きます。"
+      },
+      "fact": {
+        "zh": "朝飛行方向看，左紅右綠。",
+        "en": "Looking forward, red is on the left and green on the right.",
+        "ja": "進行方向に向かって左が赤、右が緑です。"
+      },
+      "specs": [
+        [
+          "翼展",
+          "10.80 m"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/piper-classics/arrow3.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_PA-28R-201_Arrow_III_(c-n_28R-7737066,_D-EMRY)_2017-09-02_Andre_Gerwing_Collection_ID_014566.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "caption": {
+            "zh": "PA-28R-201 · 翼尖小翼 · André Gerwing",
+            "en": "PA-28R-201 · Wingtip device · André Gerwing",
+            "ja": "PA-28R-201 · 翼端装置 · André Gerwing"
+          },
+          "viewBox": [
+            606,
+            950,
+            1514,
+            679,
+            3438,
+            2292
+          ]
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "WING",
+      "summary": {
+        "zh": "翼展 10.80 公尺。內翼弦長近乎固定，外翼向翼尖收窄，內側是襟翼、外側是副翼。 副翼採差動設計，一邊上偏 25° 時，另一邊下偏 12.5°。",
+        "en": "The 10.80 m low wing has a constant-chord inner section, a tapered outer section, inboard flaps and outboard ailerons. The differential ailerons travel 25° up and 12.5° down.",
+        "ja": "翼幅10.80 m。内翼はほぼ一定の翼弦長で外翼は先細り、内側がフラップ、外側が補助翼です。 補助翼は差動式で、上げ角は25°、下げ角は12.5°です。"
+      },
+      "fact": {
+        "zh": "從翼下觀察輪艙、襟翼鉸鏈及主輪三者的相對位置。",
+        "en": "Look underneath for the relative positions of wheel wells, main wheels and flap hinges.",
+        "ja": "下から脚室と主輪、フラップヒンジの位置関係を確認できます。"
+      },
+      "specs": [
+        [
+          "翼展",
+          "10.80 m"
+        ],
+        [
+          "油箱容量",
+          "291 / 273 L (77 / 72 US gal)"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/piper-classics/arrow3-side.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_PA-28R-201_Arrow_(cn_28-44123,_D-EAVY)_2012-09-15_Andre_Gerwing_Collection_ID_014470.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "caption": {
+            "zh": "PA-28R-201 · 主翼 · André Gerwing",
+            "en": "PA-28R-201 · Wing · André Gerwing",
+            "ja": "PA-28R-201 · 主翼 · André Gerwing"
+          },
+          "viewBox": [
+            1419,
+            1002,
+            2453,
+            1376,
+            3872,
+            2642
+          ]
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "VERTICAL STABILIZER",
+      "summary": {
+        "zh": "垂直尾翼前緣由機身背部向後上方延伸，後緣的方向舵可左右偏轉。",
+        "en": "A swept fin rises from the dorsal fillet. Its trailing rudder controls yaw.",
+        "ja": "背面から後退した垂直尾翼が立ち上がり、後縁の方向舵が左右に動きます。"
+      },
+      "fact": {
+        "zh": "這架 Arrow III 的平尾在垂尾下方。",
+        "en": "This Arrow III carries its stabilator low on the tail.",
+        "ja": "このArrow IIIは低位置の水平尾翼を採用しています。"
+      },
+      "specs": [
+        [
+          "機高",
+          "2.39 m"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/piper-classics/arrow3.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_PA-28R-201_Arrow_III_(c-n_28R-7737066,_D-EMRY)_2017-09-02_Andre_Gerwing_Collection_ID_014566.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "caption": {
+            "zh": "PA-28R-201 · 垂直尾翼 · André Gerwing",
+            "en": "PA-28R-201 · Vertical stabilizer · André Gerwing",
+            "ja": "PA-28R-201 · 垂直尾翼 · André Gerwing"
+          },
+          "viewBox": [
+            2055,
+            368,
+            1383,
+            1236,
+            3438,
+            2292
+          ]
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "HORIZONTAL STABILIZER",
+      "summary": {
+        "zh": "俯仰操縱使整片水平尾翼轉動。後緣另有反伺服片，增加操作手感並提供配平。",
+        "en": "The entire stabilator pivots in pitch. Its trailing anti-servo tab provides control feel and trim.",
+        "ja": "水平尾翼全体が動き、後縁のアンチサーボタブが操舵感とトリムを担います。"
+      },
+      "fact": {
+        "zh": "全動平尾後緣可上偏 16°、下偏 2°。平尾在中立位時，配平片可上偏 3°、下偏 12°。試著分別拖動駕駛盤和座椅間的配平輪，觀察尾翼後緣。",
+        "en": "The stabilator travels 16° up and 2° down. With it neutral, the tab travels 3° up and 12° down. Compare yoke movement with turning the trim wheel between the seats.",
+        "ja": "全遊動式水平尾翼は上に16°、下に2°動きます。中立位置でのタブの作動範囲は上3°、下12°です。操縦輪と座席間のトリムホイールを別々に動かしてみましょう。"
+      },
+      "specs": [
+        [
+          "水平尾翼翼展",
+          "3.92 m"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/piper-classics/arrow3.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_PA-28R-201_Arrow_III_(c-n_28R-7737066,_D-EMRY)_2017-09-02_Andre_Gerwing_Collection_ID_014566.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "caption": {
+            "zh": "PA-28R-201 · 水平尾翼 · André Gerwing",
+            "en": "PA-28R-201 · Horizontal stabilizer · André Gerwing",
+            "ja": "PA-28R-201 · 水平尾翼 · André Gerwing"
+          },
+          "viewBox": [
+            1907,
+            638,
+            1531,
+            1138,
+            3438,
+            2292
+          ]
+        }
+      ]
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "GEAR",
+      "summary": {
+        "zh": "電動液壓系統收放三點式起落架。主輪向內摺入兩側機翼，前輪收進機鼻下方，左右兩片前輪艙門隨後關閉。",
+        "en": "An electrohydraulic system retracts the main wheels inboard into the wings. Two doors close beneath the retracted nose wheel.",
+        "ja": "電動油圧式で主脚が翼内側へ畳まれ、前輪が機首に収まると左右の扉が閉じます。"
+      },
+      "fact": {
+        "zh": "主輪收妥仍可從下方看見輪胎外側，支柱蓋板只覆蓋輪艙的一部分。",
+        "en": "The main leg panels cover only part of each bay. The outside tyre faces remain visible from below.",
+        "ja": "脚柱の扉は格納部の一部を覆い、下から主輪の外側が見えます。"
+      },
+      "specs": [
+        [
+          "主輪距",
+          "3.19 m"
+        ],
+        [
+          "軸距",
+          "2.40 m"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/piper-classics/arrow3.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Piper_PA-28R-201_Arrow_III_(c-n_28R-7737066,_D-EMRY)_2017-09-02_Andre_Gerwing_Collection_ID_014566.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "caption": {
+            "zh": "PA-28R-201 · 起落架 · André Gerwing",
+            "en": "PA-28R-201 · Landing gear · André Gerwing",
+            "ja": "PA-28R-201 · 着陸装置 · André Gerwing"
+          },
+          "viewBox": [
+            25,
+            999,
+            1834,
+            1031,
+            3438,
+            2292
+          ]
+        }
+      ]
+    }
+  },
+  "specifications": {
+    "機組員與載客": [
+      [
+        "駕駛艙機組員",
+        "1"
+      ],
+      [
+        "座位配置",
+        "2 + 2"
+      ],
+      [
+        "典型載客量",
+        "3"
+      ],
+      [
+        "機型代號",
+        "PA-28R-201"
+      ]
+    ],
+    "尺寸": [
+      [
+        "全長",
+        "7.52 m"
+      ],
+      [
+        "翼展",
+        "10.80 m"
+      ],
+      [
+        "機高",
+        "2.39 m"
+      ],
+      [
+        "水平尾翼翼展",
+        "3.92 m"
+      ],
+      [
+        "主輪距",
+        "3.19 m"
+      ],
+      [
+        "軸距",
+        "2.40 m"
+      ]
+    ],
+    "發動機": [
+      [
+        "型號",
+        "Lycoming IO-360-C1C6"
+      ],
+      [
+        "數量",
+        "1"
+      ],
+      [
+        "功率",
+        "200 hp · 2,700 rpm"
+      ],
+      [
+        "螺旋槳",
+        "McCauley · 74 in"
+      ]
+    ],
+    "重量": [
+      [
+        "最大起飛重量（MTOW）",
+        "1,247 kg (2,750 lb)"
+      ],
+      [
+        "行李重量上限",
+        "90.7 kg (200 lb)"
+      ]
+    ],
+    "容量": [
+      [
+        "油箱容量",
+        "291 L"
+      ],
+      [
+        "可用燃油",
+        "273 L"
+      ]
+    ]
+  },
+  "sources": [
+    "https://www.aeroelectric.com/Reference_Docs/Piper/pa-28r-201_201t_smv2004.pdf#page=20",
+    "https://www.airportal.go.kr/file/htmlOpen/upload/aircraft/PA-28R-201.pdf#page=5",
+    "https://commons.wikimedia.org/wiki/File:Piper_PA-28R-201_Arrow_III_(c-n_28R-7737066,_D-EMRY)_2017-09-02_Andre_Gerwing_Collection_ID_014566.jpg",
+    "https://commons.wikimedia.org/wiki/File:Piper_PA-28R-201_Arrow_(cn_28-44123,_D-EAVY)_2012-09-15_Andre_Gerwing_Collection_ID_014470.jpg",
+    "https://static1.squarespace.com/static/62deb7e2b93fd43f14999174/t/6881a7b3e538d757131b8253/1753327540462/TCDS%2BPA28.pdf#page=28"
+  ]
+}

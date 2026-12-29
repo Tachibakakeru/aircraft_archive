@@ -134,6 +134,10 @@ def interior(path):
     # A static avionics reference in portable files. The interactive version
     # draws live LCD textures in JS instead of baking a particular flight state.
     for d in data['displays']:
+        if d['kind'].startswith('pa') and data['id'] in ('warrior2','dakota','arrow3'):
+            # The PA-28 mesh already contains physical instruments. The
+            # interactive overlay is drawn by the viewer only.
+            continue
         x,y,z=d['centre']
         w,h=d['w'],d['h']
         vs,fs,colors=[],[],[]

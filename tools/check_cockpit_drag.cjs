@@ -200,6 +200,7 @@ for(const {id,hits:points} of records){
     assert((joint.pitch||joint.slide?.[2])>0,id+" pull back "+joint.id);
   }
   const inputs=Object.fromEntries(exterior.controls.map(c=>[c.id,{...c,target:0}]));
+  if(m.ga&&m.rig.some(j=>j.channel==="mixture"))inputs.mixture={min:0,max:1,target:0};
   if(m.rotor)for(const k of ["ailerons","elevators"])inputs[k]={min:-1,max:1,target:0};
   if(id==="concorde")inputs.elevators=inputs.elevons;
   if(inputs.steer){

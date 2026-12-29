@@ -4,7 +4,8 @@ const {load,makeRig,THREE,flight}=require("./check_flight_motion.cjs");
 const fs=require("node:fs"),path=require("node:path");
 const folder=process.argv[3];
 fs.mkdirSync(folder,{recursive:true});
-const ids=process.argv.slice(4);
+const piperSweep=process.argv.includes("--piper-sweep");
+const ids=process.argv.slice(4).filter(id=>id!=="--piper-sweep");
 const signed=new Set(["ailerons","elevators","elevons","rudder","trim","pitchtrim","yawtrim","yaw_trim","rolltrim","roll_trim","ail_trim"]);
 function poses(id){
  const m=load("models/"+id+".json"),cab=load("models/interiors/"+id+".json");
@@ -40,6 +41,20 @@ function poses(id){
    outer.push([q,rows]);
  }
  sample({});
+ if(piperSweep && ["warrior2","dakota","arrow3"].includes(id)){
+   // Run the two mechanisms together. The end stops alone miss mid-stroke contacts.
+   for(let i=0;i<=100;i++){
+     const t=i/100;
+     sample({flaps:t,ailerons:2*t-1,gear:t,steer:0,engine_access:t,cabin_doors:t,
+       cargo_aft:t,pitch:t,spin:.37,trim:t*2-1,elevators:1-t*2,rudder:t*2-1});
+     // Reverse the differential roll and sweep stab and anti-servo tab
+     // towards the same stop while the prop and nose fork move.
+     sample({flaps:t,ailerons:1-2*t,gear:1-t,steer:2*t-1,engine_access:1-t,
+       cabin_doors:t,cargo_aft:1-t,pitch:1-t,spin:t,trim:2*t-1,elevators:2*t-1,rudder:1-2*t});
+     if(ctrl.pitch)for(const pitch of [.25,.5,.75,1])sample({spin:t,pitch});
+     if(ctrl.gear)for(const steer of [-1,1])sample({gear:t,steer});
+   }
+ }
  for(const [ch,c] of Object.entries(ctrl)){
    for(const t of c.min<0?[...samples.map(t=>-t),...samples]:samples)sample({[ch]:t});
  }
@@ -87,6 +102,13 @@ function poses(id){
    inner.push([q,map]);
  }
  interior({});
+ if(piperSweep && ["warrior2","dakota","arrow3"].includes(id)){
+   for(let i=0;i<=100;i++){
+     const t=i/100;
+     for(const u of [t,1-t])interior({mixture:u,trim:2*u-1,flaps:1-t,pitch:1-t,power:t,
+       gear:t,elevators:1-2*t,ailerons:2*u-1,rudder:1-2*t,cabin_doors:u});
+   }
+ }
  for(const ch of new Set([...cab.rig.map(j=>j.channel),"elevators"])){
    const full=ctrl[ch]?.min<0||["steer","yaw","rudder","elevators","ailerons"].includes(ch);
    for(const u of full?[-1,-.75,-.5,-.25,.25,.5,.75,1]:[.2,.4,.6,.8,1]){

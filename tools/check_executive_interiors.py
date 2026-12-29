@@ -88,6 +88,9 @@ def collision(k, steps):
         if 'flaps' in channels:required.add('flaps')
         if m['group']=='sail':required.add('spoilers')
         if m['engines']:required.add('power')
+        if k in ('warrior2','dakota','arrow3'):
+            required.update(('mixture','trim'))
+            channels = channels | {'mixture'}
         if 'trayView' in m:
             assert 5 <= m['trayView'] < len(m['views'])
             required.add('table')
