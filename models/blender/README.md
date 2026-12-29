@@ -1558,3 +1558,14 @@ node tools/check_takeoff.cjs ../models_src/qa309/node_modules/three/build/three.
 - 各型站位與推定範圍見 [近看重點](arc-classic.md#v517機體對位與近看重點)。沿用 v515 流程。機鼻十片窗、壓力殼、飾線、艙門、引擎罩和翼上走道檢查以匯出的 v2 為準。新增機身飾線時保持固定／活動段分離，禁止在整個艙門上覆蓋固定貼片。
 - Blender 背景模式執行 `tools/check_boeing_skin.py`（無參數查 13 型），`tools/check_classic_motion.py -- 100 <id>`（逐型）。`flight_poses.cjs` 另取貨門、輪架、反推、翼面交錯動作，更新姿態檔後重新執行掃描和動畫匯出。檢查第一幀已開的輪艙門位置。基準接觸包含軸套、導軌、反推支架等，需比對接觸部件，不能僅由接觸對數判定有無穿模。
 - `fit_airlift_equipment.py` 完成並同步 GLB 後，對 12 型客機執行 `check_passenger_cabins.py`，全貨機單獨檢查艙框與外皮。座艙視線檢查需等內裝與外觀成品都已匯出再執行拖曳測試。
+
+### DC-9 Series 10、20、30、40、50（v519）
+
+本次取 dc91、dc92、dc9、dc94、dc95。逐型尺寸、網址、照片、機內配置與資料限制見 [arc-classic.md](arc-classic.md#dc-9-五系列--v519)。原廠依據為 [DC-9 Airplane Characteristics for Airport Planning](https://www.boeing.com/content/dam/boeing/v2/airports/acaps/DC9.pdf#page=13)。全機網格用機長 12 的站內尺度，Blender 來源以公尺建模。機身採對合放樣，門框、活動門、窗列分段上色。翼面保留逃生標線及檢修接縫。引擎有可動風扇、罩蓋、機匣和反推。外形、液壓管路、窗位、輪架及鉸鏈角度為展示近似。
+
+1. 在專案根目錄逐型執行 `D:/blender.exe -b --factory-startup --python-exit-code 1 -P tools/build_dc9_family.py -- <id>`。下列 Blender 指令都沿用同樣的背景啟動參數。
+2. 把初次輸出的 `models/<id>.json` 和 `models/blender/<id>.blend` 按原目錄結構保存在獨立的工作目錄。將 `SKY_EQUIPMENT_BASE` 指向該目錄的絕對路徑，裡面第一層是 models。執行 `tools/fit_airlift_equipment.py -- <id>`。修改展示段後從這份未裝艙的底稿重做，以免重疊。
+3. 以 `python tools/archive_interiors.py <id>` 產生獨立艙內，再以 Blender 執行 `tools/export_executive_interiors.py -- <id>`。全機展示段和獨立模型需對照排數、座距和行李架。工具設定分別在 cabin_decks.py 和 arc_classic.py。
+4. 以 `node tools/flight_poses.cjs <Three r128 CJS> <qa>/poses <id>` 收集站內矩陣。Blender 依序執行 `tools/scan_flight_motion.py -- <qa> <id>`、`tools/sync_flight_motion.py -- <qa> <id>`。先確認接觸的是滑軌、支座或套筒等接合件。同步後再驗證輸出。
+5. 每架執行 `tools/check_classic_motion.py -- 100 <id>`、`tools/check_boeing_skin.py -- <id>`、`tools/check_engine_access.py -- <id>`、`tools/check_passenger_cabins.py -- <id>`、`tools/check_interior_exports.py -- <id>`。以 `tools/check_interior_sightlines.py -- <id>` 輸出的紀錄交給 `node tools/check_cockpit_drag.cjs <Three r128 CJS> <log>`。縮圖用 make_thumb.main 的 elevation=10、depth=True，剪影用 build_silhouettes.silhouette(id)。核對 data/silhouettes.json，執行 check_model_inventory.py。
+6. 全機確認前後貨艙門、登機梯、起落架與輪艙門、翼根及襟翼滑軌。-15 不裝縫翼；-21 同機長但增加縫翼；-51 有機鼻導流片、擋水板及傾斜安裝的反推門。模型不模擬實際液壓或氣動負荷。

@@ -922,3 +922,20 @@ Wikimedia Commons photographs. Original files retained. Detail views use display
 - [727-2S2F-34.jpg](https://commons.wikimedia.org/wiki/File:Federal_Express_Boeing_727-2S2F_N203FE_%28cn_22925-1819%29_%22Jonathan%22._%284210437848%29.jpg) · Tomás Del Coro from Las Vegas, Nevada, USA · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
 - [707-321B-35.jpg](https://commons.wikimedia.org/wiki/File:Boeing_707-321B,_Pan_American_World_Airways_-_Pan_Am_AN0938388.jpg) · Michel Gilliand · [GFDL 1.2](regional/GFDL-1.2.txt)
 - [707-121-36.jpg](https://commons.wikimedia.org/wiki/File:Boeing_707-121,_Pan_Am_JP6888703.jpg) · Jon Proctor · [GFDL 1.2](regional/GFDL-1.2.txt)
+
+## DC-9 Series 10–50 · v519
+
+Original files from Wikimedia Commons. Detail views use display-only framing. The cabin and flight deck plates are identified as family examples.
+
+- [series-4.jpg](https://commons.wikimedia.org/wiki/File:SAS_DC-9-21_SE-DBR.jpg) · Eduard Marmet · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- [series-5.jpg](https://commons.wikimedia.org/wiki/File:SAS_Scandinavian_Airlines_DC-9-21_OY-KGF.jpg) · Piergiuliano Chesi · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+- [series-6.jpg](https://commons.wikimedia.org/wiki/File:SAS_DC-9-21_LN-RLM.jpg) · Lars Söderström · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- [series-11.jpg](https://commons.wikimedia.org/wiki/File:Douglas_DC-9-32_%28c-n_47102,_N940ML%29_1988-05-15_Andre_Gerwing_Collection_ID_011184.jpg) · André Gerwing · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- [series-14.jpg](https://commons.wikimedia.org/wiki/File:McDonnell_Douglas_DC-9-41,_Scandinavian_Airlines_-_SAS_AN0452558.jpg) · Pedro Aragão · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- [series-16.jpg](https://commons.wikimedia.org/wiki/File:Douglas_DC-9-51_N406EA_EAL_DCA_26.06.82_edited-2.jpg) · RuthAS · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+- [series-23.jpg](https://commons.wikimedia.org/wiki/File:DC-9_Cockpit.jpg) · Dmitry Denisenkov ( Canwolf ) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- [series-24.jpg](https://commons.wikimedia.org/wiki/File:SAS_DC-9,_interior_of_cabin.jpg) · SAS Scandinavian Airlines · [Public domain](https://commons.wikimedia.org/wiki/File:SAS_DC-9,_interior_of_cabin.jpg)
+- [series-25.jpg](https://commons.wikimedia.org/wiki/File:Douglas_DC-9-32CF_Airliner_Interior_EASM_4Feb2010_%2814611154213%29.jpg) · Valder137 · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+- [series-29.jpg](https://commons.wikimedia.org/wiki/File:Ozark_Airlines_DC-9-15_N970Z.jpg) · Frank Jäger · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+- [series-30.jpg](https://commons.wikimedia.org/wiki/File:Douglas_DC-9-15_N300ME_Midwest_Expr_TOR_21.09.99R_edited-5.jpg) · RuthAS · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+- [series-31.jpg](https://commons.wikimedia.org/wiki/File:Swissair_Douglas_DC-9-15_Soderstrom-1.jpg) · Lars Soderstrom · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)

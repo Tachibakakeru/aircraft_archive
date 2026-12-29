@@ -143,6 +143,7 @@ def paint(k,doors,f,tag,z,end):
     Door-borne pieces end inside the seals at *both* sides of each aperture.
     """
     tri=k.startswith('b72')
+    dc=k.startswith('dc9')
     freight=k=='b722f'
     if 'belt' not in d.M:
         d.M['belt']=c.material('Archive blue',(.141,.402,.626) if tri else (.071,.278,.51))
@@ -161,14 +162,14 @@ def paint(k,doors,f,tag,z,end):
                 offset=.25*((1-rate)**2)
                 if nose:
                     # Run beneath the V sill, then sweep up behind the rear post.
-                    rate=max(.0,min(1,(s-3.58)/.634))
+                    rate=max(.0,min(1,(s-3.43)/.455 if dc else (s-3.58)/.634))
                     offset=-(.63 if tri else .514)*(1-rate*rate*(3-2*rate))
                     rate=(.26+.74*rate)*min(1,u*3)
                 return edge(s,z+offset+v*(.105+.895*rate),.012 if key else .006)
             strip('Window belt '+col,[[curve(s,v) for v in span(lo,hi,1 if hi-lo<.1 else 10)]
                   for s in bd.steps(a,b,.068 if nose or tail else .18)],col,'fuselage',key)
-    ribbon(1.505,4.214,nose=True)
-    start=4.214
+    start=3.885 if dc else 4.214
+    ribbon(1.505,start,nose=True)
     for name,a,b,lo,hi in sorted(doors,key=lambda item:item[1]):
         if not lo<z<hi:continue
         cargo=name=='cargo_main'
@@ -222,16 +223,16 @@ def surround(x,z,w,h,f,key=None):
         patch('Exit pull',edgept,x-.085,x+.085,z+.34,z+.376,'ice','fuselage',off=.016,ns=4,nt=2)
         patch('Exit witness',edgept,x-.054,x+.054,z+.297,z+.327,'coral','fuselage',off=.016,ns=3,nt=2)
 
-def wing_lines(w,end,stations):
+def wing_lines(w,end,stations,root=2.74):
     # Two maintenance boundaries and small chordwise panel joints,
     # wholly on the fixed wing box, ahead of the spoiler wells.
     for a,b in ((.209,.2125),(.439,.4425)):
         strip('Walk boundary',[[w.point(y,u,1,.012) for u in (a,b)]
-              for y in span(2.74,end,95)],'trim','wing')
+              for y in span(root,end,95)],'trim','wing')
     for y in stations:
         strip('Tank break',[[w.point(y+t,u,1,.011) for t in (0,.016)]
               for u in span(.219,.431,14)],'steel','wing')
-    for y in (3.12,3.79,4.46):
+    for y in (root+.38,root+1.05,root+1.72):
         # Point away from the fuselage, mirrored on the second wing.
         def point(v,dx):
             return w.point(v,.311+dx/(w.te(v)-w.le(v)),1,.018)
@@ -322,7 +323,7 @@ def wheel(tag,hub,key,r,width):
           for z,u in ((.4,.001),(.472,.001),(.506,-.001),(.669,.0002))],
           'coral','gear',key)
 
-def detailing(kit,tri):
+def oleos(kit,tri):
     for tag in ('nose','L','R'):
         key='gear_'+tag
         nose=tag=='nose'
@@ -338,6 +339,9 @@ def detailing(kit,tri):
             for t in (.222,.538):
                 rod('Coupling',pt(t-.012,-.996,sign*.446),pt(t+.012,-.996,sign*.446),
                     .106*r,'gold','gear',key,8)
+
+def detailing(kit,tri):
+    oleos(kit,tri)
     # Paint on the stationary fin follows the actual varying chord.
     if tri:
         nose=lambda z:34.751+bd.L-46.68+1.323*(z-6.071)

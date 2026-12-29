@@ -101,8 +101,9 @@ class Cabin(Equipment):
         self.upper=upper
         typ,self.front,self.floor,self.count,pitch,self.fabric,self.accent,self.video,self.modern=(decks.UPPER if upper else LAYOUT)[k]
         self.business=typ=='747U'
-        self.retro=typ in ('707','727','DC10') or k=='dc9'
-        self.bin_demo=k in decks.LOWER and not upper and typ!='707'
+        self.retro=typ in ('707','727','DC10') or k.startswith('dc9')
+        self.hat_rack=typ=='707' or k in ('dc91','dc92','dc9','dc94')
+        self.bin_demo=k in decks.LOWER and not upper and not self.hat_rack
         self.bin_view=None
         self.typ=typ
         self.pitch=pitch*.0254
@@ -257,7 +258,7 @@ class Cabin(Equipment):
                     for dz,mat in [(-.044,'steel'),(.044,'lamp')]:
                         a.rod(mat,(x+j*.104,y+bottom-.028,z+dz),(x+j*.104,y+bottom-.036,z+dz),.024,10)
             for index,(start,stop) in enumerate(zip(stations,stations[1:])):
-                if self.typ=='707' or (sign==-1 and self.bin_demo and index==len(stations)-3):
+                if self.hat_rack or (sign==-1 and self.bin_demo and index==len(stations)-3):
                     self.shelf(a,start,stop,z0,depth,bottom,rise,sign)
                     continue
                 # Different outlines for shelf doors and deeper pivot bins.
@@ -292,7 +293,7 @@ class Cabin(Equipment):
         span=stop-start-.052
         z=z0-depth
         h=self.floor+bottom
-        opened=self.typ=='707'
+        opened=self.hat_rack
         edge=min(self.side(bottom+rise-.025)-.052,z+.72*depth)
         reach=edge-z
         low=min(self.side(bottom+.28)-.05-z,depth*.73)

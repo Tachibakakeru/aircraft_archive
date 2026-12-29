@@ -24,7 +24,7 @@ def build(k):
     stem=file_stem(k)
     builder=Cabin if k in LAYOUT else Freight if k in FREIGHT else Equipment
     fit=builder(k,model).fit()
-    if k.startswith(('b70','b72')) and model['meta'].get('batch')==429:
+    if k.startswith(('b70','b72','dc9')) and model['meta'].get('batch')==429:
         from boeing_classic import clear_collapsed_triangles
         clear_collapsed_triangles(model)
     bpy.ops.wm.open_mainfile(filepath=str(base/'blender'/f'{stem}.blend'))

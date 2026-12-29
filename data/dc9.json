@@ -1,7 +1,11 @@
 {
   "interior": "archive",
   "title": "McDonnell Douglas DC-9-30",
-  "sub": "DC-9-30 — 點選機體部位查看解說",
+  "sub": {
+    "zh": "DC-9-32 · 點選機體部位查看解說",
+    "en": "DC-9-32 · Select a part to explore",
+    "ja": "DC-9-32 · 部位を選んで解説を表示"
+  },
   "partOrder": [
     "overview",
     "cockpit",
@@ -23,9 +27,9 @@
       },
       "en": "FUSELAGE",
       "summary": {
-        "zh": "MM62012側面可見開啟的前艙門、客艙窗列及兩個相鄰的翼上出口。DC-9-30的客艙段比MD-82短，不需靠航空公司塗裝就能比較窗列長度。",
-        "en": "MM62012's side shows the open forward door, cabin windows and two adjacent overwing exits. The DC-9-30 has a shorter cabin section than the MD-82, a useful comparison independent of livery.",
-        "ja": "MM62012の側面には開いた前部ドア、客室窓列、隣り合う2つの翼上出口が見えます。DC-9-30の客室部分はMD-82より短く、塗装に頼らず窓列の長さを比較できます。"
+        "zh": "DC-9-32 全長 36.37 m，每側有 2 個翼上出口。機首左側為登機門，右側為較小的服務門。",
+        "en": "The 36.37 m DC-9-32 has 2 overwing exits per side. The forward service door on the right is smaller than the left entry.",
+        "ja": "全長 36.37 m の DC-9-32 は片側に翼上非常口が2か所。右前方のサービスドアは左の乗降扉より小さくなっています。"
       },
       "specs": [
         [
@@ -33,22 +37,18 @@
           "36.37 m"
         ],
         [
-          "機身直徑",
+          "機身寬度",
           "3.35 m"
         ],
         [
-          "結構形式",
-          "半硬殼式鋁合金"
-        ],
-        [
-          "典型座位數",
-          "90–115 席"
+          "座位配置",
+          "2 + 3"
         ]
       ],
       "fact": {
-        "zh": "這是軍用VIP保存機，局部封窗與內裝不代表所有航空公司客機。裁切沒有包含全部尾部出口，判讀出口總數仍須看完整配置。",
-        "en": "This preserved military VIP aircraft has window blanking and interiors that do not represent every airline aircraft. The crop excludes aft exits; use a complete configuration to count all exits.",
-        "ja": "軍用VIP保存機の窓塞ぎや内装は全旅客機の仕様ではありません。写真は尾部出口を含まないため、総数は全体配置で確認します。"
+        "zh": "單走道將座位分為左二、右三。模型展示前艙局部，行李架與配色為年代示例。",
+        "en": "A single aisle divides pairs on the left from triples on the right. The model shows a forward section with illustrative period fittings.",
+        "ja": "左2席・右3席の単通路。前方客室の一部を再現し、棚と配色は当時の一例です。"
       },
       "bullets": [
         {
@@ -67,9 +67,19 @@
           "ja": "保存機の仕様に注意。"
         },
         {
-          "zh": "客艙近看展示 5 排 2–3 座位，示意座距 32 吋。在「客艙」可操作一組頭頂行李櫃、座位餐桌及閱讀燈，實機配置依航司而異。",
-          "en": "The cabin section shows 5 rows in a 2–3 layout with a sample pitch of 32 inches. Open Cabin to operate one overhead bin, a tray and a reading light. Airline layouts vary.",
-          "ja": "客室の一部を 2–3 配列で 5 列、座席間隔 32 インチの例で再現しました。「客室」では手荷物棚 1 か所とテーブル、読書灯を操作できます。実際の仕様は航空会社によって異なります。"
+          "zh": "機尾腹部可放下內建登機梯，供地面上下機。",
+          "en": "A built-in stair folds down under the rear fuselage for boarding on the apron.",
+          "ja": "胴体後方の下面には地上で乗降するための階段を内蔵します。"
+        },
+        {
+          "zh": "近看展示 5 排，示範座距 33 吋。",
+          "en": "The close-up cabin shows 5 rows at a sample pitch of 33 inches.",
+          "ja": "客室の展示区間は5列で、シートピッチは33インチの例です。"
+        },
+        {
+          "zh": "座椅上方是開放式行李架。可放下椅背餐桌。",
+          "en": "Look for the open hat racks above the seats and unfold a tray table.",
+          "ja": "頭上は開放式の荷物棚です。座席背面のテーブルは展開できます。"
         }
       ],
       "images": [
@@ -81,6 +91,18 @@
             "ja": "実機の胴体・窓・ドア詳細"
           },
           "source": "https://commons.wikimedia.org/wiki/File:AM_Douglas_DC-9-30_MM62012_Volandia_2024_(02).jpg"
+        },
+        {
+          "src": "assets/reference/dc9/series-24.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:SAS_DC-9,_interior_of_cabin.jpg",
+          "author": "SAS Scandinavian Airlines",
+          "license": "Public domain",
+          "licenseUrl": "https://commons.wikimedia.org/wiki/File:SAS_DC-9,_interior_of_cabin.jpg",
+          "caption": {
+            "zh": "北歐航空早期 DC-9 客艙（系列對照） · SAS Scandinavian Airlines",
+            "en": "Early SAS DC-9 cabin · family reference · SAS Scandinavian Airlines",
+            "ja": "SAS 初期のDC-9客室（同系列） · SAS Scandinavian Airlines"
+          }
         }
       ]
     },
@@ -92,32 +114,20 @@
       },
       "en": "COCKPIT",
       "summary": {
-        "zh": "照片是Northwest DC-9-40的真實座艙，作為DC-9家族早期布局參考，並非本頁-30機籍。可見雙操縱盤、圓形飛航儀表、中央引擎儀表及油門座。",
-        "en": "This real Northwest DC-9-40 cockpit illustrates an early DC-9-family layout; it is not a -30 airframe. Twin yokes, round flight instruments, central engine gauges and a throttle pedestal are visible.",
-        "ja": "写真はNorthwest DC-9-40の実機操縦席で、初期DC-9系列の配置参考です。本ページの-30実機ではありません。左右の操縦輪、丸形計器、中央のエンジン計器とスロットル台が見えます。"
+        "zh": "兩名飛行員共用中央推力台。從操縱盤往前看，左右為姿態與航向儀表，中間兩列圓表用來比對雙發。",
+        "en": "Two pilots share a centre pedestal. Each has attitude and heading instruments. The centre gauge columns let the crew compare engines.",
+        "ja": "2名の操縦士が中央台を共有します。両側の姿勢計と方位計の間に、左右のエンジンを比較する丸形計器が並びます。"
       },
       "specs": [
         [
-          "機組員",
-          "2 名"
-        ],
-        [
-          "儀表",
-          "傳統類比儀表"
-        ],
-        [
-          "飛控",
-          "傳統機械／液壓操縱"
-        ],
-        [
-          "設計年代",
-          "1960 年代"
+          "駕駛艙機組員",
+          "2"
         ]
       ],
       "fact": {
-        "zh": "DC-9採兩人飛行組員。照片中的後加電子設備不代表每架-30原始交付配置；和右側MD-82照片比較時，注意圓形儀表與電子顯示的搭配。",
-        "en": "DC-9 flight crews comprise two pilots. Added electronic equipment here does not define every -30's delivery standard; compare its round instruments with the MD-82's electronic displays.",
-        "ja": "DC-9は2人の操縦士で運航します。追加電子装備は全-30の納入時仕様を示しません。MD-82写真の電子表示と丸形計器の組み合わせを比較してください。"
+        "zh": "拖曳左側轉向手輪，觀察前輪轉動。中央台的反推小拉桿與主推力桿共用一套操作順序。",
+        "en": "Drag the captain’s tiller to steer the nose gear. The reverse levers and main throttles have a shared interlock.",
+        "ja": "左席のティラーを動かすと前輪が連動します。中央台の逆推力レバーと推力レバーは連動して作動します。"
       },
       "bullets": [
         {
@@ -156,32 +166,20 @@
       },
       "en": "WING",
       "summary": {
-        "zh": "DC-9-30採低置後掠主翼，從翼根至翼尖沒有引擎吊架。這張保存機照片顯示前緣與外翼輪廓，但不是俯視平面圖。",
-        "en": "The DC-9-30 has low-mounted swept wings with no engine pylons between root and tip. This preserved-aircraft photograph shows the leading edge and outer-wing profile, not an overhead plan view.",
-        "ja": "DC-9-30は低翼・後退翼で、翼根から翼端までエンジンパイロンがありません。保存機の前縁と外翼輪郭を示す写真で、真上からの平面図ではありません。"
+        "zh": "縫翼向前下方伸出，在大迎角時延緩主翼上表面氣流分離。後緣襟翼則增加翼型彎度。",
+        "en": "Leading-edge slats delay upper-surface flow separation at high angles of attack. Trailing-edge flaps increase camber.",
+        "ja": "前縁スラットは高迎角で上面の流れが剝がれるのを遅らせ、後縁フラップは翼の反りを増やします。"
       },
       "specs": [
         [
           "翼展",
           "28.44 m"
-        ],
-        [
-          "翼面積",
-          "92.97 m²"
-        ],
-        [
-          "後掠角",
-          "24°"
-        ],
-        [
-          "引擎配置",
-          "尾置雙發（翼下淨空）"
         ]
       ],
       "fact": {
-        "zh": "主翼布局與MD-82相近，後者的翼展更大。僅用照片上量到的像素長度比較翼展會受拍攝距離與角度誤導。",
-        "en": "The layout resembles the MD-82's, whose span is greater. Pixel lengths in differently framed photographs are not reliable span measurements.",
-        "ja": "MD-82と配置は似ていますが、MD-82の翼幅は大きくなっています。距離や角度の違う写真のピクセル長で翼幅は測れません。"
+        "zh": "擾流板抬起後可看到下方的連桿。翼根上的箭頭標示翼上出口的撤離方向。",
+        "en": "Raising the spoilers exposes their links. The arrows near the root mark the overwing escape route.",
+        "ja": "スポイラーを上げるとリンクが見えます。翼根の矢印は翼上非常口からの脱出方向を示します。"
       },
       "bullets": [
         {
@@ -220,9 +218,9 @@
       },
       "en": "TURBOFAN ENGINE",
       "summary": {
-        "zh": "DC-9的JT8D短艙裝在後機身兩側，進氣口在客艙窗列後方，而非機翼下方。近照保留圓形進氣口、細長短艙與安裝位置。",
-        "en": "The DC-9's JT8D nacelles sit on the aft fuselage, with inlets behind the cabin window row rather than under the wings. The crop retains the circular inlet, slim nacelle and mounting position.",
-        "ja": "DC-9のJT8Dナセルは後部胴体の左右にあり、吸入口は主翼下ではなく客室窓列の後方です。円形吸入口、細長いナセルと取付位置を残しています。"
+        "zh": "本例裝兩具 Pratt & Whitney JT8D-9 低旁通比渦扇。尾置布局讓機翼下方保持淨空，空橋與地面設備可接近低矮的機身。",
+        "en": "Two Pratt & Whitney JT8D-9 low-bypass turbofans sit beside the rear fuselage. The clear underwing area leaves room for ground vehicles.",
+        "ja": "本例は低バイパス比の Pratt & Whitney JT8D-9 を2基搭載。後部配置で主翼下に地上車両が入る空間を確保しています。"
       },
       "specs": [
         [
@@ -230,22 +228,14 @@
           "Pratt & Whitney JT8D-9"
         ],
         [
-          "型式",
-          "低旁通比渦輪扇"
-        ],
-        [
-          "單具推力",
-          "64 kN"
-        ],
-        [
-          "配置",
-          "尾置雙發"
+          "數量",
+          "2"
         ]
       ],
       "fact": {
-        "zh": "MD-80使用JT8D-200家族，外形更大；但照片中的透視會影響大小。引擎內部型號不能僅靠暗色進氣口確認。",
-        "en": "MD-80s use the larger JT8D-200 family, but perspective changes apparent size. A dark inlet alone cannot establish an engine subvariant.",
-        "ja": "MD-80は大型化したJT8D-200系列を使用しますが、見かけの大きさは遠近感でも変わります。暗い吸入口だけでエンジン細型式は確定できません。"
+        "zh": "風扇整流罩往側面打開供維修，後方的反推門則偏轉噴流。試著分別操作這兩組鉸鏈。",
+        "en": "The fan cowl opens for maintenance. The aft buckets redirect exhaust for reverse thrust. Try the two hinge sets separately.",
+        "ja": "ファンカウルは整備用に開き、後方のバケットは逆推力のために排気を偏向します。別々に動かしてみましょう。"
       },
       "bullets": [
         {
@@ -284,32 +274,20 @@
       },
       "en": "VERTICAL STABILIZER",
       "summary": {
-        "zh": "後掠垂直尾翼向上承接水平尾翼，形成T型。照片同時保留垂尾根部與上端，能看出尾翼不是從機身低處向兩側伸出。",
-        "en": "The swept fin supports the horizontal stabilizer at its top, forming a T-tail. Retaining the fin root and top makes the high attachment position clear.",
-        "ja": "後退した垂直尾翼の頂部で水平尾翼を支え、T字を形成します。垂尾の根元と頂部を残し、高い取付位置を確認できます。"
+        "zh": "後掠的垂直尾翼承托水平安定面，後緣方向舵控制偏航。",
+        "en": "The swept fin supports the horizontal stabilizer. A rudder on its trailing edge controls yaw.",
+        "ja": "後退した垂直尾翼は水平安定板を支え、後縁の方向舵でヨーを制御します。"
       },
       "specs": [
         [
-          "操縱面",
-          "方向舵"
-        ],
-        [
-          "構型",
-          "T 型尾翼（承載水平尾翼）"
-        ],
-        [
-          "結構",
-          "鋁合金"
-        ],
-        [
-          "設計影響",
-          "延續至 MD-80/90、717"
+          "機高",
+          "8.46 m"
         ]
       ],
       "fact": {
-        "zh": "MD-80、717及部分支線客機都有T尾；辨識時仍需搭配窗型、機身長度與短艙，而非只看T字。",
-        "en": "MD-80s, 717s and some regional jets also have T-tails. Combine this feature with glazing, fuselage length and nacelles.",
-        "ja": "MD-80、717、一部のリージョナル機もT尾翼です。窓形、胴体長、ナセルと組み合わせて判断します。"
+        "zh": "尾翼頂端的長形整流體包住安定面接合處。",
+        "en": "A long fairing encloses the T-tail junction.",
+        "ja": "上端の細長いフェアリングが水平尾翼との接合部を覆います。"
       },
       "bullets": [
         {
@@ -348,32 +326,20 @@
       },
       "en": "HORIZONTAL STABILIZER",
       "summary": {
-        "zh": "水平尾翼裝在垂直尾翼頂端；近照保留左右翼面與中央接合區，與一般低置水平尾翼的客機差別明顯。",
-        "en": "The horizontal stabilizer is mounted atop the fin. Both sides and the central attachment area are retained, contrasting with aircraft that have low-mounted stabilizers.",
-        "ja": "水平尾翼は垂直尾翼の頂部にあります。左右の翼面と中央取付部を残し、低い位置に水平尾翼を持つ旅客機との違いを確認できます。"
+        "zh": "水平安定面裝在垂尾頂端。配平時整片安定面改變角度，升降舵則沿後緣鉸鏈轉動。",
+        "en": "The stabilizer sits on top of the fin. Trim moves the entire stabilizer while the elevators hinge at its trailing edge.",
+        "ja": "垂直尾翼の上端に水平安定板があります。トリムで安定板全体が傾き、昇降舵は後縁で動きます。"
       },
       "specs": [
         [
-          "操縱面",
-          "升降舵"
-        ],
-        [
-          "構型",
-          "T 型尾翼頂置"
-        ],
-        [
-          "材料",
-          "鋁合金"
-        ],
-        [
-          "尾翼翼展",
-          "約 9.7 m"
+          "水平尾翼翼展",
+          "11.22 m"
         ]
       ],
       "fact": {
-        "zh": "高置不代表任何迎角都不受主翼尾流影響。這張圖只用於外形辨識，不能據此推論失速或操縱性能。",
-        "en": "A high position does not make the tail immune to wing wake at all angles of attack. This image supports identification, not conclusions about stall or control performance.",
-        "ja": "高い位置でも、あらゆる迎角で主翼後流の影響を受けないわけではありません。外形識別用で、失速・操縦性能の判断には使えません。"
+        "zh": "從側面分別操作配平與升降舵，觀察尾端兩條不同的轉軸。",
+        "en": "Use the side view to distinguish the two pitch axes.",
+        "ja": "側面からトリムと昇降舵の二つの回転軸を見比べられます。"
       },
       "bullets": [
         {
@@ -412,32 +378,24 @@
       },
       "en": "LANDING GEAR",
       "summary": {
-        "zh": "DC-9採前三點式起落架，每側主腳兩輪，鼻腳兩輪，共六輪。裁切展示主翼附近的主輪；輪下灰色立柱是博物館支架。",
-        "en": "The DC-9 has tricycle gear: two wheels per main unit and two nose wheels, six in total. This crop shows the main wheels near the wing; the gray columns below are museum supports.",
-        "ja": "DC-9は前輪式で、左右主脚が各2輪、前脚が2輪の計6輪です。主翼付近の主輪を示し、車輪下の灰色柱は博物館の支持台です。"
+        "zh": "前輪與左右主輪各兩輪，軸距 16.22 m，左右主輪中心相隔 5.00 m。",
+        "en": "Three twin-wheel legs. Wheelbase is 16.22 m and main gear track is 5.00 m.",
+        "ja": "前脚と左右の主脚は各2輪。軸距は 16.22 m、主脚間隔は 5.00 m です。"
       },
       "specs": [
         [
-          "配置",
-          "前三點式"
+          "軸距",
+          "16.22 m"
         ],
         [
-          "主起落架",
-          "2 具 × 2 輪"
-        ],
-        [
-          "主腳位置",
-          "主翼翼根附近"
-        ],
-        [
-          "煞車",
-          "多盤式"
+          "主輪距",
+          "5.00 m"
         ]
       ],
       "fact": {
-        "zh": "MD-82同樣是六輪，不能靠輪數分辨。不要把背景其他飛機的輪子或保存支架計入本機。",
-        "en": "The MD-82 also has six wheels, so wheel count cannot distinguish them. Exclude wheels on background aircraft and display supports.",
-        "ja": "MD-82も6輪なので輪数だけでは区別できません。背景の別機の車輪や展示支持台は数えません。"
+        "zh": "主輪向內收入翼根，前輪向前收入機鼻。試著停在收輪中段，查看支柱與輪艙門的先後動作。",
+        "en": "Main wheels retract inward and nose wheels fold forward. Pause mid-stroke to see how the doors clear the legs.",
+        "ja": "主脚は内側へ、前脚は前方へ収納。途中で止めると扉と脚柱の動く順序が分かります。"
       },
       "bullets": [
         {
@@ -470,14 +428,14 @@
     },
     "overview": {
       "summary": {
-        "zh": "DC-9-30 是尾置雙發、T 型尾翼與五排座窄體機身的組合，全長約36.37 m，明顯短於45.06 m的MD-82。照片為Volandia保存的義大利空軍MM62012。",
-        "en": "The DC-9-30 combines rear twin engines, a T-tail and a five-abreast narrow fuselage. At about 36.37 m it is notably shorter than the 45.06 m MD-82. This is preserved Italian Air Force MM62012 at Volandia.",
-        "ja": "DC-9-30は尾部双発、T尾翼、横5席の細い胴体を組み合わせます。全長約36.37 mで45.06 mのMD-82より短く、写真はVolandiaで保存されるイタリア空軍MM62012です。"
+        "zh": "DC-9-32 採用尾置雙發、T 型尾翼和單走道。第一款加長型。兩扇相鄰的翼上逃生窗和伸出的縫翼是辨識重點。",
+        "en": "DC-9-32 has two rear engines, a T-tail and one aisle. First stretch with paired overwing exits and full-span leading-edge slats.",
+        "ja": "DC-9-32 は後部双発、T字尾翼の単通路機です。最初の延長型です。並んだ翼上非常口と前縁スラットが目印です。"
       },
       "fact": {
-        "zh": "兩型外窗與尾翼布局很相似，先比較機身長短，再看引擎短艙和出口。地面的支架與登機梯屬展示設施，不是飛行構型。",
-        "en": "Window geometry and tail layout are similar: compare fuselage length, nacelles and exits together. Ground supports and access stairs are museum equipment, not flight configuration.",
-        "ja": "外窓と尾翼配置は似ています。胴体長、ナセル、出口を組み合わせて判断します。地上の支持台と階段は展示設備で、飛行時の構成ではありません。"
+        "zh": "系列編號比 -20 大，但首飛時間反而早兩年。-30 的機翼後來也裝到較短的 -21 上。",
+        "en": "The Series 30 first flew two years before the Series 20. Its wing was later fitted to the shorter -21.",
+        "ja": "番号は -20 より大きいものの、初飛行は2年早く、後にこの主翼が短胴の -21 に使われました。"
       },
       "bullets": [
         {
@@ -494,6 +452,11 @@
           "zh": "先看比例，再看細節。",
           "en": "Start with proportions, then details.",
           "ja": "まず比率、次に細部。"
+        },
+        {
+          "zh": "本頁採用 DC-9-32 的機場規劃表，客艙示例為 115 席。重量和座數依構型而異，航程為系列參考值。",
+          "en": "Figures follow the DC-9-32 planning tables and a 115-seat example. Weights and seating vary. Range is a series estimate.",
+          "ja": "DC-9-32 の空港計画資料と115席の配置例を使用。重量と座席数は仕様により異なり、航続距離はシリーズの参考値です。"
         }
       ],
       "name": {
@@ -511,19 +474,31 @@
             "ja": "イタリア空軍DC-9-30 MM62012、Volandia保存展示（2024年）"
           },
           "source": "https://commons.wikimedia.org/wiki/File:AM_Douglas_DC-9-30_MM62012_Volandia_2024_(02).jpg"
+        },
+        {
+          "src": "assets/reference/dc9/series-11.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Douglas_DC-9-32_(c-n_47102,_N940ML)_1988-05-15_Andre_Gerwing_Collection_ID_011184.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "caption": {
+            "zh": "Midway 的 DC-9-32 · André Gerwing",
+            "en": "Midway DC-9-32 · André Gerwing",
+            "ja": "ミッドウェイ DC-9-32 · André Gerwing"
+          }
         }
       ]
     },
     "windshield": {
       "summary": {
-        "zh": "前斜角與側面裁切展示DC-9-30的分片式外窗：前風擋旁接角度分明的側窗，上方另有小型眉窗。側面照片有打開的前門遮住最後方的一部分窗緣。",
-        "en": "Front-quarter and side crops show the DC-9-30's separate windshield panes, angular side windows and small upper eyebrow windows. The open forward door partly obscures the rear window edge in the side view.",
-        "ja": "斜め前方と側面の写真で、DC-9-30の分割風防、角張った側窓、上部の小さな眉窓を確認できます。側面では開いた前部ドアが最後方の窓縁を一部隠しています。"
+        "zh": "正面風擋後接兩片側窗，側窗下緣形成折角。眉窗在側窗上方，和客艙橢圓窗不同。",
+        "en": "Two side panes follow each windscreen. Look for the angular lower sill and small eyebrow above the side glazing.",
+        "ja": "正面風防の後ろに側窓が2枚続きます。折れ線状の窓下端と上方の小さな眉窓が目印です。"
       },
       "fact": {
-        "zh": "MD-80延續很接近的窗型，不能只看到眉窗就判定是DC-9。黑色塗裝、玻璃反光與照片角度也會改變視覺印象。",
-        "en": "MD-80s retain very similar glazing, so eyebrow windows alone cannot identify a DC-9. Paint, reflections and viewing angle also change the apparent shape.",
-        "ja": "MD-80も非常によく似た窓を継承するため、眉窓だけではDC-9と断定できません。塗装、反射、撮影角度でも印象が変わります。"
+        "zh": "兩支雨刷沿前風擋下方排列。各航空公司的眉窗保留情形會隨改裝而不同。",
+        "en": "The wipers rest along the lower windscreens. Eyebrow glazing may differ after modification.",
+        "ja": "ワイパーは風防下部に沿います。改修により眉窓の仕様は異なります。"
       },
       "bullets": [
         {
@@ -571,14 +546,14 @@
     },
     "wingtip": {
       "summary": {
-        "zh": "DC-9-30的標準翼尖沒有直立式小翼。這張近照保留主翼最外端與尖端燈罩，適合與A220或737的高聳小翼比較。",
-        "en": "The standard DC-9-30 wingtip has no upright winglet. This crop retains the outer wing and tip light housing for comparison with tall A220 or 737 winglets.",
-        "ja": "標準DC-9-30の翼端には直立ウイングレットがありません。主翼最外端と灯火カバーを残し、A220や737の高い翼端小翼と比較できます。"
+        "zh": "翼展 28.44 m，翼尖平順收窄，末端有航行燈。",
+        "en": "The 28.44 m wing tapers into rounded tips with navigation lights.",
+        "ja": "翼幅は 28.44 m。外側に向かって細くなり、丸い翼端に航法灯を備えます。"
       },
       "fact": {
-        "zh": "MD-82也通常沒有直立小翼；缺少小翼只是排除線索，不足以區分這一對機型。",
-        "en": "MD-82s also normally lack upright winglets; their absence is an elimination clue, not a way to separate this pair.",
-        "ja": "MD-82も通常は直立小翼を持ちません。小翼がないことは候補を絞る手掛かりで、この2機種の区別には不十分です。"
+        "zh": "五個系列都沒有高聳的翼尖小翼。對照相同機長的 -15 與 -21，後者的總翼展多了 1.19 m。",
+        "en": "None of these five series has upright winglets. The -21 spans 1.19 m more than the equally long -15.",
+        "ja": "5系列とも直立したウイングレットはありません。同じ全長の -15 より -21 は翼幅が1.19 m長くなっています。"
       },
       "bullets": [
         {
@@ -598,11 +573,16 @@
         }
       ],
       "name": {
-        "zh": "翼尖小翼",
-        "en": "Wingtip device",
-        "ja": "翼端装置"
+        "zh": "翼尖與航行燈",
+        "en": "Wingtip and navigation lights",
+        "ja": "翼端と航法灯"
       },
-      "specs": [],
+      "specs": [
+        [
+          "翼展",
+          "28.44 m"
+        ]
+      ],
       "images": [
         {
           "src": "assets/reference/dc9/wingtip.jpg?v=8d838ffeef74",
@@ -620,138 +600,101 @@
     "機組員與載客": [
       [
         "駕駛艙機組員",
-        "2 名"
-      ],
-      [
-        "典型載客量",
-        "100 人（兩艙等級）"
-      ],
-      [
-        "最大載客量",
-        "115 人（單一經濟艙）"
+        "2"
       ],
       [
         "座位配置",
-        "2+3 五排並列"
+        "2 + 3"
       ],
       [
-        "座位間距",
-        "79 cm（31 吋）"
+        "典型載客量",
+        "115"
       ]
     ],
     "尺寸": [
       [
         "全長",
-        "36.37 m（119 ft 4 in）"
+        "36.37 m"
       ],
       [
         "翼展",
-        "28.44 m（約93 ft 4 in）"
+        "28.44 m"
       ],
       [
         "機高",
-        "8.38 m（27 ft 6 in）"
+        "8.46 m"
       ],
       [
         "機身寬度",
-        "3.35 m（11 ft）"
+        "3.35 m"
       ],
       [
-        "客艙寬度",
-        "3.09 m（10 ft 2 in）"
+        "水平尾翼翼展",
+        "11.22 m"
       ],
       [
-        "翼面積",
-        "92.97 m²（1,001 ft²）"
+        "軸距",
+        "16.22 m"
       ],
       [
-        "後掠角",
-        "24°"
-      ]
-    ],
-    "重量": [
-      [
-        "空重（OEW）",
-        "25,500 kg（56,217 lb）"
-      ],
-      [
-        "最大起飛重量（MTOW）",
-        "49,090 kg（108,225 lb）"
-      ],
-      [
-        "最大落地重量（MLW）",
-        "44,450 kg（98,000 lb）"
-      ],
-      [
-        "最大零燃油重量（MZFW）",
-        "42,180 kg（93,000 lb）"
-      ],
-      [
-        "最大酬載",
-        "16,680 kg（36,780 lb）"
-      ]
-    ],
-    "容量": [
-      [
-        "貨艙容積",
-        "27.5 m³（971 ft³）"
-      ],
-      [
-        "油箱容量",
-        "約 22,690 L（5,995 US gal）"
-      ]
-    ],
-    "性能": [
-      [
-        "巡航速度",
-        "Mach 0.76（830 km/h）"
-      ],
-      [
-        "最大操作速度（MMO）",
-        "Mach 0.84（900 km/h）"
-      ],
-      [
-        "飛行距離（滿載）",
-        "2,780 km（1,500 nmi）"
-      ],
-      [
-        "航程分類",
-        "短程"
-      ],
-      [
-        "飛行高度上限",
-        "10,700 m（35,000 ft）"
-      ],
-      [
-        "起飛所需跑道長度",
-        "約 2,320 m（MTOW，海平面標準大氣）"
-      ],
-      [
-        "降落所需跑道長度",
-        "約 1,460 m（MLW，海平面標準大氣）"
+        "主輪距",
+        "5.00 m"
       ]
     ],
     "發動機": [
       [
         "型號",
-        "Pratt & Whitney JT8D-9 ×2"
+        "Pratt & Whitney JT8D-9"
       ],
       [
-        "型式",
-        "低旁通比渦輪扇"
+        "數量",
+        "2"
+      ]
+    ],
+    "重量": [
+      [
+        "最大起飛重量（MTOW）",
+        "48,988 kg"
       ],
       [
-        "單具推力",
-        "64 kN（14,500 lbf）"
+        "最大落地重量（MLW）",
+        "44,906 kg"
       ],
       [
-        "旁通比",
-        "約 1.0 : 1"
+        "最大零燃油重量（MZFW）",
+        "39,463 kg"
+      ]
+    ],
+    "容量": [
+      [
+        "貨艙容積",
+        "25.3 m³"
       ],
       [
-        "風扇直徑",
-        "1.02 m（40 in）"
+        "油箱容量",
+        "13,926 L"
+      ]
+    ],
+    "性能": [
+      [
+        "航程",
+        "2,800 km"
+      ],
+      [
+        "最大操作速度（MMO）",
+        "Mach 0.84"
+      ],
+      [
+        "飛行高度上限",
+        "35,000 ft"
       ]
     ]
-  }
+  },
+  "sources": [
+    "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/DC9.pdf#page=15",
+    "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/DC9.pdf#page=24",
+    "https://www.boeing.com/content/dam/boeing/v2/company/history/pdf/Boeing_Products.pdf#page=26",
+    "https://en.wikipedia.org/wiki/McDonnell_Douglas_DC-9#Specifications",
+    "https://northwestairlineshistory.org/wp-content/uploads/2020/05/NW_fleetlist_2008-04-01.pdf"
+  ]
 }

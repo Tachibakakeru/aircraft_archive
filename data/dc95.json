@@ -1,0 +1,737 @@
+{
+  "interior": "archive",
+  "title": "McDonnell Douglas DC-9-50",
+  "sub": {
+    "zh": "DC-9-51 · 點選機體部位查看解說",
+    "en": "DC-9-51 · Select a part to explore",
+    "ja": "DC-9-51 · 部位を選んで解説を表示"
+  },
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ],
+  "parts": {
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "FUSELAGE",
+      "summary": {
+        "zh": "DC-9-51 全長 40.72 m，每側有 2 個翼上出口。機首左側為登機門，右側為較小的服務門。",
+        "en": "The 40.72 m DC-9-51 has 2 overwing exits per side. The forward service door on the right is smaller than the left entry.",
+        "ja": "全長 40.72 m の DC-9-51 は片側に翼上非常口が2か所。右前方のサービスドアは左の乗降扉より小さくなっています。"
+      },
+      "specs": [
+        [
+          "全長",
+          "40.72 m"
+        ],
+        [
+          "機身寬度",
+          "3.35 m"
+        ],
+        [
+          "座位配置",
+          "2 + 3"
+        ]
+      ],
+      "fact": {
+        "zh": "單走道將座位分為左二、右三。模型展示前艙局部，行李架與配色為年代示例。",
+        "en": "A single aisle divides pairs on the left from triples on the right. The model shows a forward section with illustrative period fittings.",
+        "ja": "左2席・右3席の単通路。前方客室の一部を再現し、棚と配色は当時の一例です。"
+      },
+      "bullets": [
+        {
+          "zh": "機尾腹部可放下內建登機梯，供地面上下機。",
+          "en": "A built-in stair folds down under the rear fuselage for boarding on the apron.",
+          "ja": "胴体後方の下面には地上で乗降するための階段を内蔵します。"
+        },
+        {
+          "zh": "近看展示 6 排，示範座距 34 吋。",
+          "en": "The close-up cabin shows 6 rows at a sample pitch of 34 inches.",
+          "ja": "客室の展示区間は6列で、シートピッチは34インチの例です。"
+        },
+        {
+          "zh": "試著開啟右側行李櫃，再放下餐桌。",
+          "en": "Open the right overhead bin and unfold a tray table.",
+          "ja": "右の収納棚を開き、テーブルを倒してみましょう。"
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/reference/dc9/series-16.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Douglas_DC-9-51_N406EA_EAL_DCA_26.06.82_edited-2.jpg",
+          "author": "RuthAS",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "viewBox": [
+            198,
+            354,
+            789,
+            142,
+            1024,
+            718
+          ],
+          "caption": {
+            "zh": "DC-9-51 · 機身 · RuthAS",
+            "en": "DC-9-51 · Fuselage · RuthAS",
+            "ja": "DC-9-51 · 胴体 · RuthAS"
+          }
+        },
+        {
+          "src": "assets/reference/dc9/series-25.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Douglas_DC-9-32CF_Airliner_Interior_EASM_4Feb2010_(14611154213).jpg",
+          "author": "Valder137",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "caption": {
+            "zh": "封閉式行李櫃對照 · DC-9-32CF，非本機 · Valder137",
+            "en": "Enclosed bin reference · DC-9-32CF, different variant · Valder137",
+            "ja": "収納棚の例 · 別型式の DC-9-32CF · Valder137"
+          }
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "COCKPIT",
+      "summary": {
+        "zh": "兩名飛行員共用中央推力台。從操縱盤往前看，左右為姿態與航向儀表，中間兩列圓表用來比對雙發。",
+        "en": "Two pilots share a centre pedestal. Each has attitude and heading instruments. The centre gauge columns let the crew compare engines.",
+        "ja": "2名の操縦士が中央台を共有します。両側の姿勢計と方位計の間に、左右のエンジンを比較する丸形計器が並びます。"
+      },
+      "specs": [
+        [
+          "駕駛艙機組員",
+          "2"
+        ]
+      ],
+      "fact": {
+        "zh": "拖曳左側轉向手輪，觀察前輪轉動。中央台的反推小拉桿與主推力桿共用一套操作順序。",
+        "en": "Drag the captain’s tiller to steer the nose gear. The reverse levers and main throttles have a shared interlock.",
+        "ja": "左席のティラーを動かすと前輪が連動します。中央台の逆推力レバーと推力レバーは連動して作動します。"
+      },
+      "bullets": [
+        {
+          "zh": "切到主儀表近景，可在姿態儀下方找到航向顯示。",
+          "en": "In the panel close-up, look directly below the attitude indicator for heading information.",
+          "ja": "主計器を拡大すると、姿勢指示器の下に方位が表示されます。"
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/reference/dc9/series-23.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:DC-9_Cockpit.jpg",
+          "author": "Dmitry Denisenkov ( Canwolf )",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "caption": {
+            "zh": "西北航空 DC-9-40 駕駛艙（系列對照） · Dmitry Denisenkov ( Canwolf )",
+            "en": "Northwest DC-9-40 flight deck · family example · Dmitry Denisenkov ( Canwolf )",
+            "ja": "ノースウエスト DC-9-40 操縦室（同系列） · Dmitry Denisenkov ( Canwolf )"
+          }
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "WING",
+      "summary": {
+        "zh": "縫翼向前下方伸出，在大迎角時延緩主翼上表面氣流分離。後緣襟翼則增加翼型彎度。",
+        "en": "Leading-edge slats delay upper-surface flow separation at high angles of attack. Trailing-edge flaps increase camber.",
+        "ja": "前縁スラットは高迎角で上面の流れが剝がれるのを遅らせ、後縁フラップは翼の反りを増やします。"
+      },
+      "specs": [
+        [
+          "翼展",
+          "28.45 m"
+        ]
+      ],
+      "fact": {
+        "zh": "擾流板抬起後可看到下方的連桿。翼根上的箭頭標示翼上出口的撤離方向。",
+        "en": "Raising the spoilers exposes their links. The arrows near the root mark the overwing escape route.",
+        "ja": "スポイラーを上げるとリンクが見えます。翼根の矢印は翼上非常口からの脱出方向を示します。"
+      },
+      "bullets": [
+        {
+          "zh": "試著只伸出縫翼，從斜上方觀察導軌和翼面之間的空隙。",
+          "en": "Extend just the slats. Look down along the wing to see the tracks across the gap.",
+          "ja": "スラットだけを展開し、斜め上から隙間とレールを確認できます。"
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/reference/dc9/series-16.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Douglas_DC-9-51_N406EA_EAL_DCA_26.06.82_edited-2.jpg",
+          "author": "RuthAS",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "viewBox": [
+            256,
+            392,
+            485,
+            162,
+            1024,
+            718
+          ],
+          "caption": {
+            "zh": "DC-9-51 · 主翼 · RuthAS",
+            "en": "DC-9-51 · Wing · RuthAS",
+            "ja": "DC-9-51 · 主翼 · RuthAS"
+          }
+        },
+        {
+          "src": "assets/reference/dc9/wing.jpg?v=d76f5c00fd78",
+          "caption": {
+            "zh": "同系列參考 · DC-9-30 保存機",
+            "en": "Family reference · preserved DC-9-30",
+            "ja": "同系列の参考 · DC-9-30 保存機"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:AM_Douglas_DC-9-30_MM62012_Volandia_2024_(02).jpg"
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎",
+        "en": "Engine",
+        "ja": "エンジン"
+      },
+      "en": "TURBOFAN ENGINE",
+      "summary": {
+        "zh": "本例裝兩具 Pratt & Whitney JT8D-17 低旁通比渦扇。尾置布局讓機翼下方保持淨空，空橋與地面設備可接近低矮的機身。",
+        "en": "Two Pratt & Whitney JT8D-17 low-bypass turbofans sit beside the rear fuselage. The clear underwing area leaves room for ground vehicles.",
+        "ja": "本例は低バイパス比の Pratt & Whitney JT8D-17 を2基搭載。後部配置で主翼下に地上車両が入る空間を確保しています。"
+      },
+      "specs": [
+        [
+          "型號",
+          "Pratt & Whitney JT8D-17"
+        ],
+        [
+          "數量",
+          "2"
+        ]
+      ],
+      "fact": {
+        "zh": "風扇整流罩往側面打開供維修，後方的反推門則偏轉噴流。試著分別操作這兩組鉸鏈。",
+        "en": "The fan cowl opens for maintenance. The aft buckets redirect exhaust for reverse thrust. Try the two hinge sets separately.",
+        "ja": "ファンカウルは整備用に開き、後方のバケットは逆推力のために排気を偏向します。別々に動かしてみましょう。"
+      },
+      "bullets": [
+        {
+          "zh": "此構型的反推門向內偏轉 17° 安裝。",
+          "en": "The reversers on this example are clocked 17° inboard.",
+          "ja": "この仕様では逆推力装置を内側へ17°傾けて取り付けています。"
+        },
+        {
+          "zh": "進氣口前緣的金屬環與尾端反推門位在短艙兩端。",
+          "en": "The metallic intake lip and reverser buckets mark opposite ends of each nacelle.",
+          "ja": "ナセルの両端に金属製の吸気口の縁と逆推力装置があります。"
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/reference/dc9/series-16.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Douglas_DC-9-51_N406EA_EAL_DCA_26.06.82_edited-2.jpg",
+          "author": "RuthAS",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "viewBox": [
+            107,
+            345,
+            335,
+            181,
+            1024,
+            718
+          ],
+          "caption": {
+            "zh": "DC-9-51 · 引擎 · RuthAS",
+            "en": "DC-9-51 · Engine · RuthAS",
+            "ja": "DC-9-51 · エンジン · RuthAS"
+          }
+        },
+        {
+          "src": "assets/reference/dc9/engine.jpg?v=839fcdd09a71",
+          "caption": {
+            "zh": "同系列參考 · DC-9-30 保存機",
+            "en": "Family reference · preserved DC-9-30",
+            "ja": "同系列の参考 · DC-9-30 保存機"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:AM_Douglas_DC-9-30_MM62012_Volandia_2024_(01).jpg"
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "VERTICAL STABILIZER",
+      "summary": {
+        "zh": "後掠的垂直尾翼承托水平安定面，後緣方向舵控制偏航。",
+        "en": "The swept fin supports the horizontal stabilizer. A rudder on its trailing edge controls yaw.",
+        "ja": "後退した垂直尾翼は水平安定板を支え、後縁の方向舵でヨーを制御します。"
+      },
+      "specs": [
+        [
+          "機高",
+          "8.76 m"
+        ]
+      ],
+      "fact": {
+        "zh": "尾翼頂端的長形整流體包住安定面接合處。",
+        "en": "A long fairing encloses the T-tail junction.",
+        "ja": "上端の細長いフェアリングが水平尾翼との接合部を覆います。"
+      },
+      "bullets": [
+        {
+          "zh": "從機尾看，方向舵在兩具引擎中間偏上方。",
+          "en": "In the rear view, the rudder is above and between the engines.",
+          "ja": "後方から見ると、方向舵はエンジンの間の上方にあります。"
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/reference/dc9/series-16.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Douglas_DC-9-51_N406EA_EAL_DCA_26.06.82_edited-2.jpg",
+          "author": "RuthAS",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "viewBox": [
+            15,
+            258,
+            350,
+            213,
+            1024,
+            718
+          ],
+          "caption": {
+            "zh": "DC-9-51 · 垂直尾翼 · RuthAS",
+            "en": "DC-9-51 · Vertical stabilizer · RuthAS",
+            "ja": "DC-9-51 · 垂直尾翼 · RuthAS"
+          }
+        },
+        {
+          "src": "assets/reference/dc9/vstab.jpg?v=acd686e44aa0",
+          "caption": {
+            "zh": "同系列參考 · DC-9-30 保存機",
+            "en": "Family reference · preserved DC-9-30",
+            "ja": "同系列の参考 · DC-9-30 保存機"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:AM_Douglas_DC-9-30_MM62012_Volandia_2024_(01).jpg"
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "HORIZONTAL STABILIZER",
+      "summary": {
+        "zh": "水平安定面裝在垂尾頂端。配平時整片安定面改變角度，升降舵則沿後緣鉸鏈轉動。",
+        "en": "The stabilizer sits on top of the fin. Trim moves the entire stabilizer while the elevators hinge at its trailing edge.",
+        "ja": "垂直尾翼の上端に水平安定板があります。トリムで安定板全体が傾き、昇降舵は後縁で動きます。"
+      },
+      "specs": [
+        [
+          "水平尾翼翼展",
+          "11.22 m"
+        ]
+      ],
+      "fact": {
+        "zh": "從側面分別操作配平與升降舵，觀察尾端兩條不同的轉軸。",
+        "en": "Use the side view to distinguish the two pitch axes.",
+        "ja": "側面からトリムと昇降舵の二つの回転軸を見比べられます。"
+      },
+      "bullets": [
+        {
+          "zh": "高置平尾和機身兩側的尾置引擎有明顯的高度差。",
+          "en": "Note the vertical gap between the high tailplane and the rear engines.",
+          "ja": "高い位置の水平尾翼と後部エンジンの高さの差が分かります。"
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/reference/dc9/series-16.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Douglas_DC-9-51_N406EA_EAL_DCA_26.06.82_edited-2.jpg",
+          "author": "RuthAS",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "viewBox": [
+            0,
+            226,
+            355,
+            180,
+            1024,
+            718
+          ],
+          "caption": {
+            "zh": "DC-9-51 · 水平尾翼 · RuthAS",
+            "en": "DC-9-51 · Horizontal stabilizer · RuthAS",
+            "ja": "DC-9-51 · 水平尾翼 · RuthAS"
+          }
+        },
+        {
+          "src": "assets/reference/dc9/hstab.jpg?v=d5a7ae343f3e",
+          "caption": {
+            "zh": "同系列參考 · DC-9-30 保存機",
+            "en": "Family reference · preserved DC-9-30",
+            "ja": "同系列の参考 · DC-9-30 保存機"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:AM_Douglas_DC-9-30_MM62012_Volandia_2024_(02).jpg"
+        },
+        {
+          "src": "assets/reference/dc9/series-5.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:SAS_Scandinavian_Airlines_DC-9-21_OY-KGF.jpg",
+          "author": "Piergiuliano Chesi",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "caption": {
+            "zh": "從機尾看 T 型尾翼 · DC-9-21 · Piergiuliano Chesi",
+            "en": "Aft view of the T-tail · DC-9-21 · Piergiuliano Chesi",
+            "ja": "後方から見たT字尾翼 · DC-9-21 · Piergiuliano Chesi"
+          }
+        }
+      ]
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "LANDING GEAR",
+      "summary": {
+        "zh": "前輪與左右主輪各兩輪，軸距 18.57 m，左右主輪中心相隔 4.88 m。",
+        "en": "Three twin-wheel legs. Wheelbase is 18.57 m and main gear track is 4.88 m.",
+        "ja": "前脚と左右の主脚は各2輪。軸距は 18.57 m、主脚間隔は 4.88 m です。"
+      },
+      "specs": [
+        [
+          "軸距",
+          "18.57 m"
+        ],
+        [
+          "主輪距",
+          "4.88 m"
+        ]
+      ],
+      "fact": {
+        "zh": "主輪向內收入翼根，前輪向前收入機鼻。試著停在收輪中段，查看支柱與輪艙門的先後動作。",
+        "en": "Main wheels retract inward and nose wheels fold forward. Pause mid-stroke to see how the doors clear the legs.",
+        "ja": "主脚は内側へ、前脚は前方へ収納。途中で止めると扉と脚柱の動く順序が分かります。"
+      },
+      "bullets": [
+        {
+          "zh": "前輪後方的擋板用來控制濺水。",
+          "en": "A deflector aft of the nose wheels controls spray.",
+          "ja": "前輪後方の板は水しぶきを抑えます。"
+        },
+        {
+          "zh": "從正面轉動手輪，左右主輪維持直向，前輪改變角度。",
+          "en": "Watch from the front while steering. The nose wheels turn while the main wheels stay straight.",
+          "ja": "正面から操向すると、主輪は直進位置のまま前輪の向きが変わります。"
+        }
+      ],
+      "images": [
+        {
+          "src": "assets/reference/dc9/series-16.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Douglas_DC-9-51_N406EA_EAL_DCA_26.06.82_edited-2.jpg",
+          "author": "RuthAS",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "viewBox": [
+            306,
+            392,
+            402,
+            191,
+            1024,
+            718
+          ],
+          "caption": {
+            "zh": "DC-9-51 · 起落架 · RuthAS",
+            "en": "DC-9-51 · Landing gear · RuthAS",
+            "ja": "DC-9-51 · 着陸装置 · RuthAS"
+          }
+        },
+        {
+          "src": "assets/reference/dc9/gear.jpg?v=88a3a2574ad3",
+          "caption": {
+            "zh": "同系列參考 · DC-9-30 保存機",
+            "en": "Family reference · preserved DC-9-30",
+            "ja": "同系列の参考 · DC-9-30 保存機"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:AM_Douglas_DC-9-30_MM62012_Volandia_2024_(02).jpg"
+        }
+      ]
+    },
+    "overview": {
+      "summary": {
+        "zh": "DC-9-51 採用尾置雙發、T 型尾翼和單走道。最長的 DC-9。座艙側窗下有小型導流片，機鼻到機翼的距離也最長。",
+        "en": "DC-9-51 has two rear engines, a T-tail and one aisle. Longest DC-9, with small strakes below the flight deck and a long forward fuselage.",
+        "ja": "DC-9-51 は後部双発、T字尾翼の単通路機です。最長の DC-9。操縦席の横窓下に小さなストレーキがあり、主翼より前の胴体も長くなっています。"
+      },
+      "fact": {
+        "zh": "在 -41 的基礎上再加長 2.44 公尺，並採用受 DC-10 影響的新式客艙。前輪後方可見擋水板，尾發反推門沿傾斜的軸線展開。",
+        "en": "A further 2.44 m over the -41 made room for a DC-10-inspired interior. Look for nosewheel spray deflectors and canted reversers.",
+        "ja": "-41 からさらに2.44 m延長し、DC-10 を参考にした新しい客室を採用。前脚の飛沫よけと傾斜した逆推力装置も特徴です。"
+      },
+      "bullets": [
+        {
+          "zh": "本頁採用 DC-9-51 的機場規劃表，客艙示例為 135 席。重量和座數依構型而異，航程為系列參考值。",
+          "en": "Figures follow the DC-9-51 planning tables and a 135-seat example. Weights and seating vary. Range is a series estimate.",
+          "ja": "DC-9-51 の空港計画資料と135席の配置例を使用。重量と座席数は仕様により異なり、航続距離はシリーズの参考値です。"
+        }
+      ],
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "specs": [],
+      "images": [
+        {
+          "src": "assets/reference/dc9/series-16.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Douglas_DC-9-51_N406EA_EAL_DCA_26.06.82_edited-2.jpg",
+          "author": "RuthAS",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "caption": {
+            "zh": "DC-9-51 · 整體外型 · RuthAS",
+            "en": "DC-9-51 · Overall profile · RuthAS",
+            "ja": "DC-9-51 · 全体外観 · RuthAS"
+          }
+        }
+      ]
+    },
+    "windshield": {
+      "summary": {
+        "zh": "正面風擋後接兩片側窗，側窗下緣形成折角。眉窗在側窗上方，和客艙橢圓窗不同。",
+        "en": "Two side panes follow each windscreen. Look for the angular lower sill and small eyebrow above the side glazing.",
+        "ja": "正面風防の後ろに側窓が2枚続きます。折れ線状の窓下端と上方の小さな眉窓が目印です。"
+      },
+      "fact": {
+        "zh": "注意側窗下的機鼻導流片，這是辨認 -51 的線索。",
+        "en": "The strakes below the side windows help identify the -51.",
+        "ja": "側窓下のストレーキが -51 の特徴です。"
+      },
+      "bullets": [
+        {
+          "zh": "從前方斜看，留意正面風擋和側窗的交界。",
+          "en": "From a front quarter view, follow the post between the windscreen and side window.",
+          "ja": "斜め前から、正面と側面の窓の間の柱を確認できます。"
+        }
+      ],
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "specs": [],
+      "images": [
+        {
+          "src": "assets/reference/dc9/series-16.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Douglas_DC-9-51_N406EA_EAL_DCA_26.06.82_edited-2.jpg",
+          "author": "RuthAS",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "viewBox": [
+            630,
+            328,
+            346,
+            189,
+            1024,
+            718
+          ],
+          "caption": {
+            "zh": "DC-9-51 · 駕駛艙外窗 · RuthAS",
+            "en": "DC-9-51 · Cockpit windows · RuthAS",
+            "ja": "DC-9-51 · コックピット窓 · RuthAS"
+          }
+        },
+        {
+          "src": "assets/reference/dc9/window-front.jpg?v=0634d8489a95",
+          "caption": {
+            "zh": "同系列參考 · DC-9-30 保存機",
+            "en": "Family reference · preserved DC-9-30",
+            "ja": "同系列の参考 · DC-9-30 保存機"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:AM_Douglas_DC-9-30_MM62012_Volandia_2024_(01).jpg"
+        },
+        {
+          "src": "assets/reference/dc9/window-side.jpg?v=19a0410fc1f1",
+          "caption": {
+            "zh": "同系列參考 · DC-9-30 保存機",
+            "en": "Family reference · preserved DC-9-30",
+            "ja": "同系列の参考 · DC-9-30 保存機"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:AM_Douglas_DC-9-30_MM62012_Volandia_2024_(02).jpg"
+        }
+      ]
+    },
+    "wingtip": {
+      "summary": {
+        "zh": "翼展 28.45 m，翼尖平順收窄，末端有航行燈。",
+        "en": "The 28.45 m wing tapers into rounded tips with navigation lights.",
+        "ja": "翼幅は 28.45 m。外側に向かって細くなり、丸い翼端に航法灯を備えます。"
+      },
+      "fact": {
+        "zh": "五個系列都沒有高聳的翼尖小翼。對照相同機長的 -15 與 -21，後者的總翼展多了 1.19 m。",
+        "en": "None of these five series has upright winglets. The -21 spans 1.19 m more than the equally long -15.",
+        "ja": "5系列とも直立したウイングレットはありません。同じ全長の -15 より -21 は翼幅が1.19 m長くなっています。"
+      },
+      "bullets": [
+        {
+          "zh": "從正上方看，沿著副翼向外找到翼尖。",
+          "en": "From above, follow the aileron out to the tip.",
+          "ja": "上から見ると補助翼の外側に翼端があります。"
+        }
+      ],
+      "name": {
+        "zh": "翼尖與航行燈",
+        "en": "Wingtip and navigation lights",
+        "ja": "翼端と航法灯"
+      },
+      "specs": [
+        [
+          "翼展",
+          "28.45 m"
+        ]
+      ],
+      "images": [
+        {
+          "src": "assets/reference/dc9/wingtip.jpg?v=8d838ffeef74",
+          "caption": {
+            "zh": "同系列參考 · DC-9-30 保存機",
+            "en": "Family reference · preserved DC-9-30",
+            "ja": "同系列の参考 · DC-9-30 保存機"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:AM_Douglas_DC-9-30_MM62012_Volandia_2024_(02).jpg"
+        }
+      ]
+    }
+  },
+  "specifications": {
+    "機組員與載客": [
+      [
+        "駕駛艙機組員",
+        "2"
+      ],
+      [
+        "座位配置",
+        "2 + 3"
+      ],
+      [
+        "典型載客量",
+        "135"
+      ]
+    ],
+    "尺寸": [
+      [
+        "全長",
+        "40.72 m"
+      ],
+      [
+        "翼展",
+        "28.45 m"
+      ],
+      [
+        "機高",
+        "8.76 m"
+      ],
+      [
+        "機身寬度",
+        "3.35 m"
+      ],
+      [
+        "水平尾翼翼展",
+        "11.22 m"
+      ],
+      [
+        "軸距",
+        "18.57 m"
+      ],
+      [
+        "主輪距",
+        "4.88 m"
+      ]
+    ],
+    "發動機": [
+      [
+        "型號",
+        "Pratt & Whitney JT8D-17"
+      ],
+      [
+        "數量",
+        "2"
+      ]
+    ],
+    "重量": [
+      [
+        "最大起飛重量（MTOW）",
+        "54,885 kg"
+      ],
+      [
+        "最大落地重量（MLW）",
+        "49,895 kg"
+      ],
+      [
+        "最大零燃油重量（MZFW）",
+        "44,679 kg"
+      ]
+    ],
+    "容量": [
+      [
+        "貨艙容積",
+        "33.2 m³"
+      ],
+      [
+        "油箱容量",
+        "13,926 L"
+      ]
+    ],
+    "性能": [
+      [
+        "航程",
+        "2,400 km"
+      ],
+      [
+        "最大操作速度（MMO）",
+        "Mach 0.84"
+      ],
+      [
+        "飛行高度上限",
+        "35,000 ft"
+      ]
+    ]
+  },
+  "sources": [
+    "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/DC9.pdf#page=17",
+    "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/DC9.pdf#page=26",
+    "https://www.boeing.com/content/dam/boeing/v2/company/history/pdf/Boeing_Products.pdf#page=26",
+    "https://en.wikipedia.org/wiki/McDonnell_Douglas_DC-9#Specifications",
+    "https://northwestairlineshistory.org/wp-content/uploads/2020/05/NW_fleetlist_2008-04-01.pdf"
+  ]
+}

@@ -62,7 +62,7 @@ def depth_thumb(tris, colors, palette, cx, cy, pixels):
         u=x-a[i,0];v=y-a[i,1]
         s=(u*c[i,1]-v*c[i,0])/den[i]
         t=(v*b[i,0]-u*b[i,1])/den[i]
-        ok=(s>=0)&(t>=0)&(s+t<=1)
+        ok=(s>=0)&(t>=0)&(s+t<=1)&(x>=0)&(x<w)&(y>=0)&(y<h)
         z=a[i,2]+s*b[i,2]+t*c[i,2]
         depth=np.rint((z+32)*1e6).astype(np.int64)
         np.maximum.at(target,(y*w+x)[ok],(depth*stride+swatch[i])[ok])
@@ -72,6 +72,8 @@ def depth_thumb(tris, colors, palette, cx, cy, pixels):
 
 
 def main(src, dst, solid=False, elevation=0, depth=False):
+    # API callers requesting a depth pass must get the same filled mesh as --depth.
+    solid = solid or depth
     with open(src, encoding="utf-8") as model:
         d = json.load(model)
     angle = np.deg2rad(elevation)
@@ -100,6 +102,11 @@ def main(src, dst, solid=False, elevation=0, depth=False):
                 name = e.get("name","").lower()
                 if pid == "engine" and name.startswith(("fan cowl", "common barrel", "inlet ", "reverser door")):
                     rgb = (135, 154, 174)
+                if pid == "engine" and d.get("meta", {}).get("model", "").startswith("dc9"):
+                    if name.startswith(("intake barrel", "cowl crown", "tapered tailpipe", "reverser bucket")):
+                        rgb = (135, 154, 174)
+                    if name.startswith(("inlet joint", "panel join", "exhaust liner")):
+                        rgb = (81, 103, 126)
                 if name.startswith(("cabin window pane", "observation port pane", "passenger window", "door observation port", "blown canopy")) or (
                         pid in ("windshield", "cockpit") and "seal" not in name and
                         ("window" in name or "windshield" in name)):

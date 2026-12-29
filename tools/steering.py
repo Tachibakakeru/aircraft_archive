@@ -118,7 +118,7 @@ _MOUNTS={
     'c5a c5b c5c c5m':(80,25,15,.72),
     'c909 e170 e175 e190 e195 e190e2 e195e2':(80,4,15,1),
     'citationlong cl3500 cl650 f2000lxs f900lx global5500 global6500':(20,44,0,1),
-    'concorde dc9':(20,25,15,1),
+    'concorde dc91 dc92 dc9 dc94 dc95':(20,25,15,1),
     'crj100 crj200 crj700 crj900 crj1000':(80,4,15,.72),
     'g400 g500':(10,7,0,1),
     'g600 g700 g800':(10,4,0,1),

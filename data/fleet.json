@@ -668,6 +668,62 @@
       "has3d": true
     },
     {
+      "id": "dc91",
+      "name": "McDonnell Douglas DC-9-10",
+      "manufacturer": "McDonnell Douglas",
+      "category": {
+        "zh": "窄體客機",
+        "en": "Narrow-body",
+        "ja": "ナローボディ"
+      },
+      "firstFlight": "1965",
+      "span": "27.25 m",
+      "seats": "90",
+      "tagline": {
+        "zh": "短身與固定前緣。從機翼上方可見每側只有一個逃生窗。",
+        "en": "Short fuselage, fixed leading edges and one overwing exit per side.",
+        "ja": "短い胴体に固定前縁を備え、翼上非常口は片側に一つです。"
+      },
+      "thumb": "assets/thumb_dc91.png",
+      "icao": "DC91",
+      "iata": "D91",
+      "aliases": [
+        "DC-9-15",
+        "DC910",
+        "DC915",
+        "Douglas DC-9-15",
+        "JT8D-7"
+      ]
+    },
+    {
+      "id": "dc92",
+      "name": "McDonnell Douglas DC-9-20",
+      "manufacturer": "McDonnell Douglas",
+      "category": {
+        "zh": "窄體客機",
+        "en": "Narrow-body",
+        "ja": "ナローボディ"
+      },
+      "firstFlight": "1968",
+      "span": "28.44 m",
+      "seats": "90",
+      "tagline": {
+        "zh": "短場起降型。沿用 -10 的機身，換上 -30 系列的長翼和縫翼。",
+        "en": "Short-field variant with the short body and the longer slatted wing of the Series 30.",
+        "ja": "短距離離着陸向けに -10 の胴体と -30 の長い主翼、スラットを組み合わせました。"
+      },
+      "thumb": "assets/thumb_dc92.png",
+      "icao": "DC92",
+      "iata": "D92",
+      "aliases": [
+        "DC-9-21",
+        "DC920",
+        "DC921",
+        "Douglas DC-9-21",
+        "JT8D-11"
+      ]
+    },
+    {
       "id": "dc9",
       "name": "McDonnell Douglas DC-9-30",
       "manufacturer": "McDonnell Douglas",
@@ -678,13 +734,78 @@
       },
       "firstFlight": "1966",
       "span": "28.44 m",
-      "seats": "90–115",
+      "seats": "115",
       "tagline": {
-        "zh": "道格拉斯經典雙發窄體客機，尾置雙引擎奠定其暢銷數十年的基礎。"
+        "zh": "第一款加長型。兩扇相鄰的翼上逃生窗和伸出的縫翼是辨識重點。",
+        "en": "First stretch with paired overwing exits and full-span leading-edge slats.",
+        "ja": "最初の延長型です。並んだ翼上非常口と前縁スラットが目印です。"
       },
       "thumb": "assets/thumb_dc9.png",
       "icao": "DC93",
-      "iata": "D93"
+      "iata": "D93",
+      "aliases": [
+        "DC-9-32",
+        "DC930",
+        "DC932",
+        "Douglas DC-9-32",
+        "JT8D-9"
+      ]
+    },
+    {
+      "id": "dc94",
+      "name": "McDonnell Douglas DC-9-40",
+      "manufacturer": "McDonnell Douglas",
+      "category": {
+        "zh": "窄體客機",
+        "en": "Narrow-body",
+        "ja": "ナローボディ"
+      },
+      "firstFlight": "1967",
+      "span": "28.44 m",
+      "seats": "125",
+      "tagline": {
+        "zh": "第二次加長。與 -30 翼展相同，翼前、翼後都增加了客艙空間。",
+        "en": "Second stretch, retaining the Series 30 span but adding cabin space fore and aft of the wing.",
+        "ja": "再延長型です。翼幅は -30 のまま主翼前後に客室を追加しました。"
+      },
+      "thumb": "assets/thumb_dc94.png",
+      "icao": "DC94",
+      "iata": "D94",
+      "aliases": [
+        "DC-9-41",
+        "DC940",
+        "DC941",
+        "Douglas DC-9-41",
+        "JT8D-11"
+      ]
+    },
+    {
+      "id": "dc95",
+      "name": "McDonnell Douglas DC-9-50",
+      "manufacturer": "McDonnell Douglas",
+      "category": {
+        "zh": "窄體客機",
+        "en": "Narrow-body",
+        "ja": "ナローボディ"
+      },
+      "firstFlight": "1974",
+      "span": "28.45 m",
+      "seats": "135",
+      "tagline": {
+        "zh": "最長的 DC-9。座艙側窗下有小型導流片，機鼻到機翼的距離也最長。",
+        "en": "Longest DC-9, with small strakes below the flight deck and a long forward fuselage.",
+        "ja": "最長の DC-9。操縦席の横窓下に小さなストレーキがあり、主翼より前の胴体も長くなっています。"
+      },
+      "thumb": "assets/thumb_dc95.png",
+      "icao": "DC95",
+      "iata": "D95",
+      "aliases": [
+        "DC-9-51",
+        "DC950",
+        "DC951",
+        "Douglas DC-9-51",
+        "JT8D-17"
+      ]
     },
     {
       "id": "md80",

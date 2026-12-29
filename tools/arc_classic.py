@@ -262,6 +262,16 @@ def douglas(o,k,s,a):
                                          (.248,.945,.036),(.253,.806,.04)]):
                 u=x+dx*side
                 instrument(a,u,v,-.632,r,2.481-.38*j,ticks=11)
+                # Half divisions and paired index bugs on the two larger
+                # flight instruments. Keep the card behind the needle.
+                if r>=.048:
+                    for i in range(10):
+                        t=3.97-4.83*(i+.5)/10
+                        mark(a,'acMilk',u+.764*r*cos(t),v+.764*r*sin(t),
+                             -.6207,t,.076*r,.011*r)
+                    for t in (.82,2.16):
+                        mark(a,'acOchre',u+.902*r*cos(t),v+.902*r*sin(t),
+                             -.619,t,.096*r,.03*r)
             row(a,x,.659,-.632,5,.049)
             row(a,side*.885,.68,-.632,3,.049,'knob')
             flag(a,x,1.037,-.632,'ink',.127,.023)
@@ -284,11 +294,32 @@ def douglas(o,k,s,a):
         for j in range(5):
             flag(a,-.192,.956-.056*j,-.632,'acCoal',.05,.035)
     else:
-        live(o,a,'standby',-.311,.951,.043,square=True)
+        # Backup horizon on the DC-9 is a small round gyro above the
+        # two standby dials, not the electronic standby screen of the MD.
+        live(o,a,'attitude',-.311,.951,.043)
+        for i,x in enumerate((-.07,.041),1):
+            engine_index(a,x,1.041,-.631,i)
+            for j in range(3):
+                y=.88-j*.093
+                for n in range(9):
+                    t=3.97-4.83*(n+.5)/9
+                    mark(a,'acPearl',x+.031*cos(t),y+.031*sin(t),-.6206,t,.003,.00048)
+                for n in range(6):
+                    t=.48-n*.094
+                    mark(a,'acGreen',x+.026*cos(t),y+.026*sin(t),-.6206,t,.002,.00145)
+        # Port lamp column stays outboard of the round bezels. The
+        # starboard group stops below the gear selector's recessed slot.
+        for x,n in ((-.371,5),(.345,3)):
+            for j in range(n):
+                flag(a,x,.681+.043*j,-.63,'acCoal' if j!=2 else 'acBurgundy',.036,.026)
+        # Two columns left of the EPR gauges, clear of the slat lights.
+        for j in range(6):
+            for dx in (-.017,.017):
+                flag(a,-.19+dx,.951+.011*j,-.611,'acBlack',.026,.006)
         for i,x in enumerate((-.303,-.197,.144,.246)):
             for j in range(4 if i>1 else 2):
                 instrument(a,x,.694+j*.092,-.632,.04,1.812+j*.35-i*.28)
-        trim(a,'alloy',(-.19,.931,-.622),(.071,.176,.021))
+        trim(a,'alloy',(-.19,.963,-.622),(.076,.141,.021))
         row(a,-.193,.919,-.611,2,.029)
     trim(a,'acCoal',(0,1.124,-.573),(1.127 if efis else .934,.106,.084),.021)
     for i in range(5 if efis else 3):
@@ -306,8 +337,47 @@ def douglas(o,k,s,a):
         for i in range(3):
             row(a,.313,.512+.036*i,-.47,3,.023,'acPlate')
     else:
-        for i in range(3):
-            row(a,.215,.512+.043*i,-.47,5,.042,'acCoal' if i!=1 else 'knob')
+        # Short-stack radio fit on early deliveries. The -40 reference
+        # cockpit has the later green navigation unit alongside the radar.
+        if o.id in ('dc94','dc95'):
+            plate(a,.224,.549,-.462,.224,.141,'acPlate')
+            trim(a,'acBlack',(.176,.558,-.456),(.104,.093,.012),.007)
+            for j in range(5):
+                for i in range(2):
+                    a.box('acGreen',(.151+i*.051,.59-.015*j,-.449),
+                          (.034 if j%2 else .023,.003,.001))
+            for i in range(4):
+                for j in range(6):
+                    a.box('acCoal',(.243+.023*i,.504+.018*j,-.457),(.019,.014,.012))
+                    a.box('acIvory',(.243+.023*i,.504+.018*j,-.450),(.006,.002,.002))
+        else:
+            for i in range(3):
+                row(a,.215,.512+.043*i,-.47,5,.042,'acCoal' if i!=1 else 'knob')
+        for side in BOTH:
+            rotary(a,side*.066,.5,-.455,.011)
+            for j in range(4):
+                a.box('acIvory',(side*.083,.555+.012*j,-.455),(.006,.002,.002))
+    if k=='dc9':
+        # Twin analogue instrument panels, individual retainers, bugs on
+        # the EPR bezels and the discrete leading-edge status block.
+        for side in BOTH:
+            for x in (.429,.983):
+                for y in (.622,1.018):
+                    a.pin('acAlum',side*x,y,-.624,.006,.005,2)
+                    a.box('acCoal',(side*x,y,-.621),(.008,.002,.002))
+            for j in range(5):
+                x=side*(.494+.048*j)
+                a.box('acIvory',(x,.702,-.621),(.021,.003,.003))
+            for j in range(4):
+                flag(a,side*(.502+.044*j),1.119,-.57,'acBlack',.038,.015)
+        for x in (-.07,.041):
+            for dx in (-.018,.018):
+                flag(a,x+dx,1.015,-.62,'acOchre',.007,.008)
+        if o.id!='dc91':
+            for n,col in enumerate(('acAmber','acGreen','acBlack')):
+                flag(a,-.193,.839+.021*n,-.631,col,.058,.012)
+        else:
+            plate(a,-.193,.86,-.631,.074,.054,'acCoal')
     return .345,.881
 
 
@@ -1257,7 +1327,7 @@ def stowage(o,k,s,fwd,end):
     a=Parts()
     inner,low,count={'b707':(.897,1.624,4),'b727':(.866,1.611,5),
         'dc9':(.743,1.549,4),'md80':(.684,1.587,6),'concorde':(.614,1.529,5)}[k]
-    open_rack=k in ('b707','dc9')
+    open_rack=k in ('b707','dc9') and o.id!='dc95'
     for side in BOTH:
         run=w-inner-.102
         x=side*(inner+run*.5)
@@ -1274,10 +1344,14 @@ def stowage(o,k,s,fwd,end):
                 trim(a,'acIvory',(side*(inner+.283),low-.074,pos),(.411,.053,.062),.018)
             trim(a,'acIvory',(side*(inner+.183),low+.004,z),(.068,.272,length),.023,2)
             a.box('acNut',(side*(inner+.144),low-.061,z),(.01,.009,length))
-        elif k=='dc9':
+        elif k=='dc9' and open_rack:
             # Early DC-9 valance and open rack.
             a.box('acDuck',(side*(inner+.081),low+.113,z),(.143,.196,length))
             a.box('acMilk',(side*inner,low+.211,z),(.045,.029,length))
+            for pos in np.linspace(fwd+.042,end-.042,count+1):
+                trim(a,'acFlax',(side*(inner+.007),low+.113,pos),(.012,.18,.035),.004,0)
+                a.line('acAlum',.012,(side*inner,low+.219,pos),
+                       (side*(inner+.144),low+.369,pos),(side*(inner+.18),h-.016,pos))
         if open_rack:
             for j in (1,3):
                 carry_on(a,side*(inner+.379),low+.048,fwd+(j-.31)*length/count,
@@ -1292,7 +1366,7 @@ def stowage(o,k,s,fwd,end):
                 trim(a,'acIvory',(x,low+(high-low)*.5,t),(run,high-low,.032),.046,2)
             for j in range(count):
                 t=fwd+bw*(j+.5)
-                moving=side==1 and j==2 and k in ('b727','md80')
+                moving=side==1 and j==2 and (k in ('b727','md80') or o.id=='dc95')
                 lid=Parts() if moving else a
                 rise=high-low-.082
                 front=side*(inner-.032)
@@ -1311,8 +1385,9 @@ def stowage(o,k,s,fwd,end):
                             (front,high-.018,t),Z,-radians(78 if k=='b727' else 76))
         # Louvered service strip and individually modelled reading lights.
         n={'b707':5,'b727':6,'dc9':5,'md80':6,'concorde':5}[k]
+        if k=='dc9':n=SERIES[o.id][3]
         for j in range(n):
-            t=fwd+(j+.5)*length/n
+            t=fwd+.57+j*SERIES[o.id][2] if k=='dc9' else fwd+(j+.5)*length/n
             trim(a,'acFlax' if k=='b707' else 'acPearl',(x,low-.051,t),(.44,.027,.371),.023,1)
             for i in range(2 if k=='concorde' or (s.engines==2 and side<0) else 3):
                 v=x+(i-1)*.116
@@ -1358,6 +1433,10 @@ def passenger_chair(a,k,x,width,premium,upholstery):
         'concorde':('acNavy','acMarine',1.104,(1,.959,.893,.813))
     }[k]
     if k in ('b707','b727'):mat=upholstery
+    if k=='dc9':
+        mat=upholstery
+        insert={'acLake':'acDuck','acDuck':'acMarine','acFlame':'acFlame',
+                'acMarine':'acBlue','acBurgundy':'acViolet'}[mat]
     if premium:
         top=1.117
         mat,insert='acNavy','acMarine'
@@ -1397,12 +1476,30 @@ def passenger_chair(a,k,x,width,premium,upholstery):
         for i in range(5):
             a.box('acSeam',(x,.575+.071*i,.098),(.324,.005,.003))
     elif k=='dc9':
-        a.pad('acFlame',(x,.756,.137),(w*.887,.534,.101),.061,2,.021)
+        a.pad(insert,(x,.756,.137),(w*.887,.534,.101),.061,2,.021)
+        # Early SAS cabin photo: white removable cloth wrapped over the
+        # seat crown. Stop the rear hem above the folding tray latch.
+        if mat in ('acLake','acDuck','acMarine'):
+            cover=[]
+            for y,z,angle in ((.896,.083,0),(.989,.083,0),(1.013,.086,.32),
+                               (1.036,.107,.90),(1.052,.156,1.48),
+                               (1.052,.266,pi/2),(1.043,.284,2.36),
+                               (1.024,.296,pi),(.998,.3,pi)):
+                cover.append([(x+u,y+t*sin(angle),z-t*cos(angle))
+                              for u,t in arc(w*.641,.004,.0016,3)])
+            a.loft('acMilk',cover)
+            a.rod('acIvory',(x-w*.312,.903,.0805),(x+w*.312,.903,.0805),.0013,6)
         for side in BOTH:
             a.line('acOchre',.003,(x+side*.156,.558,.086),(x+side*.156,.949,.086),
                    (x+side*.132,.995,.086))
         trim(a,'acIvory',(x,.64,.259),(w*.893,.312,.041),.038)
         trim(a,'acNut',(x,.548,.281),(w*.758,.091,.014),.012)
+        # Pocket insert and sewn lip below the tray's swept area.
+        a.box('acFlax',(x,.594,.282),(w*.759,.009,.016))
+        a.box('acMilk',(x-.018,.622,.281),(w*.49,.052,.004))
+        for i in range(3):
+            a.box('acSignal' if not i else 'acDuck',
+                  (x-.023,.64-.011*i,.284),(w*(.395-.064*i),.004,.001))
     elif k=='md80':
         a.pad(insert,(x,.712,.141),(w*.911,.421,.093),.057,2,.016)
         a.pad('acNavy',(x,top-.034,.174),(w*(1.046 if premium else .924),.202,.153),.071,2,.029)
@@ -1467,6 +1564,9 @@ def seatblock(o,k,s,stations,premium=False):
                 trim(rows,'acIvory',(u,.472,.073),(.041,.321,.263),.048,0)
                 trim(rows,'acIvory',(u,.626,-.007),(.048,.071,.409),.026,0)
                 trim(rows,'acNut',(u,.667,-.012),(.044,.019,.327),.008,1)
+                rows.pin('acSteel',u-.024,.624,-.171,.013,.048,0)
+                rows.pin('acCoal',u-.026,.624,-.171,.008,.052,0)
+                trim(rows,'acSteel',(u,.678,-.102),(.033,.006,.062),.003,1)
             elif k=='concorde' or premium:
                 trim(rows,'acSteel',(u,.454,.019),(.05,.339,.358),.024,0)
                 rows.pad('acNavy',(u,.634,-.022),(.075,.061,.431),.024,0,.012)
@@ -1549,7 +1649,19 @@ def service(o,k,s,fwd,end):
             a.box('acSteel',(.431,.891,fwd-.944+.581*i),(.021,.027,.289))
         for j in range(3):
             a.pin('acAlum',.777,1.309,fwd-.934+j*.27,.073,.234,1)
-            a.pin('acCoal',.777,1.544,fwd-.934+j*.27,.06,.028,1)
+            t=fwd-.934+j*.27
+            a.pin('acCoal',.777,1.544,t,.06,.028,1)
+            a.line('acCoal',.011,(.714,1.501,t),(.667,1.501,t),
+                   (.667,1.369,t),(.714,1.369,t))
+            a.pin('acAlum',.777,1.572,t,.023,.015,1)
+        for i in range(2):
+            t=fwd-.944+.581*i
+            for j in range(3):
+                a.box('acFlax',(.434,.237+.194*j,t),(.008,.008,.481))
+                trim(a,'acSteel',(.427,.308+.194*j,t),(.017,.031,.128),.006,0)
+                a.box('acCoal',(.416,.308+.194*j,t),(.006,.017,.096))
+            for j in range(6):
+                a.box('acMist',(.434,1.02-.014*j,t),(.01,.006,.243))
     elif k=='md80':
         # Forward closet and coat hangers visible in the N223AA cabin view.
         a.pad('acSlate',(.997,.88,fwd-.65),(.849,1.712,1.079),.062)
@@ -1578,6 +1690,12 @@ def service(o,k,s,fwd,end):
 # Three-person common flight deck by family. A cabin is a furnished sample,
 # not a claim that every customer used the same pitch or upholstery.
 SERIES={
+    # ACAP 2.4.1 mixed pitches. Rows shown are the forward cabin sample.
+    'dc91':('DC-9-15','acLake',.8382,4),
+    'dc92':('DC-9-21','acDuck',.8128,4),
+    'dc9': ('DC-9-32','acFlame',.8382,5),
+    'dc94':('DC-9-41','acMarine',.8636,6),
+    'dc95':('DC-9-51','acBurgundy',.8636,6),
     'b701':('707-120','acFlax',.889,5),
     'b701b':('707-120B','acBurgundy',.864,5),
     'b702':('707-220','acDuck',.864,5),
@@ -1751,8 +1869,10 @@ def views(o,k,s,fwd,end,rows):
 def build(o,k):
     if k in SERIES:
         deck,seat,_,_=SERIES[k]
-        k='b707' if deck.startswith('707') else 'b727'
+        k='dc9' if deck.startswith('DC-9') else 'b707' if deck.startswith('707') else 'b727'
         s=FITS[k]._replace(deck=deck,seat=seat)
+        if k=='dc9':
+            s=s._replace(windows=dict(dc91=7,dc92=7,dc9=8,dc94=10,dc95=10)[o.id])
         if o.id.startswith('b721'):s=s._replace(windows=10)
     else:s=FITS[k]
     structure(o,k,s)

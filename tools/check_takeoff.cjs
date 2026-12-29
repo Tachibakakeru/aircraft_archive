@@ -102,7 +102,7 @@ for (const {id} of JSON.parse(fs.readFileSync("data/fleet.json")).aircraft){
   if (model.meta.cabinSection){
     const config=model.meta.cabinSection;
     const views=model.meta.equipmentViews.map(v=>v.label.en);
-    const hatRack=["b701","b701b","b702","b703","b707","b703c","b704"].includes(id);
+    const hatRack=["dc91","dc92","dc9","dc94","b701","b701b","b702","b703","b707","b703c","b704"].includes(id);
     assert.equal(views.includes("Hat rack"),hatRack,id);
     assert.equal(views.length,4+(config.bin||hatRack?1:0)+(config.upper?2:0),id);
     assert.equal(views.includes("Overhead bin"),!!config.bin,id);

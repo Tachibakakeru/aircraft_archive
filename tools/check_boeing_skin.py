@@ -1,4 +1,4 @@
-"""Blender background test of classic Boeing v2 skin, windows and cargo apertures."""
+"""Blender background test of classic Boeing and DC-9 v2 skin, windows and cargo apertures."""
 import json,sys
 from pathlib import Path
 import numpy as np
@@ -7,7 +7,7 @@ from mathutils import Matrix, Vector
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from check_engine_access import geometry,tree,ROOT
 
-KEYS='b701 b701b b702 b703 b707 b703c b704 b721 b721c b721qc b727 b722a b722f'.split()
+KEYS='b701 b701b b702 b703 b707 b703c b704 b721 b721c b721qc b727 b722a b722f dc91 dc92 dc9 dc94 dc95'.split()
 
 def aperture_count(edges):
     # The two halves meet at crown and keel. Open edges must trace exactly
@@ -28,8 +28,39 @@ def aperture_count(edges):
     return count
 
 
+def check_dc9_root(k,m):
+    # A closed gear door does not prove that the upper shoulder of the
+    # wheel well is hidden. Trace the exterior without the well liner.
+    length=dict(dc91=31.82,dc92=31.82,dc9=36.37,dc94=38.28,dc95=40.72)[k]
+    scale=length/12
+    centre=next(s for s in m['surfaces'] if s['id']=='wheel_L')['pv'][0]*scale
+    fixed=m['parts']['fuselage']+m['parts']['wing']
+    skin=tree(*geometry([e for e in fixed if e['name'].startswith(
+        ('Belly fillet','Pressure shell','Curved wing glove','Wing torsion box','Root trailing edge'))]))
+    count=0
+    for side in (-1,1):
+        for station in np.linspace(centre-.638,centre+.638,65):
+            # Look through the lateral seam and down through the wing.
+            for height in np.linspace(1.925,2.38,35):
+                start=Vector((station,height,side*4))/scale
+                hit=skin.ray_cast(start,Vector((0,0,-side)))[0]
+                assert hit and hit.z*side*scale>1.495,(k,'side gap',station,height,side)
+                count+=1
+            for y in np.linspace(1.55,3.21 if k!='dc95' else 3.15,85):
+                start=Vector((station,3.1,side*y))/scale
+                hit=skin.ray_cast(start,Vector((0,-1,0)))[0]
+                assert hit and hit.y*scale>1.829,(k,'top gap',station,y,side)
+                count+=1
+    # Exactly one stang and one pivot per side of each engine.
+    engine=m['parts']['engine']
+    for label,expected in (('Bucket hinge',4),('Reverser stang',4),('Flange nut',36)):
+        pieces=[e for e in engine if e['name'].startswith(label)]
+        assert len(pieces)==len({tuple(e['qo']) for e in pieces})==expected,(k,label)
+    print('DC9 WING ROOT',k,count,'rays',flush=True)
+
+
 def check_glass(k,m,body):
-    """Check all ten separate windows, not just for skin intersections.
+    """Check each separate window, not just for skin intersections.
     A glass can be in front of the shell but folded into another pane.
     """
     frames=[]
@@ -46,7 +77,7 @@ def check_glass(k,m,body):
             assert not obj.overlap(other),(k,'crossing frames',e['name'],tag)
             assert min(other.find_nearest(p)[3] for p in v)>.003,(k,'post gap',e['name'],tag)
         frames.append((obj,e['name']))
-    assert len(frames)==10,(k,'frame count',len(frames))
+    assert len(frames)==(8 if k.startswith('dc9') else 10),(k,'frame count',len(frames))
 
 
 def check_skin(k):
@@ -56,7 +87,7 @@ def check_skin(k):
     assert len(shells)==1,k
     tri=k.startswith('b72')
     short=k in ('b721','b721c','b721qc','b722f')
-    doors=2 if short else 4
+    doors=2 if short or k.startswith('dc9') else 4
     freight=k in ('b721c','b721qc','b703c','b722f')
     # 3 lower hold doors + 2 gear wells, or 2 doors + 2 wells + 727 stairs.
     expected=doors+5+int(freight)
@@ -118,7 +149,7 @@ def check_skin(k):
                            max(abs(lo-bottom),abs(hi-top))<.0002
                            for sign,a,b,lo,hi in ribbons),(k,'stripe break',s['id'],e['name'])
     cowls=[s for s in m['surfaces'] if s['id'].startswith('fan_cowl_')]
-    assert len(cowls)==(4 if tri else 8),k
+    assert len(cowls)==(4 if tri or k.startswith('dc9') else 8),k
     for s in cowls:
         assert sum(e['name'].startswith('Cowl stencil') for e in s['e'])==3,(k,s['id'])
     skin=tree(*geometry(fixed))
@@ -127,7 +158,12 @@ def check_skin(k):
     moving=[s for s in m['surfaces'] if s['channel']=='cargo_main']
     assert len(moving)==int(k in ('b721c','b721qc','b703c','b722f')),k
     exits=[e for e in hull if e['name'].startswith('Exit edge')]
-    assert len(exits)==(0 if k=='b722f' else 6 if k=='b703c' else 4),k
+    assert len(exits)==(0 if k=='b722f' else 6 if k=='b703c' else 2 if k in ('dc91','dc92') else 4),k
+    if k.startswith('dc9'):
+        check_dc9_root(k,m)
+        assert len(panes)==2*dict(dc91=26,dc92=26,dc9=33,dc94=37,dc95=41)[k]
+        assert any(s['channel']=='slats' for s in m['surfaces'])==(k!='dc91')
+        assert sum(e['name'].startswith('Nose strake') for e in hull)==(2 if k=='dc95' else 0)
     def centre(e):
         v,_=geometry([e])
         return (v.min(axis=0)+v.max(axis=0))/2
