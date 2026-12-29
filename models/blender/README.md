@@ -1582,3 +1582,18 @@ node tools/check_takeoff.cjs ../models_src/qa309/node_modules/three/build/three.
 - 以上六型以 `tools/check_classic_motion.py -- 120 <id>` 提高抽樣密度。先核對主翼末段與翼尖接合、翼下蓋板、主輪固定座、天線及鼻罩，特別注意前輪艙門、反推與尾舵的掃掠範圍。控制滑軌與整流罩的檢查仍要獨立通過。
 - 完成所有站內模型後執行 `python tools/check_md_family.py`。主機與獨立客艙共用 `tools/cabin_decks.py` 的 MD_MIXED 座椅站位。MD-87 和 MD-90 的備用姿態儀用圓形顯示。MD-90 的下方引擎表以站內即時畫面覆蓋實體底盤，Blender／GLB 保留無供電的造型，CMD、EGT 的顯示邏輯在 `js/ga-instruments.js`。
 - 核對家族入口時執行 `python tools/sync_variants.py --check`。MD-82 的 ID 沿用 md80。
+
+## 747 Classic v523
+
+適用 b741、b742、b743、b74s。請從根目錄執行。下列 Blender 腳本均使用背景模式 `blender -b --factory-startup --python-exit-code 1 -P tools/<腳本> -- <參數>`。站內模型使用機長 12 單位，原始外型以公尺建模。選型和限制見 [構型表](arc-classic.md#747-classic-v523)。
+
+1. 每個 ID 各執行一次 `build_classic747.py -- <id>`。於初次產生的機體上執行 `fit_airlift_equipment.py -- <id>`，嵌入上下層客艙剖段並清除壓縮後零面積三角形。環境變數 SKY_EQUIPMENT_BASE 留空，或指定只含本次第一步原始 models/ 的快照根目錄。重做時務必從第一步開始，勿重複裝入客艙。
+2. 用一般 Python 執行 `python tools/archive_interiors.py b741 b742 b743 b74s`，再以 Blender 執行 `export_executive_interiors.py -- <id>`。確認每型主檔與 _interior 檔均已產生。
+3. 使用 `node tools/flight_poses.cjs <Three r128 CJS> <qa>/poses b741 b742 b743 b74s`。接續以 Blender 執行 `scan_flight_motion.py -- <qa> <id>`、`sync_flight_motion.py -- <qa> <id>`。同步會重讀 Blender 和 GLB 並驗證旋轉。逐項檢查 <qa>/scan 內既有接合件和運動新增接觸。
+4. 在 Blender 執行 `check_classic747.py -- b741 b742 b743 b74s`、`check_classic_motion.py -- 100 <id>`、`check_engine_access.py`、`check_passenger_cabins.py`、`check_interior_exports.py` 與 `check_interior_sightlines.py`。最後四支均可在 -- 之後傳入四個 ID，視線記錄交給 `node tools/check_cockpit_drag.cjs <Three r128 CJS> <視線記錄>`。全庫另跑 `check_takeoff.cjs` 與 `check_flight_motion.cjs`。
+5. 依既有流程用 `make_thumb.py` 的 --depth、--elevation=10 參數建立縮圖，更新 `build_silhouettes.py` 的剪影輸出、圖鑑盤點及機型家族。
+
+### 747 Classic 第二輪 v524
+
+- 四型選配與依據見 [747 Classic 逐型精修](arc-classic.md#四型逐架精修-v524)。沿用上方的重建順序。修改 `tools/arc_jumbo.py` 的座椅或沙發時，需同時重建 `tools/passenger_cabins.py` 安裝的外觀內嵌區段與獨立內裝。不可在已裝好座椅的模型上重複安裝。
+- `check_classic747.py` 需一次傳入四型，以驗證座椅幾何差異、上層排列、通道寬度、延長上層內襯、尾翼分段、風扇及全部輸出三角面。旋轉、滑移及安裝接點另用上方的動作檢查與姿態掃描驗證。

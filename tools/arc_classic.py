@@ -511,7 +511,10 @@ def flight_instruments(o,k,s):
     a.pad('acCoal',(0,.814,-.758),(half*2,.538,.225),.063)
     a.pad('charcoal',(0,1.111,-.841),(half*2+.042,.086,.557),.077,1)
     if k in ('b707','b727'):
-        gx,gy=boeing(o,k,s,a)
+        if o.id.startswith('b74'):
+            from arc_jumbo import main_panel
+            gx,gy=main_panel(o,s,a)
+        else:gx,gy=boeing(o,k,s,a)
     elif k in ('dc9','md80'):
         gx,gy=douglas(o,k,s,a)
     else:
@@ -905,7 +908,7 @@ def structure(o,k,s):
             upper=[roof(left),roof(right)]
             # Eyebrow cut-outs between the side post and overhead, kept open
             # on the Boeing and Douglas flight decks.
-            if j==len(head)-2 and not concorde:
+            if j==len(head)-2 and not concorde and not o.id.startswith('b74'):
                 quad=np.array([left,right,upper[1],upper[0]])
                 midpt=quad.mean(0)
                 inset=[midpt+(v-midpt)*p for v,p in zip(quad,(.613,.479,.682,.644))]
@@ -936,11 +939,16 @@ def structure(o,k,s):
             a.pin('acSignal',x,.821,.069,.054,.01,1)
         if side<0:
             # Steering wheel / tiller on the left wall.
-            hub=(x,.846,-.271)
-            a.pin('acCoal',x,.805,-.271,.031,.055,1)
+            zhub=-.271
+            if o.id.startswith('b74'):
+                x+=.158
+                zhub=-.184
+                trim(a,'acSteel',(x-.064,.759,zhub),(.261,.107,.271),.035,1)
+            hub=(x,.846,zhub)
+            a.pin('acCoal',x,.805,zhub,.031,.055,1)
             grip=Parts()
             if boeing:
-                points=[(x+.076*cos(t),.865,-.271+.113*sin(t)) for t in np.arange(24)*tau/24]
+                points=[(x+.076*cos(t),.865,zhub+.113*sin(t)) for t in np.arange(24)*tau/24]
                 grip.line('bezel',.012,*points,points[0])
                 for j in (0,8,16):
                     grip.rod('acSteel',hub,points[j],.009)
@@ -988,6 +996,10 @@ def overhead(o,k,s):
     # Subpanels form channels. The 707's upper banks are circuit breakers,
     # while Concorde carries four red engine fire handles across the front.
     top=Parts()
+    if o.id.startswith('b74'):
+        from arc_jumbo import jumbo_overhead
+        jumbo_overhead(top,o.id,w)
+        panels=0
     for j in range(panels):
         v=-.48+j*(l-.214)/panels
         length=(l-.214)/panels
@@ -1137,6 +1149,9 @@ def engineer(o,k,s):
                 row(g,x+.124,y,.026,3,.056,('acGreen','knob','toggle')[j])
         for d in BOTH:
             trim(g,'acSignal',(.618+d*.045,1.112,.061),(.036,.069,.05),.014)
+    if o.id.startswith('b74'):
+        from arc_jumbo import engineer_panel
+        engineer_panel(f,g,o.id)
     if o.id in ('b701','b702','b703'):
         # Wet-takeoff panel. Static fittings, not an injection simulation.
         plate(f,-.137,.53,.023,.524,.121,'acPlate')
@@ -2032,6 +2047,9 @@ def views(o,k,s,fwd,end,rows):
 
 
 def build(o,k):
+    if k.startswith('b74'):
+        from arc_jumbo import build_jumbo
+        return build_jumbo(o,k)
     if k in SERIES:
         deck,seat,_,_=SERIES[k]
         k='md80' if deck.startswith('MD-') else 'dc9' if deck.startswith('DC-9') else 'b707' if deck.startswith('707') else 'b727'

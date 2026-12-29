@@ -185,3 +185,35 @@ blender -b -t 2 --python-exit-code 1 -P tools/check_executive_interiors.py -- b7
 
 - 依 [MD-90 駕駛艙照片](https://commons.wikimedia.org/wiki/File:MD-90_Flight_Deck.jpg) 排列中央引擎表及右側輔助面板。CMD 為展示推力指令百分比，未模擬排氣溫度、滑油或燃油量的讀值以短橫線表示。艙內展示、鉸鏈間隙與短艙邊條尺寸皆為教學近似。
 - 實際匯出的 12 份網格共 3,567,093 個索引三角面，逐面檢查未見壓縮造成的退化。共 73,802 次行程抽樣，另以站內矩陣掃描 1,476 個機體及 600 個艙內姿態。原有的軸、導軌、手柄座和開關接點等固定接合保留，未遇新增意外干涉。無法排除未抽樣的組合動作。
+
+## 747 Classic v523
+
+以 [波音四型輪廓與各型尺寸](https://www.boeing.com/content/dam/boeing/v2/company/startupboeing/historical/747-100_-200_-300_-SP_passenger.pdf) 頁 1–5 對照主翼、短艙、駝峰、輪距和機尾。引擎、重量及三艙等座數取自[同書第 19 頁](https://www.boeing.com/content/dam/boeing/v2/company/startupboeing/historical/747-100_-200_-300_-SP_passenger.pdf#page=19)的客運範例。另查 [747 系列辨識](https://www.aircraftrecognitionguide.com/boeing-747)、[747SP 規格](https://www.747sp.com/747sp-specifications/) 和 [SP 開發沿革](https://www.747sp.com/story-b747sp/)。實機照片及授權詳見 [圖庫紀錄](../../assets/reference/ATTRIBUTION.md)。
+
+|型號與外觀實拍|長 × 展 × 高（公尺）|選用 JT9D、原廠範例座數|模型的辨識點與內裝選擇|
+|---|---|---|---|
+|[747-100 泛美](https://commons.wikimedia.org/wiki/File:Boeing_747-100_(Pan_Am)_(8664189574).jpg)|70.66 × 59.64 × 19.58|-7A，366|早期三窗短上層，圓錶組、螺旋梯、上層交誼廳和吧台|
+|[747-206B 荷航](https://commons.wikimedia.org/wiki/File:Boeing_747-206B,_KLM_Royal_Dutch_Airlines_JP6103354.jpg)|70.66 × 59.64 × 19.58|-7R4G2，366|以客運 -200B 為代表。十窗短上層、帶狀引擎儀表組、螺旋梯及上層雙人座。部分 -100 也有十窗|
+|[747-300 瑞航](https://commons.wikimedia.org/wiki/File:Swissair_Boeing_747-300_at_Zurich_Airport_in_May_1985_version2.jpg)|70.66 × 59.64 × 19.58|-7R4G2，400|延長駝峰、上層中段兩側出口和後方直梯，上層 52 席。輔助模式窗為示例|
+|[747SP 伊朗航空](https://commons.wikimedia.org/wiki/File:Iran_Air_747SP_at_LHR_(24030737462).jpg)|56.31 × 59.64 × 19.94|-7J，276|前後機身分別縮短、四對主艙門、25.22 m 平尾、加高垂尾、單片後緣襟翼、上層短客艙及附加時鐘|
+
+### 展示方式與限制
+
+- 外觀內嵌客艙為剖段，獨立內裝的主艙依表格順序展示 7、8、9、6 排，3+4+3 雙走道。上層與主艙在內裝場景用開口、踏梯及平台銜接。早期交誼廳與表列三艙等配置是不同時期範例。三人駕駛艙參考 [PH-BUK](https://commons.wikimedia.org/wiki/File:Cockpit_of_Boeing_747-200_%28PH-BUK%29_at_Aviodrome_Lelystad.JPG)、[工程師席](https://commons.wikimedia.org/wiki/File:B747-200SF_FE_Panel.JPG)，內裝亦參考 [SAS 747 照片](https://commons.wikimedia.org/wiki/File:SAS_Boeing_747-B_Huge_Viking_Interior_of_cabin_%28cropped%29.jpg)。舊型儀表、座椅、飾帶和設備位置為年代示例，不能按這些照片推定各機號的特定改裝。旋鈕、線路及部分儀表為靜態。
+- 同系列保留共同翼型、前段機鼻、駕駛儀表零件及轉向與反推操作邏輯。四型另定窗列、駝峰或尾段、色帶、艙內站位與設備。SP 使用四組單片後緣襟翼，省去八條長整流罩。長身型有十二組後緣動件和八組滑軌整流罩。機腹主輪的多段伸縮和水平保持為可見運動近似，支柱內部、角度曲線、襟翼連桿、輪架及反推時序不作維修或飛行依據。
+- 以壓縮後的實際頂點和索引比對，同時忽略名稱、材質與顏色後，四型外部、駕駛艙和客艙各有四組不同幾何簽章。原有共用元件保留。舷窗、風擋框、門上條紋、艙門開口、機身三角形繞序及角度檢查見 check_classic747.py。動作檢查屬抽樣，不能排除所有未測的連續設定組合。
+
+### 四型逐架精修 v524
+
+[波音客艙規劃圖第 6 至 8 頁](https://www.boeing.com/content/dam/boeing/v2/company/startupboeing/historical/747-100_-200_-300_-SP_passenger.pdf#page=6)列出多種選配。這批選用下列四種代表內裝，機身顏色為本站示意。翼型、駕駛艙基本結構及同系統操縱件仍共用，座椅外形、頭靠、開口和工程師席細節分型處理。
+
+|機型|獨立內裝上層|特別檢查|
+|---|---|---|
+|747-100|對坐沙發八席、圓角桌、吧台與腳踏桿|三窗駝峰與螺旋梯，桌面與沙發之間留空|
+|747-200B|14 席頭等艙，左三排右四排雙座，排距 62 吋|前後錯排、扶手之間 53.9 公分|
+|747-300|52 席商務艙，2+3，排距 38 吋|中段留出橫向通道，後移直梯，增加上層出口視角，扶手之間 51.3 公分|
+|747SP|27 席商務艙，3+2，排距 38 吋|五排三座與六排雙座，扶手之間 51.3 公分。螺旋梯另參考[實機內裝](https://samchui.com/2019/10/13/flying-on-a-vip-boeing-747-sp/)，該機已改裝，沒有沿用其 VIP 座位|
+
+走道數字為模型量測值。外觀內嵌區段與獨立內裝共用本型的椅組或沙發輪廓，外觀不重複裝入完整內裝。自動駕駛讀數、麥克風、慣導面板、頂板及工程師席部分設備供辨識，沒有模擬整套航電。
+
+機身再加密截面，分離上下方向舵及左右內外升降舵的轉軸。進氣唇、風扇、整流錐、內襯及排氣段分開建模，整流罩鎖扣隨罩移動。扇葉使用 [NASA 收錄 JT9D 技術報告](https://ntrs.nasa.gov/api/citations/19800016837/downloads/19800016837.pdf?attachment=true#page=9)的早期 -3A／-7 參考形式，46 片扭轉葉片配兩道阻尼凸台。未分別確證 -7A、-7J 和 -7R4G2 的葉型與片數，不能用展示模型辨識特定引擎批號。

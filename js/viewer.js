@@ -40,7 +40,7 @@ function takeoffSupport(modelId, airplane, pivots, groups, smooth){
   }
   for (const side of ["L","R"]){
     switch (modelId){
-      case "a342": case "a343": case "a345": case "a346": case "a380": case "b744": case "b752": case "b762": case "b763":
+      case "a342": case "a343": case "a345": case "a346": case "a380": case "b741": case "b742": case "b743": case "b74s": case "b744": case "b752": case "b762": case "b763":
       case "b764": case "b772": case "b773": case "b772er": case "b77l": case "b77w": case "b788": case "b789":
       case "a332": case "a333": case "beluga": case "b753": case "b748":
       case "b701": case "b701b": case "b702": case "b703": case "b707": case "b703c": case "b704":
@@ -84,7 +84,7 @@ function takeoffSupport(modelId, airplane, pivots, groups, smooth){
   }
   if (["dc10","md11","a342","a343","a345","a346"].includes(modelId))
     secondary(pivots.gear_center, pivots.level_center || pivots.wheel_center, pivots.level_center);
-  if (["a380","b744","dreamlifter"].includes(modelId)) for (const side of ["L","R"]){
+  if (["a380","b741","b742","b743","b74s","b744","dreamlifter"].includes(modelId)) for (const side of ["L","R"]){
     const level = pivots["level_body_"+side] || pivots["body_level_"+side];
     secondary(pivots["gear_body_"+side],level,level);
   }
@@ -322,7 +322,7 @@ async function fetchViewerJson(url){
 function loadData(){
   // 編輯器的本機暫存優先（讓「預覽」即時反映編輯結果）
   const local = localStorage.getItem("hangar_edit_" + MODEL_ID);
-  const url=`data/${MODEL_ID}.json?v=522`;
+  const url=`data/${MODEL_ID}.json?v=524.2`;
   if (local){
     try {
       const draft=JSON.parse(local);
@@ -344,7 +344,7 @@ function loadData(){
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetchViewerJson(`models/${MODEL_ID}.json?v=522`).catch(() => null)
+  fetchViewerJson(`models/${MODEL_ID}.json?v=524.1`).catch(() => null)
 ]).then(([DATA, MODEL]) => init(DATA, MODEL || { parts: {}, anchors: {}, meta: {} }))
   .catch(error => {
     console.error("Viewer initialization failed",MODEL_ID,error);

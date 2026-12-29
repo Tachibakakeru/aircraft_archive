@@ -374,6 +374,94 @@
       "iata": "739"
     },
     {
+      "id": "b741",
+      "name": "Boeing 747-100",
+      "manufacturer": "Boeing",
+      "category": {
+        "zh": "廣體客機",
+        "en": "Wide-body",
+        "ja": "ワイドボディ"
+      },
+      "firstFlight": "1969",
+      "span": "59.64 m",
+      "seats": "366",
+      "tagline": {
+        "zh": "最早的珍寶客機。這架採用早期短上層，每側只有三個客艙窗。",
+        "en": "The original jumbo, shown with just three cabin windows on each side of the short upper deck.",
+        "ja": "初代ジャンボ。初期の短いアッパーデッキに客室窓が片側3個並びます。"
+      },
+      "thumb": "assets/thumb_b741.png",
+      "icao": "B741",
+      "iata": "741",
+      "has3d": true
+    },
+    {
+      "id": "b742",
+      "name": "Boeing 747-200B",
+      "manufacturer": "Boeing",
+      "category": {
+        "zh": "廣體客機",
+        "en": "Wide-body",
+        "ja": "ワイドボディ"
+      },
+      "firstFlight": "1970",
+      "span": "59.64 m",
+      "seats": "366",
+      "tagline": {
+        "zh": "機身與 -100 等長，提高起飛重量。這架短上層有十扇側窗，後期 -100 也有類似配置。",
+        "en": "The -200B kept the length of the -100 and raised takeoff weight. Its ten upper windows also appear on some -100s.",
+        "ja": "全長は-100と同じで離陸重量を増大。片側10窓の短い上階は一部の-100にも見られます。"
+      },
+      "thumb": "assets/thumb_b742.png",
+      "icao": "B742",
+      "iata": "742",
+      "has3d": true
+    },
+    {
+      "id": "b743",
+      "name": "Boeing 747-300",
+      "manufacturer": "Boeing",
+      "category": {
+        "zh": "廣體客機",
+        "en": "Wide-body",
+        "ja": "ワイドボディ"
+      },
+      "firstFlight": "1982",
+      "span": "59.64 m",
+      "seats": "400",
+      "tagline": {
+        "zh": "駝峰延長到翼根上方，上層增設成對出口，直梯取代前代螺旋梯。",
+        "en": "The hump reaches over the wing root. It gained upper exits and a straight staircase in place of the spiral.",
+        "ja": "上階を主翼付近まで延長し、左右に非常口を追加。らせん階段は直線階段に替わりました。"
+      },
+      "thumb": "assets/thumb_b743.png",
+      "icao": "B743",
+      "iata": "743",
+      "has3d": true
+    },
+    {
+      "id": "b74s",
+      "name": "Boeing 747SP",
+      "manufacturer": "Boeing",
+      "category": {
+        "zh": "廣體客機",
+        "en": "Wide-body",
+        "ja": "ワイドボディ"
+      },
+      "firstFlight": "1975",
+      "span": "59.64 m",
+      "seats": "276",
+      "tagline": {
+        "zh": "SP 代表 Special Performance。縮短機翼前後的機身，保留翼展，主艙門減為每側四扇。",
+        "en": "Special Performance: the fuselage was shortened both ahead of and behind the wing. Span stayed the same and four main doors remain per side.",
+        "ja": "SPはSpecial Performanceの略。翼幅を保ちながら主翼前後の胴体を短縮し、メインデッキの扉は片側4か所です。"
+      },
+      "thumb": "assets/thumb_b74s.png",
+      "icao": "B74S",
+      "iata": "74L",
+      "has3d": true
+    },
+    {
       "id": "b744",
       "name": "Boeing 747-400",
       "manufacturer": "Boeing",
@@ -663,7 +751,7 @@
         "ja": "747-400を大幅改造した超大型輸送機。世界に4機のみ、787の胴体部品を工場間輸送する専用機。"
       },
       "thumb": "assets/thumb_dreamlifter.png?v=2",
-      "icao": "B74S",
+      "icao": "BLCF",
       "iata": "",
       "has3d": true
     },

@@ -1,0 +1,605 @@
+{
+  "interior": "archive",
+  "title": "Boeing 747SP",
+  "sub": {
+    "zh": "747SP · 點選機體部位查看解說",
+    "en": "747SP · Select a part to explore",
+    "ja": "747SP · 部位を選んで解説を表示"
+  },
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ],
+  "parts": {
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "FUSELAGE",
+      "summary": {
+        "zh": "SP 代表 Special Performance。縮短機翼前後的機身，保留翼展，主艙門減為每側四扇。",
+        "en": "Special Performance: the fuselage was shortened both ahead of and behind the wing. Span stayed the same and four main doors remain per side.",
+        "ja": "SPはSpecial Performanceの略。翼幅を保ちながら主翼前後の胴体を短縮し、メインデッキの扉は片側4か所です。"
+      },
+      "specs": [
+        [
+          "全長",
+          "56.31 m"
+        ],
+        [
+          "座位配置",
+          "3 + 4 + 3"
+        ],
+        [
+          "典型載客量",
+          "276"
+        ],
+        [
+          "座位間距",
+          "34 in (Y)"
+        ]
+      ],
+      "fact": {
+        "zh": "上層採波音的 27 席商務艙範例，座距 38 吋。面向機頭時，左側五排三人座、右側六排雙人座，走道偏右。",
+        "en": "The 27-seat upper deck follows Boeing’s 38-inch-pitch example. Facing forward there are five triples on the left and six pairs on the right, with the aisle offset to starboard.",
+        "ja": "上階はボーイングの配置例に沿った38インチピッチのビジネスクラス27席です。前方を向くと左に3席ずつ5列、右に2席ずつ6列が並び、通路は右寄りです。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/747classic/series-21.jpg",
+          "author": "G B_NZ",
+          "source": "https://commons.wikimedia.org/wiki/File:Iran_Air_747SP_at_LHR_(24030737462).jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "caption": {
+            "zh": "747SP · 機身 · G B_NZ",
+            "en": "747SP · Fuselage · G B_NZ",
+            "ja": "747SP · 胴体 · G B_NZ"
+          },
+          "viewBox": [
+            1336,
+            619,
+            1017,
+            487,
+            2486,
+            1630
+          ]
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "COCKPIT",
+      "summary": {
+        "zh": "上層駕駛艙由兩位駕駛與一位飛航工程師操作，四支推力桿對應四具引擎。",
+        "en": "Two pilots and a flight engineer work on the upper deck. Each of four engines has a thrust lever.",
+        "ja": "上階に操縦士2人と航空機関士1人が乗務。推力レバーは4本です。"
+      },
+      "specs": [
+        [
+          "駕駛艙機組員",
+          "3"
+        ]
+      ],
+      "fact": {
+        "zh": "右後方工程師面板集中監控燃油與電力。實拍為同系列 -200，儀表依選配與改裝而異。",
+        "en": "The right aft station monitors fuel and power. Photos show the -200 family. Instruments vary by installation.",
+        "ja": "右後方の機関士席で燃料や電源を監視します。実写は同系列の-200で、装備には差があります。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/747classic/series-9.jpg",
+          "author": "Felix Stember",
+          "source": "https://commons.wikimedia.org/wiki/File:Cockpit_of_Boeing_747-200_(PH-BUK)_at_Aviodrome_Lelystad.JPG",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "caption": {
+            "zh": "747-200 · 駕駛艙 · Felix Stember",
+            "en": "747-200 · Cockpit · Felix Stember",
+            "ja": "747-200 · コックピット · Felix Stember"
+          }
+        },
+        {
+          "src": "assets/reference/747classic/series-5.jpg",
+          "author": "Leftright",
+          "source": "https://commons.wikimedia.org/wiki/File:B747-200SF_FE_Panel.JPG",
+          "license": "Public domain",
+          "licenseUrl": "https://commons.wikimedia.org/wiki/File:B747-200SF_FE_Panel.JPG",
+          "caption": {
+            "zh": "747-200SF 工程師面板 · Leftright",
+            "en": "747-200SF engineer panel · Leftright",
+            "ja": "747-200SF 機関士パネル · Leftright"
+          }
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "WING",
+      "summary": {
+        "zh": "SP 的後緣襟翼為單片，翼下沒有標準型的長滑軌整流罩。",
+        "en": "Single-element SP flaps dispense with long track fairings.",
+        "ja": "SPの単一エレメントのフラップには長いレールフェアリングがありません。"
+      },
+      "specs": [
+        [
+          "翼展",
+          "59.64 m"
+        ]
+      ],
+      "fact": {
+        "zh": "前緣裝置從翼下向前翻出，試著分別調整前緣與後緣。",
+        "en": "The leading-edge devices fold forward from below. Try the two edges separately.",
+        "ja": "前縁装置は翼下面から前へ回転します。前縁と後縁を別々に動かせます。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/747classic/series-21.jpg",
+          "author": "G B_NZ",
+          "source": "https://commons.wikimedia.org/wiki/File:Iran_Air_747SP_at_LHR_(24030737462).jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "caption": {
+            "zh": "747SP · 主翼 · G B_NZ",
+            "en": "747SP · Wing · G B_NZ",
+            "ja": "747SP · 主翼 · G B_NZ"
+          },
+          "viewBox": [
+            97,
+            557,
+            1424,
+            602,
+            2486,
+            1630
+          ]
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎",
+        "en": "Engine",
+        "ja": "エンジン"
+      },
+      "en": "TURBOFAN ENGINE",
+      "summary": {
+        "zh": "本型展示四具 JT9D-7J，每具靜推力約 50,000 磅。",
+        "en": "The example has four JT9D-7J engines rated at 50,000 lbf each.",
+        "ja": "展示仕様はJT9D-7Jを4基搭載し、1基の静止推力は約50,000ポンドです。"
+      },
+      "specs": [
+        [
+          "型號",
+          "Pratt & Whitney JT9D-7J"
+        ],
+        [
+          "數量",
+          "4"
+        ],
+        [
+          "單具推力",
+          "50,000 lbf"
+        ]
+      ],
+      "fact": {
+        "zh": "進氣口展示早期 JT9D-3A／7 系列的 46 片扇葉與兩道葉間阻尼結構。這是系列示例，各子型及照片中的引擎可能不同。",
+        "en": "The fan illustrates an early JT9D-3A/7 design with 46 blades and two part-span shrouds. Engine variants and the photographed installation may differ.",
+        "ja": "ファンは初期のJT9D-3A／7系を参考に、46枚のブレードと2段の中間シュラウドを再現した例です。派生型や写真の仕様とは異なる場合があります。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/747classic/series-21.jpg",
+          "author": "G B_NZ",
+          "source": "https://commons.wikimedia.org/wiki/File:Iran_Air_747SP_at_LHR_(24030737462).jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "caption": {
+            "zh": "747SP · 引擎 · G B_NZ",
+            "en": "747SP · Engine · G B_NZ",
+            "ja": "747SP · エンジン · G B_NZ"
+          },
+          "viewBox": [
+            664,
+            770,
+            1017,
+            451,
+            2486,
+            1630
+          ]
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "VERTICAL STABILIZER",
+      "summary": {
+        "zh": "SP 的尾力臂較短，垂尾加高，平尾也加寬。",
+        "en": "The shorter SP tail arm is paired with a taller fin and wider tailplane.",
+        "ja": "SPでは尾翼までの距離が短く、垂直尾翼が高く水平尾翼が広くなっています。"
+      },
+      "specs": [
+        [
+          "機高",
+          "19.94 m"
+        ]
+      ],
+      "fact": {
+        "zh": "垂尾後緣分成上、下兩片方向舵。拖動方向舵滑桿，觀察兩段各自繞鉸鏈偏轉。",
+        "en": "The upper and lower rudder panels pivot on separate hinges. Move the rudder slider to see them turn together.",
+        "ja": "方向舵は上下2枚に分かれています。スライダーを動かすと、それぞれのヒンジを軸に連動します。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/747classic/series-21.jpg",
+          "author": "G B_NZ",
+          "source": "https://commons.wikimedia.org/wiki/File:Iran_Air_747SP_at_LHR_(24030737462).jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "caption": {
+            "zh": "747SP · 垂直尾翼 · G B_NZ",
+            "en": "747SP · Vertical stabilizer · G B_NZ",
+            "ja": "747SP · 垂直尾翼 · G B_NZ"
+          },
+          "viewBox": [
+            106,
+            248,
+            1000,
+            823,
+            2486,
+            1630
+          ]
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "HORIZONTAL STABILIZER",
+      "summary": {
+        "zh": "SP 的尾力臂較短，垂尾加高，平尾也加寬。",
+        "en": "The shorter SP tail arm is paired with a taller fin and wider tailplane.",
+        "ja": "SPでは尾翼までの距離が短く、垂直尾翼が高く水平尾翼が広くなっています。"
+      },
+      "specs": [
+        [
+          "水平尾翼翼展",
+          "25.22 m"
+        ]
+      ],
+      "fact": {
+        "zh": "配平會改變整片水平安定面的角度。再操作升降舵，觀察左右各兩段後緣舵面隨安定面一起移動。",
+        "en": "Trim changes the angle of the stabilizer. Move the elevators to see the inner and outer panels on each side pivot relative to it.",
+        "ja": "トリムで水平安定板全体の角度が変わります。左右の内側と外側に分かれた昇降舵は、安定板を基準に動きます。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/747classic/series-21.jpg",
+          "author": "G B_NZ",
+          "source": "https://commons.wikimedia.org/wiki/File:Iran_Air_747SP_at_LHR_(24030737462).jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "caption": {
+            "zh": "747SP · 水平尾翼 · G B_NZ",
+            "en": "747SP · Horizontal stabilizer · G B_NZ",
+            "ja": "747SP · 水平尾翼 · G B_NZ"
+          },
+          "viewBox": [
+            106,
+            248,
+            1000,
+            823,
+            2486,
+            1630
+          ]
+        }
+      ]
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "LANDING GEAR",
+      "summary": {
+        "zh": "兩組翼下主輪、兩組機腹主輪，各有四個輪胎，前輪另有兩個，合計十八輪。",
+        "en": "Four tyres per main truck on two wing and two body units, plus two nose tyres, give eighteen.",
+        "ja": "左右の主翼脚と機体脚に各4輪、前脚2輪で合計18輪です。"
+      },
+      "specs": [
+        [
+          "主輪距",
+          "11 m"
+        ]
+      ],
+      "fact": {
+        "zh": "翼下輪架離地後傾斜，地面滑行可觀察機腹主輪配合前輪轉向。",
+        "en": "Wing bogies tilt after liftoff. Watch body gear steering while taxiing.",
+        "ja": "離陸後に主翼脚が傾きます。地上では前輪操向に連動する機体脚に注目してください。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/747classic/series-8.jpg",
+          "author": "Arpingstone",
+          "source": "https://commons.wikimedia.org/wiki/File:Boeing_747_main_landing_gear.jpg",
+          "license": "Public domain",
+          "licenseUrl": "https://commons.wikimedia.org/wiki/File:Boeing_747_main_landing_gear.jpg",
+          "caption": {
+            "zh": "747 · 起落架 · Arpingstone",
+            "en": "747 · Landing gear · Arpingstone",
+            "ja": "747 · 着陸装置 · Arpingstone"
+          }
+        }
+      ]
+    },
+    "overview": {
+      "summary": {
+        "zh": "SP 代表 Special Performance。縮短機翼前後的機身，保留翼展，主艙門減為每側四扇。",
+        "en": "Special Performance: the fuselage was shortened both ahead of and behind the wing. Span stayed the same and four main doors remain per side.",
+        "ja": "SPはSpecial Performanceの略。翼幅を保ちながら主翼前後の胴体を短縮し、メインデッキの扉は片側4か所です。"
+      },
+      "fact": {
+        "zh": "波音三艙等客機範例為 276 席，頭等／商務／經濟艙分別為 25 / 57 / 194 席，設計航程 5,830 海里。",
+        "en": "Boeing’s 276-seat example has 25 / 57 / 194 seats in first, business and economy. Design range is 5,830 nmi.",
+        "ja": "ボーイングの3クラス例は計276席。ファースト／ビジネス／エコノミーは順に25 / 57 / 194席、設計航続距離は5,830海里です。"
+      },
+      "bullets": [],
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "specs": [
+        [
+          "全長",
+          "56.31 m"
+        ],
+        [
+          "翼展",
+          "59.64 m"
+        ],
+        [
+          "機高",
+          "19.94 m"
+        ],
+        [
+          "典型載客量",
+          "276"
+        ]
+      ],
+      "images": [
+        {
+          "src": "assets/reference/747classic/series-21.jpg",
+          "author": "G B_NZ",
+          "source": "https://commons.wikimedia.org/wiki/File:Iran_Air_747SP_at_LHR_(24030737462).jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "caption": {
+            "zh": "747SP · 整體外型 · G B_NZ",
+            "en": "747SP · Overall profile · G B_NZ",
+            "ja": "747SP · 全体外観 · G B_NZ"
+          }
+        }
+      ]
+    },
+    "windshield": {
+      "summary": {
+        "zh": "左右風擋在中柱相接，側窗沿上層機鼻向後延伸。",
+        "en": "The front panes meet at a centre post and the side panes sweep aft on the upper deck.",
+        "ja": "正面窓は中央の柱で合わさり、側窓は上階に沿って後方へ伸びます。"
+      },
+      "fact": {
+        "zh": "先看主艙窗列，再往上找駕駛窗。兩者相差一整層。",
+        "en": "Find the main cabin window line first, then look a full deck higher.",
+        "ja": "主階の窓列から一階分上に操縦室があります。"
+      },
+      "bullets": [],
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "specs": [],
+      "images": [
+        {
+          "src": "assets/reference/747classic/series-21.jpg",
+          "author": "G B_NZ",
+          "source": "https://commons.wikimedia.org/wiki/File:Iran_Air_747SP_at_LHR_(24030737462).jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "caption": {
+            "zh": "747SP · 駕駛艙外窗 · G B_NZ",
+            "en": "747SP · Cockpit windows · G B_NZ",
+            "ja": "747SP · コックピット窓 · G B_NZ"
+          },
+          "viewBox": [
+            1778,
+            619,
+            557,
+            363,
+            2486,
+            1630
+          ]
+        }
+      ]
+    },
+    "wingtip": {
+      "summary": {
+        "zh": "早期客機的翼尖平滑收尾。",
+        "en": "Early passenger models have plain tips.",
+        "ja": "初期旅客型は通常の翼端です。"
+      },
+      "fact": {
+        "zh": "比較 747-400 向上伸出的翼尖小翼。",
+        "en": "Compare the upright winglets on the passenger 747-400.",
+        "ja": "旅客型747-400の上向きのウィングレットと見比べてください。"
+      },
+      "bullets": [],
+      "name": {
+        "zh": "翼尖與航行燈",
+        "en": "Wingtip and navigation lights",
+        "ja": "翼端と航法灯"
+      },
+      "specs": [
+        [
+          "翼展",
+          "59.64 m"
+        ]
+      ],
+      "images": [
+        {
+          "src": "assets/reference/747classic/series-21.jpg",
+          "author": "G B_NZ",
+          "source": "https://commons.wikimedia.org/wiki/File:Iran_Air_747SP_at_LHR_(24030737462).jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "caption": {
+            "zh": "747SP · 翼尖與航行燈 · G B_NZ",
+            "en": "747SP · Wingtip and navigation lights · G B_NZ",
+            "ja": "747SP · 翼端と航法灯 · G B_NZ"
+          },
+          "viewBox": [
+            97,
+            557,
+            1424,
+            602,
+            2486,
+            1630
+          ]
+        }
+      ]
+    }
+  },
+  "specifications": {
+    "機組員與載客": [
+      [
+        "駕駛艙機組員",
+        "3"
+      ],
+      [
+        "座位配置",
+        "3 + 4 + 3"
+      ],
+      [
+        "典型載客量",
+        "276"
+      ],
+      [
+        "座位間距",
+        "34 in (Y)"
+      ]
+    ],
+    "尺寸": [
+      [
+        "全長",
+        "56.31 m"
+      ],
+      [
+        "翼展",
+        "59.64 m"
+      ],
+      [
+        "機高",
+        "19.94 m"
+      ],
+      [
+        "機身寬度",
+        "6.50 m"
+      ],
+      [
+        "水平尾翼翼展",
+        "25.22 m"
+      ],
+      [
+        "主輪距",
+        "11 m"
+      ]
+    ],
+    "發動機": [
+      [
+        "型號",
+        "Pratt & Whitney JT9D-7J"
+      ],
+      [
+        "數量",
+        "4"
+      ],
+      [
+        "單具推力",
+        "50,000 lbf"
+      ]
+    ],
+    "重量": [
+      [
+        "空重（OEW）",
+        "152,906 kg"
+      ],
+      [
+        "最大起飛重量（MTOW）",
+        "317,515 kg"
+      ],
+      [
+        "最大落地重量（MLW）",
+        "204,117 kg"
+      ],
+      [
+        "最大零燃油重量（MZFW）",
+        "185,973 kg"
+      ]
+    ],
+    "容量": [
+      [
+        "油箱容量",
+        "190,630 L"
+      ]
+    ],
+    "性能": [
+      [
+        "航程",
+        "10,797 km"
+      ]
+    ]
+  },
+  "sources": [
+    "https://www.boeing.com/content/dam/boeing/v2/company/startupboeing/historical/747-100_-200_-300_-SP_passenger.pdf#page=19",
+    "https://www.boeing.com/content/dam/boeing/v2/company/startupboeing/historical/747-100_-200_-300_-SP_passenger.pdf#page=2",
+    "https://www.aircraftrecognitionguide.com/boeing-747",
+    "https://www.boeing-747.com/747_timeline.html",
+    "https://www.747sp.com/story-b747sp/",
+    "https://www.747sp.com/747sp-specifications/",
+    "https://www.boeing.com/content/dam/boeing/v2/company/startupboeing/historical/747-100_-200_-300_-SP_passenger.pdf#page=8",
+    "https://ntrs.nasa.gov/api/citations/19800016837/downloads/19800016837.pdf?attachment=true#page=9"
+  ]
+}

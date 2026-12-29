@@ -78,7 +78,7 @@
     { d: "12-17", y: 1903, link: "knowledge.html", t: { zh: "萊特兄弟「飛行者一號」完成首次有動力、可操控的飛行", en: "the Wright Flyer’s first powered, controlled flight", ja: "ライト兄弟「フライヤー号」初の動力・操縦飛行" } },
     { d: "07-27", y: 1949, link: "", t: { zh: "世界第一款噴射客機 de Havilland Comet 首飛", en: "the first flight of the de Havilland Comet, the first jet airliner", ja: "世界初のジェット旅客機デ・ハビランド コメット初飛行" } },
     { d: "04-09", y: 1967, link: "viewer.html?model=b737", t: { zh: "Boeing 737 首飛", en: "the Boeing 737’s first flight", ja: "ボーイング 737 初飛行" } },
-    { d: "02-09", y: 1969, link: "viewer.html?model=b744", t: { zh: "Boeing 747 首飛", en: "the Boeing 747’s first flight", ja: "ボーイング 747 初飛行" } },
+    { d: "02-09", y: 1969, link: "viewer.html?model=b741", t: { zh: "Boeing 747 首飛", en: "the Boeing 747’s first flight", ja: "ボーイング 747 初飛行" } },
     { d: "03-02", y: 1969, link: "viewer.html?model=concorde", t: { zh: "協和號首飛", en: "Concorde’s first flight", ja: "コンコルド初飛行" } },
     { d: "02-22", y: 1987, link: "viewer.html?model=a320", t: { zh: "Airbus A320 首飛", en: "the Airbus A320’s first flight", ja: "エアバス A320 初飛行" } },
     { d: "06-12", y: 1994, link: "viewer.html?model=b772", t: { zh: "Boeing 777 首飛", en: "the Boeing 777’s first flight", ja: "ボーイング 777 初飛行" } },

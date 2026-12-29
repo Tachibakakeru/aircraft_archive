@@ -82,7 +82,8 @@ class Barrel:
     number of edge vertices on the adjoining ring. Both sides use the
     same station list, even where a galley and a passenger door differ.
     """
-    def __init__(self):
+    def __init__(self,spacing=.206):
+        self.spacing=spacing
         self.halves={}
 
     def side(self,f,zones,cuts,bays):
@@ -91,7 +92,7 @@ class Barrel:
         N=80
         zones=sorted(set(zones+self.halves[-f][0]))
         stations=[x for a,b in zip(zones,zones[1:])
-                  for x in bd.steps(a,b,.053 if a<4.5 else .135 if b>zones[-1]-9 else .206)[:-1]]+[zones[-1]]
+                  for x in bd.steps(a,b,.053 if a<4.5 else .135 if b>zones[-1]-9 else self.spacing)[:-1]]+[zones[-1]]
         verts,faces=[],[]
         ends=[[],[]]
         for side,(_,doors,wells) in self.halves.items():

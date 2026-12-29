@@ -118,6 +118,7 @@ class Cabin(Equipment):
         self.aft=self.front-self.stations[-1]-self.pitch-(.36 if short else 1.00)
         code,width,self.height,self.sill,self.ww,self.wh=CROSS[typ]
         self.layout='333' if k in ('b773','b77l') else code
+        if upper:self.layout={'b743':'23','b74s':'32'}.get(k,self.layout)
         self.half=width/2
         self.wide=len(code)==3
         self.compact=typ in ('E1','E2','CRJ','Q','ATR','747U')
@@ -127,6 +128,9 @@ class Cabin(Equipment):
         if upper:margin=.14
         if typ in ('Q','ATR'):margin=.115
         if typ in ('DC9','ARJ','146','727','707'):margin=.117
+        if upper and k in ('b743','b74s'):
+            margin=.142
+            self.aisle=.576
         self.cell=(width-2*margin-(len(code)-1)*self.aisle)/sum(map(int,self.layout))
         self.blocks=[]
         z=-self.half+margin
@@ -354,7 +358,29 @@ class Cabin(Equipment):
         if d<0 and (not opened or stop>self.front-.1):
             self.bin_view=((x-.09,max(h-.45,self.floor+1.285),d*z+.96),(x,h+.145,d*(z+.094)))
 
+    def classic_insert(self):
+        # The independent scene and the portable cutaway share their seat
+        # geometry. A deep 747-400 ottoman does not fit a 38-inch pitch.
+        from arc_jumbo import upper_block, lounge_settee, transfer, Parts
+        kit=Kit()
+        def install(item,x):
+            transfer(kit,item,lambda u,v,w:(x-w,self.floor+v,u))
+        if self.k=='b741':
+            for side in (-1,1):
+                a=Parts()
+                lounge_settee(a,side,0)
+                install(a,self.front-.014)
+            self.add(kit,'lounge')
+            return
+        for side,n in zip((-1,1),self.layout):
+            chair=upper_block(self.k,side,int(n))
+            for dx in self.stations:install(chair,self.first-dx)
+        self.add(kit,'upper seating')
+
     def seating(self):
+        if self.upper and self.k in ('b741','b742','b743','b74s'):
+            self.classic_insert()
+            return
         a=Kit()
         floor=self.floor
         # A rounded, tapered upholstery section, progressing up the backrest.
@@ -490,6 +516,7 @@ class Cabin(Equipment):
             camera(('上層座椅','Upper seats','上階座席'),(upper.first-.74,y+1.24,upper.lanes[-1]+.075),
                    (upper.first-1.36*upper.pitch,y+.72,-upper.half+.47))
             config['upper']=dict(layout=upper.layout,rows=upper.count,pitch=decks.UPPER[self.k][4])
+            if self.k=='b741':config['upper']=dict(layout='lounge',rows=4,pitch=28.78)
         if self.k in decks.LOWER:
             for item,joint in self.items:
                 if joint is None:item['interior']=True

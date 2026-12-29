@@ -36,7 +36,7 @@ def set_pivot(key,delta):
     bpy.context.view_layer.update()
     for ob in pivot.children:ob.matrix_parent_inverse=pivot.matrix_world.inverted()
 
-def hardware(nose=True, trailing=None):
+def hardware(nose=True, trailing=None, steering_links=False):
     for key in d.RIG:
         if nose and key.startswith('nose_door'):
             set_pivot(key,(0,0,-.046 if 'leg' in key else -.156 if '_fwd' not in key else -.116))
@@ -70,6 +70,16 @@ def hardware(nose=True, trailing=None):
         u=Vector((min(.165,h*.072),0,0))
         for t in (.32,.4,.49,.56):
             rod('Oleo collar',a.lerp(b,t),a.lerp(b,t+.017),u.x*1.35,'steel','gear',key,20)
+        if steering_links and tag=='nose':
+            # The upper oleo ends at 1.72 m. Keep both scissor clevises
+            # on the turning lower sleeve, aft of the fixed lamp bridge.
+            for t in (.711,.867):
+                rod('Steering clevis',a.lerp(b,t),a.lerp(b,t+.018),.126,'steel','gear','steer_nose',20)
+                rod('Torque link',a.lerp(b,t+.009)-u*.58,a.lerp(b,.793)-u*1.49,.024,'control','gear','steer_nose')
+            for side in (-1,1):
+                tube('Steering hose',[a.lerp(b,t)+Vector((-.081,side*y,0)) for t,y in
+                     ((.32,.121),(.453,.169),(.551,.119))],.009,'dark','gear',key)
+            continue
         bend=a.lerp(b,.665)+u*1.86
         for end in (.56,.78):rod('Torque link',a.lerp(b,end),bend,.203*u.x,'control','gear',key)
         for side in [-1,1]:

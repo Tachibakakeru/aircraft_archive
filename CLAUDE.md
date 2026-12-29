@@ -714,3 +714,14 @@ A320neo 與 A321neo 共用建模程式。使用 Blender 依序執行 `tools/buil
 
 - 本機 252 型，250 型機體、2 型概念示意。新增、刪除、合併或更名機型時，**同一批更新家族頁**。以 `data/fleet.json` 機型 ID 比對，不以共用 ICAO 代號合併。維護 `variants.html` 手寫家族，或在 `tools/sync_variants.py` 的 SECTIONS 內指定新增機型的區段與家族，執行 `python tools/sync_variants.py` 後以 `python tools/sync_variants.py --check` 確認每型一個有效入口、無重複與失效的分類錨點。未收錄候選保留灰框。
 - MD-81、82、83、87、88、90-30 完成匯出後跑 `python tools/check_md_family.py`。對照外部與獨立客艙的座距、儀表遮罩及短艙邊條所屬鉸鏈，另檢查壓縮後三角面和忽略材質名稱的幾何簽章。這些檢查不能取代實拍比對、局部近照和可動網格的掃掠檢查。重建順序見 `models/blender/README.md`，分型與限制見 `models/blender/arc-classic.md`。
+
+## 747 Classic v523
+
+- 本機 256 型，254 型機體及兩個概念示意。b741、b742、b743、b74s 為 -100、客運 -200B、-300、747SP。家族頁定位用 `variants.html#classic747`。B74S 留給 747SP，Dreamlifter 使用 BLCF。家族變動仍需執行 `python tools/sync_variants.py --check`。
+- 外部依序執行 `tools/build_classic747.py`、`tools/fit_airlift_equipment.py`。兩艙用 `tools/arc_jumbo.py` 經 `tools/archive_interiors.py` 產生。必須等待機體客艙組裝完成，才跑壓縮網格、行李櫃等連動檢查。重建步驟和近似項目見 `models/blender/README.md`、`models/blender/arc-classic.md`。
+- 大型機有機腹主輪架時，分開檢查伸縮減震筒、套筒環與保持水平的輪梁。收輪 45% 至 100% 要涵蓋中途姿態及轉向，不能只檢查輪胎對艙門。多層客艙應檢查頂層踏板、平台、扶手、樓板開口與天花板。
+
+### 747 Classic 精修與多層客艙驗收 v524
+
+- `tools/arc_jumbo.py` 同時供獨立內裝及 `tools/passenger_cabins.py` 的機身內嵌座艙取用本型椅組，兩種輸出必須同步重建。機體、內裝、動件重建順序見 `models/blender/README.md`，四型座位示例與近似處見 `models/blender/arc-classic.md`。
+- 分型檢查不能只比名稱、塗色或排數。另比對去除排距與材質的座椅幾何，量左右扶手淨距，檢查出口前後通道、樓梯及工程師席視野。更換短艙時檢查扇葉間距、排氣錐重疊與鎖扣是否跟隨整流罩。

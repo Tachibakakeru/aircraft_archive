@@ -957,3 +957,17 @@ Commons originals, with display-only framing for detail views. See also the earl
 - [assets/reference/md80/series-23.jpg](https://commons.wikimedia.org/wiki/File:ARNOSD6_%284678401597%29.jpg) · Ostersund Photography from Östersund, Sweden · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
 - [assets/reference/md80/series-26.jpg](https://commons.wikimedia.org/wiki/File:Delta_Air_Lines_MD-88_N991DL_KCMH.JPG) · Ibagli · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 - [assets/reference/md80/series-29.jpg](https://commons.wikimedia.org/wiki/File:N935DN_-_McDonnell_Douglas_MD-90-30_-_Delta_Air_Lines_%2831936328950%29.jpg) · Colin Brown from St Ann, MO, USA · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+
+## Boeing 747 Classic · v523
+
+Commons files, unmodified. Detail framing in viewer only. 747-200 flight deck, engineer station, SAS interior and 747 gear are family examples.
+
+- [assets/reference/747classic/series-1.jpg](https://commons.wikimedia.org/wiki/File:Boeing_747-206B,_KLM_Royal_Dutch_Airlines_JP6103354.jpg) · Pedro Aragão · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- [assets/reference/747classic/series-2.jpg](https://commons.wikimedia.org/wiki/File:Swissair_Boeing_747-300_at_Zurich_Airport_in_May_1985_version2.jpg) · Eduard Marmet · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- [assets/reference/747classic/series-5.jpg](https://commons.wikimedia.org/wiki/File:B747-200SF_FE_Panel.JPG) · Leftright · [Public domain](https://commons.wikimedia.org/wiki/File:B747-200SF_FE_Panel.JPG)
+- [assets/reference/747classic/series-8.jpg](https://commons.wikimedia.org/wiki/File:Boeing_747_main_landing_gear.jpg) · Arpingstone · [Public domain](https://commons.wikimedia.org/wiki/File:Boeing_747_main_landing_gear.jpg)
+- [assets/reference/747classic/series-9.jpg](https://commons.wikimedia.org/wiki/File:Cockpit_of_Boeing_747-200_%28PH-BUK%29_at_Aviodrome_Lelystad.JPG) · Felix Stember · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- [assets/reference/747classic/series-10.jpg](https://commons.wikimedia.org/wiki/File:SAS_Boeing_747-B_Huge_Viking_Interior_of_cabin_%28cropped%29.jpg) · SAS Museet · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+- [assets/reference/747classic/series-15.jpg](https://commons.wikimedia.org/wiki/File:Bilstein_00645_Boeing_747_N753PA_Pan_American.jpg) · SDASM Archives · [Public domain](https://commons.wikimedia.org/wiki/File:Bilstein_00645_Boeing_747_N753PA_Pan_American.jpg)
+- [assets/reference/747classic/series-16.jpg](https://commons.wikimedia.org/wiki/File:Boeing_747-100_%28Pan_Am%29_%288664189574%29.jpg) · MercerMJ · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+- [assets/reference/747classic/series-21.jpg](https://commons.wikimedia.org/wiki/File:Iran_Air_747SP_at_LHR_%2824030737462%29.jpg) · G B_NZ · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)

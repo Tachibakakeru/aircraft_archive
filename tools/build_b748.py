@@ -41,7 +41,7 @@ kit=Gear()
 NOSE=(3.667,8.543,1.059)
 MAIN=((34.363+DM),(37.357+DM),kit.outer)
 BODY=((37.39+DM),(40.64+DM),3.153)
-def body_truck(f,tag):
+def body_truck(f,tag,strut=None):
     # Mounted behind wing gear. The trunnion rotates forward as the
     # leg shortens, and a parallel link keeps the truck horizontal.
     key='gear_body_'+tag
@@ -52,14 +52,16 @@ def body_truck(f,tag):
     angle=rad(39.65)
     delta=origin-center
     d.joint(key,origin,(0,1,0),-angle,'gear','gear',motion=d.GEAR_TRAVEL)
-    rod('Body upper barrel',origin,origin-.179*delta,.179,'trim','gear',key)
-    for i in (.084,.115,.15):
-        rod('Body torque collar',origin-i*delta,origin-(i+.017)*delta,.201,'steel','gear',key)
+    if strut is None:
+        rod('Body upper barrel',origin,origin-.179*delta,.179,'trim','gear',key)
+        for i in (.084,.115,.15):
+            rod('Body torque collar',origin-i*delta,origin-(i+.017)*delta,.201,'steel','gear',key)
     # Motion synchronized to fore-aft travel to keep the front tyres clear
     # of the transverse diaphragm throughout the swing.
     seq=[(0,0),(.15,0),(.28,.443),(.407,.779),(.60,.956),(.8,1),(1,1)]
     slide(slider,'gear','gear',tuple(.589*delta),key,seq)
-    rod('Sliding leg',center,center+.46*delta,.134,'steel','gear',slider)
+    if strut:strut(origin,delta,key,slider,tag,seq)
+    else:rod('Sliding leg',center,center+.46*delta,.134,'steel','gear',slider)
     d.joint(level,center,(0,1,0),angle,'gear','gear',parent=slider,motion=d.GEAR_TRAVEL)
     oval('Body knuckle',center,(.197,.181,.187),'steel','gear',level)
     d.joint(steer,center,d.UP,rad(-13),'steer','gear',parent=level,
@@ -135,6 +137,22 @@ class Wing:
         panels.open_wheel_bay(ob,*MAIN,kit.crown+.061)
         panels.open_wheel_bay(ob,*MAIN[:2],3.183,kit.roof_h)
         panels.open_wheel_bay(ob,*BODY,4.736)
+    def leading(self,w,tag,extent,inner_end=11.24):
+        for n,(a,b,total) in enumerate(((4.376,inner_end,3),(12.636,extent,5),(21.935,29.45,6))):
+            ends=span(a,b,total)
+            for i,(u,v) in enumerate(zip(ends,ends[1:])):
+                k=f'krueger_{tag}_{n}_{i}'
+                u+=.054
+                v-=.054
+                p,q=[w.point(y,.016,-1,-.044) for y in (u,v)]
+                d.joint(k,p,q-p,rad(119 if not n else 126),'slats','wing',
+                    probe=w.point((u+v)/2,.117,-1),want=d.DOWN)
+                skin=[[w.point(y,t,-1,z) for z,s in [(-.029,1),(-.058,-1)] for t in span(.016,.129,14)[::s]]
+                      for y in span(u,v,7)]
+                strip('Krueger leaf',skin,'control','wing',k,True,True)
+        for a,b in [(11.254,11.338),(13.401,13.475),(21.82,21.89)]:
+            w.solid('Hinge cap',[a,b],.702,.735,'white','wing')
+
     def finish(self,w,f,tag):
         rows=[]
         for t in span(0,1,40):
@@ -162,20 +180,7 @@ class Wing:
                     for u in (1,-1) for x in span(0,1,26)[::u]])
         strip('LCF tip' if LCF else 'Winglet' if SHORT else 'Raked wingtip',rows,'white','wingtip',None,True,True)
         oval('Wing light',P(w.le(29.516)+2.312,f*32.021,w.height(32.021)) if LCF else P(46.93,f*31.52,7.83) if SHORT else P(54.666,f*33.96,w.height(33.96)),(.219,.085,.061),'red' if f>0 else 'green','wingtip')
-        for n,(a,b,total) in enumerate(((4.376,11.24,3),(12.636,19.91 if SHORT else 20.34,5),(21.935,29.45,6))):
-            ends=span(a,b,total)
-            for i,(u,v) in enumerate(zip(ends,ends[1:])):
-                k=f'krueger_{tag}_{n}_{i}'
-                u+=.054
-                v-=.054
-                p,q=[w.point(y,.016,-1,-.044) for y in (u,v)]
-                d.joint(k,p,q-p,rad(119 if not n else 126),'slats','wing',
-                    probe=w.point((u+v)/2,.117,-1),want=d.DOWN)
-                skin=[[w.point(y,t,-1,z) for z,s in [(-.029,1),(-.058,-1)] for t in span(.016,.129,14)[::s]]
-                      for y in span(u,v,7)]
-                strip('Krueger leaf',skin,'control','wing',k,True,True)
-        for a,b in [(11.254,11.338),(13.401,13.475),(21.82,21.89)]:
-            w.solid('Hinge cap',[a,b],.702,.735,'white','wing')
+        self.leading(w,tag,19.91 if SHORT else 20.34)
         if LCF:
             from transport456 import triple_slot
             triple_slot(w, tag, self.geometry()[9], self.stroke)
