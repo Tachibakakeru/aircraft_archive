@@ -15,7 +15,7 @@ let idA = "b738", idB = "a320";
 let pickerA = null, pickerB = null;
 
 (async () => {
-  fleet = await (await fetch("data/fleet.json?v=509")).json();
+  fleet = await (await fetch("data/fleet.json?v=512")).json();
   fleet.aircraft.sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true, sensitivity: "base" }));
 
   const params = new URLSearchParams(location.search);
@@ -38,7 +38,7 @@ let pickerA = null, pickerB = null;
 
 async function loadData(id){
   if (dataCache[id]) return dataCache[id];
-  const d = await (await fetch(`data/${id}.json?v=507`)).json();
+  const d = await (await fetch(`data/${id}.json?v=512`)).json();
   dataCache[id] = d;
   return d;
 }
@@ -63,7 +63,7 @@ function renderPickers(){
 function craftHeadHtml(id){
   const m = craftMeta(id);
   return `<div class="vs-head">
-    <img class="vs-head-thumb" src="${m.thumb}" alt="${m.name}">
+    <img class="vs-head-thumb" src="${m.thumb.split("?")[0]}?v=512" alt="${m.name}">
     <h2>${m.name}</h2>
     <div class="vs-head-mfr">${m.manufacturer.toUpperCase()}</div>
     <a class="vs-head-link" href="viewer.html?model=${id}">3D ↗</a>
@@ -82,7 +82,7 @@ function partCardHtml(id, pid){
   const images = part.images || [];
   const imgHtml = images.length
     ? `<div class="vs-card-gallery">${images.map(img => `<figure class="vs-card-fig">
-        <img src="${img.src}" alt="${F(img.caption) || F(part.name)}" loading="lazy">
+        <img ${Array.isArray(img.viewBox) ? 'data-frame="' + img.viewBox.map(Number).join(',') + '"' : ''} src="${img.src}" alt="${F(img.caption) || F(part.name)}" loading="lazy">
         ${(F(img.caption) || img.source) ? `<figcaption>${F(img.caption) || ""}${img.source ? `<a href="${img.source}" target="_blank" rel="noopener noreferrer">${I18N.t("media.source")}</a>` : ""}${img.licenseUrl && img.license ? `<a href="${img.licenseUrl}" target="_blank" rel="noopener noreferrer">${img.license}</a>` : ""}</figcaption>` : ""}
       </figure>`).join("")}</div>`
     : `<div class="vs-card-fig vs-card-fig-empty">${I18N.t("versus.noimage")}</div>`;
@@ -119,6 +119,9 @@ function render(){
     </div>`;
   });
   $("vs-rows").innerHTML = html;
+  $("vs-rows").querySelectorAll("img[data-frame]").forEach(img => {
+    framePartPhoto(img, img.dataset.frame.split(",").map(Number));
+  });
 }
 
 /* F6 VS 進場：兩架機型從左右兩側滑進來對峙，中間的「VS」隨後重重蓋下；換其中一架時只有那一側重新進場。

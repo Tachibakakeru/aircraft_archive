@@ -1,0 +1,559 @@
+{
+  "interior": "airliner",
+  "title": "De Havilland Canada Dash 8-300",
+  "sub": {
+    "zh": "渦輪螺旋槳 · 點擊機體部位查看解說",
+    "en": "Turboprop · Select a part to explore",
+    "ja": "ターボプロップ · 部位を選んで解説を表示"
+  },
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ],
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "en": "OVERALL PROFILE",
+      "summary": {
+        "zh": "Dash 8-300 的客艙加長，翼展增至 27.43 公尺。這裡採 DHC-8-311。",
+        "en": "The -300 stretches the cabin and increases the span to 27.43 m. This example is a DHC-8-311.",
+        "ja": "-300では客室を延長し翼幅を27.43 mに拡大。ここではDHC-8-311を示します。"
+      },
+      "fact": {
+        "zh": "比前兩代長 3.43 公尺，發動機到機尾之間多了一段客艙。",
+        "en": "The fuselage is 3.43 m longer. Notice the extra windows between the engines and tail.",
+        "ja": "全長が3.43 m長くなり、エンジンから尾翼の間に客室窓が増えます。"
+      },
+      "specs": [
+        [
+          "全長",
+          "25.68 m"
+        ],
+        [
+          "典型座位數",
+          "50"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/regional/Dash-8-300.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:C-GTAG_landing_in_Vancouver.jpg",
+          "author": "Biggerben",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "viewBox": [
+            4,
+            102,
+            1192,
+            545,
+            1200,
+            800
+          ],
+          "caption": {
+            "zh": "整體外型 · 實拍 · Dash 8-300 · Biggerben",
+            "en": "Overall profile · Photo · Dash 8-300 · Biggerben",
+            "ja": "全体外観 · 実機 · Dash 8-300 · Biggerben"
+          }
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "COCKPIT",
+      "summary": {
+        "zh": "兩側飛行與航向顯示器上下排列，中央有成對的發動機圓表，左右兩席各有駕駛盤。",
+        "en": "Flight and heading displays are vertically paired. Round engine instruments occupy the centre between two control columns.",
+        "ja": "飛行・方位表示器は上下に並び、左右の操縦桿の間にエンジン用丸形計器があります。"
+      },
+      "fact": {
+        "zh": "這是傳統型 EFIS 配置示例。對照照片為 Widerøe 的 DHC-8-103，實際航電會依改裝而異。",
+        "en": "This example shows classic EFIS. The photo is a Widerøe DHC-8-103. Avionics vary with retrofits.",
+        "ja": "従来型EFISの展示例で、写真はヴィデローのDHC-8-103です。改修で計器構成は変わります。"
+      },
+      "specs": [],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/regional/Dash-8-311-deck.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Dash_8-300_cockpit.jpg",
+          "license": "GFDL 1.2",
+          "licenseUrl": "assets/reference/regional/GFDL-1.2.txt",
+          "author": "Jan Harald Olsen",
+          "caption": {
+            "zh": "駕駛艙 · 實拍 · DHC-8-311 · LN-WFC · Jan Harald Olsen",
+            "en": "Cockpit · Photo · DHC-8-311 · LN-WFC · Jan Harald Olsen",
+            "ja": "コックピット · 実機写真 · DHC-8-311 · LN-WFC · Jan Harald Olsen"
+          }
+        }
+      ]
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "en": "COCKPIT WINDOWS",
+      "summary": {
+        "zh": "駕駛艙前窗沿短機鼻後緣斜上升，側窗往後銜接機身。",
+        "en": "The flight deck windows rise behind the short nose. Side glazing follows the fuselage contour.",
+        "ja": "短い機首から前面窓が立ち上がり、側窓が胴体へと続きます。"
+      },
+      "fact": {
+        "zh": "三代機鼻外觀接近，判斷長短型時還要看機翼前後的機身。",
+        "en": "The three versions share a similar nose. Compare the barrel on either side of the wing to identify the stretch.",
+        "ja": "3型は機首が似ています。長胴型を判別するには主翼の前後も見てください。"
+      },
+      "specs": [],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/regional/Dash-8-300.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:C-GTAG_landing_in_Vancouver.jpg",
+          "author": "Biggerben",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "viewBox": [
+            0,
+            247,
+            339,
+            251,
+            1200,
+            800
+          ],
+          "caption": {
+            "zh": "駕駛艙外窗 · 實拍 · Dash 8-300 · Biggerben",
+            "en": "Cockpit windows · Photo · Dash 8-300 · Biggerben",
+            "ja": "コックピット窓 · 実機 · Dash 8-300 · Biggerben"
+          }
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "FUSELAGE",
+      "summary": {
+        "zh": "以 50 席配置為例，客艙每排左右各兩席，後方設行李艙。",
+        "en": "The 50-seat example uses two seats on each side of the aisle with baggage aft.",
+        "ja": "50席仕様では通路の両側に2席ずつ並び、後方に荷物室があります。"
+      },
+      "fact": {
+        "zh": "左前門自帶登機梯。從左側還能看到尾段的行李艙門。",
+        "en": "The front left door has integral steps. Look aft on the same side for the baggage door.",
+        "ja": "左前方のドアは階段を兼ね、同じ側の後方に荷物扉があります。"
+      },
+      "specs": [
+        [
+          "典型座位數",
+          "50"
+        ],
+        [
+          "經濟艙配置",
+          "2 + 2"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/regional/Dash-8-300.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:C-GTAG_landing_in_Vancouver.jpg",
+          "author": "Biggerben",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "viewBox": [
+            171,
+            255,
+            747,
+            247,
+            1200,
+            800
+          ],
+          "caption": {
+            "zh": "機身 · 實拍 · Dash 8-300 · Biggerben",
+            "en": "Fuselage · Photo · Dash 8-300 · Biggerben",
+            "ja": "胴体 · 実機 · Dash 8-300 · Biggerben"
+          }
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎",
+        "en": "Engine",
+        "ja": "エンジン"
+      },
+      "en": "ENGINE",
+      "summary": {
+        "zh": "這架 DHC-8-311 採兩具 PW123，各帶動四葉螺旋槳。",
+        "en": "Two PW123 engines drive four-blade propellers on this DHC-8-311.",
+        "ja": "このDHC-8-311はPW123を2基搭載し、4枚羽根のプロペラを駆動します。"
+      },
+      "fact": {
+        "zh": "從斜前方看槳轂下的進氣口。沿短艙往後看，主起落架也藏在同一結構。",
+        "en": "Look below the spinner for the intake. The nacelle continues aft to house the main leg.",
+        "ja": "スピナー下の空気取入口からナセルを後方へたどると主脚の収納部があります。"
+      },
+      "specs": [
+        [
+          "型號",
+          "P&WC PW123"
+        ],
+        [
+          "數量",
+          "2"
+        ],
+        [
+          "螺旋槳",
+          "Hamilton Sundstrand 14SF × 2"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/regional/Dash-8-300.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:C-GTAG_landing_in_Vancouver.jpg",
+          "author": "Biggerben",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "viewBox": [
+            421,
+            169,
+            329,
+            400,
+            1200,
+            800
+          ],
+          "caption": {
+            "zh": "引擎 · 實拍 · Dash 8-300 · Biggerben",
+            "en": "Engine · Photo · Dash 8-300 · Biggerben",
+            "ja": "エンジン · 実機 · Dash 8-300 · Biggerben"
+          }
+        }
+      ]
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "WINGTIP",
+      "summary": {
+        "zh": "外翼向翼尖收窄，末端是圓弧形的收邊。",
+        "en": "The outer panel narrows towards a rounded end cap.",
+        "ja": "外翼は先端に向かって細くなり、翼端は丸みを帯びます。"
+      },
+      "fact": {
+        "zh": "從上方觀察翼尖和最外側副翼之間的固定部分。",
+        "en": "Look down at the fixed tip beyond the aileron.",
+        "ja": "上から補助翼の外側にある固定翼端を確認できます。"
+      },
+      "specs": [],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/regional/Dash-8-300.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:C-GTAG_landing_in_Vancouver.jpg",
+          "author": "Biggerben",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "viewBox": [
+            796,
+            82,
+            397,
+            251,
+            1200,
+            800
+          ],
+          "caption": {
+            "zh": "翼尖 · 實拍 · Dash 8-300 · Biggerben",
+            "en": "Wingtip · Photo · Dash 8-300 · Biggerben",
+            "ja": "翼端 · 実機 · Dash 8-300 · Biggerben"
+          }
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "WING",
+      "summary": {
+        "zh": "高翼下方的短艙把襟翼分成內外兩段，外側另有滾轉控制面。",
+        "en": "The nacelles interrupt the flap line below the high wing. Roll controls lie farther out.",
+        "ja": "高翼下のナセルでフラップが内外に分かれ、外側にはロール操縦面があります。"
+      },
+      "fact": {
+        "zh": "展開襟翼時，從後下方看滑軌整流罩和襟翼之間的間距。",
+        "en": "Extend the flaps and look up from aft to see the clearance above the track fairings.",
+        "ja": "後ろ下方から、フラップ展開時のレールフェアリングとのすき間を確認できます。"
+      },
+      "specs": [
+        [
+          "翼展",
+          "27.43 m"
+        ],
+        [
+          "機翼面積",
+          "56.1 m²"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/regional/Dash-8-300.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:C-GTAG_landing_in_Vancouver.jpg",
+          "author": "Biggerben",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "viewBox": [
+            393,
+            82,
+            800,
+            420,
+            1200,
+            800
+          ],
+          "caption": {
+            "zh": "主翼 · 實拍 · Dash 8-300 · Biggerben",
+            "en": "Wing · Photo · Dash 8-300 · Biggerben",
+            "ja": "主翼 · 実機 · Dash 8-300 · Biggerben"
+          }
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "VERTICAL STABILIZER",
+      "summary": {
+        "zh": "高聳的垂尾前緣向前延伸至機背，後方為方向舵。",
+        "en": "The fin blends into the upper fuselage through a dorsal fillet, with a rudder aft.",
+        "ja": "垂直尾翼前縁は胴体上面に連なり、後縁に方向舵があります。"
+      },
+      "fact": {
+        "zh": "垂尾頂部的流線形整流罩位於水平尾翼的中央。",
+        "en": "A streamlined fairing caps the fin at the centre of the tailplane.",
+        "ja": "垂直尾翼上端のフェアリングは水平尾翼の中央にあります。"
+      },
+      "specs": [],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/regional/Dash-8-300.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:C-GTAG_landing_in_Vancouver.jpg",
+          "author": "Biggerben",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "viewBox": [
+            639,
+            153,
+            357,
+            306,
+            1200,
+            800
+          ],
+          "caption": {
+            "zh": "垂直尾翼 · 實拍 · Dash 8-300 · Biggerben",
+            "en": "Vertical stabilizer · Photo · Dash 8-300 · Biggerben",
+            "ja": "垂直尾翼 · 実機 · Dash 8-300 · Biggerben"
+          }
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "HORIZONTAL STABILIZER",
+      "summary": {
+        "zh": "水平尾翼固定在垂尾頂端附近，形成 T 形輪廓。",
+        "en": "The high-mounted tailplane forms a T above the rear fuselage.",
+        "ja": "垂直尾翼の上端付近に水平尾翼があり、T字型の輪郭を作ります。"
+      },
+      "fact": {
+        "zh": "從機尾觀察左右升降舵，再比對配平時整片安定面的角度變化。",
+        "en": "From behind, compare elevator movement with the change in stabilizer incidence during trim.",
+        "ja": "後方から左右の昇降舵の動きと、トリム時の安定板の角度変化を比較できます。"
+      },
+      "specs": [],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/regional/Dash-8-300.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:C-GTAG_landing_in_Vancouver.jpg",
+          "author": "Biggerben",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "viewBox": [
+            661,
+            153,
+            325,
+            216,
+            1200,
+            800
+          ],
+          "caption": {
+            "zh": "水平尾翼 · 實拍 · Dash 8-300 · Biggerben",
+            "en": "Horizontal stabilizer · Photo · Dash 8-300 · Biggerben",
+            "ja": "水平尾翼 · 実機 · Dash 8-300 · Biggerben"
+          }
+        }
+      ]
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "LANDING GEAR",
+      "summary": {
+        "zh": "長主腳從左右發動機短艙向下伸出，收起時輪胎向後折入短艙。",
+        "en": "The tall main legs extend from the nacelles and fold aft for stowage.",
+        "ja": "長い主脚は左右のナセルから伸び、後方へ折りたたんで格納します。"
+      },
+      "fact": {
+        "zh": "從機頭正面看，兩組主輪的間距比 ATR 42 寬。兩者都採高翼，主腳收納位置卻不同。",
+        "en": "From ahead, the main legs are farther apart than on the ATR 42. Both have high wings but different gear bays.",
+        "ja": "正面から見ると主脚間隔はATR 42より広くなります。どちらも高翼でも脚の収納位置が異なります。"
+      },
+      "specs": [
+        [
+          "主輪距",
+          "7.87 m"
+        ],
+        [
+          "軸距",
+          "10.00 m"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/regional/Dash-8-300.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:C-GTAG_landing_in_Vancouver.jpg",
+          "author": "Biggerben",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "viewBox": [
+            200,
+            314,
+            518,
+            313,
+            1200,
+            800
+          ],
+          "caption": {
+            "zh": "起落架 · 實拍 · Dash 8-300 · Biggerben",
+            "en": "Landing gear · Photo · Dash 8-300 · Biggerben",
+            "ja": "着陸装置 · 実機 · Dash 8-300 · Biggerben"
+          }
+        }
+      ]
+    }
+  },
+  "sources": [
+    "https://www.caa.co.uk/Documents/Download/3934/ca692457-336e-4190-840e-cd26cf498935/3941",
+    "https://dehavillandportal.com/assets/public-documents/D8300-APM.pdf",
+    "https://heritage.baesystems.com/page/de-havilland-canada-dhc-8-dash-8"
+  ],
+  "specifications": {
+    "機組員與載客": [
+      [
+        "駕駛員",
+        "2"
+      ],
+      [
+        "典型座位數",
+        "50"
+      ],
+      [
+        "經濟艙配置",
+        "2 + 2"
+      ]
+    ],
+    "尺寸": [
+      [
+        "全長",
+        "25.68 m"
+      ],
+      [
+        "翼展",
+        "27.43 m"
+      ],
+      [
+        "機高",
+        "7.49 m"
+      ],
+      [
+        "主輪距",
+        "7.87 m"
+      ],
+      [
+        "軸距",
+        "10.00 m"
+      ],
+      [
+        "機翼面積",
+        "56.1 m²"
+      ]
+    ],
+    "重量": [
+      [
+        "最大起飛重量（MTOW）",
+        "18,643 kg"
+      ],
+      [
+        "最大落地重量（MLW）",
+        "18,144 kg"
+      ],
+      [
+        "最大零燃油重量（MZFW）",
+        "16,874 kg"
+      ]
+    ],
+    "發動機": [
+      [
+        "型號",
+        "P&WC PW123"
+      ],
+      [
+        "數量",
+        "2"
+      ],
+      [
+        "螺旋槳",
+        "Hamilton Sundstrand 14SF × 2"
+      ]
+    ]
+  }
+}

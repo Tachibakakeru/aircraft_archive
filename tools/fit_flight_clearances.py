@@ -12,7 +12,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from sync_flight_motion import M,read,curves,stem
 C5={'c5m','c5c','c5a','c5b'}
 ROOTS={'da20':1.902,'da40':1.885,'velise':2.136}
-NOSE_LINES=set('b744 b762 b763 b763f b764 c909 cl3500 cl650 crj1000 crj700 crj900 dreamlifter g400 g500 g600 g700 g800 global5500 global6500 global7500 global8000'.split())
+NOSE_LINES=set('b744 b762 b763 b763f b764 c909 cl3500 cl650 crj100 crj200 crj1000 crj700 crj900 dreamlifter g400 g500 g600 g700 g800 global5500 global6500 global7500 global8000'.split())
 TABS={'bonanza','m350','m500'}
 TYPES=TABS|NOSE_LINES|C5|set(ROOTS)|{'a343','a346','a380','l410ng','bonanza','pilot100i'}
 def changes(k,s,e):

@@ -17,6 +17,7 @@ MODEL=ID
 # ACAP 2.2 / CRJ APM 00-02. Type, envelope, wheelbase, engine inlet,
 # passenger cutouts and lower hold stations (metres from nose).
 RANGES={'b772er':'777-200ER','b77l':'777-200LR','b77w':'777-300ER'}
+SHORT_CRJ=MODEL in ('crj100','crj200')
 RAKED=MODEL in ('b77l','b77w')
 VARIANTS={
  # Boeing D6-58329 Rev E and D6-58329-2 Rev G §2.2 / §2.5, GE engine options.
@@ -30,6 +31,9 @@ VARIANTS={
  'b773':('b77f',73.86,60.93,18.51,31.22,25.82,[6.13,20.7,32.21,45.23,61.87],9.64,51.07),
  'b788':('b78x',56.72,60.12,16.92,22.78,17.76,[5.86,14.45,33.56,42.95],8.86,36.58),
  'b789':('b78x',62.81,60.12,17.02,25.83,20.8,[5.86,17.5,39.41,49.09],8.86,42.68),
+ # CSP A-020 Fig 2. Second station locates the end of the window run.
+ 'crj100':('c909',26.77,21.23,6.20,11.40,16.89,[4.27,15.59],0,16.12),
+ 'crj200':('c909',26.77,21.23,6.20,11.40,16.89,[4.27,15.59],0,16.12),
  'crj700':('c909',32.48,23.25,7.51,15.01,21.77,[3.97,20.24],9.94,21.995),
  'crj900':('c909',36.24,24.85,7.35,17.37,25.51,[3.97,23.94],11.83,25.74),
  # CSP D-020 §00-02-02. Baseline airframe without optional aft service door.
@@ -60,6 +64,7 @@ if NEW:
     dl,dm=L-old[0],BASE-old[1]
     if REG:
         W,H,Z,NLG,TRACK,R,N=2.69,2.79,2.57,2.15,4.01,.4572,.26035
+if SHORT_CRJ:NLG,TRACK=2.19,4.04
 if MODEL=='crj1000':NLG,TRACK=2.23,4.07
 TIP=SPAN/2
 MID=NLG+BASE
@@ -80,6 +85,7 @@ if NEW:
     ENGINE=((lip,2.11,3.25,'CF34-8C',1.173,.877,28) if REG else
             (lip,9.61,2.91,'GE90',3.251,1.52,22) if RAKED else
             (lip,9.61,2.72,'GE90',3.124,1.46,22) if TWIN else (lip,*ENGINE[1:]))
+if SHORT_CRJ:ENGINE=(lip,2.24,3.03,'CF34-3A1' if MODEL=='crj100' else 'CF34-3B1',1.118,.718,28)
 # Curved crown meets the 787 four-window flight deck. Earlier Boeings and
 # C909 have a separate quarter window; do not wrap them in a black mask.
 nose_length=4.91 if REG else 6.4 if SMALL else 7.72 if TWIN else 7.95
@@ -124,6 +130,7 @@ if NEW:
     DOORS=entries
     CARGO=([(fwd,1.06,1.51,.5),(aft,1.09,2.105,.84)] if REG else
            [(fwd,2.67 if not SMALL else 2.25,Z-2.2,1.56),(aft,2.68 if not SMALL else 1.77,Z-2.16,1.51)])
+if SHORT_CRJ:CARGO=[(16.51,1.04,1.62,.86)]
 class Gear:
     axles=3 if TWIN else 1 if REG else 2
     reach=1.463 if X9 else 1.397 if TWIN else .95 if DREAM else .71 if SMALL else 0
@@ -155,6 +162,12 @@ BELLY=[(MID+s*W,r*W,kit.base+h*H,h*H) for s,r,h in
 BELLY=[(s,r,z+(1-min(1,h/(.27*H)))*.09,h*(.16 if i in (0,5) else .74 if i in (1,4) else 1)) for i,(s,r,z,h) in enumerate(BELLY)]
 if REG:
     BELLY=[(s if s<MID+2 else MID+2+(s-MID-2)*.51,r*(.73 if s>MID+2 else 1),z,h) for s,r,z,h in BELLY]
+
+if SHORT_CRJ:
+    # The 50-seat plug ends ahead of the wing. Keep the fairing out of
+    # the forward cabin and blend its leading end into the belly.
+    BELLY=[(min(MID-1.99,s+max(0,(MID-1.99-s)*.59)) if s<MID-1.99 else s,r,z,h)
+           for s,r,z,h in BELLY]
 
 def triple_seven_glass(side):
     # Stations and elevations estimated from Boeing drawings and frontal
@@ -236,11 +249,12 @@ def body():
         else:air.windows(side,layout)
         for j,s in enumerate(DOORS):
             if REG and j==1 and (NEW or side==1):continue
-            opening(hull,f'door{j}_{tag}',s,(.91 if side==1 else .61) if MODEL=='crj1000' else width,2.018 if NEW and REG else 2.49 if REG else Z+.30 if NEW and TWIN and j==2 and MODEL in ('b773','b77w') else Z-.36,1.22 if MODEL=='crj1000' and side!=1 else 1.78 if NEW and REG else 1.76 if REG else 1.995,side,stairs=NEW and REG and not j and side==1)
+            opening(hull,f'door{j}_{tag}',s,(.91 if side==1 else .61) if (MODEL=='crj1000' or SHORT_CRJ) else width,1.64 if SHORT_CRJ else 2.018 if NEW and REG else 2.49 if REG else Z+.30 if NEW and TWIN and j==2 and MODEL in ('b773','b77w') else Z-.36,1.22 if (MODEL=='crj1000' or SHORT_CRJ) and side!=1 else 1.78 if NEW and REG else 1.76 if REG else 1.995,side,stairs=NEW and REG and not j and side==1)
         if FREIGHT:continue
         # Representative exit layouts. The 767-300 uses the optional
         # extra forward doors plus one overwing pair. See legacy452.md.
         exits={'b762':[21.8],'b763':[24.86],'crj700':[14.32],'crj900':[16.03,16.83],'crj1000':[18.77,19.81]}.get(MODEL,[])
+        if SHORT_CRJ:exits=[10.98]
         for station in exits:
             # Take the frame and glazing from the actual fuselage section.
             for half,offset,col in [(.291,.015,'trim'),(.267,.019,'white')]:
@@ -249,26 +263,29 @@ def body():
                     h=(.483 if col=='trim' else .461)*math.sin(math.pi*(i/32-.5))
                     width_at_h=half-.066+math.sqrt(max(0,.066**2-max(0,abs(h)-.417)**2))
                     for sign in (-1,1):
-                        points.append(jets.shell(station+sign*width_at_h,(20 if REG else 14)+
+                        points.append(jets.shell(station+sign*width_at_h,(5 if SHORT_CRJ else 20 if REG else 14)+
                             math.degrees(math.asin(h/(H*.5))),side,offset))
                 d.mesh('Hatch frame',points,d.grid_faces(33,2,False,False),col,'fuselage')
-            oval=[jets.shell(station+.117*math.cos(rad(a)),(21 if REG else 14)+
+            oval=[jets.shell(station+.117*math.cos(rad(a)),(5 if SHORT_CRJ else 21 if REG else 14)+
                   (5.8 if REG else 3.32)*math.sin(rad(a)),side,.028) for a in range(0,360,8)]
             d.mesh('Exit window',oval,[tuple(range(len(oval)))],'glass','fuselage')
-        spacing=.747 if MODEL=='crj1000' else .49 if REG else .587 if DREAM else .587
+        if SHORT_CRJ:
+            # 13 apertures including the wing exit on the fifty-seat layout.
+            for i in range(-7,6):
+                if i:detail.cabin_pane(10.98+i*.747,side,5,.137,.151,.36)
+            continue
+        spacing=.747 if MODEL=='crj1000' else .49 if REG else .587
         s=DOORS[0]+width+.54
         while s<DOORS[-1]-.32:
             if all(not(q-.27<s<q+width+.28) for q in DOORS) and all(abs(s-e)>.48 for e in exits):
-                dy=7.55 if DREAM else 6 if REG else 4.64
-                pts=[jets.shell(s+(.173 if DREAM else .143)*math.cos(rad(a)),
-                      (21 if REG else 14)+dy*math.sin(rad(a)),side,.012) for a in range(0,360,12)]
-                d.mesh('Passenger window',pts,[tuple(range(12))],'glass','fuselage')
+                detail.cabin_pane(s,side,21 if REG else 14,.173 if DREAM else .143,
+                                  .160 if REG else .242 if DREAM else .206,.36 if REG else .418)
             s+=spacing
     if MODEL=='crj1000':
         # Two distinct lower hold doors on the left, CSP D-020 Fig 3.
         opening(hull,'hold_forward_2',13.53,1.07,1.515,.51,1,True)
         d.RIG['hold_forward_2']['channel']='cargo_fwd'
-    for key,values in zip(('cargo_fwd','cargo_aft'),CARGO):
+    for key,values in zip(('cargo_aft',) if SHORT_CRJ else ('cargo_fwd','cargo_aft'),CARGO):
         if NEW and REG:
             a,w,z,h=values
             opening(hull,key,a,w,z,h,1,True,inward=key=='cargo_aft')
@@ -276,6 +293,9 @@ def body():
                 # Plug hinges inside the upper sill. The cargo net is on
                 # the far wall of the baggage compartment below the pylon.
                 detail.plug(key,a,w,z,h)
+                if SHORT_CRJ:
+                    d.RIG[key]['angle']=rad(-64)
+                    detail.set_pivot(key,(0,0,-.078))
         else:opening(hull,key,*values,-1,True)
     if FREIGHT:
         opening(hull,'main_cargo',*((10.12,3.4,4.39,2.49) if SMALL else (40.68,3.72,5.09,3.05)),1,True)
@@ -288,7 +308,7 @@ class Wing:
         root=W*.604
         kink=5.21 if REG else ENGINE[1]
         tip=12.98 if REG else 32.0295 if X9 else 29.78 if TWIN else 26.54 if DREAM else 22.93
-        if NEW and REG:tip=10.28 if MODEL=='crj700' else 12.15 if MODEL=='crj1000' else 11.08
+        if NEW and REG:tip=10.03 if SHORT_CRJ else 10.28 if MODEL=='crj700' else 12.15 if MODEL=='crj1000' else 11.08
         start=MID-3.55 if NEW and REG else 13.1 if REG else ENGINE[0]-(.17 if SMALL else -.34)
         sweep=.44 if REG else .574 if SMALL else .655 if DREAM else .683
         le=lambda y:start+(y-root)*sweep
@@ -314,6 +334,7 @@ class Wing:
         if X9:
             # The outer slat ends inboard of the fixed wingtip-fold pin.
             slats[-1]=(slats[-1][0],tip-.125)
+        if SHORT_CRJ:slats=[]  # Fixed, heated leading edge
         tracks=[3.82] if REG else [kit.outer+.44]
         f=.896 if not REG else (.936 if NEW else .909)
         flap_edges=[(root,inner-.05,f,tracks),(outer+.06,stop,.804,[outer+(stop-outer)*v for v in ((.22,.76) if REG else (.14,.52,.86))])]
@@ -339,7 +360,9 @@ class Wing:
         verts=[]
         for i in range(25):
             t=i/24
-            if MODEL=='crj700':
+            if SHORT_CRJ:
+                u=t+.05*math.sin(math.pi*t)
+            elif MODEL=='crj700':
                 u=1-(1-t)**3
             elif MODEL=='crj1000':
                 u=t+.054*math.sin(math.pi*t)
@@ -348,7 +371,7 @@ class Wing:
             else:u=math.sin(t*math.pi/2) if REG else t
             v=t*(1-.22*(1-t)**3) if MODEL=='crj1000' else 1-math.cos(t*math.pi/2) if REG else t*t
             y=tip+.019+(TIP-tip-.019)*u
-            z=h(tip)+(1.21*v if REG else .12*u+.05*v)
+            z=h(tip)+(.81*v if SHORT_CRJ else 1.21*v if REG else .12*u+.05*v)
             angle=rad(55*(1-(1-t)**6) if MODEL=='crj1000' else 88*(1-(1-t)**3) if MODEL=='crj700' else 48*(1-(1-t)**3) if MODEL=='crj900' else 79*t if REG else 0)
             l=le(tip)+(front-le(tip))*(.78*u+.22*v)
             chord=(te(tip)-le(tip))*(1-.83*t)
@@ -373,6 +396,7 @@ def tail():
     if NEW:
         front,back,leading,trailing,hs,ht=[s+dl for s in (front,back,leading,trailing,hs,ht)]
         if REG:base,front,back,leading,trailing,span,hs,ht,hz=3.42,L-8.52,L-3.32,L-4.1,L-1.97,4.27,L-4.56,L-1.84,FIN-.20
+        if SHORT_CRJ:base,front,back,leading,trailing,span,hs,ht,hz=3.18,L-8.12,L-3.28,L-3.75,L-1.98,3.10,L-4.30,L-1.86,FIN-.17
     def ramp(a,b): return lambda z:a+(b-a)*(z-base)/(FIN-base)
     v=d.Surface(ramp(front,leading),ramp(back,trailing),lambda z:0,lambda z:.095,UP,(0,1,0))
     v.solid('Vertical fin',[base,base+.49,FIN-.34,FIN],0,.683,'blue','vstab')
@@ -389,8 +413,8 @@ def engine(side):
     s,y,z,model,diam,axial,n=ENGINE
     if REG:
         if NEW:
-            d.extrude('Engine pylon aft',[(X(s+1.81),side*.78,z),(X(s+1.97),side*1.286,z),
-                      (X(s+2.86),side*1.28,z),(X(s+3.19),side*.81,z)],(0,0,.155),'white','engine')
+            d.extrude('Engine pylon aft',[(X(s+1.81),side*.78,z),(X(s+1.97),side*(1.77 if SHORT_CRJ else 1.286),z),
+                      (X(s+2.86),side*(1.75 if SHORT_CRJ else 1.28),z),(X(s+3.19),side*.81,z)],(0,0,.155),'white','engine')
         else:d.extrude('Engine pylon aft',[(X(s+3.3),side*1.27,z),(X(s+3.685),side*(y-.43),z),
                 (X(s+3.81),side*(y-.43),z),(X(s+3.97),side*1.27,z)],(0,0,.21),'white','engine')
         pylon=None
@@ -455,11 +479,15 @@ def build():
         detail.label()
         if REG:
             for tag in ('L','R'):
+                if SHORT_CRJ:
+                    detail.set_pivot('main_door_hinge_'+tag,(0,-.022 if tag=='L' else .022,-.022))
                 d.RIG['nose_door_fwd_'+tag]['travel']=(-.04,0,-.45)
     if NEW:
         for ob in d.OBJECTS:
             if REG and ob.name.startswith(('Moving flap track','Fixed flap track','Flap carriage')):
                 for v in ob.data.vertices:v.co.z-=.062
+            if SHORT_CRJ and ob.name.startswith('Wheel bay shoulder return'):
+                for v in ob.data.vertices:v.co.y*=1.013
             if REG and ob.name.startswith('main_door_inner'):
                 for v in ob.data.vertices:v.co.z-=.03
             if (MODEL in ('b772','b773') or MODEL in RANGES) and ob.name.startswith('Horizontal stabilizer'):
@@ -478,13 +506,14 @@ def build():
                 for v in ob.data.vertices:v.co.z-=.032
     d.recalc_normals()
     controls=jets.jet_controls()
+    if SHORT_CRJ:controls=[row for row in controls if row[0] not in ('slats','cargo_fwd')]
     if X9:controls.append(('wing_fold',c.tr('地面摺疊翼尖','Ground wingtip fold','地上での翼端折り畳み'),0))
     if FREIGHT:controls.append(('main_cargo',c.tr('主甲板貨艙門','Main deck cargo door','メインデッキ貨物扉'),0))
     le,te,h,tc,root,kink,tip,*_=Wing().geometry()
     s,y,z=ENGINE[:3]
     stations=dict(cockpit=(nose_length*.57,W*.385,Z+.19*H),windshield=(nose_length*.318,.46,Z+.155*H),
                   fuselage=(L*.26,0,Z+H*.5),wing=(le(TIP*.55)+1.7,TIP*.55,h(TIP*.55)+.29),
-                  wingtip=(le(tip)+1,tip+.3,h(tip)+.15),hstab=(L*.92,TIP*.156,8.25 if REG else Z+2),
+                  wingtip=(le(tip)+1,tip+.3,h(tip)+.15),hstab=(L*.92,TIP*.156,FIN-.14 if REG else Z+2),
                   vstab=(L*.89,0,FIN*.82),engine=(s+.71,y,z+.11),gear=(MID,TRACK/2,R))
     if TWIN:
         stations.update(cockpit=(2.59,1.58,6.19),windshield=(1.63,.57,6.29))
@@ -495,6 +524,6 @@ def build():
 
 if __name__=='__main__':
     build()
-    if MODEL in RANGES or MODEL=='crj1000':
+    if MODEL in RANGES or MODEL=='crj1000' or SHORT_CRJ:
         from export_blender_glb import export
         export()

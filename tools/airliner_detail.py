@@ -1,6 +1,16 @@
 """Hardware for the classic fleet. Coordinates in metres, local X forward."""
 from airframe_parts import *
+import math
 import build_e195e2_blender as jets
+
+def cabin_pane(station,side,angle,hw,hh,corner=.39,offset=.010):
+    """Project the seal and the glazing separately onto the loft, even aft of the taper."""
+    if 'ink' not in d.M:d.M['ink']=c.material('Window gasket',(.084,.108,.125),.10)
+    def project(s,z,depth):
+        h=c.profile(jets.HULL,s)[2]
+        return jets.shell(s,angle+math.degrees(math.asin(z/h)),side,depth)
+    pane('Passenger window',project,[(station-hw,-hh),(station+hw,-hh),
+        (station+hw,hh),(station-hw,hh)],'fuselage',radius=corner,off=offset)
 
 def wheel(name,centre,key,r,w):
     x,y,z=centre

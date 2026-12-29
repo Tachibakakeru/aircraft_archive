@@ -1497,3 +1497,21 @@ node tools/check_takeoff.cjs ../models_src/qa309/node_modules/three/build/three.
 ### 機內推力台（v496）
 
 [操作、範圍及逐型取材](thrust-controls.md) 包含 177 型機內推力操作和 123 型反推／反槳。A350-900 獨立 GLB 亦含兩支活動反推柄。
+
+## ATR 42、CRJ100／200、Dash 8 早期型與前批舷窗（v512）
+
+本批以實機公開資料和實拍圖建立展示用模型。各型另有三語資料、實拍來源與影像授權，見 `data/<id>.json` 和 [實機照片署名](../../assets/reference/ATTRIBUTION.md)。機體來源及原有授權沿用各自的上游紀錄。
+
+| 構型 | 參考 | 主要辨識及建模範圍 |
+|---|---|---|
+| 42-200、-300、-320 | [EASA 型別證書](https://www.easa.europa.eu/en/downloads/7358/en)、[ATR -300](https://www.atr-aircraft.com/wp-content/uploads/2020/07/42-300.pdf)、[-320](https://www.atr-aircraft.com/wp-content/uploads/2020/07/42-320.pdf) | 四葉 14SF、傳統 EFIS。-200 與 -300 機體相同，按核准重量區分，-200 外觀採 -300 圖片明示參照。 |
+| 42-400、-500、-600 | 同一 EASA 證書、[ATR -500](https://www.atr-aircraft.com/wp-content/uploads/2020/07/42-500.pdf)、[-600](https://www.atr-aircraft.com/wp-content/uploads/2020/07/Factsheets_-_ATR_42-600.pdf) | 六葉 568F。-400 用 PW121A，-500 用 PW127E，-600 取 PW127M 及五面顯示器構型。-600 為改進型商業名稱。 |
+| CRJ100／200 | [Bombardier APM，第 2 章](https://customer.aero.bombardier.com/webd/BAG/CustSite/BRAD/RACSDocument.nsf/51aae8b2b3bfdf6685256c300045ff31/ec63f8639ff3ab9d85257c1500635bd8/%24FILE/ATT1ES4H.pdf/CRJ200APMR8.pdf#page=25) | 短機身、每側一個翼上出口、固定前緣、六面顯示器。兩型共用同一基本機體，採 CF34-3A1 及 -3B1。 |
+| DHC-8-102／202／311 | [CAA 證書](https://www.caa.co.uk/Documents/Download/3934/ca692457-336e-4190-840e-cd26cf498935/3941)、機場規劃手冊 [100](https://dehavillandportal.com/assets/public-documents/D8100-APM.pdf)、[200](https://dehavillandportal.com/assets/public-documents/D8200-APM.pdf)、[300](https://dehavillandportal.com/assets/public-documents/D8300-APM.pdf) | 兩種機身長度，依構型設定翼展、軸距、槳盤、逃生窗及起落架。四葉槳，主架收入短艙。採用原廠文件所列代表尺寸，文件版本的地面高度及尺寸進位有差異。 |
+
+### 重建與複查
+
+1. ATR 42 用既有 FlightGear 衍生機體（GPL-3.0）。用 Python 以二進位保存 `subprocess.check_output(['git','show','fbaaced:models/atr42.json'])` 至工作目錄的 `atr42base.json`。執行 `python tools/build_atr_family.py <工作目錄>/atr42base.json` 後再逐架以 Blender 執行 `tools/build_an225_blender.py -- <id>`。不可把已完成舷窗或座艙的成品當成來源再加工，也避免用舊 `build_atr42.py` 覆蓋新版 -500。
+2. 背景 Blender 逐架執行 `tools/build_dash8.py`、`tools/build_widebody_c909.py`（CRJ、777）、`tools/build_airbus_quad.py`（A340）或 `tools/build_e175_blender.py`（E195），以 `-- <id>` 傳入。CRJ 先保存當次輸出至 `beforeFit` 後用 `tools/fit_flight_clearances.py` 處理前架淨空。將三種輸出按原路徑放入基底目錄，設定 `SKY_EQUIPMENT_BASE`，再以 `tools/fit_airlift_equipment.py` 補艙段。駕駛艙與獨立客艙執行 `python tools/airliner_interiors.py <ids...>`，再用 Blender 執行 `tools/export_executive_interiors.py -- <ids...>`。
+3. 網頁姿態由 `tools/flight_poses.cjs` 取得。依序執行 `scan_flight_motion.py`、`sync_flight_motion.py`、`check_regional_windows.py`、`check_passenger_cabins.py`、`check_engine_access.py` 與艙內視線和匯出檢查。用 `make_thumb.py <src> <dst> --depth --elevation=-6` 輸出本批渦槳機縮圖，噴射機使用 10 度。新增型號時重建剪影與盤點。
+4. 本批重核 A340-200／500、777-200ER／200LR／300ER、E195、CRJ1000。玻璃與密封圈使用完整的圓角輪廓。舷窗測試從一般客艙玻璃的頂點及三角面中心向外尋找壓力殼遮擋，不涵蓋所有觀察角度、貼圖反光或艙門小窗。機身內嵌與獨立客艙均取代表性座段。引擎內部、儀表邏輯、輪艙門展開角和鉸鏈外罩依公開外觀近似，實際營運座數、封窗及改裝可能不同。

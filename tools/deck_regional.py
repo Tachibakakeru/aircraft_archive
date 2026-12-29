@@ -30,7 +30,7 @@ CRJ = Deck('Pro Line 4', 'CRJ', 1.032, .534, 1.835, .766, .52, .40, .818, 'suede
 ARJ = Deck('Pro Line 21', 'ARJ21', 1.16, .60, 1.94, .85, .515, .63, .905, 'fog', 'sand', 'blue')
 C919 = Deck('AVIAGE SYSTEMS', 'C919', 1.272, .626, 2.01, 1.00, .47, .68, 1.018, 'bay', 'bone', 'ash')
 TYPES = dict(e170=E1, e175=E1, e190=E1, e195=E1, e190e2=E2, e195e2=E2,
-             crj700=CRJ, crj900=CRJ, crj1000=CRJ, c909=ARJ, c919=C919)
+             crj100=CRJ, crj200=CRJ, crj700=CRJ, crj900=CRJ, crj1000=CRJ, c909=ARJ, c919=C919)
 SIDES = (-1, 1)
 
 
@@ -351,7 +351,11 @@ def _panel(o,d):
         for j in SIDES:
             _push(a,j*.023,.729,-.693)
     else:
-        screen('standby',0,.886,.075,.074)
+        if o.id in ('crj100','crj200'):
+            for i in range(3):
+                _dial(a,0,.972-.078*i,-.669,.035)
+        else:
+            screen('standby',0,.886,.075,.074)
         _gear(a,0,.713)
     # Flight guidance strip. The E-Jet mode selectors have no separate
     # large speed/altitude readouts. C919's digital windows sit above knobs.

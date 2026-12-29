@@ -31,7 +31,7 @@ def _spec(k):
     if k.startswith('atr'):
         return dict(mode='ga', gates=[[0,'FI'],[.78,'TO'],[1,'MAX PWR']],
                     reverse='beta', aft=.47)
-    if k=='q400':
+    if k in ('dh8a','dh8b','dh8c','q400'):
         return dict(mode='ga', gates=[[0,'FLIGHT IDLE'],[.92,'RATING'],[1,'MAX']],
                     reverse='beta', aft=.47)
     if k=='bae146':
@@ -274,7 +274,7 @@ def _classic(k, q):
     y,z=q.origin[1:]
     bae=k=='bae146'
     atr=k.startswith('atr')
-    turb=atr or k=='q400'
+    turb=atr or k in ('dh8a','dh8b','dh8c','q400')
     r=.258 if atr else .276 if turb else .244
     h=r+(.091 if bae else .113)
     q.tilt=.231

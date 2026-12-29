@@ -61,6 +61,16 @@ FIT = {
     'crj700': C('22',2.55,1.89,6,31,(.194,.267,.508),'crj','rib','navyseat','ash'),
     'crj900': C('22',2.55,1.89,8,31,(.210,.287,.508),'atmos','quilt','atlantic','cherry'),
     'q400': C('22',2.51,1.95,7,30,(.248,.32,.508),'dash','cloth','navyseat','bone'),
+    'atr422': C('22',2.57,1.91,5,30,(.228,.302,.559),'atrClassic','cloth','navyseat','bone'),
+    'atr423': C('22',2.57,1.91,5,30,(.228,.302,.559),'atrClassic','cloth','navyseat','bone'),
+    'atr4232': C('22',2.57,1.91,5,30,(.228,.302,.559),'atrClassic','rib','ash','cherry'),
+    'atr424': C('22',2.57,1.91,5,30,(.228,.302,.559),'atrClassic','cloth','slate','sea'),
+    'atr426': C('22',2.57,1.91,5,30,(.228,.302,.559),'arno','slim','atlantic','sea'),
+    'crj100': C('22',2.53,1.85,5,31,(.194,.267,.508),'crj','cloth','navyseat','bone'),
+    'crj200': C('22',2.53,1.85,5,31,(.194,.267,.508),'crj','rib','coal','ash'),
+    'dh8a': C('22',2.51,1.95,4,31,(.254,.338,.62),'dash','cloth','ash','cherry'),
+    'dh8b': C('22',2.51,1.95,4,31,(.254,.338,.62),'dash','rib','navyseat','ash'),
+    'dh8c': C('22',2.51,1.95,6,31,(.254,.338,.63),'dash','cloth','slate','bone'),
     'atr42': C('22',2.57,1.91,5,30,(.228,.302,.559),'arno','slim','slate','rose'),
     'atr72': C('22',2.57,1.91,7,29,(.228,.302,.559),'arno','net','ash','sea'),
     'c909': C('23',3.14,2.03,7,30,(.236,.305,.508),'arj','cloth','atlantic','ochre'),
@@ -71,8 +81,8 @@ FIT = {
 DECK = {
     "airbus": "cs100 cs300 a318 a319 a320 a321 a319n a320n a321n a321xlr",
     "boeing": "b736 b737 b738 b739 b37m b38m b39m b3xm b752 b753",
-    "regional": "e170 e175 e190 e195 e190e2 e195e2 crj700 crj900 crj1000 c909 c919",
-    "classic": "q400 atr42 atr72 bae146 b717"
+    "regional": "e170 e175 e190 e195 e190e2 e195e2 crj100 crj200 crj700 crj900 crj1000 c909 c919",
+    "classic": "dh8a dh8b dh8c q400 atr422 atr423 atr4232 atr424 atr42 atr426 atr72 bae146 b717"
 }
 PALETTE.update(atlantic=(.042,.094,.182),navyseat=(.026,.051,.105),slate=(.105,.13,.168),
     cherry=(.467,.029,.045),skytrim=(.145,.463,.767),lime=(.51,.71,.048),rose=(.7,.098,.322),
@@ -90,7 +100,7 @@ BAYS = {
     'b75':(.795,.305,.086,'cream',1.34), 'ej':(.576,.266,.062,'warm',1.157),
     'e2':(.635,.279,.078,'glow',1.22), 'crj':(.495,.229,.036,'cream',1.08),
     'atmos':(.564,.253,.055,'glow',1.18), 'dash':(.51,.245,.04,'warm',1.02),
-    'arno':(.515,.25,.042,'cream',1.13), 'arj':(.68,.272,.062,'cream',1.12),
+    'atrClassic':(.486,.229,.044,'warm',1.118), 'arno':(.515,.25,.042,'cream',1.13), 'arj':(.68,.272,.062,'cream',1.12),
     'comac':(.798,.312,.089,'glow',1.31), 'whisper':(.626,.262,.041,'warm',1.01),
     'douglas':(.682,.299,.071,'cream',1.17),
 }

@@ -29,6 +29,7 @@ class Deck(NamedTuple):
 ATR = Deck('ATR600', 'Thales ATR -600', 1.075, .534, .711, .395, 1.874,
            .833, .228, 'grey', 'alloy', 'fog')
 TYPES = {
+    **dict.fromkeys(('atr422','atr423','atr4232','atr424','atr426'),ATR),
     'atr42': ATR, 'atr72': ATR,
     'q400': Deck('DHC8', 'Q400 EFIS', 1.021, .503, .706, .437, 1.825,
                  .773, .217, 'bone', 'edge', 'sand'),
@@ -37,6 +38,9 @@ TYPES = {
     'b717': Deck('B717', '717-200 EFIS', 1.178, .632, .479, .289, 1.927,
                  .912, .242, 'ivory', 'fog', 'suede'),
 }
+
+
+TYPES.update(dict.fromkeys(('dh8a','dh8b','dh8c'), TYPES['q400']))
 
 
 def _tube(a, mat, points, r):
@@ -358,7 +362,41 @@ def _panel(o, s):
     a.pad(s.fascia,(0,.747,-.764),(2*w,.458,.044),.055)
     a.pad('charcoal',(0,1.001,-1.019),(1.58*w,.123,.508),.061,1)
     _guidance(o,a,s)
-    if s is ATR or s.code == 'DHC8':
+    if o.id.startswith('dh8') or (o.id.startswith('atr42') and o.id!='atr426'):
+        # 42 Classic / DHC-8 classic: paired pilot EFIS, round engine instruments.
+        dash = o.id.startswith('dh8')
+        a.pad('alloy' if dash else 'ash',(0,.747,-.742),(.424,.443,.027),.018)
+        for side in (-1,1):
+            if dash:
+                # DHC-8 has vertically stacked EADI/EHSI, flanked by round dials.
+                for j,kind in enumerate(('pfd','nav')):
+                    o.display(a,kind,side*.496,.868-.187*j,-.714,.142,.144)
+                for col in (.339,.653):
+                    for row in range(3):
+                        _dial(a,side*col,.899-row*.121,.05,t=.36+row)
+                _bank(a,side*.332,.559,-.742,3,1)
+            else:
+                for u,kind in ((.569,'pfd'),(.363,'nav')):
+                    o.display(a,kind,u*side,.814,-.716,.165,.169)
+                    _bank(a,side*u,.679,-.742,5,1)
+                    _rotary(a,side*u,.621,-.742)
+                for row in range(3):
+                    _dial(a,side*.736,.87-.116*row,.045,t=row+.2)
+                _bank(a,side*.735,.563,-.742,3,1)
+            for row in range(4 if dash else 5):
+                _dial(a,side*.049,.912-row*(.094 if dash else .08),.037,-.731,.45+row*.245)
+            _dial(a,side*.144,.887,.041,-.731)
+            _bank(a,side*.144,.793,-.728,3,2,.022,True)
+            if side<0:
+                _dial(a,-.144,.712,.035,-.731)
+                _rotary(a,-.144,.629,-.728)
+            else:
+                a.pad('charcoal',(.144,.668,-.723),(.05,.125,.021),.008)
+                a.rod('alloy',(.144,.712,-.716),(.144,.644,-.656),.008)
+                a.pin('bezel',.121,.644,-.656,.018,.046,0)
+        if dash:
+            _bank(a,0,.569,-.73,6,1)
+    elif s is ATR or s.code == 'DHC8':
         # Discrete centre screen flanked by standby and landing gear panels.
         atr = s is ATR
         width, height = (.166,.221) if atr else (.1524,.2032)
@@ -888,4 +926,8 @@ def build(o, k):
         o.view([side*s.pilot,1.223,.237],[side*s.pilot*.86,.793,-.724],76)
     o.view([0,1.158,.354],[0,.528,-.132],61)
     o.view([0,.928,.265],[0,s.crown-.24,-.028],84)
+    if k.startswith('dh8'):
+        return dict(suite='DHC-8 classic EFIS',deck='DHC8',stick=False,engines=s.engines)
+    if k.startswith('atr42') and k!='atr426':
+        return dict(suite='ATR classic EFIS',deck='ATR42',stick=False,engines=s.engines)
     return dict(suite=s.suite,deck=s.code,stick=False,engines=s.engines)

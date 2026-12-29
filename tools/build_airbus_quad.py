@@ -76,8 +76,14 @@ def cabin():
                 w=.481 if j else .536
                 cuts.append((f'entry{j}_{i}',x-w,x+w,z,z+(1.844 if j else 1.996)))
             for i,(a,b) in enumerate(zip(doors,doors[1:])):
-                for x in span(a+1.12,b-1.12,round((b-a-2.24)/.615)):
-                    window(x,z+1.168,f,.151,.209)
+                if SHIFT:
+                    # Constant frame pitch in each barrel bay. Leave both exit surrounds clear.
+                    n=1+int((b-a-2.24)/.5334)
+                    for r in range(n):
+                        window((a+b)/2+(r-(n-1)/2)*.5334,z+1.128,f,.143,.201)
+                else:
+                    for x in span(a+1.12,b-1.12,round((b-a-2.24)/.615)):
+                        window(x,z+1.168,f,.151,.209)
             if j:
                 for x in span(9.9,19.94,16):window(x,z+1.168,f,.15,.211)
         if f<0:

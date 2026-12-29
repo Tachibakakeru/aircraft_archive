@@ -27,7 +27,7 @@ const POPULAR = [
 const TPE = {icao:"RCTP",iata:"TPE",lat:25.0777,lon:121.2330};
 
 /* 讀不到資料時（例如離線）仍能完整呈現的後備數字 */
-const FALLBACK = {aircraft:217, models:217, airports:85587, airlines:594, cargo:18, alliances:3, topics:82};
+const FALLBACK = {aircraft:227, models:227, airports:85587, airlines:594, cargo:18, alliances:3, topics:82};
 
 /* ═══════════════ 小工具 ═══════════════ */
 const $ = s => document.querySelector(s);
@@ -811,7 +811,7 @@ function go(href, link){
 renderAll();
 (async () => {
   const [fleet, airlines, count, knowledge] = await Promise.all([
-    getJSON("data/fleet.json", 509), getJSON("data/airlines.json", 139),
+    getJSON("data/fleet.json", 511), getJSON("data/airlines.json", 139),
 getJSON("data/airport_count.json", 138), getJSON("data/knowledge.json", 500)
   ]);
   if (fleet) D.fleet = fleet.aircraft || [];

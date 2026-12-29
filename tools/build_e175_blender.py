@@ -53,11 +53,10 @@ def body():
                         h=(.534 if col=='trim' else .51)*math.sin(math.pi*(j/32-.5))
                         r=half-.072+math.sqrt(max(0,.072**2-max(0,abs(h)-.462)**2))
                         for sign in (-1,1):
-                            points.append(jets.shell(s+sign*r,9+math.degrees(math.asin(h/1.62)),side,offset))
+                            points.append(jets.shell(s+sign*r,12+math.degrees(math.asin(h/1.62)),side,offset))
                     d.mesh('Overwing exit '+tag,points,d.grid_faces(33,2,False,False),col,'fuselage')
-            pts=[jets.shell(s+.143*math.cos(rad(a)),13+7.4*math.sin(rad(a)),side,.016)
-                 for a in range(0,360,12)]
-            d.mesh('Passenger window',pts,[tuple(range(len(pts)))],'glass','fuselage')
+            detail.cabin_pane(s,side,12 if STRETCH else 13,.146,.197,.425,
+                              .022 if STRETCH and i==14 else .011)
         opening(shell,'front_'+tag,4.71 if side==1 else 4.27,
                           .94 if side==1 else .76,2.58,1.80,side)
         opening(shell,'aft_'+tag,23.04+DL,.75,2.41,1.76,side)

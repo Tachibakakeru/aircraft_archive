@@ -106,7 +106,7 @@ class Cabin(Equipment):
         self.bin_view=None
         self.typ=typ
         self.pitch=pitch*.0254
-        short=k in ('e170','e175','atr42','bae146')
+        short=k.startswith(('dh8','atr42')) or k in ('e170','e175','crj100','crj200','bae146')
         self.aft=self.front-self.count*self.pitch-(.36 if short else 1.00)
         code,width,self.height,self.sill,self.ww,self.wh=CROSS[typ]
         self.layout='333' if k in ('b773','b77l') else code
@@ -115,6 +115,7 @@ class Cabin(Equipment):
         self.compact=typ in ('E1','E2','CRJ','Q','ATR','747U')
         self.aisle=.50 if self.wide else .46 if typ!='CRJ' else .405
         margin=.154 if self.typ=='220' else .085 if k in ('e170','e175') else .06
+        if k in ('crj100','crj200'):margin=.125
         if upper:margin=.14
         if typ in ('Q','ATR'):margin=.115
         if typ in ('DC9','ARJ','146','727','707'):margin=.117
@@ -204,7 +205,7 @@ class Cabin(Equipment):
             sign=1 if z>0 else -1
             y=np.clip(y-floor,.87,1.04)
             self.windows.append([x,y,sign])
-        if self.typ=='ATR':
+        if self.typ=='ATR' and not self.windows:
             # FlightGear's texture contains the windows. Approximate stations
             # along the constant section, clear of the forward hold.
             self.windows=[(x,.99,d) for d in (-1,1) for x in np.arange(hi-.43,lo+.24,-.56)]

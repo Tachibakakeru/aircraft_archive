@@ -6,7 +6,7 @@ from build_an8 import rail,curve
 
 def P(s,y,h):return Vector((d.X(s),y,h))
 
-def rotor(tag,s,y,z,pw,reverse=False):
+def rotor(tag,s,y,z,pw,reverse=False,*,classic=False):
     k='prop_'+tag
     p=P(s,y,z)
     spin(k,p,(-1,0,0),269 if pw else 226,'engine')
@@ -15,8 +15,8 @@ def rotor(tag,s,y,z,pw,reverse=False):
     for a,b,m in ((spinner[0][0],.235,'gasket' if pw else 'graphite'),(.235,spinner[-1][0],'steel')):
         strip('AV hub',[[P(s+u,y+r*cos(t),z+r*sin(t)) for t in span(0,tau,49)[:-1]]
              for u in span(a,b,26) for r in [curve(spinner,u)]],m,'engine',k,True,True)
-    count=6 if pw else 4
-    radius=2.0575 if pw else 2.35
+    count=4 if classic else 6 if pw else 4
+    radius=1.98 if classic else 2.0575 if pw else 2.35
     root=.326 if pw else .391
     for i in range(count):
         a=tau*i/count+rad(17 if pw else 42)
@@ -33,7 +33,10 @@ def rotor(tag,s,y,z,pw,reverse=False):
         # sweep. Chord and twist are visual fits, not airfoil design data.
         def row(f):
             twist=rad(curve([(.17,49),(.41,32),(.79,18),(1,13)],f))
-            if pw:
+            if classic:
+                chord=curve([(.16,.074),(.38,.146),(.73,.143),(.965,.096),(1,.079)],f)
+                sweep=.018*f
+            elif pw:
                 chord=curve([(.16,.068),(.314,.127),(.523,.148),(.83,.134),(.984,.088),(1,.021)],f)
                 sweep=curve([(.16,0),(.396,-.039),(.759,-.021),(.906,.036),(1,.125)],f)
             else:

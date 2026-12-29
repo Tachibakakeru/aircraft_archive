@@ -320,7 +320,7 @@ async function fetchViewerJson(url){
 function loadData(){
   // 編輯器的本機暫存優先（讓「預覽」即時反映編輯結果）
   const local = localStorage.getItem("hangar_edit_" + MODEL_ID);
-  const url=`data/${MODEL_ID}.json?v=509`;
+  const url=`data/${MODEL_ID}.json?v=512`;
   if (local){
     try {
       const draft=JSON.parse(local);
@@ -342,7 +342,7 @@ function loadData(){
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetchViewerJson(`models/${MODEL_ID}.json?v=509`).catch(() => null)
+  fetchViewerJson(`models/${MODEL_ID}.json?v=512`).catch(() => null)
 ]).then(([DATA, MODEL]) => init(DATA, MODEL || { parts: {}, anchors: {}, meta: {} }))
   .catch(error => {
     console.error("Viewer initialization failed",MODEL_ID,error);
@@ -1406,6 +1406,7 @@ function init(DATA, MODEL){
         el.src = img.src; el.alt = F(img.caption) || F(d.name); el.loading = "lazy";
         el.addEventListener("error", () => { fig.style.display = "none"; });
         fig.appendChild(el);
+        framePartPhoto(el, img.viewBox);
         const cap = F(img.caption);
         if (cap || img.source){
           const c = document.createElement("figcaption");

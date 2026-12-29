@@ -854,3 +854,29 @@ These photographs were cropped and resized from the linked Wikimedia Commons fil
 | e195/ overview.jpg, windshield.jpg, fuselage.jpg, engine.jpg, vstab.jpg, hstab.jpg | [Embraer ERJ-195 MUC.jpg](<https://commons.wikimedia.org/wiki/File:Embraer_ERJ-195_MUC.jpg>) · Netopyr | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | e195/ wingtip.jpg, wing.jpg, gear.jpg | [Embraer ERJ-190-200LR - ERJ-195LR (c-n 555, OE-LWO) 2025-04-25 Andre Gerwing Collection ID 023608.jpg](<https://commons.wikimedia.org/wiki/File:Embraer_ERJ-190-200LR_-_ERJ-195LR_(c-n_555,_OE-LWO)_2025-04-25_Andre_Gerwing_Collection_ID_023608.jpg>) · André Gerwing | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | crj1000/ overview.jpg, windshield.jpg, fuselage.jpg, engine.jpg, wingtip.jpg, wing.jpg, vstab.jpg, hstab.jpg, gear.jpg | [EC-LJX CRJ1000 Air Nostrum SCQ.jpg](<https://commons.wikimedia.org/wiki/File:EC-LJX_CRJ1000_Air_Nostrum_SCQ.jpg>) · Bene Riobó | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+
+## Regional aircraft / v511
+
+The viewer frames details using pixel coordinates. CC photographs larger than 1.7 MB are re-encoded at a maximum of 2800 × 2100, under the stated licenses. Other originals are unmodified.
+
+| Photograph | Original and photographer | License |
+|---|---|---|
+| regional/ATR-42-300.jpg | [UTair-ATR-42-300-VP-BCB-landing-VNO.jpg](<https://commons.wikimedia.org/wiki/File:UTair-ATR-42-300-VP-BCB-landing-VNO.jpg>) · Arz | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| regional/ATR-42-400-OK-AFF.jpg | [ATR_ATR-42-400,_CSA_-_Czech_Airlines_AN0816289.jpg](<https://commons.wikimedia.org/wiki/File:ATR_ATR-42-400,_CSA_-_Czech_Airlines_AN0816289.jpg>) · Luc Willems | [GFDL 1.2](regional/GFDL-1.2.txt) |
+| regional/ATR-42-600.jpg | [ATR_42-600.jpg](<https://commons.wikimedia.org/wiki/File:ATR_42-600.jpg>) · ATR Aircraft | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| regional/CRJ200-side.jpg | [American_Eagle_operated_by_SkyWest_CRJ-200_(N955SW)_(13641859024).jpg](<https://commons.wikimedia.org/wiki/File:American_Eagle_operated_by_SkyWest_CRJ-200_(N955SW)_(13641859024).jpg>) · Cory W. Watts | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| regional/DHC-8-102.jpg | [Air_Canada_Jazz_De_Havilland_Canada_DHC-8-102_Dash_8_C-GANQ_833_(7097889771).jpg](<https://commons.wikimedia.org/wiki/File:Air_Canada_Jazz_De_Havilland_Canada_DHC-8-102_Dash_8_C-GANQ_833_(7097889771).jpg>) · Lord of the Wings© | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| regional/Dash-8-200.jpg | [Air_Iceland_Connect_-_Dash_8-200_-_TF_FXG_(Quintin_Soloviev).png](<https://commons.wikimedia.org/wiki/File:Air_Iceland_Connect_-_Dash_8-200_-_TF_FXG_(Quintin_Soloviev).png>) · Quintin Soloviev | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| regional/Dash-8-300.jpg | [C-GTAG_landing_in_Vancouver.jpg](<https://commons.wikimedia.org/wiki/File:C-GTAG_landing_in_Vancouver.jpg>) · Biggerben | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| regional/CRJ100LR-deck.jpg | [OD-TAL_Canadair_CRJ.100LR_Flight_Deck_(7608261422).jpg](<https://commons.wikimedia.org/wiki/File:OD-TAL_Canadair_CRJ.100LR_Flight_Deck_(7608261422).jpg>) · Aeroprints.com | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| regional/DHC-8-103-deck.jpg | [Wideroe-dash8-cockpit.jpg](<https://commons.wikimedia.org/wiki/File:Wideroe-dash8-cockpit.jpg>) · Algkalv | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| regional/CRJ200.jpg | [Skywest_CRJ-200_N498CA_(8069499834)_(2).jpg](<https://commons.wikimedia.org/wiki/File:Skywest_CRJ-200_N498CA_(8069499834)_(2).jpg>) · BriYYZ | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| regional/ATR-42-300-deck.jpg | [ATR_ATR-42-300,_UTair_Aviation_AN1525686.jpg](<https://commons.wikimedia.org/wiki/File:ATR_ATR-42-300,_UTair_Aviation_AN1525686.jpg>) · parfaits | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| regional/ATR-72-600-deck.jpg | [ATR_ATR-72-600_(ATR-72-212A),_Royal_Air_Maroc_Express_AN1952510.jpg](<https://commons.wikimedia.org/wiki/File:ATR_ATR-72-600_(ATR-72-212A),_Royal_Air_Maroc_Express_AN1952510.jpg>) · Alex Beltyukov - RuSpotters Team | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| regional/ATR-42-320.jpg | [F-WKVD(5N-BND)_ATR.42-320_Overland_TLS_09SEP10_(5934047650).jpg](<https://commons.wikimedia.org/wiki/File:F-WKVD(5N-BND)_ATR.42-320_Overland_TLS_09SEP10_(5934047650).jpg>) · Ken Fielding | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| regional/CRJ100LR.jpg | [Scandinavian_Airlines_-_SAS_(Cimber_Air)_Canadair_CRJ-100LR_(CL-600-2B19)_OY-RJI_(22281153911).jpg](<https://commons.wikimedia.org/wiki/File:Scandinavian_Airlines_-_SAS_(Cimber_Air)_Canadair_CRJ-100LR_(CL-600-2B19)_OY-RJI_(22281153911).jpg>) · Kambui | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| regional/Dash-8-Q200-deck.jpg | [Dash 8 Q200](<https://commons.wikimedia.org/wiki/File:Dash_8_Q200_cockpit_(10124934893).jpg>) · Edgar Jiménez | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| regional/Dash-8-311-deck.jpg | [DHC-8-311 · LN-WFC](<https://commons.wikimedia.org/wiki/File:Dash_8-300_cockpit.jpg>) · Jan Harald Olsen | [GFDL 1.2](regional/GFDL-1.2.txt) |
+| regional/CRJ200-deck.jpg | [CRJ200 · N8943A](<https://commons.wikimedia.org/wiki/File:The_CRJ-200_front_desk_(2510768535).jpg>) · Cory W. Watts | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+
+© Luc Willems (OK-AFF) and © Jan Harald Olsen (LN-WFC). Both original photographs are distributed verbatim under the GNU Free Documentation License, Version 1.2 only, with no Invariant Sections, no Front-Cover Texts and no Back-Cover Texts. A copy is included in [GNU Free Documentation License](regional/GFDL-1.2.txt).

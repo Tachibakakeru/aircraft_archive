@@ -35,7 +35,43 @@ def parked_groups(model):
         yield s.get('part','wing'), s['e'], matrix
 
 
-def main(src, dst, solid=False, elevation=0):
+def depth_thumb(tris, colors, palette, cx, cy, pixels):
+    """Interpolate depth per pixel: long skins used to cover inset window rows."""
+    from PIL import Image
+    w,h=4*W,4*H
+    p=tris.copy().astype(np.float32)
+    p[:,:,0]=(p[:,:,0]-cx)*pixels+w*.5
+    p[:,:,1]=(cy-p[:,:,1])*pixels+h*.5
+    lo=np.ceil(p[:,:,:2].min(1)).astype(int)
+    size=np.maximum(0,np.floor(p[:,:,:2].max(1)).astype(int)+1-lo)
+    a=p[:,0]; b=p[:,1]-a; c=p[:,2]-a
+    den=b[:,0]*c[:,1]-b[:,1]*c[:,0]
+    counts=np.where(abs(den)>1e-6,size[:,0]*size[:,1],0)
+    offsets=np.r_[0,np.cumsum(counts)]
+    # The low bits store the swatch. A single reduction resolves occlusion
+    # regardless of draw order. Split by sample count to bound working memory.
+    shades,swatch=np.unique(np.array(palette,dtype=np.uint8),axis=0,return_inverse=True)
+    swatch=swatch.ravel()[colors]+1
+    stride=len(shades)+1
+    target=np.zeros(w*h,np.int64)
+    for start in range(0,int(offsets[-1]),131072):
+        sample=np.arange(start,min(start+131072,offsets[-1]))
+        i=np.searchsorted(offsets,sample,side='right')-1
+        y,x=np.divmod(sample-offsets[i],size[i,0])
+        x+=lo[i,0];y+=lo[i,1]
+        u=x-a[i,0];v=y-a[i,1]
+        s=(u*c[i,1]-v*c[i,0])/den[i]
+        t=(v*b[i,0]-u*b[i,1])/den[i]
+        ok=(s>=0)&(t>=0)&(s+t<=1)
+        z=a[i,2]+s*b[i,2]+t*c[i,2]
+        depth=np.rint((z+32)*1e6).astype(np.int64)
+        np.maximum.at(target,(y*w+x)[ok],(depth*stride+swatch[i])[ok])
+    rgba=np.zeros((stride,4),np.uint8)
+    rgba[1:,:3]=shades;rgba[1:,3]=255
+    return Image.fromarray(rgba[(target%stride).reshape(h,w)]).resize((W,H),Image.Resampling.LANCZOS)
+
+
+def main(src, dst, solid=False, elevation=0, depth=False):
     with open(src, encoding="utf-8") as model:
         d = json.load(model)
     angle = np.deg2rad(elevation)
@@ -94,6 +130,9 @@ def main(src, dst, solid=False, elevation=0):
         tris = np.concatenate([t for t,_ in tris_all])
         palette = [rgb for _,rgb in tris_all]
         colors = np.repeat(np.arange(len(palette)), [len(t) for t,_ in tris_all])
+        if depth:
+            depth_thumb(tris,colors,palette,cx,cy,4*S).save(dst)
+            return
         xy = ((tris[:,:,:2] - [cx,cy]) * [4*S,-4*S] + [2*W,2*H]).round().astype(int).reshape(-1,6)
         for i in np.argsort(tris[:,:,2].mean(axis=1), kind='stable'):
             draw.polygon(xy[i].tolist(), fill=palette[colors[i]])
@@ -133,4 +172,4 @@ def main(src, dst, solid=False, elevation=0):
 
 if __name__ == "__main__":
     elevation = next((float(a.split('=',1)[1]) for a in sys.argv[3:] if a.startswith('--elevation=')), 0.)
-    main(sys.argv[1], sys.argv[2], '--solid' in sys.argv[3:], elevation)
+    main(sys.argv[1], sys.argv[2], '--solid' in sys.argv[3:] or '--depth' in sys.argv, elevation, '--depth' in sys.argv)

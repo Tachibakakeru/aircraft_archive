@@ -1,7 +1,9 @@
 ﻿"""Cabin fits in metres, matched to the existing airframes. See cabin-decks.md.
 The upper deck samples are separate interior sections. No exterior meshes are cut.
 """
-LENGTH = dict(a321=44.51, b748=76.25, b753=54.43, dc9=36.37, md80=45.06,
+LENGTH = dict(atr422=22.67, atr423=22.67, atr4232=22.67, atr424=22.67, atr426=22.67,
+    dh8a=22.25, dh8b=22.25, dh8c=25.68, crj100=26.77, crj200=26.77,
+    a321=44.51, b748=76.25, b753=54.43, dc9=36.37, md80=45.06,
     b717=37.80, b727=46.68, dc10=55.35, md11=61.62, q400=32.83,
     bae146=28.55, b707=46.61, atr72=27.166)
 CROSS = {
@@ -33,6 +35,16 @@ LOWER = {
     'dc10':('DC10',12.28,4.79,4,32,'rust','ochre',0,0),
     'md11':('MD11',15.34,4.89,7,31,'denim','sky',1,0),
     'q400':('Q',9.39,1.47,4,30,'ink','mist',0,0),
+    'atr422':('ATR',-.12,1.54,3,30,'ink','cream',0,0),
+    'atr423':('ATR',-.12,1.54,3,30,'ink','cream',0,0),
+    'atr4232':('ATR',-.12,1.54,3,30,'mist','wine',0,0),
+    'atr424':('ATR',-.12,1.54,3,30,'slate','ocean',0,0),
+    'atr426':('ATR',-.12,1.54,3,30,'ocean','sky',0,1),
+    'crj100':('CRJ',7.26,1.8,3,31,'ink','cream',0,0),
+    'crj200':('CRJ',7.26,1.8,3,31,'graphite','mist',0,0),
+    'dh8a':('Q',5.46,1.39,3,31,'mist','wine',0,0),
+    'dh8b':('Q',5.46,1.39,3,31,'ink','mist',0,0),
+    'dh8c':('Q',6.76,1.4,4,31,'slate','cream',0,0),
     'atr42':('ATR',-0.12,1.54,3,30,'denim','sky',0,1),
     'bae146':('146',-2.05,1.99,3,32,'sage','mist',0,0),
     'b707':('707',14.95,3.12,5,34,'pine','cream',0,0),

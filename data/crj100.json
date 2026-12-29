@@ -1,0 +1,552 @@
+{
+  "interior": "airliner",
+  "title": "Bombardier CRJ100",
+  "sub": {
+    "zh": "區域客機 · 點擊機體部位查看解說",
+    "en": "Regional jet · Select a part to explore",
+    "ja": "リージョナル機 · 部位を選んで解説を表示"
+  },
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ],
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "en": "OVERALL PROFILE",
+      "summary": {
+        "zh": "CRJ100 從 Challenger 的機身發展而來。兩具 CF34-3A1 在後機身兩側，客艙有 50 席。",
+        "en": "The 50-seat CRJ100 grew from the Challenger. Two CF34-3A1 engines flank the rear fuselage.",
+        "ja": "チャレンジャーから発展した50席のCRJ100。胴体後部の両側にCF34-3A1を搭載します。"
+      },
+      "fact": {
+        "zh": "兩型同屬 CL-600-2B19，無法單靠窗數可靠區分。表列基本型重量，增程 ER 和長程 LR 另有較高限重。",
+        "en": "Both versions are CL-600-2B19s. Window counts alone cannot tell them apart. Weights refer to the base aircraft, below the ER and LR limits.",
+        "ja": "両型ともCL-600-2B19で窓の数だけでは区別できません。表の重量は基本型で、ER・LRは上限が異なります。"
+      },
+      "specs": [
+        [
+          "全長",
+          "26.77 m"
+        ],
+        [
+          "典型座位數",
+          "50"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/regional/CRJ100LR.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Scandinavian_Airlines_-_SAS_(Cimber_Air)_Canadair_CRJ-100LR_(CL-600-2B19)_OY-RJI_(22281153911).jpg",
+          "author": "Kambui",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "viewBox": [
+            14,
+            152,
+            1529,
+            575,
+            1600,
+            1067
+          ],
+          "caption": {
+            "zh": "整體外型 · 實拍 · CRJ100LR · Kambui",
+            "en": "Overall profile · Photo · CRJ100LR · Kambui",
+            "ja": "全体外観 · 実機 · CRJ100LR · Kambui"
+          }
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "COCKPIT",
+      "summary": {
+        "zh": "左右駕駛各有兩面螢幕，中央兩面位置較高，中間留給備用儀表。",
+        "en": "Two displays face each pilot. The centre pair sits higher, separated by standby instruments.",
+        "ja": "各席に2面ずつ、中央には少し高い位置に2面を置き、間に予備計器を配置します。"
+      },
+      "fact": {
+        "zh": "從中央台觀察雙推力桿和各自的反推把手。照片為 CRJ100LR 的 Pro Line 4 座艙。",
+        "en": "Look down at the two thrust levers and their individual reverse handles. The photo shows a CRJ100LR Pro Line 4 deck.",
+        "ja": "中央台には2本の推力レバーとリバースレバーがあります。写真はCRJ100LRのPro Line 4です。"
+      },
+      "specs": [],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/regional/CRJ100LR-deck.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:OD-TAL_Canadair_CRJ.100LR_Flight_Deck_(7608261422).jpg",
+          "author": "Aeroprints.com",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "caption": {
+            "zh": "駕駛艙 · 實拍 · CRJ100LR · Aeroprints.com",
+            "en": "Cockpit · Photo · CRJ100LR · Aeroprints.com",
+            "ja": "コックピット · 実機 · CRJ100LR · Aeroprints.com"
+          }
+        }
+      ]
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "en": "COCKPIT WINDOWS",
+      "summary": {
+        "zh": "前風擋靠近尖細的機鼻，兩側的側窗接續到第一道機門之前。",
+        "en": "The windscreen sits close to the tapered nose. The side windows end ahead of the entry door.",
+        "ja": "細い機首の直後に前面窓があり、側窓は前方ドアの手前で終わります。"
+      },
+      "fact": {
+        "zh": "從側面比較風擋下緣與第一扇客艙窗的高度，兩者之間隔著登機門。",
+        "en": "Compare the lower edge of the windscreen with the first passenger window across the entry door.",
+        "ja": "搭乗扉を挟んで、前面窓の下端と最前列の客室窓の高さを比較できます。"
+      },
+      "specs": [],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/regional/CRJ100LR.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Scandinavian_Airlines_-_SAS_(Cimber_Air)_Canadair_CRJ-100LR_(CL-600-2B19)_OY-RJI_(22281153911).jpg",
+          "author": "Kambui",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "viewBox": [
+            10,
+            157,
+            490,
+            403,
+            1600,
+            1067
+          ],
+          "caption": {
+            "zh": "駕駛艙外窗 · 實拍 · CRJ100LR · Kambui",
+            "en": "Cockpit windows · Photo · CRJ100LR · Kambui",
+            "ja": "コックピット窓 · 実機 · CRJ100LR · Kambui"
+          }
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "FUSELAGE",
+      "summary": {
+        "zh": "左前方登機門向下展開成階梯，左右各有一個翼上出口，左側後方是行李艙門。",
+        "en": "The forward left door folds into stairs. Each side has one overwing exit. The baggage door is aft on the left.",
+        "ja": "左前扉は階段になります。翼上非常口は左右各1か所、荷物扉は左後方です。"
+      },
+      "fact": {
+        "zh": "兩側各兩席，中間一條走道。和 CRJ1000 對照時，留意窗列長度和翼上出口數。",
+        "en": "Two seats flank each side of a single aisle. Compare the window run and overwing exit count with the CRJ1000.",
+        "ja": "中央の通路の両側に2席ずつ並びます。CRJ1000と窓列の長さや非常口の数を比較しましょう。"
+      },
+      "specs": [
+        [
+          "典型座位數",
+          "50"
+        ],
+        [
+          "經濟艙配置",
+          "2 + 2"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/regional/CRJ100LR.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Scandinavian_Airlines_-_SAS_(Cimber_Air)_Canadair_CRJ-100LR_(CL-600-2B19)_OY-RJI_(22281153911).jpg",
+          "author": "Kambui",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "viewBox": [
+            214,
+            230,
+            838,
+            335,
+            1600,
+            1067
+          ],
+          "caption": {
+            "zh": "機身 · 實拍 · CRJ100LR · Kambui",
+            "en": "Fuselage · Photo · CRJ100LR · Kambui",
+            "ja": "胴体 · 実機 · CRJ100LR · Kambui"
+          }
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎",
+        "en": "Engine",
+        "ja": "エンジン"
+      },
+      "en": "ENGINE",
+      "summary": {
+        "zh": "兩具 GE CF34-3A1 以短吊架連接後機身，進氣口位於機翼後方。",
+        "en": "Two GE CF34-3A1 turbofans sit aft of the wing on short fuselage pylons.",
+        "ja": "主翼後方の短いパイロンにGE CF34-3A1を2基搭載します。"
+      },
+      "fact": {
+        "zh": "從機尾斜前方看，靠機身一側留給檢修罩的空間比外側小。",
+        "en": "Viewed from ahead of the nacelle, the inboard cowl has less room to open than the outboard half.",
+        "ja": "ナセルの前方から見ると、胴体側は外側に比べてカウルの開閉スペースが狭くなります。"
+      },
+      "specs": [
+        [
+          "型號",
+          "GE CF34-3A1"
+        ],
+        [
+          "數量",
+          "2"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/regional/CRJ100LR.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Scandinavian_Airlines_-_SAS_(Cimber_Air)_Canadair_CRJ-100LR_(CL-600-2B19)_OY-RJI_(22281153911).jpg",
+          "author": "Kambui",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "viewBox": [
+            819,
+            298,
+            491,
+            303,
+            1600,
+            1067
+          ],
+          "caption": {
+            "zh": "引擎 · 實拍 · CRJ100LR · Kambui",
+            "en": "Engine · Photo · CRJ100LR · Kambui",
+            "ja": "エンジン · 実機 · CRJ100LR · Kambui"
+          }
+        }
+      ]
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖小翼",
+        "en": "Wingtip device",
+        "ja": "翼端装置"
+      },
+      "en": "WINGTIP DEVICE",
+      "summary": {
+        "zh": "翼尖小翼向上彎，從機頭或斜後方較容易看見它和翼面的連接。",
+        "en": "The tip curves up into a winglet. View it from ahead or the rear quarter to see the transition.",
+        "ja": "翼端から上に伸びるウイングレットは、正面か斜め後ろからよく見えます。"
+      },
+      "fact": {
+        "zh": "翼尖小翼固定在外翼，滾轉時移動的是它內側的副翼。",
+        "en": "The winglet is fixed. The aileron just inboard moves for roll.",
+        "ja": "ウイングレットは固定式で、内側の補助翼がロールを担います。"
+      },
+      "specs": [],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/regional/CRJ100LR.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Scandinavian_Airlines_-_SAS_(Cimber_Air)_Canadair_CRJ-100LR_(CL-600-2B19)_OY-RJI_(22281153911).jpg",
+          "author": "Kambui",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "viewBox": [
+            848,
+            288,
+            376,
+            334,
+            1600,
+            1067
+          ],
+          "caption": {
+            "zh": "翼尖小翼 · 實拍 · CRJ100LR · Kambui",
+            "en": "Wingtip device · Photo · CRJ100LR · Kambui",
+            "ja": "翼端装置 · 実機 · CRJ100LR · Kambui"
+          }
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "WING",
+      "summary": {
+        "zh": "低單翼帶後掠角，前緣固定，後緣有分段襟翼和副翼。",
+        "en": "The swept low wing has a fixed leading edge and separate trailing-edge flaps and ailerons.",
+        "ja": "後退した低翼で前縁は固定式。後縁には分割フラップと補助翼があります。"
+      },
+      "fact": {
+        "zh": "放下襟翼看後緣向後、向下移動。這批短機身 CRJ 沒有後來 CRJ700 的前緣縫翼。",
+        "en": "Extend the flaps to see their aft and downward travel. These early CRJs lack the later CRJ700 leading-edge slats.",
+        "ja": "フラップは後ろ下方へ展開します。初期型には後のCRJ700のような前縁スラットがありません。"
+      },
+      "specs": [
+        [
+          "翼展",
+          "21.23 m"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/regional/CRJ100LR.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Scandinavian_Airlines_-_SAS_(Cimber_Air)_Canadair_CRJ-100LR_(CL-600-2B19)_OY-RJI_(22281153911).jpg",
+          "author": "Kambui",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "viewBox": [
+            448,
+            230,
+            776,
+            450,
+            1600,
+            1067
+          ],
+          "caption": {
+            "zh": "主翼 · 實拍 · CRJ100LR · Kambui",
+            "en": "Wing · Photo · CRJ100LR · Kambui",
+            "ja": "主翼 · 実機 · CRJ100LR · Kambui"
+          }
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "VERTICAL STABILIZER",
+      "summary": {
+        "zh": "垂尾從兩具發動機中間向上延伸，後緣為方向舵。",
+        "en": "The fin rises between the engines. Its trailing edge carries the rudder.",
+        "ja": "左右のエンジンの間から伸びる垂直尾翼の後縁に方向舵があります。"
+      },
+      "fact": {
+        "zh": "從正後方觀察方向舵的鉸鏈線，和上方水平尾翼的俯仰動作比較。",
+        "en": "Look from aft at the rudder hinge and compare its motion with the tailplane above.",
+        "ja": "真後ろから方向舵のヒンジと、その上の水平尾翼の動きを比較できます。"
+      },
+      "specs": [],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/regional/CRJ100LR.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Scandinavian_Airlines_-_SAS_(Cimber_Air)_Canadair_CRJ-100LR_(CL-600-2B19)_OY-RJI_(22281153911).jpg",
+          "author": "Kambui",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "viewBox": [
+            1048,
+            194,
+            476,
+            465,
+            1600,
+            1067
+          ],
+          "caption": {
+            "zh": "垂直尾翼 · 實拍 · CRJ100LR · Kambui",
+            "en": "Vertical stabilizer · Photo · CRJ100LR · Kambui",
+            "ja": "垂直尾翼 · 実機 · CRJ100LR · Kambui"
+          }
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "HORIZONTAL STABILIZER",
+      "summary": {
+        "zh": "T 形尾翼把水平安定面架在兩具短艙上方。",
+        "en": "The T-tail carries the horizontal stabilizer above the two nacelles.",
+        "ja": "T字尾翼の水平安定板は2基のナセルより高い位置にあります。"
+      },
+      "fact": {
+        "zh": "配平改變水平安定面的角度，升降舵只繞後緣鉸鏈轉動。",
+        "en": "Trim changes the stabilizer angle. The elevator rotates about its own trailing hinge.",
+        "ja": "トリムは水平安定板の角度を変え、昇降舵は後縁のヒンジで回転します。"
+      },
+      "specs": [],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/regional/CRJ100LR.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Scandinavian_Airlines_-_SAS_(Cimber_Air)_Canadair_CRJ-100LR_(CL-600-2B19)_OY-RJI_(22281153911).jpg",
+          "author": "Kambui",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "viewBox": [
+            1095,
+            136,
+            462,
+            350,
+            1600,
+            1067
+          ],
+          "caption": {
+            "zh": "水平尾翼 · 實拍 · CRJ100LR · Kambui",
+            "en": "Horizontal stabilizer · Photo · CRJ100LR · Kambui",
+            "ja": "水平尾翼 · 実機 · CRJ100LR · Kambui"
+          }
+        }
+      ]
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "LANDING GEAR",
+      "summary": {
+        "zh": "主起落架向機腹內側收，前起落架另有轉向機構。",
+        "en": "The main legs fold inboard. The nose leg has a separate steering mechanism.",
+        "ja": "主脚は胴体側へ格納し、前脚には独立した操向機構があります。"
+      },
+      "fact": {
+        "zh": "軸距是前輪到主輪軸線的縱向距離，主輪距則從左主腳量到右主腳。",
+        "en": "Wheelbase measures fore and aft. Track measures across the two main legs.",
+        "ja": "ホイールベースは前脚と主脚の前後間隔、トレッドは左右の主脚間隔です。"
+      },
+      "specs": [
+        [
+          "主輪距",
+          "4.04 m"
+        ],
+        [
+          "軸距",
+          "11.40 m"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/regional/CRJ100LR.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Scandinavian_Airlines_-_SAS_(Cimber_Air)_Canadair_CRJ-100LR_(CL-600-2B19)_OY-RJI_(22281153911).jpg",
+          "author": "Kambui",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "viewBox": [
+            548,
+            340,
+            447,
+            371,
+            1600,
+            1067
+          ],
+          "caption": {
+            "zh": "起落架 · 實拍 · CRJ100LR · Kambui",
+            "en": "Landing gear · Photo · CRJ100LR · Kambui",
+            "ja": "着陸装置 · 実機 · CRJ100LR · Kambui"
+          }
+        }
+      ]
+    }
+  },
+  "sources": [
+    "https://customer.aero.bombardier.com/webd/BAG/CustSite/BRAD/RACSDocument.nsf/51aae8b2b3bfdf6685256c300045ff31/ec63f8639ff3ab9d85257c1500635bd8/%24FILE/ATT1ES4H.pdf/CRJ200APMR8.pdf",
+    "https://en.wikipedia.org/wiki/Bombardier_CRJ100/200"
+  ],
+  "specifications": {
+    "機組員與載客": [
+      [
+        "駕駛員",
+        "2"
+      ],
+      [
+        "典型座位數",
+        "50"
+      ],
+      [
+        "經濟艙配置",
+        "2 + 2"
+      ]
+    ],
+    "尺寸": [
+      [
+        "全長",
+        "26.77 m"
+      ],
+      [
+        "翼展",
+        "21.23 m"
+      ],
+      [
+        "機高",
+        "6.20 m"
+      ],
+      [
+        "主輪距",
+        "4.04 m"
+      ],
+      [
+        "軸距",
+        "11.40 m"
+      ]
+    ],
+    "重量": [
+      [
+        "最大起飛重量（MTOW）",
+        "21,523 kg"
+      ],
+      [
+        "最大落地重量（MLW）",
+        "20,276 kg"
+      ],
+      [
+        "最大零燃油重量（MZFW）",
+        "19,142 kg"
+      ],
+      [
+        "最大酬載",
+        "5,307 kg"
+      ]
+    ],
+    "發動機": [
+      [
+        "型號",
+        "GE CF34-3A1"
+      ],
+      [
+        "數量",
+        "2"
+      ]
+    ],
+    "容量": [
+      [
+        "油箱容量",
+        "5,300 L"
+      ]
+    ]
+  }
+}

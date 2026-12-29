@@ -744,6 +744,58 @@
       "iata": "M11"
     },
     {
+      "id": "crj100",
+      "name": "Bombardier CRJ100",
+      "manufacturer": "Bombardier",
+      "category": {
+        "zh": "區域客機",
+        "en": "Regional jet",
+        "ja": "リージョナル機"
+      },
+      "firstFlight": "1991",
+      "span": "21.23 m",
+      "seats": "50",
+      "tagline": {
+        "zh": "CRJ100 從 Challenger 的機身發展而來。兩具 CF34-3A1 在後機身兩側，客艙有 50 席。",
+        "en": "The 50-seat CRJ100 grew from the Challenger. Two CF34-3A1 engines flank the rear fuselage.",
+        "ja": "チャレンジャーから発展した50席のCRJ100。胴体後部の両側にCF34-3A1を搭載します。"
+      },
+      "thumb": "assets/thumb_crj100.png",
+      "icao": "CRJ1",
+      "iata": "CR1",
+      "aliases": [
+        "Canadair CRJ100",
+        "CL-600-2B19",
+        "CRJ-100"
+      ]
+    },
+    {
+      "id": "crj200",
+      "name": "Bombardier CRJ200",
+      "manufacturer": "Bombardier",
+      "category": {
+        "zh": "區域客機",
+        "en": "Regional jet",
+        "ja": "リージョナル機"
+      },
+      "firstFlight": "—",
+      "span": "21.23 m",
+      "seats": "50",
+      "tagline": {
+        "zh": "CRJ200 沿用 CRJ100 的短機身，主要差別是 CF34-3B1 發動機。",
+        "en": "The CRJ200 retains the CRJ100 fuselage but uses CF34-3B1 engines.",
+        "ja": "CRJ200はCRJ100の短い胴体を受け継ぎ、CF34-3B1を搭載します。"
+      },
+      "thumb": "assets/thumb_crj200.png",
+      "icao": "CRJ2",
+      "iata": "CR2",
+      "aliases": [
+        "Canadair CRJ200",
+        "CL-600-2B19",
+        "CRJ-200"
+      ]
+    },
+    {
       "id": "crj700",
       "name": "Bombardier CRJ700",
       "manufacturer": "Bombardier",
@@ -801,6 +853,90 @@
       "thumb": "assets/thumb_crj1000.png",
       "icao": "CRJX",
       "iata": "CRK"
+    },
+    {
+      "id": "dh8a",
+      "name": "De Havilland Canada Dash 8-100",
+      "manufacturer": "De Havilland Canada",
+      "category": {
+        "zh": "渦輪螺旋槳",
+        "en": "Turboprop",
+        "ja": "ターボプロップ"
+      },
+      "firstFlight": "1983",
+      "span": "25.91 m",
+      "seats": "37",
+      "tagline": {
+        "zh": "初代 Dash 8 以高翼、四葉槳和長主腳為辨識重點。此處採 DHC-8-102。",
+        "en": "The first Dash 8 combines high wings, four-blade propellers and long main gear. The example is a DHC-8-102.",
+        "ja": "初代Dash 8は高翼、4枚羽根、長い主脚が特徴。DHC-8-102を示します。"
+      },
+      "thumb": "assets/thumb_dh8a.png",
+      "icao": "DH8A",
+      "iata": "DH1",
+      "aliases": [
+        "DHC-8-102",
+        "DHC8-100",
+        "Dash8-100",
+        "DHC-8-100",
+        "Q100"
+      ]
+    },
+    {
+      "id": "dh8b",
+      "name": "De Havilland Canada Dash 8-200",
+      "manufacturer": "De Havilland Canada",
+      "category": {
+        "zh": "渦輪螺旋槳",
+        "en": "Turboprop",
+        "ja": "ターボプロップ"
+      },
+      "firstFlight": "—",
+      "span": "25.89 m",
+      "seats": "37",
+      "tagline": {
+        "zh": "Dash 8-200 在 -100 的短機身上換裝功率較大的發動機。這裡採 DHC-8-202。",
+        "en": "The -200 combines the short -100 fuselage with more powerful engines. This example is a DHC-8-202.",
+        "ja": "-200は-100の短い胴体と高出力エンジンを組み合わせています。ここではDHC-8-202を紹介します。"
+      },
+      "thumb": "assets/thumb_dh8b.png",
+      "icao": "DH8B",
+      "iata": "DH2",
+      "aliases": [
+        "DHC-8-202",
+        "DHC8-200",
+        "Dash8-200",
+        "DHC-8-200",
+        "Q200"
+      ]
+    },
+    {
+      "id": "dh8c",
+      "name": "De Havilland Canada Dash 8-300",
+      "manufacturer": "De Havilland Canada",
+      "category": {
+        "zh": "渦輪螺旋槳",
+        "en": "Turboprop",
+        "ja": "ターボプロップ"
+      },
+      "firstFlight": "1987",
+      "span": "27.43 m",
+      "seats": "50",
+      "tagline": {
+        "zh": "Dash 8-300 的客艙加長，翼展增至 27.43 公尺。這裡採 DHC-8-311。",
+        "en": "The -300 stretches the cabin and increases the span to 27.43 m. This example is a DHC-8-311.",
+        "ja": "-300では客室を延長し翼幅を27.43 mに拡大。ここではDHC-8-311を示します。"
+      },
+      "thumb": "assets/thumb_dh8c.png",
+      "icao": "DH8C",
+      "iata": "DH3",
+      "aliases": [
+        "DHC-8-311",
+        "DHC8-300",
+        "Dash8-300",
+        "DHC-8-300",
+        "Q300"
+      ]
     },
     {
       "id": "q400",
@@ -881,8 +1017,34 @@
       "iata": "E95"
     },
     {
-      "id": "atr42",
-      "name": "ATR 42",
+      "id": "atr422",
+      "name": "ATR 42-200",
+      "manufacturer": "ATR",
+      "category": {
+        "zh": "渦輪螺旋槳",
+        "en": "Turboprop",
+        "ja": "ターボプロップ"
+      },
+      "firstFlight": "—",
+      "span": "24.57 m",
+      "seats": "48",
+      "tagline": {
+        "zh": "ATR 42-200 與 -300 共用同一機體。辨識關鍵在核准重量，單看照片無法分辨。",
+        "en": "The -200 shares the -300 airframe. Its certified weights distinguish it, not its silhouette.",
+        "ja": "-200と-300の機体形状は同一。外観では区別できず、認可重量が異なります。"
+      },
+      "thumb": "assets/thumb_atr422.png",
+      "icao": "",
+      "iata": "AT4",
+      "aliases": [
+        "ATR42-200",
+        "ATR42200",
+        "AT42"
+      ]
+    },
+    {
+      "id": "atr423",
+      "name": "ATR 42-300",
       "manufacturer": "ATR",
       "category": {
         "zh": "渦輪螺旋槳",
@@ -890,14 +1052,125 @@
         "ja": "ターボプロップ"
       },
       "firstFlight": "1984",
-      "span": "24.6 m",
-      "seats": "40–50",
+      "span": "24.57 m",
+      "seats": "48",
       "tagline": {
-        "zh": "高翼雙螺旋槳短程支線客機，以低油耗經營稀薄航線見長。"
+        "zh": "原始量產型以四葉螺旋槳、短機身和靠近機腹的主輪為特徵。",
+        "en": "Four blades per propeller, a short cabin and close-set main gear identify the original production family.",
+        "ja": "初期量産型。4枚羽根のプロペラと短胴、胴体下部に寄った主脚が特徴です。"
+      },
+      "thumb": "assets/thumb_atr423.png",
+      "icao": "AT43",
+      "iata": "AT4",
+      "aliases": [
+        "ATR42-300",
+        "ATR42300",
+        "AT42"
+      ]
+    },
+    {
+      "id": "atr4232",
+      "name": "ATR 42-320",
+      "manufacturer": "ATR",
+      "category": {
+        "zh": "渦輪螺旋槳",
+        "en": "Turboprop",
+        "ja": "ターボプロップ"
+      },
+      "firstFlight": "—",
+      "span": "24.57 m",
+      "seats": "48",
+      "tagline": {
+        "zh": "ATR 42-320 保留短機身和四葉槳，兩具 PW121 提升起飛功率。",
+        "en": "The -320 retains the short fuselage and four-blade propellers but uses higher-rated PW121 engines.",
+        "ja": "-320は短胴と4枚羽根を維持し、出力の高いPW121を搭載します。"
+      },
+      "thumb": "assets/thumb_atr4232.png",
+      "icao": "AT43",
+      "iata": "AT4",
+      "aliases": [
+        "ATR42-320",
+        "ATR42320",
+        "AT42"
+      ]
+    },
+    {
+      "id": "atr424",
+      "name": "ATR 42-400",
+      "manufacturer": "ATR",
+      "category": {
+        "zh": "渦輪螺旋槳",
+        "en": "Turboprop",
+        "ja": "ターボプロップ"
+      },
+      "firstFlight": "—",
+      "span": "24.57 m",
+      "seats": "48",
+      "tagline": {
+        "zh": "ATR 42-400 把 PW121A 和六葉螺旋槳搭配在一起，外觀容易與 -500 混淆。",
+        "en": "The -400 combines PW121A engines with six-blade propellers and resembles the -500.",
+        "ja": "-400はPW121Aと6枚羽根の組み合わせで、-500に似ています。"
+      },
+      "thumb": "assets/thumb_atr424.png",
+      "icao": "",
+      "iata": "AT4",
+      "aliases": [
+        "ATR42-400",
+        "ATR42400",
+        "AT42"
+      ]
+    },
+    {
+      "id": "atr42",
+      "name": "ATR 42-500",
+      "manufacturer": "ATR",
+      "category": {
+        "zh": "渦輪螺旋槳",
+        "en": "Turboprop",
+        "ja": "ターボプロップ"
+      },
+      "firstFlight": "1994",
+      "span": "24.57 m",
+      "seats": "48",
+      "tagline": {
+        "zh": "ATR 42-500 採用六葉槳和 PW127 系列發動機，座艙仍保留一排排圓形儀表。",
+        "en": "The -500 pairs six-blade propellers and PW127 engines with a flight deck that retains banks of round gauges.",
+        "ja": "-500は6枚羽根とPW127系を備え、操縦室には丸形計器が並びます。"
       },
       "thumb": "assets/thumb_atr42.png",
       "icao": "AT45",
-      "iata": "AT4"
+      "iata": "AT4",
+      "aliases": [
+        "ATR42-500",
+        "ATR42500",
+        "AT42"
+      ]
+    },
+    {
+      "id": "atr426",
+      "name": "ATR 42-600",
+      "manufacturer": "ATR",
+      "category": {
+        "zh": "渦輪螺旋槳",
+        "en": "Turboprop",
+        "ja": "ターボプロップ"
+      },
+      "firstFlight": "2010",
+      "span": "24.57 m",
+      "seats": "48",
+      "tagline": {
+        "zh": "ATR 42-600 的五面大型顯示器是區別上一代座艙最直接的線索。",
+        "en": "Five large flight displays distinguish the -600 cockpit from its predecessor.",
+        "ja": "-600の識別には、従来型と異なる5面の大型ディスプレイが役立ちます。"
+      },
+      "thumb": "assets/thumb_atr426.png",
+      "icao": "AT46",
+      "iata": "AT4",
+      "aliases": [
+        "ATR42-600",
+        "ATR42600",
+        "AT42"
+      ]
     },
     {
       "id": "an225",

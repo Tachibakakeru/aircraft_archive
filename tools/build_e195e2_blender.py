@@ -304,7 +304,7 @@ def engine(side,*,cf34=False,installation=None,target=False,suffix="",reverse=Tr
     for half in (-1,1):
         key=f'cowl_{tag}_{half}'
         hinge=(x-.20*axial,y+half*.29*radial,z+1.27*radial)
-        d.joint(key,hinge,(1,0,0),half*rad(41 if inlet=='CF34-10E' else (3 if half==-side else 49) if inlet=='CF34-8C' else (18 if half==-side else 49) if inlet=='CF34-10A' else 31 if inlet=="GE9X" else 37 if inlet in ('GE9X','GE90','CF6-80C2','GEnx-1B') else 55),'fan_cowl','engine')
+        d.joint(key,hinge,(1,0,0),half*rad(41 if inlet=='CF34-10E' else (3 if half==-side else 49) if inlet in ('CF34-8C','CF34-3A1','CF34-3B1') else (18 if half==-side else 49) if inlet=='CF34-10A' else 31 if inlet=="GE9X" else 37 if inlet in ('GE9X','GE90','CF6-80C2','GEnx-1B') else 55),'fan_cowl','engine')
         # Upright fixed spine between hinges. Outer and inner skins close each shell edge.
         for start,stop,moving in [(0,13,False),(13.6,179.45,True)]:
             vertices=[]

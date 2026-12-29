@@ -102,7 +102,7 @@ _MOUNTS={
     'a359 a35k a380 c919':(0,20,0,1),
     'cs100 cs300':(35,4,0,1),
     'an148 an158 an178':(0,4,0,.72),
-    'atr42 atr72':(-40,30,-50,.72),
+    'atr42 atr422 atr423 atr4232 atr424 atr426 atr72':(-40,30,-50,.72),
     'b37m b38m b39m b3xm b736 b738 b739 b762 b763 b764 md11':(19,0,0,1),
     'b737 dc10':(19,0,-15,1),
     'b744 b748':(52,35,0,1),
@@ -119,12 +119,12 @@ _MOUNTS={
     'c909 e170 e175 e190 e195 e190e2 e195e2':(80,4,15,1),
     'citationlong cl3500 cl650 f2000lxs f900lx global5500 global6500':(20,44,0,1),
     'concorde dc9':(20,25,15,1),
-    'crj700 crj900 crj1000':(80,4,15,.72),
+    'crj100 crj200 crj700 crj900 crj1000':(80,4,15,.72),
     'g400 g500':(10,7,0,1),
     'g600 g700 g800':(10,4,0,1),
     'global7500 global8000':(50,4,0,1),
     'md80':(35,25,0,1),
-    'q400':(-20,15,-15,1)
+    'dh8a dh8b dh8c q400':(-20,15,-15,1)
 }
 _STATIONS={k:v for keys,v in _MOUNTS.items() for k in keys.split()}
 
@@ -167,9 +167,9 @@ def closeup(key,joint):
         dx,dy,dz=.16,.26,-.1
     elif key=='md11':
         dx,dy,dz=.34,.31,.22
-    elif key in ('atr42','atr72'):
+    elif key.startswith('atr'):
         dx,dy,dz=.06,.32,-.06
-    elif key=='q400':
+    elif key in ('q400','dh8a','dh8b','dh8c'):
         dx,dy,dz=-.045,.15,-.105
     elif key=='citationlat':
         dx,dy,dz=.105,.281,.073
