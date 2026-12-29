@@ -464,6 +464,7 @@ def closeup(k,m,shafts):
 
 def fit(k,m):
     # Classic throttle spacing and stop geometry follow the engine count.
+    if k in ('md81','md83','md87','md88','md90'):k='md80'
     if k in ('dc91','dc92','dc94','dc95'):k='dc9'
     if k in ('b701','b701b','b702','b703','b703c','b704'):k='b707'
     if k in ('b721','b721c','b721qc','b722a','b722f'):k='b727'

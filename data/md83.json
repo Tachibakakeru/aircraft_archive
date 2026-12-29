@@ -1,0 +1,659 @@
+{
+  "interior": "archive",
+  "title": "McDonnell Douglas MD-83",
+  "sub": {
+    "zh": "MD-83 · 點選機體部位查看解說",
+    "en": "MD-83 · Select a part to explore",
+    "ja": "MD-83 · 部位を選んで解説を表示"
+  },
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ],
+  "parts": {
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "FUSELAGE",
+      "summary": {
+        "zh": "全長 45.06 m，經濟艙每排 2＋3。參考配置為 155 席，模型展示其中一段。",
+        "en": "Length 45.06 m. Economy seats are arranged 2+3. The cabin is a sample of a 155-seat layout.",
+        "ja": "全長 45.06 m。普通席は2＋3列です。155席の配置例から一部を再現しています。"
+      },
+      "specs": [
+        [
+          "全長",
+          "45.06 m"
+        ],
+        [
+          "貨艙容積",
+          "28.7 m³"
+        ]
+      ],
+      "fact": {
+        "zh": "打開中後段貨艙可見防護隔板示意。按原廠表，這套配置把可用貨艙從 35.5 減至 28.7 立方公尺。",
+        "en": "Open the middle and aft holds for a cutaway guard. This tank fit reduces cargo volume from 35.5 to 28.7 cubic metres.",
+        "ja": "中部と後部の扉を開くと保護板が見えます。この装備では貨物室容積が35.5から28.7立方メートルに減ります。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/md80/series-2.jpg",
+          "author": "w:es:Usuario:Barcex",
+          "source": "https://commons.wikimedia.org/wiki/File:McDonnell_Douglas_MD-83_(DC-9-83)_-_Spanair_-_EC-FXA_-_LEMD_-_20050305.jpg",
+          "license": "CC BY-SA 2.5",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+          "caption": {
+            "zh": "MD-83 · 機身 · w:es:Usuario:Barcex",
+            "en": "MD-83 · Fuselage · w:es:Usuario:Barcex",
+            "ja": "MD-83 · 胴体 · w:es:Usuario:Barcex"
+          }
+        },
+        {
+          "src": "assets/reference/md80/series-6.jpg",
+          "author": "Cory W. Watts from Madison, Wisconsin, United States of America",
+          "source": "https://commons.wikimedia.org/wiki/File:Super_80_Main_Cabin_(3970228297).jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "caption": {
+            "zh": "MD-80 系列經濟艙配置參考，座椅樣式依航空公司而異。 · Cory W. Watts from Madison, Wisconsin, United States of America",
+            "en": "MD-80 family cabin reference. Seats vary by operator. · Cory W. Watts from Madison, Wisconsin, United States of America",
+            "ja": "MD-80 系列の客室例。座席は運航会社によって異なります。 · Cory W. Watts from Madison, Wisconsin, United States of America"
+          }
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "COCKPIT",
+      "summary": {
+        "zh": "圓形姿態儀下方是水平狀況指示器，兩具引擎各有一列讀數。",
+        "en": "The horizontal situation indicator is below the round horizon. Each engine has a column of gauges.",
+        "ja": "丸形姿勢指示器の下が水平状況指示器です。エンジン計器は左右二列です。"
+      },
+      "specs": [
+        [
+          "駕駛艙機組員",
+          "2"
+        ]
+      ],
+      "fact": {
+        "zh": "雙人駕駛。地面轉向手輪位於側台，反推小桿設在推力桿上。航電配置會因出廠批次及改裝而異。中央面板下方可見雷達距離環與右側的控制顯示器。這套配置保留了兩排圓形引擎儀表。",
+        "en": "Two pilots. Look for the steering handwheel on the side console and the reverse grips on the thrust levers. Avionics vary with equipment and retrofits. Look below the paired columns of round engine gauges for the radar range rings and the control display unit to their right.",
+        "ja": "操縦士は2名。側面に前輪操向ハンドル、推力レバーに逆推力レバーがあります。計器は改修等で異なります。2 列に並ぶ丸形エンジン計器の下にはレーダーの距離環があり、その右にコントロール・ディスプレイ・ユニットがあります。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/md80/series-22.jpg",
+          "author": "Mohammadreza Farhadi Aref",
+          "source": "https://commons.wikimedia.org/wiki/File:Cockpit_of_a_Zagros_Airlines_McDonnell_Douglas_MD-83.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "caption": {
+            "zh": "Zagros MD-83，類比儀表參考 · Mohammadreza Farhadi Aref",
+            "en": "Zagros MD-83, analogue panel reference · Mohammadreza Farhadi Aref",
+            "ja": "Zagros MD-83 のアナログ計器例 · Mohammadreza Farhadi Aref"
+          }
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "WING",
+      "summary": {
+        "zh": "翼展 32.85 m。翼根上方有兩對逃生窗，可用來判斷機翼相對於客艙的位置。",
+        "en": "Span 32.85 m. Use the two overwing exits on each side to locate the wing relative to the cabin.",
+        "ja": "翼幅 32.85 m。翼上に左右各2か所の非常口があり、客室と主翼の位置関係が分かります。"
+      },
+      "specs": [
+        [
+          "翼展",
+          "32.85 m"
+        ]
+      ],
+      "fact": {
+        "zh": "前緣縫翼向前下方移動，後緣襟翼往後下方放出。擾流板下方可見作動連桿。",
+        "en": "The slats travel forward and down. The flaps move aft and down. The spoiler linkages are visible when deployed.",
+        "ja": "スラットは前下方、フラップは後下方に展開します。スポイラーを開くとリンクが見えます。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/md80/series-2.jpg",
+          "author": "w:es:Usuario:Barcex",
+          "source": "https://commons.wikimedia.org/wiki/File:McDonnell_Douglas_MD-83_(DC-9-83)_-_Spanair_-_EC-FXA_-_LEMD_-_20050305.jpg",
+          "license": "CC BY-SA 2.5",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+          "caption": {
+            "zh": "MD-83 · 主翼 · w:es:Usuario:Barcex",
+            "en": "MD-83 · Wing · w:es:Usuario:Barcex",
+            "ja": "MD-83 · 主翼 · w:es:Usuario:Barcex"
+          },
+          "viewBox": [
+            723,
+            471,
+            1055,
+            405,
+            2048,
+            1153
+          ]
+        },
+        {
+          "src": "assets/reference/md80/wing.jpg?v=199d1aecac51",
+          "caption": {
+            "zh": "MD-82 同系列對照 · 實機主翼平面與外形",
+            "en": "MD-82 family reference · Real wing planform and profile",
+            "ja": "MD-82 同系列の参考写真 · 実機主翼の平面・外形"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:LZ-LDP_MD-82_Bulgarian_Air_Charter_SCQ.jpg"
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎",
+        "en": "Engine",
+        "ja": "エンジン"
+      },
+      "en": "TURBOFAN ENGINE",
+      "summary": {
+        "zh": "兩具 Pratt & Whitney JT8D-219 裝在後機身兩側，短吊架連到機身。",
+        "en": "Short pylons attach two Pratt & Whitney JT8D-219 engines to the rear fuselage.",
+        "ja": "後部胴体の両側に短いパイロンで Pratt & Whitney JT8D-219 を2基取り付けています。"
+      },
+      "specs": [
+        [
+          "型號",
+          "Pratt & Whitney JT8D-219"
+        ],
+        [
+          "數量",
+          "2"
+        ]
+      ],
+      "fact": {
+        "zh": "收油後，噴口的上下兩扇反推門打開，將氣流轉向。靠進氣口的罩板是維修用，開啟時不會帶動反推門。",
+        "en": "The two aft buckets redirect exhaust during reverse. The fan access panels near the intake open separately for maintenance.",
+        "ja": "逆推力時には排気口の上下の扉で流れを変えます。前方のファンカウルは整備用で別に開きます。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/md80/series-2.jpg",
+          "author": "w:es:Usuario:Barcex",
+          "source": "https://commons.wikimedia.org/wiki/File:McDonnell_Douglas_MD-83_(DC-9-83)_-_Spanair_-_EC-FXA_-_LEMD_-_20050305.jpg",
+          "license": "CC BY-SA 2.5",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+          "caption": {
+            "zh": "MD-83 · 引擎 · w:es:Usuario:Barcex",
+            "en": "MD-83 · Engine · w:es:Usuario:Barcex",
+            "ja": "MD-83 · エンジン · w:es:Usuario:Barcex"
+          },
+          "viewBox": [
+            1421,
+            423,
+            444,
+            327,
+            2048,
+            1153
+          ]
+        },
+        {
+          "src": "assets/reference/md80/engine.jpg?v=786ae5ffad1f",
+          "caption": {
+            "zh": "MD-82 同系列對照 · 退役B-2136的JT8D-200家族短艙；非現役營運證明",
+            "en": "MD-82 family reference · JT8D-200-family nacelle on retired B-2136; not evidence of current airline service",
+            "ja": "MD-82 同系列の参考写真 · 退役B-2136のJT8D-200系列ナセル：現役運航を示すものではありません"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:B-2136_at_CAUC_(20230621143941).jpg"
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "VERTICAL STABILIZER",
+      "summary": {
+        "zh": "後掠垂尾頂端支撐平尾，後緣是方向舵。",
+        "en": "The swept fin carries the tailplane at its top and the rudder along its trailing edge.",
+        "ja": "後退した垂直尾翼の頂部に水平尾翼があり、後縁は方向舵です。"
+      },
+      "specs": [
+        [
+          "機高",
+          "9.11 m"
+        ]
+      ],
+      "fact": {
+        "zh": "機高隨重心、載重和支柱壓縮而變化，圖鑑採用一種地面姿態。",
+        "en": "Height varies with load, balance and strut compression. The model represents one ground attitude.",
+        "ja": "荷重や緩衝支柱の沈み込みで全高が変わります。地上姿勢の一例です。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/md80/series-2.jpg",
+          "author": "w:es:Usuario:Barcex",
+          "source": "https://commons.wikimedia.org/wiki/File:McDonnell_Douglas_MD-83_(DC-9-83)_-_Spanair_-_EC-FXA_-_LEMD_-_20050305.jpg",
+          "license": "CC BY-SA 2.5",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+          "caption": {
+            "zh": "MD-83 · 垂直尾翼 · w:es:Usuario:Barcex",
+            "en": "MD-83 · Vertical stabilizer · w:es:Usuario:Barcex",
+            "ja": "MD-83 · 垂直尾翼 · w:es:Usuario:Barcex"
+          },
+          "viewBox": [
+            1556,
+            275,
+            492,
+            423,
+            2048,
+            1153
+          ]
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "HORIZONTAL STABILIZER",
+      "summary": {
+        "zh": "T 型尾翼把水平安定面置於引擎上方，左右兩側各有升降舵。",
+        "en": "The T-tail places the stabilizer above the engines, with an elevator on either side.",
+        "ja": "水平安定板はエンジンの上にあり、左右に昇降舵があります。"
+      },
+      "specs": [
+        [
+          "水平尾翼翼展",
+          "12.25 m"
+        ]
+      ],
+      "fact": {
+        "zh": "轉動配平再操作升降舵，比較整片安定面與後緣的動作。",
+        "en": "Adjust trim, then move the elevators. Compare the whole stabilizer with its hinged trailing edge.",
+        "ja": "トリムのあと昇降舵を動かし、安定板全体と後縁だけの動きを比べてください。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/md80/series-2.jpg",
+          "author": "w:es:Usuario:Barcex",
+          "source": "https://commons.wikimedia.org/wiki/File:McDonnell_Douglas_MD-83_(DC-9-83)_-_Spanair_-_EC-FXA_-_LEMD_-_20050305.jpg",
+          "license": "CC BY-SA 2.5",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+          "caption": {
+            "zh": "MD-83 · 水平尾翼 · w:es:Usuario:Barcex",
+            "en": "MD-83 · Horizontal stabilizer · w:es:Usuario:Barcex",
+            "ja": "MD-83 · 水平尾翼 · w:es:Usuario:Barcex"
+          },
+          "viewBox": [
+            1556,
+            275,
+            492,
+            423,
+            2048,
+            1153
+          ]
+        }
+      ]
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "LANDING GEAR",
+      "summary": {
+        "zh": "前起落架與兩側主起落架都是雙輪。前輪到主輪的軸距是 22.05 m。",
+        "en": "The nose and both main struts each carry two wheels. Wheelbase is 22.05 m.",
+        "ja": "前脚と左右の主脚はそれぞれ2輪。ホイールベースは 22.05 m です。"
+      },
+      "specs": [
+        [
+          "軸距",
+          "22.05 m"
+        ],
+        [
+          "主輪距",
+          "5.08 m"
+        ]
+      ],
+      "fact": {
+        "zh": "主輪向內收入翼根。從機腹可觀察艙門與支柱的先後動作，地面轉向則看前輪。",
+        "en": "The main wheels retract inboard. Watch the door sequence from below and the nose wheels for ground steering.",
+        "ja": "主脚は内側へ格納します。下から扉と脚の順序、前から前輪操向を確認できます。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/md80/series-2.jpg",
+          "author": "w:es:Usuario:Barcex",
+          "source": "https://commons.wikimedia.org/wiki/File:McDonnell_Douglas_MD-83_(DC-9-83)_-_Spanair_-_EC-FXA_-_LEMD_-_20050305.jpg",
+          "license": "CC BY-SA 2.5",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+          "caption": {
+            "zh": "MD-83 主起落架 · w:es:Usuario:Barcex",
+            "en": "MD-83 main landing gear · w:es:Usuario:Barcex",
+            "ja": "MD-83 主脚 · w:es:Usuario:Barcex"
+          },
+          "viewBox": [
+            780,
+            492,
+            614,
+            397,
+            2048,
+            1153
+          ]
+        },
+        {
+          "src": "assets/reference/md80/gear.jpg?v=e8dcdb6d9bab",
+          "caption": {
+            "zh": "MD-82 同系列對照 · 實機起落架細節",
+            "en": "MD-82 family reference · Real landing-gear detail",
+            "ja": "MD-82 同系列の参考写真 · 実機着陸装置の詳細"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:LZ-LDP_MD-82_Bulgarian_Air_Charter_SCQ.jpg"
+        }
+      ]
+    },
+    "overview": {
+      "summary": {
+        "zh": "長航程型在中、後段貨艙增加副油箱，起飛重量上限也提高。",
+        "en": "Auxiliary tanks in the middle and aft holds and a higher takeoff weight distinguish this longer-range version.",
+        "ja": "中部・後部貨物室に補助燃料タンクを備え、最大離陸重量を増した長距離型です。"
+      },
+      "fact": {
+        "zh": "打開中後段貨艙可見防護隔板示意。按原廠表，這套配置把可用貨艙從 35.5 減至 28.7 立方公尺。 4,720 km 航程以搭載 155 人、加裝副油箱為例。",
+        "en": "Open the middle and aft holds for a cutaway guard. This tank fit reduces cargo volume from 35.5 to 28.7 cubic metres. The 4,720 km figure assumes 155 passengers and auxiliary tanks.",
+        "ja": "中部と後部の扉を開くと保護板が見えます。この装備では貨物室容積が35.5から28.7立方メートルに減ります。 航続距離4,720 kmは補助タンクを装備し155名搭乗した場合です。"
+      },
+      "bullets": [],
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "specs": [
+        [
+          "全長",
+          "45.06 m"
+        ],
+        [
+          "翼展",
+          "32.85 m"
+        ],
+        [
+          "典型載客量",
+          "155"
+        ]
+      ],
+      "images": [
+        {
+          "src": "assets/reference/md80/series-2.jpg",
+          "author": "w:es:Usuario:Barcex",
+          "source": "https://commons.wikimedia.org/wiki/File:McDonnell_Douglas_MD-83_(DC-9-83)_-_Spanair_-_EC-FXA_-_LEMD_-_20050305.jpg",
+          "license": "CC BY-SA 2.5",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+          "caption": {
+            "zh": "MD-83 實機外觀 · w:es:Usuario:Barcex",
+            "en": "MD-83 exterior · w:es:Usuario:Barcex",
+            "ja": "MD-83 実機の外観 · w:es:Usuario:Barcex"
+          }
+        }
+      ]
+    },
+    "windshield": {
+      "summary": {
+        "zh": "沿著窗框下緣看，側窗先向下斜，再往最後一片窗上揚。",
+        "en": "Follow the lower sill. It dips beneath the sliding side window, then rises toward the aft pane.",
+        "ja": "窓枠下端は開閉式側窓で下がり、後方の窓に向けて上がります。"
+      },
+      "fact": {
+        "zh": "大窗上方的小窗稱為眉窗。觀察中央窗柱旁的雨刷，再沿側框找到眉窗。",
+        "en": "The small upper panes are called eyebrow windows. Start at the wipers and follow the frame up and out.",
+        "ja": "上部の小窓は眉窓です。ワイパーから側方へ枠をたどると見つかります。"
+      },
+      "bullets": [],
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "specs": [],
+      "images": [
+        {
+          "src": "assets/reference/md80/series-2.jpg",
+          "author": "w:es:Usuario:Barcex",
+          "source": "https://commons.wikimedia.org/wiki/File:McDonnell_Douglas_MD-83_(DC-9-83)_-_Spanair_-_EC-FXA_-_LEMD_-_20050305.jpg",
+          "license": "CC BY-SA 2.5",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+          "caption": {
+            "zh": "MD-83 · 駕駛艙外窗 · w:es:Usuario:Barcex",
+            "en": "MD-83 · Cockpit windows · w:es:Usuario:Barcex",
+            "ja": "MD-83 · コックピット窓 · w:es:Usuario:Barcex"
+          },
+          "viewBox": [
+            65,
+            423,
+            336,
+            331,
+            2048,
+            1153
+          ]
+        },
+        {
+          "src": "assets/reference/md80/window-front.jpg?v=9f87469fada3",
+          "caption": {
+            "zh": "MD-82 同系列對照 · 保存機前斜角外窗（原尺寸實照裁切，非正投影）",
+            "en": "MD-82 family reference · Preserved-aircraft front-quarter windows (original-resolution crop, not orthographic)",
+            "ja": "MD-82 同系列の参考写真 · 保存機の斜め前方窓（原寸実写切り出し、正投影ではありません）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Meridiana_McDonnell_Douglas_MD-82_I-SMEL_Volandia_2024_(01).jpg"
+        }
+      ]
+    },
+    "wingtip": {
+      "summary": {
+        "zh": "後掠主翼末端逐漸變窄，外側副翼在翼尖之前結束。",
+        "en": "The swept wing tapers beyond the outboard end of the aileron.",
+        "ja": "後退翼は補助翼の外側で細くなります。"
+      },
+      "fact": {
+        "zh": "左紅右綠的航行燈可協助判讀飛行方向。這些機型沒有直立式翼尖小翼。",
+        "en": "Red marks the port side and green the starboard side. These examples lack upright winglets.",
+        "ja": "航法灯は左が赤、右が緑です。この機体には直立したウイングレットはありません。"
+      },
+      "bullets": [],
+      "name": {
+        "zh": "翼尖與航行燈",
+        "en": "Wingtip and navigation lights",
+        "ja": "翼端と航法灯"
+      },
+      "specs": [
+        [
+          "翼展",
+          "32.85 m"
+        ]
+      ],
+      "images": [
+        {
+          "src": "assets/reference/md80/wingtip.jpg?v=99f9b24af6f0",
+          "caption": {
+            "zh": "MD-82 同系列對照 · 實機翼尖裝置外形",
+            "en": "MD-82 family reference · Real wingtip-device profile",
+            "ja": "MD-82 同系列の参考写真 · 実機翼端装置の外形"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:LZ-LDP_MD-82_Bulgarian_Air_Charter_SCQ.jpg"
+        }
+      ]
+    }
+  },
+  "specifications": {
+    "機組員與載客": [
+      [
+        "駕駛艙機組員",
+        "2"
+      ],
+      [
+        "座位配置",
+        "2 + 3"
+      ],
+      [
+        "典型載客量",
+        "155"
+      ],
+      [
+        "最大載客量",
+        "172"
+      ],
+      [
+        "座位間距",
+        "32–34 in"
+      ]
+    ],
+    "尺寸": [
+      [
+        "全長",
+        "45.06 m"
+      ],
+      [
+        "翼展",
+        "32.85 m"
+      ],
+      [
+        "機高",
+        "9.11 m"
+      ],
+      [
+        "機身寬度",
+        "3.35 m"
+      ],
+      [
+        "水平尾翼翼展",
+        "12.25 m"
+      ],
+      [
+        "軸距",
+        "22.05 m"
+      ],
+      [
+        "主輪距",
+        "5.08 m"
+      ],
+      [
+        "客艙寬度",
+        "3.14 m"
+      ],
+      [
+        "翼面積",
+        "112.3 m²"
+      ]
+    ],
+    "發動機": [
+      [
+        "型號",
+        "Pratt & Whitney JT8D-219"
+      ],
+      [
+        "數量",
+        "2"
+      ],
+      [
+        "風扇直徑",
+        "1.25 m"
+      ],
+      [
+        "型式",
+        "低旁通比渦輪扇"
+      ]
+    ],
+    "重量": [
+      [
+        "空重（OEW）",
+        "36,145 kg"
+      ],
+      [
+        "最大起飛重量（MTOW）",
+        "72,576 kg"
+      ],
+      [
+        "最大落地重量（MLW）",
+        "63,276 kg"
+      ],
+      [
+        "最大零燃油重量（MZFW）",
+        "55,338 kg"
+      ],
+      [
+        "最大酬載",
+        "19,193 kg"
+      ]
+    ],
+    "容量": [
+      [
+        "貨艙容積",
+        "28.7 m³"
+      ],
+      [
+        "油箱容量",
+        "26,426 L"
+      ]
+    ],
+    "性能": [
+      [
+        "航程",
+        "4,720 km"
+      ],
+      [
+        "巡航速度",
+        "Mach 0.76"
+      ],
+      [
+        "最大操作速度（MMO）",
+        "Mach 0.84"
+      ],
+      [
+        "飛行高度上限",
+        "37,000 ft"
+      ]
+    ]
+  },
+  "sources": [
+    "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/MD80.pdf#page=10",
+    "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/MD80.pdf#page=11",
+    "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/MD80.pdf#page=15",
+    "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/MD80.pdf#page=17",
+    "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/MD80.pdf#page=19",
+    "https://www.boeing.com/content/dam/boeing/v2/company/history/pdf/Boeing_Products.pdf#page=35",
+    "https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80#Specifications",
+    "https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=.PDF&FileName=Operations+Group+Chairman%27s+Factual+Report-Master.PDF&ID=40440475#page=17",
+    "https://www.aircraftrecognitionguide.com/douglas-dc-9-mcdonnell-douglas-md-80-md-90"
+  ]
+}

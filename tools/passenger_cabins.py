@@ -108,7 +108,14 @@ class Cabin(Equipment):
         self.typ=typ
         self.pitch=pitch*.0254
         short=k.startswith(('dh8','atr42','b721','b701','b702')) or k in ('e170','e175','crj100','crj200','bae146','b461','b463','rj70','rj85','rj100')
-        self.aft=self.front-self.count*self.pitch-(.36 if short else 1.00)
+        # Match the separate on-board walkthrough. Its pair section has
+        # a wider seat track and a longer transition row at the divider.
+        self.pairs,_,transition=decks.MD_MIXED.get(k,((),0,0))
+        origin=self.pairs[0] if self.pairs else 0
+        self.stations=[t-origin for t in self.pairs]
+        self.stations.extend(transition-origin+i*self.pitch
+                             for i in range(self.count-len(self.pairs)))
+        self.aft=self.front-self.stations[-1]-self.pitch-(.36 if short else 1.00)
         code,width,self.height,self.sill,self.ww,self.wh=CROSS[typ]
         self.layout='333' if k in ('b773','b77l') else code
         self.half=width/2
@@ -251,7 +258,7 @@ class Cabin(Equipment):
         for sign in (-1,1):
             # Lower passenger service strip, reading lenses and air vents.
             for i in range(self.count):
-                x=self.first-i*self.pitch+.16
+                x=self.first-self.stations[i]+.16
                 z=sign*(z0-.39*depth)
                 a.box('liner',(x,y+bottom-.014,z),(.404,.029,.178))
                 for j in (-1,0,1):
@@ -357,19 +364,23 @@ class Cabin(Equipment):
         ring=[(np.sign(cos(t))*abs(cos(t))**.46,np.sign(sin(t))*abs(sin(t))**.46)
               for t in np.arange(16)*pi/8]
         for row in range(self.count):
-            x=self.first-row*self.pitch
-            for left,right,n in self.blocks:
+            x=self.first-self.stations[row]
+            premier=row<len(self.pairs)
+            cell=self.cell*1.25 if premier else self.cell
+            blocks=[(self.blocks[0][0],-self.aisle/2,2),
+                    (self.aisle/2,self.blocks[-1][1],2)] if premier else self.blocks
+            for left,right,n in blocks:
                 for u in (left+.133,right-.133):
                     a.line('alloy',.022,(x-.043,floor+.029,u),(x+.098,floor+.373,u),(x+.32,floor+.367,u),(x+.35,floor+.029,u))
                     a.box('steel',(x+.152,floor+.014,u),(.481,.028,.059))
                 a.box('alloy',(x+.177,floor+.352,(left+right)*.5),(.344,.053,right-left-.052))
                 for j in range(n+1):
-                    z=left+j*self.cell
+                    z=left+j*cell
                     pad('alloy',x,z,[(.385,.034,.06,.017),(.6,.057,.071,.017)])
                     pad('mist',x,z,[(.587,.164,.19,.022),(.607,.169,.216,.024),(.639,.164,.214,.024),(.646,.164,.20,.018)])
                 for j in range(n):
-                    z=left+(j+.5)*self.cell
-                    w=self.cell*.5-.027
+                    z=left+(j+.5)*cell
+                    w=cell*.5-.027
                     pad(self.fabric,x,z,[(.377,.209,.207,w-.014),(.405,.214,.227,w),
                                         (.468,.22,.226,w),(.485,.22,.202,w-.012)])
                     for sign in (-1,1):
@@ -387,7 +398,7 @@ class Cabin(Equipment):
                     pad(self.accent,x,z,[(1.004,-.031,.041,shoulder*.94),
                                         (1.04,-.032,.057,shoulder*.93),(1.121,-.054,.057,cap),
                                         (1.159,-.062,.033,cap*.92),(1.164,-.062,.022,cap*.81)])
-                    if self.wide or self.modern:
+                    if self.wide or self.modern or premier:
                         pad(self.fabric,x,z,[(1.031,.016,.014,cap*.83),(1.052,.022,.021,cap*.84),
                                             (1.134,.002,.019,cap*.81),(1.14,-.003,.015,cap*.76)])
                     # Literature pocket, tray latch, seatback or device holder.
@@ -403,7 +414,7 @@ class Cabin(Equipment):
                         a.box('liner',(x-.119,floor+.793,z),(.038,.58,.55))
                         a.box('steel',(x+.19,floor+.52,z-w+.025),(.54,.275,.101))
                         a.box('ivory',(x+.19,floor+.664,z-w+.025),(.54,.018,.104))
-                    if self.retro:
+                    if self.retro or self.k in ('md81','md83'):
                         # Period antimacassar and piping instead of a tablet cradle.
                         pad('cream',x,z,[(1.037,-.04,.065,cap*.81),(1.108,-.047,.068,cap*.83),(1.169,-.062,.032,cap*.74)])
                     elif self.video:
@@ -417,7 +428,7 @@ class Cabin(Equipment):
                         a.box('slate',(x-.117,floor+.98,z),(.021,.114,.247))
                         a.box('mist',(x-.132,floor+.935,z),(.023,.019,.246))
                     # The port block's aisle seat is the physical demo tray.
-                    moving=not self.upper and row==(0 if self.count==2 else 1) and abs(z-self.focus)<.001
+                    moving=not self.upper and row==(0 if self.count==2 else len(self.pairs)+1) and abs(z-self.focus)<.001
                     tray=Kit() if moving else a
                     u=x-.145
                     if moving:
@@ -457,6 +468,9 @@ class Cabin(Equipment):
                   pitch=LAYOUT[self.k][4],video=bool(self.video),lamps=self.coord((x-.19,y+1.47,z))),
                   equipmentViews=self.views)
         config=self.m['meta']['cabinSection']
+        if self.pairs:
+            config.update(rowLayouts=['22']*len(self.pairs)+[self.layout]*(self.count-len(self.pairs)),
+                          rowStations=self.stations)
         if self.bin_view:
             if self.bin_demo:
                 camera(('行李櫃','Overhead bin','手荷物棚'),*self.bin_view)

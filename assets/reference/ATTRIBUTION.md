@@ -939,3 +939,21 @@ Original files from Wikimedia Commons. Detail views use display-only framing. Th
 - [series-29.jpg](https://commons.wikimedia.org/wiki/File:Ozark_Airlines_DC-9-15_N970Z.jpg) · Frank Jäger · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
 - [series-30.jpg](https://commons.wikimedia.org/wiki/File:Douglas_DC-9-15_N300ME_Midwest_Expr_TOR_21.09.99R_edited-5.jpg) · RuthAS · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
 - [series-31.jpg](https://commons.wikimedia.org/wiki/File:Swissair_Douglas_DC-9-15_Soderstrom-1.jpg) · Lars Soderstrom · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+
+## MD-80 / MD-90 · v521
+
+Commons originals, with display-only framing for detail views. See also the earlier MD-82 credits for family references.
+
+- [assets/reference/md80/series-0.jpg](https://commons.wikimedia.org/wiki/File:Sas.md-81.oy-khn.arp.jpg) · Adrian Pingstone · [Public domain](https://commons.wikimedia.org/wiki/File:Sas.md-81.oy-khn.arp.jpg)
+- [assets/reference/md80/series-1.jpg](https://commons.wikimedia.org/wiki/File:Alitalia.md-82.i-danw.arp.jpg) · Adrian Pingstone · [Public domain](https://commons.wikimedia.org/wiki/File:Alitalia.md-82.i-danw.arp.jpg)
+- [assets/reference/md80/series-2.jpg](https://commons.wikimedia.org/wiki/File:McDonnell_Douglas_MD-83_%28DC-9-83%29_-_Spanair_-_EC-FXA_-_LEMD_-_20050305.jpg) · w:es:Usuario:Barcex · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/)
+- [assets/reference/md80/series-3.jpg](https://commons.wikimedia.org/wiki/File:MD-_87_Iberia.jpg) · Iberia Airlines · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+- [assets/reference/md80/series-6.jpg](https://commons.wikimedia.org/wiki/File:Super_80_Main_Cabin_%283970228297%29.jpg) · Cory W. Watts from Madison, Wisconsin, United States of America · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+- [assets/reference/md80/series-15.jpg](https://commons.wikimedia.org/wiki/File:MD-90_Flight_Deck.jpg) · Blervis · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- [assets/reference/md80/series-17.jpg](https://commons.wikimedia.org/wiki/File:Air-ftd-md90-02-ar-8.jpg) · Alan Radecki · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- [assets/reference/md80/series-18.jpg](https://commons.wikimedia.org/wiki/File:Delta_McDonnell_Douglas_MD-90-30_N908DA_%282933350256%29.jpg) · Eddie Maloney from  North Las Vegas, USA · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+- [assets/reference/md80/series-21.jpg](https://commons.wikimedia.org/wiki/File:Allegiant_Air_MD-82_Interior._%284977366618%29.jpg) · Cory W. Watts from Madison, Wisconsin, United States of America · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+- [assets/reference/md80/series-22.jpg](https://commons.wikimedia.org/wiki/File:Cockpit_of_a_Zagros_Airlines_McDonnell_Douglas_MD-83.jpg) · Mohammadreza Farhadi Aref · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- [assets/reference/md80/series-23.jpg](https://commons.wikimedia.org/wiki/File:ARNOSD6_%284678401597%29.jpg) · Ostersund Photography from Östersund, Sweden · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+- [assets/reference/md80/series-26.jpg](https://commons.wikimedia.org/wiki/File:Delta_Air_Lines_MD-88_N991DL_KCMH.JPG) · Ibagli · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [assets/reference/md80/series-29.jpg](https://commons.wikimedia.org/wiki/File:N935DN_-_McDonnell_Douglas_MD-90-30_-_Delta_Air_Lines_%2831936328950%29.jpg) · Colin Brown from St Ann, MO, USA · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)

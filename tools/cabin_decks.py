@@ -1,11 +1,18 @@
 ﻿"""Cabin fits in metres, matched to the existing airframes. See cabin-decks.md.
 The upper deck samples are separate interior sections. No exterior meshes are cut.
 """
+# Forward first-class stations, divider and first economy station measured
+# from the sample origin. The two cabin renderers share this arrangement.
+MD_MIXED = {
+    'md80': ((.591,1.589),2.198,2.859),
+    'md90': ((.591,1.5054,2.4198),3.029,3.69),  # MD-90 ACAP 2.4.1
+}
+
 LENGTH = dict(b701=44.22,b701b=44.22,b702=44.22,b703=46.61,b703c=46.61,b704=46.61,
     b721=40.59,b721c=40.59,b721qc=40.59,b722a=46.68,b722f=46.68,
     atr422=22.67, atr423=22.67, atr4232=22.67, atr424=22.67, atr426=22.67,
     dh8a=22.25, dh8b=22.25, dh8c=25.68, crj100=26.77, crj200=26.77,
-    a321=44.51, b748=76.25, b753=54.43, dc91=31.82, dc92=31.82, dc94=38.28, dc95=40.72, dc9=36.37, md80=45.06,
+    a321=44.51, b748=76.25, b753=54.43, dc91=31.82, dc92=31.82, dc94=38.28, dc95=40.72, dc9=36.37, md80=45.06, md81=45.06, md83=45.06, md87=39.75, md88=45.06, md90=46.5,
     b717=37.80, b727=46.68, dc10=55.35, md11=61.62, q400=32.83,
     b461=26.19,b463=31.00,rj70=26.19,rj85=28.55,rj100=31.00,
     bae146=28.55, b707=46.61, atr72=27.166)
@@ -38,7 +45,12 @@ LOWER = {
     'dc94':('DC9',12.275,2.12,6,34,'denim','cream',0,0),
     'dc95':('DC9',13.495,2.12,6,34,'wine','cream',0,0),
     'dc9':('DC9',11.32,2.12,5,33,'rust','cream',0,0),
-    'md80':('DC9',14.95,2.23,7,31,'slate','denim',0,0),
+    'md81':('DC9',14.95,2.343,6,33,'lagoon','cream',0,0),
+    'md80':('DC9',14.95,2.343,6,32,'slate','denim',0,0),
+    'md83':('DC9',14.95,2.343,6,33,'denim','sky',0,0),
+    'md87':('DC9',12.295,2.343,5,31,'rust','cream',0,0),
+    'md88':('DC9',14.95,2.343,6,32,'wine','cream',0,0),
+    'md90':('DC9',15.67,2.343,6,32,'ocean','mist',0,0),
     'dc10':('DC10',12.28,4.79,4,32,'rust','ochre',0,0),
     'md11':('MD11',15.34,4.89,7,31,'denim','sky',1,0),
     'q400':('Q',9.39,1.47,4,30,'ink','mist',0,0),

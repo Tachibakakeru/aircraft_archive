@@ -808,8 +808,8 @@
       ]
     },
     {
-      "id": "md80",
-      "name": "McDonnell Douglas MD-82",
+      "id": "md81",
+      "name": "McDonnell Douglas MD-81",
       "manufacturer": "McDonnell Douglas",
       "category": {
         "zh": "窄體客機",
@@ -818,13 +818,156 @@
       },
       "firstFlight": "1979",
       "span": "32.85 m",
-      "seats": "130–172",
+      "seats": "155",
       "tagline": {
-        "zh": "MD-80 系列主力型，DC-9 的加長進化版，曾是美國國內線的骨幹機種。"
+        "zh": "最早量產的 Super 80，保留 DC-9 的窄機身，換上加長主翼與 JT8D-209。",
+        "en": "The first production Super 80 kept the narrow DC-9 cross-section and added a larger wing and JT8D-209 engines.",
+        "ja": "最初の量産型。DC-9 の胴体断面を受け継ぎ、主翼を拡大して JT8D-209 を搭載しました。"
+      },
+      "thumb": "assets/thumb_md81.png",
+      "icao": "MD81",
+      "iata": "M81",
+      "aliases": [
+        "MD81",
+        "Pratt & Whitney JT8D-209",
+        "MD-80",
+        "DC-9-81"
+      ]
+    },
+    {
+      "id": "md80",
+      "name": "McDonnell Douglas MD-82",
+      "manufacturer": "McDonnell Douglas",
+      "category": {
+        "zh": "窄體客機",
+        "en": "Narrow-body",
+        "ja": "ナローボディ"
+      },
+      "firstFlight": "1981",
+      "span": "32.85 m",
+      "seats": "143",
+      "tagline": {
+        "zh": "提高推力以改善炎熱或高海拔機場的起飛性能，機身與 -81 等長。",
+        "en": "More thrust helped takeoffs in hot or high conditions without stretching the -81 body.",
+        "ja": "胴体長は -81 と同じで、高温時や標高の高い空港での離陸性能を高めました。"
       },
       "thumb": "assets/thumb_md80.png",
       "icao": "MD82",
-      "iata": "M82"
+      "iata": "M82",
+      "aliases": [
+        "MD82",
+        "Pratt & Whitney JT8D-217",
+        "MD-80",
+        "DC-9-82"
+      ]
+    },
+    {
+      "id": "md83",
+      "name": "McDonnell Douglas MD-83",
+      "manufacturer": "McDonnell Douglas",
+      "category": {
+        "zh": "窄體客機",
+        "en": "Narrow-body",
+        "ja": "ナローボディ"
+      },
+      "firstFlight": "1984",
+      "span": "32.85 m",
+      "seats": "155",
+      "tagline": {
+        "zh": "長航程型在中、後段貨艙增加副油箱，起飛重量上限也提高。",
+        "en": "Auxiliary tanks in the middle and aft holds and a higher takeoff weight distinguish this longer-range version.",
+        "ja": "中部・後部貨物室に補助燃料タンクを備え、最大離陸重量を増した長距離型です。"
+      },
+      "thumb": "assets/thumb_md83.png",
+      "icao": "MD83",
+      "iata": "M83",
+      "aliases": [
+        "MD83",
+        "Pratt & Whitney JT8D-219",
+        "MD-80",
+        "DC-9-83"
+      ]
+    },
+    {
+      "id": "md87",
+      "name": "McDonnell Douglas MD-87",
+      "manufacturer": "McDonnell Douglas",
+      "category": {
+        "zh": "窄體客機",
+        "en": "Narrow-body",
+        "ja": "ナローボディ"
+      },
+      "firstFlight": "1986",
+      "span": "32.85 m",
+      "seats": "130",
+      "tagline": {
+        "zh": "MD-80 唯一的短機身型。機翼前後都縮短，仍保留兩對翼上出口。",
+        "en": "The only short-body MD-80 loses fuselage sections on both sides of the wing but keeps two pairs of overwing exits.",
+        "ja": "主翼の前後を短縮し、左右各2か所の翼上非常口を残した唯一の短胴型です。"
+      },
+      "thumb": "assets/thumb_md87.png",
+      "icao": "MD87",
+      "iata": "M87",
+      "aliases": [
+        "MD87",
+        "Pratt & Whitney JT8D-217C",
+        "MD-80",
+        "DC-9-87"
+      ]
+    },
+    {
+      "id": "md88",
+      "name": "McDonnell Douglas MD-88",
+      "manufacturer": "McDonnell Douglas",
+      "category": {
+        "zh": "窄體客機",
+        "en": "Narrow-body",
+        "ja": "ナローボディ"
+      },
+      "firstFlight": "1987",
+      "span": "32.85 m",
+      "seats": "155",
+      "tagline": {
+        "zh": "延續長機身，改用電子飛行儀表，客艙設備也有更新。",
+        "en": "The long fuselage continued with electronic flight instruments and revised cabin fittings.",
+        "ja": "長胴のまま電子飛行計器と新しい客室設備を取り入れました。"
+      },
+      "thumb": "assets/thumb_md88.png",
+      "icao": "MD88",
+      "iata": "M88",
+      "aliases": [
+        "MD88",
+        "Pratt & Whitney JT8D-219",
+        "MD-80",
+        "DC-9-88"
+      ]
+    },
+    {
+      "id": "md90",
+      "name": "McDonnell Douglas MD-90-30",
+      "manufacturer": "McDonnell Douglas",
+      "category": {
+        "zh": "窄體客機",
+        "en": "Narrow-body",
+        "ja": "ナローボディ"
+      },
+      "firstFlight": "1993",
+      "span": "32.87 m",
+      "seats": "158",
+      "tagline": {
+        "zh": "加長機身、加大尾置短艙，改用 IAE V2500 高旁通比引擎。",
+        "en": "The stretched body carries larger rear nacelles for high-bypass IAE V2500 engines.",
+        "ja": "胴体を延長し、大型の後部ナセルに高バイパス比の IAE V2500 を搭載しています。"
+      },
+      "thumb": "assets/thumb_md90.png",
+      "icao": "MD90",
+      "iata": "M90",
+      "aliases": [
+        "MD9030",
+        "IAE V2525-D5",
+        "MD-90",
+        "MD90"
+      ]
     },
     {
       "id": "dc10",

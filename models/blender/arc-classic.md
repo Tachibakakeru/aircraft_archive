@@ -152,3 +152,36 @@ blender -b -t 2 --python-exit-code 1 -P tools/check_executive_interiors.py -- b7
 - [FAA 的 DC-9-31 引擎解說](https://www.faa.gov/lessons_learned/transport_airplane/accidents/N1335U)及 [NASA 反推作動器整流罩資料](https://ntrs.nasa.gov/api/citations/19830003881/downloads/19830003881.pdf)用於理解 JT8D 短艙與反推構造。罩內肋條跟著門片走，外側作動器罩留在機體，-51 保留傾角。油管、接頭、固定件和煞車疊片為示意配置，無維修級尺寸。
 - 主翼上方用展向及弦向兩段收斂銜接輪井。內側前緣縫翼和整流罩留有行程。主輪煞車留在輪軸，輪轂隨輪胎轉。行李艙內設隔網，前門內側加踏面與扶手固定座。
 - 參照上列 -40 座艙照片修訂圓形備用姿態儀、動力儀表、雙側燈列及中央設備。-41、-51 以後期綠色導航面板示意，非所有機籍的出廠選配。刻字、燈列、導航按鍵和機上服務設備為靜態造型。客艙閱讀燈與服務面板依展示段座距定位。獨立內裝展示五型各自的座椅、置物架與廚房細節。
+
+## MD-80 與 MD-90 · v521
+
+機身站位由鼻端起算。採用 Boeing 的 [MD-80 系列規劃手冊](https://www.boeing.com/content/dam/boeing/v2/airports/acaps/MD80.pdf#page=10) 和 [MD-90 規劃手冊](https://www.boeing.com/content/dam/boeing/v2/airports/acaps/MD90.pdf#page=16) 第 2.1–2.7 節。下表的外廓為機長 × 翼展 × 建模高度，單位為公尺。各架的照片用於定位外觀，模型採用無航空公司標誌的示範塗裝。照片所示機籍與座艙示例不一定相同。
+
+| 模型 | 外廓、軸距 | 外觀參考及構型 | 駕駛艙和客艙展示 |
+|---|---|---|---|
+| md81 | 45.06 × 32.85 × 9.11，22.05 | [SAS OY-KHN](https://commons.wikimedia.org/wiki/File:Sas.md-81.oy-khn.arp.jpg)，JT8D-209 | 類比飛行儀表、2+3，展示段座距 33 吋 |
+| md80 | 45.06 × 32.85 × 9.11，22.05 | [Alitalia I-DANW](https://commons.wikimedia.org/wiki/File:Alitalia.md-82.i-danw.arp.jpg)，JT8D-217 | MD-82 保留舊網址。電子儀表選配，2+2 和 2+3，經濟艙段 32 吋 |
+| md83 | 45.06 × 32.85 × 9.11，22.05 | [Spanair EC-FXA](https://commons.wikimedia.org/wiki/File:McDonnell_Douglas_MD-83_%28DC-9-83%29_-_Spanair_-_EC-FXA_-_LEMD_-_20050305.jpg)，JT8D-219 | 傳統儀表、2+3、33 吋，副油箱防護隔板示意，選用 28.7 m³ 貨艙版 |
+| md87 | 39.75 × 32.85 × 9.40，19.18 | [Iberia](https://commons.wikimedia.org/wiki/File:MD-_87_Iberia.jpg)，JT8D-217C，後段服務門省略、36 吋後貨艙門、加高尾冠 | 電子儀表、2+3、31 吋 |
+| md88 | 45.06 × 32.85 × 9.11，22.05 | [Delta N991DL](https://commons.wikimedia.org/wiki/File:Delta_Air_Lines_MD-88_N991DL_KCMH.JPG)，JT8D-219 | 電子儀表、2+3、32 吋，重量按標準油箱。4,720 km 引用另配副油箱的航程範例 |
+| md90 | 46.50 × 32.87 × 9.40，23.52 | [Delta N935DN](https://commons.wikimedia.org/wiki/File:N935DN_-_McDonnell_Douglas_MD-90-30_-_Delta_Air_Lines_%2831936328950%29.jpg)，V2525-D5、滑套反推 | 電子飛行及引擎儀表。[原廠 2.4.1](https://www.boeing.com/content/dam/boeing/v2/airports/acaps/MD90.pdf#page=19) 前三排 36 吋、共 12 席，再接 32 吋經濟艙段。完整範例 158 席，航程按 153 人 |
+
+- 共用與分型。長機身四型有相同的承力幾何，僅看外廓不足以辨認晚期 -82 與 -88。-87 分別縮短翼盒前後段，保持兩對翼上出口，尾部窗距按實拍調整。-90 的進氣口、吊架、短艙和反推另建。JT8D 與 V2500 分別作上下反推門及後移露出導流葉柵，參照 [NTSB Operations Group 報告](https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=.PDF&FileName=Operations+Group+Chairman%27s+Factual+Report-Master.PDF&ID=40440475#page=17)。
+- 實拍對照。[Zagros MD-83](https://commons.wikimedia.org/wiki/File:Cockpit_of_a_Zagros_Airlines_McDonnell_Douglas_MD-83.jpg)、[SAS MD-82](https://commons.wikimedia.org/wiki/File:ARNOSD6_%284678401597%29.jpg)、[MD-90 飛行甲板](https://commons.wikimedia.org/wiki/File:MD-90_Flight_Deck.jpg)、[MD-90 開罩](https://commons.wikimedia.org/wiki/File:Air-ftd-md90-02-ar-8.jpg)、[Super 80 客艙](https://commons.wikimedia.org/wiki/File:Super_80_Main_Cabin_%283970228297%29.jpg)。同系列照片在圖說標明，詳見[作者與授權](../../assets/reference/ATTRIBUTION.md)。補充性能條件見 [MD-80](https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-80#Specifications)、[MD-90](https://en.wikipedia.org/wiki/McDonnell_Douglas_MD-90#Specifications)。
+- 原廠圖以配置與尺寸為主。座艙按儀表世代選一種代表配置，客艙只建展示段。管路、鉸鏈、窗距、部分貨艙站位、燈具與塗裝為近似，儀表刻字及部分按鍵採靜態細節。使用者可操作機構的抽樣測試無法涵蓋所有連續姿態。
+
+### 六型近照與網格複查 · v522
+
+以 [Aircraft Recognition Guide](https://www.aircraftrecognitionguide.com/douglas-dc-9-mcdonnell-douglas-md-80-md-90)、上表實拍、波音機場規劃圖及 [MD-90 反推照片](https://www.jetphotos.com/photo/7118848) 交叉檢視。機身等長的四型保留實機共通的主翼和基本短艙外廓。雷達罩塗裝、尾錐改裝、電子儀表和座椅屬所選範例，不能單憑其中一項辨認所有機籍。部分艙內參考同系列實拍。
+
+| 機型 | 機外檢查重點 | 艙內展示段 | 行程抽樣 |
+|---|---|---|---:|
+| MD-81 | 早期尖尾錐。上表 SAS 照片有後期尾錐，僅對照窗列及機身 | 圓表、布質頭枕套、六排 2+3 | 12,389 |
+| MD-82 | 深色鼻罩尖端收口及前輪艙避讓 | 電子飛行儀表、前兩排 2+2 再四排 2+3 | 12,389 |
+| MD-83 | 後部貨艙副油箱隔板與門片 | 傳統儀表、雷達距離環、六排 2+3 | 12,389 |
+| MD-87 | 短機身、高尾冠與加長短艙邊條 | 圓形備用姿態儀、五排 2+3 | 12,147 |
+| MD-88 | 腰線、翼尖與主輪細節 | 雙列指示燈、側翼頭枕、六排 2+3 | 12,389 |
+| MD-90-30 | V2500 短邊條跟隨反推滑套 | 圓形備用姿態儀、雙列引擎表、雙 CDU、三排 2+2 再三排 2+3 | 12,099 |
+
+- 依 [MD-90 駕駛艙照片](https://commons.wikimedia.org/wiki/File:MD-90_Flight_Deck.jpg) 排列中央引擎表及右側輔助面板。CMD 為展示推力指令百分比，未模擬排氣溫度、滑油或燃油量的讀值以短橫線表示。艙內展示、鉸鏈間隙與短艙邊條尺寸皆為教學近似。
+- 實際匯出的 12 份網格共 3,567,093 個索引三角面，逐面檢查未見壓縮造成的退化。共 73,802 次行程抽樣，另以站內矩陣掃描 1,476 個機體及 600 個艙內姿態。原有的軸、導軌、手柄座和開關接點等固定接合保留，未遇新增意外干涉。無法排除未抽樣的組合動作。

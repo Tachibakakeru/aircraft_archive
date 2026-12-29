@@ -102,10 +102,11 @@ def main(src, dst, solid=False, elevation=0, depth=False):
                 name = e.get("name","").lower()
                 if pid == "engine" and name.startswith(("fan cowl", "common barrel", "inlet ", "reverser door")):
                     rgb = (135, 154, 174)
-                if pid == "engine" and d.get("meta", {}).get("model", "").startswith("dc9"):
-                    if name.startswith(("intake barrel", "cowl crown", "tapered tailpipe", "reverser bucket")):
+                if pid == "engine" and d.get("meta", {}).get("model", "").startswith(("dc9", "md8", "md90")):
+                    if name.startswith(("intake barrel", "cowl crown", "tapered tailpipe", "reverser bucket",
+                                        "d5 translating sleeve", "c duct beam", "bypass plenum")):
                         rgb = (135, 154, 174)
-                    if name.startswith(("inlet joint", "panel join", "exhaust liner")):
+                    if name.startswith(("inlet joint", "panel join", "exhaust liner", "sleeve edge", "tail plug")):
                         rgb = (81, 103, 126)
                 if name.startswith(("cabin window pane", "observation port pane", "passenger window", "door observation port", "blown canopy")) or (
                         pid in ("windshield", "cockpit") and "seal" not in name and

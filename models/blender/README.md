@@ -1569,3 +1569,16 @@ node tools/check_takeoff.cjs ../models_src/qa309/node_modules/three/build/three.
 4. 以 `node tools/flight_poses.cjs <Three r128 CJS> <qa>/poses <id>` 收集站內矩陣。Blender 依序執行 `tools/scan_flight_motion.py -- <qa> <id>`、`tools/sync_flight_motion.py -- <qa> <id>`。先確認接觸的是滑軌、支座或套筒等接合件。同步後再驗證輸出。
 5. 每架執行 `tools/check_classic_motion.py -- 100 <id>`、`tools/check_boeing_skin.py -- <id>`、`tools/check_engine_access.py -- <id>`、`tools/check_passenger_cabins.py -- <id>`、`tools/check_interior_exports.py -- <id>`。以 `tools/check_interior_sightlines.py -- <id>` 輸出的紀錄交給 `node tools/check_cockpit_drag.cjs <Three r128 CJS> <log>`。縮圖用 make_thumb.main 的 elevation=10、depth=True，剪影用 build_silhouettes.silhouette(id)。核對 data/silhouettes.json，執行 check_model_inventory.py。
 6. 全機確認前後貨艙門、登機梯、起落架與輪艙門、翼根及襟翼滑軌。-15 不裝縫翼；-21 同機長但增加縫翼；-51 有機鼻導流片、擋水板及傾斜安裝的反推門。模型不模擬實際液壓或氣動負荷。
+
+### MD-81、MD-82、MD-83、MD-87、MD-88、MD-90-30（v521）
+
+依上一節步驟 1 至 5，逐型使用 `md81 md80 md83 md87 md88 md90`。模型與資料索引保留 MD-82 的 md80 名稱。參見[逐型參考與限制](arc-classic.md#md-80-與-md-90--v521)。機體與獨立內裝都需重新匯出，保留各自的 Blender 及 GLB。
+
+- 動作測試同時檢查雙側襟翼與整流罩、縫翼和翼根、起落架和輪井、艙門、反推與風扇罩、升降舵與方向舵。MD-87 額外檢查後貨艙門與腹部銜接，MD-90 檢查內側罩板與短吊架。檢查翼根上方和側方的射線與窗列。
+- 拖曳驗證包含手輪、推力、反推、TO/GA、配平及艙內餐桌。動作掃描須另判讀初始接觸，各型的固定接合包括縫翼導軌、平尾配平軸、前輪減震筒、反推手柄座和 TO/GA 接點。
+
+#### v522 第二輪驗收
+
+- 以上六型以 `tools/check_classic_motion.py -- 120 <id>` 提高抽樣密度。先核對主翼末段與翼尖接合、翼下蓋板、主輪固定座、天線及鼻罩，特別注意前輪艙門、反推與尾舵的掃掠範圍。控制滑軌與整流罩的檢查仍要獨立通過。
+- 完成所有站內模型後執行 `python tools/check_md_family.py`。主機與獨立客艙共用 `tools/cabin_decks.py` 的 MD_MIXED 座椅站位。MD-87 和 MD-90 的備用姿態儀用圓形顯示。MD-90 的下方引擎表以站內即時畫面覆蓋實體底盤，Blender／GLB 保留無供電的造型，CMD、EGT 的顯示邏輯在 `js/ga-instruments.js`。
+- 核對家族入口時執行 `python tools/sync_variants.py --check`。MD-82 的 ID 沿用 md80。

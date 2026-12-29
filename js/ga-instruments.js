@@ -316,10 +316,40 @@ function createGADisplay(ctx,model,panel){
       label(labels[i],x+w/2,y+h*(h>=52?.74:.5),Math.min(29,h*.27),white,w*.76);
     }
   }
+  // Lower MD-90 engine stack, two columns in the same locations as the
+  // unpowered 3D scales. Power is a normalized command, not measured N1.
+  function mdEngineStack(s){
+    const unit=W/.192;
+    const theta=u=>2.19+5.05*u;
+    for(const side of [-1,1]){
+      for(const fan of [true,false]){
+        ctx.save();
+        ctx.translate(W/2+side*.053*unit,H/2+(fan?-1:1)*.045*unit);
+        const point=(u,r)=>[Math.cos(theta(u))*r,Math.sin(theta(u))*r];
+        ring(0,0,85,grey,2,theta(0),theta(1));
+        for(let i=0;i<=40;i++){
+          path([point(i/40,85),point(i/40,i%5?78:70)],i>35?orange:white,i%5?1.5:3);
+        }
+        if(fan){
+          const u=Math.max(0,Math.min(1,s.power||0));
+          ring(0,0,67,mint,3,theta(0),theta(u));
+          path([point(u,-6),point(u,76)],white,4);
+          label(pct(u)+"%",0,62,21,mint);
+        }else{
+          // No turbine temperature model. Do not derive degrees from RPM.
+          label("---",0,62,20,grey);
+        }
+        ring(0,0,4,grey,3);
+        label(fan?"CMD":"EGT",0,33,15,cyan);
+        ctx.restore();
+      }
+    }
+  }
   function draw(s,system){
     ctx.save();
     box(0,0,W,H,ink);
-    if(kind==="attitude"||kind==="hsi")gyro(s);
+    if(kind==="mdEis")mdEngineStack(s);
+    else if(kind==="attitude"||kind==="hsi")gyro(s);
     else if(kind==="dial"||kind==="vario"||kind.startsWith("engine"))dial(s,kind==="vario");
     else if(kind==="standby")primary(s);
     else if(system&&gaHasSystems(kind)&&(kind!=="pfd"||!auxiliary))controls(s);

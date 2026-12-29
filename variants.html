@@ -9,17 +9,17 @@
 <link rel="apple-touch-icon" href="assets/icon-180.png?v=4">
 <meta name="theme-color" content="#1565d8">
 <link rel="stylesheet" href="css/style.css?v=253">
-<link rel="stylesheet" href="css/variants.css?v=510">
+<link rel="stylesheet" href="css/variants.css?v=522">
 <link rel="stylesheet" href="css/sky.css?v=9">
 <link rel="stylesheet" href="css/transition.css?v=9">
 <link rel="stylesheet" href="css/motion.css?v=17">
 <script src="js/theme.js?v=137"></script>
-<script src="js/i18n.js?v=520"></script>
+<script src="js/i18n.js?v=522.1"></script>
 <script src="js/skytime.js?v=6"></script>
 <script src="js/transition.js?v=6"></script>
 <script src="js/sitebar.js?v=252" defer></script>
 <script src="js/extras.js?v=6" defer></script>
-<script src="js/motion.js?v=520" defer></script>
+<script src="js/motion.js?v=522" defer></script>
 <link rel="stylesheet" href="css/touch.css?v=475">
 </head>
 <body>
@@ -28,7 +28,7 @@
   <div class="fleet-head">
     <a class="eyebrow home-link" href="index.html" data-i18n="variants.eyebrow">SKY ARCHIVE / 天空檔案 — REFERENCE</a>
     <h1 data-i18n="variants.title">機型家族與次型號對照</h1>
-    <p class="var-lede" data-i18n="variants.lede">按製造商整理代表性機型家族與次型號。點選藍框即可查看已收錄機型與 ICAO／IATA 代號。</p>
+    <p class="var-lede" data-i18n="variants.lede">按製造商與用途整理機型家族。點選藍框即可開啟機型頁面，同一代號可能對應多個型號。</p>
   </div>
 
   <div class="fleet-toolbar">
@@ -37,14 +37,29 @@
     <button class="ed-entry" id="btn-theme" data-i18n-title="viewer.theme" title="切換主題" aria-label="切換主題" data-ico="sun"></button>
   </div>
 
+  <nav class="family-index" aria-labelledby="family-nav-title">
+    <b id="family-nav-title" data-i18n="variants.index">快速前往</b>
+    <a href="#family-airbus">Airbus</a>
+    <a href="#family-boeing">Boeing</a>
+    <a href="#family-douglas">McDonnell Douglas</a>
+    <a href="#family-comac">COMAC</a>
+    <a href="#family-regional" data-i18n="variants.group.regional">支線客機</a>
+    <a href="#antonov">Antonov</a>
+    <a href="#c5">Lockheed C-5</a>
+    <a href="#family-transport" data-i18n="variants.group.transport">運輸與特殊用途</a>
+    <a href="#family-business" data-i18n="variants.group.business">公務噴射機</a>
+    <a href="#family-light" data-i18n="variants.group.light">通用航空與渦槳機</a>
+    <a href="#family-rotor" data-i18n="variants.group.rotor">直升機</a>
+    <a href="#family-sport" data-i18n="variants.group.sport">運動飛機與滑翔機</a>
+  </nav>
   <div class="var-legend">
-    <span class="sw"><span class="chip-demo in">B738 · 738</span> <b data-i18n="variants.legend.in">本站已收錄</b><span data-i18n="variants.legend.in.rest">，含代號</span></span>
+    <span class="sw"><span class="chip-demo in">B738 · 738</span> <b data-i18n="variants.legend.in">本站已收錄</b><span data-i18n="variants.legend.in.rest">，附可用代號</span></span>
     <span class="sw"><span class="chip-demo out" data-i18n="variants.legend.out.chip">未收錄</span> <b data-i18n="variants.legend.out">家族內其他次型號</b><span data-i18n="variants.legend.out.rest">（僅供對照）</span></span>
   </div>
 
   <!-- ══════════ AIRBUS ══════════ -->
-  <div class="maker">
-    <div class="maker-h"><h2>Airbus</h2><span class="count">7 個家族</span></div>
+  <div class="maker" id="family-airbus">
+    <div class="maker-h"><h2>Airbus</h2></div>
 
     <div class="fam">
       <div class="fam-top"><div class="fam-name" data-i18n="variants.fam.a220.name">A220</div><div class="fam-tag" data-i18n="variants.fam.a220.tag">原龐巴迪 C 系列</div></div>
@@ -122,8 +137,8 @@
   </div>
 
   <!-- ══════════ BOEING ══════════ -->
-  <div class="maker">
-    <div class="maker-h"><h2>Boeing</h2><span class="count">8 個家族</span></div>
+  <div class="maker" id="family-boeing">
+    <div class="maker-h"><h2>Boeing</h2></div>
 
     <div class="fam">
       <div class="fam-top"><div class="fam-name" data-i18n="variants.fam.b707.name">707 家族</div><div class="fam-tag" data-i18n="variants.fam.b707.tag">波音首款噴射客機，1957 年首飛</div></div>
@@ -226,21 +241,24 @@
   </div>
 
   <!-- ══════════ MCDONNELL DOUGLAS ══════════ -->
-  <div class="maker">
-    <div class="maker-h"><h2>McDonnell Douglas</h2><span class="count">2 個家族</span></div>
+  <div class="maker" id="family-douglas">
+    <div class="maker-h"><h2>McDonnell Douglas</h2></div>
 
-    <div class="fam">
+    <div class="fam" id="dc9md">
       <div class="fam-top"><div class="fam-name" data-i18n="variants.fam.dc9md.name">DC-9 / MD-80 / MD-90 家族</div><div class="fam-tag" data-i18n="variants.fam.dc9md.tag">尾置雙引擎窄體</div></div>
-      <div class="fam-note" data-i18n="variants.fam.dc9md.note">DC-9 的五個系列都能進入 3D 檢視。-10 與 -20 機長相同，-20 改用較長主翼和縫翼。-30、-40、-50 機身依序加長。後續系列包括 MD-80、MD-90 與由 MD-95 改名的 Boeing 717。</div>
+      <div class="fam-note" data-i18n="variants.fam.dc9md.note">DC-9 五個系列之後，MD-81、82、83、88 的機身等長。MD-87 短了 5.31 公尺，MD-90-30 再從長機身延伸，換上 V2500。717 原稱 MD-95。</div>
       <div class="var-chips">
         <a class="v-chip in" href="viewer.html?model=dc91"><span class="v-name">DC-9-10</span><span class="v-code">DC91 · D91</span></a>
         <a class="v-chip in" href="viewer.html?model=dc92"><span class="v-name">DC-9-20</span><span class="v-code">DC92 · D92</span></a>
         <a class="v-chip in" href="viewer.html?model=dc9"><span class="v-name">DC-9-30</span><span class="v-code">DC93 · D93</span></a>
         <a class="v-chip in" href="viewer.html?model=dc94"><span class="v-name">DC-9-40</span><span class="v-code">DC94 · D94</span></a>
         <a class="v-chip in" href="viewer.html?model=dc95"><span class="v-name">DC-9-50</span><span class="v-code">DC95 · D95</span></a>
+        <a class="v-chip in" href="viewer.html?model=md81"><span class="v-name">MD-81</span><span class="v-code">MD81 · M81</span></a>
         <a class="v-chip in" href="viewer.html?model=md80"><span class="v-name">MD-82</span><span class="v-code">MD82 · M82</span></a>
-        <div class="v-chip out"><span class="v-name">MD-81 / -83 / -87 / -88</span><span class="v-code" data-i18n="variants.chip.10">MD81 系列</span></div>
-        <div class="v-chip out"><span class="v-name">MD-90</span><span class="v-code">MD90</span></div>
+        <a class="v-chip in" href="viewer.html?model=md83"><span class="v-name">MD-83</span><span class="v-code">MD83 · M83</span></a>
+        <a class="v-chip in" href="viewer.html?model=md87"><span class="v-name">MD-87</span><span class="v-code">MD87 · M87</span></a>
+        <a class="v-chip in" href="viewer.html?model=md88"><span class="v-name">MD-88</span><span class="v-code">MD88 · M88</span></a>
+        <a class="v-chip in" href="viewer.html?model=md90"><span class="v-name">MD-90-30</span><span class="v-code">MD90 · M90</span></a>
         <a class="v-chip in" href="viewer.html?model=b717"><span class="v-name">717（原 MD-95）</span><span class="v-code">B712 · 717</span></a>
       </div>
     </div>
@@ -258,8 +276,8 @@
   </div>
 
   <!-- ══════════ COMAC ══════════ -->
-  <div class="maker">
-    <div class="maker-h"><h2>COMAC 中國商飛</h2><span class="count">4 款機型</span></div>
+  <div class="maker" id="family-comac">
+    <div class="maker-h"><h2 data-i18n="variants.group.comac">COMAC 中國商飛</h2></div>
 
     <div class="fam">
       <div class="fam-top"><div class="fam-name" data-i18n="variants.fam.c909.name">C909（原 ARJ21）</div><div class="fam-tag" data-i18n="variants.fam.c909.tag">支線噴射機，2024 年更名</div></div>
@@ -296,8 +314,8 @@
   </div>
 
   <!-- ══════════ 支線客機 ══════════ -->
-  <div class="maker">
-    <div class="maker-h"><h2>支線客機</h2><span class="count">4 個家族</span></div>
+  <div class="maker" id="family-regional">
+    <div class="maker-h"><h2 data-i18n="variants.group.regional">支線客機</h2></div>
 
     <div class="fam">
       <div class="fam-top"><div class="fam-name" data-i18n="variants.fam.crj.name">Bombardier CRJ</div><div class="fam-tag" data-i18n="variants.fam.crj.tag">支線噴射機</div></div>
@@ -347,6 +365,19 @@
         <a class="v-chip in" href="viewer.html?model=dh8b"><span class="v-name">Dash 8-200</span><span class="v-code">DH8B · DH2</span></a>
         <a class="v-chip in" href="viewer.html?model=dh8c"><span class="v-name">Dash 8-300</span><span class="v-code">DH8C · DH3</span></a>
         <a class="v-chip in" href="viewer.html?model=q400"><span class="v-name">Dash 8 Q400</span><span class="v-code">DH8D · DH4</span></a>
+      </div>
+    </div>
+
+    <div class="fam">
+      <div class="fam-top"><div class="fam-name" data-i18n="variants.fam.bae146.name">BAe 146 / Avro RJ</div><div class="fam-tag" data-i18n="variants.fam.bae146.tag">四發支線噴射機</div></div>
+      <div class="fam-note" data-i18n="variants.fam.bae146.note">六款機型分成三種機身長度。比較同長度的兩代飛機時，可從駕駛艙儀表和引擎辨別。</div>
+      <div class="var-chips">
+        <a class="v-chip in" href="viewer.html?model=b461"><span class="v-name">BAe 146-100</span><span class="v-code">B461 · 141</span></a>
+        <a class="v-chip in" href="viewer.html?model=bae146"><span class="v-name">BAe 146-200</span><span class="v-code">B462 · 142</span></a>
+        <a class="v-chip in" href="viewer.html?model=b463"><span class="v-name">BAe 146-300</span><span class="v-code">B463 · 143</span></a>
+        <a class="v-chip in" href="viewer.html?model=rj70"><span class="v-name">Avro RJ70</span><span class="v-code">RJ70 · AR7</span></a>
+        <a class="v-chip in" href="viewer.html?model=rj85"><span class="v-name">Avro RJ85</span><span class="v-code">RJ85 · AR8</span></a>
+        <a class="v-chip in" href="viewer.html?model=rj100"><span class="v-name">Avro RJ100</span><span class="v-code">RJ1H · AR1</span></a>
       </div>
     </div>
   </div>
@@ -435,23 +466,40 @@
     </div>
   </div>
 
-  <!-- ══════════ 其他 ══════════ -->
-  <div class="maker">
-    <div class="maker-h"><h2>其他機種</h2><span class="count">5 個家族／機型</span></div>
-
+  <section class="maker" id="family-transport">
+    <div class="maker-h"><h2 data-i18n="variants.group.transport">運輸與特殊用途</h2></div>
+    <!-- transport: start -->
     <div class="fam">
-      <div class="fam-top"><div class="fam-name" data-i18n="variants.fam.bae146.name">BAe 146 / Avro RJ</div><div class="fam-tag" data-i18n="variants.fam.bae146.tag">四發支線噴射機</div></div>
-      <div class="fam-note" data-i18n="variants.fam.bae146.note">六款機型分成三種機身長度。比較同長度的兩代飛機時，可從駕駛艙儀表和引擎辨別。</div>
+      <div class="fam-top"><h3 class="fam-name">Aérospatiale / BAC</h3></div>
       <div class="var-chips">
-        <a class="v-chip in" href="viewer.html?model=b461"><span class="v-name">BAe 146-100</span><span class="v-code">B461 · 141</span></a>
-        <a class="v-chip in" href="viewer.html?model=bae146"><span class="v-name">BAe 146-200</span><span class="v-code">B462 · 142</span></a>
-        <a class="v-chip in" href="viewer.html?model=b463"><span class="v-name">BAe 146-300</span><span class="v-code">B463 · 143</span></a>
-        <a class="v-chip in" href="viewer.html?model=rj70"><span class="v-name">Avro RJ70</span><span class="v-code">RJ70 · AR7</span></a>
-        <a class="v-chip in" href="viewer.html?model=rj85"><span class="v-name">Avro RJ85</span><span class="v-code">RJ85 · AR8</span></a>
-        <a class="v-chip in" href="viewer.html?model=rj100"><span class="v-name">Avro RJ100</span><span class="v-code">RJ1H · AR1</span></a>
+        <a class="v-chip in" href="viewer.html?model=concorde"><span class="v-name">Aérospatiale / BAC Concorde</span><span class="v-code">CONC</span></a>
       </div>
     </div>
+    <div class="fam">
+      <div class="fam-top"><h3 class="fam-name">De Havilland Canada · Twin Otter</h3></div>
+      <div class="var-chips">
+        <a class="v-chip in" href="viewer.html?model=dhc6-400"><span class="v-name">De Havilland Canada DHC-6 Twin Otter Series 400</span><span class="v-code">DHC6 · DHT</span></a>
+      </div>
+    </div>
+    <div class="fam">
+      <div class="fam-top"><h3 class="fam-name">Aircraft Industries · L 410</h3></div>
+      <div class="var-chips">
+        <a class="v-chip in" href="viewer.html?model=l410ng"><span class="v-name">Aircraft Industries L 410 NG</span><span class="v-code">L410 · L4T</span></a>
+      </div>
+    </div>
+    <div class="fam">
+      <div class="fam-top"><h3 class="fam-name">Cessna · Caravan / SkyCourier</h3></div>
+      <div class="var-chips">
+        <a class="v-chip in" href="viewer.html?model=c208"><span class="v-name">Cessna Caravan</span><span class="v-code">C208</span></a>
+        <a class="v-chip in" href="viewer.html?model=c208b"><span class="v-name">Cessna Grand Caravan EX</span><span class="v-code">C208</span></a>
+        <a class="v-chip in" href="viewer.html?model=c408"><span class="v-name">Cessna 408 SkyCourier</span><span class="v-code">C408</span></a>
+      </div>
+    </div>
+    <!-- transport: end -->
+  </section>
 
+  <section class="maker" id="family-business">
+    <div class="maker-h"><h2 data-i18n="variants.group.business">公務噴射機</h2></div>
     <div class="fam">
       <div class="fam-top"><div class="fam-name" data-i18n="variants.fam.citation.name">Cessna Citation</div><div class="fam-tag" data-i18n="variants.fam.citation.tag">公務機，家族龐大</div></div>
       <div class="fam-note" data-i18n="variants.fam.citation.note">從 M2、CJ 系列到 Latitude 和 Longitude。CJ3、CJ4 的 Gen3 版本各有獨立頁面，早期版本另列。</div>
@@ -467,7 +515,81 @@
         <div class="v-chip out"><span class="v-name">Citation X / X+</span><span class="v-code">C750</span></div>
       </div>
     </div>
+    <!-- business: start -->
+    <div class="fam">
+      <div class="fam-top"><h3 class="fam-name">Airbus Corporate Jets</h3></div>
+      <div class="var-chips">
+        <a class="v-chip in" href="viewer.html?model=acj220"><span class="v-name">Airbus ACJ TwoTwenty</span><span class="v-code">BCS1</span></a>
+      </div>
+    </div>
+    <div class="fam">
+      <div class="fam-top"><h3 class="fam-name">Gulfstream</h3></div>
+      <div class="var-chips">
+        <a class="v-chip in" href="viewer.html?model=g400"><span class="v-name">Gulfstream G400</span><span class="v-code">GA4C</span></a>
+        <a class="v-chip in" href="viewer.html?model=g500"><span class="v-name">Gulfstream G500</span><span class="v-code">GLF5</span></a>
+        <a class="v-chip in" href="viewer.html?model=g600"><span class="v-name">Gulfstream G600</span><span class="v-code">GLF6</span></a>
+        <a class="v-chip in" href="viewer.html?model=g700"><span class="v-name">Gulfstream G700</span><span class="v-code">GLF7</span></a>
+        <a class="v-chip in" href="viewer.html?model=g800"><span class="v-name">Gulfstream G800</span><span class="v-code">GA8C</span></a>
+      </div>
+    </div>
+    <div class="fam">
+      <div class="fam-top"><h3 class="fam-name">Bombardier · Challenger</h3></div>
+      <div class="var-chips">
+        <a class="v-chip in" href="viewer.html?model=cl3500"><span class="v-name">Bombardier Challenger 3500</span><span class="v-code">CL35</span></a>
+        <a class="v-chip in" href="viewer.html?model=cl650"><span class="v-name">Bombardier Challenger 650</span><span class="v-code">CL60</span></a>
+      </div>
+    </div>
+    <div class="fam">
+      <div class="fam-top"><h3 class="fam-name">Bombardier · Global</h3></div>
+      <div class="var-chips">
+        <a class="v-chip in" href="viewer.html?model=global5500"><span class="v-name">Bombardier Global 5500</span><span class="v-code">GL5T</span></a>
+        <a class="v-chip in" href="viewer.html?model=global6500"><span class="v-name">Bombardier Global 6500</span><span class="v-code">GL6T</span></a>
+        <a class="v-chip in" href="viewer.html?model=global7500"><span class="v-name">Bombardier Global 7500</span><span class="v-code">GL7T</span></a>
+        <a class="v-chip in" href="viewer.html?model=global8000"><span class="v-name">Bombardier Global 8000</span><span class="v-code">GL7T</span></a>
+      </div>
+    </div>
+    <div class="fam">
+      <div class="fam-top"><h3 class="fam-name">Dassault · Falcon</h3></div>
+      <div class="var-chips">
+        <a class="v-chip in" href="viewer.html?model=f2000lxs"><span class="v-name">Dassault Falcon 2000LXS</span><span class="v-code">F2TH</span></a>
+        <a class="v-chip in" href="viewer.html?model=f900lx"><span class="v-name">Dassault Falcon 900LX</span><span class="v-code">F900</span></a>
+        <a class="v-chip in" href="viewer.html?model=f6x"><span class="v-name">Dassault Falcon 6X</span><span class="v-code">FA6X</span></a>
+        <a class="v-chip in" href="viewer.html?model=f8x"><span class="v-name">Dassault Falcon 8X</span><span class="v-code">FA8X</span></a>
+        <a class="v-chip in" href="viewer.html?model=f10x"><span class="v-name">Dassault Falcon 10X</span><span class="v-code">—</span></a>
+      </div>
+    </div>
+    <div class="fam">
+      <div class="fam-top"><h3 class="fam-name">Embraer · Phenom / Praetor</h3></div>
+      <div class="var-chips">
+        <a class="v-chip in" href="viewer.html?model=phenom100ex"><span class="v-name">Embraer Phenom 100EX</span><span class="v-code">E50P</span></a>
+        <a class="v-chip in" href="viewer.html?model=phenom300ev"><span class="v-name">Embraer Phenom 300EV</span><span class="v-code">E55P</span></a>
+        <a class="v-chip in" href="viewer.html?model=praetor500e"><span class="v-name">Embraer Praetor 500E</span><span class="v-code">E545</span></a>
+        <a class="v-chip in" href="viewer.html?model=praetor600e"><span class="v-name">Embraer Praetor 600E</span><span class="v-code">E550</span></a>
+      </div>
+    </div>
+    <div class="fam">
+      <div class="fam-top"><h3 class="fam-name">Honda Aircraft</h3></div>
+      <div class="var-chips">
+        <a class="v-chip in" href="viewer.html?model=hondajet"><span class="v-name">HondaJet Elite II</span><span class="v-code">HDJT</span></a>
+      </div>
+    </div>
+    <div class="fam">
+      <div class="fam-top"><h3 class="fam-name">Cirrus · Vision Jet</h3></div>
+      <div class="var-chips">
+        <a class="v-chip in" href="viewer.html?model=visionjet"><span class="v-name">Cirrus Vision Jet G3</span><span class="v-code">SF50</span></a>
+      </div>
+    </div>
+    <div class="fam">
+      <div class="fam-top"><h3 class="fam-name">Pilatus · PC-24</h3></div>
+      <div class="var-chips">
+        <a class="v-chip in" href="viewer.html?model=pc24"><span class="v-name">Pilatus PC-24</span><span class="v-code">PC24</span></a>
+      </div>
+    </div>
+    <!-- business: end -->
+  </section>
 
+  <section class="maker" id="family-light">
+    <div class="maker-h"><h2 data-i18n="variants.group.light">通用航空與渦槳機</h2></div>
     <div class="fam">
       <div class="fam-top"><div class="fam-name" data-i18n="variants.fam.pa28.name">Piper PA-28</div><div class="fam-tag" data-i18n="variants.fam.pa28.tag">通用航空，家族龐大</div></div>
       <div class="fam-note" data-i18n="variants.fam.pa28.note">PA-28 家族有不同引擎與起落架配置。已收錄 Archer LX、Archer DX 與 Pilot 100i。</div>
@@ -479,7 +601,157 @@
         <div class="v-chip out"><span class="v-name">Warrior / Dakota / Arrow</span><span class="v-code">PA-28 / PA-28R</span></div>
       </div>
     </div>
+    <!-- light: start -->
+    <div class="fam">
+      <div class="fam-top"><h3 class="fam-name">Cessna · 172 / 182 / 206</h3></div>
+      <div class="var-chips">
+        <a class="v-chip in" href="viewer.html?model=c172"><span class="v-name">Cessna 172 Skyhawk</span><span class="v-code">C172</span></a>
+        <a class="v-chip in" href="viewer.html?model=c182"><span class="v-name">Cessna 182 Skylane</span><span class="v-code">C182</span></a>
+        <a class="v-chip in" href="viewer.html?model=c182t"><span class="v-name">Cessna Turbo Skylane</span><span class="v-code">C182</span></a>
+        <a class="v-chip in" href="viewer.html?model=c206"><span class="v-name">Cessna Turbo Stationair HD</span><span class="v-code">C206</span></a>
+      </div>
+    </div>
+    <div class="fam">
+      <div class="fam-top"><h3 class="fam-name">Beechcraft · Bonanza / Baron</h3></div>
+      <div class="var-chips">
+        <a class="v-chip in" href="viewer.html?model=bonanza"><span class="v-name">Beechcraft Bonanza G36</span><span class="v-code">BE36</span></a>
+        <a class="v-chip in" href="viewer.html?model=baron"><span class="v-name">Beechcraft Baron G58</span><span class="v-code">BE58</span></a>
+      </div>
+    </div>
+    <div class="fam">
+      <div class="fam-top"><h3 class="fam-name">Beechcraft · King Air / Denali</h3></div>
+      <div class="var-chips">
+        <a class="v-chip in" href="viewer.html?model=kingair260"><span class="v-name">Beechcraft King Air 260</span><span class="v-code">BE20</span></a>
+        <a class="v-chip in" href="viewer.html?model=kingair360"><span class="v-name">Beechcraft King Air 360</span><span class="v-code">B350</span></a>
+        <a class="v-chip in" href="viewer.html?model=kingair360er"><span class="v-name">Beechcraft King Air 360ER</span><span class="v-code">B350</span></a>
+        <a class="v-chip in" href="viewer.html?model=denali"><span class="v-name">Beechcraft Denali</span><span class="v-code">—</span></a>
+      </div>
+    </div>
+    <div class="fam">
+      <div class="fam-top"><h3 class="fam-name">Piper · PA-46 / PA-44</h3></div>
+      <div class="var-chips">
+        <a class="v-chip in" href="viewer.html?model=m350"><span class="v-name">Piper M350</span><span class="v-code">PA46</span></a>
+        <a class="v-chip in" href="viewer.html?model=m500"><span class="v-name">Piper M500</span><span class="v-code">P46T</span></a>
+        <a class="v-chip in" href="viewer.html?model=m700"><span class="v-name">Piper M700 Fury</span><span class="v-code">P46T</span></a>
+        <a class="v-chip in" href="viewer.html?model=seminole"><span class="v-name">Piper Seminole</span><span class="v-code">PA44</span></a>
+      </div>
+    </div>
+    <div class="fam">
+      <div class="fam-top"><h3 class="fam-name">Cirrus · SR</h3></div>
+      <div class="var-chips">
+        <a class="v-chip in" href="viewer.html?model=sr20"><span class="v-name">Cirrus SR20 G7+</span><span class="v-code">SR20</span></a>
+        <a class="v-chip in" href="viewer.html?model=sr22"><span class="v-name">Cirrus SR22 G7+</span><span class="v-code">SR22</span></a>
+        <a class="v-chip in" href="viewer.html?model=sr22t"><span class="v-name">Cirrus SR22T G7+</span><span class="v-code">S22T</span></a>
+      </div>
+    </div>
+    <div class="fam">
+      <div class="fam-top"><h3 class="fam-name">Diamond Aircraft</h3></div>
+      <div class="var-chips">
+        <a class="v-chip in" href="viewer.html?model=da20"><span class="v-name">Diamond DA20 Series</span><span class="v-code">DV20</span></a>
+        <a class="v-chip in" href="viewer.html?model=da40"><span class="v-name">Diamond DA40 Series</span><span class="v-code">DA40</span></a>
+        <a class="v-chip in" href="viewer.html?model=da42"><span class="v-name">Diamond DA42-VI</span><span class="v-code">DA42</span></a>
+        <a class="v-chip in" href="viewer.html?model=da50"><span class="v-name">Diamond DA50 RG</span><span class="v-code">DA50</span></a>
+        <a class="v-chip in" href="viewer.html?model=da62"><span class="v-name">Diamond DA62</span><span class="v-code">DA62</span></a>
+      </div>
+    </div>
+    <div class="fam">
+      <div class="fam-top"><h3 class="fam-name">Daher · TBM</h3></div>
+      <div class="var-chips">
+        <a class="v-chip in" href="viewer.html?model=tbm910"><span class="v-name">Daher TBM 910</span><span class="v-code">TBM9</span></a>
+        <a class="v-chip in" href="viewer.html?model=tbm960"><span class="v-name">Daher TBM 960</span><span class="v-code">TBM9</span></a>
+      </div>
+    </div>
+    <div class="fam">
+      <div class="fam-top"><h3 class="fam-name">Daher · Kodiak</h3></div>
+      <div class="var-chips">
+        <a class="v-chip in" href="viewer.html?model=kodiak100"><span class="v-name">Daher Kodiak 100 Series III</span><span class="v-code">K100</span></a>
+        <a class="v-chip in" href="viewer.html?model=kodiak900"><span class="v-name">Daher Kodiak 900</span><span class="v-code">K900</span></a>
+      </div>
+    </div>
+    <div class="fam">
+      <div class="fam-top"><h3 class="fam-name">Pilatus · PC-12</h3></div>
+      <div class="var-chips">
+        <a class="v-chip in" href="viewer.html?model=pc12pro"><span class="v-name">Pilatus PC-12 PRO</span><span class="v-code">PC12</span></a>
+      </div>
+    </div>
+    <div class="fam">
+      <div class="fam-top"><h3 class="fam-name">Tecnam</h3></div>
+      <div class="var-chips">
+        <a class="v-chip in" href="viewer.html?model=pmentor"><span class="v-name">Tecnam P-Mentor</span><span class="v-code">PMEN</span></a>
+        <a class="v-chip in" href="viewer.html?model=p2010"><span class="v-name">Tecnam P2010</span><span class="v-code">P201</span></a>
+        <a class="v-chip in" href="viewer.html?model=p2006t"><span class="v-name">Tecnam P2006T NG</span><span class="v-code">P200</span></a>
+        <a class="v-chip in" href="viewer.html?model=p2012"><span class="v-name">Tecnam P2012 Traveller</span><span class="v-code">P212</span></a>
+        <a class="v-chip in" href="viewer.html?model=p2012stol"><span class="v-name">Tecnam P2012 STOL</span><span class="v-code">P212</span></a>
+      </div>
+    </div>
+    <!-- light: end -->
+  </section>
 
+  <section class="maker" id="family-rotor">
+    <div class="maker-h"><h2 data-i18n="variants.group.rotor">直升機</h2></div>
+    <!-- rotor: start -->
+    <div class="fam">
+      <div class="fam-top"><h3 class="fam-name">Airbus Helicopters</h3></div>
+      <div class="var-chips">
+        <a class="v-chip in" href="viewer.html?model=h125"><span class="v-name">Airbus H125</span><span class="v-code">AS50</span></a>
+        <a class="v-chip in" href="viewer.html?model=h130"><span class="v-name">Airbus H130</span><span class="v-code">EC30</span></a>
+        <a class="v-chip in" href="viewer.html?model=h135"><span class="v-name">Airbus H135</span><span class="v-code">EC35</span></a>
+        <a class="v-chip in" href="viewer.html?model=h140"><span class="v-name">Airbus H140</span><span class="v-code">—</span></a>
+        <a class="v-chip in" href="viewer.html?model=h145"><span class="v-name">Airbus H145</span><span class="v-code">EC45</span></a>
+        <a class="v-chip in" href="viewer.html?model=h160"><span class="v-name">Airbus H160</span><span class="v-code">H160</span></a>
+        <a class="v-chip in" href="viewer.html?model=h175"><span class="v-name">Airbus H175</span><span class="v-code">EC75</span></a>
+        <a class="v-chip in" href="viewer.html?model=h215"><span class="v-name">Airbus H215</span><span class="v-code">AS32</span></a>
+        <a class="v-chip in" href="viewer.html?model=h225"><span class="v-name">Airbus H225</span><span class="v-code">EC25</span></a>
+      </div>
+    </div>
+    <div class="fam">
+      <div class="fam-top"><h3 class="fam-name">Bell / Subaru Bell</h3></div>
+      <div class="var-chips">
+        <a class="v-chip in" href="viewer.html?model=bell505"><span class="v-name">Bell 505 Jet Ranger X</span><span class="v-code">B505</span></a>
+        <a class="v-chip in" href="viewer.html?model=bell407"><span class="v-name">Bell 407GXi</span><span class="v-code">B407</span></a>
+        <a class="v-chip in" href="viewer.html?model=bell429"><span class="v-name">Bell 429</span><span class="v-code">B429</span></a>
+        <a class="v-chip in" href="viewer.html?model=bell412"><span class="v-name">Subaru Bell 412EPX</span><span class="v-code">B412</span></a>
+        <a class="v-chip in" href="viewer.html?model=bell525"><span class="v-name">Bell 525 Relentless</span><span class="v-code">B525</span></a>
+      </div>
+    </div>
+    <div class="fam">
+      <div class="fam-top"><h3 class="fam-name">Leonardo</h3></div>
+      <div class="var-chips">
+        <a class="v-chip in" href="viewer.html?model=aw09"><span class="v-name">Leonardo AW09</span><span class="v-code">—</span></a>
+        <a class="v-chip in" href="viewer.html?model=aw109"><span class="v-name">Leonardo AW109 Trekker</span><span class="v-code">A109</span></a>
+        <a class="v-chip in" href="viewer.html?model=aw119"><span class="v-name">Leonardo AW119Kx</span><span class="v-code">A119</span></a>
+        <a class="v-chip in" href="viewer.html?model=heli"><span class="v-name">Leonardo AW139</span><span class="v-code">A139</span></a>
+        <a class="v-chip in" href="viewer.html?model=aw169"><span class="v-name">Leonardo AW169</span><span class="v-code">A169</span></a>
+        <a class="v-chip in" href="viewer.html?model=aw189"><span class="v-name">Leonardo AW189</span><span class="v-code">A189</span></a>
+      </div>
+    </div>
+    <div class="fam">
+      <div class="fam-top"><h3 class="fam-name">Robinson</h3></div>
+      <div class="var-chips">
+        <a class="v-chip in" href="viewer.html?model=r22"><span class="v-name">Robinson R22 Beta II</span><span class="v-code">R22</span></a>
+        <a class="v-chip in" href="viewer.html?model=r44"><span class="v-name">Robinson R44 Raven II</span><span class="v-code">R44</span></a>
+        <a class="v-chip in" href="viewer.html?model=r44cadet"><span class="v-name">Robinson R44 Cadet</span><span class="v-code">R44</span></a>
+        <a class="v-chip in" href="viewer.html?model=r66"><span class="v-name">Robinson R66 NxG</span><span class="v-code">R66</span></a>
+      </div>
+    </div>
+    <div class="fam">
+      <div class="fam-top"><h3 class="fam-name">MD Helicopters</h3></div>
+      <div class="var-chips">
+        <a class="v-chip in" href="viewer.html?model=md500e"><span class="v-name">MD Helicopters MD 500E</span><span class="v-code">H500</span></a>
+        <a class="v-chip in" href="viewer.html?model=md530f"><span class="v-name">MD Helicopters MD 530F</span><span class="v-code">H500</span></a>
+      </div>
+    </div>
+    <div class="fam">
+      <div class="fam-top"><h3 class="fam-name">Sikorsky</h3></div>
+      <div class="var-chips">
+        <a class="v-chip in" href="viewer.html?model=s92"><span class="v-name">Sikorsky S-92A+</span><span class="v-code">S92</span></a>
+      </div>
+    </div>
+    <!-- rotor: end -->
+  </section>
+
+  <section class="maker" id="family-sport">
+    <div class="maker-h"><h2 data-i18n="variants.group.sport">運動飛機與滑翔機</h2></div>
     <div class="fam">
       <div class="fam-top"><div class="fam-name" data-i18n="variants.fam.ask21.name">Schleicher ASK 21</div><div class="fam-tag" data-i18n="variants.fam.ask21.tag">教練滑翔機</div></div>
       <div class="fam-note" data-i18n="variants.fam.ask21.note">收錄 ASK 21 基本型與特技加強版 ASK 21 B。</div>
@@ -488,15 +760,62 @@
         <a class="v-chip in" href="viewer.html?model=ask21b"><span class="v-name">ASK 21B</span><span class="v-code">AS21</span></a>
       </div>
     </div>
-
+    <!-- sport: start -->
     <div class="fam">
-      <div class="fam-top"><div class="fam-name" data-i18n="variants.fam.heli.name">直升機</div><div class="fam-tag" data-i18n="variants.fam.heli.tag">概括分類，非單一機型</div></div>
-      <div class="fam-note" data-i18n="variants.fam.heli.note">「直升機」目前是機隊中唯一的旋翼機概括條目，內容以 AW139 中型雙發直升機為代表撰寫，並非特定機種的次型號系譜。若要擴充，建議拆成個別機型（如 AW139、H145、UH-60 等）而非在此表列次型號。</div>
+      <div class="fam-top"><h3 class="fam-name">ICON Aircraft</h3></div>
       <div class="var-chips">
-        <a class="v-chip in" href="viewer.html?model=heli"><span class="v-name" data-i18n="variants.chip.25">直升機（代表型：AW139）</span><span class="v-code">A139</span></a>
+        <a class="v-chip in" href="viewer.html?model=icona5"><span class="v-name">ICON A5</span><span class="v-code">—</span></a>
       </div>
     </div>
-  </div>
+    <div class="fam">
+      <div class="fam-top"><h3 class="fam-name">CubCrafters</h3></div>
+      <div class="var-chips">
+        <a class="v-chip in" href="viewer.html?model=xcub"><span class="v-name">CubCrafters XCub / NXCub</span><span class="v-code">CC19</span></a>
+        <a class="v-chip in" href="viewer.html?model=carboncub"><span class="v-name">CubCrafters Carbon Cub SS</span><span class="v-code">CC11</span></a>
+      </div>
+    </div>
+    <div class="fam">
+      <div class="fam-top"><h3 class="fam-name">Van&#x27;s Aircraft</h3></div>
+      <div class="var-chips">
+        <a class="v-chip in" href="viewer.html?model=rv10"><span class="v-name">Van&#x27;s Aircraft RV-10</span><span class="v-code">RV10</span></a>
+        <a class="v-chip in" href="viewer.html?model=rv14"><span class="v-name">Van&#x27;s Aircraft RV-14 / 14A</span><span class="v-code">RV14</span></a>
+      </div>
+    </div>
+    <div class="fam">
+      <div class="fam-top"><h3 class="fam-name">Sling Aircraft</h3></div>
+      <div class="var-chips">
+        <a class="v-chip in" href="viewer.html?model=sling2"><span class="v-name">Sling 2</span><span class="v-code">SLG2</span></a>
+        <a class="v-chip in" href="viewer.html?model=slingtsi"><span class="v-name">Sling TSi</span><span class="v-code">—</span></a>
+      </div>
+    </div>
+    <div class="fam">
+      <div class="fam-top"><h3 class="fam-name">Pipistrel</h3></div>
+      <div class="var-chips">
+        <a class="v-chip in" href="viewer.html?model=velise"><span class="v-name">Pipistrel Velis Electro</span><span class="v-code">—</span></a>
+        <a class="v-chip in" href="viewer.html?model=explorer"><span class="v-name">Pipistrel Explorer</span><span class="v-code">—</span></a>
+      </div>
+    </div>
+    <div class="fam">
+      <div class="fam-top"><h3 class="fam-name">Extra Aircraft</h3></div>
+      <div class="var-chips">
+        <a class="v-chip in" href="viewer.html?model=extrang"><span class="v-name">Extra NG</span><span class="v-code">—</span></a>
+      </div>
+    </div>
+    <div class="fam">
+      <div class="fam-top"><h3 class="fam-name">Schempp-Hirth</h3></div>
+      <div class="var-chips">
+        <a class="v-chip in" href="viewer.html?model=ventus3"><span class="v-name">Schempp-Hirth Ventus 3</span><span class="v-code">—</span></a>
+        <a class="v-chip in" href="viewer.html?model=arcus"><span class="v-name">Schempp-Hirth Arcus</span><span class="v-code">—</span></a>
+      </div>
+    </div>
+    <div class="fam">
+      <div class="fam-top"><h3 class="fam-name">Alexander Schleicher</h3></div>
+      <div class="var-chips">
+        <a class="v-chip in" href="viewer.html?model=as33me"><span class="v-name">Alexander Schleicher AS 33 Me</span><span class="v-code">—</span></a>
+      </div>
+    </div>
+    <!-- sport: end -->
+  </section>
 
   <div class="var-foot">
     次型號系譜與代號依公開航空業界資料整理：ICAO 代號依 <code>ICAO Doc 8643</code> 機型代號標準，
@@ -507,10 +826,19 @@
 </div>
 
 <script>
-I18N.apply();
+function renderFamilies(){
+  I18N.apply();
+  for (const section of document.querySelectorAll(".maker")){
+    const head = section.querySelector(".maker-h");
+    const count = head.querySelector(".count") || head.appendChild(document.createElement("span"));
+    count.className = "count";
+    count.textContent = I18N.t("variants.count").replace("{n}", section.querySelectorAll("a.v-chip.in").length);
+  }
+}
+renderFamilies();
 I18N.mountSelector(document.getElementById("btn-lang"));
 document.getElementById("btn-theme").addEventListener("click", () => window.HangarTheme.toggle());
-document.addEventListener("langchange", () => I18N.apply());
+document.addEventListener("langchange", renderFamilies);
 </script>
 <script src="js/ui.js?v=232"></script>
 </body>

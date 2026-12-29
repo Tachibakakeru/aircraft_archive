@@ -7,7 +7,7 @@ from mathutils import Matrix, Vector
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from check_engine_access import geometry,tree,ROOT
 
-KEYS='b701 b701b b702 b703 b707 b703c b704 b721 b721c b721qc b727 b722a b722f dc91 dc92 dc9 dc94 dc95'.split()
+KEYS='b701 b701b b702 b703 b707 b703c b704 b721 b721c b721qc b727 b722a b722f dc91 dc92 dc9 dc94 dc95 md81 md80 md83 md87 md88 md90'.split()
 
 def aperture_count(edges):
     # The two halves meet at crown and keel. Open edges must trace exactly
@@ -31,7 +31,7 @@ def aperture_count(edges):
 def check_dc9_root(k,m):
     # A closed gear door does not prove that the upper shoulder of the
     # wheel well is hidden. Trace the exterior without the well liner.
-    length=dict(dc91=31.82,dc92=31.82,dc9=36.37,dc94=38.28,dc95=40.72)[k]
+    length=dict(dc91=31.82,dc92=31.82,dc9=36.37,dc94=38.28,dc95=40.72,md81=45.06,md80=45.06,md83=45.06,md87=39.75,md88=45.06,md90=46.50)[k]
     scale=length/12
     centre=next(s for s in m['surfaces'] if s['id']=='wheel_L')['pv'][0]*scale
     fixed=m['parts']['fuselage']+m['parts']['wing']
@@ -53,7 +53,12 @@ def check_dc9_root(k,m):
                 count+=1
     # Exactly one stang and one pivot per side of each engine.
     engine=m['parts']['engine']
-    for label,expected in (('Bucket hinge',4),('Reverser stang',4),('Flange nut',36)):
+    if k=='md90':
+        sleeves=[s for s in m['surfaces'] if s['id'].startswith('sleeve_')]
+        assert len(sleeves)==2 and all(s['channel']=='reverse' for s in sleeves)
+        counts=(('Cascade vane',44),('Cascade rib',52),('Flange nut',36))
+    else:counts=(('Bucket hinge',4),('Reverser stang',4),('Flange nut',36))
+    for label,expected in counts:
         pieces=[e for e in engine if e['name'].startswith(label)]
         assert len(pieces)==len({tuple(e['qo']) for e in pieces})==expected,(k,label)
     print('DC9 WING ROOT',k,count,'rays',flush=True)
@@ -77,7 +82,7 @@ def check_glass(k,m,body):
             assert not obj.overlap(other),(k,'crossing frames',e['name'],tag)
             assert min(other.find_nearest(p)[3] for p in v)>.003,(k,'post gap',e['name'],tag)
         frames.append((obj,e['name']))
-    assert len(frames)==(8 if k.startswith('dc9') else 10),(k,'frame count',len(frames))
+    assert len(frames)==(8 if k.startswith(('dc9','md8','md90')) else 10),(k,'frame count',len(frames))
 
 
 def check_skin(k):
@@ -87,10 +92,12 @@ def check_skin(k):
     assert len(shells)==1,k
     tri=k.startswith('b72')
     short=k in ('b721','b721c','b721qc','b722f')
-    doors=2 if short or k.startswith('dc9') else 4
+    doors=2 if short or k.startswith(('dc9','md8','md90')) else 4
     freight=k in ('b721c','b721qc','b703c','b722f')
     # 3 lower hold doors + 2 gear wells, or 2 doors + 2 wells + 727 stairs.
-    expected=doors+5+int(freight)
+    md=k.startswith(('md8','md90'))
+    if md:doors=2 if k=='md87' else 3
+    expected=doors+5+int(freight)+int(md)
     worst=1
     for strip in shells:
         v,f=geometry([strip])
@@ -138,7 +145,7 @@ def check_skin(k):
                         pts[:,1].min(),pts[:,1].max()))
     for s in moving_trim:
         bands=[e for e in s['e'] if e['name'].startswith('Window belt')]
-        assert len(bands)==(3 if k=='b722f' else 4),(k,s['id'],len(bands))
+        assert len(bands)==(3 if k=='b722f' or md else 4),(k,s['id'],len(bands))
         for e in bands:
             pts,faces=geometry([e])
             assert not body.overlap(tree(pts,faces)),(k,'door stripe',s['id'])
@@ -149,7 +156,7 @@ def check_skin(k):
                            max(abs(lo-bottom),abs(hi-top))<.0002
                            for sign,a,b,lo,hi in ribbons),(k,'stripe break',s['id'],e['name'])
     cowls=[s for s in m['surfaces'] if s['id'].startswith('fan_cowl_')]
-    assert len(cowls)==(4 if tri or k.startswith('dc9') else 8),k
+    assert len(cowls)==(4 if tri or k.startswith(('dc9','md8','md90')) else 8),k
     for s in cowls:
         assert sum(e['name'].startswith('Cowl stencil') for e in s['e'])==3,(k,s['id'])
     skin=tree(*geometry(fixed))
@@ -159,11 +166,11 @@ def check_skin(k):
     assert len(moving)==int(k in ('b721c','b721qc','b703c','b722f')),k
     exits=[e for e in hull if e['name'].startswith('Exit edge')]
     assert len(exits)==(0 if k=='b722f' else 6 if k=='b703c' else 2 if k in ('dc91','dc92') else 4),k
-    if k.startswith('dc9'):
+    if k.startswith(('dc9','md8','md90')):
         check_dc9_root(k,m)
-        assert len(panes)==2*dict(dc91=26,dc92=26,dc9=33,dc94=37,dc95=41)[k]
+        assert len(panes)==2*dict(dc91=26,dc92=26,dc9=33,dc94=37,dc95=41,md81=49,md80=49,md83=49,md87=36,md88=49,md90=52)[k]
         assert any(s['channel']=='slats' for s in m['surfaces'])==(k!='dc91')
-        assert sum(e['name'].startswith('Nose strake') for e in hull)==(2 if k=='dc95' else 0)
+        assert sum(e['name'].startswith('Nose strake') for e in hull)==(2 if k=='dc95' or md else 0)
     def centre(e):
         v,_=geometry([e])
         return (v.min(axis=0)+v.max(axis=0))/2

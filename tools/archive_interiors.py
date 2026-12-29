@@ -6,7 +6,7 @@ import sys
 from ga_interiors import GA, ROOT
 
 GROUPS = {
-    'classic': 'b701 b701b b702 b703 b707 b703c b704 b721 b721c b721qc b727 b722a b722f dc91 dc92 dc9 dc94 dc95 md80 concorde',
+    'classic': 'b701 b701b b702 b703 b707 b703c b704 b721 b721c b721qc b727 b722a b722f dc91 dc92 dc9 dc94 dc95 md81 md80 md83 md87 md88 md90 concorde',
     'freight': 'beluga belugaxl dreamlifter b763f b77f atr72f',
     'galaxy': 'c5a c5b c5c c5m',
     'heavy': 'an8 an12 an22 an70 an124 an225',

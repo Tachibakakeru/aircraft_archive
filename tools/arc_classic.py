@@ -10,6 +10,7 @@ import numpy as np
 
 from executive_interiors import PALETTE, Parts, arc
 from ga_jet import ring, strip, trim
+from cabin_decks import MD_MIXED
 from rotor_interiors import shoulder_webbing
 
 PALETTE.update(
@@ -237,8 +238,68 @@ def boeing(o,k,s,a):
     return (.307,.897) if four else (.269,.903)
 
 
+def md_guidance(a,x,digits):
+    """Recessed selector windows. Values illustrate the mode panel at rest."""
+    trim(a,'bezel',(x,1.139,-.527),(.103,.033,.009),.006)
+    a.box('acBlack',(x,1.139,-.521),(.095,.026,.004))
+    for j,digit in enumerate(digits):
+        cx=x+(j-(len(digits)-1)/2)*.015
+        for i,(dx,dy) in enumerate(((0,1),(1,.5),(1,-.5),(0,-1),(-1,-.5),(-1,.5),(0,0))):
+            if int('3f 06 5b 4f 66 6d 7d 07 7f 6f'.split()[int(digit)],16)&(1<<i):
+                a.box('acAmber',(cx+dx*.005,1.139+dy*.0093,-.518),
+                      (.0015,.0076,.0014) if dx else (.009,.0015,.0014))
+
+
+def md90_pack(o,a):
+    # MD-90 Flight Deck photograph: one engine panel with twin arc columns,
+    # a narrow system display and a separate fuel diagram to its right.
+    trim(a,'acPlate',(-.028,.845,-.628),(.224,.412,.008),.015)
+    trim(a,'acBlack',(-.028,.832,-.621),(.201,.364,.007),.018)
+    # A single texture for the four lower arcs. Keep a 3D, unpowered
+    # instrument face under the texture for the stand-alone GLB and Blend.
+    o.displays.append(dict(kind='mdEis',centre=[-.028,.835,-.610],w=.192,h=.172))
+    def unmeasured(x,y,z,spacing=.009):
+        for j in (-1,0,1):
+            a.box('acAlum',(x+spacing*j,y,z),(spacing*.65,.0016,.0008))
+    for x in (-.081,.025):
+        for y in (.88,.79):
+            stem(a,'acCoal',x,y,-.617,.038,.002,36)
+            for m in range(41):
+                t=4.09-5.05*m/40
+                mark(a,'acSignal' if m>35 else 'acMilk',x+.034*cos(t),y+.034*sin(t),
+                     -.614,t+pi,.006 if m%5==0 else .003,.00072)
+            stem(a,'alloy',x,y,-.614,.0028,.0015)
+            unmeasured(x,y-.026,-.612)
+            a.box('acNavy',(x,y-.026,-.614),(.034,.014,.002))
+        trim(a,'acSlate',(x,.706,-.615),(.058,.039,.005),.004)
+        a.box('acBlack',(x,.706,-.611),(.052,.033,.004))
+        unmeasured(x,.706,-.608,.012)
+        stem(a,'alloy',x,.652,-.623,.007,.005)
+    trim(a,'acCoal',(.15,.842,-.626),(.124,.401,.013),.012)
+    for j in range(6):
+        y=.994-j*.058
+        a.box('acBlack',(.15,y,-.616),(.102,.052,.007))
+        a.box('acPearl',(.15,y+.012,-.611),(.031,.002,.001))
+        for side in BOTH:
+            a.box('acNavy',(.15+side*.023,y-.007,-.611),(.033,.014,.002))
+            unmeasured(.15+side*.023,y-.007,-.609)
+    trim(a,'acPlate',(.27,.917,-.628),(.106,.144,.009),.012)
+    for i in range(2):
+        for j in range(3):
+            flag(a,.251+.036*i,.956-.036*j,-.623,'acFlax',.028,.027)
+    trim(a,'acCoal',(.276,.742,-.628),(.121,.182,.011),.013)
+    for x,y in ((.243,.791),(.309,.791),(.276,.756)):
+        a.box('acAlum',(x,y,-.621),(.056,.036,.004))
+        a.box('ink',(x,y,-.618),(.052,.032,.004))
+        unmeasured(x,y,-.615,.012)
+    for side in BOTH:
+        rotary(a,.276+.035*side,.685,-.621,.009)
+
+
 def douglas(o,k,s,a):
-    efis=k=='md80'
+    md=k=='md80'
+    efis=md and o.id not in ('md81','md83')
+    eis=o.id=='md90'
     # DC-9 has the three frontal windshield panes. The glareshield follows
     # the pedestal width, with flight guidance windows on the later MD panel.
     plate(a,0,.853,-.632,.807,.422,s.plate)
@@ -279,18 +340,26 @@ def douglas(o,k,s,a):
             rotary(a,side*.929,y,-.631,.011)
         for i,m in enumerate(('acAmber','acBurgundy')):
             flag(a,side*(.737+.087*i),1.097,-.54,m,.069,.028)
+    if eis:
+        md90_pack(o,a)
     for i,x in enumerate((-.081,.025) if efis else (-.07,.041)):
-        live(o,a,'engine'+str(i+1),x,.972,.038)
-        for j in range(3):
-            instrument(a,x,.88-j*.093,-.632,.042,2.461-j*.288,ticks=10)
+        live(o,a,'engine'+str(i+1),x,.972,.038,square=eis)
+        if md:engine_index(a,x,1.036,-.623 if eis else -.631,i+1)
+        if not eis:
+            for j in range(3):
+                instrument(a,x,.88-j*.093,-.632,.042,2.461-j*.288,ticks=10)
     if efis:
-        live(o,a,'standby',-.295,.956,.047,square=True)
+        round_adi=o.id in ('md87','md90')
+        live(o,a,'attitude' if round_adi else 'standby',-.295,.956,.047,square=not round_adi)
         instrument(a,-.295,.811,-.632,.053,1.58)
-        for i in range(3):
-            instrument(a,.131,.973-.094*i,-.632,.041,1.27-i*.35)
-        trim(a,'acBlack',(.226,.842,-.623),(.103,.292,.023))
-        for i in range(6):
-            flag(a,.228,.951-i*.043,-.611,'acAmber',.072,.018)
+        if not eis:
+            for i in range(3):
+                instrument(a,.131,.973-.094*i,-.632,.041,1.27-i*.35)
+            trim(a,'acBlack',(.232,.842,-.623),(.103,.292,.023))
+            for i in range(6):
+                if o.id=='md88':
+                    for dx in BOTH:flag(a,.232+.021*dx,.951-i*.043,-.611,'acPlate',.031,.026)
+                else:flag(a,.232,.951-i*.043,-.611,'acAmber',.072,.018)
         for j in range(5):
             flag(a,-.192,.956-.056*j,-.632,'acCoal',.05,.035)
     else:
@@ -298,7 +367,7 @@ def douglas(o,k,s,a):
         # two standby dials, not the electronic standby screen of the MD.
         live(o,a,'attitude',-.311,.951,.043)
         for i,x in enumerate((-.07,.041),1):
-            engine_index(a,x,1.041,-.631,i)
+            if not md:engine_index(a,x,1.041,-.631,i)
             for j in range(3):
                 y=.88-j*.093
                 for n in range(9):
@@ -321,18 +390,34 @@ def douglas(o,k,s,a):
                 instrument(a,x,.694+j*.092,-.632,.04,1.812+j*.35-i*.28)
         trim(a,'alloy',(-.19,.963,-.622),(.076,.141,.021))
         row(a,-.193,.919,-.611,2,.029)
-    trim(a,'acCoal',(0,1.124,-.573),(1.127 if efis else .934,.106,.084),.021)
-    for i in range(5 if efis else 3):
-        x=(i-(2 if efis else 1))*(.198 if efis else .268)
-        flag(a,x,1.139,-.531,'acAmber' if efis else 'ink',.094,.029)
+    trim(a,'acCoal',(0,1.124,-.573),(1.127 if md else .934,.106,.084),.021)
+    for i in range(5 if md else 3):
+        x=(i-(2 if md else 1))*(.198 if md else .268)
+        if md:
+            md_guidance(a,x,('11800','145','270','03000','11800')[i])
+            for j in range(9):
+                t=3.94-j*.59
+                mark(a,'acPearl',x-.074+.023*cos(t),1.123+.023*sin(t),-.531,t,.003,.00077)
+        else:flag(a,x,1.139,-.531,'ink',.094,.029)
         rotary(a,x-.074,1.123,-.532,.017)
         row(a,x,1.093,-.53,3,.031,'acPlate')
     # Weather radar and the radio blocks, with an additional CDU on MD-82.
     trim(a,s.plate,(0,.548,-.551),(.741,.157,.16),.015)
-    trim(a,'acBlack',(-.067 if efis else 0,.545,-.464),(.189,.134,.016),.026)
-    for i in range(2):
-        row(a,-.273,.518+i*.055,-.471,3,.054,'knob')
-    if efis:
+    if eis:
+        o.display(a,'keys',-.166,.552,-.44,.177,.113)
+        trim(a,'acBlack',(0,.553,-.463),(.143,.112,.018),.01)
+        for side in BOTH:
+            for y in (.529,.572):rotary(a,side*.043,y,-.452,.011)
+    else:
+        wx=-.067 if efis else -.037 if o.id=='md83' else 0
+        trim(a,'acBlack',(wx,.545,-.464),(.189,.134,.016),.026)
+        for i in range(2):
+            row(a,-.273,.518+i*.055,-.471,3,.054,'knob')
+        if md:
+            for r in (.032,.056,.08):
+                a.line('acDuck',.00092,*[(wx+r*sin(i*.059),.508+r*cos(i*.059),-.454) for i in range(-20,21)])
+            for side in BOTH:rotary(a,wx+side*.076,.501,-.455,.007)
+    if md and o.id!='md81':
         o.display(a,'keys',.166,.552,-.44,.177,.113)
         for i in range(3):
             row(a,.313,.512+.036*i,-.47,3,.023,'acPlate')
@@ -1280,6 +1365,18 @@ def shell(o,k,s):
     # Rear bulkhead and period-specific passenger information panels.
     a.pad('acPearl',(0,h*.5,end+.03),(w*2,h,.061),.23)
     trim(a,'acSteel',(0,.807,end-.022),(.764,1.601,.031),.04)
+    if k=='md80':
+        # Interior partition details, kept clear of the last row's tray.
+        trim(a,'acIvory',(0,.859,end-.043),(.695,1.416,.017),.061)
+        for side in BOTH:
+            trim(a,'acAlum',(side*.364,.812,end-.044),(.016,1.49,.016),.005)
+            for j in range(7):
+                a.box('acCoal',(side*.618,.231+j*.028,end-.012),(.25,.012,.018))
+        trim(a,'acPlate',(.24,.938,end-.063),(.126,.15,.022),.021)
+        a.rod('acAlum',(.188,.939,end-.081),(.286,.939,end-.081),.012)
+        trim(a,'acCoal',(0,1.369,end-.057),(.317,.091,.013),.012)
+        for j in range(5):
+            a.box('acMilk',(-.105+.048*j,1.37,end-.066),(.023,.018,.006))
     if k=='concorde':
         # Fixed seven-segment Mach 2.00 display, separate from live instruments.
         trim(a,'acBlack',(0,1.697,fwd-1.381),(.487,.177,.05),.027)
@@ -1385,12 +1482,26 @@ def stowage(o,k,s,fwd,end):
                             (front,high-.018,t),Z,-radians(78 if k=='b727' else 76))
         # Louvered service strip and individually modelled reading lights.
         n={'b707':5,'b727':6,'dc9':5,'md80':6,'concorde':5}[k]
-        if k=='dc9':n=SERIES[o.id][3]
+        if k=='dc9' or (k=='md80' and not mixed(o.id)):n=SERIES[o.id][3]
         for j in range(n):
             t=fwd+.57+j*SERIES[o.id][2] if k=='dc9' else fwd+(j+.5)*length/n
+            if k=='md80':
+                pitch=SERIES[o.id][2]
+                if mixed(o.id):
+                    forward,_,start=mixed_layout(o.id)
+                    t=fwd+(forward[j] if j<len(forward) else start+(j-len(forward))*pitch)
+                else:
+                    t=fwd+.625+j*pitch
             trim(a,'acFlax' if k=='b707' else 'acPearl',(x,low-.051,t),(.44,.027,.371),.023,1)
-            for i in range(2 if k=='concorde' or (s.engines==2 and side<0) else 3):
-                v=x+(i-1)*.116
+            four=mixed(o.id) and j<len(mixed_layout(o.id)[0])
+            lamps=2 if four or k=='concorde' or (s.engines==2 and side<0) else 3
+            if k=='md80':
+                for j in range(5):
+                    a.box('acSlate',(x,low-.066,t-.153+j*.008),(.282,.004,.004))
+                for sign in BOTH:
+                    a.pin('acAlum',x+sign*.18,low-.064,t+.136,.008,-.006,1)
+            for i in range(lamps):
+                v=x+(i-((lamps-1)*.5 if k=='md80' else 1))*.116
                 a.pin('acSteel',v,low-.065,t-.074,.039,-.013,1)
                 a.pin('lamp',v,low-.078,t-.074,.028,-.009,1)
                 a.pin('acCoal',v,low-.064,t+.049,.033,-.017,1)
@@ -1432,7 +1543,10 @@ def passenger_chair(a,k,x,width,premium,upholstery):
         'md80':('acMarine','acBlue',1.083,(.947,1,.863,.792)),
         'concorde':('acNavy','acMarine',1.104,(1,.959,.893,.813))
     }[k]
-    if k in ('b707','b727'):mat=upholstery
+    if k in ('b707','b727','md80'):mat=upholstery
+    if k=='md80':
+        insert={'acLake':'acDuck','acMarine':'acBlue','acBlue':'acSlate',
+                'acFlame':'acNut','acBurgundy':'acViolet','acNavy':'acMarine'}[mat]
     if k=='dc9':
         mat=upholstery
         insert={'acLake':'acDuck','acDuck':'acMarine','acFlame':'acFlame',
@@ -1502,7 +1616,28 @@ def passenger_chair(a,k,x,width,premium,upholstery):
                   (x-.023,.64-.011*i,.284),(w*(.395-.064*i),.004,.001))
     elif k=='md80':
         a.pad(insert,(x,.712,.141),(w*.911,.421,.093),.057,2,.016)
-        a.pad('acNavy',(x,top-.034,.174),(w*(1.046 if premium else .924),.202,.153),.071,2,.029)
+        a.pad('acNavy' if premium else mat,(x,top-.034,.174),
+              (w*(1.046 if premium else .924),.202,.153),.071,2,.029)
+        if not premium:
+            if mat in ('acLake','acBlue'):
+                # Cloth headrest cover over the rounded top on period rows.
+                # Rotate the thickness axis at the crown so that the fabric
+                # neither inverts its back face nor collapses on horizontal runs.
+                a.loft('acMilk',[[(x+q*w,top+y+dr*sin(t),z-dr*cos(t))
+                    for q,dr in ((-.32,0),(.32,0),(.32,.006),(-.32,.006))]
+                    for y,z,t in ((-.082,.092,0),(.017,.092,.17),(.058,.111,.85),
+                                  (.072,.156,pi/2),(.071,.221,1.91),(.042,.251,2.52),
+                                  (.004,.274,pi))])
+            elif mat in ('acBurgundy','acNavy'):
+                for side in BOTH:
+                    a.pad(mat,(x+side*w*.357,top-.038,.111),(.083,.155,.098),.037,2,.01)
+            elif mat=='acFlame':
+                trim(a,'acNut',(x,top-.013,.094),(w*.683,.114,.027),.03)
+            for side in BOTH:
+                a.line('acSeam',.0028,(x+side*w*.296,.536,.092),
+                       (x+side*w*.296,.824,.092),(x+side*w*.244,.883,.099))
+        for j in range(3):
+            a.box('acSignal' if not j else 'acDuck',(x,.637-.013*j,.28),(w*(.398-j*.053),.004,.002))
         if premium:
             for side in BOTH:
                 a.pad('acNavy',(x+side*w*.41,top-.039,.122),(.091,.168,.121),.041)
@@ -1576,6 +1711,11 @@ def seatblock(o,k,s,stations,premium=False):
                 trim(rows,'alloy',(u,.606,-.008),(.04,.042,.377),.014,0)
                 trim(rows,'acNut' if k=='b707' else 'acCoal',(u,.637,-.017),(.047,.039,.38),.017,0)
                 rows.pin('acPearl',u-.024,.598,-.123,.009,.048,0)
+                if k=='md80':
+                    trim(rows,'acAlum',(u,.658,-.116),(.031,.007,.113),.003,1)
+                    rows.pin('acCoal',u,.662,-.143,.009,.003,1)
+                    for j in range(3):
+                        rows.box('acPlate',(u,.663,-.11+.013*j),(.015,.004,.006))
         for i in range(n):
             x=aisle+side*(clearance+(i+.5)*pitch)
             passenger_chair(rows,k,x,pitch,premium,s.seat)
@@ -1665,9 +1805,17 @@ def service(o,k,s,fwd,end):
     elif k=='md80':
         # Forward closet and coat hangers visible in the N223AA cabin view.
         a.pad('acSlate',(.997,.88,fwd-.65),(.849,1.712,1.079),.062)
-        for d in BOTH:
+        for t in (fwd-.94,fwd-.495):
+            for j in range(4):
+                y=.28+.237*j
+                trim(a,'acPlate',(.567,y,t),(.022,.214,.398),.012,0)
+                a.box('acAlum',(.547,y+.052,t),(.016,.023,.153))
+                a.pin('acCoal',.553,y-.016,t,.012,-.014,0)
+            trim(a,'acSteel',(.568,1.41,t),(.019,.502,.391),.031,0)
+            a.pin('acMilk',.559,1.491,t-.13,.021,-.025,0)
+        for d in BOTH if mixed(o.id) else ():
             x=d*.926
-            z=fwd+2.198
+            z=fwd+mixed_layout(o.id)[1]
             trim(a,'acPearl',(x,.794,z),(1.012,1.587,.074),.127)
             a.line('acCoal',.009,(x-.222,1.295,z-.072),(x,1.407,z-.072),
                    (x+.222,1.295,z-.072),(x-.222,1.295,z-.072))
@@ -1691,6 +1839,12 @@ def service(o,k,s,fwd,end):
 # not a claim that every customer used the same pitch or upholstery.
 SERIES={
     # ACAP 2.4.1 mixed pitches. Rows shown are the forward cabin sample.
+    'md81':('MD-81','acLake',.8382,6),
+    'md80':('MD-82','acMarine',.8128,4),
+    'md83':('MD-83','acBlue',.8382,6),
+    'md87':('MD-87','acFlame',.7874,5),
+    'md88':('MD-88','acBurgundy',.8128,6),
+    'md90':('MD-90-30','acNavy',.8128,3),
     'dc91':('DC-9-15','acLake',.8382,4),
     'dc92':('DC-9-21','acDuck',.8128,4),
     'dc9': ('DC-9-32','acFlame',.8382,5),
@@ -1786,6 +1940,14 @@ def convertible_fittings(o,fwd,end):
     o.save(a,'QC seat pallets' if o.id=='b721qc' else 'Convertible restraint fittings')
 
 
+def mixed(model):
+    return model in MD_MIXED
+
+
+def mixed_layout(model):
+    return MD_MIXED[model]
+
+
 def cabin(o,k,s):
     fwd,end=shell(o,k,s)
     if o.id=='b722f':
@@ -1799,14 +1961,15 @@ def cabin(o,k,s):
     }[k]
     if o.id in SERIES:
         _,_,pitch,count=SERIES[o.id]
+    if k=='md80':start=mixed_layout(o.id)[2] if mixed(o.id) else .625
     rows=[fwd+start+j*pitch for j in range(count)]
     if o.id in ('b701','b703','b704'):
         # Three generous forward pairs followed by the six-abreast cabin.
         rows=[fwd+.577+j*.995 for j in range(3)]+[fwd+3.56,fwd+3.56+pitch]
         seats=seatblock(o,k,s,rows[:3],True)+seatblock(o,k,s,rows[3:])
     else:seats=seatblock(o,k,s,rows)
-    if k=='md80':
-        seats+=seatblock(o,k,s,[fwd+.591,fwd+1.589],True)
+    if mixed(o.id):
+        seats+=seatblock(o,k,s,[fwd+t for t in mixed_layout(o.id)[0]],True)
     return fwd,end,rows,seats
 
 
@@ -1823,8 +1986,10 @@ def views(o,k,s,fwd,end,rows):
     shot('中央引擎儀表|Engine instruments|エンジン計器',(.012,1.046,-.089),(0,.828,-.625),52)
     aisle=-.244 if s.engines==2 else 0
     eye=1.436 if k=='concorde' else 1.491
-    if k=='md80':
+    if mixed(o.id):
         shot('頭等艙與隔板|First class|ファーストクラス',(0,1.45,fwd-.328),(0,.871,fwd+1.729),83)
+    elif o.id=='md88':
+        shot('旅客座艙|Passenger cabin|旅客室',(aisle,1.514,fwd-.215),(aisle,.968,rows[2]),80)
     elif k=='concorde':
         shot('超音速客艙|Supersonic cabin|超音速客室',(0,eye,fwd-.272),(0,.893,rows[2]),79)
     else:
@@ -1869,10 +2034,15 @@ def views(o,k,s,fwd,end,rows):
 def build(o,k):
     if k in SERIES:
         deck,seat,_,_=SERIES[k]
-        k='dc9' if deck.startswith('DC-9') else 'b707' if deck.startswith('707') else 'b727'
+        k='md80' if deck.startswith('MD-') else 'dc9' if deck.startswith('DC-9') else 'b707' if deck.startswith('707') else 'b727'
         s=FITS[k]._replace(deck=deck,seat=seat)
         if k=='dc9':
             s=s._replace(windows=dict(dc91=7,dc92=7,dc9=8,dc94=10,dc95=10)[o.id])
+        if k=='md80':
+            # The analogue and EFIS fits represent selected aircraft.
+            # Preserve 2+2 ahead of the divider only on mixed-class samples.
+            suite='MD-90 EFIS / EIS' if o.id=='md90' else 'MD-80 analogue' if o.id in ('md81','md83') else 'MD-80 EFIS'
+            s=s._replace(suite=suite,windows=11 if mixed(o.id) else 9 if o.id=='md87' else 10)
         if o.id.startswith('b721'):s=s._replace(windows=10)
     else:s=FITS[k]
     structure(o,k,s)

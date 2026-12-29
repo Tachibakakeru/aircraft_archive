@@ -1,8 +1,10 @@
 # 民用機收錄進度
 
-## 本機 v519
+## 本機 v522
 
-本機共 247 型，含 245 型機體和兩個概念示意，均有 3D。v517 已推送，含 243 型。v519 新增 4 型，另重製既有 DC-9-30。版本紀錄與本機驗收參見 [Progress.md](../Progress.md)。
+本機共 252 型，含 250 型機體和兩個概念示意，均有 3D。已推送的 v520（4248697）含 247 型。v521 新增 5 型，重製既有 MD-82。v522 精修同六型，待本機確認。版本紀錄與本機驗收參見 [Progress.md](../Progress.md)。
+
+圖鑑現有 252 型已全部連至[機型家族頁](../variants.html)，分為 12 區。原有 151 個對應，補回 101 個先前漏列的既有條目。下方 16 個候選名稱仍須查明是否為獨立機型，不列入這 252 型。
 
 | 批次 | 已加入 | 補充 |
 |---|---|---|
@@ -12,6 +14,7 @@
 | v515 Boeing 707 | -120、-120B、-220、-320、-320B、-320C、-420 | 原 b707 的 JT3D 與 44.42 m 機翼屬於 -320B，原網址保留，-320 渦噴型另列 |
 | v515 Boeing 727 | -100、-100C、-100QC、-200、-200 Advanced、-200F Advanced | b727 原網址維持 -200。客貨轉換、快換座椅托盤與原生貨機分列，見 [內裝對照](../models/blender/arc-classic.md) |
 | v519 Douglas DC-9 | 新增 -10、-20、-40、-50，重製 -30 | 選取 -15、-21、-32、-41、-51 五種構型。-10 和 -20 機長相同，主翼和前緣機構不同。[機身尺寸和艙內配置](../models/blender/arc-classic.md) |
+| v521 McDonnell Douglas | 新增 MD-81、MD-83、MD-87、MD-88、MD-90-30，重製 MD-82 | 保留 md80 舊網址。[各型實拍、原廠尺寸及座艙配置](../models/blender/arc-classic.md#md-80-與-md-90--v521) |
 
 ## v509 初批
 
@@ -31,12 +34,12 @@
 
 ## 先處理家族頁
 
-原從 [機型家族頁](../variants.html) 的未連結標籤拆出 46 個候選名稱。v512 其中完成七個，另補三款原清單未分列的 ATR 42。v514 再完成五個。v515 處理九個候選名稱，另列 -120B 與原生 -200F Advanced。v519 完成 DC-9 其餘四個系列。下表剩 **21 個民用候選名稱**，需要判定是否已有同型、別名、改裝或原生衍生型，不直接計入圖鑑，軍用延後。
+原從 [機型家族頁](../variants.html) 的未連結標籤拆出 46 個候選名稱。v512 其中完成七個，另補三款原清單未分列的 ATR 42。v514 再完成五個。v515 處理九個候選名稱，另列 -120B 與原生 -200F Advanced。v519 完成 DC-9 其餘四個系列，v521 完成 MD-80 與 MD-90 的五個候選。下表剩 **16 個民用候選名稱**，需要判定是否已有同型、別名、改裝或原生衍生型，不直接計入圖鑑，軍用延後。
 
 | 系列 | 尚待核對／建模 | 候選數 |
 |---|---|---:|
 | Boeing | 747-100、747-200、747-300、747SP | 4 |
-| Douglas / McDonnell Douglas | MD-81、MD-83、MD-87、MD-88、MD-90、DC-10-10、DC-10-40 | 7 |
+| Douglas / McDonnell Douglas | DC-10-10、DC-10-40 | 2 |
 | COMAC | ARJ21-700 P2F (C909) | 1 |
 | Cessna | Citation CJ1、Citation CJ2、Citation CJ3、Citation CJ4、Citation X、Citation X+ | 6 |
 | Piper | Warrior、Dakota、Arrow | 3 |
@@ -55,4 +58,4 @@
 - [Airbus 客機](https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft) 的長程選配及 [Airbus 貨機](https://www.airbus.com/en/products-services/commercial-aircraft/freighter) 的 A320P2F、A321P2F、A330P2F。
 - [Boeing Converted Freighters](https://services.boeing.com/modifications/converted-freighters) 的 737-800BCF、767-300BCF，需和原生貨機區分。
 
-新型驗收須同時包括實機規格和照片、獨立外型與艙內差異、三語及來源、可動細節、起飛、站內 JSON、Blender、GLB、接觸紀錄、縮圖、剪影、家族及對比入口。已推送的 v514 與本機 v515 分開追蹤。
+新型驗收須同時包括實機規格和照片、獨立外型與艙內差異、三語及來源、可動細節、起飛、站內 JSON、Blender、GLB、接觸紀錄、縮圖、剪影、家族及對比入口。已推送的 v520 與本機 v522 分開追蹤。

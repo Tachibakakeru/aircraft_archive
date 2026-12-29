@@ -143,7 +143,7 @@ def paint(k,doors,f,tag,z,end):
     Door-borne pieces end inside the seals at *both* sides of each aperture.
     """
     tri=k.startswith('b72')
-    dc=k.startswith('dc9')
+    dc=k.startswith(('dc9','md8','md90'))
     freight=k=='b722f'
     if 'belt' not in d.M:
         d.M['belt']=c.material('Archive blue',(.141,.402,.626) if tri else (.071,.278,.51))
@@ -153,6 +153,13 @@ def paint(k,doors,f,tag,z,end):
     styles=[(-.296,-.262,'gold'),(-.232,-.181,'keyline')]
     if not freight:styles.extend([(-.18,.202,'belt'),(.204,.232,'keyline')])
     else:styles.append((-.18,-.062,'belt'))
+    if k.startswith(('md8','md90')):
+        # Twin pinstripes below the glazing, with a later swept accent.
+        styles=[(-.346,-.31,'gold'),(-.284,-.212,'keyline'),
+                (-.209,.205,'belt')] if k in ('md81','md80') else [
+                (-.392,-.239,'belt'),(-.221,-.19,'gold'),(.223,.249,'keyline')]
+        if k=='md87':styles=[(-.308,-.27,'gold'),(-.258,-.187,'belt'),(.19,.218,'belt')]
+        if k=='md90':styles=[(-.354,-.194,'keyline'),(-.401,-.372,'gold'),(.202,.256,'belt')]
     def ribbon(a,b,key=None,nose=False,tail=False):
         if a>=b:return
         for lo,hi,col in styles:
@@ -196,8 +203,11 @@ def paint(k,doors,f,tag,z,end):
                 patch('Lock witness',edge,s-.013,s+.013,lo+.104,lo+.136,
                       'gold','fuselage',key,off=.014,ns=2,nt=2)
     # Keep the 727's belt clear of the aft-mounted engine pylons.
-    ribbon(start,end-.92)
-    ribbon(end-.92,end,tail=True)
+    # Start the taper behind the two aft windows and keep the painted
+    # accent off the edge of the final window seal.
+    fade=.44 if k.startswith('md') and k!='md87' else .92
+    ribbon(start,end-fade)
+    ribbon(end-fade,end,tail=True)
 
 def surround(x,z,w,h,f,key=None):
     edge='Door outline' if key else 'Exit edge'

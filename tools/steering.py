@@ -123,7 +123,7 @@ _MOUNTS={
     'g400 g500':(10,7,0,1),
     'g600 g700 g800':(10,4,0,1),
     'global7500 global8000':(50,4,0,1),
-    'md80':(35,25,0,1),
+    'md81 md80 md83 md87 md88 md90':(35,25,0,1),
     'dh8a dh8b dh8c q400':(-20,15,-15,1)
 }
 _STATIONS={k:v for keys,v in _MOUNTS.items() for k in keys.split()}
