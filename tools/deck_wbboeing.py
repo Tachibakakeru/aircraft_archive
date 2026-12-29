@@ -39,6 +39,9 @@ BROWN = ('wbTan', 'wbMocha', 'wbLiner')
 DECKS = {
     'b744': Deck('747-400', 'EFIS / EICAS · CRT', 4, .648, *BROWN, True, False),
     'b748': Deck('747-8I', 'EFIS / EICAS · ISFD', 4, .648, *BROWN, False, True),
+    'b772er': Deck('777-200ER','AIMS / EICAS · EFIS',2,.618,*BROWN,True,False),
+    'b77l': Deck('777-200LR','AIMS / EICAS · ISFD',2,.618,*BROWN,False,True),
+    'b77w': Deck('777-300ER','AIMS / EICAS · ISFD',2,.618,*BROWN,False,True),
     'b772': Deck('777-200', 'AIMS / EICAS · EFIS', 2, .618, *BROWN, True, False),
     'b773': Deck('777-300', 'AIMS / EICAS · ISFD', 2, .618, *BROWN, False, True),
     'b779': Deck('777-9', '777X · Large Area Displays', 2, .618,
@@ -767,7 +770,7 @@ def fittings(o,d,k):
 def build(o,k):
     d = DECKS[k]
     shell(o,d)
-    fittings(o,d,k)
+    fittings(o,d,{'b772er':'b772','b77l':'b773','b77w':'b773'}.get(k,k))
     instruments(o,d)
     pedestal(o,d)
     overhead(o,d)

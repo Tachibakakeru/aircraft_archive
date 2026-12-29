@@ -54,6 +54,8 @@ FIT = {
     'e170': C('22',2.74,2.00,6,31,(.254,.347,.558),'ej','cloth','navyseat','bone'),
     'e175': C('22',2.74,2.00,7,32,(.254,.347,.558),'ej','rib','atlantic','ash'),
     'e190': C('22',2.74,2.00,8,31,(.254,.347,.558),'ej','slim','coal','slate'),
+    'e195': C('22',2.74,2.00,9,30,(.254,.347,.558),'ej','slim','navyseat','sea'),
+    'crj1000': C('22',2.55,1.89,9,30,(.194,.267,.508),'crj','rib','charcoal','cherry'),
     'e190e2': C('22',2.74,2.03,8,31,(.254,.347,.558),'e2','wing','slate','lime'),
     'e195e2': C('22',2.74,2.03,10,30,(.254,.347,.558),'e2','rib','coal','slate'),
     'crj700': C('22',2.55,1.89,6,31,(.194,.267,.508),'crj','rib','navyseat','ash'),
@@ -69,7 +71,7 @@ FIT = {
 DECK = {
     "airbus": "cs100 cs300 a318 a319 a320 a321 a319n a320n a321n a321xlr",
     "boeing": "b736 b737 b738 b739 b37m b38m b39m b3xm b752 b753",
-    "regional": "e170 e175 e190 e190e2 e195e2 crj700 crj900 c909 c919",
+    "regional": "e170 e175 e190 e195 e190e2 e195e2 crj700 crj900 crj1000 c909 c919",
     "classic": "q400 atr42 atr72 bae146 b717"
 }
 PALETTE.update(atlantic=(.042,.094,.182),navyseat=(.026,.051,.105),slate=(.105,.13,.168),

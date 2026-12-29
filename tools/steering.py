@@ -98,7 +98,7 @@ def fit_station(o, group):
 # Offsets from the original console datum: inboard, up, aft in mm, grip
 # scale. Values fit the swept envelope of each installation in the exhibit.
 _MOUNTS={
-    'a332 a333 a338 a339 a343 a346 dhc6-400':(0,7,0,1),
+    'a332 a333 a338 a339 a342 a343 a345 a346 dhc6-400':(0,7,0,1),
     'a359 a35k a380 c919':(0,20,0,1),
     'cs100 cs300':(35,4,0,1),
     'an148 an158 an178':(0,4,0,.72),
@@ -108,7 +108,7 @@ _MOUNTS={
     'b744 b748':(52,35,0,1),
     'b752 b753':(17,0,0,1),
     'b763f b77f dreamlifter':(43,0,0,1),
-    'b772 b773':(43,-20,15,1),
+    'b772 b773 b772er b77l b77w':(43,-20,15,1),
     'b779':(56,0,0,1),
     'b788 b789 b78x':(65,20,0,1),
     'b707 b727':(-40,10,-95,.72),
@@ -116,10 +116,10 @@ _MOUNTS={
     'bae146':(17,35,-30,.72),
     'belugaxl':(0,4,0,1),
     'c5a c5b c5c c5m':(80,25,15,.72),
-    'c909 e170 e175 e190 e190e2 e195e2':(80,4,15,1),
+    'c909 e170 e175 e190 e195 e190e2 e195e2':(80,4,15,1),
     'citationlong cl3500 cl650 f2000lxs f900lx global5500 global6500':(20,44,0,1),
     'concorde dc9':(20,25,15,1),
-    'crj700 crj900':(80,4,15,.72),
+    'crj700 crj900 crj1000':(80,4,15,.72),
     'g400 g500':(10,7,0,1),
     'g600 g700 g800':(10,4,0,1),
     'global7500 global8000':(50,4,0,1),
@@ -163,7 +163,7 @@ def closeup(key,joint):
     dx,dy,dz=(.39,.12,.14) if wall else (.14,.35,.14)
     if key in ('b736','b37m','b3xm','b762','b763','b764','dc10'):
         dx,dy,dz=.28,.19,0
-    elif key=='b773':
+    elif key in ('b773','b77w'):
         dx,dy,dz=.16,.26,-.1
     elif key=='md11':
         dx,dy,dz=.34,.31,.22

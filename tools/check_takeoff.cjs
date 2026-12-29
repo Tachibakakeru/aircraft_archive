@@ -9,7 +9,8 @@ function block(from,to){
   assert(a>=0 && b>a, from);
   return source.slice(a,b);
 }
-const build = new Function("THREE","MODEL_ID","MODEL","PARTS",[
+const {flight}=require("./check_flight_motion.cjs");
+const build = new Function("THREE","FlightControls","MODEL_ID","MODEL","PARTS",[
   block("function takeoffSupport","function fail("),
   block("function b64ToArray","let liveryTex"),
   "const scene=new THREE.Scene(),liveryTex=null; let takeoff=null;",
@@ -40,7 +41,7 @@ const {reverseLimit,reverseSequence}=new Function(block("function reverseLimit",
   "return {reverseLimit,reverseSequence};")();
 function checkReverse(id,state,pivots,apply,rotors){
   const moved=Object.values(pivots).filter(p=>p.userData.channel==="reverse");
-  if (id==="a343") assert.equal(moved.length,16,"four pivoting doors per CFM56-5C");
+  if (id==="a342" || id==="a343") assert.equal(moved.length,16,"four pivoting doors per CFM56-5C");
   if (["a380","f900lx","f8x"].includes(id)) {
     const fans=rotors.filter(r=>r.reversible).map(r=>r.id).sort();
     assert.deepEqual(fans,id==="a380" ? ["fan_L1","fan_R1"] : ["fan_C"],id+" equipped fans");
@@ -87,17 +88,17 @@ function checkReverse(id,state,pivots,apply,rotors){
 }
 const {coupledControl}=new Function(block('function coupledControl','function fail(')+'return {coupledControl}')();
 let fixed=0, trailCount=0;
-const expectations={b752:9.6,b744:45,a343:14,a346:14,a380:11,b762:-17,b763:-17,b764:-17,b772:13,b773:13,b788:11,b789:11,b707:9,dc10:6.4,md11:6.4,a332:14,a333:14,b753:9.6,beluga:10,b748:45,b779:13,b77f:13,b78x:11,b763f:-17,a338:14,a339:14,a359:-9,a35k:4,concorde:-8,dreamlifter:45};
+const expectations={b752:9.6,b744:45,a342:14,a343:14,a345:14,a346:14,a380:11,b762:-17,b763:-17,b764:-17,b772:13,b773:13,b772er:13,b77l:13,b77w:13,b788:11,b789:11,b707:9,dc10:6.4,md11:6.4,a332:14,a333:14,b753:9.6,beluga:10,b748:45,b779:13,b77f:13,b78x:11,b763f:-17,a338:14,a339:14,a359:-9,a35k:4,concorde:-8,dreamlifter:45};
 for (const {id} of JSON.parse(fs.readFileSync("data/fleet.json")).aircraft){
   const path="models/"+id+".json";
   if (!fs.existsSync(path)){
-    const empty = build(THREE,id,{parts:{},anchors:{}},{});
+    const empty = build(THREE,flight,id,{parts:{},anchors:{}},{});
     assert(empty.btnTakeoff.hidden && !empty.btnTakeoff.click,id+" no geometry");
     noModel++;
     continue;
   }
   const model=JSON.parse(fs.readFileSync(path));
-  const {airplane,support,smooth,manualFrame,setEngineSpeed,setChannel,articulation,applyDeploy,pivotById,engineRotors,btnTakeoff,frame,stopTakeoff,animateRotor,towLine,duration,preflight}=build(THREE,id,model,JSON.parse(fs.readFileSync("data/"+id+".json")).parts);
+  const {airplane,support,smooth,manualFrame,setEngineSpeed,setChannel,articulation,applyDeploy,pivotById,engineRotors,btnTakeoff,frame,stopTakeoff,animateRotor,towLine,duration,preflight}=build(THREE,flight,id,model,JSON.parse(fs.readFileSync("data/"+id+".json")).parts);
   if (model.meta.cabinSection){
     const config=model.meta.cabinSection;
     const views=model.meta.equipmentViews.map(v=>v.label.en);
@@ -150,7 +151,7 @@ for (const {id} of JSON.parse(fs.readFileSync("data/fleet.json")).aircraft){
       require('./check_load_panel.cjs')(THREE,model,pivotById,articulation,setChannel,manualFrame);
     }
     const equipment = model.controls.filter(c=>["crane","hoist","load_panel"].includes(c.id));
-    const lines = model.surfaces.filter(s=>s.payout);
+    const lines = model.surfaces.filter(s=>s.payout && s.channel==='hoist');
     assert.equal(lines.length>0, !!articulation.hoist, id);
     const settle = () => {for(let i=0;i<250;i++) manualFrame();};
     for (const c of equipment) setChannel(c.id,1);
@@ -174,6 +175,7 @@ for (const {id} of JSON.parse(fs.readFileSync("data/fleet.json")).aircraft){
     console.log(id,"equipment and landing gear interlocks checked");
   }
   if(model.meta.pitchTrim){
+    const signs=flight.surfaceSigns(model);
     const driven=model.surfaces.filter(s=>s.channel==="trim" || s.pitchBias);
     assert(driven.length && articulation.trim,id);
     for(const e of [-1,-.5,0,.5,1,0]){
@@ -182,7 +184,8 @@ for (const {id} of JSON.parse(fs.readFileSync("data/fleet.json")).aircraft){
         articulation.trim.now=t;
         applyDeploy();
         for (const s of driven){
-          let input=s.pitchBias ? e+s.pitchBias*t*(1-Math.abs(e)) : t;
+          const direction=signs[s.channel]||1;
+          let input=s.pitchBias ? direction*e+s.pitchBias*t*(1-Math.abs(e)) : direction*t;
           if (s.motion) {
             const [end, fraction]=input<0?s.motion[0]:s.motion.at(-1);
             input*=fraction/end;
@@ -486,9 +489,9 @@ for (const {id} of JSON.parse(fs.readFileSync("data/fleet.json")).aircraft){
     for(const amount of [1,-1,.5,-.5,0]){
       for(const ch of ["ailerons","elevators","trim","rudder","yaw_trim"]) articulation[ch].now=amount;
       applyDeploy();
-      for(const [name,stops] of Object.entries({aileron_L0:[24,16],aileron_L1:[24,16],
-            aileron_R0:[16,24],aileron_R1:[16,24],elevator_L:[25,20],elevator_R:[25,20],
-            elevator_L_tab:[25,15],elevator_R_tab:[25,15],rudder:[25,25],rudder_tab:[19,19]})){
+      for(const [name,stops] of Object.entries({aileron_L0:[16,24],aileron_L1:[16,24],
+            aileron_R0:[24,16],aileron_R1:[24,16],elevator_L:[25,20],elevator_R:[25,20],
+            elevator_L_tab:[15,25],elevator_R_tab:[15,25],rudder:[25,25],rudder_tab:[19,19]})){
         assert(Math.abs(degrees(name)-Math.abs(amount)*stops[amount<0?1:0])<.003,id+" "+name+" "+degrees(name));
       }
     }
@@ -542,7 +545,7 @@ for (const {id} of JSON.parse(fs.readFileSync("data/fleet.json")).aircraft){
       for(const side of ["L","R"]){
         const p=pivotById["interceptor_"+side];
         const rise=(p.position.y-p.userData.travel.base.y)*((id==="an10"?34:33.11)/12);
-        assert(Math.abs(rise-.124*Math.max(0,side==="L"?amount:-amount))<.001,id+" spoiler "+side);
+        assert(Math.abs(rise-.124*Math.max(0,side==="R"?amount:-amount))<.001,id+" spoiler "+side);
       }
     }
   }
@@ -551,7 +554,7 @@ for (const {id} of JSON.parse(fs.readFileSync("data/fleet.json")).aircraft){
     for (const amount of [1,-1,.5,-.5,0]){
       for(const ch of ["ailerons","elevators","rudder"]) articulation[ch].now=amount;
       applyDeploy();
-      const deflections={aileron_L:[25,15],aileron_R:[15,25],rudder:six?[30,30]:[29,27],
+      const deflections={aileron_L:[15,25],aileron_R:[25,15],rudder:six?[30,30]:[29,27],
         elevator_L:six?[18,15]:[15.5,13],elevator_R:six?[18,15]:[15.5,13]};
       for (const [name,angles] of Object.entries(deflections)){
         const actual=pivotById[name].quaternion.angleTo(new THREE.Quaternion())*180/Math.PI;
@@ -582,7 +585,7 @@ for (const {id} of JSON.parse(fs.readFileSync("data/fleet.json")).aircraft){
       articulation.flaps.now=Math.abs(f);
       applyDeploy();
       for(const [side,sign] of [["L",1],["R",-1]]){
-        assert(Math.abs(angle("spoiler_"+side)-Math.max(0,sign*f)*30)<.003,id+" interceptor "+side);
+        assert(Math.abs(angle("spoiler_"+side)-Math.max(0,-sign*f)*30)<.003,id+" interceptor "+side);
         for (const zone of ["inner","outer"])
           assert(Math.abs(angle("flap_"+zone+"_"+side)-Math.abs(f)*40)<.003,id+" flap "+zone);
       }
@@ -728,7 +731,7 @@ for (const {id} of JSON.parse(fs.readFileSync("data/fleet.json")).aircraft){
   const axles=Object.values(pivotById).filter(p=>p.userData.channel==="wheels");
   if (id==="phenom300ev"){
     const neutral=new THREE.Quaternion();
-    for(const [roll,brake,l,r] of [[.5,0,0,0],[.75,0,20,0],[-1,0,0,35],[1,.5,35,20],[0,1,35,35],[0,0,0,0]]){
+    for(const [roll,brake,l,r] of [[.5,0,0,0],[.75,0,0,20],[-1,0,35,0],[1,.5,20,35],[0,1,35,35],[0,0,0,0]]){
       articulation.ailerons.now=roll;
       articulation.spoilers.now=brake;
       applyDeploy();
@@ -747,7 +750,7 @@ for (const {id} of JSON.parse(fs.readFileSync("data/fleet.json")).aircraft){
     assert.equal(axles.length,5);
     const neutral=new THREE.Quaternion();
     for(const [flaps,roll,ground,brake,l,r] of [
-      [0,1,0,0,0,0],[8/33,1,0,0,35,0],[1,-1,0,.5,20,35],[0,0,1,0,35,35],[0,0,0,0,0,0]]){
+      [0,1,0,0,0,0],[8/33,1,0,0,0,35],[1,-1,0,.5,35,20],[0,0,1,0,35,35],[0,0,0,0,0,0]]){
       for(const [key,val] of Object.entries({flaps,ailerons:roll,ground,spoilers:brake})) articulation[key].now=val;
       applyDeploy();
       for(const [side,degrees] of [["L",l],["R",r]]){

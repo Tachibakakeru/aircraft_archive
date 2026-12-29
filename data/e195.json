@@ -1,0 +1,500 @@
+{
+  "interior": "airliner",
+  "title": "Embraer E195",
+  "sub": {
+    "zh": "區域客機 · 點擊機體部位查看解說",
+    "en": "Regional jet · Select a part to explore",
+    "ja": "リージョナル機 · 部位を選んで解説を表示"
+  },
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ],
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "en": "OVERALL PROFILE",
+      "summary": {
+        "zh": "第一代 E-Jet 最長的機型。看翼下雙發和上翹翼尖，便能與 E195-E2 區分。",
+        "en": "The longest first-generation E-Jet. Its upturned winglets distinguish it from the E195-E2.",
+        "ja": "初代E-Jetで最長の機体。上に伸びるウイングレットがE195-E2との見分け方。"
+      },
+      "fact": {
+        "zh": "2004 年首飛。此處以 Air Dolomiti 的 ERJ 190-200LR 為例，122 席，滿載航程約 3,500 公里。",
+        "en": "First flown in 2004. Air Dolomiti lists 122 seats and a full-load range of 3,500 km for its ERJ 190-200LR.",
+        "ja": "2004年初飛行。エア・ドロミティのERJ 190-200LRは122席で、満載時の航続距離は約3,500 km。"
+      },
+      "specs": [
+        [
+          "全長",
+          "38.65 m"
+        ],
+        [
+          "典型座位數",
+          "122"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/e195/overview.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Embraer_ERJ-195_MUC.jpg",
+          "author": "Netopyr",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "caption": {
+            "zh": "整體外型 · E195 · Netopyr（實拍裁切）",
+            "en": "Overall profile · E195 · Netopyr (cropped photograph)",
+            "ja": "全体外観 · E195 · Netopyr（実写・トリミング）"
+          }
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "COCKPIT",
+      "summary": {
+        "zh": "兩名飛行員使用駕駛盤。主飛行顯示器及導航畫面分列兩側，中央螢幕集中顯示引擎狀態。",
+        "en": "Both pilots use control columns. The engine display sits between the flight and navigation displays.",
+        "ja": "操縦輪を備えた複座。左右の飛行・航法表示の間にエンジン表示がある。"
+      },
+      "fact": {
+        "zh": "可切到左座觀察油門與反推手柄的相對位置。",
+        "en": "Switch to the left seat to compare the thrust and reverse levers.",
+        "ja": "左席に切り替えると推力レバーと逆推力レバーの位置関係が分かる。"
+      },
+      "specs": [
+        [
+          "駕駛員",
+          "2"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/e190/cockpit.jpg",
+          "caption": {
+            "zh": "E190 駕駛艙，同系列配置參考",
+            "en": "E190 flight deck for same-family comparison",
+            "ja": "E190の操縦室（同世代の参考写真）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Cabine_do_Embraer_190.jpg"
+        }
+      ]
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "en": "COCKPIT WINDOWS",
+      "summary": {
+        "zh": "前風擋沿機鼻兩側向後收，側窗的後緣靠近前登機門。",
+        "en": "The glazing sweeps back from the nose and ends close to the forward boarding door.",
+        "ja": "前面窓は機首から側面に回り込み、後端は前方乗降口に近い。"
+      },
+      "fact": {
+        "zh": "同系列的風擋近似，辨識長短型時還要看主翼前後的舷窗。",
+        "en": "Windshields look similar within the family. Compare the window runs on either side of the wing as well.",
+        "ja": "同系列の窓形は似ているため、主翼前後の窓列も確認する。"
+      },
+      "specs": [],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/e195/windshield.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Embraer_ERJ-195_MUC.jpg",
+          "author": "Netopyr",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "caption": {
+            "zh": "駕駛艙外窗 · E195 · Netopyr（實拍裁切）",
+            "en": "Cockpit windows · E195 · Netopyr (cropped photograph)",
+            "ja": "コックピット窓 · E195 · Netopyr（実写・トリミング）"
+          }
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "FUSELAGE",
+      "summary": {
+        "zh": "機身比 E190 長約 2.41 公尺。客艙採 2+2 排列，前後各有一對主門。",
+        "en": "The fuselage is about 2.41 m longer than the E190. Rows are four abreast, with a door pair at each end.",
+        "ja": "E190より胴体が約2.41 m長く、座席は2＋2列で前後に一対ずつドアがある。"
+      },
+      "fact": {
+        "zh": "翼上出口也有一扇舷窗。沿著細框便能找出出口位置。",
+        "en": "Look for the fine outline around a window over the wing to spot the exit.",
+        "ja": "主翼上では窓の周囲の細い枠が非常口の目印。"
+      },
+      "specs": [
+        [
+          "全長",
+          "38.65 m"
+        ],
+        [
+          "經濟艙配置",
+          "2 + 2"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/e195/fuselage.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Embraer_ERJ-195_MUC.jpg",
+          "author": "Netopyr",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "caption": {
+            "zh": "機身 · E195 · Netopyr（實拍裁切）",
+            "en": "Fuselage · E195 · Netopyr (cropped photograph)",
+            "ja": "胴体 · E195 · Netopyr（実写・トリミング）"
+          }
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎",
+        "en": "Engine",
+        "ja": "エンジン"
+      },
+      "en": "ENGINE",
+      "summary": {
+        "zh": "翼下兩具 CF34-10E 系列渦扇，吊架連接短艙上方與主翼。",
+        "en": "Two CF34-10E turbofans hang from pylons beneath the wings.",
+        "ja": "主翼の下にCF34-10E系ターボファンを2基吊り下げる。"
+      },
+      "fact": {
+        "zh": "下方列出單具引擎起飛推力。",
+        "en": "The takeoff thrust listed here is per engine.",
+        "ja": "下記の離陸推力は1基あたり。"
+      },
+      "specs": [
+        [
+          "型號",
+          "GE CF34-10E"
+        ],
+        [
+          "起飛推力",
+          "82.3 kN"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/e195/engine.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Embraer_ERJ-195_MUC.jpg",
+          "author": "Netopyr",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "caption": {
+            "zh": "引擎 · E195 · Netopyr（實拍裁切）",
+            "en": "Engine · E195 · Netopyr (cropped photograph)",
+            "ja": "エンジン · E195 · Netopyr（実写・トリミング）"
+          }
+        }
+      ]
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖小翼",
+        "en": "Wingtip device",
+        "ja": "翼端装置"
+      },
+      "en": "WINGTIP DEVICE",
+      "summary": {
+        "zh": "主翼外段向上彎成細長的小翼，從前方可見明顯折角。",
+        "en": "The slender tip curves upward into a distinct winglet when seen head on.",
+        "ja": "細い翼端が立ち上がり、正面からは曲がりが明瞭に見える。"
+      },
+      "fact": {
+        "zh": "辨認時從正面看小翼上翹角度，再從側面看後掠。",
+        "en": "Compare cant from the front and sweep from the side.",
+        "ja": "正面で傾き、側面で後退角を見比べる。"
+      },
+      "specs": [
+        [
+          "翼展",
+          "28.72 m"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/e195/wingtip.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Embraer_ERJ-190-200LR_-_ERJ-195LR_(c-n_555,_OE-LWO)_2025-04-25_Andre_Gerwing_Collection_ID_023608.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "caption": {
+            "zh": "翼尖小翼 · E195 · André Gerwing（實拍裁切）",
+            "en": "Wingtip device · E195 · André Gerwing (cropped photograph)",
+            "ja": "翼端装置 · E195 · André Gerwing（実写・トリミング）"
+          }
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "WING",
+      "summary": {
+        "zh": "低置後掠翼的前緣裝有縫翼。翼後緣可以看到襟翼與翼下滑軌整流罩。",
+        "en": "The swept low wing has leading-edge slats. Look beneath its trailing edge for flap-track fairings.",
+        "ja": "後退した低翼の前縁にスラットがあり、後縁下面にはフラップトラックフェアリングが並ぶ。"
+      },
+      "fact": {
+        "zh": "從斜後方看，擾流板向上掀起，襟翼則往後下方伸出。",
+        "en": "From aft, the spoilers lift while the flaps move aft and down.",
+        "ja": "斜め後ろから見るとスポイラーは上がり、フラップは後方下へ伸びる。"
+      },
+      "specs": [
+        [
+          "翼展",
+          "28.72 m"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/e195/wing.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Embraer_ERJ-190-200LR_-_ERJ-195LR_(c-n_555,_OE-LWO)_2025-04-25_Andre_Gerwing_Collection_ID_023608.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "caption": {
+            "zh": "主翼 · E195 · André Gerwing（實拍裁切）",
+            "en": "Wing · E195 · André Gerwing (cropped photograph)",
+            "ja": "主翼 · E195 · André Gerwing（実写・トリミング）"
+          }
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "VERTICAL STABILIZER",
+      "summary": {
+        "zh": "垂直尾翼從機身上方升起，頂端沒有橫向翼面。",
+        "en": "The fin rises from the fuselage with its tip unobstructed.",
+        "ja": "胴体上面から伸びる垂直尾翼の頂部に水平の翼面がない。"
+      },
+      "fact": {
+        "zh": "方向舵在垂尾後緣，偏轉時由後方最容易分辨。",
+        "en": "Watch the rudder on the trailing edge from behind.",
+        "ja": "後方から見ると垂直尾翼の後縁にある方向舵の動きが分かる。"
+      },
+      "specs": [
+        [
+          "機高",
+          "10.55 m"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/e195/vstab.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Embraer_ERJ-195_MUC.jpg",
+          "author": "Netopyr",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "caption": {
+            "zh": "垂直尾翼 · E195 · Netopyr（實拍裁切）",
+            "en": "Vertical stabilizer · E195 · Netopyr (cropped photograph)",
+            "ja": "垂直尾翼 · E195 · Netopyr（実写・トリミング）"
+          }
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "HORIZONTAL STABILIZER",
+      "summary": {
+        "zh": "水平尾翼裝在後機身兩側，從垂尾根部附近向後掠。",
+        "en": "The tailplane sweeps back from the rear fuselage near the fin root.",
+        "ja": "水平尾翼は垂直尾翼の付け根付近から後ろに伸びる。"
+      },
+      "fact": {
+        "zh": "調整配平時整片平尾改變角度，操作升降舵時主要改變後緣角度。",
+        "en": "Trim changes tailplane incidence. Elevator input moves its trailing surface.",
+        "ja": "トリム操作では水平尾翼全体の取付角が変わり、昇降舵の操作では後縁が動く。"
+      },
+      "specs": [
+        [
+          "翼展",
+          "12.08 m"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/e195/hstab.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Embraer_ERJ-195_MUC.jpg",
+          "author": "Netopyr",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "caption": {
+            "zh": "水平尾翼 · E195 · Netopyr（實拍裁切）",
+            "en": "Horizontal stabilizer · E195 · Netopyr (cropped photograph)",
+            "ja": "水平尾翼 · E195 · Netopyr（実写・トリミング）"
+          }
+        }
+      ]
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "LANDING GEAR",
+      "summary": {
+        "zh": "三點式起落架，鼻輪與兩組主起落架各有兩顆輪胎。",
+        "en": "A tricycle arrangement places two tyres on the nose unit and two on each main leg.",
+        "ja": "前脚と左右の主脚に各2本のタイヤを持つ三車輪式。"
+      },
+      "fact": {
+        "zh": "由機頭方向看，主起落架收向機身，兩側主輪中心相距約 5.94 公尺。",
+        "en": "The main legs fold inward. Their centres are about 5.94 m apart.",
+        "ja": "主脚は内側へ格納され、主脚間隔は約5.94 m。"
+      },
+      "specs": [
+        [
+          "主輪距",
+          "5.94 m"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/e195/gear.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Embraer_ERJ-190-200LR_-_ERJ-195LR_(c-n_555,_OE-LWO)_2025-04-25_Andre_Gerwing_Collection_ID_023608.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "caption": {
+            "zh": "起落架 · E195 · André Gerwing（實拍裁切）",
+            "en": "Landing gear · E195 · André Gerwing (cropped photograph)",
+            "ja": "着陸装置 · E195 · André Gerwing（実写・トリミング）"
+          }
+        }
+      ]
+    }
+  },
+  "sources": [
+    "https://www.scribd.com/document/1054831984/E195-APM-APM-195-1",
+    "https://cms.airdolomiti.it/wp-content/uploads/2026/11/Seatmap-E195-EN.pdf",
+    "https://www.aero-news.net/index.cfm?do=main.textpost&id=49EB8FC8-68FE-4D8A-BB0A-8C688E3E5B1F"
+  ],
+  "specifications": {
+    "機組員與載客": [
+      [
+        "駕駛員",
+        "2"
+      ],
+      [
+        "典型座位數",
+        "122 (Air Dolomiti)"
+      ],
+      [
+        "經濟艙配置",
+        "2 + 2"
+      ]
+    ],
+    "尺寸": [
+      [
+        "全長",
+        "38.65 m"
+      ],
+      [
+        "翼展",
+        "28.72 m"
+      ],
+      [
+        "機高",
+        "10.55 m"
+      ],
+      [
+        "主輪距",
+        "5.94 m"
+      ]
+    ],
+    "重量": [
+      [
+        "最大起飛重量（MTOW）",
+        "50,790 kg (LR)"
+      ],
+      [
+        "最大落地重量（MLW）",
+        "45,000 kg (LR)"
+      ],
+      [
+        "最大零燃油重量（MZFW）",
+        "42,500 kg (LR)"
+      ]
+    ],
+    "容量": [
+      [
+        "貨艙容積",
+        "25.4 m³"
+      ]
+    ],
+    "性能": [
+      [
+        "巡航速度",
+        "850 km/h"
+      ],
+      [
+        "航程",
+        "3,500 km"
+      ]
+    ],
+    "發動機": [
+      [
+        "型號",
+        "GE CF34-10E"
+      ],
+      [
+        "數量",
+        "2"
+      ],
+      [
+        "起飛推力",
+        "82.3 kN × 2"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,108 @@
+// Run from repository root with Three r128. Both export and collision
+// checks use viewer.js, including the actual sign, linkage and stop logic.
+const {load,makeRig,THREE,flight}=require("./check_flight_motion.cjs");
+const fs=require("node:fs"),path=require("node:path");
+const folder=process.argv[3];
+fs.mkdirSync(folder,{recursive:true});
+const ids=process.argv.slice(4);
+const signed=new Set(["ailerons","elevators","elevons","rudder","trim","pitchtrim","yawtrim","yaw_trim","rolltrim","roll_trim","ail_trim"]);
+function poses(id){
+ const m=load("models/"+id+".json"),cab=load("models/interiors/"+id+".json");
+ const {airplane,articulation:ctrl,pivotById:piv,applyDeploy}=makeRig(THREE,flight,id,m);
+ const signs=flight.surfaceSigns(m);
+ const unchanged=JSON.stringify(cab.rig);
+ flight.cockpitAxes(cab);
+ const outer=[],inner=[],demo={},moves={};
+
+ const vec=a=>new THREE.Vector3(...a);
+ function set(state){
+   for(const ch in ctrl)ctrl[ch].now=state[ch]||0;
+   applyDeploy();
+   // The fixed shell shares the MAX 10 oleo displacement.
+   airplane.position.set(0,0,0);
+   airplane.updateMatrixWorld(true);
+ }
+ const samples=[.1,.25,.4,.5,.6,.75,.9,1];
+ const xform=(matrix,pv)=>matrix.clone().multiply(new THREE.Matrix4().makeTranslation(...pv.map(a=>-a))).elements.slice(0,15);
+ function sample(q){
+   set(q);
+   const rows={};
+   for(const s of m.surfaces){
+     const n=piv[s.id];
+     if(!n.visible){rows[s.id]=null;continue;}
+     if(s.rpm&&q.spin)n.quaternion.setFromAxisAngle(n.userData.axis,q.spin*2*Math.PI*Math.sign(s.rpm));
+     if(s.rpm&&!q.spin)n.quaternion.identity();
+     n.updateWorldMatrix(true,false);
+     const el=xform(n.matrixWorld,s.pv);
+     if(!el.every(Number.isFinite))throw new Error(id+s.id);
+     if(el.some((v,i)=>Math.abs(v-(i%5===0?1:0))>1e-7) || (q[s.channel]&&s.e.some(e=>e.slide))) rows[s.id]=el;
+   }
+   outer.push([q,rows]);
+ }
+ sample({});
+ for(const [ch,c] of Object.entries(ctrl)){
+   for(const t of c.min<0?[...samples.map(t=>-t),...samples]:samples)sample({[ch]:t});
+ }
+ for(const [f,g] of [["flaps","ailerons"],["flaps","spoilers"],["flaps","slats"],["flaps","gear"],["gear","steer"],["trim","elevators"],["ailerons","elevons"],["fan_cowl","cargo_aft"]]){
+   if(ctrl[f]&&ctrl[g])for(const t of [.25,.5,.75,1]){
+     sample({[f]:1,[g]:t});if(ctrl[g].min<0)sample({[f]:1,[g]:-t});
+     if(f==="flaps"&&g==="slats")sample({[f]:t,[g]:t});
+   }
+ }
+ if(m.surfaces.some(s=>s.rpm))for(let i=1;i<=9;i++)sample({spin:i/10});
+ const byId=Object.fromEntries(cab.rig.map(j=>[j.id,j]));
+ function interior(q){
+   const mats={},map={};
+   const value=j=>q[j.channel]||0;
+   function get(j){
+     if(mats[j.id])return mats[j.id];
+     const u=value(j),rot=new THREE.Quaternion().setFromAxisAngle(vec(j.ax).normalize(),u*j.angle);
+     if(j.pitch)rot.premultiply(new THREE.Quaternion().setFromAxisAngle(vec([1,0,0]),j.pitch*(q.elevators||0)));
+     const pos=vec(j.pv),scale=new THREE.Vector3(1,1,1);
+     if(j.slide)pos.addScaledVector(vec(j.slide),j.channel==="ailerons"?(q.elevators||0):u);
+     if(j.bridgeZ){pos.z+=j.bridgeZ*(q.crane||0);pos.y-=(j.drop||0)*u;scale.y+=(j.payout||0)*u;}
+     const parent=byId[j.parent];
+     if(parent)pos.sub(vec(parent.pv));
+     const mat=new THREE.Matrix4().compose(pos,rot,scale);
+     if(parent)mat.premultiply(get(parent));
+     return mats[j.id]=mat;
+   }
+   for(const j of cab.rig){
+     const e=xform(get(j),j.pv);
+     if(e.some((v,i)=>Math.abs(v-(i%5===0?1:0))>1e-7))map[j.id]=e;
+   }
+   inner.push([q,map]);
+ }
+ interior({});
+ for(const ch of new Set([...cab.rig.map(j=>j.channel),"elevators"])){
+   const full=ctrl[ch]?.min<0||["steer","yaw","rudder","elevators","ailerons"].includes(ch);
+   for(const u of full?[-1,-.75,-.5,-.25,.25,.5,.75,1]:[.2,.4,.6,.8,1]){
+     const q={[ch]:u};if(ch==="reverse"&&cab.thrust?.aft)q.power=-cab.thrust.aft*u;
+     interior(q);
+   }
+ }
+ for(const u of [-1,1])for(const t of [-1,1])interior({ailerons:u,elevators:t});
+ // Sample paired positive and negative commands for the portable clip.
+ const hinges=m.surfaces.filter(s=>signed.has(s.channel)||(s.channel==="spoilers"&&
+   (ctrl.spoilers?.min<0 || m.meta.rollSpoilersAt || m.meta.rollSpoilerDeadband!=null)));
+ for(const s of hinges){demo[s.id]=[];if(s.travel)moves[s.id]=[];}
+ for(let frame=0;frame<=120;frame++){
+   const phase=Math.floor(frame/30),x=Math.sin(2*Math.PI*(frame%30)/30)/Math.sin(8*Math.PI/15);
+   const q={};
+   for(const ch of signed)q[ch]=phase===(ch.includes("trim")?3:ch==="rudder"?2:ch==="ailerons"?1:0)?x:0;
+   if(ctrl.spoilers?.min<0)q.spoilers=q.ailerons;
+   if(phase===3)q.spoilers=Math.max(0,x);
+   q.flaps=phase===1?(m.meta.rollSpoilersAt||0):0;
+   set(q);
+   for(const s of hinges){
+     const n=piv[s.id],a=n.quaternion;
+     const v=2*Math.atan2(n.userData.axis.dot(new THREE.Vector3(a.x,a.y,a.z)),a.w);
+     if(s.travel)moves[s.id].push(n.position.clone().sub(n.userData.travel.base).toArray());
+     demo[s.id].push(Math.abs(v)<1e-9?0:v);
+   }
+ }
+ const dest=path.join(folder,id+".json");
+ fs.writeFileSync(dest+".writing",JSON.stringify({outer,inner,signs,demo,moves,axes:JSON.stringify(cab.rig)!==unchanged,link:id==="pc12pro"}));
+ fs.renameSync(dest+".writing",dest);
+}
+for(const id of ids.length?ids:load("data/fleet.json").aircraft.map(a=>a.id))poses(id);

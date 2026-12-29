@@ -735,6 +735,9 @@
       const svg = document.createElementNS(NS, "svg");
       svg.setAttribute("class", "mo-route-svg");
       svg.setAttribute("aria-hidden", "true");
+      // 航線跟隨換行後的容器。量 scrollHeight 會把 SVG 自己的預設高度也算進去。
+      svg.setAttribute("width", "100%");
+      svg.setAttribute("height", "100%");
       svg.innerHTML = `<path class="mo-route-plan" pathLength="1"/><path class="mo-route-flown" pathLength="1"/><path class="mo-route-probe"/>`;
       row.prepend(svg);
       const plane = document.createElement("span");
@@ -746,8 +749,6 @@
       let g = null;
       const layout = () => {
         g = geom(row);
-        svg.setAttribute("width", row.scrollWidth);
-        svg.setAttribute("height", row.scrollHeight);
         plan.setAttribute("d", g.d);
         flown.setAttribute("d", g.d);
         plane.style.offsetPath = `path("${g.d}")`;
@@ -915,7 +916,7 @@
   function viewerNav(){
     const id = new URLSearchParams(location.search).get("model"), brand = $(".v-header .brand");
     if (!id || !brand) return;
-    fetch("data/fleet.json?v=312").then(r => r.json()).then(f => {
+    fetch("data/fleet.json?v=509").then(r => r.json()).then(f => {
       const list = f.aircraft.filter(a => a.has3d !== false).sort((a, b) => a.name.localeCompare(b.name));
       const i = list.findIndex(a => a.id === id);
       if (i < 0 || list.length < 2) return;

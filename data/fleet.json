@@ -157,6 +157,27 @@
       "iata": "333"
     },
     {
+      "id": "a342",
+      "name": "Airbus A340-200",
+      "manufacturer": "Airbus",
+      "category": {
+        "zh": "廣體客機",
+        "en": "Wide-body",
+        "ja": "ワイドボディ"
+      },
+      "firstFlight": "1992",
+      "span": "60.30 m",
+      "seats": "228 / 303",
+      "tagline": {
+        "zh": "A340 中機身最短的一型，四具 CFM56 配雙輪中央主起落架。",
+        "en": "The shortest A340 pairs four CFM56s with a twin-wheel centre gear.",
+        "ja": "A340で最も短い胴体にCFM56を4基搭載し、中央主脚は2輪。"
+      },
+      "thumb": "assets/thumb_a342.png",
+      "icao": "A342",
+      "iata": "342"
+    },
+    {
       "id": "a343",
       "name": "Airbus A340-300",
       "manufacturer": "Airbus",
@@ -174,6 +195,27 @@
       "thumb": "assets/thumb_a343.png",
       "icao": "A343",
       "iata": "343"
+    },
+    {
+      "id": "a345",
+      "name": "Airbus A340-500",
+      "manufacturer": "Airbus",
+      "category": {
+        "zh": "廣體客機",
+        "en": "Wide-body",
+        "ja": "ワイドボディ"
+      },
+      "firstFlight": "2002",
+      "span": "63.45 m",
+      "seats": "313",
+      "tagline": {
+        "zh": "為超長程航線放大主翼、增加油量，腹部配四輪中央主起落架。",
+        "en": "Larger wings, more fuel and a four-wheel centre truck for ultra-long routes.",
+        "ja": "超長距離路線向けに主翼と燃料容量を拡大し、中央に4輪の主脚を備える。"
+      },
+      "thumb": "assets/thumb_a345.png",
+      "icao": "A345",
+      "iata": "345"
     },
     {
       "id": "a346",
@@ -484,6 +526,48 @@
       "iata": "772"
     },
     {
+      "id": "b772er",
+      "name": "Boeing 777-200ER",
+      "manufacturer": "Boeing",
+      "category": {
+        "zh": "廣體客機",
+        "en": "Wide-body",
+        "ja": "ワイドボディ"
+      },
+      "firstFlight": "1996",
+      "span": "60.93 m",
+      "seats": "300–375",
+      "tagline": {
+        "zh": "加大載油能力與起飛重量，保留 777-200 的短機身與原始翼尖。",
+        "en": "Higher takeoff weights and extra fuel with the original 777-200 fuselage and tips.",
+        "ja": "777-200の短胴と従来の翼端を維持し、燃料搭載量と離陸重量を増加。"
+      },
+      "thumb": "assets/thumb_b772er.png",
+      "icao": "B772",
+      "iata": "772"
+    },
+    {
+      "id": "b77l",
+      "name": "Boeing 777-200LR",
+      "manufacturer": "Boeing",
+      "category": {
+        "zh": "廣體客機",
+        "en": "Wide-body",
+        "ja": "ワイドボディ"
+      },
+      "firstFlight": "2005",
+      "span": "64.80 m",
+      "seats": "300–375",
+      "tagline": {
+        "zh": "短機身加上後掠延伸翼尖，為超長程航線而生。",
+        "en": "The shorter fuselage meets extended raked tips for ultra-long routes.",
+        "ja": "短い胴体と後退した延長翼端を組み合わせた超長距離型。"
+      },
+      "thumb": "assets/thumb_b77l.png",
+      "icao": "B77L",
+      "iata": "77L"
+    },
+    {
       "id": "b773",
       "name": "Boeing 777-300",
       "manufacturer": "Boeing",
@@ -501,6 +585,27 @@
       "thumb": "assets/thumb_b773.png",
       "icao": "B773",
       "iata": "773"
+    },
+    {
+      "id": "b77w",
+      "name": "Boeing 777-300ER",
+      "manufacturer": "Boeing",
+      "category": {
+        "zh": "廣體客機",
+        "en": "Wide-body",
+        "ja": "ワイドボディ"
+      },
+      "firstFlight": "2003",
+      "span": "64.80 m",
+      "seats": "350–425",
+      "tagline": {
+        "zh": "五對客艙門、後掠延伸翼尖與 GE90-115B 是這款加長型的辨識線索。",
+        "en": "Look for five door pairs, raked tips and GE90-115Bs on this stretched twin.",
+        "ja": "5対のドア、後退した延長翼端とGE90-115Bを持つ長胴型。"
+      },
+      "thumb": "assets/thumb_b77w.png",
+      "icao": "B77W",
+      "iata": "77W"
     },
     {
       "id": "b788",
@@ -677,6 +782,27 @@
       "iata": "CR9"
     },
     {
+      "id": "crj1000",
+      "name": "Bombardier CRJ1000",
+      "manufacturer": "Bombardier",
+      "category": {
+        "zh": "區域客機",
+        "en": "Regional jet",
+        "ja": "リージョナル機"
+      },
+      "firstFlight": "2008",
+      "span": "26.17 m",
+      "seats": "96–100",
+      "tagline": {
+        "zh": "CRJ 系列最長的機身，兩具引擎裝在後段，水平尾翼高架在垂尾頂端。",
+        "en": "The longest CRJ pairs rear-mounted engines with a high T-tail.",
+        "ja": "CRJシリーズ最長の胴体に後部エンジンと高いT字尾翼を組み合わせる。"
+      },
+      "thumb": "assets/thumb_crj1000.png",
+      "icao": "CRJX",
+      "iata": "CRK"
+    },
+    {
       "id": "q400",
       "name": "Bombardier Dash 8 Q400",
       "manufacturer": "Bombardier",
@@ -732,6 +858,27 @@
       "thumb": "assets/thumb_e190.png",
       "icao": "E190",
       "iata": "E90"
+    },
+    {
+      "id": "e195",
+      "name": "Embraer E195",
+      "manufacturer": "Embraer",
+      "category": {
+        "zh": "區域客機",
+        "en": "Regional jet",
+        "ja": "リージョナル機"
+      },
+      "firstFlight": "2004",
+      "span": "28.72 m",
+      "seats": "122",
+      "tagline": {
+        "zh": "第一代 E-Jet 最長的機型。看翼下雙發和上翹翼尖，便能與 E195-E2 區分。",
+        "en": "The longest first-generation E-Jet. Its upturned winglets distinguish it from the E195-E2.",
+        "ja": "初代E-Jetで最長の機体。上に伸びるウイングレットがE195-E2との見分け方。"
+      },
+      "thumb": "assets/thumb_e195.png",
+      "icao": "E195",
+      "iata": "E95"
     },
     {
       "id": "atr42",

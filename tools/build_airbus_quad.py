@@ -2,14 +2,23 @@
 Longitudinal stations are in metres from the nose. Maintenance details and
 body-truck link motion are illustrative, not factory shop drawings."""
 import sys, math
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parent))
 from classic_transport import *
 from build_a333 import access
 import airliner_detail as detail
 
 ID=sys.argv[-1]
 BIG=ID=='a380'
-LONG=ID=='a346'
+LONG=ID in ('a345','a346')
+# Airbus AC 2-2-0. Plan lengths include the horizontal tail tip.
+# -200/-500 have four entry pairs and different wing/fuselage stations.
+SHIFT={'a342':-2.14,'a345':-5.30}.get(ID,0)
 L,B,H,N,M,CL,track,ins,outs,fan,eyes,entries,freight={
+ 'a342':(59.42,60.30,16.90,6.67,29.91,30.91,10.68,(20.25,9.37,2.42),(26.83,19.27,3.53),
+         ('CFM56-5C',1.836,1.067,36),5.77,[5.86,15.55,34.13,46.66],(8.18,38.73,42.46)),
+ 'a345':(67.93,63.45,17.38,6.58,34.16,34.91,10.68,(22.02,9.37,2.66),(28.66,19.27,3.68),
+         ('Trent 500',2.474,1.285,26),5.77,[5.86,18.1,39.22,55.11],(8.18,45.05,48.81)),
  'a343':(63.69,60.30,16.85,6.67,32.05,33.04,10.68,(22.39,9.37,2.42),(28.96,19.27,3.53),
          ('CFM56-5C',1.836,1.067,36),5.77,[5.86,17.69,36.27,50.93],(8.18,43,46.73)),
  'a346':(75.36,63.45,17.22,6.58,39.46,40.21,10.68,(27.32,9.37,2.66),(33.95,19.27,3.68),
@@ -27,7 +36,9 @@ if BIG:
         (69.28,.59,9.345,.721),(70.4,.411,9.53,.448)]
 else:
     hull=[(x+(10.69 if LONG and x>20 else 0),r,z,h) for x,r,z,h in air.a330_geometry(False)['HULL']]
-    if LONG:hull[-1]=(73.46,.356,7.43,.364)
+    if SHIFT:
+        hull=[(x+(L-(75.36 if LONG else 63.69)) if x>20 else x,r,z,h)for x,r,z,h in hull]
+    if LONG:hull[-1]=(L-1.90,.356,7.43,.364)
 
 class Kit(QuadTruck):
     split_cheeks=BIG
@@ -86,7 +97,7 @@ class Wing:
     stroke=(-1.079,0,-.121) if BIG else (-.882,0,-.092)
     def geometry(self):
         root,kink,tip,stop=(4.43,14.8,39.41,27.44) if BIG else (3.51,9.37,30.58 if LONG else 29,21.35 if LONG else 20.6)
-        start=17.67 if BIG else 24.96 if LONG else 19.24
+        start=(17.67 if BIG else 24.96 if LONG else 19.24)+SHIFT
         le=lambda y:start+(.737 if BIG else .632)*y
         te=lambda y:M+(3.20+.081*y+.515*max(0,y-kink) if BIG else 2.47+.062*y+.32*max(0,y-kink))
         h=lambda y:(5.127+.092*y if BIG else 4.48+.089*y)
@@ -300,14 +311,19 @@ def build():
                 for v in ob.data.vertices:
                     if not BIG and 3.4<abs(v.co.y)<5.8:v.co.z=min(4.302,v.co.z)
         if BIG:
-            tail((10.071,H,51.41,64.52,68.03,L),(57.13,65.6,66.83,70.55,15.185,.106,9.16,3.62))
+            tail((10.071,H,51.41,64.52,68.03,L),(57.13,65.6,66.83,70.55,15.185,.106,9.16,3.62),foot=.343)
         else:
-            tail((7.84,H,L-15.8,L-6.8,L-5.75,L-2.14),(L-12.09,L-6.27,L-2.37,L,11.295 if LONG else 9.7,.112,6.83,2.74))
+            tail((7.84,H,L-15.8,L-6.8,L-5.75,L-2.14),(L-12.09,L-6.27,L-2.37,L,11.295 if LONG else 9.7,.112,6.83,2.74),foot=.395)
         anchors=dict(cockpit=P(4.448,2.455,eyes+.38),windshield=P(2.855,.67,eyes+.352),
             fuselage=P(12,2.89,6),gear=P(M,track/2,.74),engine=P(ins[0]+.9,ins[1],ins[2]),
             wing=P(M+.88,15.38,5.96),wingtip=P(L*.652,B/2-.11,8.44),
             vstab=P(L-7.15,0,H*.745),hstab=P(L-5,7.35,9 if BIG else 7.71))
-    save(ID,{'a343':'Airbus A340-300','a346':'Airbus A340-600','a380':'Airbus A380-800'}[ID]+' / '+fan[0],
+    save(ID,{'a342':'Airbus A340-200','a345':'Airbus A340-500','a343':'Airbus A340-300','a346':'Airbus A340-600','a380':'Airbus A380-800'}[ID]+' / '+fan[0],
         anchors,4,6.76,R,kit.tilt,revision=2 if ID=='a343' else 1,
-        extra={'reverse':('翻門式反推','Pivoting reverser doors','反転ドア式逆噴射')} if ID=='a343' else None)
-if __name__=='__main__':build()
+        rigidBatches=True,
+        extra={'reverse':('翻門式反推','Pivoting reverser doors','反転ドア式逆噴射')} if ID in ('a342','a343') else None)
+if __name__=='__main__':
+    build()
+    if SHIFT:
+        from export_blender_glb import export
+        export()

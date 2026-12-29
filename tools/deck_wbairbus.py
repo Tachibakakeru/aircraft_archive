@@ -636,7 +636,8 @@ def _overhead(o,n):
 
 def build(o,k):
     """Install the selected reference flight deck, without a cabin or exterior."""
-    name = TYPES[k]
+    name = {'a342':'A340-200','a345':'A340-500'}.get(k, TYPES.get(k))
+    k = {'a342':'a343','a345':'a346'}.get(k,k)
     n = 4 if k in ('a343','a346') else 2
     _shell(o,k)
     _stations(o,k)

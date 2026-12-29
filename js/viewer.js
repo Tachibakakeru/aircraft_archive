@@ -40,8 +40,8 @@ function takeoffSupport(modelId, airplane, pivots, groups, smooth){
   }
   for (const side of ["L","R"]){
     switch (modelId){
-      case "a343": case "a346": case "a380": case "b744": case "b752": case "b762": case "b763":
-      case "b764": case "b772": case "b773": case "b788": case "b789":
+      case "a342": case "a343": case "a345": case "a346": case "a380": case "b744": case "b752": case "b762": case "b763":
+      case "b764": case "b772": case "b773": case "b772er": case "b77l": case "b77w": case "b788": case "b789":
       case "a332": case "a333": case "beluga": case "b753": case "b748": case "b707": case "dc10": case "md11": case "belugaxl": case "c929": case "c939": case "an8": case "an10": case "an12":
       case "an22": case "an70": case "an71": case "an72": case "an74": case "an124": case "an178":
       case "b779": case "b77f": case "b78x": case "b763f":
@@ -80,7 +80,7 @@ function takeoffSupport(modelId, airplane, pivots, groups, smooth){
     auxiliary.push({leg, y:leg.position.y, dx:wing.x-hub.x, dy:hub.y-wing.y});
     if (level) trucks.push({joint:level, pitch:0, native:true});
   }
-  if (["dc10","md11","a343","a346"].includes(modelId))
+  if (["dc10","md11","a342","a343","a345","a346"].includes(modelId))
     secondary(pivots.gear_center, pivots.level_center || pivots.wheel_center, pivots.level_center);
   if (["a380","b744","dreamlifter"].includes(modelId)) for (const side of ["L","R"]){
     const level = pivots["level_body_"+side] || pivots["body_level_"+side];
@@ -104,7 +104,7 @@ function takeoffSupport(modelId, airplane, pivots, groups, smooth){
     pose(angle, time, gear){
       // Semi-levered gear rotates about the aft axle before lift-off.
       // Blend to the free-hanging pitch, then hand back to the retraction cam.
-      const rearPivot = modelId==="b78x" || modelId==="b779";
+      const rearPivot = modelId==="b78x" || modelId==="b779" || modelId==="b77w";
       const free = Math.max(rearPivot ? .55*smooth((time-4.7)/1.3) : 0, smooth((time-6)/.72));
       if (gear < .089) for (const {leg,y,dx,dy} of auxiliary)
         leg.position.y = y + (dx*Math.tan(angle) + dy*(1/Math.cos(angle)-1))*(1-free);
@@ -320,7 +320,7 @@ async function fetchViewerJson(url){
 function loadData(){
   // 編輯器的本機暫存優先（讓「預覽」即時反映編輯結果）
   const local = localStorage.getItem("hangar_edit_" + MODEL_ID);
-  const url=`data/${MODEL_ID}.json?v=507`;
+  const url=`data/${MODEL_ID}.json?v=509`;
   if (local){
     try {
       const draft=JSON.parse(local);
@@ -342,7 +342,7 @@ function loadData(){
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetchViewerJson(`models/${MODEL_ID}.json?v=${MODEL_ID==="c182t"?504:MODEL_ID==="citationlat"?502:MODEL_ID==="a343"?496:464}`).catch(() => null)
+  fetchViewerJson(`models/${MODEL_ID}.json?v=509`).catch(() => null)
 ]).then(([DATA, MODEL]) => init(DATA, MODEL || { parts: {}, anchors: {}, meta: {} }))
   .catch(error => {
     console.error("Viewer initialization failed",MODEL_ID,error);

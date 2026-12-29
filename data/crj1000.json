@@ -1,0 +1,503 @@
+{
+  "interior": "airliner",
+  "title": "Bombardier CRJ1000",
+  "sub": {
+    "zh": "區域客機 · 點擊機體部位查看解說",
+    "en": "Regional jet · Select a part to explore",
+    "ja": "リージョナル機 · 部位を選んで解説を表示"
+  },
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ],
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "en": "OVERALL PROFILE",
+      "summary": {
+        "zh": "CRJ 系列最長的機身，兩具引擎裝在後段，水平尾翼高架在垂尾頂端。",
+        "en": "The longest CRJ pairs rear-mounted engines with a high T-tail.",
+        "ja": "CRJシリーズ最長の胴体に後部エンジンと高いT字尾翼を組み合わせる。"
+      },
+      "fact": {
+        "zh": "2008 年首飛。原廠手冊列出 96、98 或 100 席配置。航程數字採每位旅客含行李 102 公斤的條件。",
+        "en": "First flown in 2008. The planning manual illustrates 96, 98 and 100 seats. The range figure assumes 102 kg per traveller including baggage.",
+        "ja": "2008年初飛行。計画資料には96・98・100席の例がある。航続距離は手荷物を含め1人102 kgで算出。"
+      },
+      "specs": [
+        [
+          "全長",
+          "39.13 m"
+        ],
+        [
+          "典型座位數",
+          "96–100"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/crj1000/overview.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:EC-LJX_CRJ1000_Air_Nostrum_SCQ.jpg",
+          "author": "Bene Riobó",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "caption": {
+            "zh": "整體外型 · CRJ1000 · Bene Riobó（實拍裁切）",
+            "en": "Overall profile · CRJ1000 · Bene Riobó (cropped photograph)",
+            "ja": "全体外観 · CRJ1000 · Bene Riobó（実写・トリミング）"
+          }
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "COCKPIT",
+      "summary": {
+        "zh": "兩組駕駛盤前方設有六面顯示器，中央一列讓兩名飛行員共同監控系統。",
+        "en": "The two yokes face a six-screen panel with a shared centre pair for systems monitoring.",
+        "ja": "左右の操縦輪の前には6面の表示器があり、中央2面で機体の状態を確認する。"
+      },
+      "fact": {
+        "zh": "可切到左座觀察油門與反推手柄的相對位置。",
+        "en": "Switch to the left seat to compare the thrust and reverse levers.",
+        "ja": "左席に切り替えると推力レバーと逆推力レバーの位置関係が分かる。"
+      },
+      "specs": [
+        [
+          "駕駛員",
+          "2"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/crj900/cockpit.jpg",
+          "caption": {
+            "zh": "CRJ900 駕駛艙，同系列配置參考",
+            "en": "CRJ900 flight deck for same-family comparison",
+            "ja": "CRJ900の操縦室（同世代の参考写真）"
+          },
+          "source": "https://commons.wikimedia.org/wiki/File:Bombardier-crj-900-cockpit-by-RalfR.jpg"
+        }
+      ]
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "en": "COCKPIT WINDOWS",
+      "summary": {
+        "zh": "細長的機鼻接上低矮窗帶。從側前方看，風擋和客艙窗之間留有明顯間隔。",
+        "en": "A long, pointed nose leads up to low-set glazing. A clear gap separates it from the passenger windows.",
+        "ja": "細長い機首の上に低い操縦室窓があり、客室の窓列とは間隔がある。"
+      },
+      "fact": {
+        "zh": "同系列的風擋近似，辨識長短型時還要看主翼前後的舷窗。",
+        "en": "Windshields look similar within the family. Compare the window runs on either side of the wing as well.",
+        "ja": "同系列の窓形は似ているため、主翼前後の窓列も確認する。"
+      },
+      "specs": [],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/crj1000/windshield.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:EC-LJX_CRJ1000_Air_Nostrum_SCQ.jpg",
+          "author": "Bene Riobó",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "caption": {
+            "zh": "駕駛艙外窗 · CRJ1000 · Bene Riobó（實拍裁切）",
+            "en": "Cockpit windows · CRJ1000 · Bene Riobó (cropped photograph)",
+            "ja": "コックピット窓 · CRJ1000 · Bene Riobó（実写・トリミング）"
+          }
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "FUSELAGE",
+      "summary": {
+        "zh": "狹長客艙採 2+2 排列。前方登機門帶登機梯，左側翼前另有兩個低位行李艙口。",
+        "en": "A 2+2 cabin has integral stairs at the forward entry and two low baggage doors ahead of the left wing.",
+        "ja": "座席は2＋2配列。前部乗降扉に階段を備え、左主翼の前には低い荷物扉が2枚ある。"
+      },
+      "fact": {
+        "zh": "範例採用沒有選配右後服務門的版本。",
+        "en": "This example omits the optional rear right service door.",
+        "ja": "この例にはオプションの右後部サービス扉がない。"
+      },
+      "specs": [
+        [
+          "全長",
+          "39.13 m"
+        ],
+        [
+          "經濟艙配置",
+          "2 + 2"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/crj1000/fuselage.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:EC-LJX_CRJ1000_Air_Nostrum_SCQ.jpg",
+          "author": "Bene Riobó",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "caption": {
+            "zh": "機身 · CRJ1000 · Bene Riobó（實拍裁切）",
+            "en": "Fuselage · CRJ1000 · Bene Riobó (cropped photograph)",
+            "ja": "胴体 · CRJ1000 · Bene Riobó（実写・トリミング）"
+          }
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎",
+        "en": "Engine",
+        "ja": "エンジン"
+      },
+      "en": "ENGINE",
+      "summary": {
+        "zh": "兩具 CF34-8C5A1 透過短吊架固定於後機身兩側，主翼下方沒有引擎。",
+        "en": "Short pylons attach two CF34-8C5A1 engines to the aft fuselage, leaving the wings clear.",
+        "ja": "胴体後部の両側に短いパイロンでCF34-8C5A1を取り付ける。"
+      },
+      "fact": {
+        "zh": "下方列出單具引擎起飛推力。",
+        "en": "The takeoff thrust listed here is per engine.",
+        "ja": "下記の離陸推力は1基あたり。"
+      },
+      "specs": [
+        [
+          "型號",
+          "GE CF34-8C5A1"
+        ],
+        [
+          "起飛推力",
+          "60.6 kN"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/crj1000/engine.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:EC-LJX_CRJ1000_Air_Nostrum_SCQ.jpg",
+          "author": "Bene Riobó",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "caption": {
+            "zh": "引擎 · CRJ1000 · Bene Riobó（實拍裁切）",
+            "en": "Engine · CRJ1000 · Bene Riobó (cropped photograph)",
+            "ja": "エンジン · CRJ1000 · Bene Riobó（実写・トリミング）"
+          }
+        }
+      ]
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖小翼",
+        "en": "Wingtip device",
+        "ja": "翼端装置"
+      },
+      "en": "WINGTIP DEVICE",
+      "summary": {
+        "zh": "外翼末端以向外傾斜的小翼收尾。翼展比 CRJ900 大約 1.3 公尺。",
+        "en": "Outward-canted winglets cap a span roughly 1.3 m greater than the CRJ900.",
+        "ja": "外側に傾いたウイングレットを持ち、翼幅はCRJ900より約1.3 m広い。"
+      },
+      "fact": {
+        "zh": "辨認時從正面看小翼上翹角度，再從側面看後掠。",
+        "en": "Compare cant from the front and sweep from the side.",
+        "ja": "正面で傾き、側面で後退角を見比べる。"
+      },
+      "specs": [
+        [
+          "翼展",
+          "26.17 m"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/crj1000/wingtip.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:EC-LJX_CRJ1000_Air_Nostrum_SCQ.jpg",
+          "author": "Bene Riobó",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "caption": {
+            "zh": "翼尖小翼 · CRJ1000 · Bene Riobó（實拍裁切）",
+            "en": "Wingtip device · CRJ1000 · Bene Riobó (cropped photograph)",
+            "ja": "翼端装置 · CRJ1000 · Bene Riobó（実写・トリミング）"
+          }
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "WING",
+      "summary": {
+        "zh": "低置後掠翼上方每側有兩個緊急出口，兩個出口在同一排舷窗中相鄰。",
+        "en": "The swept low wing has a pair of adjacent overwing exits on each side.",
+        "ja": "後退した低翼の上には左右それぞれ2つの非常口が隣接する。"
+      },
+      "fact": {
+        "zh": "從斜後方看，擾流板向上掀起，襟翼則往後下方伸出。",
+        "en": "From aft, the spoilers lift while the flaps move aft and down.",
+        "ja": "斜め後ろから見るとスポイラーは上がり、フラップは後方下へ伸びる。"
+      },
+      "specs": [
+        [
+          "翼展",
+          "26.17 m"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/crj1000/wing.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:EC-LJX_CRJ1000_Air_Nostrum_SCQ.jpg",
+          "author": "Bene Riobó",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "caption": {
+            "zh": "主翼 · CRJ1000 · Bene Riobó（實拍裁切）",
+            "en": "Wing · CRJ1000 · Bene Riobó (cropped photograph)",
+            "ja": "主翼 · CRJ1000 · Bene Riobó（実写・トリミング）"
+          }
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "VERTICAL STABILIZER",
+      "summary": {
+        "zh": "垂直尾翼頂端還要支承水平尾翼，形成醒目的 T 形。",
+        "en": "The fin carries the tailplane at its top, forming a distinctive T.",
+        "ja": "垂直尾翼が頂部で水平尾翼を支え、特徴的なT字を描く。"
+      },
+      "fact": {
+        "zh": "方向舵在垂尾後緣，偏轉時由後方最容易分辨。",
+        "en": "Watch the rudder on the trailing edge from behind.",
+        "ja": "後方から見ると垂直尾翼の後縁にある方向舵の動きが分かる。"
+      },
+      "specs": [
+        [
+          "機高",
+          "7.47 m"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/crj1000/vstab.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:EC-LJX_CRJ1000_Air_Nostrum_SCQ.jpg",
+          "author": "Bene Riobó",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "caption": {
+            "zh": "垂直尾翼 · CRJ1000 · Bene Riobó（實拍裁切）",
+            "en": "Vertical stabilizer · CRJ1000 · Bene Riobó (cropped photograph)",
+            "ja": "垂直尾翼 · CRJ1000 · Bene Riobó（実写・トリミング）"
+          }
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "HORIZONTAL STABILIZER",
+      "summary": {
+        "zh": "水平尾翼在引擎上方。從正面能看到它與尾置引擎之間的高度差。",
+        "en": "The tailplane sits high above the rear engines. The separation is clearest head on.",
+        "ja": "水平尾翼はエンジンの上方にある。正面から見るとその高低差が分かる。"
+      },
+      "fact": {
+        "zh": "調整配平時整片平尾改變角度，操作升降舵時主要改變後緣角度。",
+        "en": "Trim changes tailplane incidence. Elevator input moves its trailing surface.",
+        "ja": "トリム操作では水平尾翼全体の取付角が変わり、昇降舵の操作では後縁が動く。"
+      },
+      "specs": [
+        [
+          "翼展",
+          "8.54 m"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/crj1000/hstab.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:EC-LJX_CRJ1000_Air_Nostrum_SCQ.jpg",
+          "author": "Bene Riobó",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "caption": {
+            "zh": "水平尾翼 · CRJ1000 · Bene Riobó（實拍裁切）",
+            "en": "Horizontal stabilizer · CRJ1000 · Bene Riobó (cropped photograph)",
+            "ja": "水平尾翼 · CRJ1000 · Bene Riobó（実写・トリミング）"
+          }
+        }
+      ]
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "LANDING GEAR",
+      "summary": {
+        "zh": "三點式起落架，鼻輪與兩組主起落架各有兩顆輪胎。",
+        "en": "A tricycle arrangement places two tyres on the nose unit and two on each main leg.",
+        "ja": "前脚と左右の主脚に各2本のタイヤを持つ三車輪式。"
+      },
+      "fact": {
+        "zh": "原廠機場規劃手冊列出的最大軸距為 18.8 公尺。",
+        "en": "The airport planning manual gives a maximum wheelbase of 18.8 m.",
+        "ja": "空港計画資料による最大ホイールベースは18.8 m。"
+      },
+      "specs": [
+        [
+          "主輪距",
+          "4.07 m"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/crj1000/gear.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:EC-LJX_CRJ1000_Air_Nostrum_SCQ.jpg",
+          "author": "Bene Riobó",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "caption": {
+            "zh": "起落架 · CRJ1000 · Bene Riobó（實拍裁切）",
+            "en": "Landing gear · CRJ1000 · Bene Riobó (cropped photograph)",
+            "ja": "着陸装置 · CRJ1000 · Bene Riobó（実写・トリミング）"
+          }
+        }
+      ]
+    }
+  },
+  "sources": [
+    "https://customer.aero.bombardier.com/webd/BAG/CustSite/BRAD/RACSDocument.nsf/51aae8b2b3bfdf6685256c300045ff31/ec63f8639ff3ab9d85257c1500635bd8/%24FILE/ATT82VLY.pdf/CRJ1000APMR8.pdf",
+    "https://www.mhirj.com/themes/bca/pdf/MHIRJ_Factsheet_CRJ1000_EN_web.pdf?x=https"
+  ],
+  "specifications": {
+    "機組員與載客": [
+      [
+        "駕駛員",
+        "2"
+      ],
+      [
+        "典型座位數",
+        "96–100"
+      ],
+      [
+        "經濟艙配置",
+        "2 + 2"
+      ]
+    ],
+    "尺寸": [
+      [
+        "全長",
+        "39.13 m"
+      ],
+      [
+        "翼展",
+        "26.17 m"
+      ],
+      [
+        "機高",
+        "7.47 m"
+      ],
+      [
+        "主輪距",
+        "4.07 m"
+      ],
+      [
+        "軸距",
+        "18.80 m (max)"
+      ]
+    ],
+    "重量": [
+      [
+        "最大起飛重量（MTOW）",
+        "41,640 kg"
+      ],
+      [
+        "最大落地重量（MLW）",
+        "36,968 kg"
+      ],
+      [
+        "最大零燃油重量（MZFW）",
+        "35,154 kg"
+      ]
+    ],
+    "容量": [
+      [
+        "貨艙容積",
+        "19.4 m³"
+      ]
+    ],
+    "性能": [
+      [
+        "巡航速度",
+        "Mach 0.78"
+      ],
+      [
+        "航程",
+        "3,056 km"
+      ]
+    ],
+    "發動機": [
+      [
+        "型號",
+        "GE CF34-8C5A1"
+      ],
+      [
+        "數量",
+        "2"
+      ],
+      [
+        "起飛推力",
+        "60.6 kN × 2"
+      ]
+    ]
+  }
+}

@@ -29,8 +29,8 @@ E2 = E1._replace(suite='Primus Epic 2', family='E2')
 CRJ = Deck('Pro Line 4', 'CRJ', 1.032, .534, 1.835, .766, .52, .40, .818, 'suede', 'bone', 'bone')
 ARJ = Deck('Pro Line 21', 'ARJ21', 1.16, .60, 1.94, .85, .515, .63, .905, 'fog', 'sand', 'blue')
 C919 = Deck('AVIAGE SYSTEMS', 'C919', 1.272, .626, 2.01, 1.00, .47, .68, 1.018, 'bay', 'bone', 'ash')
-TYPES = dict(e170=E1, e175=E1, e190=E1, e190e2=E2, e195e2=E2,
-             crj700=CRJ, crj900=CRJ, c909=ARJ, c919=C919)
+TYPES = dict(e170=E1, e175=E1, e190=E1, e195=E1, e190e2=E2, e195e2=E2,
+             crj700=CRJ, crj900=CRJ, crj1000=CRJ, c909=ARJ, c919=C919)
 SIDES = (-1, 1)
 
 

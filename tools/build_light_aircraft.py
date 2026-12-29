@@ -848,10 +848,15 @@ def empennage():
 
     def panel(label, fn, l, r, f, g, part, mat, j=None):
         rows = []
-        for t in span(l, r, 23):
+        # A separate trim tab needs an actual pocket in the elevator.
+        pocket = label == "Elevator" and ID in ("bonanza", "m350", "m500")
+        stations = ([l, .146, .184, .186, *span(.22, .438, 5), .474, .476,
+                     *span(.52, r, 11)] if pocket else span(l, r, 23))
+        for t in stations:
+            aft = .869 if pocket and .186 <= t <= .474 else g
             rows.append(
                 [
-                    fn(t, lerp(f, g, arc(u)), side)
+                    fn(t, lerp(f, aft, arc(u)), side)
                     for side in [1, -1]
                     for u in (span(0, 1, 15) if side == 1 else span(1, 0, 15))
                 ]

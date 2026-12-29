@@ -664,3 +664,9 @@ A320neo 與 A321neo 共用建模程式。使用 Blender 依序執行 `tools/buil
 
 - [逐架清單、方向基準及驗證](models/blender/flight-motion.md)。以 FlightControls.surfaceSigns 取代 v507 的 wingSign 七型清單。在行程插值前統一主舵面輸入，保持原生配平偏置、非對稱角度與附屬連桿。右滾時右副翼上、左副翼下。襟翼下垂時相對相同襟翼設定的中性位置判斷。
 - 座艙用 cockpitAxes 統一駕駛盤與操縱桿，pedalSides 按座位前後、左右配對腳蹬。修改控制或重匯出後執行 tools/check_flight_motion.cjs、tools/check_cockpit_drag.cjs 和 tools/check_thrust.cjs。另作視覺與干涉檢查。
+
+### 2026-12-29 15:19｜民用機收錄順序及動作檔同步（v509 本機）
+
+- 先補家族頁已列、圖鑑未獨立收錄的民用實機，再核對現役原廠型錄。完成民用範圍後才考慮新增軍機。既有軍機仍參加全庫維護。詳見 [民用機待查名單](docs/civil-aircraft-coverage.md)。不得靠複製既有模型或更改名稱拉高收錄數。
+- 本機 217 型都有 3D，含 215 型實機題材與 2 型概念示意。v508 正式站基準 210 型。新機型須同時提供三語部位、實拍來源、外模、座艙、客艙、Blender 和 GLB、剪影與縮圖。不同次型的照片或配置要註明來源機型。
+- 網站可動部位更新後，重算控制矩陣、同步 Blender 和 GLB 動畫，再以實際模型測試。除了檢查動作時才產生的交叉，也要查中立位已有的交叉，尤其是升降舵與配平片的讓位槽、轉向活塞和固定管線、襟翼與滑軌整流罩、輪艙門及貨艙門。參考 [v509 檢查方法](models/blender/flight-motion-509.md)。

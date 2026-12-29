@@ -95,9 +95,9 @@
         ]
       ],
       "fact": {
-        "zh": "ATR -600 的 Thales 座艙改用五具大型 LCD；因此不能把「很多圓表」當成所有 ATR 的共同特徵。",
-        "en": "The ATR -600 Thales cockpit uses five large LCDs. Many round gauges are not a universal ATR feature.",
-        "ja": "ATR -600のThales操縦席は大型LCD5面を使用します。丸形計器の多さは全ATR共通の特徴ではありません。"
+        "zh": "本頁的視覺資料跨越三代。ICAO 代碼 AT45 和 PW127E 規格對應 -500，實拍座艙是 -300，互動模型則以 -600 為參考。ATR -600 的 Thales 座艙改用五具大型 LCD；因此不能把「很多圓表」當成所有 ATR 的共同特徵。",
+        "en": "This family entry spans three generations. AT45 and the PW127E data identify the -500, the cockpit photograph shows a -300, and the interactive model represents a -600. The ATR -600 Thales cockpit uses five large LCDs. Many round gauges are not a universal ATR feature.",
+        "ja": "この項目には3世代の資料が含まれます。AT45とPW127Eの諸元は-500、操縦室の実写は-300、3Dモデルは-600を参考にしています。ATR -600のThales操縦席は大型LCD5面を使用します。丸形計器の多さは全ATR共通の特徴ではありません。"
       },
       "bullets": [
         {

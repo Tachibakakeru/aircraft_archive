@@ -52,6 +52,8 @@ FIT = {
     'a333': C('242',5.26,2.27,9,31,(.24,.347,.533),'330','rib','slate','ash',True),
     'a338': C('242',5.26,2.29,8,32,(.246,.351,.533),'neo','quilt','navyseat','atlantic',True),
     'a339': C('242',5.26,2.29,9,31,(.246,.351,.533),'neo','wing','coal','lime',True),
+    'a342': C('242',5.26,2.26,7,32,(.24,.343,.533),'340','rib','navyseat','ochre',True),
+    'a345': C('242',5.26,2.27,8,33,(.24,.347,.533),'346','quilt','petrol','fog',True),
     'a343': C('242',5.26,2.26,9,31,(.24,.343,.533),'340','cloth','sea','atlantic',True),
     'a346': C('242',5.26,2.27,10,31,(.24,.347,.533),'346','cloth','slate','fog',True),
     'a359': C('333',5.61,2.36,9,32,(.285,.38,.635),'xwb','wing','slate','flax',True),
@@ -62,6 +64,9 @@ FIT = {
     'b762': C('232',4.72,2.19,7,32,(.245,.353,.508),'76','cloth','slate','oxblood'),
     'b763': C('232',4.72,2.20,8,31,(.245,.353,.508),'763','rib','ocean','navyseat',True),
     'b764': C('232',4.72,2.21,9,31,(.267,.367,.508),'764','wing','atlantic','ocean',True),
+    'b772er': C('343',5.87,2.32,8,32,(.267,.367,.508),'772','cloth','navyseat','ash',True),
+    'b77l': C('333',5.87,2.32,7,33,(.267,.367,.508),'772','quilt','slate','ochre',True),
+    'b77w': C('343',5.87,2.32,10,31,(.267,.367,.508),'773','rib','sea','fog',True),
     'b772': C('343',5.87,2.32,8,31,(.267,.367,.508),'772','quilt','navyseat','slate',True),
     'b773': C('333',5.87,2.32,10,32,(.267,.367,.508),'773','cloth','petrol','skytrim',True),
     'b779': C('343',5.96,2.38,11,31,(.294,.401,.559),'xwing','wing','ocean','pearl',True),
@@ -75,18 +80,20 @@ FIT = {
 TRIM = {
     'a332':(.217,'turquoise','fog','remote'), 'a333':(.223,'ochre','ash','socket'),
     'a338':(.293,'skytrim','liner','touch'), 'a339':(.273,'lime','pearl','touch'),
+    'a342':(.198,'sea','ash','remote'), 'a345':(.194,'ochre','pearl','keypad'),
     'a343':(.198,'ochre','ash','remote'), 'a346':(.194,'sea','pearl','keypad'),
     'a359':(.289,'guava','coal','remote'), 'a35k':(.275,'turquoise','bezel','slot'),
     'a380':(.241,'straw','espresso','keypad'), 'b744':(.185,'ochre','pearl','remote'),
     'b748':(.244,'ochre','charcoal','socket'), 'b762':(0,'oxblood','pearl','cloth'),
     'b763':(.216,'cherry','edge','keypad'), 'b764':(.279,'skytrim','coal','slot'),
+    'b772er':(.21,'navyseat','pearl','remote'), 'b77l':(.239,'slate','ash','touch'), 'b77w':(.217,'sea','fog','touch'),
     'b772':(.26,'cherry','navyseat','touch'), 'b773':(.206,'petrol','pearl','remote'),
     'b779':(.302,'glow','liner','slot'), 'b788':(.235,'straw','liner','keypad'),
     'b789':(.251,'turquoise','pearl','touch'), 'b78x':(.292,'skytrim','coal','remote'),
     'dc10':(0,'cherry','bone','cloth'), 'md11':(.184,'azure','ash','keypad'),
 }
-DECKS = {'wbairbus':'a332 a333 a338 a339 a343 a346', 'wbmodern':'a359 a35k a380 b788 b789 b78x',
-         'wbboeing':'b744 b748 b772 b773 b779', 'wblegacy':'b762 b763 b764 dc10 md11'}
+DECKS = {'wbairbus':'a332 a333 a338 a339 a342 a343 a345 a346', 'wbmodern':'a359 a35k a380 b788 b789 b78x',
+         'wbboeing':'b744 b748 b772 b773 b772er b77l b77w b779', 'wblegacy':'b762 b763 b764 dc10 md11'}
 
 
 def close_recesses(kit):
@@ -227,7 +234,7 @@ class Widebody(Airliner):
                 b.box('alloy',(x+d*tw*.352,.776,.159),(.023,.017,.009))
                 b.pin('ink',x+d*tw*.352,.776,.164,.003,.002)
             b.box('ash',(x,.776,.155),(tw-.025,.003,.003))
-        elif k=='a343':
+        elif k in ('a342','a343'):
             # Long, arched bezel surrounding the folding LH cup ring.
             b.pad('edge',(x,.796,.159),(.137,.164,.009),.056)
             b.pad('liner',(x,.796,.165),(.127,.155,.008),.053)
@@ -238,7 +245,7 @@ class Widebody(Airliner):
                 b.rod('bone',(x+.051*cos(u),.802+.051*sin(u),.179),
                       (x+.051*cos(v),.802+.051*sin(v),.179),.006,6)
             b.pin('alloy',x-.058,.731,.173,.008,.116,0)
-        elif k in ('a338','a339','b789','b773','b78x'):
+        elif k in ('a338','a339','b789','b773','b77w','b78x'):
             # A fixed release on the stowed face travels with its leaf.
             if k=='b789':
                 b.loft('ink',[[(x+u,v,z) for u,v in
@@ -260,7 +267,7 @@ class Widebody(Airliner):
                 b.pad('ash',(x,.811,.159),(.098,.04,.011),.008)
                 b.box('bezel',(x,.82,.164),(.078,.017,.006))
                 b.box('alloy',(x,.812,.167),(.061,.015,.007))
-            elif k=='b773':
+            elif k in ('b773','b77w'):
                 b.box('ash',(x,.871,.157),(.117,.026,.006))
                 b.box('chrome',(x,.864,.164),(.052,.021,.011))
             else:
@@ -359,11 +366,11 @@ class Widebody(Airliner):
             for j in range(5):
                 yy=top-.14+j*.026
                 a.pad(s.accent if j!=1 else piping,(x,yy,-.051),(span*.68,.022,.015),.008)
-        if self.id in ('b748','a333','a346','a343'):
+        if self.id in ('b748','a333','a346','a343','a345','a342'):
             a.line(piping,.0035,(x-span*.364,top-.108,-.056),
                    (x-span*.308,top-.005,-.035),(x+span*.308,top-.005,-.035),
                    (x+span*.364,top-.108,-.056))
-        if self.id in ('b772','a338','a339','b779','b78x'):
+        if self.id in ('b772','b772er','b77l','a338','a339','b779','b78x'):
             for side in (-1,1):
                 a.pad(s.accent,(x+side*span*.345,top-.078,-.079),(.063,.127,.087),.031,2,.021)
 

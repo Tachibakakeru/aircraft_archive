@@ -89,7 +89,7 @@ def _scales(p, n, spacing, y, z, idle, travel, gates):
 
 def _airbus(k,m,parent):
     n=m['engines']
-    old=k in ('a332','a333','a338','a339','a343','a346')
+    old=k in ('a332','a333','a338','a339','a342','a343','a345','a346')
     _,y,z=parent['pv']
     step=.044 if n==4 else .067 if old else .061
     idle=.42 if old else .43

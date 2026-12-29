@@ -75,7 +75,15 @@ def interior(path):
             joint.parent = pivots[j['parent']]
             origin = origin - rest[j['parent']]
         axis = blender(j['ax'])
+        # Cockpit looks along -Z. Right roll turns the wheel clockwise.
+        if j['channel']=='ailerons' and j['angle']*j['ax'][2]>0:
+            j['angle']=-j['angle']
         keys=[(1,0,0),(34,1,1),(60,1,0),(90,-1,-1),(121,0,0)]
+        if path.stem=='pc12pro' and j['channel'] in ('rudder','ailerons'):
+            # A separate pedal input with no manual roll demonstrates
+            # the spring link used by FlightControls.rollTravel.
+            u=.16 if j['channel']=='ailerons' else 1
+            keys[-1:]=[(100,0,0),(106,u,0),(114,-u,0),(121,0,0)]
         aft=data.get('thrust',{}).get('aft',0)
         if j['channel']=='power' and aft:
             keys=[(1,0,0),(34,1,1),(60,1,0),(90,0,0),(94,0,0),(104,-aft,0),(109,-aft,0),(118,0,0),(121,0,0)]

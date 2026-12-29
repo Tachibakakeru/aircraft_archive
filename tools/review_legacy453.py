@@ -5,9 +5,9 @@ import math
 from mathutils import Vector
 from airframe_parts import c,d,rod,strip,span
 
-WIDE={'b762','b763','b764','b772','b773','b788','b789','crj700','crj900'}
-NARROW={'b736','b737','b738','b739','e170','e190'}
-QUADS={'dreamlifter','a343','a346','a380','b744','b752'}
+WIDE={'b762','b763','b764','b772','b773','b772er','b77l','b77w','b788','b789','crj700','crj900','crj1000'}
+NARROW={'b736','b737','b738','b739','e170','e190','e195'}
+QUADS={'dreamlifter','a342','a343','a345','a346','a380','b744','b752'}
 
 MAX={'b37m','b38m','b39m','b3xm'}
 EXECUTIVE=set('g400 g500 g600 g700 g800 cl3500 cl650 global5500 global6500 global7500 global8000'.split())
@@ -169,7 +169,7 @@ def refine(model):
     for ob in list(d.OBJECTS):
         name=ob.name.split('.')[0]
         joint=ob.get('joint','')
-        if joint.startswith('main_door_leg_') and model in ('a343','a346'):
+        if joint.startswith('main_door_leg_') and model in ('a342','a343','a345','a346'):
             lo,hi=bounds(ob)
             x=(lo.x+hi.x)/2
             for v in ob.data.vertices:v.co.x=x+(v.co.x-x)*.986
@@ -185,7 +185,7 @@ def refine(model):
             lo,hi=bounds(ob)
             mid=(lo.x+hi.x)*.5
             for v in ob.data.vertices:v.co.x=mid+(v.co.x-mid)*.991
-        if name.startswith('Wheel rim outer') and model in ('b737','e190'):
+        if name.startswith('Wheel rim outer') and model in ('b737','e190','e195'):
             # Split annulus. Leave a fine clearance at the two radial seams.
             sign=1 if joint.endswith('_L') else -1
             for i in (0,32,64,96):ob.data.vertices[i].co.y+=sign*.0018
@@ -252,7 +252,7 @@ def carriage(model):
     rails=named('Flap carriage rail')
     assert len(fixed)==len(moving)==len(rails)>0
     span=max(abs(bounds(o)[0].y) for o in fixed)
-    factor={'a343':1.07,'a346':1.09,'a380':1.18,'dreamlifter':1.12,'b744':1.12,'b752':.94,
+    factor={'a342':1.07,'a345':1.09,'a343':1.07,'a346':1.09,'a380':1.18,'dreamlifter':1.12,'b744':1.12,'b752':.94,
             'b76':1.01,'b77':1.095,'b78':1.04,'b73':.86,'e17':.72,
             'e19':.765,'crj':.685}
     def repack(ob,pts,faces):

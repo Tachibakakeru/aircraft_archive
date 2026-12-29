@@ -44,7 +44,13 @@ for tag in ('Lfront','Lrear','Rfront','Rrear'):
 for side in ('L','R'):
     trim=bpy.data.objects['stabilizer_trim_'+side]
     elevator=bpy.data.objects['elevator_'+side+'0']
-    assert abs(trim.rotation_axis_angle[0])>0.08 and abs(elevator.rotation_axis_angle[0])>0.35
+    # The synced demo has separate pitch and trim tests. Factory scenes combine both.
+    synced = scene.timeline_markers.get('Sky / Pitch up') is not None
+    scene.frame_set(9 if synced else 46)
+    assert abs(elevator.rotation_axis_angle[0])>0.35
+    scene.frame_set(99 if synced else 46)
+    assert abs(trim.rotation_axis_angle[0])>0.08
+    scene.frame_set(46)
     assert elevator.parent==trim
 ramps=[ob for ob in scene.objects if ob.type=='MESH' and ob.get('joint') in ('forward_ramp','aft_ramp','aft_pressure_door')]
 doors=[ob for ob in scene.objects if ob.type=='MESH' and 'bay_door' in ob.name]

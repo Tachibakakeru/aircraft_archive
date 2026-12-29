@@ -11,12 +11,13 @@ from build_e195e2_blender import c,d,panels,UP,DOWN,rad
 
 import airliner_detail as detail
 TYPE=sys.argv[-1]
-FIRST=TYPE in ('e170','e190')
-LONG=TYPE=='e190'
-LENGTH=36.24 if LONG else 29.90 if FIRST else 31.68
+STRETCH=TYPE=='e195'  # Embraer 195 APM 1997, section 2, figures 2.1 and 2.2
+FIRST=TYPE in ('e170','e190','e195')
+LONG=TYPE in ('e190','e195')
+LENGTH=38.65 if STRETCH else 36.24 if LONG else 29.90 if FIRST else 31.68
 TIP=14.36 if LONG else 13.0 if FIRST else 14.325
 DL=LENGTH-31.68
-DM=2.43 if LONG else -.89 if FIRST else 0
+DM=3.24 if STRETCH else 2.43 if LONG else -.89 if FIRST else 0
 opening=detail.door if FIRST else jets.opening_door
 X=lambda s:LENGTH/2-s
 MAIN=(14.35+DM,16.15+DM,3.38 if LONG else 3.00)
@@ -42,8 +43,18 @@ def body():
         for front in (True,False):
             jets.flight_deck_window(side,front,brow=3.4)
         # Two pairs of main doors, no overwing exit on this E175.
-        for i in range(25 if LONG else 17 if FIRST else 19):
-            s=6.49+i*.84
+        for i in range(31 if STRETCH else 25 if LONG else 17 if FIRST else 19):
+            s=6.49+i*(.758 if STRETCH else .84)
+            if STRETCH and i==14:
+                # The single overwing exit per side encloses a normal window.
+                for half,offset,col in [(.294,.008,'trim'),(.272,.012,'white')]:
+                    points=[]
+                    for j in range(33):
+                        h=(.534 if col=='trim' else .51)*math.sin(math.pi*(j/32-.5))
+                        r=half-.072+math.sqrt(max(0,.072**2-max(0,abs(h)-.462)**2))
+                        for sign in (-1,1):
+                            points.append(jets.shell(s+sign*r,9+math.degrees(math.asin(h/1.62)),side,offset))
+                    d.mesh('Overwing exit '+tag,points,d.grid_faces(33,2,False,False),col,'fuselage')
             pts=[jets.shell(s+.143*math.cos(rad(a)),13+7.4*math.sin(rad(a)),side,.016)
                  for a in range(0,360,12)]
             d.mesh('Passenger window',pts,[tuple(range(len(pts)))],'glass','fuselage')
@@ -118,7 +129,7 @@ def build():
     c.SCALE=12/LENGTH
     jets.SHORTER=41.60-LENGTH
     jets.SHIFT=20.26-15.53-DM
-    jets.FIN=10.57 if LONG else 9.85 if FIRST else 9.86
+    jets.FIN=10.55 if STRETCH else 10.57 if LONG else 9.85 if FIRST else 9.86
     jets.HULL,jets.BELLY,jets.MAIN,jets.NOSE=HULL,BELLY,MAIN,NOSE
     d.X=jets.X=panels.station_x=X
     panels.UPDATED=True
@@ -156,3 +167,6 @@ def build():
 
 if __name__=='__main__':
     build()
+    if STRETCH:
+        from export_blender_glb import export
+        export()

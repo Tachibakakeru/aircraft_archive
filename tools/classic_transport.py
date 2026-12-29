@@ -51,13 +51,13 @@ def save(k,variant,anchors,engines,extent,radial,pitch=0,extra=None,show=animati
     if pitch:info.update(unloadGear=.065,bogiePitch=pitch)
     d.export_model(k,k,'SKY ARCHIVE / '+variant,controls,anchors,show,takeoff=info)
 
-def tail(fin,stabilizer):
+def tail(fin,stabilizer,foot=.463):
     z,top,x,te,u,v=fin
     t=lambda h:(h-z)/(top-z)
     vert=d.Surface(lambda h:x+(u-x)*t(h),lambda h:te+(v-te)*t(h),lambda h:0,
         lambda h:.111-.035*t(h),d.UP,(0,1,0))
     vert.solid('Fin',span(z,top,15),0,.662,'navy','vstab',nf=21)
-    vert.solid('Fin foot',[z,z+.463],.663,1,'navy','vstab')
+    vert.solid('Fin foot',[z,z+foot],.663,1,'navy','vstab')
     vert.hinged('rudder',z+.517,top-.097,.699,rad(26),'rudder','vstab','control',(0,1,0))
     vert.solid('Fin cap',[top-.063,top],.663,1,'navy','vstab')
     a,b,ta,tb,w,rise,base,gap=stabilizer

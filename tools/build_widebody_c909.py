@@ -16,7 +16,13 @@ import airliner_detail as detail
 MODEL=ID
 # ACAP 2.2 / CRJ APM 00-02. Type, envelope, wheelbase, engine inlet,
 # passenger cutouts and lower hold stations (metres from nose).
+RANGES={'b772er':'777-200ER','b77l':'777-200LR','b77w':'777-300ER'}
+RAKED=MODEL in ('b77l','b77w')
 VARIANTS={
+ # Boeing D6-58329 Rev E and D6-58329-2 Rev G §2.2 / §2.5, GE engine options.
+ 'b772er':('b77f',63.73,60.93,18.51,25.88,20.42,[6.13,17.71,38.85,51.65],9.64,43.32),
+ 'b77l':('b77f',63.73,64.80,18.59,25.89,20.42,[6.13,17.71,38.85,51.65],9.64,43.32),
+ 'b77w':('b77f',73.86,64.80,18.59,31.22,25.76,[6.13,20.7,32.21,45.23,61.87],9.64,51.07),
  'b762':('b763f',48.51,47.57,15.85,19.69,15.47,[5.17,36.17],8.20,31.2),
  'b763':('b763f',54.94,47.57,15.85,22.76,18.54,[5.17,15.81,42.68],8.54,34.37),
  'b764':('b763f',61.37,51.92,16.87,26.20,21.90,[5.17,18.91,38.96,49.11],8.54,37.7),
@@ -25,7 +31,9 @@ VARIANTS={
  'b788':('b78x',56.72,60.12,16.92,22.78,17.76,[5.86,14.45,33.56,42.95],8.86,36.58),
  'b789':('b78x',62.81,60.12,17.02,25.83,20.8,[5.86,17.5,39.41,49.09],8.86,42.68),
  'crj700':('c909',32.48,23.25,7.51,15.01,21.77,[3.97,20.24],9.94,21.995),
- 'crj900':('c909',36.24,24.85,7.35,17.37,25.51,[3.97,23.94],11.83,25.74)
+ 'crj900':('c909',36.24,24.85,7.35,17.37,25.51,[3.97,23.94],11.83,25.74),
+ # CSP D-020 §00-02-02. Baseline airframe without optional aft service door.
+ 'crj1000':('c909',39.13,26.17,7.47,18.80,28.60,[4.16,27.48],10.34,27.84)
 }
 NEW=MODEL in VARIANTS
 if NEW:ID=VARIANTS[MODEL][0]
@@ -52,6 +60,7 @@ if NEW:
     dl,dm=L-old[0],BASE-old[1]
     if REG:
         W,H,Z,NLG,TRACK,R,N=2.69,2.79,2.57,2.15,4.01,.4572,.26035
+if MODEL=='crj1000':NLG,TRACK=2.23,4.07
 TIP=SPAN/2
 MID=NLG+BASE
 name={'b78x':'Boeing 787-10','b779':'Boeing 777-9','b77f':'Boeing 777F',
@@ -67,7 +76,9 @@ ENGINE={
 }[ID]
 if NEW:
     name='Bombardier '+MODEL.upper() if REG else 'Boeing 7'+MODEL[2]+'7-'+MODEL[3]+('' if DREAM else '00')
+    if MODEL in RANGES:name='Boeing '+RANGES[MODEL]
     ENGINE=((lip,2.11,3.25,'CF34-8C',1.173,.877,28) if REG else
+            (lip,9.61,2.91,'GE90',3.251,1.52,22) if RAKED else
             (lip,9.61,2.72,'GE90',3.124,1.46,22) if TWIN else (lip,*ENGINE[1:]))
 # Curved crown meets the 787 four-window flight deck. Earlier Boeings and
 # C909 have a separate quarter window; do not wrap them in a black mask.
@@ -225,11 +236,11 @@ def body():
         else:air.windows(side,layout)
         for j,s in enumerate(DOORS):
             if REG and j==1 and (NEW or side==1):continue
-            opening(hull,f'door{j}_{tag}',s,width,2.018 if NEW and REG else 2.49 if REG else Z+.30 if NEW and TWIN and j==2 and MODEL=='b773' else Z-.36,1.78 if NEW and REG else 1.76 if REG else 1.995,side,stairs=NEW and REG and not j and side==1)
+            opening(hull,f'door{j}_{tag}',s,(.91 if side==1 else .61) if MODEL=='crj1000' else width,2.018 if NEW and REG else 2.49 if REG else Z+.30 if NEW and TWIN and j==2 and MODEL in ('b773','b77w') else Z-.36,1.22 if MODEL=='crj1000' and side!=1 else 1.78 if NEW and REG else 1.76 if REG else 1.995,side,stairs=NEW and REG and not j and side==1)
         if FREIGHT:continue
         # Representative exit layouts. The 767-300 uses the optional
         # extra forward doors plus one overwing pair. See legacy452.md.
-        exits={'b762':[21.8],'b763':[24.86],'crj700':[14.32],'crj900':[16.03,16.83]}.get(MODEL,[])
+        exits={'b762':[21.8],'b763':[24.86],'crj700':[14.32],'crj900':[16.03,16.83],'crj1000':[18.77,19.81]}.get(MODEL,[])
         for station in exits:
             # Take the frame and glazing from the actual fuselage section.
             for half,offset,col in [(.291,.015,'trim'),(.267,.019,'white')]:
@@ -244,7 +255,7 @@ def body():
             oval=[jets.shell(station+.117*math.cos(rad(a)),(21 if REG else 14)+
                   (5.8 if REG else 3.32)*math.sin(rad(a)),side,.028) for a in range(0,360,8)]
             d.mesh('Exit window',oval,[tuple(range(len(oval)))],'glass','fuselage')
-        spacing=.49 if REG else .587 if DREAM else .587
+        spacing=.747 if MODEL=='crj1000' else .49 if REG else .587 if DREAM else .587
         s=DOORS[0]+width+.54
         while s<DOORS[-1]-.32:
             if all(not(q-.27<s<q+width+.28) for q in DOORS) and all(abs(s-e)>.48 for e in exits):
@@ -253,6 +264,10 @@ def body():
                       (21 if REG else 14)+dy*math.sin(rad(a)),side,.012) for a in range(0,360,12)]
                 d.mesh('Passenger window',pts,[tuple(range(12))],'glass','fuselage')
             s+=spacing
+    if MODEL=='crj1000':
+        # Two distinct lower hold doors on the left, CSP D-020 Fig 3.
+        opening(hull,'hold_forward_2',13.53,1.07,1.515,.51,1,True)
+        d.RIG['hold_forward_2']['channel']='cargo_fwd'
     for key,values in zip(('cargo_fwd','cargo_aft'),CARGO):
         if NEW and REG:
             a,w,z,h=values
@@ -273,7 +288,7 @@ class Wing:
         root=W*.604
         kink=5.21 if REG else ENGINE[1]
         tip=12.98 if REG else 32.0295 if X9 else 29.78 if TWIN else 26.54 if DREAM else 22.93
-        if NEW and REG:tip=10.28 if MODEL=='crj700' else 11.08
+        if NEW and REG:tip=10.28 if MODEL=='crj700' else 12.15 if MODEL=='crj1000' else 11.08
         start=MID-3.55 if NEW and REG else 13.1 if REG else ENGINE[0]-(.17 if SMALL else -.34)
         sweep=.44 if REG else .574 if SMALL else .655 if DREAM else .683
         le=lambda y:start+(y-root)*sweep
@@ -320,18 +335,21 @@ class Wing:
         front=22.08 if REG else 33.83 if SMALL else 46.57 if DREAM else 50.9 if X9 else 43.16
         if NEW:
             front=le(tip)+(1.52 if REG else .65 if TWIN else 2.81 if MODEL=='b764' else .72) if not DREAM else front+dm
+        if RAKED:front=43.17 if MODEL=='b77l' else 48.50
         verts=[]
         for i in range(25):
             t=i/24
             if MODEL=='crj700':
                 u=1-(1-t)**3
+            elif MODEL=='crj1000':
+                u=t+.054*math.sin(math.pi*t)
             elif MODEL=='crj900':
                 u=.75*t+.25*math.sin(t*math.pi/2)
             else:u=math.sin(t*math.pi/2) if REG else t
-            v=1-math.cos(t*math.pi/2) if REG else t*t
+            v=t*(1-.22*(1-t)**3) if MODEL=='crj1000' else 1-math.cos(t*math.pi/2) if REG else t*t
             y=tip+.019+(TIP-tip-.019)*u
             z=h(tip)+(1.21*v if REG else .12*u+.05*v)
-            angle=rad(88*(1-(1-t)**3) if MODEL=='crj700' else 48*(1-(1-t)**3) if MODEL=='crj900' else 79*t if REG else 0)
+            angle=rad(55*(1-(1-t)**6) if MODEL=='crj1000' else 88*(1-(1-t)**3) if MODEL=='crj700' else 48*(1-(1-t)**3) if MODEL=='crj900' else 79*t if REG else 0)
             l=le(tip)+(front-le(tip))*(.78*u+.22*v)
             chord=(te(tip)-le(tip))*(1-.83*t)
             for sign in (1,-1):
@@ -444,14 +462,14 @@ def build():
                 for v in ob.data.vertices:v.co.z-=.062
             if REG and ob.name.startswith('main_door_inner'):
                 for v in ob.data.vertices:v.co.z-=.03
-            if MODEL in ('b772','b773') and ob.name.startswith('Horizontal stabilizer'):
+            if (MODEL in ('b772','b773') or MODEL in RANGES) and ob.name.startswith('Horizontal stabilizer'):
                 # Stop the hidden inboard nose of the stabilizer aft of the
                 # last vestibule. The exposed taper and outer tip stay fixed.
-                cutoff=X(52.92 if MODEL=='b772' else 63.14)
+                cutoff=X(52.92 if MODEL in ('b772','b772er','b77l') else 63.14)
                 for v in ob.data.vertices:
                     if v.co.x>cutoff:
                         v.co.x=cutoff+.028*(v.co.x-cutoff)
-            if ob.name.startswith('Wing torsion') and MODEL=='b773':
+            if ob.name.startswith('Wing torsion') and MODEL in ('b773','b77w'):
                 for v in ob.data.vertices:
                     if abs(v.co.y)<4.7:v.co.z=min(v.co.z,5.26)
             if ob.name.startswith('Entry light') and TWIN:
@@ -472,8 +490,11 @@ def build():
         stations.update(cockpit=(2.59,1.58,6.19),windshield=(1.63,.57,6.29))
     anchors={k:(X(s),y,z) for k,(s,y,z) in stations.items()}
     opts=dict(wheelRadius=R*c.SCALE)
-    if not REG:opts.update(unloadGear=.065,bogiePitch=kit.tilt,semiLever=not NEW and (DREAM or X9))
+    if not REG:opts.update(unloadGear=.065,bogiePitch=kit.tilt,semiLever=MODEL=='b77w' or (not NEW and (DREAM or X9)))
     d.export_model(MODEL,MODEL,'SKY ARCHIVE / '+name,controls,anchors,demo,takeoff=opts)
 
 if __name__=='__main__':
     build()
+    if MODEL in RANGES or MODEL=='crj1000':
+        from export_blender_glb import export
+        export()

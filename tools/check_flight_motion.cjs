@@ -232,7 +232,10 @@ function audit(id){
     checks:tested.size,roll:!!channels.ailerons,pitch:!!(channels.ailerons&&(channels.elevators||channels.elevons)),
     rudder:!!channels.rudder,gear:!!channels.gear};
 }
-const rows=keys.map(audit);
-const total={aircraft:rows.length};
-for(const k of Object.keys(rows[0]).slice(1))total[k]=rows.reduce((n,row)=>n+Number(row[k]),0);
-console.log(total);
+module.exports={load,makeRig,THREE,flight};
+if(require.main===module){
+  const rows=keys.map(audit);
+  const total={aircraft:rows.length};
+  for(const k of Object.keys(rows[0]).slice(1))total[k]=rows.reduce((n,row)=>n+Number(row[k]),0);
+  console.log(total);
+}

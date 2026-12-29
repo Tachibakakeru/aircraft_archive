@@ -35,12 +35,12 @@
 .fam-tag{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.04em}
 .fam-note{color:var(--muted);font-size:13px;margin:6px 0 14px;max-width:68ch}
 
-.var-chips{display:flex;flex-wrap:wrap;gap:8px;overflow-x:auto;padding-bottom:2px}
+.var-chips{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:2px}
 .v-chip{
-  flex:0 0 auto;
+  flex:0 0 auto;max-inline-size:100%;
   display:flex;flex-direction:column;align-items:center;gap:2px;
   padding:7px 13px 8px;border-radius:10px;
-  font-size:12.5px;white-space:nowrap;
+  font-size:12.5px;text-align:center;overflow-wrap:anywhere;
 }
 .v-chip .v-name{font-weight:600}
 .v-chip .v-code{font-family:var(--mono);font-size:10px;font-variant-numeric:tabular-nums;letter-spacing:.03em}

@@ -9,8 +9,9 @@ from check_legacy_exports import LENGTH
 from check_jet454 import JET_LENGTH
 import cabin_decks as decks
 
-L = LENGTH | JET_LENGTH | dict(cs100=34.9758,cs300=38.6893,a318=31.45,a319=33.84,
-    a320=37.57,a319n=33.84,a320n=37.57,a321xlr=44.51,a332=58.82,a333=63.66)
+L = LENGTH | JET_LENGTH | dict(e195=38.65,crj1000=39.13,cs100=34.9758,cs300=38.6893,a318=31.45,a319=33.84,
+    a320=37.57,a319n=33.84,a320n=37.57,a321xlr=44.51,a332=58.82,a333=63.66,
+    a342=59.42,a345=67.93,b772er=63.73,b77l=63.73,b77w=73.86)
 # groups, usable shoulder width, crown height, bin sill, glazing width & height
 CROSS={
  '220':('23',3.26,2.09,1.54,.29,.41),
@@ -41,6 +42,11 @@ LAYOUT={
  'a333':('330',-6.07,4.97,9,31,'graphite','ochre',1,0),
  'a338':('330',-5.67,4.97,8,32,'ocean','sky',1,1),
  'a339':('330',-6.47,4.97,9,31,'graphite','lime',1,1),
+ 'a342':('340',-6.24,4.95,7,32,'ink','ochre',1,0),
+ 'a345':('340',-7.36,4.95,8,33,'lagoon','mist',1,0),
+ 'b772er':('777',22.53,5.20,8,32,'ink','mist',1,0),
+ 'b77l':('777',22.53,5.20,7,33,'graphite','ochre',1,0),
+ 'b77w':('777',-10.25,5.20,10,31,'lagoon','teal',1,0),
  'a343':('340',-6.24,4.95,9,31,'graphite','ochre',1,0),
  'a346':('340',-9.96,4.95,10,31,'graphite','mist',1,0),
  'a359':('350',-6.7,5.20,9,32,'slate','copper',1,1),
@@ -64,6 +70,8 @@ LAYOUT={
  'b78x':('787',-13.06,4.96,5,32,'slate','copper',1,1),
  'e170':('E1',8.98,2.72,3,31,'ocean','mist',0,0),
  'e175':('E1',9.74,2.72,3,32,'ink','denim',0,0),
+ 'e195':('E1',12.23,2.69,6,30,'ink','mist',0,0),
+ 'crj1000':('CRJ',13.18,2.04,6,30,'ink','wine',0,1),
  'e190':('E1',11.52,2.69,5,31,'ink','mist',0,0),
  'e190e2':('E2',11.41,2.88,5,31,'lagoon','lime',0,1),
  'e195e2':('E2',13.92,2.88,8,30,'slate','sky',0,1),
@@ -101,7 +109,7 @@ class Cabin(Equipment):
         short=k in ('e170','e175','atr42','bae146')
         self.aft=self.front-self.count*self.pitch-(.36 if short else 1.00)
         code,width,self.height,self.sill,self.ww,self.wh=CROSS[typ]
-        self.layout='333' if k=='b773' else code
+        self.layout='333' if k in ('b773','b77l') else code
         self.half=width/2
         self.wide=len(code)==3
         self.compact=typ in ('E1','E2','CRJ','Q','ATR','747U')
