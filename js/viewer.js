@@ -44,7 +44,7 @@ function takeoffSupport(modelId, airplane, pivots, groups, smooth){
       case "b764": case "b772": case "b773": case "b772er": case "b77l": case "b77w": case "b788": case "b789":
       case "a332": case "a333": case "beluga": case "b753": case "b748":
       case "b701": case "b701b": case "b702": case "b703": case "b707": case "b703c": case "b704":
-      case "dc10": case "md11": case "belugaxl": case "c929": case "c939": case "an8": case "an10": case "an12":
+      case "dc1010": case "dc1040": case "dc10": case "md11": case "belugaxl": case "c929": case "c939": case "an8": case "an10": case "an12":
       case "an22": case "an70": case "an71": case "an72": case "an74": case "an124": case "an178":
       case "b779": case "b77f": case "b78x": case "b763f":
       case "a338": case "a339": case "a359": case "dreamlifter": {
@@ -82,7 +82,7 @@ function takeoffSupport(modelId, airplane, pivots, groups, smooth){
     auxiliary.push({leg, y:leg.position.y, dx:wing.x-hub.x, dy:hub.y-wing.y});
     if (level) trucks.push({joint:level, pitch:0, native:true});
   }
-  if (["dc10","md11","a342","a343","a345","a346"].includes(modelId))
+  if (["dc1040","dc10","md11","a342","a343","a345","a346"].includes(modelId))
     secondary(pivots.gear_center, pivots.level_center || pivots.wheel_center, pivots.level_center);
   if (["a380","b741","b742","b743","b74s","b744","dreamlifter"].includes(modelId)) for (const side of ["L","R"]){
     const level = pivots["level_body_"+side] || pivots["body_level_"+side];
@@ -322,7 +322,7 @@ async function fetchViewerJson(url){
 function loadData(){
   // 編輯器的本機暫存優先（讓「預覽」即時反映編輯結果）
   const local = localStorage.getItem("hangar_edit_" + MODEL_ID);
-  const url=`data/${MODEL_ID}.json?v=524.2`;
+  const url=`data/${MODEL_ID}.json?v=526`;
   if (local){
     try {
       const draft=JSON.parse(local);
@@ -344,7 +344,7 @@ function loadData(){
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetchViewerJson(`models/${MODEL_ID}.json?v=524.1`).catch(() => null)
+  fetchViewerJson(`models/${MODEL_ID}.json?v=526`).catch(() => null)
 ]).then(([DATA, MODEL]) => init(DATA, MODEL || { parts: {}, anchors: {}, meta: {} }))
   .catch(error => {
     console.error("Viewer initialization failed",MODEL_ID,error);

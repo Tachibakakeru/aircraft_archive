@@ -510,7 +510,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       hint.textContent=lang("載入艙內模型…","Loading interior…","機内を読み込み中…");
       hint.hidden=false;
       try {
-        if(!request)request=readJson("models/interiors/"+id+".json?v=524.1")
+        if(!request)request=readJson("models/interiors/"+id+".json?v=526.2")
           .then(m=>{build(m);model=m;});
         await request;
       }catch(e){
@@ -1037,7 +1037,7 @@ function executiveScreen(panel,model) {
         for(let j=-3;j<=3;j++)fill(white,200,H*.49+j*H*.105,80,4);
         fill("#ffbf00",95,H*.48,115,10);fill("#ffbf00",270,H*.48,115,10);
         text("1013",240,H*.98,aqua,22);
-      }else if(kind==="pfd"&&model.id==="dc10"){
+      }else if(kind==="pfd"&&model.id.startsWith("dc10")){
         // ADI horizon behind a physical circular mask. Link to the demo
         // controller like the side-stick cue, not a flight dynamics model.
         ctx.save();
@@ -1170,7 +1170,7 @@ function executiveScreen(panel,model) {
       }
     }
     if(on&&thr?.annunciation&&["pfd","eng","sys","engine1","engine2","engine3","engine4"].includes(panel.kind)){
-      const disc=panel.kind.startsWith("engine")||model.id==="dc10";
+      const disc=panel.kind.startsWith("engine")||model.id.startsWith("dc10");
       const w=disc?142:144,h=Math.min(27,H*.105);
       const x=panel.kind==="eng"&&!disc?W-76:240,y=disc?H*.24:h*.54;
       fill("#061724",x-w/2,y-h/2,w,h);

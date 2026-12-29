@@ -215,7 +215,7 @@ def _boeing(k,m,y,z):
 
 
 def _douglas(k,m,y,z):
-    dc=k=='dc10'
+    dc=k.startswith('dc10')
     xs=(-.064,0.,.064)
     b,p=Parts(),Parts()
     _rails(p,xs,y,z,.103,.213,.016)
@@ -248,13 +248,13 @@ def fit(k,m):
         p,b=parts(k,m,y,z)
         add(m,p,'Pedestal thrust tracks')
         _attached(m,b,'Power fittings')
-        mode='ga' if k in ('b762','b763','md11','dc10') else 'button'
+        mode='ga' if k in ('b762','b763','md11','dc10','dc1010','dc1040') else 'button'
         m['thrust']=dict(mode=mode,gates=[[0,'IDLE'],[1,'MAX']],reverse='lift')
     # Read the index from the pilot side. Keep the opposing inspection
     # view for finger paddles partly obscured by the forward handles.
     _,y,z=parent['pv']
     early=k in ('b762','b763')
-    offset=.242 if early else -.161 if k in ('md11','dc10') else -.135
+    offset=.242 if early else -.161 if k in ('md11','dc10','dc1010','dc1040') else -.135
     high=.555 if m['engines']==4 or k.startswith('b77') else .448
     m['views'].append(dict(eye=[0,y+high,z+(offset if early else .082)],
                            target=[0,y+.155,z-.015],fov=66))

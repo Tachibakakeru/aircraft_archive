@@ -11,7 +11,7 @@ let selected = [];      // 目前比較的機型 id 陣列
 const $ = id => document.getElementById(id);
 
 (async () => {
-  fleet = await (await fetch("data/fleet.json?v=524")).json();
+  fleet = await (await fetch("data/fleet.json?v=525")).json();
   fleet.aircraft.sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true, sensitivity: "base" }));
 
   const params=new URLSearchParams(location.search);
@@ -107,7 +107,7 @@ let diffOnly = false;
 
 async function loadData(id){
   if (dataCache[id]) return dataCache[id];
-  const d = await (await fetch(`data/${id}.json?v=524.2`)).json();
+  const d = await (await fetch(`data/${id}.json?v=526`)).json();
   dataCache[id] = d;
   return d;
 }
@@ -193,13 +193,13 @@ function silMeasure(file){
 async function renderTopCompare(){
   const host = $("cmp-top");
   if (!host) return;
-  if (!silData){ try { silData = await (await fetch("data/silhouettes.json?v=524")).json(); } catch { silData = {}; } }
+  if (!silData){ try { silData = await (await fetch("data/silhouettes.json?v=525")).json(); } catch { silData = {}; } }
   const COLORS = ["#3d95ff", "#ffb547", "#3fcf9a", "#a98bff"];
   const want = selected.slice();
   const items = (await Promise.all(want.map(async (id, i) => {
     const s = silData[id];
     if (!s || !s.span) return null;
-    const file = `assets/silhouettes/${s.s}.png?v=524`, b = await silMeasure(file);
+    const file = `assets/silhouettes/${s.s}.png?v=526`, b = await silMeasure(file);
     if (!b) return null;
     const mpp = s.span / (b.x1 - b.x0 + 1);   // 每個 PNG 像素代表幾公尺
     return { id, name: craftMeta(id).name, color: COLORS[i % COLORS.length], file, b, mpp, span: s.span, len: (b.y1 - b.y0 + 1) * mpp };
@@ -324,7 +324,7 @@ function renderTable(){
   selected.forEach(id => {
     const m = craftMeta(id);
     html += `<th scope="col"><div class="craft-head">
-      <img class="thumb" src="${m.thumb.split("?")[0]}?v=524" alt="${m.name}">
+      <img class="thumb" src="${m.thumb.split("?")[0]}?v=526" alt="${m.name}">
       <h2>${m.name}</h2>
       <div class="mfr">${m.manufacturer.toUpperCase()}</div>
       <div>

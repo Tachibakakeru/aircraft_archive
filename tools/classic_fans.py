@@ -3,7 +3,7 @@ Cowl openings, internal dress and actuation limits are illustrative.
 """
 from airframe_parts import *
 
-def front(center,tag,blade_count,radius,lip,outer,diam,depth,paint,mark=True,saddle=0):
+def front(center,tag,blade_count,radius,lip,outer,diam,depth,paint,mark=True,saddle=0,*,foil_width=None,shrouds=()):
     centre=Vector(center)
     def loc(x,y,z):return centre+Vector((-x,y,z))
     def rev(name,rows,mat,parent=None):
@@ -23,12 +23,14 @@ def front(center,tag,blade_count,radius,lip,outer,diam,depth,paint,mark=True,sad
         def row(t):
             out=[]
             for a in span(0,tau,12)[:-1]:
-                b=tau*i/blade_count+(.15-.069*t)*t+(.88-.22*t)*tau/blade_count*cos(a)
+                b=tau*i/blade_count+(.15-.069*t)*t+((.88-.22*t) if foil_width is None else foil_width-.066*t)*tau/blade_count*cos(a)
                 r=radius*(.229+.77*t)
                 x=.68-.137*t+.067*t*t+.112*cos(a)+.009*sin(a)
                 out.append(loc(x,r*cos(b),r*sin(b)))
             return out
         strip('Fan blade',[row(t) for t in span(0,1,12)],'graphite','engine',key,True,True)
+    for x in shrouds:
+        rev('Blade damper',[(.588,radius*x),(.627,radius*x+.004),(.656,radius*x)],'steel',key)
     if blade_count==36:
         rev('Part span shroud',[(.596,radius*.681),(.667,radius*.681)],'steel',key)
     # Turn the painted spiral with the cone; radius follows its curved profile.

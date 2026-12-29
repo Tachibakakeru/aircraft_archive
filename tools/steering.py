@@ -104,7 +104,7 @@ _MOUNTS={
     'an148 an158 an178':(0,4,0,.72),
     'atr42 atr422 atr423 atr4232 atr424 atr426 atr72':(-40,30,-50,.72),
     'b37m b38m b39m b3xm b736 b738 b739 b762 b763 b764 md11':(19,0,0,1),
-    'b737 dc10':(19,0,-15,1),
+    'b737 dc10 dc1010 dc1040':(19,0,-15,1),
     'b744 b748':(52,35,0,1),
     'b752 b753':(17,0,0,1),
     'b763f b77f dreamlifter':(43,0,0,1),
@@ -161,7 +161,7 @@ def closeup(key,joint):
     x,y,z=joint['pv']
     wall=abs(joint['ax'][0])>.5
     dx,dy,dz=(.39,.12,.14) if wall else (.14,.35,.14)
-    if key in ('b736','b37m','b3xm','b762','b763','b764','dc10'):
+    if key in ('b736','b37m','b3xm','b762','b763','b764','dc10','dc1010','dc1040'):
         dx,dy,dz=.28,.19,0
     elif key in ('b773','b77w'):
         dx,dy,dz=.16,.26,-.1

@@ -99,7 +99,7 @@ def X(s):
     return L/2-s
 
 
-def windows(side,layout=None):
+def windows(side,layout=None,*,post_margin=None):
     # The A350 mask wraps around a third pane. C919 has only two panes per side.
     # Coordinates are measured on the skin at constant sill / header elevations.
     if layout:
@@ -143,6 +143,9 @@ def windows(side,layout=None):
                 first,last=j==0,j==len(posts)-1
                 a=(0 if first else -.009) if backing else .044
                 b=1.009 if backing else .96
+                if backing and post_margin is not None:
+                    # Separate flange on each side of a structural post.
+                    a,b=post_margin,1-post_margin
                 a+=pad*(.24 if first else .48)
                 b-=pad*(1.7 if last else .48)
                 for col in range(25):

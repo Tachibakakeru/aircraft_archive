@@ -219,7 +219,10 @@ class Airliner(Interior):
             # into the cabin. Keep the sill and upper joints flush on both widths.
             outer=[(side*w,1.093+y,x) for x,y in arc(spacing,.654,.001,9)]
             offsets={m:len(b.groups[m][1]) for m in ('liner','pearl','edge')}
-            b.loft('liner',[outer,ring(.082,0),ring(.059,-.005),ring(.031,.003)],False)
+            # Keep reveal normals local to the moulding. Projecting its
+            # bevel directly to the four corners makes a star on a flat panel.
+            guard = [ring(.113,0),ring(.096,0)] if self.id in ('dc1010','dc1040') else []
+            b.loft('liner',[outer,*guard,ring(.082,0),ring(.059,-.005),ring(.031,.003)],False)
             b.loft('pearl',[ring(.031,.003),ring(.005,.029)],False)
             b.loft('edge',[ring(.005,.029),ring(0,.037),ring(.004,.043)],False)
             for m,offset in offsets.items():
@@ -415,6 +418,8 @@ class Airliner(Interior):
                 a.pad('edge',(x,.614,-.133),(.049,.063,.364),.021,0)
                 a.pad('ash',(x,.645,-.133),(.051,.023,.354),.011,0)
                 a.pin('alloy',x-sign*.026,.595,-.247,.012,-sign*.009,0)
+                if self.id in ('dc1010','dc1040'):
+                    self.douglas_armrest(a,x)
             for i in range(num):
                 x=tx(i+.5)
                 span=self.step-.054
@@ -432,7 +437,9 @@ class Airliner(Interior):
                                 for y,z,scale in profile])
                 back('suede' if deep else 'pearl',.01,.058,span+.014,.422)
                 back(s.fabric,-.042,.084 if deep else .066,span,.444)
-                a.pad(s.accent,(x,backtop-.089,-.012),(span*(.79 if tall else .867),.182,.075),.039,2,.019)
+                # The early DC-10 has its own deep headrest with upholstered ends.
+                if self.id != 'dc1010':
+                    a.pad(s.accent,(x,backtop-.089,-.012),(span*(.79 if tall else .867),.182,.075),.039,2,.019)
                 if tall:
                     for side in [-1,1]:
                         a.pad(s.accent,(x+side*span*.404,backtop-.09,-.045),(.052,.164,.093),.025,0,.011)
@@ -456,7 +463,7 @@ class Airliner(Interior):
                         a.pad(s.fabric,(x+sign1*span*.391,.705,-.05),(.069,.299,.053),.031,2,.012)
                     for y,z in ((.635,-.071),(.798,-.052)):
                         a.line('stitch',.002,(x-span*.31,y,z),(x+span*.31,y,z))
-                elif deep:
+                elif deep and self.id not in ('dc1010','dc1040'):
                     for i1 in (-1,1):
                         a.line('stitch',.0016,(x+i1*span*.317,.55,-.093),
                                (x+i1*span*.336,.718,-.065),(x+i1*span*.343,.911,-.042))

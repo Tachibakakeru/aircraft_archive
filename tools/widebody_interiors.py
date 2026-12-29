@@ -40,6 +40,8 @@ BAYS = {
     '773': Bay((.997,.34,.108,'cream',1.45),.492,1.737,.758,.431,'scoop',True),
     'xwing': Bay((1.052,.375,.127,'lavender',1.584),.48,1.763,.928,.47,'scoop',True),
     'dream': Bay((.991,.355,.138,'glow',1.537),.46,1.728,.711,.438,'scoop',True),
+    'domestic': Bay((.744,.281,.071,'cream',1.24),.498,1.717,.861,.315,'shelf'),
+    'orient': Bay((.766,.316,.081,'warm',1.28),.482,1.705,.981,.346,'video'),
     'ten': Bay((.771,.305,.056,'warm',1.253),.478,1.694,.935,.36,'video'),
     'eleven': Bay((.927,.322,.073,'cream',1.371),.481,1.71,.683,.401,'shelf'),
 }
@@ -73,6 +75,8 @@ FIT = {
     'b788': C('333',5.49,2.31,8,32,(.272,.467,.61),'dream','cloth','flax','straw',True),
     'b789': C('333',5.49,2.31,9,31,(.272,.467,.61),'dream','leather','atlantic','turquoise',True),
     'b78x': C('333',5.49,2.31,10,32,(.272,.467,.61),'dream','wing','slate','ocean',True),
+    'dc1010': C('242',5.69,2.23,8,34,(.233,.316,.512),'domestic','cloth','ochre','oxblood'),
+    'dc1040': C('252',5.69,2.23,9,32,(.256,.347,.51),'orient','cloth','navyseat','slate'),
     'dc10': C('252',5.69,2.23,8,32,(.253,.347,.508),'ten','leather','slate','oxblood'),
     'md11': C('333',5.69,2.26,9,31,(.263,.353,.508),'eleven','cloth','azure','skytrim',True),
 }
@@ -90,10 +94,11 @@ TRIM = {
     'b772':(.26,'cherry','navyseat','touch'), 'b773':(.206,'petrol','pearl','remote'),
     'b779':(.302,'glow','liner','slot'), 'b788':(.235,'straw','liner','keypad'),
     'b789':(.251,'turquoise','pearl','touch'), 'b78x':(.292,'skytrim','coal','remote'),
+    'dc1010':(0,'cherry','bone','cloth'), 'dc1040':(0,'slate','ash','cloth'),
     'dc10':(0,'cherry','bone','cloth'), 'md11':(.184,'azure','ash','keypad'),
 }
 DECKS = {'wbairbus':'a332 a333 a338 a339 a342 a343 a345 a346', 'wbmodern':'a359 a35k a380 b788 b789 b78x',
-         'wbboeing':'b744 b748 b772 b773 b772er b77l b77w b779', 'wblegacy':'b762 b763 b764 dc10 md11'}
+         'wbboeing':'b744 b748 b772 b773 b772er b77l b77w b779', 'wblegacy':'b762 b763 b764 dc10 dc1010 dc1040 md11'}
 
 
 def close_recesses(kit):
@@ -175,6 +180,23 @@ class Widebody(Airliner):
         a,b,c=map(int,self.s.layout)
         l,r=self.aisles
         return [(-1,a,l-self.aisle/2),(1,b,l+self.aisle/2),(1,c,r+self.aisle/2)]
+
+    def douglas_armrest(self,a,x):
+        # Recessed pneumatic audio fittings. Period finishes, not an
+        # airline-specific equipment manifest. All offsets are row-local.
+        pw=self.id=='dc1040'
+        trim='navyseat' if pw else 'oxblood'
+        a.pad(trim,(x,.662,-.076),(.047,.019,.218),.019,1,.007)
+        a.pad('alloy',(x,.656,-.245),(.042,.006,.104),.013,1)
+        for side in (-1,1):
+            a.pin('ink',x+side*.008,.658,-.278,.005,.003,1)
+        if pw:
+            for z in (-.253,-.218):
+                a.pad('bezel',(x,.662,z),(.028,.007,.021),.004,1)
+                a.box('ivory',(x,.666,z),(.004,.002,.013))
+        else:
+            a.pin('bezel',x,.659,-.231,.014,.006,1)
+            a.box('bone',(x,.666,-.237),(.003,.002,.011))
 
     def repeat(self,kit,name,offsets):
         if name=='Sidewall' and not self.dimmable:
@@ -277,7 +299,7 @@ class Widebody(Airliner):
                 b.box('ash',(x,.778,.155),(tw-.033,.003,.003))
                 for d in (-1,1):
                     b.box('alloy',(x+tw*.32*d,.778,.158),(.024,.02,.008))
-        elif k in ('b762','dc10'):
+        elif k in ('b762','dc10','dc1010','dc1040'):
             # Traditional plain tray with exposed corners and metal edging.
             for d in (-1,1):
                 b.box('alloy',(x+d*(tw*.5-.022),.772,.156),(.012,.164,.005))
@@ -293,7 +315,11 @@ class Widebody(Airliner):
         if s.ife and top<1.115:
             a.pad(shell,(x,1.012,.071),(span*.894,.199,.056),.027)
         if mode=='cloth':
-            a.pad(s.accent,(x,top-.026,.054),(span*.676,.105,.128),.019)
+            if self.id in ('dc1010','dc1040'):
+                # Rear pad ends just below the roll of the headrest cover.
+                a.pad(s.fabric,(x,top-.049,.062),(span*.668,.095,.109),.031,2,.017)
+            else:
+                a.pad(s.accent,(x,top-.026,.054),(span*.676,.105,.128),.019)
             a.pin('bezel',x,.94,.116,.021,.014)
             a.pad('chrome',(x,.932,.124),(.016,.061,.013),.006)
         else:
@@ -340,6 +366,16 @@ class Widebody(Airliner):
                 a.box('alloy',(x+.092,.918,.124),(.028,.01,.005))
                 a.box('ink',(x+.092,.918,.127),(.018,.006,.003))
         for side in (-1,1):
+            if self.id in ('dc1010','dc1040'):
+                # The standard straight bolster cuts across the inclined rolls.
+                # Turn each end into the backing and follow the cushion in Z.
+                pw=self.id=='dc1040'
+                u=x+side*span*(.414 if pw else .384)
+                a.loft(s.fabric,[[(u+scale*dx,y,z+scale*dz) for dx,dz in arc(
+                    span*(.146 if pw else .172),.048,.022,6)] for y,z,scale in
+                    [(.527,-.079,.54),(.541,-.089,.89),(.56,-.09,1),(.637,-.076,1),
+                     (.707,-.062,1),(.799,-.05,1),(.849,-.043,.95),(.879,-.032,.57)]])
+                continue
             u=x+side*span*.335
             a.line(piping,.0025,(u,.515,-.087),(u,.632,-.077),(u,.832,-.046))
             if s.seat in ('cloth','rib'):
@@ -375,6 +411,18 @@ class Widebody(Airliner):
                 a.pad(s.accent,(x+side*span*.345,top-.078,-.079),(.063,.127,.087),.031,2,.021)
 
         self.passenger_fittings(a,x,span,top)
+
+    @staticmethod
+    def headrest_cover(a,x,width,top,finish,front,lip,crown):
+        # Trace the pad's shoulder in section. Keep the inside face of the
+        # cloth clear of the upholstery all the way around the bend.
+        y=top+crown
+        profile=[(y-.131,front,0,-1),(y-lip,front,0,-1),
+                 (y-lip*.25,front+lip*.3,.707,-.707),(y,front+lip,1,0),
+                 (y,.012,1,0),(y,.064,1,0),(y-.002,.084,1,0)]
+        a.loft(finish,[[(x+side*width*.5,cy+ny*d,cz+nz*d)
+                        for side,d in [(1,.0006),(1,.0034),(-1,.0034),(-1,.0006)]]
+                       for cy,cz,ny,nz in profile])
 
     def passenger_fittings(self,a,x,span,top):
         """Fit hardware to the actual seat kit before instancing the row."""
@@ -484,6 +532,33 @@ class Widebody(Airliner):
             for j in range(6):
                 a.box('fog',(x-.026+.017*j,.928,.148),(.01,.009,.005))
             a.pin('chrome',x+.089,.928,.146,.013,.004)
+        if k=='dc1010':
+            # Early wide paired seats. Sculpted cushion with transverse
+            # seam rolls and a short fabric antimacassar.
+            a.pad('ochre',(x,top-.101,-.046),(span*.876,.207,.108),.047,2,.026)
+            # Cloth channels follow the actual inclined cushion and
+            # roll into side bolsters rather than floating over it.
+            for j in range(5):
+                y=.578+j*.062
+                z=-.094+(y-.552)*.029/.155 if y<.707 else -.065+(y-.707)*.023/.187
+                a.loft('oxblood',[[(x+span*t,y+v,z+u+.14*v+.005*(t/.312)**4)
+                    for v,u in arc(.056,.025,.012,4)] for t in (-.312,-.298,-.244,0,.244,.298,.312)])
+            for side in (-1,1):
+                a.pad('cherry',(x+side*.361*span,top-.108,-.103),(.063,.151,.073),.029,2,.017)
+            self.headrest_cover(a,x,span*.508,top,'cream',-.100,.026,.0025)
+        if k=='dc1040':
+            for side in (-1,1):
+                a.pad('slate',(x+side*.336*span,top-.083,-.088),(.081,.16,.079),.037,2,.016)
+            for j in range(-2,3):
+                # Curved upholstered gores follow the seat profile up to the
+                # lower lip of the headrest. Piping ends at the same join.
+                u=x+span*.143*j
+                sections=[(.552,-.094),(.62,-.0813),(.707,-.065),(.796,-.054),(.864,-.046)]
+                a.loft('navyseat',[[(u+dx,y,z+dz-.003) for dx,dz in arc(span*.136,.022,.010,4)]
+                                    for y,z in sections])
+                if j!=2:
+                    a.line('slate',.0018,*[(u+span*.0715,y,z-.001) for y,z in sections])
+            self.headrest_cover(a,x,span*.474,top,'pearl',-.0495,.019,.002)
         if k in ('b744','b748','a346','b772','b773','md11','dc10'):
             # Removable centre cloth draped over the top of the bolster.
             cover={'b744':'ash','b748':'ash','a346':'fog','b772':'bone',
@@ -558,6 +633,15 @@ class Widebody(Airliner):
             contour=face+[(x-.018,y+.009) for x,y in reversed(face)]
             sweep('liner',[(sign*x,y) for x,y in contour],dz*.5-.009)
             y=height+bp.drop*(.319 if shelf else .771)
+            if self.id in ('dc1010','dc1040'):
+                # Keep the period trim rail on the fixed centre rack, well
+                # away from the travelling side locker.
+                yy=height+bp.drop*.78
+                xx=w-.052*((yy-height-.083)/(bp.drop-.083)-.42)**2
+                b.box('oxblood' if self.id=='dc1010' else 'navyseat',
+                      (sign*xx,yy,0),(.007,.025 if self.id=='dc1010' else .043,dz-.023))
+                for t in (-1,1):
+                    b.box('chrome',(sign*(xx+.002),yy+.029*t,0),(.006,.004,dz-.023))
             b.pad('ash',((w-.002)*sign,y,0),(.017,.045,.186),.012,0)
             b.pad('pearl',((w+.008)*sign,y,0),(.013,.031,.155),.009,0)
             b.box('chrome',((w+.017)*sign,y+.005,0),(.007,.009,.116))
@@ -595,7 +679,8 @@ class Widebody(Airliner):
         for x in self.aisles:
             for side,start in [(1,z),(-1,self.end)]:
                 for j in range(20):
-                    a.pad('slate' if j%2 else 'runner',(x+(j-9.5)*.036,.935,start+side*(.038+j%2*.032)),
+                    cloth=('oxblood' if j%2 else 'cherry') if self.id=='dc1010' else ('slate' if j%2 else 'runner')
+                    a.pad(cloth,(x+(j-9.5)*.036,.935,start+side*(.038+j%2*.032)),
                           (.054,1.811,.061),.023,1)
                 a.pad('edge',(x,1.932,start+side*.041),(.293,.094,.078),.026)
                 a.box('green',(x,1.932,start+side*.084),(.247,.044,.008))
@@ -666,7 +751,7 @@ class Widebody(Airliner):
         key=self.id
         name=next(n for n,group in DECKS.items() if key in group.split())
         head=import_module('deck_'+name).build(self,key)
-        assert len(self.views)==5 and sum(j["channel"]!="steer" for j in self.rig)==(19 if key=="dc10" else 7)
+        assert len(self.views)==5 and sum(j["channel"]!="steer" for j in self.rig)==(19 if key.startswith("dc10") else 7)
         assert any(j["channel"]=="steer" for j in self.rig)
         self.cabin()
         if self.dimmable:
@@ -685,12 +770,12 @@ class Widebody(Airliner):
         extra=[]
         if key in ('b744','b748','a380'):
             extra=import_module('wide_upper').build(self,key)
-        if key in ('a346','b779','dc10','md11'):
+        if key in ('a346','b779','dc10','dc1010','dc1040','md11'):
             extra=import_module('wide_special').build(self,key)
         self.view([.089,1.452,self.end-.329],[self.axis*.185,1.169,self.start],78)
         extra.append(('中央座區','Centre block','中央座席'))
-        if key=='dc10':
-            self.view([.501,1.221,1.285],[1.224,1.164,1.282],80)
+        if key.startswith('dc10'):
+            self.view([.48,1.374,1.292] if key!='dc10' else [.501,1.221,1.285],[1.224,1.164,1.282],80)
             extra.append(('飛航工程師','Flight engineer','航空機関士'))
         # Preserve the first eleven indices and all prior annex cameras.
         if hasattr(self,'detail'):

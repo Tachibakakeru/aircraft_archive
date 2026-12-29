@@ -217,3 +217,28 @@ blender -b -t 2 --python-exit-code 1 -P tools/check_executive_interiors.py -- b7
 走道數字為模型量測值。外觀內嵌區段與獨立內裝共用本型的椅組或沙發輪廓，外觀不重複裝入完整內裝。自動駕駛讀數、麥克風、慣導面板、頂板及工程師席部分設備供辨識，沒有模擬整套航電。
 
 機身再加密截面，分離上下方向舵及左右內外升降舵的轉軸。進氣唇、風扇、整流錐、內襯及排氣段分開建模，整流罩鎖扣隨罩移動。扇葉使用 [NASA 收錄 JT9D 技術報告](https://ntrs.nasa.gov/api/citations/19800016837/downloads/19800016837.pdf?attachment=true#page=9)的早期 -3A／-7 參考形式，46 片扭轉葉片配兩道阻尼凸台。未分別確證 -7A、-7J 和 -7R4G2 的葉型與片數，不能用展示模型辨識特定引擎批號。
+
+## DC-10-10 / DC-10-40 · v525
+
+[原廠 DC-10 機場規劃手冊](https://www.boeing.com/content/dam/boeing/v2/airports/acaps/DC10.pdf#page=10) 的 PDF 頁 10 是重量和客位表，頁 12–13、16–17 是兩型外形，頁 18–19 是地面姿態，頁 20 起列出客艙選配。尺寸以公尺、重量以公斤記錄。兩型主輪距 10.67、軸距 22.07、機身寬 6.02。-40 表中空重 270,213 磅是 JT9D-59A 的數值，依註減 515 磅再換算，JT9D-20 約 122,333 公斤。[NASA 表 2](https://ntrs.nasa.gov/api/citations/19780002092/downloads/19780002092.pdf#page=15) 是選用發動機的海平面靜推力基準。航程採[機型資料的典型載重值](https://en.wikipedia.org/wiki/McDonnell_Douglas_DC-10)，不同載重與油箱會改變航程。
+
+| 項目 | dc1010 | dc1040 |
+|---|---|---|
+| 長 × 展 × 高 | 55.55 × 47.35 × 17.53 | 55.54 × 50.39 × 17.55 |
+| 客機 MTOW、原廠座位範例 | 195,045、270 席 | 251,744、255 席 |
+| 引擎與推力指示 | GE CF6-6D、40,100 lbf、N1 | 普惠 JT9D-20、49,400 lbf、EPR |
+| 引擎細部 | 短風扇罩，尾管外徑較平均 | 翼下搭架與套筒加長，尾部進氣口與風扇段外擴 |
+| 主架 | 兩組四輪主架，無中央輪艙 | 兩組四輪主架，另有前收雙輪中央架 |
+| 客艙展示 | 2+4+2、34 吋、8 排、64 席，橫向椅背襯墊 | 2+5+2、32 吋、9 排、81 席，深藍直紋、側墊、白色椅巾 |
+
+- -10 的機首、客門分隔及 GE 後段分別參照 [N119AA](https://commons.wikimedia.org/wiki/File:N119AA_DC-10-10_American_Airlines_ORD_24DEC86_%2812714457895%29.jpg)、[N161AA](https://commons.wikimedia.org/wiki/File:American_Airlines_DC-10-10_%28N161AA_162_46942%29_%289477383754%29.jpg)、[N103AA](https://commons.wikimedia.org/wiki/File:N103AA_American_DC-10-10_at_KSFO.jpg)。[N450AX](https://commons.wikimedia.org/wiki/File:McDonnell_Douglas_DC-10-10_N450AX_T-910_flight_deck.JPG) 已改裝為消防機，用來比對駕駛艙。
+- -40 選用[西北航空歷史中心](https://northwestairlineshistory.org/aircraft-mcdonnell-douglas-dc10/)的長程構型。比對[西北東方航空側視](https://commons.wikimedia.org/wiki/File:Northwest_Orient_DC-10-40_%286142354648%29.jpg)及[西北航空斜前視](https://commons.wikimedia.org/wiki/File:McDonnell_Douglas_DC-10-40,_Northwest_Airlines_JP6455468.jpg)。[N141US](https://www.planespotter.org/?aid=13005&app=aircraft&pid=view) 可核對首飛年份。[OH-LHA](https://commons.wikimedia.org/wiki/File:DC10_OH-LHA_cockpit.jpg) 是 -30，僅用於三人座艙共通配置。各張原照的作者與授權見[來源清單](../../assets/reference/ATTRIBUTION.md)。
+- 兩款共用壓力艙基本斷面、機組位置、操縱盤與部分工程師面板。另建三發短艙剖面、尾管、引擎儀表標記、工程師席燈列、機腹、客窗分段、腰線及客艙。保留原有 dc10 的 -30 機體。前後客門的色帶跟隨活動面，翼面和腹部從實際收放行程檢驗。
+- 座距和內裝是分段示例，機身內另展示五排。機身條紋不含航空公司商標。客窗封堵位置、扇葉數、支管細節、工程師面板、6.4 度輪架俯仰、引擎表針讀數和開關行程有示意成分，不能當成特定註冊號的維修或飛行資料。
+
+### DC-10 第二輪 v526
+
+- [DC-10-40 飛航手冊，第 197 頁](https://randomflightdatabase.fr/docs/Manuel%20Aviation/DC10/dc10fcom1976.pdf#page=197) 和 [DC-10-10 調查附件](https://news.ncac.mn/uploads/bookSubject/2022-08/6306e5c49c368.pdf#page=157) 供分段舵面構型比對。兩組方向舵各有第二條鉸鏈，升降舵每側兩片。模型以同一組輸入帶動，前後段 19° 加 11°、升降舵 22° 為展示行程，未模擬液壓冗餘、空速限制或失效模式。
+- 對照兩型原廠外形圖及上列實拍，修整機鼻、雷達罩接縫、風擋雨刷、尾發動機進氣道與機背過渡，保留各自的 CF6／JT9D 罩體、管線和機身色帶。支座與安裝面為裝配交接。管路、貨艙燈、導軌、起落架線束依可見結構示意。
+- 參照 [2000 年 DC-10-40D 實拍](https://commons.wikimedia.org/wiki/File:DC10cockpit.jpg) 修整中央顯示、起落架選擇器和三發機組佈局。-40D 僅供同系列對照。保留西北航空 JT9D-20 示意機，與原有 -30 參考照分開標註。-10 有三組輪燈，-40 另有中央輪燈。面板刻字、開關、廚房抽屜與烤箱為靜態細節。
+- 客艙分段保留各自座位與間距。分開建模橫向襯墊與縱向滾邊、頭枕、單旋鈕和雙按鍵扶手。下艙廚房採兩種不同設備配置展示選配差異。面料及廚房設備不代表某一特定航班或機號。

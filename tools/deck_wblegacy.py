@@ -14,6 +14,8 @@ DECKS = {
     'b762': ('767-200', 'EFIS / EICAS'),
     'b763': ('767-300', 'EFIS / EICAS'),
     'b764': ('767-400ER', 'LCD / EICAS'),
+    'dc1010': ('DC-10-10', 'CF6-6D · ADI / HSI · Flight Engineer'),
+    'dc1040': ('DC-10-40', 'JT9D-20 · ADI / HSI · Flight Engineer'),
     'dc10': ('DC-10-30', 'ADI / HSI · Flight Engineer'),
     'md11': ('MD-11', 'Electronic Instrument System'),
 }
@@ -443,6 +445,29 @@ def large_displays(o,a,z,boeing):
             key(a,.049*s,.9,z,.026)
 
 
+def dc_legend(a,x,y,z,legend,step=.0022):
+    """Raised lettering below the needles, also used on the FE switch cards."""
+    strokes = {
+        'E': ('111','100','111','100','111'), 'P': ('111','101','111','100','100'),
+        'R': ('111','101','111','110','101'), 'N': ('1001','1101','1111','1011','1001'),
+        '1': ('010','110','010','010','111'), '2': ('110','001','010','100','111'),
+        '3': ('110','001','010','001','110'), 'G': ('111','100','101','101','111'),
+        'T': ('111','010','010','010','010'), 'F': ('111','100','111','100','100'),
+        'A': ('010','101','111','101','101'), 'C': ('111','100','100','100','111'),
+        'U': ('101','101','101','101','111'), 'L': ('100','100','100','100','111'),
+        'Y': ('101','101','010','010','010'), 'H': ('101','101','111','101','101'),
+        'D': ('110','101','101','101','110'), 'S': ('111','100','111','001','111'),
+        'O': ('111','101','101','101','111'), 'I': ('111','010','010','010','111')
+    }
+    origin = x-step*(sum(len(strokes[c][0])+1 for c in legend)-2)*.5
+    for c in legend:
+        for row,bits in enumerate(strokes[c]):
+            for col,v in enumerate(bits):
+                if v=='1':
+                    a.box('ivory',(origin+col*step,y+(2-row)*step,z),(step*.98,step*.98,.001))
+        origin+=step*(len(strokes[c][0])+1)
+
+
 def dc_panel(o,a,z):
     # 3 x 4 engine gauges, separate standby column and flap/gear cluster.
     for j in range(4):
@@ -451,7 +476,27 @@ def dc_panel(o,a,z):
             # deflections, not calibrated engine or fuel-flow readings.
             x,y=i*.081,.943-.081*j
             needle=Parts()
+            pw=o.id=='dc1040'
             gauge(a,x,y,z,.038,3.68-.12*j,needle=needle)
+            if o.id in ('dc1010','dc1040'):
+                # A separate rotating pointer above each calibrated arc.
+                # Pressure-ratio references on PW, fan-speed bugs on GE.
+                dc_legend(a,x,y+.013,z+.0127,('EPR' if pw else 'N1','EGT','N2','FF')[j])
+                if not j:
+                    for u in range(3 if pw else 1):
+                        t=(.83-.23*u if pw else .485)
+                        a.pin('amber',x+.034*cos(t),y+.034*sin(t),z+.012,.0029,.003)
+                    a.pad('bezel',(x,y+.051,z+.005),(.066,.019,.012),.004)
+                    dc_legend(a,x,y+.051,z+.012,'E'+str(i+2),.0024)
+                # Different reference arcs for the pressure ratio and fan rpm
+                # instruments. Keep all paint behind the live needle plane.
+                t0=((.39 if pw else .71),.57,.66,.32)[j]
+                for t,col in [(t0+.04,'red'),(t0+.17,'amber')]:
+                    a.loft(col,[[(x+r*cos(u),y+r*sin(u),z+h)
+                        for u,r in ((t,.034),(t+.105,.034),(t+.105,.037),(t,.037))]
+                        for h in (.012,.013)])
+                for sign in SIDES:
+                    a.pin('alloy',x+sign*.033,y-.033,z+.004,.0027,.003)
             o.joint(needle,f'Engine {i+2} needle {j+1}','power',
                     (x,y,z+.019),(0,0,1),(-4.12,-3.77,-3.46,-4.17)[j])
     for j in range(3):
@@ -459,7 +504,28 @@ def dc_panel(o,a,z):
     for j in range(5):
         key(a,-.154,.728+.053*j,z,.032)
         key(a,.16,.744+.048*j,z,.03)
-    gear(a,.261,.841,z)
+    if o.id=='dc1040':
+        # Knurled red handle and center-leg annunciator. Don't bury a second
+        # black roller inside the handle or run the spindle into a lamp.
+        a.pad('bezel',(.261,.83,z),(.039,.151,.012),.016)
+        a.rod('alloy',(.261,.802,z),(.261,.786,z+.058),.008)
+        a.pin('red',.231,.786,z+.059,.016,.06,0)
+        for dx in (-.02,0,.02):
+            a.pin('red',.258+dx,.786,z+.059,.018,.006,0)
+        for dx,dy in ((0,.973),(-.017,.947),(.017,.947),(0,.921)):
+            key(a,.261+dx,dy,z,.021,'rubber','green')
+    else:
+        gear(a,.261,.841,z)
+    if o.id in ('dc1010','dc1040'):
+        a.pad('bezel',(.261,.692,z+.006),(.114,.063,.014),.007)
+        for j in range(2 if o.id=='dc1010' else 3):
+            u=.228+j*(.066 if o.id=='dc1010' else .033)
+            a.pin('alloy',u,.699,z+.013,.011,.009)
+            a.pin('charcoal',u,.699,z+.022,.007,.005)
+        dc_legend(a,.261,.674,z+.014,'GEAR',.0017)
+        for s in SIDES:
+            for j in range(4):
+                a.pin('chrome',s*.128,.695+.081*j,z,.003,.004)
     gauge(a,.174,.675,z,.039,1.76)
     for s in SIDES:
         x=s*.637
@@ -547,6 +613,22 @@ def instruments(o,boeing,dc,panel,cap):
             for j in range(3):
                 for n in range(4):
                     key(a,x+s*(n*.031-.078),1.073+.032*j,-.517,.025)
+    if o.id in ('dc1010','dc1040'):
+        # Recessed function legends and separate side selector modules.
+        # The simulator MCP texture remains clear of the selector guards.
+        for s in SIDES:
+            x=s*(half+.109)
+            for u in (-1,1):
+                dc_legend(a,x+u*.048,1.131,-.509,'HDG' if u<0 else 'CRS',.00255)
+                for t in range(7):
+                    r=.42*(t-3)
+                    a.pin('ivory',x+u*.056+.024*sin(r),1.081+.024*cos(r),-.517,.0012,.003)
+            for i in range(4):
+                a.pin('chrome',x+(-.091 if i%2 else .091),1.106+(.043 if i<2 else -.043),-.518,.003,.004)
+        for i in (-1,0,1):
+            x=i*.188
+            a.pad('bezel',(x,1.105,-.51),(.132,.014,.009),.003)
+            dc_legend(a,x,1.105,-.505,('IAS','HDG','ALT')[i+1],.0023)
     tilt(a,0,.024,-.022)
     screen(o,a,'mcp',0,1.157,-.509,2*half-.033,.028)
     o.save(a,'Flight guidance')
@@ -558,7 +640,7 @@ def engineer(o):
     a.pad('ash',(0,.04,-.05),(.938,1.185,.095),.023)
     for col in range(3):
         x=.304*(col-1)
-        a.pad('wbblue',(x,0,0),(.298,.992,.018),.012)
+        a.pad('wbslate' if o.id=='dc1040' else 'wbblue',(x,0,0),(.298,.992,.018),.012)
         for u in SIDES:
             for j in range(6):
                 a.pin('alloy',x+u*.138,.464-.182*j,.008,.004,.005)
@@ -585,9 +667,13 @@ def engineer(o):
         for y in (-.236,-.344):
             gauge(a,x,y,.011,.034,.28+x-y)
         rotary(a,x,-.441,.011,.015,'bone')
+    # Reserve the aft margin of the hydraulic bank for the handset.
+    # Leave the older Series 30 unchanged.
+    compact = o.id in ('dc1010','dc1040')
     for j in range(5):
         for i in range(3):
-            gauge(a,.215+.087*i,.013-.091*j,.011,.04,.75+.51*j+.05*i)
+            x = .205+.074*i if compact else .215+.087*i
+            gauge(a,x,.013-.091*j,.011,.035 if compact else .04,.75+.51*j+.05*i)
     a.box('rubber',(.305,.298,.013),(.249,.232,.012))
     for j in range(5):
         for i in range(5):
@@ -596,6 +682,41 @@ def engineer(o):
     for i in range(4):
         rotary(a,.195+i*.073,.115,.012,.012,'bone')
         rotary(a,.195+i*.073,-.448,.012,.012,'bone')
+    if o.id in ('dc1010','dc1040'):
+        # Service annunciators, annunciator test buttons, engineer's
+        # reference cards, and a separately dressed fuel selector bank.
+        pw=o.id=='dc1040'
+        for col in (-1,0,1):
+            x=.304*col
+            a.pad('wbslate',(x,.487,.016),(.239,.041,.012),.005)
+            for j in range(6 if pw else 4):
+                u=x+(j-(2.5 if pw else 1.5))*(.036 if pw else .055)
+                a.box('bezel',(u,.487,.026),(.031 if pw else .044,.028,.016))
+                a.box('amber' if j==col+2 else 'fog',(u,.487,.035),(.022,.008,.003))
+        for u in (-.444,-.16,.15,.447):
+            for j in range(3):
+                a.pin('alloy',u,-.372+j*.034,.009,.008,.014)
+        # Recessed switch guards, section legends and three-bus selector
+        # panel. No extra lamp / needle geometry in front of existing dials.
+        for x,title,y in [(-.304,'AC',.422),(0,'FUEL',-.091),(.304,'HYD',.068)]:
+            a.pad('charcoal',(x,y,.016),(.132,.025,.011),.005)
+            dc_legend(a,x,y,.022,title,.0033)
+        for j in range(3):
+            u=-.401+.096*j
+            a.pad('bezel',(u,.249,.016),(.067,.019,.011),.004)
+            dc_legend(a,u,.249,.022,'GEN'+str(j+1),.0025)
+        for x in (-.152,.152):
+            a.box('alloy',(x,0,.012),(.004,.973,.006))
+        for j in range(3):
+            x=.215+.087*j
+            a.pad('wbslate',(x,.157,.019),(.082,.027,.012),.003)
+            dc_legend(a,x,.157,.026,'ENG'+str(j+1),.0023)
+            if pw:
+                for h in (-1,1):
+                    a.rod('alloy',(x+h*.038,.19,.023),(x+h*.038,.416,.023),.003)
+            else:
+                for h in range(3):
+                    a.box('wbtrim',(x,.438+h*.006,.014),(.055,.002,.003))
     for v,_ in a.groups.values():
         v[:]=[(1.224-z,1.134+y,1.282+x) for x,y,z in v]
     a.pad('wbblue',(1.181,.288,1.286),(.268,.576,.926),.033,1)
@@ -610,6 +731,33 @@ def engineer(o):
     a.pad('wbpile',(.389,.772,1.304),(.083,.704,.433),.041,0)
     for s in SIDES:
         a.pad('suede',(.563,.705,1.304+s*.236),(.397,.069,.071),.023,1)
+    if o.id in ('dc1010','dc1040'):
+        # Leave clearance for the earpieces and the coil ahead of the aft liner.
+        a.pad('bezel',(1.185,1.059,1.733),(.077,.24,.053),.018)
+        for dy in (-.091,.091):
+            a.pad('rubber',(1.139,1.059+dy,1.733),(.068,.063,.073),.023)
+        # Continuous helical cross sections keep the cord connected even
+        # at shallow angles to the engineer's work surface.
+        turns=12
+        coil=[]
+        for j in range(12*turns+1):
+            t=j*tau/12
+            coil.append([(1.091+.023*cos(pi*j/(turns*12))**2+(.014+.004*cos(u))*cos(t),.944-.309*j/(turns*12)+.004*sin(u),
+                          1.733+(.014+.004*cos(u))*sin(t)) for u in (n*tau/8 for n in range(8))])
+        a.loft('rubber',coil)
+        a.line('rubber',.004,(1.128,.635,1.733),(1.136,.629,1.716),(1.154,.62,1.688))
+        for j in range(3):
+            a.pad('bone',(1.072,.618+.006*j,1.608),(.167,.006,.144),.003)
+        for j in range(5):
+            a.box('wbslate',(1.071,.634,1.563+.019*j),(.129,.002,.002))
+        a.rod('amber',(.996,.639,1.111),(.996,.639,1.218),.004)
+        # A hanging handset needs a cradle, a cable strain relief and a
+        # continuous lead. Let the backboard carry the load.
+        a.pad('wbslate',(1.204,1.048,1.739),(.068,.323,.04),.018)
+        for h in (.98,1.144):
+            a.pad('alloy',(1.156,h,1.731),(.061,.022,.041),.008)
+        a.pin('charcoal',1.128,.937,1.733,.009,.032,1)
+        a.pin('rubber',1.154,.609,1.688,.011,.017,1)
     o.save(a,'Flight engineer')
 
 
@@ -753,7 +901,14 @@ def cockpit_trim(o,k,c,cap):
             a.pad('fog',(s*1.247,1.644,.195),(.117,.092,.119),.033)
             a.line('fog',.015,(s*1.226,1.613,.198),(s*1.133,1.604,.212),
                    (s*1.102,1.452,.184),(s*1.239,1.405,.139))
-            if k=='dc10':
+            if k=='dc1010':
+                # N450AX seat backs, retaining strap and stowage pouch.
+                a.pad('wbslate',(x,.861,.795),(.412,.487,.058),.048)
+                a.pad('ash',(x,1.173,.803),(.071,.268,.032),.014)
+                a.pad('charcoal',(x,.747,.852),(.275,.197,.079),.028)
+                a.line('rubber',.008,(x-.122,.831,.887),(x,.804,.896),(x+.122,.831,.887))
+                for h in SIDES:a.pin('chrome',x+.159*h,1.033,.821,.009,.007)
+            elif k.startswith('dc10'):
                 # The visible steel rear plate on the Finnair headrest.
                 for h in SIDES:
                     a.pin('chrome',x+.104*h,1.191,.8,.007,.009)
@@ -765,7 +920,7 @@ def cockpit_trim(o,k,c,cap):
                 a.pad('ivory',(x,.942,.809),(.214,.056,.013),.008)
                 for j in range(6):
                     a.box('rubber',(x,.731+j*.021,.812),(.211,.006,.013))
-    if k=='dc10':
+    if k.startswith('dc10'):
         # Clamp the engineer's pad and add the pencil guard at its edge.
         a.box('chrome',(1.161,.638,1.268),(.025,.012,.135))
         a.pin('rubber',1.16,.642,1.268,.011,.008,1)
@@ -776,7 +931,7 @@ def cockpit_trim(o,k,c,cap):
     if k=='b764':
         o.detail=('後頂板斷路器','Aft circuit breakers','後部ブレーカー',
                   [.034,1.297,.079],[.038,1.997,.761],71)
-    elif k=='dc10':
+    elif k.startswith('dc10'):
         o.detail=('工程師工作檯','Engineer work surface','機関士作業台',
                   [.598,1.114,1.198],[1.123,.662,1.303],69)
     else:
@@ -786,8 +941,9 @@ def cockpit_trim(o,k,c,cap):
 
 def build(o,k):
     deck,suite=DECKS[k]
-    boeing,dc=k.startswith('b'),k=='dc10'
+    boeing,dc=k.startswith('b'),k.startswith('dc10')
     panel,cap=('wbclay','wbcoffee') if boeing else ('wbblue' if dc else 'wbslate','ash')
+    if k=='dc1040':panel='wbslate'
     c=.599 if boeing else .637 if dc else .662
     shell(o,boeing,dc,c,cap)
     cockpit_trim(o,k,c,cap)

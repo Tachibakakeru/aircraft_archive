@@ -115,7 +115,7 @@ def collision(k, steps):
             required.update(('bin','blind','table'))
             if 'spoilers' in channels:required.add('spoilers')
             needles={name for name,j in joints.items() if ' needle ' in name and j['channel']=='power'}
-            assert len(needles)==(12 if k=='dc10' else 0)
+            assert len(needles)==(12 if k.startswith('dc10') else 0)
             assert len(base)==len(required)+1+len(needles)
             assert m['seats']==m['rows']*sum(map(int,m['layout']))
         else:

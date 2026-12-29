@@ -1,0 +1,652 @@
+{
+  "interior": "airliner",
+  "title": "McDonnell Douglas DC-10-10",
+  "sub": {
+    "zh": "DC-10-10 · 點選機體部位查看解說",
+    "en": "DC-10-10 · Select a part to explore",
+    "ja": "DC-10-10 · 部位を選んで解説を表示"
+  },
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ],
+  "parts": {
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "FUSELAGE",
+      "summary": {
+        "zh": "雙走道客艙採 2+4+2 分段展示，升降機連接客艙和下層廚房。從機身側面可看到四道向上收入艙內的客門。",
+        "en": "This cutaway shows a 2+4+2 twin-aisle cabin with lifts to a lower galley. Four passenger doors per side retract overhead.",
+        "ja": "客室は2+4+2の2通路の区画例。下層ギャレーへ昇降機でつながります。片側4か所の乗降扉は天井側へ格納されます。"
+      },
+      "specs": [
+        [
+          "座位配置",
+          "2 + 4 + 2"
+        ],
+        [
+          "典型載客量",
+          "270"
+        ],
+        [
+          "座位間距",
+          "34 in (Y)"
+        ],
+        [
+          "最大載客量",
+          "399"
+        ],
+        [
+          "機身寬度",
+          "6.02 m"
+        ]
+      ],
+      "fact": {
+        "zh": "原廠規劃範例為 270 席。展示艙的座距和配色依年代與業者有所不同。",
+        "en": "The planning example has 270 seats. Pitch and trim in the sample cabin varied by operator and era.",
+        "ja": "メーカーの計画例は270席です。客室の座席間隔や内装は年代や運航会社で異なります。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/dc10classic/series-3.jpg",
+          "author": "Ken Fielding",
+          "source": "https://commons.wikimedia.org/wiki/File:N119AA_DC-10-10_American_Airlines_ORD_24DEC86_(12714457895).jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "caption": {
+            "zh": "DC-10-10 · 機身 · Ken Fielding",
+            "en": "DC-10-10 · Fuselage · Ken Fielding",
+            "ja": "DC-10-10 · 胴体 · Ken Fielding"
+          },
+          "viewBox": [
+            69,
+            961,
+            2592,
+            706,
+            3194,
+            2129
+          ]
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "COCKPIT",
+      "summary": {
+        "zh": "左右座使用操縱盤，中央台有三支推力桿。飛航工程師坐在副駕駛後方，面向右側的系統面板。",
+        "en": "Two control wheels flank three thrust levers. The flight engineer sits behind the first officer facing the right-hand systems panel.",
+        "ja": "左右の操縦輪の間に推力レバーが3本並びます。航空機関士席は副操縦士の後ろにあり、右側の系統パネルに向いています。"
+      },
+      "specs": [
+        [
+          "駕駛艙機組員",
+          "3"
+        ],
+        [
+          "型號",
+          "General Electric CF6-6D"
+        ]
+      ],
+      "fact": {
+        "zh": "這款 CF6 以低壓轉子轉速（N1）為推力參考。推動推力桿組，觀察中央一列的二號引擎儀表。",
+        "en": "This CF6 uses low spool speed (N1) as its thrust reference. Move the levers together and watch the centre column for engine two.",
+        "ja": "CF6は低圧軸回転数（N1）を推力の目安にします。レバーを一緒に動かし、中央列の第2エンジン計器を確認できます。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/dc10classic/series-10.jpg",
+          "author": "Fireman1994 / Altair78",
+          "source": "https://commons.wikimedia.org/wiki/File:McDonnell_Douglas_DC-10-10_N450AX_T-910_flight_deck.JPG",
+          "license": "Public domain",
+          "licenseUrl": "https://commons.wikimedia.org/wiki/File:McDonnell_Douglas_DC-10-10_N450AX_T-910_flight_deck.JPG",
+          "caption": {
+            "zh": "DC-10-10 N450AX 改裝消防機駕駛艙 · Fireman1994 / Altair78",
+            "en": "DC-10-10 N450AX after tanker conversion · Fireman1994 / Altair78",
+            "ja": "消防機に改造されたDC-10-10 N450AXの操縦室 · Fireman1994 / Altair78"
+          }
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "WING",
+      "summary": {
+        "zh": "後掠主翼的前緣縫翼向前伸出，後緣襟翼向後下方展開，增加低速時的升力。",
+        "en": "Slats extend forward and trailing-edge flaps travel aft and down to increase lift at low speed.",
+        "ja": "低速時には後退翼の前縁スラットが前に、後縁フラップが後ろ下方に動き、揚力を増します。"
+      },
+      "specs": [
+        [
+          "翼展",
+          "47.35 m"
+        ]
+      ],
+      "fact": {
+        "zh": "從機翼後下方觀察襟翼滑軌整流罩。展開擾流板時，可看到翼面下方的作動機構。",
+        "en": "View the flap-track fairings from below and behind. Raise the spoilers to expose their linkages.",
+        "ja": "後ろ下からフラップ・トラック・フェアリングを確認できます。スポイラーを上げると内部のリンクが見えます。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/dc10classic/series-3.jpg",
+          "author": "Ken Fielding",
+          "source": "https://commons.wikimedia.org/wiki/File:N119AA_DC-10-10_American_Airlines_ORD_24DEC86_(12714457895).jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "caption": {
+            "zh": "DC-10-10 · 主翼 · Ken Fielding",
+            "en": "DC-10-10 · Wing · Ken Fielding",
+            "ja": "DC-10-10 · 主翼 · Ken Fielding"
+          },
+          "viewBox": [
+            1215,
+            972,
+            1921,
+            764,
+            3194,
+            2129
+          ]
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎",
+        "en": "Engine",
+        "ja": "エンジン"
+      },
+      "en": "TURBOFAN ENGINE",
+      "summary": {
+        "zh": "左右翼下各一具 General Electric CF6-6D，第三具裝在垂尾根部，編號為 2。",
+        "en": "One General Electric CF6-6D hangs under each wing. The remaining engine, number two, sits at the fin root.",
+        "ja": "左右の主翼下にGeneral Electric CF6-6Dを1基ずつ装備し、尾部の1基が第2エンジンです。"
+      },
+      "specs": [
+        [
+          "型號",
+          "General Electric CF6-6D"
+        ],
+        [
+          "數量",
+          "3"
+        ],
+        [
+          "單具推力",
+          "40,100 lbf"
+        ]
+      ],
+      "fact": {
+        "zh": "觀察 CF6 的短風扇罩、後方較細的核心機和尾錐。和 -40 相比，尾部進氣道外形較平直。",
+        "en": "Look for the short fan cowl, narrower core and exhaust cone. The tail inlet has a straighter profile than on the -40.",
+        "ja": "短いファンカウル、その後方の細いコア、排気コーンに注目。尾部ダクトの輪郭は-40より直線的です。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/dc10classic/series-3.jpg",
+          "author": "Ken Fielding",
+          "source": "https://commons.wikimedia.org/wiki/File:N119AA_DC-10-10_American_Airlines_ORD_24DEC86_(12714457895).jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "caption": {
+            "zh": "DC-10-10 · 引擎 · Ken Fielding",
+            "en": "DC-10-10 · Engine · Ken Fielding",
+            "ja": "DC-10-10 · エンジン · Ken Fielding"
+          },
+          "viewBox": [
+            856,
+            1123,
+            1030,
+            636,
+            3194,
+            2129
+          ]
+        },
+        {
+          "src": "assets/reference/dc10classic/series-3.jpg",
+          "author": "Ken Fielding",
+          "source": "https://commons.wikimedia.org/wiki/File:N119AA_DC-10-10_American_Airlines_ORD_24DEC86_(12714457895).jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "caption": {
+            "zh": "二號引擎進氣道 · Ken Fielding",
+            "en": "No. 2 intake duct · Ken Fielding",
+            "ja": "第2エンジンの吸気ダクト · Ken Fielding"
+          },
+          "viewBox": [
+            2176,
+            567,
+            949,
+            752,
+            3194,
+            2129
+          ]
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "VERTICAL STABILIZER",
+      "summary": {
+        "zh": "二號引擎進氣口在垂直尾翼的前緣下方。空氣沿近乎筆直的管道流入引擎。",
+        "en": "The number two intake is low on the fin’s leading edge. Air follows a nearly straight duct to the engine.",
+        "ja": "第2エンジンの吸気口は垂直尾翼前縁の下部にあり、ほぼ直線のダクトでエンジンにつながります。"
+      },
+      "specs": [
+        [
+          "機高",
+          "17.53 m"
+        ]
+      ],
+      "fact": {
+        "zh": "從斜後方看，上下兩組方向舵各有前、後兩段。拖動方向舵，前段先帶著後段一起偏轉，後段同時沿第二條鉸鏈向同側再偏一些。二號引擎的進氣道保持固定。",
+        "en": "Look from behind at an angle. Each rudder has two segments. The forward segment carries the aft one, which also deflects in the same direction about a second hinge. The No. 2 engine duct stays fixed.",
+        "ja": "斜め後ろから見ると、上下の方向舵はそれぞれ前後の二段に分かれています。前段が動くと後段も連動し、二つ目のヒンジで同じ側へさらに曲がります。第2エンジンの吸気ダクトは固定されています。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/dc10classic/series-4.jpg",
+          "author": "FotoNoir",
+          "source": "https://commons.wikimedia.org/wiki/File:American_Airlines_DC-10-10_(N161AA_162_46942)_(9477383754).jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "caption": {
+            "zh": "DC-10-10 · 垂直尾翼 · FotoNoir",
+            "en": "DC-10-10 · Vertical stabilizer · FotoNoir",
+            "ja": "DC-10-10 · 垂直尾翼 · FotoNoir"
+          },
+          "viewBox": [
+            59,
+            727,
+            1529,
+            1306,
+            4096,
+            2730
+          ]
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "HORIZONTAL STABILIZER",
+      "summary": {
+        "zh": "左右水平尾翼從機身尾段向外伸展，位置低於二號引擎。",
+        "en": "The horizontal tail projects from the aft fuselage below the number two engine.",
+        "ja": "水平尾翼は第2エンジンより低い位置で胴体後部から左右に伸びています。"
+      },
+      "specs": [
+        [
+          "水平尾翼翼展",
+          "21.69 m"
+        ]
+      ],
+      "fact": {
+        "zh": "每側升降舵分成內、外兩片。調整俯仰配平時，水平安定面連同升降舵一起改變角度。再拖動升降舵，比較後緣兩片相對於安定面的動作。",
+        "en": "There are inboard and outboard elevators on each side. Adjust pitch trim to move the whole stabilizer with its elevators, then move the elevators to see both trailing-edge panels deflect relative to the stabilizer.",
+        "ja": "左右の昇降舵はそれぞれ内側と外側に分かれています。トリム操作で水平安定板と昇降舵が一緒に動き、昇降舵を操作すると後縁の二枚が水平安定板に対して動きます。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/dc10classic/series-0.jpg",
+          "author": "GeorgeM757",
+          "source": "https://commons.wikimedia.org/wiki/File:N103AA_American_DC-10-10_at_KSFO.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "caption": {
+            "zh": "DC-10-10 · 水平尾翼 · GeorgeM757",
+            "en": "DC-10-10 · Horizontal stabilizer · GeorgeM757",
+            "ja": "DC-10-10 · 水平尾翼 · GeorgeM757"
+          },
+          "viewBox": [
+            0,
+            297,
+            661,
+            463,
+            1520,
+            1013
+          ]
+        }
+      ]
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "LANDING GEAR",
+      "summary": {
+        "zh": "左右主架各四輪，前架雙輪，共十輪。兩組主輪中間的機腹是連續的。",
+        "en": "Two four-wheel main trucks and two nose wheels make ten tyres. The belly between the main units is uninterrupted.",
+        "ja": "左右主脚に各4輪、前脚に2輪の計10輪。主脚の間の胴体下面には中央脚がありません。"
+      },
+      "specs": [
+        [
+          "主輪距",
+          "10.67 m"
+        ],
+        [
+          "軸距",
+          "22.07 m"
+        ],
+        [
+          "總機輪數",
+          "10"
+        ]
+      ],
+      "fact": {
+        "zh": "從機腹觀察左右輪架向內收起的過程，對照 -40 多出的中央輪艙。",
+        "en": "Watch the two main units retract inwards and compare the belly with the -40’s extra centre bay.",
+        "ja": "左右主脚が内側に格納される様子を下から見て、-40の中央脚庫と比べてください。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/dc10classic/series-4.jpg",
+          "author": "FotoNoir",
+          "source": "https://commons.wikimedia.org/wiki/File:American_Airlines_DC-10-10_(N161AA_162_46942)_(9477383754).jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "caption": {
+            "zh": "DC-10-10 · 起落架 · FotoNoir",
+            "en": "DC-10-10 · Landing gear · FotoNoir",
+            "ja": "DC-10-10 · 着陸装置 · FotoNoir"
+          },
+          "viewBox": [
+            1158,
+            1484,
+            1158,
+            816,
+            4096,
+            2730
+          ]
+        }
+      ]
+    },
+    "overview": {
+      "summary": {
+        "zh": "最早投入營運的 DC-10。與遠程型相比，翼展較短，機腹沒有中央主起落架。",
+        "en": "The first DC-10 to enter service has a shorter span and no centre main gear.",
+        "ja": "最初に就航したDC-10。長距離型より翼幅が短く、胴体中央に主脚がありません。"
+      },
+      "fact": {
+        "zh": "典型載重航程約 6,100 公里，最大載重時會縮短。機體尺寸以原廠機場規劃圖為準。",
+        "en": "Typical-load range is about 6,100 km and falls at maximum payload. Dimensions follow the manufacturer’s airport planning drawings.",
+        "ja": "標準的な搭載量での航続距離は約6,100 km。最大搭載時は短くなります。寸法はメーカーの空港計画資料によります。"
+      },
+      "bullets": [],
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "specs": [
+        [
+          "全長",
+          "55.55 m"
+        ],
+        [
+          "翼展",
+          "47.35 m"
+        ],
+        [
+          "機高",
+          "17.53 m"
+        ],
+        [
+          "典型載客量",
+          "270"
+        ]
+      ],
+      "images": [
+        {
+          "src": "assets/reference/dc10classic/series-3.jpg",
+          "author": "Ken Fielding",
+          "source": "https://commons.wikimedia.org/wiki/File:N119AA_DC-10-10_American_Airlines_ORD_24DEC86_(12714457895).jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "caption": {
+            "zh": "DC-10-10 · 整體外型 · Ken Fielding",
+            "en": "DC-10-10 · Overall profile · Ken Fielding",
+            "ja": "DC-10-10 · 全体外観 · Ken Fielding"
+          }
+        },
+        {
+          "src": "assets/reference/dc10classic/series-4.jpg",
+          "author": "FotoNoir",
+          "source": "https://commons.wikimedia.org/wiki/File:American_Airlines_DC-10-10_(N161AA_162_46942)_(9477383754).jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "caption": {
+            "zh": "DC-10-10 · 主起落架與尾段 · FotoNoir",
+            "en": "DC-10-10 · Main gear and aft body · FotoNoir",
+            "ja": "DC-10-10 · 主脚と後部胴体 · FotoNoir"
+          }
+        }
+      ]
+    },
+    "windshield": {
+      "summary": {
+        "zh": "從側面看，駕駛艙側窗下緣比客艙窗高。往機鼻方向，前風擋沿著機頭輪廓向內收。",
+        "en": "The cockpit side windows sit above the cabin window line. The front windscreens converge towards the nose.",
+        "ja": "操縦室の側窓は客室窓より高い位置にあり、前面窓は機首に沿って内側へ絞られています。"
+      },
+      "fact": {
+        "zh": "-10 和 -40 共用基本機鼻輪廓，辨型時再看尾部進氣道和中央主輪。",
+        "en": "The nose profile is shared. For identification, check the tail inlet and centre gear.",
+        "ja": "機首形状は共通です。型式の識別には尾部の吸気口と中央脚も確認します。"
+      },
+      "bullets": [],
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "specs": [
+        [
+          "機身寬度",
+          "6.02 m"
+        ]
+      ],
+      "images": [
+        {
+          "src": "assets/reference/dc10classic/series-3.jpg",
+          "author": "Ken Fielding",
+          "source": "https://commons.wikimedia.org/wiki/File:N119AA_DC-10-10_American_Airlines_ORD_24DEC86_(12714457895).jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "caption": {
+            "zh": "DC-10-10 · 駕駛艙外窗 · Ken Fielding",
+            "en": "DC-10-10 · Cockpit windows · Ken Fielding",
+            "ja": "DC-10-10 · コックピット窓 · Ken Fielding"
+          },
+          "viewBox": [
+            0,
+            937,
+            694,
+            555,
+            3194,
+            2129
+          ]
+        }
+      ]
+    },
+    "wingtip": {
+      "summary": {
+        "zh": "翼展 47.35 公尺，翼端沒有 MD-11 的上下翼尖小翼。",
+        "en": "The span is 47.35 m. The tips lack the MD-11’s upper and lower winglets.",
+        "ja": "翼幅は47.35 m。MD-11のような上下のウイングレットはありません。"
+      },
+      "fact": {
+        "zh": "相較於 -10，-40 每側加長約 1.52 公尺，左右合計增加 3.04 公尺。",
+        "en": "Each tip on the -40 extends about 1.52 m farther than the -10, adding 3.04 m overall.",
+        "ja": "-40は-10に比べて片側が約1.52 m、全幅で3.04 m長くなっています。"
+      },
+      "bullets": [],
+      "name": {
+        "zh": "翼尖與航行燈",
+        "en": "Wingtip and navigation lights",
+        "ja": "翼端と航法灯"
+      },
+      "specs": [
+        [
+          "翼展",
+          "47.35 m"
+        ]
+      ],
+      "images": [
+        {
+          "src": "assets/reference/dc10classic/series-4.jpg",
+          "author": "FotoNoir",
+          "source": "https://commons.wikimedia.org/wiki/File:American_Airlines_DC-10-10_(N161AA_162_46942)_(9477383754).jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "caption": {
+            "zh": "主翼外段方向與翼端輪廓 · FotoNoir",
+            "en": "Outer wing and tip profile · FotoNoir",
+            "ja": "主翼外側と翼端の輪郭 · FotoNoir"
+          }
+        }
+      ]
+    }
+  },
+  "specifications": {
+    "機組員與載客": [
+      [
+        "駕駛艙機組員",
+        "3"
+      ],
+      [
+        "座位配置",
+        "2 + 4 + 2"
+      ],
+      [
+        "典型載客量",
+        "270"
+      ],
+      [
+        "座位間距",
+        "34 in (Y)"
+      ],
+      [
+        "最大載客量",
+        "399"
+      ]
+    ],
+    "尺寸": [
+      [
+        "全長",
+        "55.55 m"
+      ],
+      [
+        "翼展",
+        "47.35 m"
+      ],
+      [
+        "機高",
+        "17.53 m"
+      ],
+      [
+        "機身寬度",
+        "6.02 m"
+      ],
+      [
+        "水平尾翼翼展",
+        "21.69 m"
+      ],
+      [
+        "主輪距",
+        "10.67 m"
+      ],
+      [
+        "軸距",
+        "22.07 m"
+      ]
+    ],
+    "發動機": [
+      [
+        "型號",
+        "General Electric CF6-6D"
+      ],
+      [
+        "數量",
+        "3"
+      ],
+      [
+        "單具推力",
+        "40,100 lbf"
+      ]
+    ],
+    "重量": [
+      [
+        "空重（OEW）",
+        "108,940 kg"
+      ],
+      [
+        "最大起飛重量（MTOW）",
+        "195,045 kg"
+      ],
+      [
+        "最大落地重量（MLW）",
+        "164,881 kg"
+      ],
+      [
+        "最大零燃油重量（MZFW）",
+        "151,954 kg"
+      ]
+    ],
+    "容量": [
+      [
+        "油箱容量",
+        "82,376 L"
+      ]
+    ],
+    "性能": [
+      [
+        "航程",
+        "6,100 km"
+      ]
+    ]
+  },
+  "sources": [
+    "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/DC10.pdf#page=10",
+    "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/DC10.pdf#page=12",
+    "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/DC10.pdf#page=20",
+    "https://www.aircraftrecognitionguide.com/mcdonnell-douglas-dc-10-md-11",
+    "https://ntrs.nasa.gov/api/citations/19780002092/downloads/19780002092.pdf#page=15",
+    "https://en.wikipedia.org/wiki/McDonnell_Douglas_DC-10"
+  ]
+}

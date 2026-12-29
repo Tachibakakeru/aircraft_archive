@@ -1597,3 +1597,18 @@ node tools/check_takeoff.cjs ../models_src/qa309/node_modules/three/build/three.
 
 - 四型選配與依據見 [747 Classic 逐型精修](arc-classic.md#四型逐架精修-v524)。沿用上方的重建順序。修改 `tools/arc_jumbo.py` 的座椅或沙發時，需同時重建 `tools/passenger_cabins.py` 安裝的外觀內嵌區段與獨立內裝。不可在已裝好座椅的模型上重複安裝。
 - `check_classic747.py` 需一次傳入四型，以驗證座椅幾何差異、上層排列、通道寬度、延長上層內襯、尾翼分段、風扇及全部輸出三角面。旋轉、滑移及安裝接點另用上方的動作檢查與姿態掃描驗證。
+
+## DC-10-10 與 DC-10-40（v525）
+
+構型、照片、座位數與示意限制見 [DC-10 雙型對照](arc-classic.md#dc-10-10--dc-10-40--v525)。保留原來的 dc10。以下從專案根目錄執行，BL 指 Blender 背景模式 `blender -b --factory-startup --python-exit-code 1 -P`。兩個 ID 各跑一次。
+
+1. 以 `BL tools/build_dc10_md11.py -- ID` 產生裸機。把裸機 `models/ID.json` 和 `models/blender/ID.blend` 依原相對路徑複製到新的暫存目錄，讓 `SKY_EQUIPMENT_BASE` 指向該目錄。不要拿已經有座椅的成品作為第二次輸入。
+2. 執行 `BL tools/fit_airlift_equipment.py -- ID` 嵌入座椅及行李櫃並匯出外部 GLB。獨立內裝另跑 `python tools/widebody_interiors.py ID` 和 `BL tools/export_executive_interiors.py -- ID`。
+3. 執行 `node tools/flight_poses.cjs THREE_JS QA/poses dc1010 dc1040`。THREE_JS 按 tools 目錄解析，QA 為驗證目錄。接著執行 `BL tools/sync_flight_motion.py -- QA dc1010 dc1040` 校正可攜檔，及 `BL tools/scan_flight_motion.py -- QA dc1010 dc1040` 檢查接觸。
+4. 以 `BL tools/check_classic_motion.py -- 100 dc1010 dc1040` 抽查起落架、翼面、尾舵、反推與開口。另逐項執行 `BL tools/檔名.py -- dc1010 dc1040`，檔名為 check_boeing_skin、check_engine_access、check_passenger_cabins、check_executive_interiors、check_interior_exports、check_interior_sightlines。
+5. `python tools/check_dc10_series.py` 檢查解碼後三角面、門上腰線、風扇、中央輪、機內外座椅、三語及參考圖。幾何集合比較只能辨識原樣複製，不能替代實拍、尺寸與視覺查核。機體改動後更新縮圖、剪影、盤點並執行全庫動作測試。
+
+### DC-10 第二輪驗收 v526
+
+- 保留上述流程。再執行 `BL tools/check_dc10_series.py`，在 Blender 中才會對四片方向舵與固定垂尾做 401 個位置的交叉檢查。手動檢視時分別看兩型的方向舵偏轉、內外升降舵和配平、三具發動機、客貨門、機腹、工程師席、頭枕及窗框。動作抽樣不能證明任意控制組合都無干涉。
+- 共用檢查以公尺長度還原網格尺寸，忽略名稱、顏色與位置，以量化頂點、索引和毫米尺度的外框分組。相同機件多次出現只算一次。此數值辨識原樣複用，不能量化所有輪廓的相似程度。來源和示意限制見 [雙型第二輪](arc-classic.md#dc-10-第二輪-v526)。

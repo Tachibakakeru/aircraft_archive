@@ -725,3 +725,13 @@ A320neo 與 A321neo 共用建模程式。使用 Blender 依序執行 `tools/buil
 
 - `tools/arc_jumbo.py` 同時供獨立內裝及 `tools/passenger_cabins.py` 的機身內嵌座艙取用本型椅組，兩種輸出必須同步重建。機體、內裝、動件重建順序見 `models/blender/README.md`，四型座位示例與近似處見 `models/blender/arc-classic.md`。
 - 分型檢查不能只比名稱、塗色或排數。另比對去除排距與材質的座椅幾何，量左右扶手淨距，檢查出口前後通道、樓梯及工程師席視野。更換短艙時檢查扇葉間距、排氣錐重疊與鎖扣是否跟隨整流罩。
+
+### DC-10 三發廣體與雙艙對照 v525
+
+- dc1010、dc10、dc1040 分別為 -10、-30、-40。共用 DC10／D10，連結與試驗要依模型 id。保留 -30 原有網址。本機圖鑑 258 型，其中 256 型機體、2 型概念示意，缺模 0。
+- 檢查 -10 沒有中央輪艙，-40 多出雙輪中央主架及前收時序。三具引擎的風扇、罩板、後段套筒與直通尾管、尾翼配平範圍都要驗。門上的色帶跟門片走。對照機身內嵌五排座椅與獨立客艙時，座位編排、間距和面料要一致。
+- 執行 `python tools/check_dc10_series.py`，另用 Blender 背景檢查全行程、機身開口與內裝視角。步驟見 `models/blender/README.md`，構型、原廠規格和照片見 `models/blender/arc-classic.md`。
+
+### DC-10 雙型第二輪驗收 v526
+
+- dc1010 與 dc1040 的上、下方向舵各有後段子鉸鏈，每側升降舵的兩片都要跟隨配平。重建後在 Blender 背景執行 tools/check_dc10_series.py，另以 tools/check_boeing_skin.py 驗證風擋和雷達罩接縫、門把和色帶、二號進氣道與壓力殼。兩型共用件比較須消除正規化機長差異。重建與檢查見 models/blender/README.md。

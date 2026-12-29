@@ -24,6 +24,8 @@ for name in ('b701','b701b','b702'):SIZES[name]=(44.22,12.8,39.88,15.95,6.73)
 for name in ('b703','b704'):SIZES[name]=(46.61,12.8,43.41,17.98,6.73)
 SIZES['b703c']=(46.61,12.8,44.42,17.98,6.73)
 SIZES['b727']=(46.68,10.36,32.92,19.28,5.72)
+SIZES['dc1010']=(55.55,17.53,47.35,22.07,10.67)
+SIZES['dc1040']=(55.54,17.55,50.39,22.07,10.67)
 SIZES['dc10']=(55.35,17.55,50.39,22.06,10.67)
 SIZES['md11']=(61.62,17.60,51.97,24.61,10.67)
 SIZES['q400']=(32.83,8.34,28.42,13.99,8.80)
@@ -195,7 +197,7 @@ def check(k,steps):
                 assert z>=-.0001,(key,t,z)
     rig.sweep(steps)
     adjacent=[('flaps','slats'),('cabin_doors','cargo_fwd'),('cabin_doors','cargo_aft'),
-              ('cabin_doors','lower_hold'),('lower_hold','cargo_aft')] if k=='a332' else []
+              ('cabin_doors','lower_hold'),('lower_hold','cargo_aft')] if k in ('a332','dc1010','dc1040') else []
     for a,b in adjacent+[('slats','reverse'),('slats','fan_cowl'),('flaps','ailerons'),('flaps','spoilers'),
                 ('gear','flaps'),('elevators','rudder'),('trim','elevators'),('trim','rudder'),('cabin_doors','cargo_bulk'),('pitch','spin'),('flaps','engine_access')]:
         if not {a,b}<=set(rig.channels):continue

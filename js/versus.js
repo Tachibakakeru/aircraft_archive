@@ -15,7 +15,7 @@ let idA = "b738", idB = "a320";
 let pickerA = null, pickerB = null;
 
 (async () => {
-  fleet = await (await fetch("data/fleet.json?v=524")).json();
+  fleet = await (await fetch("data/fleet.json?v=525")).json();
   fleet.aircraft.sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true, sensitivity: "base" }));
 
   const params = new URLSearchParams(location.search);
@@ -38,7 +38,7 @@ let pickerA = null, pickerB = null;
 
 async function loadData(id){
   if (dataCache[id]) return dataCache[id];
-  const d = await (await fetch(`data/${id}.json?v=524.2`)).json();
+  const d = await (await fetch(`data/${id}.json?v=526`)).json();
   dataCache[id] = d;
   return d;
 }
@@ -63,7 +63,7 @@ function renderPickers(){
 function craftHeadHtml(id){
   const m = craftMeta(id);
   return `<div class="vs-head">
-    <img class="vs-head-thumb" src="${m.thumb.split("?")[0]}?v=524" alt="${m.name}">
+    <img class="vs-head-thumb" src="${m.thumb.split("?")[0]}?v=526" alt="${m.name}">
     <h2>${m.name}</h2>
     <div class="vs-head-mfr">${m.manufacturer.toUpperCase()}</div>
     <a class="vs-head-link" href="viewer.html?model=${id}">3D ↗</a>

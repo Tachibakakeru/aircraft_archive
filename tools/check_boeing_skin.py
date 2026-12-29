@@ -1,4 +1,4 @@
-"""Blender background test of classic Boeing and DC-9 v2 skin, windows and cargo apertures."""
+"""Blender background test of classic Boeing and Douglas v2 skin, windows and cargo apertures."""
 import json,sys
 from pathlib import Path
 import numpy as np
@@ -7,7 +7,7 @@ from mathutils import Matrix, Vector
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from check_engine_access import geometry,tree,ROOT
 
-KEYS='b701 b701b b702 b703 b707 b703c b704 b721 b721c b721qc b727 b722a b722f dc91 dc92 dc9 dc94 dc95 md81 md80 md83 md87 md88 md90'.split()
+KEYS='b701 b701b b702 b703 b707 b703c b704 b721 b721c b721qc b727 b722a b722f dc91 dc92 dc9 dc94 dc95 md81 md80 md83 md87 md88 md90 dc1010 dc1040'.split()
 
 def aperture_count(edges):
     # The two halves meet at crown and keel. Open edges must trace exactly
@@ -85,6 +85,41 @@ def check_glass(k,m,body):
     assert len(frames)==(8 if k.startswith(('dc9','md8','md90')) else 10),(k,'frame count',len(frames))
 
 
+def check_dc10_glass(k, m, body):
+    cabin = m['parts']['fuselage']
+    cockpit = m['parts']['windshield'] + m['parts']['cockpit']
+    window = [e for e in cabin if e['name'].startswith('Cabin window')]
+    panes = [e for e in cockpit if e['name'].startswith(
+        ('Front windshield', 'Sliding side window', 'Aft quarter window', 'Rear side glass'))]
+    bands = [e for group in [cabin] + [s['e'] for s in m['surfaces']]
+             for e in group if e['name'].startswith('Cheatline')]
+    assert len(window) == (220 if k == 'dc1010' else 216)
+    assert len(panes) == 16 and len(bands) == 54
+    frames = []
+    for e in window + panes + bands:
+        obj = tree(*geometry([e]))
+        assert not body.overlap(obj), (k, 'skin', e['name'])
+        if e['name'].split('.')[0].endswith(('rim', 'seal')):
+            for other, name in frames:
+                assert not obj.overlap(other), (k, 'frame overlap', e['name'], name)
+            frames.append((obj, e['name']))
+    assert len(frames) == len(window)//2 + 8
+    all_meshes = [e for group in [*m['parts'].values(), *(s['e'] for s in m['surfaces'])] for e in group]
+    def layer(*prefix):
+        meshes = [e for e in all_meshes if e['name'].startswith(prefix)]
+        assert meshes, (k, prefix)
+        return tree(*geometry(meshes))
+    assert not layer('Cheatline').overlap(layer('Porthole', 'Door outline', 'Front windshield',
+        'Rear side glass', 'Sliding side', 'Aft quarter', 'Pull handle', 'Cabin window',
+        'Exit release', 'Door skin', 'Entry skin')), (k, 'stripe clipping')
+    assert not layer('Radome').overlap(layer('Front windshield', 'Sliding side', 'Aft quarter',
+        'Rear side glass')), (k, 'radome seam')
+    assert not layer('Fin duct').overlap(body), (k, 'tail inlet inside fuselage')
+    assert not layer('Porthole', 'Door outline', 'Hold latch', 'Pull handle').overlap(
+        layer('Door skin', 'Entry skin', 'Entry seal', 'Door seal')), (k, 'door furniture')
+    print(k, 'cabin windows', len(window)//2, 'cockpit panes', len(panes)//2, 'bands', len(bands))
+
+
 def check_skin(k):
     m=json.loads((ROOT/(k+'.json')).read_bytes())
     hull=m['parts']['fuselage']
@@ -97,7 +132,9 @@ def check_skin(k):
     # 3 lower hold doors + 2 gear wells, or 2 doors + 2 wells + 727 stairs.
     md=k.startswith(('md8','md90'))
     if md:doors=2 if k=='md87' else 3
-    expected=doors+5+int(freight)+int(md)
+    dc10 = k in ('dc1010','dc1040')
+    # On the -40 the central and wing gear cutouts share one opening.
+    expected=13 if dc10 else doors+5+int(freight)+int(md)
     worst=1
     for strip in shells:
         v,f=geometry([strip])
@@ -119,6 +156,10 @@ def check_skin(k):
         if len(dots):worst=min(worst,dots.min())
     assert worst>0,(k,'fold',worst)
     body=tree(*geometry(shells))
+    if dc10:
+        check_dc10_glass(k,m,body)
+        print(k,'openings',openings,'lowest cosine',round(float(worst),3))
+        return True
     check_glass(k,m,body)
     fixed=shells+[e for e in hull if e['name'].startswith(('Exit edge','Door jamb','Deck jamb','Deck sill','Window belt'))]
     fixed.extend(e for s in m['surfaces'] for e in s['e'] if e['name'].startswith('Window belt'))

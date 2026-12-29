@@ -140,6 +140,8 @@ def stairs(o):
 
 def lower_galley(o):
     p=Parts()
+    classic=o.id in ('dc1010','dc1040')
+    long_haul=o.id=='dc1040'
     enclosure(p,1.24,1.97,21,25.56,'edge','silk')
     # National Airlines photograph: twin narrow glazed doors and central control post.
     for s in (-1,1):
@@ -175,6 +177,24 @@ def lower_galley(o):
         for i in range(10):
             z=21.37+i*.44
             for y,h,m in ((.533,.984,'silk'),(1.379,.591,'alloy' if s<0 else 'silk')):
+                if classic and y>1 and s>0 and 1<=i<5:
+                    # Alternative service inserts in the same half-width galley bays.
+                    p.pad('alloy',(.717,y,z),(.045,h,.425),.026,0)
+                    if long_haul:
+                        p.pad('dark',(.688,y,z),(.02,.52,.393),.026,0)
+                        p.pad('ink',(.675,y-.018,z),(.009,.327,.284),.029,0)
+                        for d in (-1,1):
+                            p.pin('chrome',.632,y+.182,z+.136*d,.014,.05,0)
+                        p.line('chrome',.015,(.634,y+.182,z-.136),(.634,y+.182,z+.136))
+                        for j in range(6):
+                            p.box('alloy',(.677,y-.226,z+(j-2.5)*.051),(.006,.023,.028))
+                    else:
+                        for j in range(4):
+                            yc=y-.21+j*.14
+                            p.pad('shell',(.686,yc,z),(.023,.133,.409),.013,0)
+                            p.pad('dark',(.672,yc+.016,z),(.009,.059,.15),.018,0)
+                            p.box('chrome',(.663,yc+.031,z),(.012,.016,.112))
+                    continue
                 p.box(m,(s*.72,y,z),(.044,h,.426))
                 u=z+(-1)**i*.15
                 v=y+(.316 if y<1 else 0)
@@ -191,7 +211,7 @@ def lower_galley(o):
                 for j in range(5):
                     p.box('edge',(.637,1.842,z+j*.02),(.01,.056,.007))
     # Freestanding service trolley with a recessed worktop, castors and push bars.
-    x,z=.329,22.684
+    x,z=(.31,23.387) if long_haul else (.329,22.684)
     p.pad('alloy',(x,.511,z),(.334,.877,.784),.021,1)
     for s in (-1,1):
         p.box('shell',(x,.513,z+s*.394),(.302,.811,.022))
@@ -201,6 +221,10 @@ def lower_galley(o):
         p.line('chrome',.012,(x-.137,.933,z+s*.393),(x-.137,.977,z+s*.433),
                (x+.137,.977,z+s*.433),(x+.137,.933,z+s*.393))
         for d in (-1,1):
+            if classic:
+                p.box('alloy',(x+s*.118,.081,z+d*.312),(.068,.028,.105))
+                for t in (-1,1):
+                    p.box('chrome',(x+s*.118+t*.023,.059,z+d*.312),(.007,.043,.037))
             p.pin('rubber',x+s*.118-.019,.044,z+d*.312,.043,.038,0)
             p.pin('chrome',x+s*.118-.025,.044,z+d*.312,.017,.05,0)
     p.box('dark',(x,.954,z),(.294,.012,.716))
@@ -521,4 +545,4 @@ def test_lab(o):
 
 
 def build(o,k):
-    return {'a346':stairs,'dc10':lower_galley,'md11':tail_galley,'b779':test_lab}[k](o)
+    return {'a346':stairs,'dc1010':lower_galley,'dc1040':lower_galley,'dc10':lower_galley,'md11':tail_galley,'b779':test_lab}[k](o)

@@ -1,0 +1,667 @@
+{
+  "interior": "airliner",
+  "title": "McDonnell Douglas DC-10-40",
+  "sub": {
+    "zh": "DC-10-40 · 點選機體部位查看解說",
+    "en": "DC-10-40 · Select a part to explore",
+    "ja": "DC-10-40 · 部位を選んで解説を表示"
+  },
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ],
+  "parts": {
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "FUSELAGE",
+      "summary": {
+        "zh": "雙走道客艙採 2+5+2 分段展示，升降機連接客艙和下層廚房。從機身側面可看到四道向上收入艙內的客門。",
+        "en": "This cutaway shows a 2+5+2 twin-aisle cabin with lifts to a lower galley. Four passenger doors per side retract overhead.",
+        "ja": "客室は2+5+2の2通路の区画例。下層ギャレーへ昇降機でつながります。片側4か所の乗降扉は天井側へ格納されます。"
+      },
+      "specs": [
+        [
+          "座位配置",
+          "2 + 5 + 2"
+        ],
+        [
+          "典型載客量",
+          "255"
+        ],
+        [
+          "座位間距",
+          "32 in (Y)"
+        ],
+        [
+          "最大載客量",
+          "399"
+        ],
+        [
+          "機身寬度",
+          "6.02 m"
+        ]
+      ],
+      "fact": {
+        "zh": "原廠規劃範例為 255 席。展示艙的座距和配色依年代與業者有所不同。",
+        "en": "The planning example has 255 seats. Pitch and trim in the sample cabin varied by operator and era.",
+        "ja": "メーカーの計画例は255席です。客室の座席間隔や内装は年代や運航会社で異なります。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/dc10classic/series-5.jpg",
+          "author": "clipperarctic",
+          "source": "https://commons.wikimedia.org/wiki/File:Northwest_Orient_DC-10-40_(6142354648).jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "caption": {
+            "zh": "DC-10-40 · 機身 · clipperarctic",
+            "en": "DC-10-40 · Fuselage · clipperarctic",
+            "ja": "DC-10-40 · 胴体 · clipperarctic"
+          },
+          "viewBox": [
+            161,
+            948,
+            3342,
+            861,
+            4042,
+            2684
+          ]
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "COCKPIT",
+      "summary": {
+        "zh": "左右座使用操縱盤，中央台有三支推力桿。飛航工程師坐在副駕駛後方，面向右側的系統面板。",
+        "en": "Two control wheels flank three thrust levers. The flight engineer sits behind the first officer facing the right-hand systems panel.",
+        "ja": "左右の操縦輪の間に推力レバーが3本並びます。航空機関士席は副操縦士の後ろにあり、右側の系統パネルに向いています。"
+      },
+      "specs": [
+        [
+          "駕駛艙機組員",
+          "3"
+        ],
+        [
+          "型號",
+          "Pratt & Whitney JT9D-20"
+        ]
+      ],
+      "fact": {
+        "zh": "這款 JT9D 以引擎壓力比（EPR）為推力參考。切到工程師席可檢視系統儀表。",
+        "en": "The JT9D installation uses engine pressure ratio (EPR) as its thrust reference. Switch to the engineer’s station to inspect the systems panel.",
+        "ja": "JT9Dはエンジン圧力比（EPR）を推力の目安にします。航空機関士席で系統計器を確認できます。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/dc10classic/DC10cockpit.jpg",
+          "author": "K's (Wikimedia Commons)",
+          "source": "https://commons.wikimedia.org/wiki/File:DC10cockpit.jpg",
+          "license": "Public domain (PD-self)",
+          "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-self",
+          "caption": {
+            "zh": "DC-10-40D 駕駛艙，2000 年 12 月 17 日。可對照中央儀表與起落架手柄，設備與西北航空版本有別。",
+            "en": "DC-10-40D flight deck, 17 December 2000. Compare the center instruments and gear lever. Equipment differs from Northwest’s fit.",
+            "ja": "2000年12月17日撮影のDC-10-40Dの操縦室。中央計器と脚レバーを比較できます。ノースウエスト航空仕様とは装備が異なります。"
+          }
+        },
+        {
+          "src": "assets/reference/dc10classic/series-9.jpg",
+          "author": "Tapio Tillander",
+          "source": "https://commons.wikimedia.org/wiki/File:DC10_OH-LHA_cockpit.jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "caption": {
+            "zh": "同系列 DC-10-30 OH-LHA 駕駛艙，僅供佈局參考 · Tapio Tillander",
+            "en": "Related DC-10-30 OH-LHA, for cockpit layout only · Tapio Tillander",
+            "ja": "同系列のDC-10-30 OH-LHA。配置のみ参考 · Tapio Tillander"
+          }
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "WING",
+      "summary": {
+        "zh": "後掠主翼的前緣縫翼向前伸出，後緣襟翼向後下方展開，增加低速時的升力。",
+        "en": "Slats extend forward and trailing-edge flaps travel aft and down to increase lift at low speed.",
+        "ja": "低速時には後退翼の前縁スラットが前に、後縁フラップが後ろ下方に動き、揚力を増します。"
+      },
+      "specs": [
+        [
+          "翼展",
+          "50.39 m"
+        ]
+      ],
+      "fact": {
+        "zh": "從機翼後下方觀察襟翼滑軌整流罩。展開擾流板時，可看到翼面下方的作動機構。",
+        "en": "View the flap-track fairings from below and behind. Raise the spoilers to expose their linkages.",
+        "ja": "後ろ下からフラップ・トラック・フェアリングを確認できます。スポイラーを上げると内部のリンクが見えます。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/dc10classic/series-5.jpg",
+          "author": "clipperarctic",
+          "source": "https://commons.wikimedia.org/wiki/File:Northwest_Orient_DC-10-40_(6142354648).jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "caption": {
+            "zh": "DC-10-40 · 主翼 · clipperarctic",
+            "en": "DC-10-40 · Wing · clipperarctic",
+            "ja": "DC-10-40 · 主翼 · clipperarctic"
+          },
+          "viewBox": [
+            1751,
+            1094,
+            2276,
+            963,
+            4042,
+            2684
+          ]
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎",
+        "en": "Engine",
+        "ja": "エンジン"
+      },
+      "en": "TURBOFAN ENGINE",
+      "summary": {
+        "zh": "左右翼下各一具 Pratt & Whitney JT9D-20，第三具裝在垂尾根部，編號為 2。",
+        "en": "One Pratt & Whitney JT9D-20 hangs under each wing. The remaining engine, number two, sits at the fin root.",
+        "ja": "左右の主翼下にPratt & Whitney JT9D-20を1基ずつ装備し、尾部の1基が第2エンジンです。"
+      },
+      "specs": [
+        [
+          "型號",
+          "Pratt & Whitney JT9D-20"
+        ],
+        [
+          "數量",
+          "3"
+        ],
+        [
+          "單具推力",
+          "49,400 lbf"
+        ]
+      ],
+      "fact": {
+        "zh": "此處採西北航空的 JT9D-20，尾部進氣道前後較粗。日本航空另有不同的 JT9D 構型。",
+        "en": "This is Northwest’s JT9D-20 installation with a flared tail duct. Japan Airlines also operated a different JT9D variant.",
+        "ja": "ノースウエスト航空のJT9D-20搭載例で、尾部ダクトの前後が膨らみます。日本航空には別のJT9D仕様もありました。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/dc10classic/series-5.jpg",
+          "author": "clipperarctic",
+          "source": "https://commons.wikimedia.org/wiki/File:Northwest_Orient_DC-10-40_(6142354648).jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "caption": {
+            "zh": "DC-10-40 · 引擎 · clipperarctic",
+            "en": "DC-10-40 · Engine · clipperarctic",
+            "ja": "DC-10-40 · エンジン · clipperarctic"
+          },
+          "viewBox": [
+            1518,
+            1284,
+            1226,
+            759,
+            4042,
+            2684
+          ]
+        },
+        {
+          "src": "assets/reference/dc10classic/series-5.jpg",
+          "author": "clipperarctic",
+          "source": "https://commons.wikimedia.org/wiki/File:Northwest_Orient_DC-10-40_(6142354648).jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "caption": {
+            "zh": "二號引擎進氣道 · clipperarctic",
+            "en": "No. 2 intake duct · clipperarctic",
+            "ja": "第2エンジンの吸気ダクト · clipperarctic"
+          },
+          "viewBox": [
+            2612,
+            306,
+            1415,
+            1036,
+            4042,
+            2684
+          ]
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "VERTICAL STABILIZER",
+      "summary": {
+        "zh": "二號引擎進氣口在垂直尾翼的前緣下方。空氣沿近乎筆直的管道流入引擎。",
+        "en": "The number two intake is low on the fin’s leading edge. Air follows a nearly straight duct to the engine.",
+        "ja": "第2エンジンの吸気口は垂直尾翼前縁の下部にあり、ほぼ直線のダクトでエンジンにつながります。"
+      },
+      "specs": [
+        [
+          "機高",
+          "17.55 m"
+        ]
+      ],
+      "fact": {
+        "zh": "從斜後方看，上下兩組方向舵各有前、後兩段。拖動方向舵，前段先帶著後段一起偏轉，後段同時沿第二條鉸鏈向同側再偏一些。二號引擎的進氣道保持固定。",
+        "en": "Look from behind at an angle. Each rudder has two segments. The forward segment carries the aft one, which also deflects in the same direction about a second hinge. The No. 2 engine duct stays fixed.",
+        "ja": "斜め後ろから見ると、上下の方向舵はそれぞれ前後の二段に分かれています。前段が動くと後段も連動し、二つ目のヒンジで同じ側へさらに曲がります。第2エンジンの吸気ダクトは固定されています。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/dc10classic/series-5.jpg",
+          "author": "clipperarctic",
+          "source": "https://commons.wikimedia.org/wiki/File:Northwest_Orient_DC-10-40_(6142354648).jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "caption": {
+            "zh": "DC-10-40 · 垂直尾翼 · clipperarctic",
+            "en": "DC-10-40 · Vertical stabilizer · clipperarctic",
+            "ja": "DC-10-40 · 垂直尾翼 · clipperarctic"
+          },
+          "viewBox": [
+            2612,
+            306,
+            1415,
+            1036,
+            4042,
+            2684
+          ]
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "HORIZONTAL STABILIZER",
+      "summary": {
+        "zh": "左右水平尾翼從機身尾段向外伸展，位置低於二號引擎。",
+        "en": "The horizontal tail projects from the aft fuselage below the number two engine.",
+        "ja": "水平尾翼は第2エンジンより低い位置で胴体後部から左右に伸びています。"
+      },
+      "specs": [
+        [
+          "水平尾翼翼展",
+          "21.69 m"
+        ]
+      ],
+      "fact": {
+        "zh": "每側升降舵分成內、外兩片。調整俯仰配平時，水平安定面連同升降舵一起改變角度。再拖動升降舵，比較後緣兩片相對於安定面的動作。",
+        "en": "There are inboard and outboard elevators on each side. Adjust pitch trim to move the whole stabilizer with its elevators, then move the elevators to see both trailing-edge panels deflect relative to the stabilizer.",
+        "ja": "左右の昇降舵はそれぞれ内側と外側に分かれています。トリム操作で水平安定板と昇降舵が一緒に動き、昇降舵を操作すると後縁の二枚が水平安定板に対して動きます。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/dc10classic/series-6.jpg",
+          "author": "Pedro Aragão",
+          "source": "https://commons.wikimedia.org/wiki/File:McDonnell_Douglas_DC-10-40,_Northwest_Airlines_JP6455468.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "caption": {
+            "zh": "DC-10-40 · 水平尾翼 · Pedro Aragão",
+            "en": "DC-10-40 · Horizontal stabilizer · Pedro Aragão",
+            "ja": "DC-10-40 · 水平尾翼 · Pedro Aragão"
+          },
+          "viewBox": [
+            575,
+            119,
+            449,
+            352,
+            1024,
+            683
+          ]
+        }
+      ]
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "LANDING GEAR",
+      "summary": {
+        "zh": "左右主架各四輪，另有雙輪中央主架與雙輪前架，共十二輪。",
+        "en": "Two four-wheel main units, a twin-wheel centre leg and two nose wheels make twelve tyres.",
+        "ja": "左右主脚が各4輪、中央脚と前脚が各2輪で計12輪です。"
+      },
+      "specs": [
+        [
+          "主輪距",
+          "10.67 m"
+        ],
+        [
+          "軸距",
+          "22.07 m"
+        ],
+        [
+          "總機輪數",
+          "12"
+        ]
+      ],
+      "fact": {
+        "zh": "本機採長程型的中央主架，分擔較高的地面載重。從機腹看，這組輪子向前收。",
+        "en": "The centre main gear helps distribute the higher ground load. From below, watch the centre wheels fold forward.",
+        "ja": "長距離型の中央脚は地上荷重を分散します。機体下から見ると前方へ格納されます。"
+      },
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/dc10classic/series-5.jpg",
+          "author": "clipperarctic",
+          "source": "https://commons.wikimedia.org/wiki/File:Northwest_Orient_DC-10-40_(6142354648).jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "caption": {
+            "zh": "DC-10-40 · 起落架 · clipperarctic",
+            "en": "DC-10-40 · Landing gear · clipperarctic",
+            "ja": "DC-10-40 · 着陸装置 · clipperarctic"
+          },
+          "viewBox": [
+            1766,
+            1415,
+            1094,
+            642,
+            4042,
+            2684
+          ]
+        }
+      ]
+    },
+    "overview": {
+      "summary": {
+        "zh": "遠程型，第二具引擎的進氣道前後鼓起，兩側主輪之間多了一組雙輪。",
+        "en": "Look for the swollen tail inlet and a twin-wheel centre leg on this long-range model.",
+        "ja": "長距離型。尾部吸気ダクトの膨らみと、左右の主脚の間にある2輪の中央脚が目印です。"
+      },
+      "fact": {
+        "zh": "典型載重航程約 9,250 公里，最大載重時會縮短。機體尺寸以原廠機場規劃圖為準。",
+        "en": "Typical-load range is about 9,250 km and falls at maximum payload. Dimensions follow the manufacturer’s airport planning drawings.",
+        "ja": "標準的な搭載量での航続距離は約9,250 km。最大搭載時は短くなります。寸法はメーカーの空港計画資料によります。"
+      },
+      "bullets": [],
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "specs": [
+        [
+          "全長",
+          "55.54 m"
+        ],
+        [
+          "翼展",
+          "50.39 m"
+        ],
+        [
+          "機高",
+          "17.55 m"
+        ],
+        [
+          "典型載客量",
+          "255"
+        ]
+      ],
+      "images": [
+        {
+          "src": "assets/reference/dc10classic/series-5.jpg",
+          "author": "clipperarctic",
+          "source": "https://commons.wikimedia.org/wiki/File:Northwest_Orient_DC-10-40_(6142354648).jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "caption": {
+            "zh": "DC-10-40 · 整體外型 · clipperarctic",
+            "en": "DC-10-40 · Overall profile · clipperarctic",
+            "ja": "DC-10-40 · 全体外観 · clipperarctic"
+          }
+        },
+        {
+          "src": "assets/reference/dc10classic/series-6.jpg",
+          "author": "Pedro Aragão",
+          "source": "https://commons.wikimedia.org/wiki/File:McDonnell_Douglas_DC-10-40,_Northwest_Airlines_JP6455468.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "caption": {
+            "zh": "DC-10-40 · 主起落架與尾段 · Pedro Aragão",
+            "en": "DC-10-40 · Main gear and aft body · Pedro Aragão",
+            "ja": "DC-10-40 · 主脚と後部胴体 · Pedro Aragão"
+          }
+        }
+      ]
+    },
+    "windshield": {
+      "summary": {
+        "zh": "從側面看，駕駛艙側窗下緣比客艙窗高。往機鼻方向，前風擋沿著機頭輪廓向內收。",
+        "en": "The cockpit side windows sit above the cabin window line. The front windscreens converge towards the nose.",
+        "ja": "操縦室の側窓は客室窓より高い位置にあり、前面窓は機首に沿って内側へ絞られています。"
+      },
+      "fact": {
+        "zh": "-10 和 -40 共用基本機鼻輪廓，辨型時再看尾部進氣道和中央主輪。",
+        "en": "The nose profile is shared. For identification, check the tail inlet and centre gear.",
+        "ja": "機首形状は共通です。型式の識別には尾部の吸気口と中央脚も確認します。"
+      },
+      "bullets": [],
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "specs": [
+        [
+          "機身寬度",
+          "6.02 m"
+        ]
+      ],
+      "images": [
+        {
+          "src": "assets/reference/dc10classic/series-5.jpg",
+          "author": "clipperarctic",
+          "source": "https://commons.wikimedia.org/wiki/File:Northwest_Orient_DC-10-40_(6142354648).jpg",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "caption": {
+            "zh": "DC-10-40 · 駕駛艙外窗 · clipperarctic",
+            "en": "DC-10-40 · Cockpit windows · clipperarctic",
+            "ja": "DC-10-40 · コックピット窓 · clipperarctic"
+          },
+          "viewBox": [
+            0,
+            992,
+            861,
+            686,
+            4042,
+            2684
+          ]
+        }
+      ]
+    },
+    "wingtip": {
+      "summary": {
+        "zh": "翼展 50.39 公尺，翼端沒有 MD-11 的上下翼尖小翼。",
+        "en": "The span is 50.39 m. The tips lack the MD-11’s upper and lower winglets.",
+        "ja": "翼幅は50.39 m。MD-11のような上下のウイングレットはありません。"
+      },
+      "fact": {
+        "zh": "相較於 -10，-40 每側加長約 1.52 公尺，左右合計增加 3.04 公尺。",
+        "en": "Each tip on the -40 extends about 1.52 m farther than the -10, adding 3.04 m overall.",
+        "ja": "-40は-10に比べて片側が約1.52 m、全幅で3.04 m長くなっています。"
+      },
+      "bullets": [],
+      "name": {
+        "zh": "翼尖與航行燈",
+        "en": "Wingtip and navigation lights",
+        "ja": "翼端と航法灯"
+      },
+      "specs": [
+        [
+          "翼展",
+          "50.39 m"
+        ]
+      ],
+      "images": [
+        {
+          "src": "assets/reference/dc10classic/series-6.jpg",
+          "author": "Pedro Aragão",
+          "source": "https://commons.wikimedia.org/wiki/File:McDonnell_Douglas_DC-10-40,_Northwest_Airlines_JP6455468.jpg",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "caption": {
+            "zh": "主翼外段方向與翼端輪廓 · Pedro Aragão",
+            "en": "Outer wing and tip profile · Pedro Aragão",
+            "ja": "主翼外側と翼端の輪郭 · Pedro Aragão"
+          }
+        }
+      ]
+    }
+  },
+  "specifications": {
+    "機組員與載客": [
+      [
+        "駕駛艙機組員",
+        "3"
+      ],
+      [
+        "座位配置",
+        "2 + 5 + 2"
+      ],
+      [
+        "典型載客量",
+        "255"
+      ],
+      [
+        "座位間距",
+        "32 in (Y)"
+      ],
+      [
+        "最大載客量",
+        "399"
+      ]
+    ],
+    "尺寸": [
+      [
+        "全長",
+        "55.54 m"
+      ],
+      [
+        "翼展",
+        "50.39 m"
+      ],
+      [
+        "機高",
+        "17.55 m"
+      ],
+      [
+        "機身寬度",
+        "6.02 m"
+      ],
+      [
+        "水平尾翼翼展",
+        "21.69 m"
+      ],
+      [
+        "主輪距",
+        "10.67 m"
+      ],
+      [
+        "軸距",
+        "22.07 m"
+      ]
+    ],
+    "發動機": [
+      [
+        "型號",
+        "Pratt & Whitney JT9D-20"
+      ],
+      [
+        "數量",
+        "3"
+      ],
+      [
+        "單具推力",
+        "49,400 lbf"
+      ]
+    ],
+    "重量": [
+      [
+        "空重（OEW）",
+        "122,333 kg"
+      ],
+      [
+        "最大起飛重量（MTOW）",
+        "251,744 kg"
+      ],
+      [
+        "最大落地重量（MLW）",
+        "182,798 kg"
+      ],
+      [
+        "最大零燃油重量（MZFW）",
+        "166,922 kg"
+      ]
+    ],
+    "容量": [
+      [
+        "油箱容量",
+        "137,509 L"
+      ]
+    ],
+    "性能": [
+      [
+        "航程",
+        "9,250 km"
+      ]
+    ]
+  },
+  "sources": [
+    "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/DC10.pdf#page=10",
+    "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/DC10.pdf#page=16",
+    "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/DC10.pdf#page=20",
+    "https://www.aircraftrecognitionguide.com/mcdonnell-douglas-dc-10-md-11",
+    "https://ntrs.nasa.gov/api/citations/19780002092/downloads/19780002092.pdf#page=15",
+    "https://en.wikipedia.org/wiki/McDonnell_Douglas_DC-10",
+    "https://northwestairlineshistory.org/aircraft-mcdonnell-douglas-dc10/",
+    "https://www.jetphotos.com/info/DC-10-46750",
+    "https://www.planespotter.org/?aid=13005&app=aircraft&pid=view"
+  ]
+}

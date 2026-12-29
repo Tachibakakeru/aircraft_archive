@@ -31,7 +31,7 @@ for id in args:
     elif id in ('dc9','md80','b717',):script='dc9_family'
     elif id in ('b707',):script='b707'
     elif id in ('b727',):script='b727'
-    elif id in ('dc10','md11',):script='dc10_md11'
+    elif id in ('dc10','dc1010','dc1040','md11',):script='dc10_md11'
     elif id in ('q400',):script='q400'
     elif id in ('bae146','b461','b463','rj70','rj85','rj100'):script='bae146'
     elif id in ('cs100','cs300'):script='a220'

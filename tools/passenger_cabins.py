@@ -82,6 +82,7 @@ L.update(decks.LENGTH)
 CROSS.update(decks.CROSS)
 LAYOUT.update(decks.LOWER)
 PALETTE.update(rust=(.59,.143,.038),cream=(.87,.8,.62),pine=(.032,.187,.147),
+    dcgold=(.79,.506,.09),dcnavy=(.026,.051,.105),dcwine=(.313,.022,.076),
     tweed=(.153,.18,.26),plum=(.19,.057,.123),leather=(.27,.098,.036),
     ink=(.027,.049,.105),denim=(.047,.158,.323),slate=(.104,.14,.205),
     ocean=(.045,.107,.18),lagoon=(.032,.149,.16),copper=(.72,.32,.12),wine=(.5,.034,.09),
@@ -117,7 +118,7 @@ class Cabin(Equipment):
                              for i in range(self.count-len(self.pairs)))
         self.aft=self.front-self.stations[-1]-self.pitch-(.36 if short else 1.00)
         code,width,self.height,self.sill,self.ww,self.wh=CROSS[typ]
-        self.layout='333' if k in ('b773','b77l') else code
+        self.layout='242' if k=='dc1010' else '333' if k in ('b773','b77l') else code
         if upper:self.layout={'b743':'23','b74s':'32'}.get(k,self.layout)
         self.half=width/2
         self.wide=len(code)==3
@@ -424,7 +425,18 @@ class Cabin(Equipment):
                     pad(self.accent,x,z,[(1.004,-.031,.041,shoulder*.94),
                                         (1.04,-.032,.057,shoulder*.93),(1.121,-.054,.057,cap),
                                         (1.159,-.062,.033,cap*.92),(1.164,-.062,.022,cap*.81)])
-                    if self.wide or self.modern or premier:
+                    if self.k in ('dc1010','dc1040'):
+                        # Keep the colours and inset width of the independent cabin.
+                        pw=self.k=='dc1040'
+                        pad('ivory' if pw else 'cream',x,z,[
+                            (1.032,.023,.006,.51*w),(1.044,.027,.007,.52*w),
+                            (1.114,.006,.007,.52*w),(1.139,-.004,.007,.52*w),
+                            (1.159,-.027,.007,.51*w)])
+                        for side in (-1,1):
+                            pad(self.accent,x,z+side*.654*w,[
+                                (1.016,.002,.016,.018),(1.042,.01,.031,.029),
+                                (1.11,-.005,.024,.029),(1.134,-.022,.014,.015)])
+                    elif self.wide or self.modern or premier:
                         pad(self.fabric,x,z,[(1.031,.016,.014,cap*.83),(1.052,.022,.021,cap*.84),
                                             (1.134,.002,.019,cap*.81),(1.14,-.003,.015,cap*.76)])
                     # Literature pocket, tray latch, seatback or device holder.

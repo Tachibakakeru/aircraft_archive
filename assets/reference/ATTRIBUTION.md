@@ -971,3 +971,16 @@ Commons files, unmodified. Detail framing in viewer only. 747-200 flight deck, e
 - [assets/reference/747classic/series-15.jpg](https://commons.wikimedia.org/wiki/File:Bilstein_00645_Boeing_747_N753PA_Pan_American.jpg) · SDASM Archives · [Public domain](https://commons.wikimedia.org/wiki/File:Bilstein_00645_Boeing_747_N753PA_Pan_American.jpg)
 - [assets/reference/747classic/series-16.jpg](https://commons.wikimedia.org/wiki/File:Boeing_747-100_%28Pan_Am%29_%288664189574%29.jpg) · MercerMJ · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
 - [assets/reference/747classic/series-21.jpg](https://commons.wikimedia.org/wiki/File:Iran_Air_747SP_at_LHR_%2824030737462%29.jpg) · G B_NZ · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+
+## McDonnell Douglas DC-10-10 / -40 · v525
+
+Original Commons files. Detail views are framed at display time. N450AX is a tanker conversion. OH-LHA is a DC-10-30 and illustrates the family layout only.
+
+- [assets/reference/dc10classic/series-0.jpg](https://commons.wikimedia.org/wiki/File:N103AA_American_DC-10-10_at_KSFO.jpg) · GeorgeM757 · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+- [assets/reference/dc10classic/series-3.jpg](https://commons.wikimedia.org/wiki/File:N119AA_DC-10-10_American_Airlines_ORD_24DEC86_%2812714457895%29.jpg) · Ken Fielding · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- [assets/reference/dc10classic/series-4.jpg](https://commons.wikimedia.org/wiki/File:American_Airlines_DC-10-10_%28N161AA_162_46942%29_%289477383754%29.jpg) · FotoNoir · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+- [assets/reference/dc10classic/series-5.jpg](https://commons.wikimedia.org/wiki/File:Northwest_Orient_DC-10-40_%286142354648%29.jpg) · clipperarctic · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+- [assets/reference/dc10classic/series-6.jpg](https://commons.wikimedia.org/wiki/File:McDonnell_Douglas_DC-10-40,_Northwest_Airlines_JP6455468.jpg) · Pedro Aragão · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- [assets/reference/dc10classic/series-9.jpg](https://commons.wikimedia.org/wiki/File:DC10_OH-LHA_cockpit.jpg) · Tapio Tillander · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [assets/reference/dc10classic/series-10.jpg](https://commons.wikimedia.org/wiki/File:McDonnell_Douglas_DC-10-10_N450AX_T-910_flight_deck.JPG) · Fireman1994 / Altair78 · [Public domain](https://commons.wikimedia.org/wiki/File:McDonnell_Douglas_DC-10-10_N450AX_T-910_flight_deck.JPG)
+- [assets/reference/dc10classic/DC10cockpit.jpg](https://commons.wikimedia.org/wiki/File:DC10cockpit.jpg) · K's (uploader), DC-10-40D, 2000-12-17 · [Public domain (PD-self)](https://commons.wikimedia.org/wiki/Template:PD-self) · original

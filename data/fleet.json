@@ -1058,6 +1058,50 @@
       ]
     },
     {
+      "id": "dc1010",
+      "name": "McDonnell Douglas DC-10-10",
+      "manufacturer": "McDonnell Douglas",
+      "category": {
+        "zh": "廣體客機",
+        "en": "Wide-body",
+        "ja": "ワイドボディ"
+      },
+      "firstFlight": "1970",
+      "span": "47.35 m",
+      "seats": "270",
+      "tagline": {
+        "zh": "最早投入營運的 DC-10。與遠程型相比，翼展較短，機腹沒有中央主起落架。",
+        "en": "The first DC-10 to enter service has a shorter span and no centre main gear.",
+        "ja": "最初に就航したDC-10。長距離型より翼幅が短く、胴体中央に主脚がありません。"
+      },
+      "thumb": "assets/thumb_dc1010.png",
+      "icao": "DC10",
+      "iata": "D10",
+      "has3d": true
+    },
+    {
+      "id": "dc1040",
+      "name": "McDonnell Douglas DC-10-40",
+      "manufacturer": "McDonnell Douglas",
+      "category": {
+        "zh": "廣體客機",
+        "en": "Wide-body",
+        "ja": "ワイドボディ"
+      },
+      "firstFlight": "1972",
+      "span": "50.39 m",
+      "seats": "255",
+      "tagline": {
+        "zh": "遠程型，第二具引擎的進氣道前後鼓起，兩側主輪之間多了一組雙輪。",
+        "en": "Look for the swollen tail inlet and a twin-wheel centre leg on this long-range model.",
+        "ja": "長距離型。尾部吸気ダクトの膨らみと、左右の主脚の間にある2輪の中央脚が目印です。"
+      },
+      "thumb": "assets/thumb_dc1040.png",
+      "icao": "DC10",
+      "iata": "D10",
+      "has3d": true
+    },
+    {
       "id": "dc10",
       "name": "McDonnell Douglas DC-10-30",
       "manufacturer": "McDonnell Douglas",
