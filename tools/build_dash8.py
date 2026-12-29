@@ -119,6 +119,21 @@ def power(f,tag):
                     P(x,y+g*w*cos(t),(bottom+top+(top-bottom)*sin(t))/2)
                     for t in span(edge,pi/2,32)]
         strip('Wheel well arch',[arc(x) for x in span(A,B,35)],'white','engine')
+        # At each end the circular exhaust/duct section used to leave
+        # a triangular opening below the narrower bay arch. Extend the
+        # rounded lower quadrants up to the gear sill, outside the well.
+        for x,w,top in ((A,.656,4.027),(B,.622,3.457)):
+            bottom=low(x)
+            mid=(top+bottom)/2
+            edge=-math.acos(.532/w)
+            def arcpoint(t):
+                return P(x,y+g*w*cos(t),mid+(top-bottom)*sin(t)/2)
+            rim=[arcpoint(t) for t in span(-pi/2,edge,23)]
+            inner=arc(x)[:8]
+            # Fill the well end rib in a transverse plane. The wheel
+            # doors remain free between A and B.
+            pts=rim+inner[-2::-1]+[P(x,y,bottom+.021)]
+            d.mesh('Nacelle sill rib',pts,[tuple(range(len(pts)))],'white','engine')
         # Bevel the upper corners to stay inside the narrowing tail.
         strip('Well lining',[[P(x,y+g*.472,low(x)+.026),P(x,y+g*.472,3.128),
             P(x,y+g*.357,3.284),P(x,y+g*.243,3.352),P(x,y,3.352)]

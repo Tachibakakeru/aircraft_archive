@@ -48,61 +48,290 @@ def blade(side,j,center):
         e=[panel('14SF airfoil',shank,(.063,.077,.094)),
            panel('14SF high visibility tip',[start,(1.951,.093,.011,15,-.017),(1.974,.067,.009,15,-.022),(1.98,.04,.008,15,-.023)],(.89,.88,.82))])
 
-def skin_sampler(entries):
-    # Project the trim onto the actual faces, including the tapered aft barrel.
-    triangles=[]
-    for e in entries:
-        v=(np.frombuffer(b64decode(e['q']),'<u2').reshape(-1,3)*e['qs']+e['qo'])/scale
-        i=np.frombuffer(b64decode(e['i']),'<u'+str(e['iw'])).reshape(-1,3)
-        triangles.extend(v[i])
-    a,b,c=np.array(triangles).transpose(1,0,2)
-    u,v=b-a,c-a
-    area=u[:,0]*v[:,1]-v[:,0]*u[:,1]
-    keep=abs(area)>1e-9
-    a,u,v,area=[s[keep] for s in (a,u,v,area)]
-    def sample(x,y,side):
-        dx=x-a[:,0];dy=y-a[:,1]
-        t=(dx*v[:,1]-dy*v[:,0])/area
-        r=(dy*u[:,0]-dx*u[:,1])/area
-        hit=(t>=-1e-5)&(r>=-1e-5)&(t+r<=1.00001)
-        if not hit.any():return 0.
-        return (side*(a[hit,2]+t[hit]*u[hit,2]+r[hit]*v[hit,2])).max()
-    return sample
+# Rebuild the shortened pressure barrel. The original ATR 72 had windows
+# recessed into the mesh and a double skin on the opposite side of its doors.
+# Reusing only the ends preserves the radome, windshield and tail interfaces.
+PAINT=(.91,.946,.98)
+PORTALS={
+    'airstair':(-1,-4.741,-3.841,1.606,3.234,.099),
+    'access-service':(1,-5.649,-4.919,1.71,2.99,.088),
+    'cargo-door':(-1,5.126,7.395,1.454,3.486,.088),
+}
+
+def profile(x):
+    # Semi-axes follow the donor's intact transverse sections. Blend the
+    # aft reduction into the parallel barrel with a tangent runout.
+    d=max(0.,-x-2.54)
+    t=d*d/.96 if d<.48 else d-.24
+    return (1.424+.0013*x-.131*t, 2.169+.117*t,
+            .947-.001*x+.212*t, 3.633-.0015*x-.015*t)
+
+def width(x,y):
+    w,c,lo,hi=profile(x)
+    return w*max(0.,1-((y-c)/(hi-c if y>c else c-lo))**2)**.5
+
+def build_barrel(m):
+    body=m['parts']['fuselage']
+    donor=next(e for e in body if e['name']=='fuselage/fuselage')
+    v=(np.frombuffer(b64decode(donor['q']),'<u2').reshape(-1,3)*donor['qs']+donor['qo'])/scale
+    tri=v[np.frombuffer(b64decode(donor['i']),'<u'+str(donor['iw'])).reshape(-1,3)]
+    body[:]=[e for e in body if e is not donor and e['name'] not in
+             ('fuselage/cylinder','access-service recess','Vestibule deck','Vestibule side',
+              'Baggage hold jamb','Baggage hold header','Baggage hold sill')]
+    verts=[];faces=[];index={}
+    def put(p):
+        key=tuple(round(float(a),6) for a in p)
+        if key not in index:
+            index[key]=len(verts);verts.append(key)
+        return index[key]
+    def add(a,b,c):
+        if len({a,b,c})==3:faces.append((a,b,c))
+    start,end=-6.38,7.91
+    # Cut original faces at two complete, uninterrupted rings. Join all
+    # resulting edge vertices, not a second, overlapping cylinder.
+    edge={start:set(),end:set()}
+    for x,f in ((start,-1),(end,1)):
+        for t in tri[np.max((tri[:,:,0]-x)*f,axis=1)>=0]:
+            ids=[]
+            for a,b in zip(t[[2,0,1]],t):
+                if (a[0]<x)!=(b[0]<x):
+                    j=put(a+(b-a)*((x-a[0])/(b[0]-a[0])))
+                    edge[x].add(j);ids.append(j)
+                if (b[0]-x)*f>=0:ids.append(put(b))
+            for j in range(2,len(ids)):add(ids[0],ids[j-1],ids[j])
+    ring={start:set(),end:set()}
+    def station(x,y,side,off=0):
+        return x,y,side*(width(x,y)+off)
+    def axis(knots,step):
+        out=[knots[0]]
+        for a,b in zip(knots,knots[1:]):
+            out.extend(np.linspace(a,b,int(np.ceil((b-a)/step))+1)[1:])
+        return out
+    def sheet(name,grid,color,sign):
+        n=len(grid[0]);fs=[]
+        for i in range(len(grid)-1):
+            for j in range(n-1):
+                h=i*n+j;fs.extend([(h,h+1,h+n),(h+1,h+n+1,h+n)])
+        if sign<0:fs=[(a,c,b) for a,b,c in fs]
+        return mesh(name,np.array(grid).reshape(-1,3)*scale,fs,color)
+    for link in m['surfaces']:
+        if link['id'] in ('access-service','access-service-arm'):
+            link['pv'][2]-=.159*scale
+            if link['id']=='access-service-arm':
+                for e in link['e']:e['qo'][2]-=.159*scale
+    for side in (-1,1):
+        doors=[(key,*p[1:]) for key,p in PORTALS.items() if p[0]==side]
+        xs=axis(sorted([-6.12,-3.02,-2.54,.325,1.822,7.66]+[x for _,l,r,*_ in doors for x in (l,r)]),.185)
+        # Rows on the cylindrical part use absolute heights. Lift the bottom
+        # rows at the upswept tail, keeping door thresholds horizontal.
+        ys=axis(sorted([1.65 if side==1 else 1.415,2.043,3.52]+[h for _,_,_,a,b,_ in doors for h in (a,b)]),.038)
+        def column(x):
+            w,c,lo,hi=profile(x)
+            base=max(ys[0],lo+.055)
+            mid=[h+(base-ys[0])*max(0,1-(h-ys[0])/(2.043-ys[0])) for h in ys]
+            # Force the two end rings to meet at a common crown and keel.
+            bottom=np.arcsin((base-c)/(c-lo))
+            top=np.arcsin((ys[-1]-c)/(hi-c))
+            return ([c+(c-lo)*sin(t) for t in np.linspace(-pi/2,bottom,25)[:-1]]+
+                    mid+[c+(hi-c)*sin(t) for t in np.linspace(top,pi/2,15)[1:]])
+        # The two halves must share identical longitudinal vertices at the poles.
+        coords=[]
+        for x in xs:
+            col=column(x)
+            row=[put((x,h,0) if j in (0,len(col)-1) else station(x,h,side)) for j,h in enumerate(col)]
+            coords.append(row)
+            if x==xs[0]:ring[start].update(row)
+            if x==xs[-1]:ring[end].update(row)
+        for i,(u,vv) in enumerate(zip(xs,xs[1:])):
+            x=(u+vv)/2
+            for j in range(len(coords[i])-1):
+                y=-1 if j<24 else (ys[j-24]+ys[j-23])*.5 if j<23+len(ys) else 4
+                if .325<x<1.822 and y<2.043:continue
+                if any(l<x<r and a<y<b for _,l,r,a,b,_ in doors):continue
+                a,b=coords[i][j:j+2];c,d=coords[i+1][j:j+2]
+                if side>0:add(a,c,b);add(c,d,b)
+                else:add(a,b,c);add(c,b,d)
+        for key,l,r,a,b,radius in doors:
+            s=next(s for s in m['surfaces'] if s['id']==key)
+            s['e']=[]
+            # A rounded rectangle in the same developed coordinates as the
+            # surrounding pressure skin. The gasket stays with the airframe.
+            def section(inset):
+                rad=radius-inset
+                heights=([a+radius-rad*cos(t) for t in np.linspace(0,pi/2,9)[:-1]]+
+                         axis([a+radius,b-radius],.028)+
+                         [b-radius+rad*sin(t) for t in np.linspace(0,pi/2,9)[1:]])
+                result=[]
+                for y in heights:
+                    dy=max(0,a+radius-y,y-b+radius)
+                    dx=radius-max(0,rad**2-dy**2)**.5
+                    result.append([station(x,y,side) for x in np.linspace(l+dx,r-dx,19)])
+                return result
+            def border(grid):
+                row=grid[0]+[p[-1] for p in grid[1:]]+grid[-1][-2::-1]+[p[0] for p in grid[-2::-1]]
+                return np.array(row)
+            outer=border(section(0))
+            rim=border(section(.010))
+            door=section(.016)
+            # Socket corners fill the space between the square grid and
+            # the round shoulder, sharing the edges of the door opening.
+            for high in (False,True):
+                for right in (False,True):
+                    top=b if high else a;endx=r if right else l
+                    corner=put(station(endx,top,side))
+                    prev=None
+                    for t in np.linspace(0,pi/2,9):
+                        z=put(station(endx+(1 if not right else -1)*radius*(1-sin(t)),
+                                      top+(1 if not high else -1)*radius*(1-cos(t)),side))
+                        if prev is not None:
+                            if (high==right)==(side>0):add(corner,prev,z)
+                            else:add(corner,z,prev)
+                        prev=z
+            body.append(sheet(key+' gasket',[outer,rim],(.155,.203,.25),side))
+            depth=.048 if key!='airstair' else .038
+            delta=np.array([0,0,-side*depth])
+            inner=np.array(door)+delta
+            perimeter=border(door)
+            s['e']+= [sheet(key+' curved skin',door,PAINT,side),
+                      sheet(key+' lining',inner.tolist(),(.59,.65,.71),-side),
+                      sheet(key+' return',[perimeter,perimeter+delta],(.38,.44,.48),side)]
+            back=rim.copy()
+            back[:,2]={'airstair':.70,'access-service':.17,'cargo-door':.25}[key]
+            body.append(sheet(key+' reveal',[rim,back],(.44,.51,.59),side))
+            if key=='access-service':
+                inside=np.array(door);inside[:,:,2]=.17
+                body.append(sheet('Service recess back',inside.tolist(),(.32,.39,.44),side))
+            if key=='airstair':
+                s['pv']=(np.array([(r+l)/2,a-.010,-1.013])*scale).tolist()
+                # A tread is horizontal in the fully deployed position.
+                # The stair is widest in the middle of the curved door. Trim
+                # the rear stringer to stay behind the inboard skin.
+                for y in np.linspace(1.693,3.022,6):
+                    xs=np.linspace(l+.067,r-.067,15)
+                    anchor=max(-width(x,y) for x in xs)+.056
+                    below=.135
+                    depth=below/np.tan(pi-s['angle'])
+                    def step(h,z):
+                        return [(x,y+h,z) for x in xs]
+                    rows=[step(0,anchor),step(below,anchor+depth)]
+                    s['e'].append(sheet('Airstair tread',rows,(.29,.36,.43),side))
+                    s['e'].append(sheet('Stair riser',[step(0,anchor),[(x,y,-width(x,y)+.034) for x in xs]],(.62,.67,.73),side))
+                    s['e'].append(sheet('Stair nosing',[rows[-1],step(below+.012,anchor+depth-.01)],(.92,.73,.20),side))
+            x=(l+r)/2 if key=='cargo-door' else r-.157
+            y=1.747 if key=='cargo-door' else 2.294
+            for name,rx,ry,off,color in [('Latch socket',.085,.027,.003,(.18,.23,.28)),
+                                        ('Flush pull',.069,.012,.005,(.76,.81,.84))]:
+                rows=[[station(x+dx,y+dy,side,off) for dx in (-rx,rx)] for dy in (-ry,0,ry)]
+                s['e'].append(sheet(name,rows,color,side))
+            if key=='cargo-door':
+                s['pv']=(np.array([r,b+.009,-.783])*scale).tolist()
+    for x in (start,end):
+        def order(ids):
+            def angle(i):
+                _,y,z=verts[i]
+                return np.arctan2(z,y-profile(x)[1])%(2*pi)
+            seq=sorted((angle(i),i) for i in ids)
+            return [(seq[-1][0]-2*pi,seq[-1][1])]+seq
+        left,right=order(edge[x]),order(ring[x])
+        if x==end:left,right=right,left
+        i=j=0
+        while i+1<len(left) or j+1<len(right):
+            a,b=left[i][1],right[j][1]
+            if j+1==len(right) or (i+1<len(left) and left[i+1][0]<right[j+1][0]):
+                i+=1;add(a,left[i][1],b)
+            else:
+                j+=1;add(a,right[j][1],b)
+    body.append(mesh('Pressure shell ATR 42',np.asarray(verts)*scale,faces,PAINT))
+
+
+def fair_root(e):
+    # The donor has folded triangles at both ends of the wing glove.
+    # Retain the actual wing mating sections only, including the minor
+    # port/starboard difference at the lower leading edge.
+    xyz=(np.frombuffer(b64decode(e['q']),'<u2').reshape(-1,3)*e['qs']+e['qo'])/scale
+    verts=[];faces=[];indices={}
+    def stitch(rows,reverse):
+        prev=None
+        for row in rows:
+            col=[]
+            for p in row:
+                key=tuple(np.round(p,6))
+                if key not in indices:
+                    indices[key]=len(verts)
+                    # End the runout just beneath the outer skin. Continuing
+                    # down to a fixed baseline at the narrow ends would put
+                    # the fairing inside the overhead bins.
+                    x,y,z=p
+                    w,cy,_,top=profile(x)
+                    r=np.hypot(z/w,(y-cy)/(top-cy))
+                    a=max(1.,.985/r)
+                    verts.append((x,cy+(y-cy)*a,z*a))
+                col.append(indices[key])
+            if prev is not None:
+                for a,b,c,d in zip(prev,prev[1:],col,col[1:]):
+                    for face in [(a,b,c),(c,b,d)]:
+                        if len(set(face))==3:faces.append(face[::-1] if reverse else face)
+            prev=col
+    for sign in (-1,1):
+        edge=np.unique(xyz[sign*xyz[:,2]>1.54],axis=0)
+        assert len(edge)==21
+        edge=edge[edge[:,0].argsort()]
+        pairs=[(edge[0],edge[0])]
+        for a,b in edge[1:].reshape(-1,2,3):
+            pairs.append((a,b) if a[1]>b[1] else (b,a))
+        # Sections away from the airfoil fade into the pressure shell.
+        # Each row holds the crown and the two lips of the wing interface.
+        top=[];bottom=[]
+        def section(cx,cy,upper,lower,fade=1.):
+            ux,uy,uz=upper
+            lx,ly,lz=lower
+            top.append([(cx+(ux-cx)*t,cy+(uy-cy)*t**2,uz*t)
+                        for t in np.linspace(0,1,25)])
+            bottom.append([(lx,ly+(2.847-ly)*t,
+                lz+(sign*(1.142*fade+.78*(1-fade))-lz)*(.68*t+.32*t*t))
+                for t in np.linspace(0,1,17)])
+        def runout(x,h,z,y,w):
+            q=(x,y,sign*z)
+            section(x,h,q,q,w)
+        runout(-1.83,3.48,.83,3.072,0)
+        runout(-1.61,3.53,1.072,3.161,.21)
+        runout(-1.32,3.56,1.239,3.277,.48)
+        runout(-1.01,3.589,1.394,3.409,.75)
+        runout(-.69,3.613,1.501,3.511,.93)
+        runout(-.48,3.63,1.543,3.57,.99)
+        for hi,lo in pairs:
+            section(round(hi[0],5),round(hi[1],5)+.022,hi,lo)
+        runout(2.377,3.678,1.55,3.623,1)
+        runout(2.472,3.655,1.519,3.554,.98)
+        runout(2.698,3.624,1.442,3.455,.86)
+        runout(2.957,3.572,1.303,3.357,.61)
+        runout(3.192,3.506,1.166,3.256,.35)
+        runout(3.377,3.439,1.012,3.148,.15)
+        runout(3.509,3.359,.804,3.052,0)
+        stitch(top,sign<0)
+        stitch(bottom,sign<0)
+        # Close the tiny nose radius where the two boundary rows converge.
+        stitch([[pairs[-1][0],pairs[-1][1]],[top[6+len(pairs)][-1]]*2],sign<0)
+    return mesh(e['name'],np.asarray(verts)*scale,faces,PAINT)
+
 
 def cabin_glazing(m):
-    # The donor's painted ATR 72 windows do not survive shortening the barrel.
     body=m['parts']['fuselage']
-    shell=[e for e in body if e['t'] and e['name']!='fuselage/bellyfairing']
-    # The ATR 72 donor has shallow dimples at its old window pitch. Recover
-    # the envelope from several intact stations before laying out shorter rows.
-    sample=skin_sampler(shell)
-    heights=np.linspace(2.23,2.79,64)
-    def taper(x):
-        return .00094*x + np.interp(x,[-3.75,-3.38,-3.18,-2.94],[-.095,-.071,-.045,0])
-    profile=[max(sample(x,y,1)-taper(x) for x in (-1.32,-.2,.9,1.93,3.28,4.12)) for y in heights]
-    def envelope(x,y):
-        return np.interp(y,heights,profile)+taper(x)
-    for e in shell:
-        q=np.frombuffer(b64decode(e['q']),'<u2').reshape(-1,3).copy()
-        x,y,z=((q*e['qs']+e['qo'])/scale).T
-        r=envelope(x,y)
-        fade=np.clip(np.minimum(y-2.23,2.79-y)/.05,0,1)
-        band=(x>-3.76)&(x<np.where(z>0,6.05,4.99))&(abs(r-abs(z))<.038)&(fade>0)
-        z[band]+=np.sign(z[band])*(r[band]-abs(z[band]))*fade[band]
-        q[:,2]=np.rint((z*scale-e['qo'][2])/e['qs'][2]).clip(0,65535)
-        e['q']=b64encode(q.tobytes()).decode()
-    z_at=skin_sampler(shell)
-    for e in shell + [e for s in m['surfaces'] if s['id'] in ('cargo-door','airstair','access-service') for e in s['e'] if e['t']]:
-        e.update(t=0,c=[.91,.946,.98,1])
-        e.pop('u',None)
+    build_barrel(m)
+    wing=m['parts']['wing']
+    for i,e in enumerate(wing):
+        if e['name']=='fuselage/wingroot':
+            wing[i]=fair_root(e)
+    for e in body:
+        if e['t'] and e['name']!='fuselage/bellyfairing':
+            e.update(t=0,c=[*PAINT,1])
+            e.pop('u',None)
     for side in (-1,1):
         def panel(name,x,y,rx,ry,n,color,offset,border=0):
             # Horizontal strips follow convex skin while the perimeter rail
             # seats the glass inside its seal. Coordinates in metres.
             def point(dx,dy):
-                h=z_at(x+dx,y+dy,side)
-                if name.startswith("Cabin window"):
-                    h=max(h,envelope(x+dx,y+dy))
+                h=width(x+dx,y+dy)
                 assert 0.85<h<1.51,(side,x+dx,y+dy,h)
                 return np.array([x+dx,y+dy,side*(h+offset)])*scale
             vs=[];fs=[]

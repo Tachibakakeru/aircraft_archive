@@ -1515,3 +1515,31 @@ node tools/check_takeoff.cjs ../models_src/qa309/node_modules/three/build/three.
 2. 背景 Blender 逐架執行 `tools/build_dash8.py`、`tools/build_widebody_c909.py`（CRJ、777）、`tools/build_airbus_quad.py`（A340）或 `tools/build_e175_blender.py`（E195），以 `-- <id>` 傳入。CRJ 先保存當次輸出至 `beforeFit` 後用 `tools/fit_flight_clearances.py` 處理前架淨空。將三種輸出按原路徑放入基底目錄，設定 `SKY_EQUIPMENT_BASE`，再以 `tools/fit_airlift_equipment.py` 補艙段。駕駛艙與獨立客艙執行 `python tools/airliner_interiors.py <ids...>`，再用 Blender 執行 `tools/export_executive_interiors.py -- <ids...>`。
 3. 網頁姿態由 `tools/flight_poses.cjs` 取得。依序執行 `scan_flight_motion.py`、`sync_flight_motion.py`、`check_regional_windows.py`、`check_passenger_cabins.py`、`check_engine_access.py` 與艙內視線和匯出檢查。用 `make_thumb.py <src> <dst> --depth --elevation=-6` 輸出本批渦槳機縮圖，噴射機使用 10 度。新增型號時重建剪影與盤點。
 4. 本批重核 A340-200／500、777-200ER／200LR／300ER、E195、CRJ1000。玻璃與密封圈使用完整的圓角輪廓。舷窗測試從一般客艙玻璃的頂點及三角面中心向外尋找壓力殼遮擋，不涵蓋所有觀察角度、貼圖反光或艙門小窗。機身內嵌與獨立客艙均取代表性座段。引擎內部、儀表邏輯、輪艙門展開角和鉸鏈外罩依公開外觀近似，實際營運座數、封窗及改裝可能不同。
+
+## ATR 42 曲面修正與英國四發區域客機（v514）
+
+### 既有 11 型
+
+- 六款 ATR 42 保留已核對的 FlightGear 衍生機鼻、尾端、機翼接合截面和操縱機構。舊機身在舷窗附近有原窗槽，後登機門附近還有內外兩份蒙皮。直接再覆一層玻璃或平面門板會讓兩套幾何互相遮蔽。現在改用連續截面重建中段，門扇、門框與內襯共用橫截面，保留實際開口。翼根保留左右翼型接線，重建上拱和向下收尾的曲面，將收尾深度限在蒙皮附近。樓梯六階、鎖扣與密封條按比例近似。
+- CRJ100／200 的短機身輪艙上緣曾切進後段側壁，現只調整短型的開口高度。三款早期 Dash 8 的主輪艙端部補入封板，保留實際輪組開口。沿用 v512 重建順序。
+- Blender 背景執行 `tools/check_atr_barrel.py`，檢查重建中段和翼根相鄰面法線、門扇相對模型截面的閉合誤差（0.25 mm 門檻僅供網格一致性檢查），逐門 0–100% 每 1% 檢查一次。另執行 `tools/check_passenger_cabins.py`、`tools/check_regional_windows.py`，並從 [原來的左後視角](http://localhost:8000/viewer.html?model=atr422&cam=-2.55,1.48,5.4,0) 核對側光。前輪減震筒與配合件在轉向時仍有接合接觸。
+
+### 新增 BAe 146-100、146-300、Avro RJ70、RJ85、RJ100
+
+按 [英國 CAA UK.TC.A.00134](https://www.caa.co.uk/Documents/Download/3934/ca692457-336e-4190-840e-cd26cf498935/3811) 第 2、3 節及 [EASA.A.182](https://www.easa.europa.eu/en/downloads/7266/en) 核對尺寸、引擎選項、重量與出口。原廠規格表轉載見 [Bradford 表 12](https://knowledge.lancashire.ac.uk/id/eprint/52981/1/PhD%20Thesis_Tracy%20Bradford%20Submission%20September%202023.pdf#page=94)，軸距及客艙長依該表三種機身分開。長度及高度的進位採 CAA。重量採基本構型，不混用各改裝單項上限。首飛年份見 [Airliners Now 機種沿革](https://airlinersnow.com/British-Aerospace-BAe-146/BAe-146.htm)，代碼見 [機型代碼表](https://arg-intl.com/resources/iata-icao-aircraft-type-codes/)。舊有 `bae146` 保持原模型與網址，圖鑑明確列為 146-200（B462／142）。
+
+| 次型 | 機長／機高／軸距（m） | 比對實拍及構型 |
+|---|---|---|
+| b461 | 26.19／8.61／10.09 | Dan-Air 146-100，短型，ALF502R-5，傳統儀表 |
+| b463 | 31.00／8.59／12.52 | Meridiana 機身及 Eurowings 機尾減速板，模型選配 HCM40301A 左右翼下 Type III 出口 |
+| rj70 | 26.19／8.61／10.09 | Air Baltic 短機身，LF507-1F，上下排列的電子飛行儀表 |
+| rj85 | 28.55／8.61／11.20 | CityJet 中型，中央四列發動機讀數與雙控制顯示元件 |
+| rj100 | 31.00／8.59／12.52 | Swiss 長機身、Mahan 駕駛艙，無 RJ115 的翼下緊急出口 |
+
+五型均為自行建立的比例模型。主翼、引擎與主輪沿同一站位移動，機尾使用另一偏移量。翼展 26.34 m。保留四具轉子、維修罩、雙片機尾減速板、起落架連桿及輪艙門時序，無反推。BAe 傳統儀表參考 [挪威事故調查報告中的 146-200 座艙](https://nsia.no/Aviation/Aviation/Published-reports/2012-04-eng?attach=1&pid=SHT-Report-ReportFile)。RJ 採兩側各兩面顯示、中央引擎儀表、四支聯動推力桿。實拍來源與授權見 [照片清單](../../assets/reference/ATTRIBUTION.md)。照片使用網頁取景，不改寫原檔。BAe 的 RJ70 照片是後繼世代對比，RJ85 使用同系列座艙參考。實拍機可能採其他選配。座椅 2+3 為示範段，窗距、配色、艙內電氣、管路、維修扣與鉸鏈位置依公開資料近似。
+
+重建順序（從專案根目錄執行，每型分開，保留未裝設內裝的中間檔）：
+
+1. Blender 背景執行 `tools/build_bae146.py -- <id>`，將輸出的 `models/<id>.json` 與 `models/blender/<id>.blend` 依相同相對路徑另存於暫存目錄。把 `SKY_EQUIPMENT_BASE` 指向該目錄，背景執行 `tools/fit_airlift_equipment.py -- <id>`。
+2. `python tools/airliner_interiors.py <id>`，Blender 背景執行 `tools/export_executive_interiors.py -- <id>`。使用 `node tools/flight_poses.cjs <Three r128 CJS> <qa>/poses <id>` 取得網頁實際矩陣。Blender 執行 `tools/scan_flight_motion.py -- <qa> <id>` 和 `tools/sync_flight_motion.py -- <qa> <id>`。檢視接觸紀錄時，原始未套鉸鏈的姿態會把折門放在放下的輪胎上，實際檢查要從套用網頁曲線後的 0% 開始。
+3. 依 v512 檢查舷窗、頭頂櫃、餐桌、引擎罩、駕駛艙拖曳與可攜檔。用 `tools/make_thumb.py` 的深度模式輸出縮圖，更新剪影、機型總表與庫存。

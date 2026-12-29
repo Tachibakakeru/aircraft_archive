@@ -1203,8 +1203,8 @@
       ]
     },
     {
-      "id": "bae146",
-      "name": "BAe 146",
+      "id": "b461",
+      "name": "BAe 146-100",
       "manufacturer": "British Aerospace",
       "category": {
         "zh": "區域客機",
@@ -1213,13 +1213,148 @@
       },
       "firstFlight": "1981",
       "span": "26.34 m",
-      "seats": "82–112",
+      "seats": "70–82",
       "tagline": {
-        "zh": "四發高翼區域客機，以超低噪音著稱，市區機場的常客。"
+        "zh": "短機身原型系列，翼展比機長多 15 公分。",
+        "en": "The original short series has a span 15 cm greater than its length.",
+        "ja": "最初の短胴型で、全幅が全長より15 cm長いのが特徴です。"
+      },
+      "thumb": "assets/thumb_b461.png",
+      "icao": "B461",
+      "iata": "141",
+      "aliases": [
+        "British Aerospace 146-100",
+        "BAe146-100"
+      ]
+    },
+    {
+      "id": "bae146",
+      "name": "BAe 146-200",
+      "manufacturer": "British Aerospace",
+      "category": {
+        "zh": "區域客機",
+        "en": "Regional jet",
+        "ja": "リージョナル機"
+      },
+      "firstFlight": "1982",
+      "span": "26.34 m",
+      "seats": "85–100",
+      "tagline": {
+        "zh": "中等機身的 146，翼下四具 ALF502 與分瓣式機尾減速板。",
+        "en": "Mid-length 146 with four ALF502s and a split tail airbrake.",
+        "ja": "中型胴体にALF502を4基搭載し、尾端に左右開閉式のエアブレーキを備えます。"
       },
       "thumb": "assets/thumb_bae146.png",
       "icao": "B462",
-      "iata": "146"
+      "iata": "142",
+      "aliases": [
+        "BAe 146",
+        "British Aerospace 146-200",
+        "146"
+      ]
+    },
+    {
+      "id": "b463",
+      "name": "BAe 146-300",
+      "manufacturer": "British Aerospace",
+      "category": {
+        "zh": "區域客機",
+        "en": "Regional jet",
+        "ja": "リージョナル機"
+      },
+      "firstFlight": "1987",
+      "span": "26.34 m",
+      "seats": "97–112",
+      "tagline": {
+        "zh": "比 -200 長 2.45 公尺，保留相同的翼展。本機展示選配翼下出口的構型。",
+        "en": "A 2.45 m stretch of the -200 with the same span. This example has optional underwing exits.",
+        "ja": "-200より全長が2.45 m長く、全幅は共通です。翼下非常口付きの仕様を再現しました。"
+      },
+      "thumb": "assets/thumb_b463.png",
+      "icao": "B463",
+      "iata": "143",
+      "aliases": [
+        "British Aerospace 146-300",
+        "BAe146-300"
+      ]
+    },
+    {
+      "id": "rj70",
+      "name": "Avro RJ70",
+      "manufacturer": "British Aerospace",
+      "category": {
+        "zh": "區域客機",
+        "en": "Regional jet",
+        "ja": "リージョナル機"
+      },
+      "firstFlight": "1992",
+      "span": "26.34 m",
+      "seats": "70–82",
+      "tagline": {
+        "zh": "沿用 146-100 的短機身，換裝 LF507 與電子飛行儀表。",
+        "en": "The short 146-100 airframe paired with LF507 engines and electronic flight instruments.",
+        "ja": "146-100と同じ短胴にLF507と電子飛行計器を組み合わせました。"
+      },
+      "thumb": "assets/thumb_rj70.png",
+      "icao": "RJ70",
+      "iata": "AR7",
+      "aliases": [
+        "Avro 146-RJ70",
+        "BAe RJ70",
+        "Avro RJ 70"
+      ]
+    },
+    {
+      "id": "rj85",
+      "name": "Avro RJ85",
+      "manufacturer": "British Aerospace",
+      "category": {
+        "zh": "區域客機",
+        "en": "Regional jet",
+        "ja": "リージョナル機"
+      },
+      "firstFlight": "1992",
+      "span": "26.34 m",
+      "seats": "85–100",
+      "tagline": {
+        "zh": "第一款升空的 Avro RJ，機身與 146-200 等長。",
+        "en": "The first Avro RJ to fly, matching the 146-200 in length.",
+        "ja": "Avro RJで最初に飛行した機種です。全長は146-200と同じです。"
+      },
+      "thumb": "assets/thumb_rj85.png",
+      "icao": "RJ85",
+      "iata": "AR8",
+      "aliases": [
+        "Avro 146-RJ85",
+        "BAe RJ85",
+        "Avro RJ 85"
+      ]
+    },
+    {
+      "id": "rj100",
+      "name": "Avro RJ100",
+      "manufacturer": "British Aerospace",
+      "category": {
+        "zh": "區域客機",
+        "en": "Regional jet",
+        "ja": "リージョナル機"
+      },
+      "firstFlight": "1992",
+      "span": "26.34 m",
+      "seats": "97–112",
+      "tagline": {
+        "zh": "長機身 RJ，留意末排舷窗與尾部開合式減速板之間的後艙門。",
+        "en": "Long-body RJ. Look for the aft door between the final cabin window and the split tail airbrake.",
+        "ja": "長胴型RJです。最後の客室窓と尾部の左右開閉式エアブレーキの間に後部ドアがあります。"
+      },
+      "thumb": "assets/thumb_rj100.png",
+      "icao": "RJ1H",
+      "iata": "AR1",
+      "aliases": [
+        "Avro 146-RJ100",
+        "BAe RJ100",
+        "Avro RJ 100"
+      ]
     },
     {
       "id": "citation",

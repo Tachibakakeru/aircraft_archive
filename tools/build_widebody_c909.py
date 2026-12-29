@@ -145,8 +145,8 @@ class Gear:
     outer=TRACK/2+(.405 if REG else .69)
     depth=reach+R+(.275 if REG else .22)
     base=.936 if REG else 1.63 if SMALL else 1.86 if DREAM else 1.96
-    crown=2.56 if REG else 4.09 if SMALL else 4.45 if DREAM else 4.81
-    roof_h=2.77 if REG else 4.79 if SMALL else 4.995 if DREAM else 5.39
+    crown=2.154 if SHORT_CRJ else 2.56 if REG else 4.09 if SMALL else 4.45 if DREAM else 4.81
+    roof_h=2.286 if SHORT_CRJ else 2.77 if REG else 4.79 if SMALL else 4.995 if DREAM else 5.39
     def underside(self,y):
         lip=self.partition[1]
         return self.base+(.10 if REG else .048)*min(y,lip)**2+(.375 if REG else .431)*max(0,y-lip)

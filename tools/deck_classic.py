@@ -43,6 +43,11 @@ TYPES = {
 TYPES.update(dict.fromkeys(('dh8a','dh8b','dh8c'), TYPES['q400']))
 
 
+TYPES.update(dict.fromkeys(('b461','b463'), TYPES['bae146']))
+TYPES.update(dict.fromkeys(('rj70','rj85','rj100'),
+    TYPES['bae146']._replace(suite='Avro RJ EFIS',fascia='grey',seat='fog')))
+
+
 def _tube(a, mat, points, r):
     """Smooth bend with a changing section, for hand grips and grab rails."""
     rows = []
@@ -445,7 +450,10 @@ def _panel(o, s):
         a.pad('alloy',(0,.598,-.621),(.132,.131,.082),.013)
         o.display(a,'standby',0,.616,-.567,.078,.068)
     else:
-        _bae(o,a)
+        if o.id.startswith('rj'):
+            _avro(o,a)
+        else:
+            _bae(o,a)
     # Outboard panels and pedal rails tie the suspended instrument shelf
     # back to the nose bulkhead.
     for side in (-1,1):
@@ -453,6 +461,39 @@ def _panel(o, s):
         a.pad('ash',(side*(w-.075),.507,-.743),(.141,.145,.048),.011)
         _rotary(a,side*(w-.075),.51,-.719,'grey',.027)
     o.save(a, 'Flight instruments')
+
+
+def _avro(o,a):
+    # EuroManx EI-CPJ and Mahan Air. Two stacked flight displays at
+    # each station, analogue backups and paired central engine modules.
+    for side in (-1,1):
+        x=side*.584
+        for j,kind in enumerate(('pfd','nav')):
+            y=.86-j*.164
+            a.pad('bezel',(x,y,-.734),(.175,.161,.029),.013)
+            o.display(a,kind,x,y,-.714,.148,.126)
+            for dx in (-.077,.077):
+                a.pin('alloy',x+dx,y-.067,-.715,.004,.006)
+        for dx in (-.141,.141):
+            for y in (.854,.711):
+                _dial(a,x+side*dx,y,.052,t=dx*4)
+        _bank(a,side*.829,.82,-.742,3,5,.028)
+        _rotary(a,side*.833,.662,-.742,'grey',.021)
+        _bank(a,side*.518,.574,-.742,6,1,.029)
+    for i in range(4):
+        _dial(a,-.227+i*.096,.921,.037,t=-.37+i*.11)
+    for col in (-.178,-.019):
+        a.pad('charcoal',(col,.752,-.735),(.147,.269,.023),.012)
+        for dx in (-.034,.034):
+            for j in range(4):
+                x,y=col+dx,.655+.063*j
+                _dial(a,x,y,.027,z=-.722,t=.62-.13*j)
+                a.box('green',(x,y-.022,-.702),(.021,.004,.003))
+    _bank(a,.146,.746,-.742,4,9,.026)
+    a.pad('red',(.249,.839,-.716),(.021,.059,.018),.007)
+    for side in (-1,1):
+        _dial(a,side*.34,.847,.047)
+        _dial(a,side*.34,.714,.047,t=-.65)
 
 
 def _bae(o, a):
@@ -651,7 +692,7 @@ def _pedestal(o, s):
     top.box(s.fascia,(0,-.003,0),(2*w-.007,.012,.449))
     for sign in (-1,1):
         x = sign*(w-.083)
-        if bae:
+        if bae and not o.id.startswith('rj'):
             top.pad('bay',(x,.008,-.013),(.148,.015,.368),.009,1)
             for j in range(2):
                 top.pad('ink',(x,.017,-.158+.124*j),(.121,.01,.059),.005,1)

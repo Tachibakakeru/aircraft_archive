@@ -880,3 +880,20 @@ The viewer frames details using pixel coordinates. CC photographs larger than 1.
 | regional/CRJ200-deck.jpg | [CRJ200 · N8943A](<https://commons.wikimedia.org/wiki/File:The_CRJ-200_front_desk_(2510768535).jpg>) · Cory W. Watts | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
 
 © Luc Willems (OK-AFF) and © Jan Harald Olsen (LN-WFC). Both original photographs are distributed verbatim under the GNU Free Documentation License, Version 1.2 only, with no Invariant Sections, no Front-Cover Texts and no Back-Cover Texts. A copy is included in [GNU Free Documentation License](regional/GFDL-1.2.txt).
+
+## BAe 146 / Avro RJ · 5 variants
+
+Original photo files, unmodified. The viewer frames each detail at display time. The RJ70 panel is labelled as a later generation comparison for the BAe 146.
+
+| File | Photo and author | Licence |
+|---|---|---|
+| regional/BAe-146-100.jpg | [BAe 146-100](<https://commons.wikimedia.org/wiki/File:British_Aerospace_BAe-146-100,_Dan-Air_London_AN1918743.jpg>) · Steve Fitzgerald | [GFDL 1.2](regional/GFDL-1.2.txt) |
+| regional/BAe-146-300-airbrake.jpg | [BAe 146-300 airbrake](<https://commons.wikimedia.org/wiki/File:Eurowings_bae146-300_d-aewb_arp.jpg>) · Adrian Pingstone | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
+| regional/BAe-146-300.jpg | [BAe 146-300](<https://commons.wikimedia.org/wiki/File:Meridiana_-_British_Aerospace_BAe-146-300.jpg>) · Konstantin von Wedelstaedt | [GFDL 1.2](regional/GFDL-1.2.txt) |
+| regional/Avro-RJ70.jpg | [Avro RJ70](<https://commons.wikimedia.org/wiki/File:Air_Baltic_Avro_RJ70_Jonsson.jpg>) · Alexander Jonsson | [GFDL 1.2](regional/GFDL-1.2.txt) |
+| regional/Avro-RJ85.jpg | [Avro RJ85](<https://commons.wikimedia.org/wiki/File:CityJet_Avro_RJ85.jpg>) · MJOHNSON ( User:LondonCitySkies ) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| regional/Avro-RJ100.jpg | [Avro RJ100](<https://commons.wikimedia.org/wiki/File:Swiss_British_Aerospace_Avro_146-RJ100_HB-IXS_MUC_2015_01_crop.jpg>) · Julian Herzog ( Website ) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| regional/Avro-RJ70-cockpit.jpg | [Avro RJ70 cockpit](<https://commons.wikimedia.org/wiki/File:Avro_RJ70_cockpit.jpg>) · Peter Bakema | [GFDL 1.2](regional/GFDL-1.2.txt) |
+| regional/Avro-RJ100-cockpit.jpg | [Avro RJ100 cockpit](<https://commons.wikimedia.org/wiki/File:Mahan_Air_Avro_RJ100_cockpit.jpg>) · Mohammadreza Farhadi Aref | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+
+© Steve Fitzgerald (Dan-Air), Konstantin von Wedelstaedt (Meridiana), Alexander Jonsson (Air Baltic) and Peter Bakema (RJ70 cockpit). These four files are distributed verbatim under the GNU Free Documentation License, Version 1.2 only, with no Invariant Sections, no Front-Cover Texts and no Back-Cover Texts. [Full licence](regional/GFDL-1.2.txt).

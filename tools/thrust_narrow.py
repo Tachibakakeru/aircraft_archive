@@ -34,7 +34,7 @@ def _spec(k):
     if k in ('dh8a','dh8b','dh8c','q400'):
         return dict(mode='ga', gates=[[0,'FLIGHT IDLE'],[.92,'RATING'],[1,'MAX']],
                     reverse='beta', aft=.47)
-    if k=='bae146':
+    if k in ('bae146','b461','b463','rj70','rj85','rj100'):
         return dict(mode='ga', gates=[[0,'IDLE'],[1,'MAX']], reverse='none')
     if k in ('b717','b752','b753'):
         return dict(mode='ga', gates=[[0,'IDLE'],[1,'MAX']], reverse='lift')
@@ -272,7 +272,7 @@ def _regional(k, q):
 
 def _classic(k, q):
     y,z=q.origin[1:]
-    bae=k=='bae146'
+    bae=k in ('bae146','b461','b463','rj70','rj85','rj100')
     atr=k.startswith('atr')
     turb=atr or k in ('dh8a','dh8b','dh8c','q400')
     r=.258 if atr else .276 if turb else .244
@@ -439,5 +439,5 @@ def fit(k,m):
     else:
         _classic(k,q)
     q.finish()
-    if k=='bae146':
+    if k in ('bae146','b461','b463','rj70','rj85','rj100'):
         _wheel_switches(m)

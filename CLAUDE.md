@@ -676,3 +676,9 @@ A320neo 與 A321neo 共用建模程式。使用 Blender 依序執行 `tools/buil
 - 圖鑑 227 型，225 型機體及兩型概念示意。ATR 42 保留 `atr42` 給 -500，-200、-300、-320、-400、-600 對應 `atr422 atr423 atr4232 atr424 atr426`。短機身 CRJ 用 `crj100 crj200`。早期 Dash 8 用 `dh8a dh8b dh8c`。
 - 改客艙外窗時，先比對兩側艙門及逃生窗，逐站沿機身曲面投影密封圈和玻璃。不能把完整輪廓只取前幾個頂點，也不能讓原塗裝留下另一排窗。用 Blender 背景執行 `tools/check_regional_windows.py` 驗收，並核對兩側縮放視角。圖鑑卡片可用 `tools/make_thumb.py --depth` 逐像素判定深度。
 - `images[].viewBox` 是原圖的左、上、寬、高、原寬、原高，單位為像素。檢視及對比頁由 `js/part-photos.js` 定位，替換網址須清除舊框。保留實拍照片作者、授權和拍攝機型。同系列替代照片必須在三語圖說標記。重建步驟與限制見 `models/blender/README.md`。
+
+### 2026-12-29｜區域客機曲面與 BAe 146 / Avro RJ（本機 v514）
+
+- 圖鑑 232 型，230 型機體加 2 型概念示意。BAe 146-100、-200、-300 分別使用 `b461 bae146 b463`，Avro RJ70、RJ85、RJ100 使用 `rj70 rj85 rj100`。RJ100 的 ICAO 為 RJ1H。翼下緊急出口依實機選配處理，不可依機長自動套用。
+- 更換機身舷窗或艙門前，要一起清除舊窗槽和殘留的重疊外皮。除了用 `tools/check_regional_windows.py` 測試玻璃遮擋，也要看低角度側光、關門接線和機翼根部反光。ATR 42 的 `tools/check_atr_barrel.py` 可檢查中段與翼根相鄰面翻折，以及三處門扇全行程。重做翼根後還要跑 `tools/check_passenger_cabins.py`，避免整流罩內緣伸進頭頂行李櫃。短機身客艙示範餐桌要保留椅背後方的展開空間。
+- 只使用本機內建預覽驗收。重建方式、資料來源與近似範圍見 `models/blender/README.md`。民用機候選清單由 `docs/civil-aircraft-coverage.md` 追蹤。

@@ -106,7 +106,7 @@ class Cabin(Equipment):
         self.bin_view=None
         self.typ=typ
         self.pitch=pitch*.0254
-        short=k.startswith(('dh8','atr42')) or k in ('e170','e175','crj100','crj200','bae146')
+        short=k.startswith(('dh8','atr42')) or k in ('e170','e175','crj100','crj200','bae146','b461','b463','rj70','rj85','rj100')
         self.aft=self.front-self.count*self.pitch-(.36 if short else 1.00)
         code,width,self.height,self.sill,self.ww,self.wh=CROSS[typ]
         self.layout='333' if k in ('b773','b77l') else code
@@ -416,7 +416,7 @@ class Cabin(Equipment):
                         a.box('slate',(x-.117,floor+.98,z),(.021,.114,.247))
                         a.box('mist',(x-.132,floor+.935,z),(.023,.019,.246))
                     # The port block's aisle seat is the physical demo tray.
-                    moving=not self.upper and row==1 and abs(z-self.focus)<.001
+                    moving=not self.upper and row==(0 if self.count==2 else 1) and abs(z-self.focus)<.001
                     tray=Kit() if moving else a
                     u=x-.145
                     if moving:

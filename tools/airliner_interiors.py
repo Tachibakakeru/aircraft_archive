@@ -75,6 +75,11 @@ FIT = {
     'atr72': C('22',2.57,1.91,7,29,(.228,.302,.559),'arno','net','ash','sea'),
     'c909': C('23',3.14,2.03,7,30,(.236,.305,.508),'arj','cloth','atlantic','ochre'),
     'c919': C('33',3.73,2.25,9,31,(.25,.35,.533),'comac','wing','slate','ochre'),
+    'b461': C('23',3.42,2.03,5,32,(.237,.306,.565),'whisper','cloth','atlantic','bone'),
+    'b463': C('23',3.42,2.03,8,31,(.237,.306,.565),'whisper','cloth','slate','cream'),
+    'rj70': C('23',3.42,2.03,5,33,(.237,.306,.565),'whisper','leather','sea','liner'),
+    'rj85': C('23',3.42,2.03,6,31,(.237,.306,.565),'whisper','leather','navyseat','cherry'),
+    'rj100': C('23',3.42,2.03,8,32,(.237,.306,.565),'whisper','leather','coal','rose'),
     'bae146': C('23',3.42,2.03,6,32,(.237,.306,.508),'whisper','leather','slate','cherry'),
     'b717': C('23',3.14,2.06,8,31,(.229,.325,.508),'douglas','rib','atlantic','navyseat'),
 }
@@ -82,7 +87,7 @@ DECK = {
     "airbus": "cs100 cs300 a318 a319 a320 a321 a319n a320n a321n a321xlr",
     "boeing": "b736 b737 b738 b739 b37m b38m b39m b3xm b752 b753",
     "regional": "e170 e175 e190 e195 e190e2 e195e2 crj100 crj200 crj700 crj900 crj1000 c909 c919",
-    "classic": "dh8a dh8b dh8c q400 atr422 atr423 atr4232 atr424 atr42 atr426 atr72 bae146 b717"
+    "classic": "dh8a dh8b dh8c q400 atr422 atr423 atr4232 atr424 atr42 atr426 atr72 bae146 b461 b463 rj70 rj85 rj100 b717"
 }
 PALETTE.update(atlantic=(.042,.094,.182),navyseat=(.026,.051,.105),slate=(.105,.13,.168),
     cherry=(.467,.029,.045),skytrim=(.145,.463,.767),lime=(.51,.71,.048),rose=(.7,.098,.322),

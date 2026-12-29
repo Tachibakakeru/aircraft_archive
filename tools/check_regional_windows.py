@@ -7,7 +7,7 @@ from mathutils.bvhtree import BVHTree
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from check_engine_access import geometry
 
-MODELS='atr422 atr423 atr4232 atr424 atr42 atr426 crj100 crj200 dh8a dh8b dh8c a342 a345 b772er b77l b77w e195 crj1000'.split()
+MODELS='atr422 atr423 atr4232 atr424 atr42 atr426 crj100 crj200 dh8a dh8b dh8c b461 b463 rj70 rj85 rj100 a342 a345 b772er b77l b77w e195 crj1000'.split()
 
 def check(k):
     fuselage=json.loads(Path('models',k+'.json').read_bytes())['parts']['fuselage']

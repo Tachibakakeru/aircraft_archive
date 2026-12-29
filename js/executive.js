@@ -510,7 +510,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       hint.textContent=lang("載入艙內模型…","Loading interior…","機内を読み込み中…");
       hint.hidden=false;
       try {
-        if(!request)request=readJson("models/interiors/"+id+".json?v=512")
+        if(!request)request=readJson("models/interiors/"+id+".json?v=514")
           .then(m=>{build(m);model=m;});
         await request;
       }catch(e){

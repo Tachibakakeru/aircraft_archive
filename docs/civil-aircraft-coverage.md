@@ -1,6 +1,16 @@
 # 民用機收錄進度
 
-## 本機 v509
+## 本機 v514
+
+圖鑑共 232 型，230 型機體與兩個概念示意均有 3D。v512 已推送，含 227 型。本機 v514 另新增五型及精修上一批 11 型。版本紀錄與本機驗收參見 [Progress.md](../Progress.md)。
+
+| 批次 | 已加入 | 補充 |
+|---|---|---|
+| v512 渦槳 | ATR 42-200、-300、-320、-400、-600，Dash 8-100、-200、-300 | 原有 ATR 42 保留給 -500。v514 重建六型 ATR 中段、翼根與艙門，補三款 Dash 8 輪艙端部 |
+| v512 噴射 | CRJ100、CRJ200 | v514 修正後方舷窗附近的輪艙開口 |
+| v514 支線四發 | BAe 146-100、-300，Avro RJ70、RJ85、RJ100 | 原有 BAe 146 明確列為 -200。三種機長、兩代儀表、翼下出口選配和資料來源見 [重建紀錄](../models/blender/README.md) |
+
+## v509 初批
 
 原有 210 個圖鑑條目，新增 7 個民用次型，共 217 個。既有軍用機與兩個概念示意都留在圖鑑內。總數不代表現役民航機種數。圖鑑的 3D 覆蓋率和世界機型的收錄率分開統計。
 
@@ -18,20 +28,16 @@
 
 ## 先處理家族頁
 
-按 [機型家族頁](../variants.html) 未連結標籤拆出 **46 個候選名稱**。同一個框可列多個衍生型，需核對現有條目、原廠型號、代碼、重複名稱和年代，再決定是否獨立收錄。不能把 46 直接加到圖鑑總數。此階段不新增軍用機。
+原從 [機型家族頁](../variants.html) 的未連結標籤拆出 46 個候選名稱。v512 其中完成七個，另補三款原清單未分列的 ATR 42。v514 再完成五個。下表剩 **34 個民用候選名稱**，需要判定是否已有同型、別名、改裝或原生衍生型，不直接計入圖鑑，軍用延後。
 
 | 系列 | 尚待核對／建模 | 候選數 |
 |---|---|---:|
 | Boeing | 707-120、707-220、707-320B、707-320C、707-420、727-100、727-100C、727-100QC、727-200 Advanced、747-100、747-200、747-300、747SP | 13 |
 | Douglas / McDonnell Douglas | DC-9-10、DC-9-20、DC-9-40、DC-9-50、MD-81、MD-83、MD-87、MD-88、MD-90、DC-10-10、DC-10-40 | 11 |
 | COMAC | ARJ21-700 P2F (C909) | 1 |
-| Bombardier / De Havilland Canada | CRJ100、CRJ200、Dash 8-100、Dash 8-200、Dash 8-300 | 5 |
-| ATR | ATR 42-300、ATR 42-600 | 2 |
-| British Aerospace / Avro | BAe 146-100、BAe 146-300、Avro RJ70、Avro RJ85、Avro RJ100 | 5 |
 | Cessna | Citation CJ1、Citation CJ2、Citation CJ3、Citation CJ4、Citation X、Citation X+ | 6 |
 | Piper | Warrior、Dakota、Arrow | 3 |
 
-- 先拆解現有 ATR 42 的型別混用。索引及規格指向 -500，外模來源及獨立座艙含 -600 的特徵。核對後再區分 -300、-500 和 -600 的儀表、動力、螺旋槳及座位配置。下一組為 CRJ100／200 與早期 Dash 8。
 - 707-320、727-200、Citation、PA-28 為概括條目，須先核對實際代表哪個次型。CJ3/CJ4 的 Gen3 已有獨立機型，早期版本須另查。ARJ21F 與 C909 客改貨型須核對識別名稱。
 - 另表追蹤家族頁的 A350F、777-8，後續依實機及可用資料判定能否收錄。排除取消的 A380F 及軍用 KC-46A。既有軍機只參與本輪全庫維護。
 
@@ -39,9 +45,9 @@
 
 初查以下來源。這些是線索，沒有加入圖鑑數字。仍需逐廠核對含通航、公務機、旋翼及其他製造商的現役產品。
 
-- [ATR 42-600](https://www.atr-aircraft.com/regional-mobility/regional-aircraft/atr-42-600/) 已算在上一表內。
+- [ATR 42-600](https://www.atr-aircraft.com/regional-mobility/regional-aircraft/atr-42-600/) 已於 v512 收錄。
 - [De Havilland Canada Twin Otter Classic 300-G](https://dehavilland.com/wp-content/uploads/2025/03/DHC_Twin_Otter_300-G_WHEELS_Spec_Sheet_v1_DIGITAL.pdf) 與現有 Series 400 分開核對。
 - [Airbus 客機](https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft) 的長程選配及 [Airbus 貨機](https://www.airbus.com/en/products-services/commercial-aircraft/freighter) 的 A320P2F、A321P2F、A330P2F。
 - [Boeing Converted Freighters](https://services.boeing.com/modifications/converted-freighters) 的 737-800BCF、767-300BCF，需和原生貨機區分。
 
-新型驗收須同時包括實機規格和照片、獨立外型與艙內差異、三語及來源、可動細節、起飛、站內 JSON、Blender、GLB、接觸紀錄、縮圖、剪影、家族及對比入口。已發布的 v508 與本機 v509 分開追蹤。
+新型驗收須同時包括實機規格和照片、獨立外型與艙內差異、三語及來源、可動細節、起飛、站內 JSON、Blender、GLB、接觸紀錄、縮圖、剪影、家族及對比入口。已推送的 v512 與本機 v514 分開追蹤。

@@ -33,7 +33,7 @@ for id in args:
     elif id in ('b727',):script='b727'
     elif id in ('dc10','md11',):script='dc10_md11'
     elif id in ('q400',):script='q400'
-    elif id in ('bae146',):script='bae146'
+    elif id in ('bae146','b461','b463','rj70','rj85','rj100'):script='bae146'
     elif id in ('cs100','cs300'):script='a220'
     elif id in ('c929','c939'):script='comac_studies'
     elif id in ('p2012','p2012stol'):script='traveller'

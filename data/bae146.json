@@ -1,7 +1,11 @@
 {
   "interior": "airliner",
-  "title": "BAe 146",
-  "sub": "區域客機 — 點擊機體部位查看解說",
+  "title": "BAe 146-200",
+  "sub": {
+    "zh": "區域客機 · 點擊機體部位查看解說",
+    "en": "Regional jet · Select a part to explore",
+    "ja": "リージョナル機 · 部位を選んで解説を表示"
+  },
   "partOrder": [
     "overview",
     "cockpit",
@@ -553,24 +557,16 @@
   "specifications": {
     "機組員與載客": [
       [
-        "駕駛艙機組員",
-        "2 名"
+        "駕駛員",
+        "2"
       ],
       [
-        "典型載客量",
-        "85 人（兩艙等級）"
+        "典型座位數",
+        "85–100"
       ],
       [
-        "最大載客量",
-        "112 人（單一經濟艙）"
-      ],
-      [
-        "座位配置",
-        "3+3 六排並列"
-      ],
-      [
-        "座位間距",
-        "74 cm（29 吋）"
+        "經濟艙配置",
+        "2 + 3 / 3 + 3"
       ]
     ],
     "尺寸": [
@@ -605,24 +601,16 @@
     ],
     "重量": [
       [
-        "空重（OEW）",
-        "24,020 kg（52,955 lb）"
-      ],
-      [
         "最大起飛重量（MTOW）",
-        "42,180 kg（92,990 lb）"
+        "40,596 kg"
       ],
       [
         "最大落地重量（MLW）",
-        "36,740 kg（81,000 lb）"
+        "35,153 kg"
       ],
       [
         "最大零燃油重量（MZFW）",
-        "33,570 kg（74,000 lb）"
-      ],
-      [
-        "最大酬載",
-        "約 11,500 kg（25,350 lb）"
+        "32,204 kg"
       ]
     ],
     "容量": [
@@ -687,5 +675,13 @@
         "1.02 m（40 in）"
       ]
     ]
-  }
+  },
+  "sources": [
+    "https://www.caa.co.uk/Documents/Download/3934/ca692457-336e-4190-840e-cd26cf498935/3811",
+    "https://www.easa.europa.eu/en/downloads/7266/en",
+    "https://knowledge.lancashire.ac.uk/id/eprint/52981/1/PhD%20Thesis_Tracy%20Bradford%20Submission%20September%202023.pdf#page=94",
+    "https://airlinersnow.com/British-Aerospace-BAe-146/BAe-146.htm",
+    "https://en.wikipedia.org/wiki/British_Aerospace_146",
+    "https://arg-intl.com/resources/iata-icao-aircraft-type-codes/"
+  ]
 }
