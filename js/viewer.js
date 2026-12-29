@@ -42,7 +42,9 @@ function takeoffSupport(modelId, airplane, pivots, groups, smooth){
     switch (modelId){
       case "a342": case "a343": case "a345": case "a346": case "a380": case "b744": case "b752": case "b762": case "b763":
       case "b764": case "b772": case "b773": case "b772er": case "b77l": case "b77w": case "b788": case "b789":
-      case "a332": case "a333": case "beluga": case "b753": case "b748": case "b707": case "dc10": case "md11": case "belugaxl": case "c929": case "c939": case "an8": case "an10": case "an12":
+      case "a332": case "a333": case "beluga": case "b753": case "b748":
+      case "b701": case "b701b": case "b702": case "b703": case "b707": case "b703c": case "b704":
+      case "dc10": case "md11": case "belugaxl": case "c929": case "c939": case "an8": case "an10": case "an12":
       case "an22": case "an70": case "an71": case "an72": case "an74": case "an124": case "an178":
       case "b779": case "b77f": case "b78x": case "b763f":
       case "a338": case "a339": case "a359": case "dreamlifter": {
@@ -320,7 +322,7 @@ async function fetchViewerJson(url){
 function loadData(){
   // 編輯器的本機暫存優先（讓「預覽」即時反映編輯結果）
   const local = localStorage.getItem("hangar_edit_" + MODEL_ID);
-  const url=`data/${MODEL_ID}.json?v=514`;
+  const url=`data/${MODEL_ID}.json?v=517`;
   if (local){
     try {
       const draft=JSON.parse(local);
@@ -342,7 +344,7 @@ function loadData(){
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetchViewerJson(`models/${MODEL_ID}.json?v=514`).catch(() => null)
+  fetchViewerJson(`models/${MODEL_ID}.json?v=517`).catch(() => null)
 ]).then(([DATA, MODEL]) => init(DATA, MODEL || { parts: {}, anchors: {}, meta: {} }))
   .catch(error => {
     console.error("Viewer initialization failed",MODEL_ID,error);
@@ -2106,7 +2108,7 @@ function init(DATA, MODEL){
       [{zh:"雷達", en:"Radar", ja:"レーダー"}, ["radome"]],
       [{zh:"空中攝影", en:"Aerial survey", ja:"航空撮影"}, ["photo_ports"]],
       [{zh:"裝載設備", en:"Load handling", ja:"荷役装置"}, ["crane","hoist","load_panel"]],
-      [{zh:"貨艙", en:"Cargo", ja:"貨物室"}, ["loading", "nose_hatch", "swingtail", "cargo", "tailprop", "main_cargo", "cargo_fwd", "cargo_mid", "cargo_aft", "cargo_bulk", "bulk_door", "lower_hold"]],
+      [{zh:"貨艙", en:"Cargo", ja:"貨物室"}, ["loading", "nose_hatch", "swingtail", "cargo", "tailprop", "main_cargo", "cargo_main", "cargo_fwd", "cargo_mid", "cargo_aft", "cargo_bulk", "bulk_door", "lower_hold"]],
       [{zh:"客艙", en:"Cabin", ja:"客室"}, ["cabin_doors","crew_door","service_door","stairs","canopy","tray","overhead_bin"]]
     ];
     const content = document.createElement("div");
@@ -2190,7 +2192,7 @@ function init(DATA, MODEL){
             for (const id of ["gear","fan_cowl","engine_access"]) if (articulation[id]) setChannel(id,0);
           }
           if (["gear","fan_cowl","engine_access"].includes(c.id) && articulation.reverse) setChannel("reverse",0);
-          const groundEquipment = ["wing_fold","nose_hatch","main_cargo","tailprop","cargo","stairs","propbrake","cargo_fwd","cargo_mid","cargo_aft","cargo_bulk",
+          const groundEquipment = ["wing_fold","nose_hatch","main_cargo","cargo_main","tailprop","cargo","stairs","propbrake","cargo_fwd","cargo_mid","cargo_aft","cargo_bulk",
                                    "bulk_door","lower_hold","cabin_doors","crew_door","service_door","fan_cowl","engine_access","swingtail"];
           if (["fan_cowl","engine_access","mast"].includes(c.id)) setEngineSpeed(0);
           if (c.id === "gear"){

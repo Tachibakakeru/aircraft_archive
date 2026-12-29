@@ -116,7 +116,7 @@ def skin(f,tag,cuts=None,bay=(M0,M1),passenger=False):
         d.revolve('APU exhaust',P(L-.188,0,4.674),[(.036,.233),(.18,.238),(.187,.208),(.12,.202)],'steel','fuselage')
         d.revolve('APU outlet',P(L-.188,0,4.674),[(.186,.211),(.187,.004)],'dark','fuselage')
 
-def door(name,a,b,z0,z1,f,tag,executive=True,angle=139):
+def door(name,a,b,z0,z1,f,tag,executive=True,angle=139,inset_arm=False):
     cargo=name.startswith('cargo') or name=='lower_hold'
     key=name if cargo else name+'_'+tag
     ss=steps(a,b,.06)
@@ -147,6 +147,12 @@ def door(name,a,b,z0,z1,f,tag,executive=True,angle=139):
     else:
         # Parallelogram motion keeps the convex outer face outboard.
         post=edge(a+.052,z0+.29*(z1-z0),.005)
+        if inset_arm:
+            # The two parallelogram pivots move together. Keep the crank
+            # behind the inner facing without changing the door path.
+            z=z0+.29*(z1-z0)
+            y=min(abs(edge(s,z).y) for s in (a,b))-.092
+            post=P(a+.317*(b-a),f*y,z)
         end=post-Vector(((b-a)*.629,0,0))
         arm=key+'_arm'
         joint(arm,post,(0,0,1),-f*rad(144),'cabin_doors','fuselage')
@@ -168,7 +174,7 @@ def door(name,a,b,z0,z1,f,tag,executive=True,angle=139):
         strip('Door seal' if not j else 'Door skin',[[edge(s,z,-.004 if not j else .006) for z in span(z0+.014+j*.017+bevel,z1-.014-j*.017,24)]+
               [edge(s,z,-.048 if not j else -.013) for z in span(z1-.014-j*.017,z0+.014+j*.017+2*bevel,24)]
               for s in span(a+.014+j*.018,b-.014-j*.018,12)],'trim' if not j else 'white','fuselage',key,True,True)
-    z=z0+(.355 if cargo else .844)
+    z=z0+(.355 if cargo else min(.844,.45*(z1-z0)) if inset_arm else .844)
     rod('Recessed handle',edge(b-.327,z,.018),edge(b-.142,z,.019),.022,'steel','fuselage',key)
 
 def nose_gear():

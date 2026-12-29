@@ -59,9 +59,12 @@ def scan(k,inside,poses):
                     mat[a]=list(mat.get(a,[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0]))
                     mat[a][13]+=m['meta']['kneelDrop']*state['loading']
         bodies=neutral.copy()
-        if idx:
-            for a in moving:
-                bodies[a]=make(a,local,mat[a]);materialized+=1
+        # Even the first viewer pose can differ from the authored bind
+        # pose, e.g. open leg doors on parked aircraft with gear down.
+        for a in moving:
+            if a in mat:
+                bodies[a]=make(a,local,mat[a])
+                materialized+=1
         for a in sorted(moving):
             if not bodies[a]:continue
             tree,lo,hi=bodies[a]

@@ -1,0 +1,168 @@
+"""Blender background test of classic Boeing v2 skin, windows and cargo apertures."""
+import json,sys
+from pathlib import Path
+import numpy as np
+from mathutils import Matrix, Vector
+
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from check_engine_access import geometry,tree,ROOT
+
+KEYS='b701 b701b b702 b703 b707 b703c b704 b721 b721c b721qc b727 b722a b722f'.split()
+
+def aperture_count(edges):
+    # The two halves meet at crown and keel. Open edges must trace exactly
+    # one closed curve at each physical cut-out, with no stray seam vertices.
+    from collections import defaultdict
+    pairs,n=np.unique(np.sort(edges,axis=1),axis=0,return_counts=True)
+    assert n.max()==2, 'non-manifold shell'
+    adj=defaultdict(list)
+    for i,j in pairs[n==1]:
+        adj[i].append(j)
+        adj[j].append(i)
+    assert all(len(a)==2 for a in adj.values()),'branched seam'
+    count=0
+    while adj:
+        todo=[next(iter(adj))]
+        while todo:todo.extend(adj.pop(todo.pop(),[]))
+        count+=1
+    return count
+
+
+def check_glass(k,m,body):
+    """Check all ten separate windows, not just for skin intersections.
+    A glass can be in front of the shell but folded into another pane.
+    """
+    frames=[]
+    names=('Front windshield','Sliding side window','Aft quarter window','Eyebrow pane')
+    for e in m['parts']['windshield']+m['parts']['cockpit']:
+        label=e['name'].split('.')[0]
+        if not any(label in (n,n+' frame',n+' seal') for n in names):continue
+        v,f=geometry([e])
+        obj=tree(v,f)
+        assert not body.overlap(obj),(k,'cockpit striking shell',e['name'])
+        if not label.endswith(' frame'):continue
+        # 0.003 model units is about one centimetre at 707/727 scale.
+        for other,tag in frames:
+            assert not obj.overlap(other),(k,'crossing frames',e['name'],tag)
+            assert min(other.find_nearest(p)[3] for p in v)>.003,(k,'post gap',e['name'],tag)
+        frames.append((obj,e['name']))
+    assert len(frames)==10,(k,'frame count',len(frames))
+
+
+def check_skin(k):
+    m=json.loads((ROOT/(k+'.json')).read_bytes())
+    hull=m['parts']['fuselage']
+    shells=[e for e in hull if e['name'].startswith('Pressure shell')]
+    assert len(shells)==1,k
+    tri=k.startswith('b72')
+    short=k in ('b721','b721c','b721qc','b722f')
+    doors=2 if short else 4
+    freight=k in ('b721c','b721qc','b703c','b722f')
+    # 3 lower hold doors + 2 gear wells, or 2 doors + 2 wells + 727 stairs.
+    expected=doors+5+int(freight)
+    worst=1
+    for strip in shells:
+        v,f=geometry([strip])
+        a,b,c=v[f].transpose(1,0,2)
+        normals=np.cross(b-a,c-a)
+        length=np.linalg.norm(normals,axis=1)
+        assert length.min()>0,(k,strip['name'],'collapsed triangles')
+        normals/=length[:,None]
+        edges=np.concatenate([f[:,[0,1]],f[:,[1,2]],f[:,[2,0]]])
+        openings=aperture_count(edges)
+        assert openings==expected,(k,openings,expected)
+        i,j=edges.T
+        code=np.minimum(i,j).astype(np.int64)*len(v)+np.maximum(i,j)
+        order=code.argsort()
+        rows=np.flatnonzero(np.diff(code[order])==0)
+        p,q=order[rows],order[rows+1]
+        assert np.all(i[p]==j[q]),(k,strip['name'],'inconsistent winding')
+        dots=(normals[p%len(f)]*normals[q%len(f)]).sum(axis=1)
+        if len(dots):worst=min(worst,dots.min())
+    assert worst>0,(k,'fold',worst)
+    body=tree(*geometry(shells))
+    check_glass(k,m,body)
+    fixed=shells+[e for e in hull if e['name'].startswith(('Exit edge','Door jamb','Deck jamb','Deck sill','Window belt'))]
+    fixed.extend(e for s in m['surfaces'] for e in s['e'] if e['name'].startswith('Window belt'))
+    wing=m['parts']['wing']
+    spar=tree(*geometry([e for e in wing if e['name'].startswith(
+        ('Wing torsion box','Rear spar','Root trailing','Root nose','Fixed leading edge'))]))
+    for e in wing:
+        if e['name'].startswith(('Walk boundary','Tank break','Escape arrow')):
+            assert not spar.overlap(tree(*geometry([e]))),(k,'wing paint',e['name'])
+    for group in m['parts'].values():
+        for e in group:
+            if e['name'].startswith(('Lift','Window belt','Cabin window','Loading header','Liner frame','Side rail','Threshold light')):
+                assert not body.overlap(tree(*geometry([e]))),(k,'skin strike',e['name'])
+    moving_trim=[s for s in m['surfaces'] if s['channel']=='cargo_main' or
+                 (s['channel']=='cabin_doors' and s.get('parent'))]
+    assert len(moving_trim)==doors+int(freight),(k,len(moving_trim))
+    # Match the two ends of each stripe to adjacent fixed ribbons in
+    # station and elevation. A layer can follow a door yet still be offset.
+    ribbons=[]
+    for e in hull:
+        if not e['name'].startswith('Window belt'):continue
+        pts,_=geometry([e])
+        ribbons.append((np.sign(pts[:,2].mean()),pts[:,0].min(),pts[:,0].max(),
+                        pts[:,1].min(),pts[:,1].max()))
+    for s in moving_trim:
+        bands=[e for e in s['e'] if e['name'].startswith('Window belt')]
+        assert len(bands)==(3 if k=='b722f' else 4),(k,s['id'],len(bands))
+        for e in bands:
+            pts,faces=geometry([e])
+            assert not body.overlap(tree(pts,faces)),(k,'door stripe',s['id'])
+            side=np.sign(pts[:,2].mean())
+            bottom,top=pts[:,1].min(),pts[:,1].max()
+            for x in (pts[:,0].min(),pts[:,0].max()):
+                assert any(side==sign and min(abs(x-a),abs(x-b))<.021 and
+                           max(abs(lo-bottom),abs(hi-top))<.0002
+                           for sign,a,b,lo,hi in ribbons),(k,'stripe break',s['id'],e['name'])
+    cowls=[s for s in m['surfaces'] if s['id'].startswith('fan_cowl_')]
+    assert len(cowls)==(4 if tri else 8),k
+    for s in cowls:
+        assert sum(e['name'].startswith('Cowl stencil') for e in s['e'])==3,(k,s['id'])
+    skin=tree(*geometry(fixed))
+    panes=[e for e in hull if e['name'].startswith('Cabin window pane')]
+    assert bool(panes)==(k!='b722f'),k
+    moving=[s for s in m['surfaces'] if s['channel']=='cargo_main']
+    assert len(moving)==int(k in ('b721c','b721qc','b703c','b722f')),k
+    exits=[e for e in hull if e['name'].startswith('Exit edge')]
+    assert len(exits)==(0 if k=='b722f' else 6 if k=='b703c' else 4),k
+    def centre(e):
+        v,_=geometry([e])
+        return (v.min(axis=0)+v.max(axis=0))/2
+    centres=list(map(centre,panes))
+    for e in exits:
+        x,_,z=centre(e)
+        offset=min(abs(a-x) for a,_,side in centres if side*z>0)
+        assert offset<.0005,(k,'exit off centre',offset)
+    windows=[]
+    for s in moving:
+        leaf=[e for e in s['e'] if e['name'].startswith('Deck leaf')]
+        assert len(leaf)==2
+        # Interior and exterior glass on the same upper hinge.
+        ports=[e for e in s['e'] if e['name'].startswith('Deck window pane')]
+        assert len(ports)==(0 if k=='b722f' else 12)
+        windows.extend(ports[::2])
+        # Exclude the moving door's own decorative bands when testing its shell.
+        surround=tree(*geometry([e for e in fixed if not any(e is p for p in s['e'])]))
+        v,f=geometry(leaf)
+        for step in range(101):
+            r=Matrix.Rotation(s['angle']*step/100,3,Vector(s['ax']))
+            moved=(v-s['pv'])@np.array(r).T+s['pv']
+            assert not surround.overlap(tree(moved,f)),(k,s['id'],step)
+    clipped=[]
+    for e in panes+windows:
+        v,f=geometry([e])
+        side=1 if v[:,2].mean()>0 else -1
+        for x,y,z in np.vstack((v,v[f].mean(axis=1))):
+            if skin.ray_cast((x,y,z+side*1e-5),(0,0,side))[0] is not None:
+                clipped.append((e['name'],round(float(x),4)))
+                break
+    print(k,'holes',openings,'exits',len(exits),'shells',len(shells),'lowest cosine',round(float(worst),3),
+          'windows',len(panes)+len(windows),'clipped',clipped,flush=True)
+    return not clipped
+
+if __name__=='__main__':
+    keys=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else KEYS
+    assert all([check_skin(k) for k in keys])

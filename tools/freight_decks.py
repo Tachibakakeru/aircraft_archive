@@ -5,7 +5,7 @@ from math import sin, cos, tau, pi
 import numpy as np
 from airlift_equipment import Equipment, Kit, unpack, pack
 
-FREIGHT=dict(beluga=56.15,belugaxl=63.1,b763f=54.94,b77f=63.73,atr72f=27.166,c408=16.80)
+FREIGHT=dict(b722f=46.68,beluga=56.15,belugaxl=63.1,b763f=54.94,b77f=63.73,atr72f=27.166,c408=16.80)
 
 class Freight(Equipment):
     def __init__(self,k,m):
@@ -19,6 +19,7 @@ class Freight(Equipment):
     def fit(self):
         assert not self.m['meta'].get('equipmentViews')
         if self.k.startswith('beluga'):self.transporter()
+        elif self.k=='b722f':self.trijet()
         elif self.k.startswith('b'):self.boeing()
         elif self.k=='atr72f':self.atr()
         else:self.cessna()
@@ -139,6 +140,29 @@ class Freight(Equipment):
                 e.update(saved)
                 self.remove.append(e['name'])
                 self.replace.append(e)
+
+    def trijet(self):
+        self.ch='cargo_main'
+        kit=Kit()
+        for side in (-1,1):
+            for x in np.arange(-3.85,17.33,.97):
+                # Keep the crown lights inside the lining and wrap the
+                # frames inboard above shoulder height, including the tail taper.
+                kit.box('lamp',(x,4.932,.601*side),(.81,.036,.104))
+                if (side<0 and 10.9<x<14.53) or (side>0 and 15.75<x<17.54):continue
+                kit.line('steel',.023,*[(x,h,side*w) for h,w in (
+                    (3.12,1.655),(3.53,1.656),(3.935,1.567),(4.244,1.421),
+                    (4.54,1.218),(4.767,.97),(4.901,.721))])
+                kit.box('grey',(x,3.075,side*1.664),(.85,.198,.046))
+        # Low example load aft of the door, clear of the cargo throat.
+        for x in (-2.78,-.356,2.07):
+            kit.box('steel',(x,2.846,0),(2.238,.061,2.792))
+            kit.box('ivory',(x,3.513,0),(2.126,1.248,2.73))
+            for u in (-.751,0,.751):
+                kit.line('grey',.018,*[(x+u,h,w) for h,w in ((2.877,-1.378),(4.15,-1.378),(4.15,1.378),(2.877,1.378))])
+        self.add(kit,'Main deck pallets')
+        self.view('主貨艙','Freight deck','貨物室',(6.3,3.79,0),[.029,1.491,1.91])
+        self.view('貨盤鎖軌','Pallet rails','パレットレール',(8,2.794,.52),[.383,.82,.493])
 
     def boeing(self):
         # Remove the shallow placeholder at the main door only. The two lower

@@ -1543,3 +1543,18 @@ node tools/check_takeoff.cjs ../models_src/qa309/node_modules/three/build/three.
 1. Blender 背景執行 `tools/build_bae146.py -- <id>`，將輸出的 `models/<id>.json` 與 `models/blender/<id>.blend` 依相同相對路徑另存於暫存目錄。把 `SKY_EQUIPMENT_BASE` 指向該目錄，背景執行 `tools/fit_airlift_equipment.py -- <id>`。
 2. `python tools/airliner_interiors.py <id>`，Blender 背景執行 `tools/export_executive_interiors.py -- <id>`。使用 `node tools/flight_poses.cjs <Three r128 CJS> <qa>/poses <id>` 取得網頁實際矩陣。Blender 執行 `tools/scan_flight_motion.py -- <qa> <id>` 和 `tools/sync_flight_motion.py -- <qa> <id>`。檢視接觸紀錄時，原始未套鉸鏈的姿態會把折門放在放下的輪胎上，實際檢查要從套用網頁曲線後的 0% 開始。
 3. 依 v512 檢查舷窗、頭頂櫃、餐桌、引擎罩、駕駛艙拖曳與可攜檔。用 `tools/make_thumb.py` 的深度模式輸出縮圖，更新剪影、機型總表與庫存。
+
+### Boeing 707 與 727 民用系列 · v515
+
+- 依 [707 原廠規劃手冊](https://www.boeing.com/content/dam/boeing/v2/airports/acaps/707.pdf)、[727 原廠規劃手冊](https://www.boeing.com/content/dam/boeing/v2/airports/acaps/727.pdf)、[707 翼型辨識](https://airlinercafe.com/aviation-articles/ultimate-boeing-707-guide-84957/)、[727 構型辨識](https://www.aircraftrecognitionguide.com/boeing-727) 與 [各型實拍表](arc-classic.md#v515-各型對照) 建立。原網頁代號 b707 明確指向 -320B，原 b727 為 -200。
+- 707 共七型，短機身、早期洲際、後期渦扇的代表翼展為 39.88、43.41、44.42 m。-120／-220 以同系列短機身放樣，-220 外觀用 44.22 m 近似手冊比較表 44.20 m。機高約 12.8 m，未逐架還原接地載重、早期小尾翼或加裝時間。JT3C、JT4A、JT3D 及 Conway 的進排氣與翼下吊架依配置分開。起飛輪架的 9° 為展示用估計。
+- 727 六型分 40.59、46.68 m，軸距 16.23、19.28 m。前後機身加長段分開處理。中央進氣道有橢圓／圓形口，機尾登機梯與三段後緣襟翼可動。-320C、-100C、-100QC、-200F 有獨立貨門與真開口，門板與舷窗依鉸鏈一起抬起。展示行程並非機務放行值。
+- 重建時用 Blender 背景模式執行 `tools/build_b707.py -- <id>` 或 `tools/build_b727.py -- <id>`。立即將乾淨的 `models/<id>.json` 與 `models/blender/<id>.blend` 按同名相對路徑備份到工作目錄，設定 `SKY_EQUIPMENT_BASE` 指向其中包含 models 的目錄。再由 Blender 執行 `tools/fit_airlift_equipment.py -- <id>`，避免重複疊加內裝。執行 `python tools/archive_interiors.py <id>`，用 Blender 跑 `tools/export_executive_interiors.py -- <id>`。
+- 使用 `node tools/flight_poses.cjs <Three r128 CJS> <qa>/poses <id>`，接著用 Blender 執行 `tools/scan_flight_motion.py -- <qa> <id>` 及 `tools/sync_flight_motion.py -- <qa> <id>`。按 ID 分別跑 `check_classic_motion.py -- 60 <id>`、`check_boeing_skin.py`、`check_engine_access.py`、`check_interior_exports.py`、`check_interior_sightlines.py` 與客機的 `check_passenger_cabins.py`。起飛程式和 `check_takeoff.cjs` 內須同步登記有輪架鉸鏈的型號。
+- 圖片授權和來源見 [ATTRIBUTION.md](../../assets/reference/ATTRIBUTION.md)。站內保留原圖，以視窗框選對應部位。圖片不作三維貼圖，匯出檔不含網頁的動態儀表或操作介面。
+
+### Boeing 707／727 第二輪精修 · v517
+
+- 各型站位與推定範圍見 [近看重點](arc-classic.md#v517機體對位與近看重點)。沿用 v515 流程。機鼻十片窗、壓力殼、飾線、艙門、引擎罩和翼上走道檢查以匯出的 v2 為準。新增機身飾線時保持固定／活動段分離，禁止在整個艙門上覆蓋固定貼片。
+- Blender 背景模式執行 `tools/check_boeing_skin.py`（無參數查 13 型），`tools/check_classic_motion.py -- 100 <id>`（逐型）。`flight_poses.cjs` 另取貨門、輪架、反推、翼面交錯動作，更新姿態檔後重新執行掃描和動畫匯出。檢查第一幀已開的輪艙門位置。基準接觸包含軸套、導軌、反推支架等，需比對接觸部件，不能僅由接觸對數判定有無穿模。
+- `fit_airlift_equipment.py` 完成並同步 GLB 後，對 12 型客機執行 `check_passenger_cabins.py`，全貨機單獨檢查艙框與外皮。座艙視線檢查需等內裝與外觀成品都已匯出再執行拖曳測試。

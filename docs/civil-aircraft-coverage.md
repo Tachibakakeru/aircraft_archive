@@ -1,14 +1,16 @@
 # 民用機收錄進度
 
-## 本機 v514
+## 本機 v515
 
-圖鑑共 232 型，230 型機體與兩個概念示意均有 3D。v512 已推送，含 227 型。本機 v514 另新增五型及精修上一批 11 型。版本紀錄與本機驗收參見 [Progress.md](../Progress.md)。
+圖鑑共 243 型，241 型機體與兩個概念示意均有 3D。v514 已推送，含 232 型。本機 v515 新增 11 型、更新原有兩型。版本紀錄與本機驗收參見 [Progress.md](../Progress.md)。
 
 | 批次 | 已加入 | 補充 |
 |---|---|---|
 | v512 渦槳 | ATR 42-200、-300、-320、-400、-600，Dash 8-100、-200、-300 | 原有 ATR 42 保留給 -500。v514 重建六型 ATR 中段、翼根與艙門，補三款 Dash 8 輪艙端部 |
 | v512 噴射 | CRJ100、CRJ200 | v514 修正後方舷窗附近的輪艙開口 |
 | v514 支線四發 | BAe 146-100、-300，Avro RJ70、RJ85、RJ100 | 原有 BAe 146 明確列為 -200。三種機長、兩代儀表、翼下出口選配和資料來源見 [重建紀錄](../models/blender/README.md) |
+| v515 Boeing 707 | -120、-120B、-220、-320、-320B、-320C、-420 | 原 b707 的 JT3D 與 44.42 m 機翼屬於 -320B，原網址保留，-320 渦噴型另列 |
+| v515 Boeing 727 | -100、-100C、-100QC、-200、-200 Advanced、-200F Advanced | b727 原網址維持 -200。客貨轉換、快換座椅托盤與原生貨機分列，見 [內裝對照](../models/blender/arc-classic.md) |
 
 ## v509 初批
 
@@ -28,18 +30,20 @@
 
 ## 先處理家族頁
 
-原從 [機型家族頁](../variants.html) 的未連結標籤拆出 46 個候選名稱。v512 其中完成七個，另補三款原清單未分列的 ATR 42。v514 再完成五個。下表剩 **34 個民用候選名稱**，需要判定是否已有同型、別名、改裝或原生衍生型，不直接計入圖鑑，軍用延後。
+原從 [機型家族頁](../variants.html) 的未連結標籤拆出 46 個候選名稱。v512 其中完成七個，另補三款原清單未分列的 ATR 42。v514 再完成五個。v515 處理九個候選名稱，另列 -120B 與原生 -200F Advanced。下表剩 **25 個民用候選名稱**，需要判定是否已有同型、別名、改裝或原生衍生型，不直接計入圖鑑，軍用延後。
 
 | 系列 | 尚待核對／建模 | 候選數 |
 |---|---|---:|
-| Boeing | 707-120、707-220、707-320B、707-320C、707-420、727-100、727-100C、727-100QC、727-200 Advanced、747-100、747-200、747-300、747SP | 13 |
+| Boeing | 747-100、747-200、747-300、747SP | 4 |
 | Douglas / McDonnell Douglas | DC-9-10、DC-9-20、DC-9-40、DC-9-50、MD-81、MD-83、MD-87、MD-88、MD-90、DC-10-10、DC-10-40 | 11 |
 | COMAC | ARJ21-700 P2F (C909) | 1 |
 | Cessna | Citation CJ1、Citation CJ2、Citation CJ3、Citation CJ4、Citation X、Citation X+ | 6 |
 | Piper | Warrior、Dakota、Arrow | 3 |
 
-- 707-320、727-200、Citation、PA-28 為概括條目，須先核對實際代表哪個次型。CJ3/CJ4 的 Gen3 已有獨立機型，早期版本須另查。ARJ21F 與 C909 客改貨型須核對識別名稱。
+- Citation、PA-28 為概括條目，須先核對實際代表哪個次型。CJ3/CJ4 的 Gen3 已有獨立機型，早期版本須另查。ARJ21F 與 C909 客改貨型須核對識別名稱。
 - 另表追蹤家族頁的 A350F、777-8，後續依實機及可用資料判定能否收錄。排除取消的 A380F 及軍用 KC-46A。既有軍機只參與本輪全庫維護。
+
+其他可再核對的歷史衍生型（不計入上表）：[澳航 707-138／138B](https://707.adastron.com/qantas/138-length.htm)、晚期 -320B Advanced、另系列的 720／720B。-138 與 -138B 的短機身差異已標在相關機型介紹。[727-200C](https://www.aircraftrecognitionguide.com/boeing-727) 的個別機歷與原廠配置仍缺交叉佐證，不能由一張後期客改貨照片推定原始型號。
 
 ## 再查原廠現役型錄
 
@@ -50,4 +54,4 @@
 - [Airbus 客機](https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft) 的長程選配及 [Airbus 貨機](https://www.airbus.com/en/products-services/commercial-aircraft/freighter) 的 A320P2F、A321P2F、A330P2F。
 - [Boeing Converted Freighters](https://services.boeing.com/modifications/converted-freighters) 的 737-800BCF、767-300BCF，需和原生貨機區分。
 
-新型驗收須同時包括實機規格和照片、獨立外型與艙內差異、三語及來源、可動細節、起飛、站內 JSON、Blender、GLB、接觸紀錄、縮圖、剪影、家族及對比入口。已推送的 v512 與本機 v514 分開追蹤。
+新型驗收須同時包括實機規格和照片、獨立外型與艙內差異、三語及來源、可動細節、起飛、站內 JSON、Blender、GLB、接觸紀錄、縮圖、剪影、家族及對比入口。已推送的 v514 與本機 v515 分開追蹤。

@@ -682,3 +682,13 @@ A320neo 與 A321neo 共用建模程式。使用 Blender 依序執行 `tools/buil
 - 圖鑑 232 型，230 型機體加 2 型概念示意。BAe 146-100、-200、-300 分別使用 `b461 bae146 b463`，Avro RJ70、RJ85、RJ100 使用 `rj70 rj85 rj100`。RJ100 的 ICAO 為 RJ1H。翼下緊急出口依實機選配處理，不可依機長自動套用。
 - 更換機身舷窗或艙門前，要一起清除舊窗槽和殘留的重疊外皮。除了用 `tools/check_regional_windows.py` 測試玻璃遮擋，也要看低角度側光、關門接線和機翼根部反光。ATR 42 的 `tools/check_atr_barrel.py` 可檢查中段與翼根相鄰面翻折，以及三處門扇全行程。重做翼根後還要跑 `tools/check_passenger_cabins.py`，避免整流罩內緣伸進頭頂行李櫃。短機身客艙示範餐桌要保留椅背後方的展開空間。
 - 只使用本機內建預覽驗收。重建方式、資料來源與近似範圍見 `models/blender/README.md`。民用機候選清單由 `docs/civil-aircraft-coverage.md` 追蹤。
+
+### 2026-12-29｜Boeing 707／727 民用系列（本機 v515）
+
+- 圖鑑 243 型，含 241 型機體及 2 個概念示意。707 依序為 `b701 b701b b702 b703 b707 b703c b704`，727 為 `b721 b721c b721qc b727 b722a b722f`。b707 代表 -320B，渦噴 -320 使用 b703。b727 保留 -200 原網址。b722f 為無客窗原廠貨機。
+- 來源及流程見 `models/blender/README.md`、`models/blender/arc-classic.md`。先備份乾淨機體，再加局部內裝、匯出和同步可動件。使用 `tools/check_boeing_skin.py` 驗證匯出的外皮、門框及舷窗，新增主貨門須測開到全程的 101 個位置。起飛輪架、工程師席、手輪、反推、襟翼滑軌與克魯格襟翼對吊架都要檢查。
+
+### 2026-12-29｜707／727 外觀與分件複驗（本機 v517）
+
+- 用 Boeing D6-58322、D6-58324 第 2.7 節對照各機身站位。機鼻共用 `build_b707.cockpit`，由 727 套機身高度差。十片玻璃要在實際外皮放樣，檢查側窗、眉窗及金屬框彼此的淨距。固定飾線在開口截斷，門上飾線、門窗與罩上標記各自綁到對應鉸鏈。
+- 兩側外皮應共用拓樸，檢查每道開口邊界閉合、法線一致、無退化三角面與窗口遮擋。用 Blender 執行 `tools/check_boeing_skin.py`，各型執行 `tools/check_classic_motion.py -- 100 <id>`。用新版 `tools/flight_poses.cjs` 擷取相鄰通道交錯姿態，`tools/scan_flight_motion.py` 首幀也要套用檢視器變換，避免把綁定位置當成停機。記得從機鼻斜角檢查雨刷與眉窗、翼下檢查襟翼前緣及滑軌。

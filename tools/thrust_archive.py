@@ -463,6 +463,9 @@ def closeup(k,m,shafts):
 
 
 def fit(k,m):
+    # Classic throttle spacing and stop geometry follow the engine count.
+    if k in ('b701','b701b','b702','b703','b703c','b704'):k='b707'
+    if k in ('b721','b721c','b721qc','b722a','b722f'):k='b727'
     if k=='c939':
         return
     opt = m['thrust'] = profile(k)

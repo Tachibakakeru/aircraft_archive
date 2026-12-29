@@ -4,13 +4,13 @@
 
 | 機型 | 艙寬 × 高（公尺） | 左＋右、排數與排距 | 旅客＋工作席 | 視角 |
 | --- | --- | --- | --- | --- |
-| 707-320 | 3.540 × 2.192 | 3＋3，5 排，864 mm | 30＋3 | 15 |
-| 727-200 | 3.560 × 2.110 | 3＋3，6 排，864 mm | 36＋3 | 15 |
+| 707-320B | 3.540 × 2.192 | 3＋3，5 排，864 mm | 30＋3 | 17 |
+| 727-200 | 3.560 × 2.110 | 3＋3，6 排，864 mm | 36＋3 | 17 |
 | DC-9-30 | 3.142 × 2.057 | 2＋3，5 排，838 mm | 25＋2 | 14 |
 | MD-82 | 3.142 × 2.057 | 2＋2，2 排，998 mm；2＋3，4 排，812 mm | 28＋2 | 14 |
 | Concorde 102 | 2.630 × 1.960 | 2＋2，5 排，965 mm | 20＋3 | 15 |
 
-## Boeing 707-320 · b707
+## Boeing 707-320B · b707
 
 - [波音 707 機場規劃資料，PDF 第 21、23 頁](https://www.boeing.com/content/dam/boeing/v2/airports/acaps/707.pdf#page=23)提供座艙剖面與旅遊艙配置。取 34 吋排距。
 - [9T-MSS 駕駛艙近照](https://www.flickr.com/photos/gsairpics/24895320867)可辨中央四列引擎表、右側起落架手柄與襟翼指示。另從[駕駛艙廣角](https://www.flickr.com/photos/peteredin/9111579924)和[博物館保存機 G-APFJ](https://commons.wikimedia.org/wiki/File:Museum_of_Flight_Boeing_707_cockpit.jpg)比對眉窗、頂板、操縱盤與工作席關係。G-APFJ 屬 707-436，只作家族外觀參考。模型用四支推力桿、兩側配平輪及右後工程師台，工程師分區按可見範圍推定。
@@ -54,3 +54,65 @@
 python tools/archive_interiors.py b707 b727 dc9 md80 concorde
 blender -b -t 2 --python-exit-code 1 -P tools/check_executive_interiors.py -- b707 b727 dc9 md80 concorde
 ```
+
+## v515 各型對照
+
+[波音 D6-58322](https://www.boeing.com/content/dam/boeing/v2/airports/acaps/707.pdf) 的 707-120B、-320、-420、-320B、-320C 表與 [D6-58324](https://www.boeing.com/content/dam/boeing/v2/airports/acaps/727.pdf) 的 727-100、-100C、-200 與 Advanced 表提供主要幾何及艙內剖面。按實機照片比對，型別尾碼含客戶代號。對照不同年代拍攝的照片時須考慮改裝、塗裝和消音套件。
+
+| 網站 ID | 顯示型號 | 代表動力 | 獨立艙內場景 | 實機參照 |
+|---|---|---|---|---|
+| b701 | 707-120 | Pratt & Whitney JT3C-6 | 3 排 2＋2、2 排 3＋3 | [707-121](https://commons.wikimedia.org/wiki/File:Boeing_707-121,_Pan_Am_JP6888703.jpg) |
+| b701b | 707-120B | Pratt & Whitney JT3D-1 | 5 排 3＋3 | [707-131B](https://commons.wikimedia.org/wiki/File:Boeing_707-131B,_Trans_World_Airlines_%28TWA%29_JP5932450.jpg) |
+| b702 | 707-220 | Pratt & Whitney JT4A-3 | 5 排 3＋3 | [707-227](https://commons.wikimedia.org/wiki/File:Boeing_707-227_9Y-TDQ_BWIA_MIA_17.04.72_edited-3.jpg) |
+| b703 | 707-320 | Pratt & Whitney JT4A-11 | 3 排 2＋2、2 排 3＋3 | [707-328](https://commons.wikimedia.org/wiki/File:Air_France_Boeing_707-328_%28cropped%29.jpg) |
+| b707 | 707-320B | Pratt & Whitney JT3D-3B | 5 排 3＋3 | [707-321B](https://commons.wikimedia.org/wiki/File:Boeing_707-321B,_Pan_American_World_Airways_-_Pan_Am_AN0938388.jpg) |
+| b703c | 707-320C | Pratt & Whitney JT3D-7 | 5 排 3＋3 | [707-321C](https://commons.wikimedia.org/wiki/File:Ecuatoriana_Boeing_707-321C_Hoppe.jpg) |
+| b704 | 707-420 | Rolls-Royce Conway RCo.12 | 3 排 2＋2、2 排 3＋3 | [707-420](https://commons.wikimedia.org/wiki/File:BEA_Airtours_707-400_%28cropped%29.jpg) |
+| b721 | 727-100 | Pratt & Whitney JT8D-7 | 5 排 3＋3 | [727-22](https://commons.wikimedia.org/wiki/File:Boeing_727-22,_United_Airlines_AN0224285.jpg) |
+| b721c | 727-100C | Pratt & Whitney JT8D-7 | 5 排 3＋3 | [727-25C](https://commons.wikimedia.org/wiki/File:Boeing_727-25C,_FedEx_JP110728.jpg) |
+| b721qc | 727-100QC | Pratt & Whitney JT8D-9 | 5 排 3＋3 | [727-30C](https://commons.wikimedia.org/wiki/File:Lufthansa_Boeing_727-30C_Fitzgerald.jpg)、[快換操作](https://commons.wikimedia.org/wiki/File:Boeing_727-30_Quick-Change,_b%29_loading_passenger_seat_pallets_F147-14-b.jpg) |
+| b727 | 727-200 | Pratt & Whitney JT8D-9 | 6 排 3＋3 | [727-284](https://commons.wikimedia.org/wiki/File:Boeing_727-284,_Olympic_AN0200668.jpg) |
+| b722a | 727-200 Advanced | Pratt & Whitney JT8D-15 | 6 排 3＋3 | [727-247 Advanced](https://commons.wikimedia.org/wiki/File:Boeing_727-247-Adv,_Delta_Air_Lines_AN0200778.jpg) |
+| b722f | 727-200F Advanced | Pratt & Whitney JT8D-17A | 貨盤、網繩、側鎖與滾輪 | [727-2S2F](https://commons.wikimedia.org/wiki/File:Federal_Express_Boeing_727-2S2F_N203FE_%28cn_22925-1819%29_%22Jonathan%22._%284210437848%29.jpg) |
+
+- 座艙依系列共用基本結構，四發／三發分開製作。對照 [707-123B 操縱台](https://commons.wikimedia.org/wiki/File:Boeing_707-123_B_%281959%29_Cockpit.jpg)、[727 飛航工程師席](https://commons.wikimedia.org/wiki/File:B727_Flight_Engineer's_Station_%287296917410%29.jpg) 搭配保存機照片。兩型均有雙操縱盤、中央台、頂板、工程師席與系統台。網頁另加一個手輪視角，共 17 個檢視位置。第六個視角為客艙或主貨艙。
+- 獨立內裝、外觀模型內的局部可動設備及規格表的整機載客量是三種不同範圍。樣艙件數、排距、配色、駕駛艙儀表標線與開關布局均為示例。共用的風擋、駕駛艙及翼尖照片附系列說明。-100QC 搭配 -30C 外型參照及兩張裝卸照，托盤地板固定，沒有模擬全機換裝。
+- 727-100C、-100QC 的年表顯示 -100 首飛年。-100QC 的裝卸方式可對照 [1966 年報導](https://time.com/archive/6834242/transportation-this-strip-is-necessary/)。-200 Advanced 採 [1972 年首飛紀錄](https://www.fzt.haw-hamburg.de/pers/Scholz/arbeiten/TextCheema.pdf#page=75) 與規劃表高重量選配欄，-200F 採 [FedEx 的 1983 年機隊資料](https://s21.q4cdn.com/665674268/files/doc_financials/annual/1983/1983annualreport.pdf#page=15) 和原廠貨機實拍。貨盤是示例裝載，貨網固定於托盤，地板有止擋與導軌。
+
+## v517｜機體對位與近看重點
+
+依上表各次型實拍比對。門站位以機鼻向後的公尺數計，下面列中心站位，門寬另計。機場規劃圖沒有提供每道門的完整機構圖與每個營運人的客艙選裝單，以下為選定構型。
+
+| 構型 | 對位與檢查重點 |
+|---|---|
+| 707-120、-120B、-220 | 參照 [D6-58322 §2.7](https://www.boeing.com/content/dam/boeing/v2/airports/acaps/707.pdf#page=26) 的短機身。左前門 5.03、左後門 34.19，右側服務門 7.59、32.89，右下前貨門 10.77，門內移後沿內軌後滑。-120 以兩種座距分段，-120B、-220 保留各自的引擎與客艙配色。|
+| 707-320、-420 | 左後門 36.22、右後門 34.92，前 3 排為 2＋2，後 2 排為 3＋3，取一段客艙展示。分別使用 JT4A 與 Conway 的外形。|
+| 707-320B、-320C | 左後門 36.20。-320C 左側主貨門中心 10.67，開口 3.40 × 2.31，獨立掛載 6 個窗位，機翼後另有一對出口。|
+| 727-100、-100C、-100QC | [D6-58324 §2.7](https://www.boeing.com/content/dam/boeing/v2/airports/acaps/727.pdf#page=31) 短機身右服務門 13.40，左右後段不另開客門，尾梯加止滑條。兩種轉換型上掀主貨門 3.40 × 2.18。QC 另有托盤止擋。|
+| 727-200、-200 Advanced | 右服務門 6.78，兩側後門 29.60，右下貨艙門 11.68、27.20。重新放樣三段襟翼，固定上唇和下方滑軌行程分開。|
+| 727-200F Advanced | 原廠全貨示例。維持無客窗，前段大貨門開口參照 100C，燈具向內移，兩側框架跟隨機身曲率。貨物、繫網及地板滾輪為裝載示例。|
+
+兩系列使用本站設計的時代風格藍金飾線。玻璃厚度、雨刷、輪轂螺栓及標記、管線走向、艙門與襟翼曲線、儀表弧線與內裝顏色皆為教學近似，不能視為特定註冊機的原廠漆圖或維修資料。
+
+### 最終匯出檢查表
+
+客窗以外側玻璃計，包含活動主貨門的窗位，不計駕駛艙或客門小窗。每型另有 10 片駕駛艙玻璃。開孔數是壓力殼網格的邊界環，包含門及輪艙等開口。外部和內部是檢視器姿態樣本，最後一欄為獨立的零件掃描次數，不能視為單一部件有相同數量的角度。
+
+| 機型 ID | 客窗 | 翼區及附加出口 | 開孔 | 活動維修罩 | 外部 | 內部 | 零件掃描 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| b701 | 100 | 4 | 9 | 8 | 374 | 90 | 13118 |
+| b701b | 100 | 4 | 9 | 8 | 374 | 90 | 15294 |
+| b702 | 100 | 4 | 9 | 8 | 374 | 90 | 13118 |
+| b703 | 108 | 4 | 9 | 8 | 374 | 90 | 13118 |
+| b707 | 108 | 4 | 9 | 8 | 374 | 90 | 15294 |
+| b703c | 107 | 6 | 10 | 8 | 430 | 90 | 15959 |
+| b704 | 108 | 4 | 9 | 8 | 374 | 90 | 13118 |
+| b721 | 70 | 4 | 7 | 4 | 382 | 100 | 14420 |
+| b721c | 69 | 4 | 8 | 4 | 438 | 100 | 14521 |
+| b721qc | 69 | 4 | 8 | 4 | 438 | 100 | 14521 |
+| b727 | 86 | 4 | 9 | 4 | 382 | 100 | 14824 |
+| b722a | 86 | 4 | 9 | 4 | 382 | 100 | 14824 |
+| b722f | 0 | 0 | 8 | 4 | 422 | 90 | 14319 |
+| 合計 | 1,111 | 50 | 113 | 80 | 5,118 | 1,220 | 186,448 |
+
+既有接觸為襟翼滑軌與後罩、導軌和翼盒、尾翼根部與軸套、支柱及輪軸、鉸鏈和反推支架等機械連接。抽樣目的在於找出額外碰撞，未涵蓋任意同時操作或每個觀看角度。

@@ -237,7 +237,7 @@ def wing(side,tag,plan=None):
             panels.open_wheel_bay(ob,*MAIN[:2],2.75 if WIDE else 2.185,ROOF)
     cut(box)
     cut(w.solid('Root trailing edge',[1.2,root-.025],.701,1,'white','wing'))
-    w.solid('Root nose',[1.2,slats[0][0]-.18 if slats else root],0,.169,'white','wing')
+    w.solid('Root nose',[1.2,slats[0][0]-getattr(plan,'slat_gap',.18) if slats else root],0,.169,'white','wing')
     for i,(u,v) in enumerate(spans):
         w.spoiler(f'spoiler_{tag}_{i}',u,v,.485,.665,43)
     guide='leading_edge_tracks_'+tag

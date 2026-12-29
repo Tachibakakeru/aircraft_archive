@@ -897,3 +897,28 @@ Original photo files, unmodified. The viewer frames each detail at display time.
 | regional/Avro-RJ100-cockpit.jpg | [Avro RJ100 cockpit](<https://commons.wikimedia.org/wiki/File:Mahan_Air_Avro_RJ100_cockpit.jpg>) · Mohammadreza Farhadi Aref | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 
 © Steve Fitzgerald (Dan-Air), Konstantin von Wedelstaedt (Meridiana), Alexander Jonsson (Air Baltic) and Peter Bakema (RJ70 cockpit). These four files are distributed verbatim under the GNU Free Documentation License, Version 1.2 only, with no Invariant Sections, no Front-Cover Texts and no Back-Cover Texts. [Full licence](regional/GFDL-1.2.txt).
+
+## Boeing 707 / 727 · v515
+
+Wikimedia Commons photographs. Original files retained. Detail views use display-only framing. GFDL 1.2 images have no invariant sections or cover texts. [Full license](regional/GFDL-1.2.txt).
+
+- [707-123B-cockpit-0.jpg](https://commons.wikimedia.org/wiki/File:Boeing_707-123_B_%281959%29_Cockpit.jpg) · Alexander Z. · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- [707-123B-1.jpg](https://commons.wikimedia.org/wiki/File:Boeing_707-123B,_American_Airlines_JP6986482.jpg) · Jon Proctor · [GFDL 1.2](regional/GFDL-1.2.txt)
+- [707-328-7.jpg](https://commons.wikimedia.org/wiki/File:Air_France_Boeing_707-328_%28cropped%29.jpg) · clipperarctic · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+- [707-420-8.jpg](https://commons.wikimedia.org/wiki/File:BEA_Airtours_707-400_%28cropped%29.jpg) · Steve Fitzgerald · [GFDL 1.2](regional/GFDL-1.2.txt)
+- [707-321C-9.jpg](https://commons.wikimedia.org/wiki/File:Ecuatoriana_Boeing_707-321C_Hoppe.jpg) · Perry Hoppe · [GFDL 1.2](regional/GFDL-1.2.txt)
+- [727-flight-engineer-15.jpg](https://commons.wikimedia.org/wiki/File:B727_Flight_Engineer's_Station_%287296917410%29.jpg) · SWF Photography · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+- [727-airstair-17.jpg](https://commons.wikimedia.org/wiki/File:Northwest_Boeing_727_airstair_%281975%29.jpg) · Robert Rynerson from Denver, U.S.A. · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+- [727-228-Advanced-18.jpg](https://commons.wikimedia.org/wiki/File:Boeing_727-228-Adv,_Iran_Aseman_Airlines_AN0923420.jpg) · Konstantin von Wedelstaedt · [GFDL 1.2](regional/GFDL-1.2.txt)
+- [727-25C-20.jpg](https://commons.wikimedia.org/wiki/File:Boeing_727-25C,_FedEx_JP110728.jpg) · Pedro Aragão · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- [727-247-Advanced-21.jpg](https://commons.wikimedia.org/wiki/File:Boeing_727-247-Adv,_Delta_Air_Lines_AN0200778.jpg) · Torsten Maiwald / JetPix · [GFDL 1.2](regional/GFDL-1.2.txt)
+- [727-30C-23.jpg](https://commons.wikimedia.org/wiki/File:Lufthansa_Boeing_727-30C_Fitzgerald.jpg) · Steve Fitzgerald · [GFDL 1.2](regional/GFDL-1.2.txt)
+- [727-284-24.jpg](https://commons.wikimedia.org/wiki/File:Boeing_727-284,_Olympic_AN0200668.jpg) · Torsten Maiwald / JetPix · [GFDL 1.2](regional/GFDL-1.2.txt)
+- [707-227-29.jpg](https://commons.wikimedia.org/wiki/File:Boeing_707-227_9Y-TDQ_BWIA_MIA_17.04.72_edited-3.jpg) · RuthAS · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+- [727-22-30.jpg](https://commons.wikimedia.org/wiki/File:Boeing_727-22,_United_Airlines_AN0224285.jpg) · Dmitry Avdeev · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- [727-30-QC-31.jpg](https://commons.wikimedia.org/wiki/File:Boeing_727-30_Quick-Change,_a%29_unloading_Cargo_F147-13-b.jpg) · Uli Elch · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [727-30-QC-32.jpg](https://commons.wikimedia.org/wiki/File:Boeing_727-30_Quick-Change,_b%29_loading_passenger_seat_pallets_F147-14-b.jpg) · Uli Elch · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [707-131B-33.jpg](https://commons.wikimedia.org/wiki/File:Boeing_707-131B,_Trans_World_Airlines_%28TWA%29_JP5932450.jpg) · Jon Proctor · [GFDL 1.2](regional/GFDL-1.2.txt)
+- [727-2S2F-34.jpg](https://commons.wikimedia.org/wiki/File:Federal_Express_Boeing_727-2S2F_N203FE_%28cn_22925-1819%29_%22Jonathan%22._%284210437848%29.jpg) · Tomás Del Coro from Las Vegas, Nevada, USA · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+- [707-321B-35.jpg](https://commons.wikimedia.org/wiki/File:Boeing_707-321B,_Pan_American_World_Airways_-_Pan_Am_AN0938388.jpg) · Michel Gilliand · [GFDL 1.2](regional/GFDL-1.2.txt)
+- [707-121-36.jpg](https://commons.wikimedia.org/wiki/File:Boeing_707-121,_Pan_Am_JP6888703.jpg) · Jon Proctor · [GFDL 1.2](regional/GFDL-1.2.txt)

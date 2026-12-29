@@ -88,7 +88,7 @@ function checkReverse(id,state,pivots,apply,rotors){
 }
 const {coupledControl}=new Function(block('function coupledControl','function fail(')+'return {coupledControl}')();
 let fixed=0, trailCount=0;
-const expectations={b752:9.6,b744:45,a342:14,a343:14,a345:14,a346:14,a380:11,b762:-17,b763:-17,b764:-17,b772:13,b773:13,b772er:13,b77l:13,b77w:13,b788:11,b789:11,b707:9,dc10:6.4,md11:6.4,a332:14,a333:14,b753:9.6,beluga:10,b748:45,b779:13,b77f:13,b78x:11,b763f:-17,a338:14,a339:14,a359:-9,a35k:4,concorde:-8,dreamlifter:45};
+const expectations={b752:9.6,b744:45,a342:14,a343:14,a345:14,a346:14,a380:11,b762:-17,b763:-17,b764:-17,b772:13,b773:13,b772er:13,b77l:13,b77w:13,b788:11,b789:11,b701:9,b701b:9,b702:9,b703:9,b707:9,b703c:9,b704:9,dc10:6.4,md11:6.4,a332:14,a333:14,b753:9.6,beluga:10,b748:45,b779:13,b77f:13,b78x:11,b763f:-17,a338:14,a339:14,a359:-9,a35k:4,concorde:-8,dreamlifter:45};
 for (const {id} of JSON.parse(fs.readFileSync("data/fleet.json")).aircraft){
   const path="models/"+id+".json";
   if (!fs.existsSync(path)){
@@ -102,7 +102,9 @@ for (const {id} of JSON.parse(fs.readFileSync("data/fleet.json")).aircraft){
   if (model.meta.cabinSection){
     const config=model.meta.cabinSection;
     const views=model.meta.equipmentViews.map(v=>v.label.en);
-    assert.equal(views.length,4+(config.bin||id==="b707"?1:0)+(config.upper?2:0),id);
+    const hatRack=["b701","b701b","b702","b703","b707","b703c","b704"].includes(id);
+    assert.equal(views.includes("Hat rack"),hatRack,id);
+    assert.equal(views.length,4+(config.bin||hatRack?1:0)+(config.upper?2:0),id);
     assert.equal(views.includes("Overhead bin"),!!config.bin,id);
     assert.equal(views.includes("Upper aisle"),!!config.upper,id);
     const mechanisms=[["tray","lift_tray",Math.PI/2]];
@@ -133,8 +135,10 @@ for (const {id} of JSON.parse(fs.readFileSync("data/fleet.json")).aircraft){
         assert(Math.abs(pivot.quaternion.angleTo(rest)-value*angle)<1e-4,id+" "+channel+" angle");
       }
     }
-  } else if (model.meta.freightChannel){
-    const door=model.meta.freightChannel;
+  }
+  const convertible=["b703c","b721c","b721qc"].includes(id);
+  if (model.meta.freightChannel || convertible){
+    const door=convertible ? "cargo_main" : model.meta.freightChannel;
     assert(articulation[door] && model.meta.equipmentViews.length>=2,id);
     const poses=model.surfaces.filter(s=>s.channel===door).map(s=>pivotById[s.id]);
     assert(poses.length,id);
@@ -146,7 +150,7 @@ for (const {id} of JSON.parse(fs.readFileSync("data/fleet.json")).aircraft){
     for(let j=0;j<320;j++) manualFrame();
     assert(poses.every((p,j)=>p.quaternion.angleTo(before[j])<1e-4),id+" did not reclose");
     console.log(id,articulation.gear ? "main cargo cycle" : "fixed-gear cargo cycle");
-  } else if (model.meta.equipmentViews){
+  } else if (!model.meta.cabinSection && model.meta.equipmentViews){
     if (model.meta.loadPanel){
       require('./check_load_panel.cjs')(THREE,model,pivotById,articulation,setChannel,manualFrame);
     }

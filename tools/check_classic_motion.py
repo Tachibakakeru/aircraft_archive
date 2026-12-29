@@ -12,6 +12,11 @@ SIZES['b748']=(76.25,19.35,68.4,28.12,11)
 SIZES['dc9']=(36.37,8.46,28.44,16.22,5.)
 SIZES['md80']=(45.06,9.108,32.85,22.05,5.08)
 SIZES['b717']=(37.80,8.916,28.448,17.6,4.90)
+for name in ('b721','b721c','b721qc'):SIZES[name]=(40.59,10.36,32.92,16.23,5.72)
+for name in ('b722a','b722f'):SIZES[name]=(46.68,10.36,32.92,19.28,5.72)
+for name in ('b701','b701b','b702'):SIZES[name]=(44.22,12.8,39.88,15.95,6.73)
+for name in ('b703','b704'):SIZES[name]=(46.61,12.8,43.41,17.98,6.73)
+SIZES['b703c']=(46.61,12.8,44.42,17.98,6.73)
 SIZES['b727']=(46.68,10.36,32.92,19.28,5.72)
 SIZES['dc10']=(55.35,17.55,50.39,22.06,10.67)
 SIZES['md11']=(61.62,17.60,51.97,24.61,10.67)
@@ -55,6 +60,7 @@ def check_a332_stations(s,parts):
     print('A332 stations, apertures, collars and engines OK',flush=True)
 
 def coupled(k,p,l,q):
+    if (k,p,l,q)==('cargo_main','Hinge lug','hull','Hinge pin'):return True
     if k=='elevator_'+l[-1] and l.startswith('trim_') and q=='Trim torque link' and p==k:return True
     if k.startswith('trim_') and p in ('End fairing','Stabilizer '+k[-1]) and l=='hull' and q in ('Whale back','Pressure shell'):return True
     # Physical interfaces at each spindle, steering sleeve and beam pivot.

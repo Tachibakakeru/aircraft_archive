@@ -1435,8 +1435,8 @@
       "iata": ""
     },
     {
-      "id": "b707",
-      "name": "Boeing 707-320",
+      "id": "b701",
+      "name": "Boeing 707-120",
       "manufacturer": "Boeing",
       "category": {
         "zh": "窄體客機",
@@ -1444,16 +1444,195 @@
         "ja": "ナローボディ"
       },
       "firstFlight": "1957",
-      "span": "44.42 m",
-      "seats": "140–189",
+      "span": "39.88 m",
+      "seats": "174",
       "tagline": {
-        "zh": "噴射客機時代的開創者，四發後掠翼奠定戰後幹線客機的基本型態。",
-        "en": "The aircraft that launched the jet age — its four-engine swept-wing layout set the template for postwar mainline airliners.",
-        "ja": "ジェット旅客機時代を切り開いた機体。4発後退翼のレイアウトは戦後の幹線旅客機の原型となった。"
+        "zh": "短翼與四具渦輪噴射引擎，泛美以這一代開出跨大西洋噴射航班。",
+        "en": "Pan Am began transatlantic jet services with this short-wing, four-turbojet series.",
+        "ja": "パンナムが大西洋横断ジェット便に導入した、短い主翼とターボジェット4基の初期型。"
+      },
+      "thumb": "assets/thumb_b701.png",
+      "icao": "B701",
+      "iata": "701",
+      "aliases": [
+        "707-120",
+        "B707-120",
+        "707120",
+        "707-121",
+        "JT3C-6"
+      ]
+    },
+    {
+      "id": "b701b",
+      "name": "Boeing 707-120B",
+      "manufacturer": "Boeing",
+      "category": {
+        "zh": "窄體客機",
+        "en": "Narrow-body",
+        "ja": "ナローボディ"
+      },
+      "firstFlight": "1960",
+      "span": "39.88 m",
+      "seats": "174",
+      "tagline": {
+        "zh": "保留短機身，換裝低旁通比渦扇，翼根前緣向前延伸。",
+        "en": "A short fuselage with low-bypass turbofans and an extended inboard leading edge.",
+        "ja": "短胴に低バイパス比ターボファンを搭載し、主翼付け根の前縁を前方へ延長。"
+      },
+      "thumb": "assets/thumb_b701b.png",
+      "icao": "B701",
+      "iata": "701",
+      "aliases": [
+        "707-120B",
+        "B707-120B",
+        "707120B",
+        "707-131B",
+        "JT3D-1"
+      ]
+    },
+    {
+      "id": "b702",
+      "name": "Boeing 707-220",
+      "manufacturer": "Boeing",
+      "category": {
+        "zh": "窄體客機",
+        "en": "Narrow-body",
+        "ja": "ナローボディ"
+      },
+      "firstFlight": "1959",
+      "span": "39.88 m",
+      "seats": "189",
+      "tagline": {
+        "zh": "為布蘭尼夫的高溫、高海拔航點配上較大推力的 JT4A。五架中有四架交付。",
+        "en": "Braniff paired the short airframe with JT4As for hot and high airports. Four of five were delivered.",
+        "ja": "ブラニフの高温・高地路線向けに短胴と高推力JT4Aを組み合わせ、5機のうち4機を納入。"
+      },
+      "thumb": "assets/thumb_b702.png",
+      "icao": "B701",
+      "iata": "701",
+      "aliases": [
+        "707-220",
+        "B707-220",
+        "707220",
+        "707-227",
+        "Braniff",
+        "JT4A-3"
+      ]
+    },
+    {
+      "id": "b703",
+      "name": "Boeing 707-320",
+      "manufacturer": "Boeing",
+      "category": {
+        "zh": "窄體客機",
+        "en": "Narrow-body",
+        "ja": "ナローボディ"
+      },
+      "firstFlight": "1959",
+      "span": "43.41 m",
+      "seats": "189",
+      "tagline": {
+        "zh": "洲際型在翼前增加機身段，採用更大的油箱與長翼，仍使用渦輪噴射引擎。",
+        "en": "The turbojet Intercontinental gained a forward fuselage plug and a larger wing carrying more fuel.",
+        "ja": "ターボジェット搭載のインターコンチネンタル。主翼より前を延長し、主翼を拡大して燃料搭載量を増加。"
+      },
+      "thumb": "assets/thumb_b703.png",
+      "icao": "B703",
+      "iata": "703",
+      "aliases": [
+        "707-320",
+        "B707-320",
+        "707320",
+        "707-328",
+        "Intercontinental",
+        "JT4A-11"
+      ]
+    },
+    {
+      "id": "b707",
+      "name": "Boeing 707-320B",
+      "manufacturer": "Boeing",
+      "category": {
+        "zh": "窄體客機",
+        "en": "Narrow-body",
+        "ja": "ナローボディ"
+      },
+      "firstFlight": "1962",
+      "span": "44.42 m",
+      "seats": "189",
+      "tagline": {
+        "zh": "洲際型改用 JT3D，翼尖改為較圓的低阻力翼尖，保留客運艙門。",
+        "en": "JT3D power and curved low-drag tips distinguish this passenger Intercontinental.",
+        "ja": "旅客用インターコンチネンタルのJT3D搭載型。翼端を丸めて抵抗を低減。"
       },
       "thumb": "assets/thumb_b707.png",
       "icao": "B703",
-      "iata": "703"
+      "iata": "703",
+      "aliases": [
+        "707-320B",
+        "B707-320B",
+        "707320B",
+        "707-321B",
+        "JT3D-3B"
+      ]
+    },
+    {
+      "id": "b703c",
+      "name": "Boeing 707-320C",
+      "manufacturer": "Boeing",
+      "category": {
+        "zh": "窄體客機",
+        "en": "Narrow-body",
+        "ja": "ナローボディ"
+      },
+      "firstFlight": "1963",
+      "span": "44.42 m",
+      "seats": "194",
+      "tagline": {
+        "zh": "強化地板與左前主貨門能支援混合裝載。波音圖例之一配置七個貨盤及 69 席。",
+        "en": "A reinforced floor and forward cargo door support mixed loads. One Boeing plan has seven pallets and 69 seats.",
+        "ja": "強化床と左前方の大型貨物扉を備え、ボーイングの混載例ではパレット7枚と69席を配置。"
+      },
+      "thumb": "assets/thumb_b703c.png",
+      "icao": "B703",
+      "iata": "703",
+      "aliases": [
+        "707-320C",
+        "B707-320C",
+        "707320C",
+        "707-321C",
+        "JT3D-7"
+      ]
+    },
+    {
+      "id": "b704",
+      "name": "Boeing 707-420",
+      "manufacturer": "Boeing",
+      "category": {
+        "zh": "窄體客機",
+        "en": "Narrow-body",
+        "ja": "ナローボディ"
+      },
+      "firstFlight": "1959",
+      "span": "43.41 m",
+      "seats": "189",
+      "tagline": {
+        "zh": "洲際型的勞斯萊斯動力版本。長腹鰭和 Conway 短艙是辨識線索。",
+        "en": "Rolls-Royce powered the Intercontinental with Conways. Look for the long ventral fin and slim nacelles.",
+        "ja": "ロールス・ロイスのコンウェイを搭載した長距離型。長い腹びれと細いナセルが目印。"
+      },
+      "thumb": "assets/thumb_b704.png",
+      "icao": "B703",
+      "iata": "703",
+      "aliases": [
+        "707-420",
+        "B707-420",
+        "707420",
+        "Rolls-Royce",
+        "Conway",
+        "707-400",
+        "Conway RCo.12"
+      ]
     },
     {
       "id": "b717",
@@ -1477,8 +1656,8 @@
       "iata": "717"
     },
     {
-      "id": "b727",
-      "name": "Boeing 727-200",
+      "id": "b721",
+      "name": "Boeing 727-100",
       "manufacturer": "Boeing",
       "category": {
         "zh": "窄體客機",
@@ -1487,15 +1666,168 @@
       },
       "firstFlight": "1963",
       "span": "32.92 m",
-      "seats": "134–189",
+      "seats": "125",
       "tagline": {
-        "zh": "三發尾置引擎、中央引擎採 S 型進氣道的經典幹線機，1960～80 年代美國國內線主力。",
-        "en": "A tri-jet with rear-mounted engines and an S-duct center engine — the workhorse of US domestic routes from the 1960s to the 1980s.",
-        "ja": "後部3発エンジン、中央エンジンはSダクト吸気の名機。1960〜80年代の米国国内線の主力だった。"
+        "zh": "短機身、橢圓形中央進氣口與機尾下方的自備登機梯，構成早期 727 的輪廓。",
+        "en": "Short fuselage, oval centre inlet and built-in ventral stairs identify the original 727.",
+        "ja": "短胴、楕円形の中央吸気口、尾部下面の内蔵階段を備えた初期型。"
+      },
+      "thumb": "assets/thumb_b721.png",
+      "icao": "B721",
+      "iata": "721",
+      "aliases": [
+        "727-100",
+        "B727-100",
+        "727100",
+        "727-22",
+        "JT8D-7"
+      ]
+    },
+    {
+      "id": "b721c",
+      "name": "Boeing 727-100C",
+      "manufacturer": "Boeing",
+      "category": {
+        "zh": "窄體客機",
+        "en": "Narrow-body",
+        "ja": "ナローボディ"
+      },
+      "firstFlight": "1963",
+      "span": "32.92 m",
+      "seats": "125",
+      "tagline": {
+        "zh": "可轉換型在主翼前加裝大型貨門。波音全貨配置圖列出八個貨盤位置。",
+        "en": "The Convertible adds a large door ahead of the wing. Boeing shows eight pallet positions in its full freighter layout.",
+        "ja": "転換型は主翼前方に大型貨物扉を追加。全貨物仕様ではパレット8枚を搭載する配置例があります。"
+      },
+      "thumb": "assets/thumb_b721c.png",
+      "icao": "B721",
+      "iata": "721",
+      "aliases": [
+        "727-100C",
+        "B727-100C",
+        "727100C",
+        "727-25C",
+        "JT8D-7"
+      ]
+    },
+    {
+      "id": "b721qc",
+      "name": "Boeing 727-100QC",
+      "manufacturer": "Boeing",
+      "category": {
+        "zh": "窄體客機",
+        "en": "Narrow-body",
+        "ja": "ナローボディ"
+      },
+      "firstFlight": "1963",
+      "span": "32.92 m",
+      "seats": "125",
+      "tagline": {
+        "zh": "快速轉換型將成排座椅固定於托盤，整組從大型側門裝卸，縮短客貨換裝時間。",
+        "en": "Quick Change seats are mounted in groups on pallets for loading through the large side door.",
+        "ja": "クイックチェンジ型では座席をパレット単位で側面の大型扉から積み降ろし、客貨の転換を短縮。"
+      },
+      "thumb": "assets/thumb_b721qc.png",
+      "icao": "B721",
+      "iata": "721",
+      "aliases": [
+        "727-100QC",
+        "B727-100QC",
+        "727100QC",
+        "727-30C",
+        "Quick Change",
+        "727-30QC",
+        "JT8D-9"
+      ]
+    },
+    {
+      "id": "b727",
+      "name": "Boeing 727-200",
+      "manufacturer": "Boeing",
+      "category": {
+        "zh": "窄體客機",
+        "en": "Narrow-body",
+        "ja": "ナローボディ"
+      },
+      "firstFlight": "1967",
+      "span": "32.92 m",
+      "seats": "155",
+      "tagline": {
+        "zh": "在主翼前後各加約三公尺機身，中央進氣口改圓，翼展維持不變。",
+        "en": "Two roughly three-metre plugs, one on each side of the wing, increase capacity. The centre inlet is round.",
+        "ja": "主翼の前後で胴体をそれぞれ約3 m延長。主翼幅は変えずに中央吸気口を円形へ変更。"
       },
       "thumb": "assets/thumb_b727.png",
       "icao": "B722",
-      "iata": "722"
+      "iata": "722",
+      "aliases": [
+        "727-200",
+        "B727-200",
+        "727200",
+        "727-284",
+        "JT8D-9"
+      ]
+    },
+    {
+      "id": "b722a",
+      "name": "Boeing 727-200 Advanced",
+      "manufacturer": "Boeing",
+      "category": {
+        "zh": "窄體客機",
+        "en": "Narrow-body",
+        "ja": "ナローボディ"
+      },
+      "firstFlight": "1972",
+      "span": "32.92 m",
+      "seats": "155",
+      "tagline": {
+        "zh": "延續加長機身，增加燃油容量和可用起飛重量，客艙採較寬敞的行李櫃設計。",
+        "en": "The Advanced retained the stretch but offered more fuel, higher takeoff weights and redesigned overhead stowage.",
+        "ja": "長胴を維持しながら燃料容量と離陸重量を増やし、客室の手荷物棚も刷新。"
+      },
+      "thumb": "assets/thumb_b722a.png",
+      "icao": "B722",
+      "iata": "722",
+      "aliases": [
+        "727-200 Advanced",
+        "B727-200 Advanced",
+        "727200 Advanced",
+        "727-200Adv",
+        "727-247 Advanced",
+        "JT8D-15"
+      ]
+    },
+    {
+      "id": "b722f",
+      "name": "Boeing 727-200F Advanced",
+      "manufacturer": "Boeing",
+      "category": {
+        "zh": "貨機",
+        "en": "Freighter",
+        "ja": "貨物機"
+      },
+      "firstFlight": "1983",
+      "span": "32.92 m",
+      "seats": "0",
+      "tagline": {
+        "zh": "波音為聯邦快遞生產的專用貨運型，主艙沒有整排客窗，左前方設主貨門。",
+        "en": "A factory freighter built for Federal Express, with a forward main-deck door and no row of passenger windows.",
+        "ja": "フェデラルエクスプレス向けの新造貨物型。客室窓の列がなく、左前方に大型貨物扉を装備。"
+      },
+      "thumb": "assets/thumb_b722f.png",
+      "icao": "B722",
+      "iata": "722",
+      "aliases": [
+        "727-200F Advanced",
+        "B727-200F Advanced",
+        "727200F Advanced",
+        "727-200FAdv",
+        "727-2S2F",
+        "727-200AF",
+        "Federal Express",
+        "JT8D-17A"
+      ]
     },
     {
       "id": "c909",

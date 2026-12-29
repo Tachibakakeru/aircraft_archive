@@ -102,11 +102,11 @@ class Cabin(Equipment):
         typ,self.front,self.floor,self.count,pitch,self.fabric,self.accent,self.video,self.modern=(decks.UPPER if upper else LAYOUT)[k]
         self.business=typ=='747U'
         self.retro=typ in ('707','727','DC10') or k=='dc9'
-        self.bin_demo=k in decks.LOWER and not upper and k!='b707'
+        self.bin_demo=k in decks.LOWER and not upper and typ!='707'
         self.bin_view=None
         self.typ=typ
         self.pitch=pitch*.0254
-        short=k.startswith(('dh8','atr42')) or k in ('e170','e175','crj100','crj200','bae146','b461','b463','rj70','rj85','rj100')
+        short=k.startswith(('dh8','atr42','b721','b701','b702')) or k in ('e170','e175','crj100','crj200','bae146','b461','b463','rj70','rj85','rj100')
         self.aft=self.front-self.count*self.pitch-(.36 if short else 1.00)
         code,width,self.height,self.sill,self.ww,self.wh=CROSS[typ]
         self.layout='333' if k in ('b773','b77l') else code

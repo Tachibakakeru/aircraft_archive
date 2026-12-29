@@ -1,7 +1,7 @@
 """Belly air stair in a cut-out extending aft from the pressure bulkhead."""
 from classic_transport import *
 
-def stairs(bay,n):
+def stairs(bay,n,*,edging=False):
     a,b,w,roof=bay
     name='rear_stairs'
     z=bd.depth(a,0)
@@ -21,8 +21,15 @@ def stairs(bay,n):
             for x in span(a+.071,b-.129,36)],'trim','fuselage',name,True,True)
         for x in span(a+.382,b-.543,3):
             rod('Stanchion',edge(x,.261),edge(x,.97),.018,'steel','fuselage',name)
+        if edging:
+            strip('Airstair edging',[[pos(x,y+f*.022,t) for t in (.094,.133)]
+                for x in span(a+.105,b-.158,42)],'gold','fuselage',name)
         tube('Handrail',[edge(x,.97) for x in span(a+.273,b-.502,28)],.022,'steel','fuselage',name)
     for x in span(a+.249,b-.261,n-1):
+        if edging:
+            for lo,hi,mat in ((-.081,.048,'graphite'),(.056,.088,'gold')):
+                strip('Step nosing',[[P(x+u*math.cos(angle),y,bd.depth(x,0)+.254+u*math.sin(angle))
+                    for u in (lo,hi)] for y in (-w+.103,w-.103)],mat,'fuselage',name)
         strip('Tread',[[P(x+u*math.cos(angle),y,bd.depth(x,0)+.229+u*math.sin(angle)+v)
             for u,v in [(-.113,0),(.113,0),(.113,.022),(-.113,.022)]] for y in (-w+.066,w-.066)],
             'steel','fuselage',name,True,True)

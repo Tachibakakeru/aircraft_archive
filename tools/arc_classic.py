@@ -1,4 +1,4 @@
-"""Five early jet flight decks and representative passenger sections.
+"""Early jet flight decks with representative passenger or freight sections.
 
 Metres, starboard / up / aft. Photos and the limits of each fit in
 models/blender/arc-classic.md. No exterior or data files are written here.
@@ -147,6 +147,16 @@ def plate(a,x,y,z,w,h,mat):
             stem(a,'alloy',x+dx*(w*.5-.01),y+dy*(h*.5-.01),z,.003,.002,6)
 
 
+def engine_index(a,x,y,z,n):
+    """Engraved engine indices follow the centre stack and station panels."""
+    shapes={1:[(-.27,.25),(0,.5),(0,-.5)],
+            2:[(-.32,.29),(-.19,.5),(.21,.5),(.32,.27),(-.32,-.5),(.32,-.5)],
+            3:[(-.31,.5),(.31,.5),(0,.066),(.25,.026),(.32,-.196),(.198,-.5),(-.32,-.5)],
+            4:[(.2,-.5),(.2,.5),(-.32,-.168),(.338,-.168)]}
+    a.box('acBlack',(x,y,z+.002),(.033,.021,.004))
+    a.line('acMilk',.0011,*[(x+.014*u,y+.014*v,z+.0048) for u,v in shapes[n]])
+
+
 def boeing(o,k,s,a):
     four=k=='b707'
     # A separate flight director panel, central annunciators, and a much
@@ -183,7 +193,18 @@ def boeing(o,k,s,a):
         for m in range(4):
             instrument(a,x,.926-m*.084,-.632,r+.001,2.62-.433*m+.047*j,
                        'acMilk' if m!=2 else 'acIce',10)
-        flag(a,x,1.066,-.631,'acCoal',.043)
+        engine_index(a,x,1.066,-.631,j+1)
+        for line in range(4):
+            # White scale inlays and short amber/red sectors, offset from
+            # the pointer plane. These are illustrative, not calibrated limits.
+            y=.926-line*.084
+            for t0,t1,col in ((-.08,.52,'acAmber'),(-.79,-.26,'acSignal')):
+                a.line(col,.0011,*[(x+r*.867*cos(t),y+r*.867*sin(t),-.62)
+                     for t in np.linspace(t0,t1,6)])
+    if o.id=='b704':
+        # Customer instrument scale markers on the Conway installation.
+        for x in (-.173,-.081,.011,.103):
+            for m in range(3):flag(a,x+.032,.947-.084*m,-.586,'acOchre',.009,.011)
     if four:
         instrument(a,-.293,.962,-.632,.051,1.61)
         instrument(a,-.294,.823,-.632,.052,2.18)
@@ -889,6 +910,8 @@ def engineer(o,k,s):
             x=(j-1.5)*.246-.176
             plate(f,x,.938,.028,.237,.622,skin)
             instrument(f,x,1.132,.028,.067,2.147-j*.321,ticks=11)
+            engine_index(f,x,1.221,.029,j+1)
+            f.box('acIce',(x,.757,.029),(.194,.003,.002))
             for dx in BOTH:
                 instrument(f,x+.052*dx,.986,.028,.042,.987+dx*.512)
             row(f,x,.88,.028,3,.055,'acAmber')
@@ -913,6 +936,8 @@ def engineer(o,k,s):
         for i in range(3):
             x=-.451+i*.212
             instrument(g,x,1.471,.022,.044,2.38-.31*i)
+            engine_index(g,x,1.546,.023,i+1)
+            g.box('acMilk',(x,1.331,.024),(.16,.003,.002))
             row(g,x,1.59,.022,4,.038)
             row(g,x,1.377,.022,3,.047,'acAmber')
             row(g,x,1.276,.022,3,.049,'knob')
@@ -957,6 +982,15 @@ def engineer(o,k,s):
                 row(g,x+.124,y,.026,3,.056,('acGreen','knob','toggle')[j])
         for d in BOTH:
             trim(g,'acSignal',(.618+d*.045,1.112,.061),(.036,.069,.05),.014)
+    if o.id in ('b701','b702','b703'):
+        # Wet-takeoff panel. Static fittings, not an injection simulation.
+        plate(f,-.137,.53,.023,.524,.121,'acPlate')
+        row(f,-.146,.546,.024,4,.08,'acAmber')
+        row(f,-.147,.497,.024,4,.08)
+    elif o.id in ('b721c','b721qc','b722f','b703c'):
+        plate(f,0,.538,.023,.448,.107,'acCoal')
+        row(f,-.039,.538,.024,4,.064,'acAmber')
+        rotary(f,.152,.54,.028,.026)
     transfer(mount,f,lambda x,y,z:(offset-z,y,centre+x))
     a=.414 if c else .321
     transfer(mount,g,lambda x,y,z:(offset-z*cos(a)-(y-join)*sin(a),
@@ -1157,13 +1191,22 @@ def shell(o,k,s):
                   lambda v:(-side,h*.5-v[1],0))
         for i in range(s.windows):
             z=fwd+(i+.5)*s.pane[0]
-            port(a,s,side,z)
+            if o.id=='b722f':
+                a.box('acIvory',(side*w,(low+high)*.5,z),(.021,high-low,s.pane[0]))
+            else:port(a,s,side,z)
             if k in ('dc9','md80'):
                 a.box('acFlax',(side*(w-.002),eye,z-s.pane[0]*.5),(.004,high-low,.004))
             if k=='concorde':
                 trim(a,'acMilk',(side*(w-.009),eye-.131,z),(.018,.029,.074),.011,0)
         a.box('acSteel',(side*w*.867,.067,middle),(.05,.134,length))
         a.box('acFlax',(side*(w-.008),low,middle),(.016,.02,length))
+        if o.id in SERIES:
+            if o.id=='b722f':
+                for station in np.arange(fwd+.12,end-.16,.28):
+                    a.box('acOchre',(side*1.273,.008,station),(.024,.006,.17))
+            else:
+                a.box(s.seat,(side*(w-.012),low+.03,middle),(.012,.019,length-.012))
+                a.box('acFlax',(side*.196,.002,middle),(.013,.003,length-.012))
     # Rear bulkhead and period-specific passenger information panels.
     a.pad('acPearl',(0,h*.5,end+.03),(w*2,h,.061),.23)
     trim(a,'acSteel',(0,.807,end-.022),(.764,1.601,.031),.04)
@@ -1304,7 +1347,7 @@ def stowage(o,k,s,fwd,end):
     o.save(a,'Cabin stowage '+s.deck)
 
 
-def passenger_chair(a,k,x,width,premium):
+def passenger_chair(a,k,x,width,premium,upholstery):
     # Backrest stations specify the taper at waist, shoulders and crown.
     # The forward seatbelt rests above the cushion with a centre lap buckle.
     mat,insert,top,profile={
@@ -1314,6 +1357,7 @@ def passenger_chair(a,k,x,width,premium):
         'md80':('acMarine','acBlue',1.083,(.947,1,.863,.792)),
         'concorde':('acNavy','acMarine',1.104,(1,.959,.893,.813))
     }[k]
+    if k in ('b707','b727'):mat=upholstery
     if premium:
         top=1.117
         mat,insert='acNavy','acMarine'
@@ -1331,12 +1375,23 @@ def passenger_chair(a,k,x,width,premium):
         for i in range(4):
             a.rod('acFlax',(x+(i-1.5)*.078,.551,.101),(x+(i-1.5)*.078,.969,.101),.0024,6)
         # Cloth antimacassar folds over the shoulder at the same inclination.
-        trim(a,'acMilk',(x,top-.066,.092),(w*.824,.156,.016),.019)
-        trim(a,'acMilk',(x,top+.008,.181),(w*.815,.016,.193),.013,1)
-        trim(a,'acMilk',(x,top-.031,.283),(w*.815,.081,.012),.011)
+        cover=[]
+        def hem(y,z,theta):
+            cover.append([(x+u,top+y+t*sin(theta),z-t*cos(theta))
+                         for u,t in arc(w*.816,.006,.0024,3)])
+        hem(-.144,.095,0)
+        hem(-.059,.095,0)
+        for t in np.linspace(0,pi/2,7):
+            hem(-.013+.019*sin(t),.114-.019*cos(t),t)
+        for t in np.linspace(pi/2,pi,7):
+            hem(-.013+.019*sin(t),.269-.019*cos(t),t)
+        hem(-.044,.293,pi)
+        hem(-.072,.298,pi)
+        a.loft('acMilk',cover)
+        a.rod('acCream',(x-w*.394,top-.063,.301),(x+w*.394,top-.063,.301),.0016,6)
     elif k=='b727':
         a.pad('acSlate',(x,.729,.145),(w*.859,.434,.09),.042,2,.017)
-        a.pad('acViolet',(x,top-.071,.167),(w*.946,.17,.137),.056,2,.023)
+        a.pad(mat,(x,top-.071,.167),(w*.946,.17,.137),.056,2,.023)
         for i in range(5):
             a.rod('acSeam',(x+(i-2)*.067,.547,.099),(x+(i-2)*.067,.88,.099),.0027,6)
         for i in range(5):
@@ -1423,8 +1478,13 @@ def seatblock(o,k,s,stations,premium=False):
                 rows.pin('acPearl',u-.024,.598,-.123,.009,.048,0)
         for i in range(n):
             x=aisle+side*(clearance+(i+.5)*pitch)
-            passenger_chair(rows,k,x,pitch,premium)
-            if side==1 and i==0 and k!='concorde' and not premium:
+            passenger_chair(rows,k,x,pitch,premium,s.seat)
+            active=side==1 and i==0 and k!='concorde' and not premium
+            if k in ('b707','b727'):
+                # Retaining catch is mounted to the back shell above the tray.
+                trim(rows,'acSteel',(x,.993 if active else .975,.29),
+                     (.041,.027,.047 if active else .036),.006)
+            if active:
                 nearest=x
                 continue
             mat='acPlate' if k=='concorde' else 'acPearl'
@@ -1515,16 +1575,118 @@ def service(o,k,s,fwd,end):
     o.save(a,'Cabin service '+s.deck)
 
 
+# Three-person common flight deck by family. A cabin is a furnished sample,
+# not a claim that every customer used the same pitch or upholstery.
+SERIES={
+    'b701':('707-120','acFlax',.889,5),
+    'b701b':('707-120B','acBurgundy',.864,5),
+    'b702':('707-220','acDuck',.864,5),
+    'b703':('707-320','acBlue',.889,5),
+    'b707':('707-320B','acSlate',.864,5),
+    'b703c':('707-320C','acLake',.813,5),
+    'b704':('707-420','acNavy',.914,5),
+    'b721':('727-100','acBlue',.864,5),
+    'b721c':('727-100C','acMist',.813,5),
+    'b721qc':('727-100QC','acMarine',.838,5),
+    'b727':('727-200','acViolet',.864,6),
+    'b722a':('727-200 Advanced','acBurgundy',.813,6),
+    'b722f':('727-200F Advanced','acCoal',0,0),
+}
+
+
+def freight_sample(o,s,fwd,end):
+    a=Parts()
+    middle=(fwd+end)/2
+    for side in BOTH:
+        for j in range(11):
+            z=fwd+.118+j*.518
+            a.line('acAlum',.017,(1.66*side,.074,z),(1.729*side,1.144,z),
+                   (1.541*side,1.709,z),(1.059*side,2.001,z))
+            a.box('acSteel',(1.627*side,.168,z),(.031,.266,.414))
+            a.box('lamp',(.739*side,2.042,z),(.102,.022,.426))
+        for x in (.284,.889,1.338):
+            x*=side
+            a.box('acSteel',(x,.008,middle),(.102,.022,end-fwd))
+            for z in np.arange(fwd+.093,end-.04,.181):
+                a.pin('acAlum',x-.044,.029,z,.021,.088,0)
+        for z in np.arange(fwd+.192,end,.449):
+            a.box('acOchre',(1.483*side,.041,z),(.116,.074,.078))
+    # One restrained sample load. The net returns over the crown to the
+    # far rail, with each strand clipped to the edges of the pallet face.
+    a.box('acPlate',(0,.081,end-1.198),(2.776,.071,2.243))
+    face=end-2.269
+    for j in range(3):
+        y=.314+j*.394
+        n=(5,4,6)[j]
+        w=2.658/n
+        for i in range(n):
+            x=(i-(n-1)/2)*w
+            mat=('acFlax','acCream','acPearl','acFlax')[(i+3*j)%4]
+            a.pad(mat,(x,y,end-1.198),(w-.009,.387,2.104),.013)
+            a.box('acFelt',(x,y,face+.017),(.036,.38,.003))
+            if (i+j)%3!=1:
+                a.box('acMilk',(x-w*.268,y+.068,face+.016),(.122,.084,.003))
+                for dx in (-.044,-.032,-.016,.001,.008,.019,.033):
+                    a.box('acCoal',(x-w*.268+dx,y+.074,face+.013),(.004,.04,.002))
+    for z in np.arange(end-2.142,end-.183,.292):
+        a.line('acCoal',.012,(-1.349,.127,z),(-1.349,1.31,z),(1.349,1.31,z),(1.349,.127,z))
+    for side in BOTH:
+        # Two diagonal families, slightly offset in depth at the crossings.
+        for offset in np.arange(-2.31,1.30,.286):
+            low=max(.123,.123-1.34-offset)
+            high=min(1.313,.123+1.34-offset)
+            if low<high:
+                a.line('acStrap',.008,(side*(offset+low-.123),low,face+side*.005),
+                       (side*(offset+high-.123),high,face+side*.005))
+    for y in (.126,1.314):
+        a.line('acCoal',.016,(-1.351,y,face),(1.351,y,face))
+    for x in np.arange(-1.273,1.32,.422):
+        a.box('acAlum',(x,.089,face-.034),(.092,.055,.036))
+        a.box('acOchre',(x,.142,face-.024),(.046,.063,.019))
+        a.line('acCoal',.012,(x,.109,face-.012),(x,1.324,face-.012),(x,1.324,end-.12),(x,.128,end-.12))
+    for side in BOTH:
+        for z in np.arange(fwd+.245,end-.27,.518):
+            a.box('acPlate',(side*1.599,.306,z),(.054,.078,.144))
+            a.line('acAlum',.011,(side*1.573,.303,z-.05),(side*1.526,.346,z-.045),
+                   (side*1.526,.346,z+.045),(side*1.573,.303,z+.05))
+    o.save(a,'Freighter roller beds and tied pallet')
+    return [fwd+.61,fwd+1.467,fwd+2.238]
+
+
+def convertible_fittings(o,fwd,end):
+    a=Parts()
+    for side in BOTH:
+        for z in np.arange(fwd+.251,end-.16,.54):
+            a.box('acSteel',(side*1.524,.013,z),(.098,.022,.468))
+            a.box('acOchre',(side*1.526,.028,z),(.063,.017,.102))
+    if o.id=='b721qc':
+        for j in range(2):
+            z=fwd+2.24+j*1.676
+            a.box('acAlum',(0,.011,z),(3.158,.016,.029))
+            for x in (-.152,.152):
+                a.pin('acCoal',x,.022,z,.012,.006,1)
+    o.save(a,'QC seat pallets' if o.id=='b721qc' else 'Convertible restraint fittings')
+
+
 def cabin(o,k,s):
     fwd,end=shell(o,k,s)
+    if o.id=='b722f':
+        return fwd,end,freight_sample(o,s,fwd,end),0
+    if o.id in ('b721c','b721qc','b703c'):convertible_fittings(o,fwd,end)
     stowage(o,k,s,fwd,end)
     service(o,k,s,fwd,end)
     count,pitch,start={
         'b707':(5,.864,.697),'b727':(6,.864,.648),'dc9':(5,.838,.57),
         'md80':(4,.812,2.859),'concorde':(5,.965,.677)
     }[k]
+    if o.id in SERIES:
+        _,_,pitch,count=SERIES[o.id]
     rows=[fwd+start+j*pitch for j in range(count)]
-    seats=seatblock(o,k,s,rows)
+    if o.id in ('b701','b703','b704'):
+        # Three generous forward pairs followed by the six-abreast cabin.
+        rows=[fwd+.577+j*.995 for j in range(3)]+[fwd+3.56,fwd+3.56+pitch]
+        seats=seatblock(o,k,s,rows[:3],True)+seatblock(o,k,s,rows[3:])
+    else:seats=seatblock(o,k,s,rows)
     if k=='md80':
         seats+=seatblock(o,k,s,[fwd+.591,fwd+1.589],True)
     return fwd,end,rows,seats
@@ -1551,8 +1713,9 @@ def views(o,k,s,fwd,end,rows):
         shot('旅客座艙|Passenger cabin|旅客室',(aisle,eye,fwd-.392),(aisle,.892,rows[2]),82)
     shot('走道前望|Forward aisle|通路から前方へ',(aisle,eye,end-.175),(aisle,1.02,rows[0]),74)
     if k!='concorde':
-        shot('座椅餐桌|Seat tray|座席テーブル',(aisle+.268,1.179,rows[1]-.062),
-             (aisle+.471,.787,rows[0]+.377),63)
+        tray=3 if o.id in ('b701','b703','b704') else 0
+        shot('座椅餐桌|Seat tray|座席テーブル',(aisle+.268,1.179,rows[tray+1]-.062),
+             (aisle+.471,.787,rows[tray]+.377),63)
     else:
         shot('馬赫數顯示|Mach display|マッハ数表示',(-.114,1.224,fwd+.652),(0,1.639,fwd-1.273),49)
     shot('窗邊座位|Window seats|窓側席',(aisle+.052,1.311,rows[-2]-.341),
@@ -1586,7 +1749,12 @@ def views(o,k,s,fwd,end,rows):
 
 
 def build(o,k):
-    s=FITS[k]
+    if k in SERIES:
+        deck,seat,_,_=SERIES[k]
+        k='b707' if deck.startswith('707') else 'b727'
+        s=FITS[k]._replace(deck=deck,seat=seat)
+        if o.id.startswith('b721'):s=s._replace(windows=10)
+    else:s=FITS[k]
     structure(o,k,s)
     flight_instruments(o,k,s)
     quadrant(o,k,s)
@@ -1594,5 +1762,17 @@ def build(o,k):
     flight_crew(o,k,s)
     fwd,end,rows,passengers=cabin(o,k,s)
     labels=views(o,k,s,fwd,end,rows)
+    if o.id=='b722f':
+        # Replace all six passenger-only cameras. Keep crew and tiller views.
+        shots=[
+            ('主貨艙|Cargo deck|主貨物室',(0,1.36,fwd-.172),(0,.818,end-2.3)),
+            ('貨盤鎖|Pallet lock|パレットロック',(1.05,.78,fwd+.233),(1.49,.042,fwd+1.097)),
+            ('地板滾輪|Floor rollers|床ローラー',(.106,.58,fwd+.226),(.315,.038,fwd+1.063)),
+            ('貨網|Cargo net|貨物ネット',(-.56,1.58,fwd+1.364),(-.59,.924,end-2.229)),
+            ('前門|Forward entry|前方乗降口',(.204,1.298,fwd+.442),(-1.608,.923,fwd-.723)),
+            ('貨艙框架|Frames|フレーム',(-.046,1.077,fwd+.573),(1.507,1.474,fwd+1.803))]
+        for i,(name,eye,target) in enumerate(shots,5):
+            labels[i]=name.split('|')
+            o.views[i]=dict(eye=eye,target=target,fov=72)
     return dict(suite=s.suite,deck=s.deck,engines=s.engines,width=s.width,height=s.height,
                 seats=passengers+(3 if s.engines>2 else 2),labels=labels)

@@ -104,7 +104,7 @@ def gear(kit,drop=.083,inner=79):
         hinge_offset('nose_door_leg_'+tag,-.051)
         d.RIG['main_door_inner_'+tag]['angle']=f*rad(inner)
         for sign in (1,-1):
-            yy=f*(air.TRACK/2+sign*kit.main_pair[0]*.42)
+            yy=f*(air.TRACK/2+sign*kit.main_pair[0]*getattr(kit,"tie_offset",.42))
             rod('Brake reaction tie',P(m-kit.reach,yy,air.WHEEL_Z*.785),
                 P(m+kit.reach,yy,air.WHEEL_Z*.785),.032*kit.bar_scale,'trim','gear','bogie_'+tag)
         for j in range(3):

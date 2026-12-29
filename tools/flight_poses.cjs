@@ -49,6 +49,19 @@ function poses(id){
      if(f==="flaps"&&g==="slats")sample({[f]:t,[g]:t});
    }
  }
+ // Independently stagger neighbouring hold doors and high-lift devices.
+ if (/^b7(?:0(?:1b?|2|3c?|4|7)|2(?:1(?:c|qc)?|2[af]|7))$/.test(id)) {
+   for (const [a,b] of [["cargo_aft","lower_hold"],["cabin_doors","cargo_main"],
+       ["cabin_doors","cargo_fwd"],["cargo_main","cargo_fwd"],["gear","cargo_fwd"],
+       ["stairs","cargo_aft"],["fan_cowl","reverse"],["slats","flaps"],["trim","rudder"]]) {
+     if (!ctrl[a] || !ctrl[b]) continue;
+     for (const t of samples) {
+       sample({[a]:t,[b]:1-t});
+       sample({[a]:t,[b]:1});
+       sample({[a]:1,[b]:t});
+     }
+   }
+ }
  if(m.surfaces.some(s=>s.rpm))for(let i=1;i<=9;i++)sample({spin:i/10});
  const byId=Object.fromEntries(cab.rig.map(j=>[j.id,j]));
  function interior(q){
