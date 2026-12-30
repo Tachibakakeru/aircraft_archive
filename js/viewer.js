@@ -322,7 +322,7 @@ async function fetchViewerJson(url){
 function loadData(){
   // 編輯器的本機暫存優先（讓「預覽」即時反映編輯結果）
   const local = localStorage.getItem("hangar_edit_" + MODEL_ID);
-  const url=`data/${MODEL_ID}.json?v=529`;
+  const url=`data/${MODEL_ID}.json?v=531`;
   if (local){
     try {
       const draft=JSON.parse(local);
@@ -344,7 +344,7 @@ function loadData(){
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetchViewerJson(`models/${MODEL_ID}.json?v=529`).catch(() => null)
+  fetchViewerJson(`models/${MODEL_ID}.json?v=531`).catch(() => null)
 ]).then(([DATA, MODEL]) => init(DATA, MODEL || { parts: {}, anchors: {}, meta: {} }))
   .catch(error => {
     console.error("Viewer initialization failed",MODEL_ID,error);
@@ -785,6 +785,7 @@ function init(DATA, MODEL){
   const articulation = Object.fromEntries((MODEL.controls || []).map(c => [
     c.id, {target: 0, now: 0, min: c.min, max: c.max, label: c.label}
   ]));
+  if (articulation.flaps && MODEL.meta?.flapDegrees) articulation.flaps.degrees=MODEL.meta.flapDegrees;
   // Interlock by both requested and actual travel. The two ramps and the
   // airstair touch the ground at different attitudes.
   const kneelLocks = new Map(), kneelDurations = new Map();
@@ -1106,7 +1107,7 @@ function init(DATA, MODEL){
   // The neo family is normalized by length. The shorter A319neo has a wider sweep.
   // Match resize()'s portrait FOV, reserving a small margin during rotation.
   function initialRadius(){
-    const extent = MODEL.meta?.viewExtent || {b736: 7.42, b737: 7, e170: 6.46, atr42: 7.13, a319n: 7.15, a320n: 6.65, a321xlr: 6.4, e190e2: 6.7, atr72f: 7.2, b37m: 7.1, b38m: 6.8, b39m: 6.65}[MODEL_ID];
+    const extent = MODEL.meta?.viewExtent || {cj1: 7.5, cj2: 7.3, cj3: 7.35, cj4: 7.28, b736: 7.42, b737: 7, e170: 6.46, atr42: 7.13, a319n: 7.15, a320n: 6.65, a321xlr: 6.4, e190e2: 6.7, atr72f: 7.2, b37m: 7.1, b38m: 6.8, b39m: 6.65}[MODEL_ID];
     const aspectRatio = innerWidth / Math.max(innerHeight, 1);
     if (gliderSpan) return Math.min(68, gliderSpan * Math.max(1.36, 1.53 / Math.max(.56, aspectRatio)));
     if (MODEL.meta?.rotorcraft) return Math.min(27, Math.max(17.4, 18 / Math.max(.62,aspectRatio)));
@@ -1551,6 +1552,7 @@ function init(DATA, MODEL){
     splitThrust = null;
     if (articulation.mast?.target || articulation.mast?.now > .001) value = 0;
     engineSpeed = engineRotors.length ? THREE.MathUtils.clamp(value, 0, 100) : 0;
+    if (engineSpeed > 18 && articulation.attenuator?.target) setChannel("attenuator",0);
     if (engineSpeed > 0) {
       if (MODEL.meta?.foldForStorage && articulation.wing_fold.target) setChannel("wing_fold",0);
       for (const id of ["fan_cowl","engine_access"]) if (articulation[id]?.target) setChannel(id, 0);
@@ -2015,6 +2017,7 @@ function init(DATA, MODEL){
   /* ── 一鍵展示模型具備的飛控面 ── */
   const btnDeploy = document.getElementById("btn-deploy");
   const deployPreset = {flaps: .67, slats: 1, spoilers: .35, ailerons: .5, elevators: .5, elevons: .5, rudder: .5};
+  if (MODEL?.meta?.flightFlapLimit) deployPreset.flaps=MODEL.meta.flightFlapLimit/MODEL.meta.flapDegrees;
   const legacyDeploy = surfaces.some(({userData: s}) => !s.channel && Object.hasOwn(DEPLOY, s.type));
   const deployChannels = [...new Set(surfaces.map(s => s.userData.channel))]
     .filter(id => Object.hasOwn(deployPreset, id) && Object.hasOwn(articulation, id));
@@ -2022,6 +2025,17 @@ function init(DATA, MODEL){
   const channelInputs = new Map();
   function setChannel(id, value, animateDeploy = false){
     const state = articulation[id];
+    // Early CJs have a separate ground range. Apply the same limits to
+    // the cockpit, the exterior sliders and the takeoff demonstration.
+    if (value && MODEL.meta?.flightFlapLimit) {
+      const limit=MODEL.meta.flightFlapLimit/MODEL.meta.flapDegrees;
+      if (id==="gear") {
+        for (const key of ["attenuator","lift_dump"]) if (articulation[key]?.target) setChannel(key,0);
+        if (articulation.flaps.target>limit) setChannel("flaps",limit);
+      }
+      if (id==="flaps" && articulation.gear.target) value=Math.min(value,limit);
+      if (id==="attenuator" && engineSpeed>18) setEngineSpeed(18);
+    }
     if (value && kneelLocks.has(state)){
       const locked = kneelLocks.get(state);
       for (const [name, other] of Object.entries(articulation)){
@@ -2048,6 +2062,7 @@ function init(DATA, MODEL){
     control.slider.value = id==="steer" ? value*steeringSign : value;
     const u = control.slider.valueAsNumber;
     let display = `${Math.round(u * 100)}%`;
+    if (id==="flaps" && MODEL.meta?.flapDegrees) display=Math.round(value*MODEL.meta.flapDegrees)+"°";
     if (id === "nose" && MODEL.meta?.takeoffNose && pivotById.nose){
       const hinge = pivotById.nose.userData;
       const angle = Math.abs(hinge.angle) * hingeTravel(hinge,u) * 180/Math.PI;
@@ -2104,7 +2119,7 @@ function init(DATA, MODEL){
     const categories = [
       [{zh:"操縱面", en:"Flight controls", ja:"操縦翼面"}, []],
       [{zh:"起落架", en:"Landing gear", ja:"降着装置"}, ["gear", "steer", "wheels"]],
-      [electric ? {zh:"電動馬達",en:"Electric motor",ja:"電動モーター"} : {zh:"引擎", en:"Engines", ja:"エンジン"}, ["engine-speed", "intake", "reverse", "fan_cowl", "engine_access", "cooling_L", "cooling_R", "pitch", "propbrake", "mast"]],
+      [electric ? {zh:"電動馬達",en:"Electric motor",ja:"電動モーター"} : {zh:"引擎", en:"Engines", ja:"エンジン"}, ["engine-speed", "intake", "reverse", "attenuator", "fan_cowl", "engine_access", "cooling_L", "cooling_R", "pitch", "propbrake", "mast"]],
       [{zh:"雷達", en:"Radar", ja:"レーダー"}, ["radome"]],
       [{zh:"空中攝影", en:"Aerial survey", ja:"航空撮影"}, ["photo_ports"]],
       [{zh:"裝載設備", en:"Load handling", ja:"荷役装置"}, ["crane","hoist","load_panel"]],
@@ -2193,7 +2208,7 @@ function init(DATA, MODEL){
           }
           if (["gear","fan_cowl","engine_access"].includes(c.id) && articulation.reverse) setChannel("reverse",0);
           const groundEquipment = ["wing_fold","nose_hatch","main_cargo","cargo_main","tailprop","cargo","stairs","propbrake","cargo_fwd","cargo_mid","cargo_aft","cargo_bulk",
-                                   "bulk_door","lower_hold","cabin_doors","crew_door","service_door","fan_cowl","engine_access","swingtail"];
+                                   "bulk_door","lower_hold","cabin_doors","crew_door","service_door","fan_cowl","engine_access","swingtail","attenuator","lift_dump"];
           if (["fan_cowl","engine_access","mast"].includes(c.id)) setEngineSpeed(0);
           if (c.id === "gear"){
             for (const id of groundEquipment) if (articulation[id]) setChannel(id, 0);

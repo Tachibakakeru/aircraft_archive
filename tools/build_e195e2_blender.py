@@ -280,7 +280,7 @@ def tail(*, e175=False,classic190=False,root_height=4.48):
         h.hinged('elevator_'+tag,1.16,span-.26,.717,rad(23),'elevators','hstab','control',DOWN,parent=key)
 
 
-def engine(side,*,cf34=False,installation=None,target=False,suffix="",reverse=True):
+def engine(side,*,cf34=False,installation=None,target=False,suffix="",reverse=True,fixed_pipe=False):
     pos=(X(10.25),4.15*side,1.28) if cf34 else (X(13.46-SHIFT),4.87*side,1.76)
     # CF34-8E fan diameter 46.2 in. Its core projects behind a shorter bypass duct.
     radial=.632 if cf34 else 1
@@ -298,7 +298,9 @@ def engine(side,*,cf34=False,installation=None,target=False,suffix="",reverse=Tr
     def shell_ring(name,profile,mat,joint=None):
         return d.revolve(name+' '+tag,pos,section_size(profile),mat,'engine',joint,sides=64)
     shell_ring(inlet+' inlet lip',[(.18,1.01),(.035,.985),(0,1.055),(.045,1.14),(.19,1.205)],'steel')
-    shell_ring('Fan casing',[(.20,1.12),(.62,1.15),(1.42,1.13),(2.03,1.09)],'trim')
+    # Keep the service lines proud of the FJ44 casing under the outer door.
+    shell_ring('Fan casing',[(.20,1.12),(.37,1.072),(.62,1.065),(1.42,1.049),(2.03,1.048)]
+               if fixed_pipe else [(.20,1.12),(.62,1.15),(1.42,1.13),(2.03,1.09)],'trim')
     shell_ring('Fan duct',[(.18,1.015),(.47,.95),(.70,.95)],'dark')
     profile=[(.20,1.206),(.65,1.27),(1.38,1.28),(2.035,1.235)]
     for half in (-1,1):
@@ -310,7 +312,7 @@ def engine(side,*,cf34=False,installation=None,target=False,suffix="",reverse=Tr
             vertices=[]
             for depth,radius in section_size(profile):
                 angles=[rad(start+(stop-start)*n/32) for n in range(33)]
-                section=[(a,radius) for a in angles]+[(a,radius-(.016 if inlet=="HF120" else .025)) for a in reversed(angles)]
+                section=[(a,radius) for a in angles]+[(a,radius-(.011 if fixed_pipe else .016 if inlet=="HF120" else .025)) for a in reversed(angles)]
                 vertices.extend((x-depth,y+half*r*math.sin(a),z+r*math.cos(a)) for a,r in section)
             d.mesh(('Fan cowl ' if moving else 'Nacelle spine ')+key,vertices,d.grid_faces(4,66),
                    'white','engine',key if moving else None)
@@ -336,6 +338,17 @@ def engine(side,*,cf34=False,installation=None,target=False,suffix="",reverse=Tr
                                z+(r+.002)*radial*math.sin(a)))
         d.mesh('Spinner spiral '+tag,stripe,d.grid_faces(121,2,False,False),'white','engine',k)
     shell_ring('Core and exhaust',[(.69,.99),(.72,.04),(1.96,.91),(2.68,.89),(3.36,.74),(3.95,.43),(4.05,.04)],'dark')
+    if fixed_pipe:
+        # Original 525 series. Single circular mixed nozzle, without bucket doors.
+        shoulder,exit_radius={"FJ44-1A":(3.57,.684),"FJ44-2C":(3.73,.723),
+                              "FJ44-3A":(3.91,.754),"FJ44-4A":(4.04,.796)}[inlet]
+        shell_ring("Aft nacelle",[(2.04,1.235),(2.36,1.234),(2.92,1.201),(shoulder,1.095),
+                   (4.29,.94),(4.78,exit_radius+.069)],"white")
+        shell_ring("Tailpipe rim",[(4.77,exit_radius+.063),(4.92,exit_radius+.031),
+                   (5.21,exit_radius),(5.21,exit_radius-.036)],"steel")
+        shell_ring("Nozzle liner",[(5.21,exit_radius-.036),(4.22,exit_radius-.053),(4.18,.044)],"dark")
+        shell_ring("Nozzle centrebody",[(4.17,.288),(4.42,.244),(4.77,.091),(4.844,.012)],"trim")
+        return
     if target:
         # Two opposed buckets at the nozzle, rotating about transverse pins.
         shell_ring('Bypass duct',[(2.06,1.235),(3.20,1.165),(3.93,1.025),(3.99,.986)],'white')

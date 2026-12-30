@@ -1,0 +1,631 @@
+{
+  "interior": "executive",
+  "title": "Cessna Citation CJ4",
+  "sub": {
+    "zh": "525C · 點選機體部位查看解說",
+    "en": "525C · Select a part to explore",
+    "ja": "525C · 部位を選んで解説を表示"
+  },
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ],
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "en": "Overall profile",
+      "summary": {
+        "zh": "後掠翼配合獨立地面擾流板。左側無窗艙門後方有五扇客艙窗，右側有六扇。",
+        "en": "A swept wing with dedicated ground spoilers. Five windows follow the solid left door, with six windows on the right.",
+        "ja": "後退翼に地上用スポイラーを装備。窓のない乗降ドアの後ろに5枚、右側には6枚の客室窓があります。"
+      },
+      "fact": {
+        "zh": "這裡的 525C 採早期 Pro Line 21 座艙。尺寸採原廠含翼尖燈的外廓，型別資料列出的翼展為 15.37 公尺。",
+        "en": "This 525C has the early Pro Line 21 deck. The overall span includes tip lights. The type sheet lists 15.37 m.",
+        "ja": "初期型のPro Line 21仕様。翼幅は翼端灯を含む全幅で、型式証明資料では15.37 mです。"
+      },
+      "specs": [
+        [
+          "全長",
+          "16.26 m"
+        ],
+        [
+          "翼展",
+          "15.49 m"
+        ],
+        [
+          "機高",
+          "4.69 m"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citation-classics/cj4.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:D-CBTA_(26543937747).jpg",
+          "author": "Alec Wilson from Khon Kaen, Thailand",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "caption": {
+            "zh": "CJ4 · 整體外型 · Alec Wilson from Khon Kaen, Thailand",
+            "en": "CJ4 · Overall profile · Alec Wilson from Khon Kaen, Thailand",
+            "ja": "CJ4 · 全体外観 · Alec Wilson from Khon Kaen, Thailand"
+          },
+          "viewBox": [
+            0,
+            0,
+            2757,
+            1139,
+            2757,
+            1139
+          ]
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "四塊大螢幕的外側兩塊顯示飛行資訊，中央用於引擎和導航。中央台設兩套輸入鍵盤。",
+        "en": "Four large displays put flight information outboard and engine and navigation data inboard. Two keypads sit on the pedestal.",
+        "ja": "4画面の両端に飛行情報、中央にエンジンと航法情報を配置。中央台には入力装置が2組あります。"
+      },
+      "fact": {
+        "zh": "座艙按交付年代選取一種儀表配置。不同客戶選裝或改裝後，右座儀表可能不同。",
+        "en": "One period panel is shown. Customer options and retrofits can change the right panel.",
+        "ja": "当時の装備例です。オプションや後の改修により右席の計器は異なります。"
+      },
+      "specs": [
+        [
+          "航電系統",
+          "Collins Pro Line 21"
+        ],
+        [
+          "主顯示器",
+          "4"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citation-classics/cj4.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:D-CBTA_(26543937747).jpg",
+          "author": "Alec Wilson from Khon Kaen, Thailand",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "caption": {
+            "zh": "CJ4 · 座艙外觀 · Alec Wilson from Khon Kaen, Thailand",
+            "en": "CJ4 · Cockpit exterior · Alec Wilson from Khon Kaen, Thailand",
+            "ja": "CJ4 · 操縦席外観 · Alec Wilson from Khon Kaen, Thailand"
+          },
+          "viewBox": [
+            180,
+            435,
+            699,
+            480,
+            2757,
+            1139
+          ]
+        }
+      ]
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "en": "Cockpit windows",
+      "summary": {
+        "zh": "從側面看，前風擋順著長機鼻向後傾斜。較直的窗柱隔開側窗與風擋。",
+        "en": "In profile the windscreen slopes aft from the long nose. A more upright post separates it from the side window.",
+        "ja": "横から見ると長い機首から前面窓が後ろに傾き、縦に近い柱で側窓と分かれます。"
+      },
+      "fact": {
+        "zh": "CJ4 把駕駛艙向前延伸的輪廓與較大的無窗門連在一起看，較容易和 CJ3 區分。",
+        "en": "Look at the CJ4 nose profile together with its larger solid entry door to distinguish it from a CJ3.",
+        "ja": "CJ4は機首の輪郭と大型の窓なしドアを合わせて見るとCJ3と区別できます。"
+      },
+      "specs": [],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citation-classics/cj4.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:D-CBTA_(26543937747).jpg",
+          "author": "Alec Wilson from Khon Kaen, Thailand",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "caption": {
+            "zh": "CJ4 · 駕駛艙外窗 · Alec Wilson from Khon Kaen, Thailand",
+            "en": "CJ4 · Cockpit windows · Alec Wilson from Khon Kaen, Thailand",
+            "ja": "CJ4 · コックピット窓 · Alec Wilson from Khon Kaen, Thailand"
+          },
+          "viewBox": [
+            301,
+            486,
+            507,
+            339,
+            2757,
+            1139
+          ]
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "左側登機門向前開，折梯再向下展開。門對面有一張側向座椅，左側前方設置儲物櫃。",
+        "en": "The left door swings forward before the stairs unfold. A side-facing seat sits opposite the entry, with a cabinet forward on the left.",
+        "ja": "左ドアは前へ開き、その後に階段が展開します。入口の向かいに横向きの座席、左前方に収納棚があります。"
+      },
+      "fact": {
+        "zh": "客艙座位為一種展示配置。航程數字依各型公開資料所用的載重、速度與備用油量而異。",
+        "en": "This is one seating layout. Published ranges reflect different payloads, cruise speeds and fuel reserves.",
+        "ja": "座席は一例です。公表航続距離の条件は搭載量、巡航速度、予備燃料により異なります。"
+      },
+      "specs": [
+        [
+          "典型載客量",
+          "7"
+        ],
+        [
+          "客艙窗（左／右）",
+          "5 / 6"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citation-classics/cj4.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:D-CBTA_(26543937747).jpg",
+          "author": "Alec Wilson from Khon Kaen, Thailand",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "caption": {
+            "zh": "CJ4 · 機身 · Alec Wilson from Khon Kaen, Thailand",
+            "en": "CJ4 · Fuselage · Alec Wilson from Khon Kaen, Thailand",
+            "ja": "CJ4 · 胴体 · Alec Wilson from Khon Kaen, Thailand"
+          },
+          "viewBox": [
+            673,
+            416,
+            814,
+            512,
+            2757,
+            1139
+          ]
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎",
+        "en": "Engines",
+        "ja": "エンジン"
+      },
+      "en": "Engines",
+      "summary": {
+        "zh": "兩具 Williams FJ44-4A 裝在後機身，單具額定推力 3,621 磅。",
+        "en": "Two rear-mounted Williams FJ44-4A engines each deliver 3,621 lbf of rated thrust.",
+        "ja": "後部胴体にWilliams FJ44-4Aを2基装備。定格推力は各3,621ポンドです。"
+      },
+      "fact": {
+        "zh": "全權數位引擎控制系統調節推力。從後方看，排氣口後方已沒有早期 CJ 的推力衰減板。",
+        "en": "FADEC manages thrust. Look aft of the nozzle and note the absence of the early CJ thrust attenuator paddles.",
+        "ja": "FADECが推力を制御します。排気口後方には初期CJの推力減衰板がありません。"
+      },
+      "specs": [
+        [
+          "型號",
+          "Williams FJ44-4A"
+        ],
+        [
+          "數量",
+          "2"
+        ],
+        [
+          "單具推力",
+          "16.11 kN (3,621 lbf)"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citation-classics/cj4.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:D-CBTA_(26543937747).jpg",
+          "author": "Alec Wilson from Khon Kaen, Thailand",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "caption": {
+            "zh": "CJ4 · 引擎 · Alec Wilson from Khon Kaen, Thailand",
+            "en": "CJ4 · Engines · Alec Wilson from Khon Kaen, Thailand",
+            "ja": "CJ4 · エンジン · Alec Wilson from Khon Kaen, Thailand"
+          },
+          "viewBox": [
+            1334,
+            397,
+            808,
+            531,
+            2757,
+            1139
+          ]
+        }
+      ]
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "翼展 15.49 公尺。順著前緣看向外側，可以找到翼端燈和副翼外端。",
+        "en": "The span is 15.49 m. Follow the leading edge out to the tip lights and the outboard end of the aileron.",
+        "ja": "翼幅は15.49 m。前縁を外側へたどると翼端灯とエルロンの外端が見えます。"
+      },
+      "fact": {
+        "zh": "翼端燈的外罩也佔寬度，原廠列出的兩種翼展相差 12 公分。",
+        "en": "The tip light housings account for a 12 cm difference between published spans.",
+        "ja": "翼端灯のカバーを含めるかで公表翼幅には12 cmの差があります。"
+      },
+      "specs": [
+        [
+          "翼展",
+          "15.49 m"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citation-classics/cj4-side.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_525C_Citation_Jet_CJ4_(cn_93,_D-CBCT)_2024-10-09_Andre_Gerwing_Collection_ID_022224.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "caption": {
+            "zh": "CJ4 · 翼尖 · André Gerwing",
+            "en": "CJ4 · Wingtip · André Gerwing",
+            "ja": "CJ4 · 翼端 · André Gerwing"
+          },
+          "viewBox": [
+            1715,
+            760,
+            1397,
+            840,
+            4884,
+            3256
+          ]
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "四分之一弦線後掠 12.5°。外側減速板上下分開，內側三組地面擾流板則只向上掀。",
+        "en": "The quarter chord sweeps back 12.5°. The outboard brakes split above and below, while three ground spoiler pairs rise above the wing.",
+        "ja": "25%翼弦線で後退角12.5°。外側の減速板は上下に開き、内側の地上用スポイラー3対は上に開きます。"
+      },
+      "fact": {
+        "zh": "左右副翼一上一下，減速板則兩邊同時打開。切換到翼下視角可觀察下片。",
+        "en": "Ailerons move in opposition, while the brakes open on both wings together. Look underneath to see the lower panels.",
+        "ja": "エルロンは左右逆に、減速板は両翼で同時に動きます。翼の下から下側のパネルを確認できます。"
+      },
+      "specs": [
+        [
+          "翼面積",
+          "30.67 m²"
+        ],
+        [
+          "襟翼",
+          "0° / 15° / 35°"
+        ],
+        [
+          "副翼",
+          "↑ 23.5° / ↓ 20.5°"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citation-classics/cj4-side.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_525C_Citation_Jet_CJ4_(cn_93,_D-CBCT)_2024-10-09_Andre_Gerwing_Collection_ID_022224.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "caption": {
+            "zh": "CJ4 · 主翼 · André Gerwing",
+            "en": "CJ4 · Wing · André Gerwing",
+            "ja": "CJ4 · 主翼 · André Gerwing"
+          },
+          "viewBox": [
+            1113,
+            760,
+            2328,
+            1838,
+            4884,
+            3256
+          ]
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "Vertical stabilizer",
+      "summary": {
+        "zh": "T 形尾翼的垂直面支撐上方平尾。方向舵左右各可偏轉 32°。",
+        "en": "The fin carries the horizontal tail at its tip. Rudder travel is 32° either way.",
+        "ja": "T字尾翼の垂直面は水平尾翼を支えます。方向舵は左右に各32°動きます。"
+      },
+      "fact": {
+        "zh": "從正後方觀察，方向舵後緣左右移動，固定的鰭尖仍支撐平尾。",
+        "en": "Seen from behind, the trailing edge moves sideways while the fixed fin cap carries the tailplane.",
+        "ja": "真後ろから見ると、方向舵の後縁が左右に動き、固定された頂部は水平尾翼を支えます。"
+      },
+      "specs": [
+        [
+          "方向舵",
+          "±32°"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citation-classics/cj4.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:D-CBTA_(26543937747).jpg",
+          "author": "Alec Wilson from Khon Kaen, Thailand",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "caption": {
+            "zh": "CJ4 · 垂直尾翼 · Alec Wilson from Khon Kaen, Thailand",
+            "en": "CJ4 · Vertical stabilizer · Alec Wilson from Khon Kaen, Thailand",
+            "ja": "CJ4 · 垂直尾翼 · Alec Wilson from Khon Kaen, Thailand"
+          },
+          "viewBox": [
+            1827,
+            122,
+            930,
+            697,
+            2757,
+            1139
+          ]
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "Horizontal stabilizer",
+      "summary": {
+        "zh": "升降舵可上偏 25.5°、下偏 12°。試著從機尾看配平片相對升降舵的動作。",
+        "en": "The elevator moves 25.5° up and 12° down. Watch the trim tab move relative to it from behind.",
+        "ja": "昇降舵は上25.5°、下12°。後ろからトリムタブと昇降舵の相対運動を観察できます。"
+      },
+      "fact": {
+        "zh": "配平片裝在升降舵後緣，偏轉後改變維持舵面位置所需的操縱力。",
+        "en": "A tab on the elevator trailing edge changes the control force needed to hold a deflection.",
+        "ja": "昇降舵後縁のトリムタブは舵角を保つのに必要な操縦力を変えます。"
+      },
+      "specs": [
+        [
+          "升降舵",
+          "↑ 25.5° / ↓ 12°"
+        ],
+        [
+          "配平片",
+          "↑ 6° / ↓ 14°"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citation-classics/cj4.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:D-CBTA_(26543937747).jpg",
+          "author": "Alec Wilson from Khon Kaen, Thailand",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "caption": {
+            "zh": "CJ4 · 水平尾翼 · Alec Wilson from Khon Kaen, Thailand",
+            "en": "CJ4 · Horizontal stabilizer · Alec Wilson from Khon Kaen, Thailand",
+            "ja": "CJ4 · 水平尾翼 · Alec Wilson from Khon Kaen, Thailand"
+          },
+          "viewBox": [
+            1949,
+            64,
+            808,
+            461,
+            2757,
+            1139
+          ]
+        }
+      ]
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "前三點式起落架，主輪以拖曳臂連接避震支柱。從下方看收輪，可看清輪軸與支柱走過的不同弧線。",
+        "en": "The tricycle gear has trailing-link mains. From below, compare the paths of the axle and strut during retraction.",
+        "ja": "前輪式の引込脚で主脚はトレーリングリンク式です。下から車軸と支柱の軌跡の違いを観察できます。"
+      },
+      "fact": {
+        "zh": "地面轉向由方向舵踏板帶動。收輪時前輪先回正，展示的轉向幅度不代表拖車牽引限度。",
+        "en": "Pedals command nose steering. The demonstration centres the wheel before retraction. The steering angle is not a towing limit.",
+        "ja": "ペダルで前輪を操向し、格納前には中立へ戻ります。表示角は牽引限界とは異なります。"
+      },
+      "specs": [
+        [
+          "主輪距",
+          "3.76 m"
+        ],
+        [
+          "軸距",
+          "6.45 m"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citation-classics/cj4-side.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_525C_Citation_Jet_CJ4_(cn_93,_D-CBCT)_2024-10-09_Andre_Gerwing_Collection_ID_022224.jpg",
+          "author": "André Gerwing",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "caption": {
+            "zh": "CJ4 · 起落架 · André Gerwing",
+            "en": "CJ4 · Landing gear · André Gerwing",
+            "ja": "CJ4 · 着陸装置 · André Gerwing"
+          },
+          "viewBox": [
+            1533,
+            1600,
+            1590,
+            1180,
+            4884,
+            3256
+          ]
+        }
+      ]
+    }
+  },
+  "specifications": {
+    "機組員與載客": [
+      [
+        "駕駛艙機組員",
+        "1–2"
+      ],
+      [
+        "典型載客量",
+        "7"
+      ],
+      [
+        "機型代號",
+        "525C"
+      ],
+      [
+        "首飛年份",
+        "2008"
+      ]
+    ],
+    "尺寸": [
+      [
+        "全長",
+        "16.26 m"
+      ],
+      [
+        "翼展",
+        "15.49 m"
+      ],
+      [
+        "機高",
+        "4.69 m"
+      ],
+      [
+        "翼面積",
+        "30.67 m²"
+      ],
+      [
+        "客艙寬度",
+        "1.47 m"
+      ],
+      [
+        "客艙高度",
+        "1.45 m"
+      ],
+      [
+        "後掠角",
+        "12.5° (¼ chord)"
+      ],
+      [
+        "主輪距",
+        "3.76 m"
+      ],
+      [
+        "軸距",
+        "6.45 m"
+      ]
+    ],
+    "重量": [
+      [
+        "最大起飛重量（MTOW）",
+        "7,760 kg"
+      ],
+      [
+        "最大落地重量（MLW）",
+        "7,103 kg"
+      ]
+    ],
+    "性能": [
+      [
+        "最大操作速度（MMO）",
+        "Mach 0.77"
+      ],
+      [
+        "航程",
+        "3,556 km (1,920 nmi)"
+      ],
+      [
+        "飛行高度上限",
+        "13,716 m (45,000 ft)"
+      ]
+    ],
+    "發動機": [
+      [
+        "型號",
+        "Williams FJ44-4A"
+      ],
+      [
+        "數量",
+        "2"
+      ],
+      [
+        "單具推力",
+        "16.11 kN (3,621 lbf)"
+      ]
+    ]
+  },
+  "sources": [
+    "https://www.easa.europa.eu/en/downloads/7368/en#page=43",
+    "https://tadistributors.com/wp-content/uploads/2016/03/SD-CJ4-Unit-0200-to-TBD-2015-Oct.pdf#page=17",
+    "https://aviationweek.com/business-aviation/aircraft-overview/aircraft-overview-cessna-citation-cj4",
+    "https://commons.wikimedia.org/wiki/File:D-CBTA_(26543937747).jpg",
+    "https://commons.wikimedia.org/wiki/File:Cessna_525C_Citation_Jet_CJ4_(cn_93,_D-CBCT)_2024-10-09_Andre_Gerwing_Collection_ID_022224.jpg"
+  ]
+}

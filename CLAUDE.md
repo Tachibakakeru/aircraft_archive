@@ -745,3 +745,9 @@ A320neo 與 A321neo 共用建模程式。使用 Blender 依序執行 `tools/buil
 
 - Warrior II 的前輪角度用後期連桿規格。Dakota 和 Arrow III 為變距槳，Arrow III 才有收輪機構。依 2A13 檢查左右差動副翼、方向舵、全動平尾和反伺服配平片。更改罩蓋外形時要對齊斜向鉸鏈，機外與內裝以各型截面為準。
 - 新增固定內件時要檢查實際匯出網格對機殼和風擋的間隙。活動件掃描不會檢出固定件穿出機腹、肩帶被縫線蓋住等問題。重建與檢查工具、來源及示意範圍見 models/blender/piper-classics.md。
+
+## Cessna CitationJet 四型 · v530–532
+
+- CJ1、CJ2、CJ3、CJ4 依序使用 `cj1`、`cj2`、`cj3`、`cj4`。請保留 `citationcj3` 和 `citationcj4` 給 Gen3。相同 ICAO 代碼不能用來合併不同世代的網址。圖鑑目前收錄 265 型，其中 263 型機體、2 型概念示意。
+- 外部與雙艙的實機來源、重建流程和動作驗收見 [CitationJet](models/blender/citation-classics.md)。檢查舵面、拖臂銷和輪艙、右後出口、艙門窗和登機梯。CJ1／CJ2 的推力衰減板與 CJ4 的地面擾流板分別處理。保留 CJ2 右座圓錶、CJ4 非對稱客艙窗與左右各一具 FMS 鍵盤。
+- 新增型號時以 `tools/flight_poses.cjs` 匯出姿態，再執行 `tools/scan_flight_motion.py` 和 `tools/check_citation_classics.py`。靜止時已接觸的鉸接件也要逐對核對名稱，勿將所有初始接觸一律略過。

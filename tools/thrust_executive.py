@@ -17,6 +17,10 @@ _CH350 = ((0,'IDLE'),(.68,'CLB'),(.88,'TO'),(1,'APR'))
 _PRAETOR = ((0,'IDLE'),(.72,'CON/CLB'),(.875,'TO/GA'),(1,'MAX'))
 # model : selection, reverse mechanism, lever indices, commanded takeoff stroke
 _CONTROLS = {
+    'cj1': ('ga','none',_FULL,None),
+    'cj2': ('ga','none',_FULL,None),
+    'cj3': ('button','none',_CIT,1),
+    'cj4': ('button','none',_CIT,1),
     'g400': ('button','lift',_FULL,1),
     'g500': ('button','lift',_FULL,1),
     'g600': ('button','lift',_FULL,1),
@@ -100,7 +104,7 @@ def _gate(a,b,k,s,indices,reverse,travel):
         b.box('ivory',(x,.508,-.17),(.029,.002,.002))
     for i in range(1,n):
         _track(a,i*.048-width/2,.013,-.74,end,.049,'charcoal')
-    tactile=k in ('cl3500','citationm2','citationcj3','citationcj4','citationxls','f6x')
+    tactile=k in ('cj3','cj4','cl3500','citationm2','citationcj3','citationcj4','citationxls','f6x')
     marks=[(travel*u,name) for u,name in reversed(indices)]
     if reverse=='latch':
         marks.append((.24,'REV'))

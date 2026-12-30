@@ -1,4 +1,4 @@
-// node tools/check_takeoff.cjs <path to Three.js r128 CommonJS bundle>
+// node tools/check_takeoff.cjs <path to Three.js r128 CommonJS bundle> [model IDs...]
 // Run the real viewer geometry decoder, hinge and takeoff code without WebGL.
 const fs = require("node:fs");
 const assert = require("node:assert/strict");
@@ -89,7 +89,11 @@ function checkReverse(id,state,pivots,apply,rotors){
 const {coupledControl}=new Function(block('function coupledControl','function fail(')+'return {coupledControl}')();
 let fixed=0, trailCount=0;
 const expectations={b752:9.6,b741:45,b742:45,b743:45,b74s:45,b744:45,a342:14,a343:14,a345:14,a346:14,a380:11,b762:-17,b763:-17,b764:-17,b772:13,b773:13,b772er:13,b77l:13,b77w:13,b788:11,b789:11,b701:9,b701b:9,b702:9,b703:9,b707:9,b703c:9,b704:9,dc1010:6.4,dc1040:6.4,dc10:6.4,md11:6.4,a332:14,a333:14,b753:9.6,beluga:10,b748:45,b779:13,b77f:13,b78x:11,b763f:-17,a338:14,a339:14,a359:-9,a35k:4,concorde:-8,dreamlifter:45};
-for (const {id} of JSON.parse(fs.readFileSync("data/fleet.json")).aircraft){
+const fleet=JSON.parse(fs.readFileSync("data/fleet.json")).aircraft;
+const selected=new Set(process.argv.slice(3));
+for (const id of selected) assert(fleet.some(m=>m.id===id),"unknown type "+id);
+for (const {id} of fleet){
+  if (selected.size&&!selected.has(id)) continue;
   const path="models/"+id+".json";
   if (!fs.existsSync(path)){
     const empty = build(THREE,flight,id,{parts:{},anchors:{}},{});
@@ -99,6 +103,26 @@ for (const {id} of JSON.parse(fs.readFileSync("data/fleet.json")).aircraft){
   }
   const model=JSON.parse(fs.readFileSync(path));
   const {airplane,support,smooth,manualFrame,setEngineSpeed,setChannel,articulation,applyDeploy,pivotById,engineRotors,btnTakeoff,frame,stopTakeoff,animateRotor,towLine,duration,preflight}=build(THREE,flight,id,model,JSON.parse(fs.readFileSync("data/"+id+".json")).parts);
+  if (model.meta.flightFlapLimit) {
+    const max=model.meta.flapDegrees, limit=model.meta.flightFlapLimit;
+    setChannel("flaps",1);
+    assert.equal(articulation.flaps.target,1);
+    if(articulation.attenuator){
+      setChannel("attenuator",1);
+      setEngineSpeed(80);
+      assert.equal(articulation.attenuator.target,0);
+      setEngineSpeed(0);
+      setChannel("attenuator",1);
+    }
+    if(articulation.lift_dump)setChannel("lift_dump",1);
+    setChannel("gear",1);
+    for(const id of ["attenuator","lift_dump"])if(articulation[id])assert.equal(articulation[id].target,0);
+    assert.equal(articulation.flaps.target*max,limit);
+    setChannel("flaps",1);
+    assert.equal(articulation.flaps.target*max,limit);
+    setChannel("gear",0);
+    setChannel("flaps",0);
+  }
   if (model.meta.cabinSection){
     const config=model.meta.cabinSection;
     const views=model.meta.equipmentViews.map(v=>v.label.en);
@@ -258,6 +282,9 @@ for (const {id} of JSON.parse(fs.readFileSync("data/fleet.json")).aircraft){
     const t=i/30;
     const {stage,theta,phi,radius,engineSpeed}=frame(t);
     stages.add(stage);
+    if(model.meta.flightFlapLimit && t>=preflight+1 && t<=preflight+4){
+      assert(Math.abs(articulation.flaps.target*model.meta.flapDegrees-15)<.01,id+" flap selection");
+    }
     if (id==="concorde" && model.meta.takeoffNose){
       if (t>=2 && t<=preflight+8){
         assert(Math.abs(articulation.nose.now-.55)<1e-6,"Concorde takeoff nose selection");

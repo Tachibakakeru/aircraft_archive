@@ -1616,3 +1616,7 @@ node tools/check_takeoff.cjs ../models_src/qa309/node_modules/three/build/three.
 ## Piper PA-28 · v528
 
 [Warrior II、Dakota、Arrow III 的來源、構型、驗收及重建](piper-classics.md)
+
+## Cessna CitationJet · v530–532
+
+[CJ1、CJ2、CJ3、CJ4 的構型、資料來源、外部及內裝重建與驗收](citation-classics.md)

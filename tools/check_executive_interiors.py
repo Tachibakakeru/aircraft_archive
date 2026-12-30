@@ -39,7 +39,7 @@ def collision(k, steps):
         if not light and not airliner:
             assert {'spoilers','gear'} <= channels
         assert len(m['views']) in ([11+len(m.get("extraLabels",[]))] if airliner else [10,11] if pedals else [8,9])
-        assert sum(d['kind']=='pfd' for d in m['displays']) >= (1 if light else 2)
+        assert sum(d['kind']=='pfd' for d in m['displays']) >= (1 if light or k=='cj2' else 2)
     joints = {r['id']: r for r in m['rig']}
     assert len(joints)==len(m['rig'])
     accessories={'toga','reverse'}
@@ -144,12 +144,12 @@ def collision(k, steps):
         assert len(base)==8 and all(0 < view['fov'] < 110 for view in m['views'])
         assert sum(e.get('joint')=='Club table' for e in m['meshes'])>=2
         # Every actual cabin opening should be clear at its centre (irrespective of furnishings).
-        from executive_interiors import SPECS
+        from executive_interiors import SPECS, cabin_windows
         spec=SPECS[k]
         lining=[obj for name,_,_,obj in static if name in ('Club cabin shell','Club cabin bone','Club cabin edge','Club cabin chrome')]
         for sign in (-1,1):
-            for i in range(spec.windows):
-                origin = Vector((sign*(spec.width*.5-.14),spec.height*.561+.065,2+(i+.5)*spec.length/spec.windows))
+            for i,station in enumerate(cabin_windows(k,spec,sign)):
+                origin = Vector((sign*(spec.width*.5-.14),spec.height*.561+.065,station))
                 for obj in lining:
                     assert obj.ray_cast(origin, Vector((sign,0,0)),.26)[0] is None, (k,i,sign)
     for i, view in enumerate(m['views']):

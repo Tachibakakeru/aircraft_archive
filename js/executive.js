@@ -171,7 +171,9 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     if(!custom&&index===4){
       dismissIntro();
       tip.hidden=false;
-      tip.textContent=lang("左紅鍵切換儀表電源，右白鍵切換照明","Red switch · displays    /    White switch · lights","赤は計器電源、白は照明");
+      tip.textContent=/^cj[1-4]$/.test(id)
+        ? lang("左側開關控制儀表電源，右側控制照明","Left switch · displays    /    Right switch · lights","左は計器電源、右は照明")
+        : lang("左紅鍵切換儀表電源，右白鍵切換照明","Red switch · displays    /    White switch · lights","赤は計器電源、白は照明");
     }else if(showIntro){
       tip.hidden=false;
       tip.textContent=rotor?lang("直接拖桿 · 上下拖曳 NR 表調整展示轉速","Drag a stick, or swipe up/down on an NR instrument for demo RPM.","操縦桿をドラッグ・NR 計を上下に動かしてデモ回転数を調整"):guidance;
@@ -514,7 +516,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       hint.textContent=lang("載入艙內模型…","Loading interior…","機内を読み込み中…");
       hint.hidden=false;
       try {
-        if(!request)request=readJson("models/interiors/"+id+".json?v=529")
+        if(!request)request=readJson("models/interiors/"+id+".json?v=531")
           .then(m=>{build(m);model=m;});
         await request;
       }catch(e){
@@ -577,6 +579,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     }
   },true);
   let drag=null;
+  const flapText=u=>flight.flaps?.degrees?Math.round(u*flight.flaps.degrees)+"°":Math.round(100*u)+"%";
   const limit=THREE.MathUtils.clamp;
   const fingers=new Map();
   const span=()=>{
@@ -647,7 +650,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       const label=sliders[k]?.[0].previousElementSibling||cabinParts[k]?.button||doors.get(k)||
         (k==="light"?lamp:k==="display"?avionics:fold);
       const v=getStroke(k)[0];
-      const text=k==="display"||k==="light"?((k==="display"?!v:v)?"ON":"OFF"):Math.round(100*v)+"%";
+      const text=k==="display"||k==="light"?((k==="display"?!v:v)?"ON":"OFF"):k==="flaps"?flapText(v):Math.round(100*v)+"%";
       return label.textContent+" "+text;
     }
     const vertical=Math.abs(stroke.y)>Math.abs(stroke.x);
@@ -787,10 +790,13 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       if(ch!=="power")state[ch]=inputs[ch].now;
       const sign=ch==="steer"?rightSign:1;
       const value=Math.round((ch==="power"?target:state[ch])*100*sign);
-      if(out.value!==value+"%")out.value=value+"%";
+      const reading=ch==="flaps"?flapText(state.flaps):value+"%";
+      if(ch==="flaps")state.flapReading=reading;
+      if(out.value!==reading)out.value=reading;
       const desired=Math.round(target*100*sign);
       if(bar.valueAsNumber!==desired)bar.value=desired;
-      if(bar.getAttribute("aria-valuetext")!==desired+"%")bar.setAttribute("aria-valuetext",desired+"%");
+      const commanded=ch==="flaps"?flapText(target):desired+"%";
+      if(bar.getAttribute("aria-valuetext")!==commanded)bar.setAttribute("aria-valuetext",commanded);
     }
     // Sliders show pilot commands. Yokes and displays follow the resulting
     // control position, including the spring bias on the PC-12 PRO.
@@ -1174,7 +1180,7 @@ function executiveScreen(panel,model) {
           text("AIL "+roll+"%    ELEV "+pitch+"%",240,H*.265);fill(white,98,H*.368,284,2);fill(green,235+roll*1.38,H*.335,10,H*.072);
           text(model.gear===false?"FIXED GEAR":gear<.01?"GEAR   DN   DN   DN":gear>.99?"GEAR   UP":"GEAR   TRANSIT",240,H*.565,green,21);
         }
-        text("FLAP   "+flap+"%",130,H*.78,green,21);text(model.light||!showSpoilers?"PWR   "+throttle+"%":"SPLR   "+spoiler+"%",353,H*.78,green,21);
+        text("FLAP   "+(state.flapReading??flap+"%"),130,H*.78,green,21);text(model.light||!showSpoilers?"PWR   "+throttle+"%":"SPLR   "+spoiler+"%",353,H*.78,green,21);
         fill("#385668",37,H*.85,402,6);fill(aqua,37,H*.85,flap*4.02,6);
       }else {
         text(kind==="keys"?"CDU":"HOME",240,45,aqua,35);

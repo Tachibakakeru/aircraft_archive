@@ -34,7 +34,20 @@ class Layout(NamedTuple):
     quarter: float
 
 
+CLASSIC_CJ = {"cj1","cj2","cj3","cj4"}
+
+
+def cabin_windows(k, s, sign):
+    # Forward RH light takes the place of the entry area in the extended cabin.
+    n=s.windows+(sign>0 and k=="cj4")
+    return [2+(j+.5)*s.length/n for j in range(n)]
+
+
 SPECS = {
+    'cj1': Layout('Pro Line 21', '525', False,2, 1.47,1.45, 2.648,4,(.275,.354),'wall','camel','honey',.514,.277,.213),
+    'cj2': Layout('Pro Line 21', '525A',False,2, 1.47,1.45, 3.482,6,(.266,.354),'pair','bone','walnut',.514,.277,.213),
+    'cj3': Layout('Pro Line 21', '525B',False,2, 1.47,1.45, 3.835,7,(.276,.356),'pair','silk','espresso',.514,.277,.213),
+    'cj4': Layout('Pro Line 21', '525C',False,2, 1.47,1.45, 4.189,5,(.273,.366),'pair','sand','ebony',.571,.332,.271),
     'g400': Layout('Symmetry', 'GVII', True,2, 2.31,1.88, 5.18,4,(.704,.51),'pair','sand','walnut',.68,.36,.12),
     'g500': Layout('Symmetry', 'GVII', True,2, 2.31,1.88, 5.74,5,(.704,.51),'sofa','camel','honey',.68,.36,.12),
     'g600': Layout('Symmetry', 'GVII', True,2, 2.31,1.88, 6.43,6,(.704,.51),'dining','bone','ebony',.68,.36,.12),
@@ -240,10 +253,28 @@ class Interior:
                 a.box('bezel',(x,cap-.55,-.568),(.024,.035,.018))
                 a.box('ivory',(x,cap-.544,-.558),(.013,.004,.002))
             # Inboard overhead switch panels and annunciators.
-            a.pad('charcoal',(sign*.149,top+.021,-.19),(.295,.079,1.18),.037,1)
+            classic=self.id in CLASSIC_CJ
+            if classic:
+                # Narrow liner and reading lamps. Keep the demo light and
+                # avionics toggles reachable without a transport switch bank.
+                x=sign*(.112 if self.id=='cj4' else .088)
+                a.pad('edge',(x,top+.031,-.167),(2*abs(x)-.004,.075,.76),.03,1)
+                a.pin('chrome',x,top-.006,-.271,.034,-.008,1)
+                a.pin('lamp',x,top-.014,-.271,.027,-.005,1)
+                # The rotating stem needs an opening through the bezel.
+                for edge in (-1,1):
+                    a.box('bezel',(x+edge*.023,top-.012,-.434),(.028,.016,.102))
+                    a.box('bezel',(x,top-.012,-.434+edge*.033),(.018,.016,.036))
+                b=Parts()
+                b.pin('chrome',x,top-.021,-.434,.006,-.021,1)
+                b.pad('grey' if sign<0 else 'cream',(x,top-.045,-.434),(.022,.016,.018),.006)
+                self.joint(b,'Display power' if sign<0 else 'Cabin light',
+                           'display' if sign<0 else 'light',(x,top-.021,-.434),(1,0,0),-.61)
+            else:
+                a.pad('charcoal',(sign*.149,top+.021,-.19),(.295,.079,1.18),.037,1)
             banks=2 if small else 4 if s.deck in ('GVII','GVIII','E') else 5
             glass=s.deck in ('GVII','GVIII')
-            for row in range(banks):
+            for row in range(0 if classic else banks):
                 z=-.637+row*.194
                 a.pad('bay',(sign*.143,top-.022,z),(.249,.013,.183),.011,1)
                 if glass and row in (0,2):
@@ -304,7 +335,14 @@ class Interior:
         a.pad('charcoal',(0,top-.049,-.642),(2*W+.068,.083,.307),.032,1)
         a.pad('bezel',(0,top-.01,-.501),(2*W+.025,.035,.042),.016)
         row=top-.243
-        if s.deck in ('GVII','GVIII'):
+        classic=self.id in CLASSIC_CJ
+        if classic:
+            # Selected early CJ1 with optional copilot PFD, N552CJ with round RH instruments.
+            ww=.215
+            panes=[(-1,'pfd'),(0,'nav')]
+            if self.id=='cj4':panes=[(-1.5,'pfd'),(-.5,'eng'),(.5,'nav'),(1.5,'pfd')]
+            elif self.id!='cj2':panes.append((1,'pfd'))
+        elif s.deck in ('GVII','GVIII'):
             ww=(2*W-.33)/4
             panes=[(-1.5,'pfd'),(-.5,'nav'),(.5,'eng'),(1.5,'pfd')]
             for side in (-1,1):
@@ -336,6 +374,18 @@ class Interior:
                 width=.211 if ix>0 else .224
             if s.deck=='CJ4':width=.35
             height=min(.253,width*(1.13 if s.deck in ('XLS','CL') else .724))
+            if classic:
+                width,height=.195,.237
+                x=ix*.376
+                if self.id=='cj4':
+                    # Centre standby bezel is 85 mm wide. Leave a gap for
+                    # its buttons and both inboard display soft-key strips.
+                    x=np.sign(ix)*(.173 if abs(ix)<1 else .431)
+                for sign in (-1,1):
+                    for j in range(6):
+                        u,v=x+.118*sign,row+.103-j*.041
+                        a.box('bezel',(u,v,-.567),(.014,.025,.013))
+                        a.box('ivory',(u,v,-.559),(.008,.003,.002))
             self.display(a,kind,x,row,-.578,width,height)
             if s.deck=='CJ4':
                 # PRIME uses direct touch rather than legacy soft-key rows.
@@ -359,6 +409,16 @@ class Interior:
                     a.pin('red',x,row-.229,-.541,.014,.008)
         else:
             for sign in (-1,1):
+                if classic:
+                    if self.id=='cj4' or sign<0:
+                        self.display(a,'keys',sign*.085,row-.251,-.522,.132,.127)
+                    else:
+                        for j in range(3):
+                            y=row-.194-.052*j
+                            a.pad('bezel',(.086,y,-.52),(.144,.046,.013),.006)
+                            a.box('ink',(.085,y,-.511),(.082,.031,.007))
+                            for x in (.028,.142):a.pin('alloy',x,y,-.508,.012,.017)
+                    continue
                 if s.deck in ('LAT','LON'):
                     self.display(a,'touch',sign*(W-.108),row-.253,-.531,.126,.096)
                 if s.deck=='P':
@@ -407,7 +467,7 @@ class Interior:
                 a.pin('alloy',x,row-.171,-.589,.011,.03)
                 a.box('ivory',(x,row-.149,-.58),(.015,.002,.005))
         _exec_panel(self,a,W,row)
-        _exec_equipment(self,a,W,row)
+        if not classic:_exec_equipment(self,a,W,row)
         self.save(a,'Flight instruments')
 
     def controls(self,c):
@@ -573,18 +633,18 @@ class Interior:
         a.box('shell',(0,H+.011,mid),(w*1.59,.022,s.length))
         depth=min(.504,w*.91-.325)
         place=half-depth*.5-.074
-        self.table_z=z0+(1.242 if small else 1.409)
+        self.table_z=z0+dict(cj1=1.292,cj2=1.219,cj3=1.375,cj4=1.619).get(self.id,1.242 if small else 1.409)
         ww,wh=s.pane
         y=H*.561+.065
         oval=s.deck.startswith('GV')
         radius=wh*.5 if oval else min(wh,ww)*(.45 if s.deck in ('DAX','DA','LAT','LON') else .321)
-        spacing=s.length/s.windows
-        windows=[z0+(j+.5)*spacing for j in range(s.windows)]
+        windows=cabin_windows(self.id,s,-1)
         def strip(ys,mat,span):
             a.loft(mat, [[(sign*(side(level)+offset),level,span(level)[end])
                           for offset,end in [(0,0),(.021,0),(.021,1),(0,1)]]
                          for level in ys])
         for sign in [-1,1]:
+            windows=cabin_windows(self.id,s,sign)
             # Cut the lining at the reveal, then loft the curved seal back to
             # the aircraft skin. No opaque discs behind the openings.
             y0,y1=y-wh/2,y+wh/2
@@ -649,7 +709,40 @@ class Interior:
             for z in [self.table_z+.389,self.table_z-.389]:
                 a.pin('champagne',sign*(w-.11),.703,z,.051,.004,1)
                 a.pin('charcoal',sign*(w-.11),.707,z,.041,.002,1)
+        windows=cabin_windows(self.id,s,-1)
         _exec_lounge(self,a,w,H,windows,mid,side,z1)
+        if self.id in CLASSIC_CJ:
+            # Sill-mounted reading controls, valance, seat service rail and aft stowage.
+            for d in (-1,1):
+                for z in cabin_windows(self.id,s,d):
+                    x=d*(w-.118)
+                    a.pad('champagne',(x,.708,z),(.071,.009,.134),.009,1)
+                    for j in (-1,1):
+                        a.pin('bezel',x,.714,z+.032*j,.019,.006,1)
+                        a.pin('lamp' if j==1 else 'alloy',x,.720,z+.032*j,.009,.002,1)
+                u=.273 if self.id=='cj1' else .354
+                a.box('champagne',(d*u,H-.035,mid),(.013,.011,s.length-.08))
+                a.box('lamp',(d*(u-.026),H-.031,mid),(.019,.011,s.length-.08))
+                for j in range(2 if self.id=='cj1' else 3):
+                    y=.532+.228*j
+                    a.pad(s.veneer,(d*.435,y,z1-.038),(.259,.216,.025),.025)
+                    a.pad('chrome',(d*.435,y+.043,z1-.055),(.087,.011,.015),.005)
+            if self.id=='cj4':
+                for d in (-1,):
+                    a.pad('ebony',(d*.46,.629,2.124),(.295,1.133,.18),.05)
+                    for y in (.38,.62,.86):
+                        a.pad('walnut',(d*.46,y,2.226),(.247,.216,.019),.019)
+                        a.box('alloy',(d*.46,y+.049,2.239),(.109,.012,.009))
+                # The seventh seat faces the door, opposite the forward cabinet.
+                self.chairs.append((.335,2.347))
+                a.pad('ebony',(.351,.208,2.347),(.416,.407,.498),.052,1)
+                a.pad('sand',(.342,.451,2.347),(.46,.123,.537),.064,1,.033)
+                a.pad('sand',(.538,.734,2.347),(.094,.543,.536),.051,0,.03)
+                for z in (2.091,2.603):
+                    a.pad('ebony',(.369,.532,z),(.334,.263,.046),.022,2)
+                    a.pad('sand',(.369,.679,z),(.356,.047,.067),.022,1)
+                a.line('charcoal',.014,(.483,.504,2.131),(.273,.517,2.351),(.476,.508,2.548))
+                a.pad('alloy',(.278,.531,2.342),(.077,.023,.066),.009)
         _exec_tabletop(self,a,w,mid,z1)
         for i,z in enumerate([z0,z1]):
             d=(-1,1)[i]
@@ -751,8 +844,14 @@ class Interior:
                     a.pad(s.veneer,(-w+.565,.371,z),(.018,.517,length/3-.042),.019,0)
                     a.box('chrome',(-w+.58,.558,z),(.013,.031,.112))
         self.save(a,'Club cabin')
-        self.view([0,H*.764,z0+.202],[0,H*.478,z0+min(3.22,s.length-.57)],68 if small else 65)
-        self.view([0,H*.754,z1-.207],[0,H*.48,z1-min(3.22,s.length-.57)],66)
+        if self.id in CLASSIC_CJ:
+            # Put the lens between the forward armrests rather than behind
+            # the headrests. The CJ4 club starts aft of the seventh seat.
+            self.view([0,H*.792,self.table_z-.611],[0,.761,self.table_z+.927],74)
+            self.view([0,H*.786,z1-.497],[0,.779,self.table_z-.68],72)
+        else:
+            self.view([0,H*.764,z0+.202],[0,H*.478,z0+min(3.22,s.length-.57)],68 if small else 65)
+            self.view([0,H*.754,z1-.207],[0,H*.48,z1-min(3.22,s.length-.57)],66)
         self.view([.102,min(H*.797,1.28),self.table_z+.273],
                   [x+.09,.769,self.table_z],79 if small else 61)
         if s.aft!='wall':
@@ -920,7 +1019,7 @@ def _exec_feet(o,a,x):
     large=deck in ('GVII','GVIII','CL','BD','BD7','DA','DAX')
     fixed=a
     moving=o.id in {
-        'citationxls','citationm2','citationcj3','citationcj4',
+        'cj1','cj2','cj3','cj4','citationxls','citationm2','citationcj3','citationcj4',
         'phenom100ex','phenom300ev','praetor500e','praetor600e','f6x'
     }
     for j in (-1,1):
@@ -1155,6 +1254,32 @@ def _exec_panel(o,a,W,row):
             u=x+(j-(n-1)*.5)*across/n
             a.box('bezel',(u,y,z),(.7*across/n,.034,.018))
             a.box('fog',(u,y+.009,z+.01),(.43*across/n,.005,.002))
+    if o.id in CLASSIC_CJ:
+        if o.id=='cj2':
+            for x in (.302,.468):
+                for i in (-1,1):backup(x,row+.065*i,.047)
+            o.display(a,'standby',.385,row+.065,-.553,.064,.07)
+            backup(.385,row-.065,.038)
+        if o.id=='cj4':
+            o.display(a,'standby',0,row+.055,-.558,.059,.07)
+            backup(0,row-.047)
+        elif o.id=='cj3':
+            o.display(a,'standby',-.182,row+.051,-.557,.073,.081)
+            backup(-.182,row-.067)
+            for y in (-.065,.065):
+                o.display(a,'keys',.185,row+y,-.562,.086,.09)
+        else:
+            for i in (-1,0,1):backup(-.184,row+.087*i,.033)
+            for j in range(6):
+                x=.183 if o.id=='cj1' else .185
+                y=row+.105-j*.042
+                a.box('bezel',(x,y,-.563),(.101,.039,.022))
+                a.box('ink',(x,y,-.548),(.062,.023,.009))
+                knob(x+.042,y,.009,-.55)
+        for d in (-1,1):
+            for y in (-.222,-.296):bank(.376*d,row+y,7,.264)
+            for j in range(4):knob(.571*d,row+.092-j*.069,.014,-.565)
+        return
     for d in (-1,1):
         if deck=='CL':
             # Portrait panels in the 3500 leave room for lateral round
@@ -1403,8 +1528,8 @@ def _exec_backrest(o,a,x,H,back,p,d,mat):
     nuage=k in ('cl3500','global5500','global6500','global7500','global8000')
     gulf=o.s.deck in ('GVII','GVIII')
     falcon=o.s.deck in ('DA','DAX')
-    tall=k in ('citationm2','citationcj3','phenom100ex','phenom300ev')
-    panel='espresso' if k=='g500' else 'suede' if k=='citationcj3' else mat
+    tall=k in ('cj3','cj4','citationm2','citationcj3','phenom100ex','phenom300ev')
+    panel='suede' if k=='cj4' else 'espresso' if k=='g500' else 'suede' if k=='citationcj3' else mat
     if nuage:
         a.loft(mat,[[(x+u,H+y,back-d*(f+v)) for u,v in arc(p*w,t,.044,4)]
                     for y,w,t,f in ((.042,.73,.143,.061),(.165,.84,.163,.067),
@@ -1425,7 +1550,24 @@ def _exec_backrest(o,a,x,H,back,p,d,mat):
                                         (.554,.367,.18,.097),(.589,.333,.139,.072))])
             a.rod('edge',(x+j*p*.308,H+.141,back-d*.121),
                   (x+j*p*.308,H+.542,back-d*.121),.0026,6)
-    if k in ('g600','phenom300ev','citationcj4','citationlong','praetor600e'):
+    if k in CLASSIC_CJ:
+        # Separate leather inserts within the bolsters. The fabric finish
+        # is illustrative. Do not resize another type's entire seat mesh.
+        if k=='cj2':
+            for j in (-1,0,1):
+                a.pad(mat,(x+j*p*.195,H+.34,back-d*.119),(.19*p,.401,.024),.029,2,.009)
+        else:
+            levels={'cj1':(.15,.35,.534),'cj3':(.143,.29,.422,.539),
+                    'cj4':(.148,.287,.418,.495,.552)}[k]
+            for y0,y1 in zip(levels,levels[1:]):
+                a.loft(panel,[[(x+u,H+.5*(y0+y1)+v,back-d*t)
+                   for u,v in arc(p*w,(y1-y0-.004)*f,.018,4)]
+                   for w,t,f in ((.592,.11,1),(.57,.124,.94),(.499,.129,.67))])
+        for sign in (-1,1):
+            u=x+sign*p*.313
+            a.line('edge',.0017,(u,H+.113,back-d*.118),
+                   (u,H+.315,back-d*.124),(u,H+.544,back-d*.114))
+    elif k in ('g600','phenom300ev','citationcj4','citationlong','praetor600e'):
         # Raised quilt cells, clipped to the centre panel. Each cell swells
         # towards its centre; nothing extends beyond the side seam.
         w=.139*p

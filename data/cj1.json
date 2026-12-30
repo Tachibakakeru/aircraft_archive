@@ -1,0 +1,615 @@
+{
+  "interior": "executive",
+  "title": "Cessna Citation CJ1",
+  "sub": {
+    "zh": "525 · 點選機體部位查看解說",
+    "en": "525 · Select a part to explore",
+    "ja": "525 · 部位を選んで解説を表示"
+  },
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ],
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "en": "Overall profile",
+      "summary": {
+        "zh": "短機身與每側四扇客艙窗，尾端的兩塊推力衰減板可在地面張開。",
+        "en": "A short cabin with four windows per side and two ground thrust attenuators behind the engines.",
+        "ja": "片側4窓の短い胴体。地上では左右の排気口後方で推力減衰板が開きます。"
+      },
+      "fact": {
+        "zh": "CJ1 保留了 CitationJet 的 525 型號。這裡展示換用 Pro Line 21 的早期 CJ1。",
+        "en": "The CJ1 retained the CitationJet model number 525. This example shows its Pro Line 21 flight deck.",
+        "ja": "CJ1はCitationJetの型式番号525を引き継ぎました。ここではPro Line 21を搭載した初期CJ1を再現しています。"
+      },
+      "specs": [
+        [
+          "全長",
+          "12.98 m"
+        ],
+        [
+          "翼展",
+          "14.20 m"
+        ],
+        [
+          "機高",
+          "4.19 m"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citation-classics/cj1.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:D-ITAN_(53479837012).jpg",
+          "author": "Alec Wilson from Hampton-in-Arden, United Kingdom",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "caption": {
+            "zh": "CJ1 · 整體外型 · Alec Wilson from Hampton-in-Arden, United Kingdom",
+            "en": "CJ1 · Overall profile · Alec Wilson from Hampton-in-Arden, United Kingdom",
+            "ja": "CJ1 · 全体外観 · Alec Wilson from Hampton-in-Arden, United Kingdom"
+          },
+          "viewBox": [
+            0,
+            0,
+            2434,
+            985,
+            2434,
+            985
+          ]
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "兩側的主飛行顯示器夾著中央多功能顯示器。這裡採選裝右座大螢幕的配置。",
+        "en": "The centre multifunction display sits between two primary displays in this optional dual-PFD installation.",
+        "ja": "中央の多機能表示器を左右の主飛行表示器で挟む、副操縦席側も大型画面とした仕様です。"
+      },
+      "fact": {
+        "zh": "座艙按交付年代選取一種儀表配置。不同客戶選裝或改裝後，右座儀表可能不同。",
+        "en": "One period panel is shown. Customer options and retrofits can change the right panel.",
+        "ja": "当時の装備例です。オプションや後の改修により右席の計器は異なります。"
+      },
+      "specs": [
+        [
+          "航電系統",
+          "Collins Pro Line 21"
+        ],
+        [
+          "主顯示器",
+          "3"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citation-classics/cj1.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:D-ITAN_(53479837012).jpg",
+          "author": "Alec Wilson from Hampton-in-Arden, United Kingdom",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "caption": {
+            "zh": "CJ1 · 座艙外觀 · Alec Wilson from Hampton-in-Arden, United Kingdom",
+            "en": "CJ1 · Cockpit exterior · Alec Wilson from Hampton-in-Arden, United Kingdom",
+            "ja": "CJ1 · 操縦席外観 · Alec Wilson from Hampton-in-Arden, United Kingdom"
+          },
+          "viewBox": [
+            130,
+            272,
+            702,
+            425,
+            2434,
+            985
+          ]
+        }
+      ]
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "en": "Cockpit windows",
+      "summary": {
+        "zh": "從側面看，前風擋順著長機鼻向後傾斜。較直的窗柱隔開側窗與風擋。",
+        "en": "In profile the windscreen slopes aft from the long nose. A more upright post separates it from the side window.",
+        "ja": "横から見ると長い機首から前面窓が後ろに傾き、縦に近い柱で側窓と分かれます。"
+      },
+      "fact": {
+        "zh": "CJ1 到 CJ3 的前風擋很相似。辨識型號時再看看登機門起算的窗數。",
+        "en": "CJ1 through CJ3 have similar windscreens. Count the cabin windows starting with the entry door to narrow down the type.",
+        "ja": "CJ1からCJ3の前面窓はよく似ています。乗降ドアから続く客室窓の枚数も確認します。"
+      },
+      "specs": [],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citation-classics/cj1.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:D-ITAN_(53479837012).jpg",
+          "author": "Alec Wilson from Hampton-in-Arden, United Kingdom",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "caption": {
+            "zh": "CJ1 · 駕駛艙外窗 · Alec Wilson from Hampton-in-Arden, United Kingdom",
+            "en": "CJ1 · Cockpit windows · Alec Wilson from Hampton-in-Arden, United Kingdom",
+            "ja": "CJ1 · コックピット窓 · Alec Wilson from Hampton-in-Arden, United Kingdom"
+          },
+          "viewBox": [
+            311,
+            345,
+            425,
+            255,
+            2434,
+            985
+          ]
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "四座相對，桌板設在座椅間的側牆。第一扇客艙窗位於左側艙門。",
+        "en": "Four club seats face each other with sidewall tables between them. The left door carries the first window.",
+        "ja": "向かい合わせの4席と側壁のテーブル。左の最初の客室窓はドアにあります。"
+      },
+      "fact": {
+        "zh": "客艙座位為一種展示配置。航程數字依各型公開資料所用的載重、速度與備用油量而異。",
+        "en": "This is one seating layout. Published ranges reflect different payloads, cruise speeds and fuel reserves.",
+        "ja": "座席は一例です。公表航続距離の条件は搭載量、巡航速度、予備燃料により異なります。"
+      },
+      "specs": [
+        [
+          "典型載客量",
+          "4"
+        ],
+        [
+          "客艙窗（左／右）",
+          "4 / 4"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citation-classics/cj1.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:D-ITAN_(53479837012).jpg",
+          "author": "Alec Wilson from Hampton-in-Arden, United Kingdom",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "caption": {
+            "zh": "CJ1 · 機身 · Alec Wilson from Hampton-in-Arden, United Kingdom",
+            "en": "CJ1 · Fuselage · Alec Wilson from Hampton-in-Arden, United Kingdom",
+            "ja": "CJ1 · 胴体 · Alec Wilson from Hampton-in-Arden, United Kingdom"
+          },
+          "viewBox": [
+            572,
+            328,
+            713,
+            408,
+            2434,
+            985
+          ]
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎",
+        "en": "Engines",
+        "ja": "エンジン"
+      },
+      "en": "Engines",
+      "summary": {
+        "zh": "兩具 Williams FJ44-1A 裝在後機身，單具額定推力 1,900 磅。",
+        "en": "Two rear-mounted Williams FJ44-1A engines each deliver 1,900 lbf of rated thrust.",
+        "ja": "後部胴体にWilliams FJ44-1Aを2基装備。定格推力は各1,900ポンドです。"
+      },
+      "fact": {
+        "zh": "滑行時，排氣口後的衰減板偏轉部分氣流，降低慢車時的殘餘推力。這套機構沒有反推增推段。",
+        "en": "Paddles deflect part of the exhaust to reduce residual idle thrust during taxi. They have no powered reverse range.",
+        "ja": "地上走行中に排気の一部を板でそらしてアイドル推力を抑えます。逆推力を増す操作域はありません。"
+      },
+      "specs": [
+        [
+          "型號",
+          "Williams FJ44-1A"
+        ],
+        [
+          "數量",
+          "2"
+        ],
+        [
+          "單具推力",
+          "8.45 kN (1,900 lbf)"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citation-classics/cj1.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:D-ITAN_(53479837012).jpg",
+          "author": "Alec Wilson from Hampton-in-Arden, United Kingdom",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "caption": {
+            "zh": "CJ1 · 引擎 · Alec Wilson from Hampton-in-Arden, United Kingdom",
+            "en": "CJ1 · Engines · Alec Wilson from Hampton-in-Arden, United Kingdom",
+            "ja": "CJ1 · エンジン · Alec Wilson from Hampton-in-Arden, United Kingdom"
+          },
+          "viewBox": [
+            1138,
+            283,
+            668,
+            396,
+            2434,
+            985
+          ]
+        }
+      ]
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "翼展 14.20 公尺。順著前緣看向外側，可以找到翼端燈和副翼外端。",
+        "en": "The span is 14.20 m. Follow the leading edge out to the tip lights and the outboard end of the aileron.",
+        "ja": "翼幅は14.20 m。前縁を外側へたどると翼端灯とエルロンの外端が見えます。"
+      },
+      "fact": {
+        "zh": "比對照片時注意後裝翼尖小翼。這裡依早期標準翼尖製作。",
+        "en": "Some aircraft have retrofit winglets. The model depicts the early standard tips.",
+        "ja": "後付けのウィングレットを持つ機体もあります。ここでは初期の標準翼端を再現しました。"
+      },
+      "specs": [
+        [
+          "翼展",
+          "14.20 m"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citation-classics/cj1-side.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_525_Citation_CJ1_(D-INCS)_01.jpg",
+          "author": "Huhu Uet",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "caption": {
+            "zh": "CJ1 · 翼尖 · Huhu Uet",
+            "en": "CJ1 · Wingtip · Huhu Uet",
+            "ja": "CJ1 · 翼端 · Huhu Uet"
+          },
+          "viewBox": [
+            1364,
+            113,
+            1232,
+            704,
+            4044,
+            1943
+          ]
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "低置直翼的內側是襟翼，外側是副翼。襟翼的 60° 位置供地面卸除升力。",
+        "en": "On the low straight wing, flaps lie inboard of the ailerons. The 60° flap setting dumps lift on the ground.",
+        "ja": "低翼の直線翼で、内側がフラップ、外側がエルロンです。60°のフラップ位置は接地後の揚力低減用です。"
+      },
+      "fact": {
+        "zh": "左右副翼一上一下，減速板則兩邊同時打開。切換到翼下視角可觀察下片。",
+        "en": "Ailerons move in opposition, while the brakes open on both wings together. Look underneath to see the lower panels.",
+        "ja": "エルロンは左右逆に、減速板は両翼で同時に動きます。翼の下から下側のパネルを確認できます。"
+      },
+      "specs": [
+        [
+          "翼面積",
+          "22.30 m²"
+        ],
+        [
+          "襟翼",
+          "0° / 15° / 35° / 60°"
+        ],
+        [
+          "副翼",
+          "↑ 23.5° / ↓ 20.5°"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citation-classics/cj1-side.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_525_Citation_CJ1_(D-INCS)_01.jpg",
+          "author": "Huhu Uet",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "caption": {
+            "zh": "CJ1 · 主翼 · Huhu Uet",
+            "en": "CJ1 · Wing · Huhu Uet",
+            "ja": "CJ1 · 主翼 · Huhu Uet"
+          },
+          "viewBox": [
+            696,
+            66,
+            2426,
+            1680,
+            4044,
+            1943
+          ]
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "Vertical stabilizer",
+      "summary": {
+        "zh": "T 形尾翼的垂直面支撐上方平尾。方向舵左右各可偏轉 30°。",
+        "en": "The fin carries the horizontal tail at its tip. Rudder travel is 30° either way.",
+        "ja": "T字尾翼の垂直面は水平尾翼を支えます。方向舵は左右に各30°動きます。"
+      },
+      "fact": {
+        "zh": "從正後方觀察，方向舵後緣左右移動，固定的鰭尖仍支撐平尾。",
+        "en": "Seen from behind, the trailing edge moves sideways while the fixed fin cap carries the tailplane.",
+        "ja": "真後ろから見ると、方向舵の後縁が左右に動き、固定された頂部は水平尾翼を支えます。"
+      },
+      "specs": [
+        [
+          "方向舵",
+          "±30°"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citation-classics/cj1.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:D-ITAN_(53479837012).jpg",
+          "author": "Alec Wilson from Hampton-in-Arden, United Kingdom",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "caption": {
+            "zh": "CJ1 · 垂直尾翼 · Alec Wilson from Hampton-in-Arden, United Kingdom",
+            "en": "CJ1 · Vertical stabilizer · Alec Wilson from Hampton-in-Arden, United Kingdom",
+            "ja": "CJ1 · 垂直尾翼 · Alec Wilson from Hampton-in-Arden, United Kingdom"
+          },
+          "viewBox": [
+            1557,
+            28,
+            877,
+            594,
+            2434,
+            985
+          ]
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "Horizontal stabilizer",
+      "summary": {
+        "zh": "升降舵可上偏 20°、下偏 15°。試著從機尾看配平片相對升降舵的動作。",
+        "en": "The elevator moves 20° up and 15° down. Watch the trim tab move relative to it from behind.",
+        "ja": "昇降舵は上20°、下15°。後ろからトリムタブと昇降舵の相対運動を観察できます。"
+      },
+      "fact": {
+        "zh": "配平片裝在升降舵後緣，偏轉後改變維持舵面位置所需的操縱力。",
+        "en": "A tab on the elevator trailing edge changes the control force needed to hold a deflection.",
+        "ja": "昇降舵後縁のトリムタブは舵角を保つのに必要な操縦力を変えます。"
+      },
+      "specs": [
+        [
+          "升降舵",
+          "↑ 20° / ↓ 15°"
+        ],
+        [
+          "配平片",
+          "↑ 12° / ↓ 20°"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citation-classics/cj1-side.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:Cessna_525_Citation_CJ1_(D-INCS)_01.jpg",
+          "author": "Huhu Uet",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "caption": {
+            "zh": "CJ1 · 水平尾翼 · Huhu Uet",
+            "en": "CJ1 · Horizontal stabilizer · Huhu Uet",
+            "ja": "CJ1 · 水平尾翼 · Huhu Uet"
+          },
+          "viewBox": [
+            2709,
+            103,
+            1335,
+            864,
+            4044,
+            1943
+          ]
+        }
+      ]
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "前三點式起落架，主輪以拖曳臂連接避震支柱。從下方看收輪，可看清輪軸與支柱走過的不同弧線。",
+        "en": "The tricycle gear has trailing-link mains. From below, compare the paths of the axle and strut during retraction.",
+        "ja": "前輪式の引込脚で主脚はトレーリングリンク式です。下から車軸と支柱の軌跡の違いを観察できます。"
+      },
+      "fact": {
+        "zh": "地面轉向由方向舵踏板帶動。收輪時前輪先回正，展示的轉向幅度不代表拖車牽引限度。",
+        "en": "Pedals command nose steering. The demonstration centres the wheel before retraction. The steering angle is not a towing limit.",
+        "ja": "ペダルで前輪を操向し、格納前には中立へ戻ります。表示角は牽引限界とは異なります。"
+      },
+      "specs": [
+        [
+          "最大落地重量（MLW）",
+          "4,445 kg"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/citation-classics/cj1.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:D-ITAN_(53479837012).jpg",
+          "author": "Alec Wilson from Hampton-in-Arden, United Kingdom",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "caption": {
+            "zh": "CJ1 · 起落架 · Alec Wilson from Hampton-in-Arden, United Kingdom",
+            "en": "CJ1 · Landing gear · Alec Wilson from Hampton-in-Arden, United Kingdom",
+            "ja": "CJ1 · 着陸装置 · Alec Wilson from Hampton-in-Arden, United Kingdom"
+          },
+          "viewBox": [
+            645,
+            589,
+            826,
+            396,
+            2434,
+            985
+          ]
+        }
+      ]
+    }
+  },
+  "specifications": {
+    "機組員與載客": [
+      [
+        "駕駛艙機組員",
+        "1–2"
+      ],
+      [
+        "典型載客量",
+        "4"
+      ],
+      [
+        "機型代號",
+        "525"
+      ],
+      [
+        "首飛年份",
+        "1999"
+      ]
+    ],
+    "尺寸": [
+      [
+        "全長",
+        "12.98 m"
+      ],
+      [
+        "翼展",
+        "14.20 m"
+      ],
+      [
+        "機高",
+        "4.19 m"
+      ],
+      [
+        "翼面積",
+        "22.30 m²"
+      ],
+      [
+        "客艙寬度",
+        "1.47 m"
+      ],
+      [
+        "客艙高度",
+        "1.45 m"
+      ]
+    ],
+    "重量": [
+      [
+        "最大起飛重量（MTOW）",
+        "4,808 kg"
+      ],
+      [
+        "最大落地重量（MLW）",
+        "4,445 kg"
+      ]
+    ],
+    "性能": [
+      [
+        "最大操作速度（MMO）",
+        "Mach 0.71"
+      ],
+      [
+        "航程",
+        "2,593 km (1,400 nmi)"
+      ],
+      [
+        "飛行高度上限",
+        "12,497 m (41,000 ft)"
+      ]
+    ],
+    "發動機": [
+      [
+        "型號",
+        "Williams FJ44-1A"
+      ],
+      [
+        "數量",
+        "2"
+      ],
+      [
+        "單具推力",
+        "8.45 kN (1,900 lbf)"
+      ]
+    ]
+  },
+  "sources": [
+    "https://www.easa.europa.eu/en/downloads/7368/en#page=8",
+    "https://aeroresourcesinc.com/uploads/200008-2000%20Cessna%20Citation%20CJ1.pdf#page=3",
+    "https://www.flugzeuginfo.net/acdata_php/acdata_cj1_en.php",
+    "https://commons.wikimedia.org/wiki/File:D-ITAN_(53479837012).jpg",
+    "https://commons.wikimedia.org/wiki/File:Cessna_525_Citation_CJ1_(D-INCS)_01.jpg"
+  ]
+}

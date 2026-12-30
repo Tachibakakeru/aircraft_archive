@@ -172,6 +172,10 @@ if id in LINES:
                   pilot=[o for o in objs if o.get("joint", "").startswith("crew_door")])
     pairs.extend([('rudder','fin'),('elevator','plane'),('ail','tips'),('ail','flap'),
                   ('pilot','windscreen'),('hold','brake'),('hatch','brake')])
+if id in ("cj1","cj2","cj3","cj4"):
+    groups.update(aft_shell=group("Cabin loft"),link_pin=group("Drag link"),hinge=group("Fin hinge"))
+    pairs.extend([("rudder","aft_shell"),("link_pin","pocket"),("link_pin","wing"),
+                  ("link_pin","mguard"),("rudder","hinge")])
 pairs = [(x, y) for x, y in pairs if groups[x] and groups[y]]
 tables = {k: baked(groups[k]) for pair in pairs for k in pair}
 static = {k: tree(data, pose(0)) for k, data in tables.items() if set(data) == {None}}

@@ -5,7 +5,8 @@ const fs=require("node:fs"),path=require("node:path");
 const folder=process.argv[3];
 fs.mkdirSync(folder,{recursive:true});
 const piperSweep=process.argv.includes("--piper-sweep");
-const ids=process.argv.slice(4).filter(id=>id!=="--piper-sweep");
+const cjSweep=process.argv.includes("--cj-sweep");
+const ids=process.argv.slice(4).filter(id=>!["--piper-sweep","--cj-sweep"].includes(id));
 const signed=new Set(["ailerons","elevators","elevons","rudder","trim","pitchtrim","yawtrim","yaw_trim","rolltrim","roll_trim","ail_trim"]);
 function poses(id){
  const m=load("models/"+id+".json"),cab=load("models/interiors/"+id+".json");
@@ -41,6 +42,16 @@ function poses(id){
    outer.push([q,rows]);
  }
  sample({});
+ if(cjSweep && /^cj[1-4]$/.test(id)){
+   for(let i=0;i<=100;i++){
+     const t=i/100;
+     for(const [u,direction] of [[t,1],[1-t,-1]]){
+       sample({flaps:t,spoilers:u,lift_dump:t,gear:t,steer:2*u-1,ailerons:2*u-1,trim:2*u-1,
+         elevators:2*t-1,rudder:2*u-1,fan_cowl:t,attenuator:u,cargo_aft:u,cabin_doors:t,spin:u});
+       sample({gear:t,steer:direction,flaps:u,spoilers:1-t,lift_dump:u});
+     }
+   }
+ }
  if(piperSweep && ["warrior2","dakota","arrow3"].includes(id)){
    // Run the two mechanisms together. The end stops alone miss mid-stroke contacts.
    for(let i=0;i<=100;i++){
@@ -102,10 +113,10 @@ function poses(id){
    inner.push([q,map]);
  }
  interior({});
- if(piperSweep && ["warrior2","dakota","arrow3"].includes(id)){
+ if((piperSweep && ["warrior2","dakota","arrow3"].includes(id)) || (cjSweep && /^cj[1-4]$/.test(id))){
    for(let i=0;i<=100;i++){
      const t=i/100;
-     for(const u of [t,1-t])interior({mixture:u,trim:2*u-1,flaps:1-t,pitch:1-t,power:t,
+     for(const u of [t,1-t])interior({...(cjSweep?{spoilers:u,table:u}:{}),mixture:u,trim:2*u-1,flaps:1-t,pitch:1-t,power:t,
        gear:t,elevators:1-2*t,ailerons:2*u-1,rudder:1-2*t,cabin_doors:u});
    }
  }

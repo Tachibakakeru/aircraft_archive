@@ -40,7 +40,7 @@ const FlightControls=(()=>{
   // in models/blender/steering-{48,17,11,8,7}.md. Never infer an input
   // from a steerable wheel or from a neighbouring aircraft in the family.
   const pedalTypes=new Set([
-    "citation","phenom100ex","phenom300ev","c408","an14",
+    "cj1","cj2","cj3","cj4","citation","phenom100ex","phenom300ev","c408","an14",
     "c182","c206","c208","bonanza","baron","kingair260",
     "pa28","warrior2","dakota","arrow3","pilot100i","seminole","m350","m500","da42","da62","tbm910","tbm960",
     "kodiak100","kodiak900","p2012","velise","explorer","sling2","slingtsi",
@@ -55,7 +55,7 @@ const FlightControls=(()=>{
   // [pedal authority, total range] in degrees. No tow limits. Some POHs
   // give only a combined range. In those cases travel is illustrative.
   const authority={
-    citation:[20,20],an14:[10,10],c182:[11,29],c206:[15,35],
+    cj1:[20,20],cj2:[20,20],cj3:[20,20],cj4:[20,20],citation:[20,20],an14:[10,10],c182:[11,29],c206:[15,35],
     c208:[15,56],pa28:[20,20],arrow3:[30,30],pilot100i:[20,20],kodiak100:[17.5,55],
     tbm910:[20,28],tbm960:[20,28],
     p2012:[30,30],

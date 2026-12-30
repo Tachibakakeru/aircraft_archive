@@ -129,6 +129,11 @@ def fairings(model,side,tag,x,r,track,z,wide,leg,wp,chord,M):
     toe=outer+.008 if paired or telescopes else max(hub+.51*r,end-floor+.073)
     top=end-.005
     rect=[(-b,top),(b,top),(b,toe),(-b,toe)]
+    if model in ('cj1','cj2','cj3','cj4'):
+        # A short, raked leg shield leaves most of the wheel visible.
+        toe=max(toe,end-floor+.83*r)
+        rect=[(-.49*b,top),(b,top),(.51*b,toe),(.04*b,toe+.236*r),
+              (-.43*b,toe+.337*r),(-b,toe+.355*r)]
     shoe('Leg shield',k,rect)
     if paired:
         k='inner_door_'+tag

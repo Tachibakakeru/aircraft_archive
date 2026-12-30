@@ -995,3 +995,16 @@ Original files. Per-part framing is applied in the browser.
 - [dakota-side.jpg](https://commons.wikimedia.org/wiki/File:G-CSBD_Piper_PA28_CVT_(31288706997).jpg) · Rob Hodgkins · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
 - [arrow3.jpg](https://commons.wikimedia.org/wiki/File:Piper_PA-28R-201_Arrow_III_(c-n_28R-7737066,_D-EMRY)_2017-09-02_Andre_Gerwing_Collection_ID_014566.jpg) · André Gerwing · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - [arrow3-side.jpg](https://commons.wikimedia.org/wiki/File:Piper_PA-28R-201_Arrow_(cn_28-44123,_D-EAVY)_2012-09-15_Andre_Gerwing_Collection_ID_014470.jpg) · André Gerwing · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+## CitationJet · v530
+
+Original files. Per-part framing is applied in the browser.
+
+- [cj1.jpg](https://commons.wikimedia.org/wiki/File:D-ITAN_(53479837012).jpg) · Alec Wilson from Hampton-in-Arden, United Kingdom · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+- [cj1-side.jpg](https://commons.wikimedia.org/wiki/File:Cessna_525_Citation_CJ1_(D-INCS)_01.jpg) · Huhu Uet · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+- [cj2.jpg](https://commons.wikimedia.org/wiki/File:D-IJOA_at_EGCC_(23999475348).jpg) · Riik@mctr · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+- [cj2-side.jpg](https://commons.wikimedia.org/wiki/File:Air_Hamburg,_D-IBJJ,_Cessna_Citation_CJ2_(37041147856).jpg) · Anna Zvereva from Tallinn, Estonia · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+- [cj3.jpg](https://commons.wikimedia.org/wiki/File:D-CEMS_(52627191659).jpg) · Alec Wilson from Hampton-in-Arden, United Kingdom · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+- [cj3-side.jpg](https://commons.wikimedia.org/wiki/File:Cessna_525B_CitationJet_CJ3_(cn_161,_D-CJBH)_2019-06-03_Andre_Gerwing_Collection_ID_005771.jpg) · André Gerwing · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- [cj4.jpg](https://commons.wikimedia.org/wiki/File:D-CBTA_(26543937747).jpg) · Alec Wilson from Khon Kaen, Thailand · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+- [cj4-side.jpg](https://commons.wikimedia.org/wiki/File:Cessna_525C_Citation_Jet_CJ4_(cn_93,_D-CBCT)_2024-10-09_Andre_Gerwing_Collection_ID_022224.jpg) · André Gerwing · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)

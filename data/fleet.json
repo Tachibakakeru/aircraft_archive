@@ -3348,6 +3348,94 @@
       "has3d": true
     },
     {
+      "id": "cj1",
+      "name": "Cessna Citation CJ1",
+      "manufacturer": "Cessna",
+      "category": {
+        "zh": "公務機",
+        "en": "Business aircraft",
+        "ja": "ビジネス機"
+      },
+      "firstFlight": "1999",
+      "span": "14.20 m",
+      "seats": "4",
+      "tagline": {
+        "zh": "短機身與每側四扇客艙窗，尾端的兩塊推力衰減板可在地面張開。",
+        "en": "A short cabin with four windows per side and two ground thrust attenuators behind the engines.",
+        "ja": "片側4窓の短い胴体。地上では左右の排気口後方で推力減衰板が開きます。"
+      },
+      "thumb": "assets/thumb_cj1.png",
+      "icao": "C525",
+      "iata": "",
+      "has3d": true
+    },
+    {
+      "id": "cj2",
+      "name": "Cessna Citation CJ2",
+      "manufacturer": "Cessna",
+      "category": {
+        "zh": "公務機",
+        "en": "Business aircraft",
+        "ja": "ビジネス機"
+      },
+      "firstFlight": "1999",
+      "span": "15.09 m",
+      "seats": "6",
+      "tagline": {
+        "zh": "機身比 CJ1 加長 1.55 公尺。從左側可數出六扇客艙窗，第一扇跟著門開啟。",
+        "en": "A 1.55 m stretch over the CJ1. The first of the six left cabin windows moves with the door.",
+        "ja": "CJ1から胴体を1.55 m延長。左側の客室窓6枚のうち最前部はドアと一緒に開きます。"
+      },
+      "thumb": "assets/thumb_cj2.png",
+      "icao": "C25A",
+      "iata": "",
+      "has3d": true
+    },
+    {
+      "id": "cj3",
+      "name": "Cessna Citation CJ3",
+      "manufacturer": "Cessna",
+      "category": {
+        "zh": "公務機",
+        "en": "Business aircraft",
+        "ja": "ビジネス機"
+      },
+      "firstFlight": "2003",
+      "span": "16.13 m",
+      "seats": "6",
+      "tagline": {
+        "zh": "七扇側窗、長直翼和數位控制的雙發，是早期 525B 的辨識線索。",
+        "en": "Look for seven windows per side, a long straight wing and digitally controlled engines on the original 525B.",
+        "ja": "片側7枚の客室窓と長い直線翼、デジタル制御の双発エンジンを備えた初期525Bです。"
+      },
+      "thumb": "assets/thumb_cj3.png",
+      "icao": "C25B",
+      "iata": "",
+      "has3d": true
+    },
+    {
+      "id": "cj4",
+      "name": "Cessna Citation CJ4",
+      "manufacturer": "Cessna",
+      "category": {
+        "zh": "公務機",
+        "en": "Business aircraft",
+        "ja": "ビジネス機"
+      },
+      "firstFlight": "2008",
+      "span": "15.49 m",
+      "seats": "7",
+      "tagline": {
+        "zh": "後掠翼配合獨立地面擾流板。左側無窗艙門後方有五扇客艙窗，右側有六扇。",
+        "en": "A swept wing with dedicated ground spoilers. Five windows follow the solid left door, with six windows on the right.",
+        "ja": "後退翼に地上用スポイラーを装備。窓のない乗降ドアの後ろに5枚、右側には6枚の客室窓があります。"
+      },
+      "thumb": "assets/thumb_cj4.png",
+      "icao": "C25C",
+      "iata": "",
+      "has3d": true
+    },
+    {
       "id": "citationcj3",
       "name": "Cessna Citation CJ3 Gen3",
       "manufacturer": "Cessna",
