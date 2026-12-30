@@ -123,7 +123,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     }
   }
   addSliders(channels);
-  const trimWords=["方向舵配平","Rudder trim","方向舵トリム"];
+  const trimWords=trimKit?.retrofit?["配平 · 加裝","Trim · Retrofit","トリム・後付け"]:["方向舵配平","Rudder trim","方向舵トリム"];
   const trimBar=make(actions,"div","ex-taxi");
   trimBar.hidden=true;
   if(trimKey){

@@ -479,12 +479,34 @@ trim = group("Rudder trim panel",(0,-.473,.63))
 box("Centre trim fascia",(0,0,0),(.253,.293,.017),blue,parent=trim)
 lettering("RUD TRIM",(0,.113,.013),.016,trim)
 box("Trim indication",(0,.071,.014),(.097,.037,.009),edge,parent=trim)
-lettering("0.0",(0,.061,.021),.023,trim)
-knob("Trim selector",(0,.004,.014),.025,.025,trim)
-box("Selector paddle",(0,.004,.040),(.047,.012,.008),light,parent=trim)
+# Keep indication and spring-loaded control separate for the interactive GLB.
+for offset in range(-4,5):
+    box("Trim ticks",(offset*.01,.078,.0195),(.0015,.008 if offset%4==0 else .004,.001),light,parent=trim)
+indicator=group("RUD TRIM index",(0,.065,.020),parent=trim)
+box("RUD TRIM position",(0,0,0),(.004,.012,.002),light,parent=indicator)
+for f,x in [(0,-.04),(24,.04),(25,.04)]:
+    indicator.location.x=x
+    indicator.keyframe_insert(data_path="location",frame=f)
+indicator.animation_data.action.name="yaw_trim"
+selector=group("RUD TRIM actuator",(0,.004,.014),parent=trim)
+control_axis(selector,"yaw-selector",2,43,-43)
+knob("Trim selector",(0,0,0),.025,.025,selector)
+box("Selector paddle",(0,0,.026),(.012,.047,.008),light,parent=selector)
+box("Trim pointer",(0,.012,.0305),(.002,.017,.001),edge,parent=selector)
 for x,txt in [(-.060,"L"),(.060,"R")]:
     lettering(txt,(x,.004,.014),.013,trim)
-box("Trim reset button",(0,-.066,.016),(.040,.024,.012),edge,parent=trim)
+reset=group("RUD TRIM reset",(0,-.066,.016),parent=trim)
+box("Trim reset button",(0,0,0),(.040,.024,.012),edge,parent=reset)
+for f,z in [(0,.016),(12,.016),(24,.012),(25,.012)]:
+    reset.location.z=z
+    reset.keyframe_insert(data_path="location",frame=f)
+reset.animation_data.action.name="yaw-reset"
+# A normalized 40% command must land at 40% of the visible scale.
+for control in (indicator,selector,reset):
+    anim=control.animation_data
+    for curve in anim.action.layers[0].strips[0].channelbag(anim.action_slot).fcurves:
+        for key in curve.keyframe_points:
+            key.interpolation='LINEAR'
 lettering("RESET",(0,-.097,.012),.012,trim)
 for unit,w,h in [(centre,.248,.24),(trim,.253,.293)]:
     for dx in (-1,1):

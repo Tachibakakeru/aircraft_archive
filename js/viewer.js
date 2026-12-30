@@ -352,8 +352,8 @@ function loadData(){
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetchViewerJson(`models/${MODEL_ID}.json?v=541`).catch(() => null),
-  fetchViewerJson("models/yaw-kit.json?v=542").then(rows=>rows[MODEL_ID]).catch(e=>console.warn("Trim kit unavailable",e))
+  fetchViewerJson(`models/${MODEL_ID}.json?v=543`).catch(() => null),
+  fetchViewerJson("models/yaw-kit.json?v=543").then(rows=>rows[MODEL_ID]).catch(e=>console.warn("Trim kit unavailable",e))
 ]).then(([DATA, MODEL, kit]) => {
   if(MODEL) FlightControls.installYaw(MODEL,kit);
   init(DATA, MODEL || { parts: {}, anchors: {}, meta: {} });
@@ -1232,7 +1232,7 @@ function init(DATA, MODEL){
         panOffset.y += follow[1] * articulation.hoist.now;
       }
       // The An-225 pitches on its own joint. Other kneeling types move the body group.
-      const hinge = pivotById["kneel-fuselage"];
+      const hinge = equipmentView.fixedYaw ? pivotById.rudder : pivotById["kneel-fuselage"];
       if (hinge) panOffset.sub(hinge.userData.base);
       const frame = hinge || (MODEL.meta.kneelDrop ? partGroups.fuselage : body);
       frame.updateWorldMatrix(true, false);
@@ -2350,7 +2350,7 @@ function init(DATA, MODEL){
         labels.push([link,{zh:"駕駛艙 · 方向舵配平",en:"Flight deck · Rudder trim",ja:"操縦室 · 方向舵トリム"}]);
         channelInputs.get(view.control).slider.closest("label").after(link);
       }
-      labels.push([button, view.control ? {zh:"近看 · "+view.label.zh+"（虛線為中立）", en:"View · "+view.label.en+" (dashes = neutral)", ja:"拡大 · "+view.label.ja+"（破線は中立）"} :
+      labels.push([button, view.control && !view.fixedYaw ? {zh:"近看 · "+view.label.zh+"（虛線為中立）", en:"View · "+view.label.en+" (dashes = neutral)", ja:"拡大 · "+view.label.ja+"（破線は中立）"} :
         {zh:"近看 · "+view.label.zh, en:"View · "+view.label.en, ja:"拡大 · "+view.label.ja}]);
       if (view.control) channelInputs.get(view.control).slider.closest("label").after(button);
       else (groups.get("hoist") || groups.get("load_panel") || groups.get(MODEL.meta?.freightChannel) || groups.get("tray") || details).append(button);
@@ -2841,8 +2841,10 @@ function init(DATA, MODEL){
 
   applyDeploy();  // Some gear doors are open at the neutral (gear-down) pose.
   if (yawView && !params.has("trimdeck") && params.get("inspect")==="yaw_trim" && !params.has("interior") && !params.has("cabin")) inspectTrim();
-  function inspectTrim(){
-    const button=document.querySelector(`[data-inspect-control="${yawView.control}"]`);
+  if (params.get("inspect")==="rudder" && MODEL.meta?.equipmentViews?.some(v=>v.fixedYaw) && !params.has("interior") && !params.has("cabin")) inspectTrim("rudder");
+  function inspectTrim(control=yawView?.control){
+    const button=document.querySelector(`[data-inspect-control="${control}"]`);
+    if(!button)return;
     const details=document.querySelector(".model-controls");
     details.open=true;
     const group=button.closest(".model-controls-group");

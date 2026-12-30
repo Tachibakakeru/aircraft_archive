@@ -12,6 +12,9 @@ def read(path):
     return json.loads(Path(path).read_bytes())
 
 def mount(c, key):
+    # Optional builder-installed spring adjuster, facing aft below the panel.
+    if key=='rv10':return [-.253,.501,-.596,.59,0]
+    if key=='rv14':return [.179,.491,-.602,.57,0]
     # Look for level support on the actual triangulated top of the pedestal.
     # Dynamic hardware and screens are keep-out zones. Invert Y for ceiling mounts.
     up = -1 if key in ('bn2','dhc6-400','dhc6300g') else 1
@@ -89,6 +92,7 @@ def assembly(k,m,style):
     rudders=[s for s in m['surfaces'] if s['channel']=='rudder' and s['e'] and s['id'] not in ('fork','tiller')]
     r=max(rudders,key=lambda s:np.ptp(P(largest(s))[:,1]))
     out={'style':style}
+    if k in ('rv10','rv14'):out['retrofit']=True
     if k in CUTS:
         if k=='an14':r=next(s for s in rudders if s['id']=='rudder_L')
         blade=largest(r)
@@ -123,7 +127,7 @@ def assembly(k,m,style):
         reference=ref)
     return out
 
-SPRING=set('pa28 warrior2 dakota arrow3 archerlx archerdx pilot100i c182 c182t c206 c208 c208b kodiak100 kodiak900'.split())
+SPRING=set('rv10 rv14 pa28 warrior2 dakota arrow3 archerlx archerdx pilot100i c182 c182t c206 c208 c208b kodiak100 kodiak900'.split())
 def build():
     config=read('tools/yaw_catalog.json')
     rows={k:style for style,keys in config.items() for k in keys}

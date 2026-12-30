@@ -5,7 +5,7 @@ function makeRudderStation(kit,root,pool){
   const plate=new THREE.Group(), grip=new THREE.Group();
   plate.name="RUD TRIM";
   plate.position.set(x,y,z);
-  plate.rotation.x=up<0?Math.PI:0;
+  plate.rotation.x=kit.retrofit?Math.PI/2:up<0?Math.PI:0;
   plate.scale.setScalar(scale*.001); // dimensions below are in mm
   root.add(plate);
   plate.add(grip);
@@ -24,6 +24,12 @@ function makeRudderStation(kit,root,pool){
   }
   function disc(parent,r,h,c,x,y,z){
     return part(parent,new THREE.CylinderGeometry(r,r,h,48),c,x,y,z);
+  }
+  if(kit.retrofit){
+    // Rear-facing fascia under the instrument panel, with mounting flange.
+    box(plate,92,67,70,dark,0,-33,0);
+    box(plate,113,64,5,frame,0,-31,-55);
+    for(const side of [-1,1])disc(plate,3,3,bright,side*43,8,-40);
   }
   const base=relief*1000/scale+2;
   box(plate,129,base+5,109,frame,0,(5-base)/2,0);
@@ -84,7 +90,7 @@ function makeRudderStation(kit,root,pool){
       const x=plate.worldToLocal(point.clone()).x;
       return Math.abs(x)>3 ? Math.sign(x) : 0;
     },
-    view:{eye:[x,y+up*.183*scale,z+.052*scale],target:[x,y+up*.014*scale,z],fov:49},
+    view:kit.retrofit?{eye:[x,y-.029*scale,z+.19*scale],target:[x,y,z+.014*scale],fov:49}:{eye:[x,y+up*.183*scale,z+.052*scale],target:[x,y+up*.014*scale,z],fov:49},
     update(u,dt=.016,held=false){
       const delta=u-previous;
       previous=u;

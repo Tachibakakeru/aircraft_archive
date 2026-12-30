@@ -377,7 +377,8 @@ const FlightControls=(()=>{
     if(!control){
       const label=tab ? {zh:"方向舵配平片",en:"Rudder trim tab",ja:"方向舵トリムタブ"} :
         {zh:"方向舵配平",en:"Rudder trim",ja:"方向舵トリム"};
-      control={id:kit.key,label,min:-1,max:1,step:.01};
+      if(kit.retrofit)Object.assign(label,{zh:"方向舵配平（加裝）",en:"Rudder trim (retrofit)",ja:"方向舵トリム（後付け）"});
+        control={id:kit.key,label,min:-1,max:1,step:.01};
       model.controls.splice(model.controls.findIndex(c=>c.id==="rudder")+1,0,control);
     }
     const views=model.meta.equipmentViews??=[];

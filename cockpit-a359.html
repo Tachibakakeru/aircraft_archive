@@ -39,7 +39,7 @@
     <a href="viewer.html?model=a359" id="exterior">← A350-900 機型頁</a>
     <h1 id="deck-title">A350-900 駕駛艙</h1>
   </header>
-  <model-viewer id="deck" src="models/glb/a359-cockpit.glb?v=9" alt="A350-900 駕駛艙"
+  <model-viewer id="deck" src="models/glb/a359-cockpit.glb?v=11" alt="A350-900 駕駛艙"
     poster="assets/a359-cockpit-preview.jpg?v=8" loading="eager" camera-controls touch-action="none"
     camera-target="0m 1.03m -0.79m" camera-orbit="-2deg 78deg 3.14m" field-of-view="43deg"
     min-camera-orbit="auto 0deg 0.12m" max-camera-orbit="auto 180deg 8m" max-field-of-view="100deg"
@@ -49,11 +49,12 @@
     <button class="ed-entry" id="captain" aria-pressed="false">機長座位</button>
     <button class="ed-entry" id="runway" aria-pressed="false">前方跑道</button>
     <button class="ed-entry" id="console" aria-pressed="false">中央操縱台</button>
+    <button class="ed-entry" id="yaw-view" aria-pressed="false">配平特寫</button>
     <button class="ed-entry" id="overhead" aria-pressed="false">頂板</button>
     <button class="ed-entry" id="lateral" aria-pressed="false">機長側台</button>
     <button class="ed-entry" id="right-side" aria-pressed="false">副駕駛側台</button>
     <a href="viewer.html?model=a359&amp;trimdeck=1" id="yaw-station">方向舵配平</a>
-    <a href="models/glb/a359-cockpit.glb?v=9" download>GLB ↓</a>
+    <a href="models/glb/a359-cockpit.glb?v=11" download>GLB ↓</a>
     <span id="deck-status" role="status"></span>
   </footer>
   <details id="control-panel" hidden>
@@ -80,6 +81,7 @@
     "right-side": phrase("副駕駛側台","First officer’s side console","副操縦士席サイドコンソール"),
     "controls-title": phrase("直接拖曳側桿、推力桿，或使用滑桿","Drag sticks and thrust levers or use the sliders","サイドスティックと推力レバーをドラッグ、またはスライダーで操作"),
     "reset-controls": phrase("推力慢車、側桿置中","Idle thrust and centre sticks","推力をアイドル、スティックを中立に戻す"),
+    "yaw-view": phrase("配平特寫","Trim close-up","トリム拡大"),
     console: phrase("中央操縱台","Centre pedestal","センターペデスタル"),
     overhead: phrase("頂板","Overhead panel","オーバーヘッドパネル"),
     lateral: phrase("機長側台","Captain’s side console","機長席サイドコンソール")
@@ -92,6 +94,7 @@
     observer: [deck.getAttribute("camera-target"),deck.getAttribute("camera-orbit"),"43deg"],
     captain: ["-0.58m 0.97m -0.91m","-8deg 69deg 1.31m","51deg"],
     runway: ["-0.69m 1.51m -1.35m","0deg 85deg 1.46m","60deg"],
+    "yaw-view": ["0m 0.648m 0.473m","0deg 18deg 0.39m","48deg"],
     console: ["0m 0.62m -0.03m","-15deg 43deg 1.31m","45deg"],
     overhead: ["0m 1.93m -0.19m","0deg 157deg 0.86m","73deg"],
     lateral: ["-1.32m 0.92m -0.08m","49deg 47deg 1.00m","54deg"],
@@ -122,7 +125,9 @@
   const panel = document.getElementById("control-panel");
   const exteriorPose = new URLSearchParams(location.hash.slice(1));
   let instruments;
+  let selectorTimer,resetTimer,yawReading=0;
   const axes = [
+    ["yaw_trim",phrase("方向舵配平","Rudder trim","方向舵トリム"),-100,100],
     ["steer",phrase("前輪轉向手輪","Steering tiller","前輪操向ハンドル"),-100,100],
     ["thrust-left",phrase("左推力桿","Left thrust lever","左スラストレバー"),0,100],
     ["thrust-right",phrase("右推力桿","Right thrust lever","右スラストレバー"),0,100],
@@ -251,6 +256,10 @@
       for(const child of children||[])visit(child,id);
     }
     for(const clip of model.animations){
+      if(clip.name==="yaw-selector"||clip.name==="yaw-reset"){
+        for(const c of clip.channels)visit(c.target.node,clip.name==="yaw-reset"?"yaw-reset":"yaw_trim");
+        continue;
+      }
       if(clip.name==="steer-right"){
         for(const c of clip.channels)visit(c.target.node,"steer");
         continue;
@@ -285,6 +294,14 @@
     refreshReadings();
   });
   deck.addEventListener("wheel",e=>{
+    const surface=!held&&handles.size&&deck.surfaceFromPoint(e.clientX,e.clientY);
+    if(surface&&handles.get(Number(surface.split(" ")[0]))?.has("yaw_trim")){
+      e.stopImmediatePropagation();
+      e.preventDefault();
+      moveAxis("yaw_trim",Math.round(100*currentAxis("yaw_trim")-Math.sign(e.deltaY)*3));
+      refreshReadings();
+      return;
+    }
     if(!held&&handles.size&&turnWheel(e)){
       e.stopImmediatePropagation();
       e.preventDefault();
@@ -300,13 +317,22 @@
     const owners=handles.get(Number(surface.split(" ")[0]));
     if(!owners)return;
     let [id]=owners;
+    if(id==="yaw-reset"){
+      e.stopImmediatePropagation();
+      setPose("yaw-reset",1);
+      clearTimeout(resetTimer);
+      resetTimer=setTimeout(()=>setPose("yaw-reset",0),160);
+      moveAxis("yaw_trim",0);
+      refreshReadings();
+      return;
+    }
     if(owners.size>1){
       const hit=deck.positionAndNormalFromPoint(e.clientX,e.clientY);
       if(!hit)return;
       const left=hit.position.x<0;
       id=id.startsWith("thrust")?(left?"thrust-left":"thrust-right"):(left?"captain":"officer");
     }
-    const stick=id!=="steer"&&id!=="reverse"&&!id.startsWith("thrust");
+    const stick=id!=="yaw_trim"&&id!=="steer"&&id!=="reverse"&&!id.startsWith("thrust");
     held={pointer:e.pointerId,id,stick,x:e.clientX,y:e.clientY,
       start:id==="reverse"?demand/100:currentAxis(stick?id+"-pitch":id),roll:stick?currentAxis(id+"-roll"):0,
       span:CockpitDrag.span(deck.clientWidth,deck.clientHeight)};
@@ -325,6 +351,8 @@
       const [r,p]=CockpitDrag.pair(roll,start,e.clientX-x,e.clientY-y,span);
       moveAxis(id+"-roll",Math.round(100*r));
       moveAxis(id+"-pitch",Math.round(100*p));
+    }else if(id==="yaw_trim"){
+      moveAxis(id,Math.round(100*(start+(e.clientX-x)/span)));
     }else if(id==="steer"){
       moveAxis("steer",Math.round(100*(start+held.turn(e.clientX-x,e.clientY-y)/span)));
     }else if(id==="reverse"){
@@ -347,6 +375,13 @@
     slider.value = v;
     value.value=(min===0&&stops.find(([u])=>Math.round(u*100)===v)?.[1])||v+"%";
     slider.setAttribute("aria-valuetext",value.value);
+    if(id==="yaw_trim"){
+      const direction=Math.sign(v-yawReading);
+      yawReading=v;
+      clearTimeout(selectorTimer);
+      setPose("yaw-selector",.5+.5*direction);
+      if(direction)selectorTimer=setTimeout(()=>setPose("yaw-selector",.5),170);
+    }
     setPose(id,(v-min)/(max-min));
     if(id==="steer")setPose("steer-right",(v-min)/(max-min));
   }
@@ -358,6 +393,7 @@
     value.value = left === right ? controls.get("thrust-left").value.value : left+"% / "+right+"%";
     slider.setAttribute("aria-valuetext",value.value);
     const pose = new URLSearchParams(exteriorPose);
+    pose.set("yaw_trim",current.yaw_trim/100);
     pose.set("steer",-current.steer/100);
     if(current.steer)pose.set("gear",0);
     pose.set("reverse",(position/100).toFixed(4));
@@ -399,7 +435,7 @@
       instruments = createA359Instruments(deck,document.getElementById("display-reading"),phrase,exteriorPose);
       panel.hidden = false;
       for (const [id,,min,max] of axes) {
-        const v=Number(exteriorPose.get(id))*(id==="steer"?-100:1);
+        const v=Number(exteriorPose.get(id))*(id==="steer"?-100:id==="yaw_trim"?100:1);
         moveAxis(id,Number.isFinite(v) ? Math.min(max,Math.max(min,v)) : 0);
       }
       position=inhibit()?0:Math.max(0,Math.min(100,Number(exteriorPose.get("reverse"))*100||0));
