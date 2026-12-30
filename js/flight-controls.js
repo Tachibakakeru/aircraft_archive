@@ -253,7 +253,11 @@ const FlightControls=(()=>{
       arrows(prev,next);
     }
     function restore(){
-      if(slot.firstChild)choices[index].after(rows[index]);
+      if(slot.firstChild){
+        choices[index].after(rows[index]);
+        const inspect=rail.querySelector("[data-inspect-control]");
+        if(inspect)rows[index].after(inspect);
+      }
       rail.hidden=true;
       picker.hidden=false;
     }
@@ -263,6 +267,8 @@ const FlightControls=(()=>{
       choices[index].parentNode.open=true;
       picker.hidden=true;
       slot.append(rows[index]);
+      const inspect=picker.querySelector('[data-inspect-control="'+rows[index].querySelector("input").dataset.control+'"]');
+      if(inspect)rail.append(inspect);
       rail.hidden=false;
     }
     function layout(){

@@ -1,0 +1,291 @@
+{
+  "interior": "executive",
+  "title": "Piaggio Aerospace P.180 Avanti EVO",
+  "sub": {
+    "zh": "點選機體部位查看解說",
+    "en": "Select a part to explore",
+    "ja": "部位を選んで解説を表示"
+  },
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ],
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "en": "Overall profile",
+      "summary": {
+        "zh": "前翼、主翼與高置水平尾翼形成三組升力面，兩具推進式螺旋槳在翼後。",
+        "en": "A forward wing, main wing and high tailplane accompany two aft-facing propellers.",
+        "ja": "前翼、主翼、高い水平尾翼の三揚力面と後ろ向きの推進式プロペラが特徴。"
+      },
+      "fact": {
+        "zh": "依公開尺寸與照片建立的教學近似模型，內裝為選配示例，動程不作維修依據。",
+        "en": "Illustrative configuration based on published dimensions. The fittings and travel are approximate.",
+        "ja": "公開寸法に基づく解説模型です。内装と可動範囲は一例です。"
+      },
+      "specs": [
+        [
+          "全長",
+          "14.41 m"
+        ],
+        [
+          "翼展",
+          "14.35 m"
+        ],
+        [
+          "機高",
+          "3.98 m"
+        ]
+      ],
+      "images": [],
+      "bullets": []
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "儀表參考配置為 Pro Line 21，可從駕駛席檢視操縱裝置。",
+        "en": "Inspect the controls from the pilot’s seat. Reference instrument fit: Pro Line 21.",
+        "ja": "操縦席の計器構成は Pro Line 21 を参考にした例です。"
+      },
+      "fact": {
+        "zh": "儀表與操縱連動為展示用，未模擬完整航電。",
+        "en": "Display responses illustrate control inputs only.",
+        "ja": "計器の連動は操作説明用です。"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "en": "Cockpit windows",
+      "summary": {
+        "zh": "從機鼻斜前方觀察前窗、側窗與窗柱的銜接，再切換到駕駛席比較視野。",
+        "en": "Compare the front panes and posts from the nose quarter and from the flight deck.",
+        "ja": "斜め前方と操縦席から前面窓と側窓の継ぎ目を比べられます。"
+      },
+      "fact": {
+        "zh": "前翼、主翼與高置水平尾翼形成三組升力面，兩具推進式螺旋槳在翼後。",
+        "en": "A forward wing, main wing and high tailplane accompany two aft-facing propellers.",
+        "ja": "前翼、主翼、高い水平尾翼の三揚力面と後ろ向きの推進式プロペラが特徴。"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎",
+        "en": "Engines",
+        "ja": "エンジン"
+      },
+      "en": "Engines",
+      "summary": {
+        "zh": "2 具 PT6A-66B。",
+        "en": "2 × PT6A-66B.",
+        "ja": "PT6A-66B を 2 基搭載。"
+      },
+      "fact": {
+        "zh": "引擎檢修罩 · 槳距",
+        "en": "Engine panels · Blade pitch",
+        "ja": "エンジンカバー · ピッチ"
+      },
+      "specs": [
+        [
+          "型號",
+          "PT6A-66B"
+        ],
+        [
+          "數量",
+          "2"
+        ]
+      ],
+      "images": [],
+      "bullets": []
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "機身長度參考值 14.41 m，展示座數 7。",
+        "en": "Length reference 14.41 m. Example seating: 7.",
+        "ja": "長さの参考値 14.41 m、座席例は 7 席です。"
+      },
+      "fact": {
+        "zh": "客艙門 · 行李門",
+        "en": "Cabin door · Baggage hatch",
+        "ja": "客室ドア · 荷物扉"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "翼展 14.35 m。可分別觀察主翼後緣的增升與滾轉操縱面。",
+        "en": "Span 14.35 m. Compare the high-lift and roll surfaces along the trailing edge.",
+        "ja": "翼幅 14.35 m。後縁の高揚力装置と補助翼を比較できます。"
+      },
+      "fact": {
+        "zh": "襟翼 · 上下減速板 · 副翼",
+        "en": "Flaps · Split speed brakes · Ailerons",
+        "ja": "フラップ · 上下エアブレーキ · 補助翼"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "留意翼尖的平面輪廓、上翹角與航行燈位置。",
+        "en": "Inspect the planform and tip profile from above.",
+        "ja": "上から翼端の輪郭を確認します。"
+      },
+      "fact": {
+        "zh": "前翼、主翼與高置水平尾翼形成三組升力面，兩具推進式螺旋槳在翼後。",
+        "en": "A forward wing, main wing and high tailplane accompany two aft-facing propellers.",
+        "ja": "前翼、主翼、高い水平尾翼の三揚力面と後ろ向きの推進式プロペラが特徴。"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "Vertical stabilizer",
+      "summary": {
+        "zh": "全高 3.98 m。從後方檢視方向控制裝置。",
+        "en": "Height 3.98 m. Inspect yaw control from aft.",
+        "ja": "全高 3.98 m。後方からヨー制御を確認します。"
+      },
+      "fact": {
+        "zh": "向右配平時，配平片後緣向左偏，飛行中的氣流會使方向舵向右偏。此處只示範配平片的機械動作。近看時虛線為零配平位置。",
+        "en": "Right trim moves the tab to the left. Airflow then pushes the rudder right in flight. Only the mechanical tab movement is shown. Dashes mark zero trim.",
+        "ja": "右トリムではタブの後縁が左へ動き、飛行中は気流によって方向舵が右へ動きます。ここではタブの機械的な動きのみを示し、破線はトリムゼロを表します。"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "Horizontal stabilizer",
+      "summary": {
+        "zh": "由側面觀察水平尾翼相對於主翼與垂尾的位置。",
+        "en": "View the tailplane height relative to the wing from the side.",
+        "ja": "側面から水平尾翼の取り付け位置を確認します。"
+      },
+      "fact": {
+        "zh": "升降舵 · 配平",
+        "en": "Elevators · Trim",
+        "ja": "昇降舵 · トリム"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "從機腹觀察輪架、支柱和艙門的收放順序。",
+        "en": "Watch the gear and door sequence from below.",
+        "ja": "機体の下から脚と扉の動作順を観察します。"
+      },
+      "fact": {
+        "zh": "起落架 · 機輪旋轉 · 前輪轉向",
+        "en": "Landing gear · Wheel rotation · Steering",
+        "ja": "降着装置 · 車輪回転 · 前輪操向"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    }
+  },
+  "sources": [
+    "https://www.piaggioaerospace.it/yep-content/media/PiaggioAerospace_AvantiEVO.pdf#page=2",
+    "https://www.flyfinland.fi/view/28689"
+  ],
+  "specifications": {
+    "機組員與載客": [
+      [
+        "座位示例",
+        "7"
+      ]
+    ],
+    "尺寸": [
+      [
+        "全長",
+        "14.41 m"
+      ],
+      [
+        "翼展",
+        "14.35 m"
+      ],
+      [
+        "機高",
+        "3.98 m"
+      ]
+    ],
+    "發動機": [
+      [
+        "型號",
+        "PT6A-66B"
+      ],
+      [
+        "數量",
+        "2"
+      ]
+    ]
+  }
+}

@@ -66,6 +66,8 @@
   .axis-compact .axis-rail label,.axis-compact .axis-rail input {margin:0}
   .axis-compact .axis-rail input {height:44px; touch-action:none}
   .axis-compact .axis-slot {min-width:0}
+  .axis-compact .axis-rail [data-inspect-control] {grid-column:1/-1; color:var(--amber)}
+  body.axis-adjusting .axis-rail [data-inspect-control] {visibility:hidden}
   .axis-compact .axis-slot .model-speed-field {font-size:12px}
   body:has(.axis-compact[open]) .v-header :is(.v-header-right,.brand > :not(h1,.back)) {visibility:hidden;pointer-events:none}
   body.axis-adjusting :is(.v-header,#hotspots,.ex-head,.ex-strip,.ex-tip,.viewer-dock,.axis-compact>summary) {visibility:hidden}

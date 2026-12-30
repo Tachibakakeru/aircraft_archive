@@ -146,6 +146,14 @@ function reverseSequence(reverse, speed, elapsed, blocked=false){
 // Conflicting commands must return to neutral before the next part moves.
 // Use actual positions as well as targets so a quick reversal stays safe.
 function coupledControl(meta,id){
+  if (meta?.entryFlapLock){
+    if (id==="cabin_doors") return "flaps";
+    if (id==="flaps") return "cabin_doors";
+  }
+  if (meta?.slatCowlLock){
+    if (id==="slats") return "fan_cowl";
+    if (id==="fan_cowl") return "slats";
+  }
   if (meta?.nestedAirstair){
     if (id==="main_cargo") return "cabin_doors";
     if (id==="cabin_doors") return "main_cargo";
@@ -322,7 +330,7 @@ async function fetchViewerJson(url){
 function loadData(){
   // 編輯器的本機暫存優先（讓「預覽」即時反映編輯結果）
   const local = localStorage.getItem("hangar_edit_" + MODEL_ID);
-  const url=`data/${MODEL_ID}.json?v=534`;
+  const url=`data/${MODEL_ID}.json?v=541`;
   if (local){
     try {
       const draft=JSON.parse(local);
@@ -344,7 +352,7 @@ function loadData(){
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetchViewerJson(`models/${MODEL_ID}.json?v=537`).catch(() => null)
+  fetchViewerJson(`models/${MODEL_ID}.json?v=541`).catch(() => null)
 ]).then(([DATA, MODEL]) => init(DATA, MODEL || { parts: {}, anchors: {}, meta: {} }))
   .catch(error => {
     console.error("Viewer initialization failed",MODEL_ID,error);
@@ -826,6 +834,12 @@ function init(DATA, MODEL){
     kneelDurations.set(cabin_doors, 1.8);
     kneelDurations.set(gear, 2.4);
   }
+  if (MODEL.meta?.civilRevision) {
+    for (const [id, state] of Object.entries(articulation)){
+      const other = articulation[coupledControl(MODEL.meta,id)];
+      if (other) kneelLocks.set(state,[other]);
+    }
+  }
   // Keep the hook at its fairlead before retracting the landing gear.
   for (const [id, seconds] of [["crane",3.2],["hoist",2.1],["load_panel",.42]]){
     const state = articulation[id], gear = articulation.gear;
@@ -864,6 +878,16 @@ function init(DATA, MODEL){
   const link = unload && MODEL.surfaces.find(s => s.id === "shrink_link_L");
   const axle = link && MODEL.surfaces.find(s => s.parent === link.id && s.channel === "wheels");
   function applyDeploy(){
+    // Restore only compatible poses, including URLs carrying a partial ground configuration.
+    const locks=MODEL.meta?.civilRevision && (
+      MODEL.meta.entryFlapLock ? ["flaps","cabin_doors"] :
+      MODEL.meta.slatCowlLock ? ["slats","fan_cowl"] :
+      MODEL.meta.aftDoorOverlap ? ["cargo_fwd","cargo_aft"] : null);
+    if (locks && articulation[locks[0]]?.now>0 && articulation[locks[1]]?.now>0){
+      const [primary,secondary]=locks.map(key=>articulation[key]);
+      if(secondary.target && !primary.target) secondary.now=0;
+      else primary.now=0;
+    }
     if (axle && !takeoff){
       const angle = link.ax[2] * link.angle * hingeTravel(link, articulation.gear.now);
       const dx = axle.pv[0] - link.pv[0], dy = axle.pv[1] - link.pv[1];
@@ -891,6 +915,11 @@ function init(DATA, MODEL){
             : state.now;
           // pitchBias is expressed in native hinge coordinates.
           let amount=(surfaceSigns[key]||1)*input;
+          // A powered trim actuator shifts the rudder's neutral. Keep both
+          // pedal stops reachable and never couple trim into nose steering.
+          if (key==="rudder" && MODEL.meta.yawBias && articulation.yaw_trim) {
+            amount += (surfaceSigns[key]||1)*MODEL.meta.yawBias*articulation.yaw_trim.now*(1-Math.abs(input));
+          }
           if (MODEL.meta?.elevonMix && pv.userData.channel==="ailerons"){
             // Inboard pair responds to pitch only. The two outer pairs
             // share pitch and command opposite roll, limited at each stop.
@@ -1123,8 +1152,26 @@ function init(DATA, MODEL){
   // Local inspection light inside dark holds, without changing exterior sky presets.
   const inspectionLight = MODEL.meta?.equipmentViews ? new THREE.PointLight(0xfff5e6, 0, 2.1) : null;
   if (inspectionLight) scene.add(inspectionLight);
+  // Reference follows the parent (including pedal input), never the tab itself.
+  const yawView = MODEL.meta?.equipmentViews?.find(v=>v.control==="yaw_trim" && v.reference);
+  let neutralLine=null;
+  if (yawView) {
+    const joint=pivotById[yawView.hinge];
+    const offset=joint.position.clone().sub(joint.userData.base);
+    const points=yawView.reference.map(p=>new THREE.Vector3(...p).add(offset));
+    const dash=points[0].distanceTo(points.at(-1))/42;
+    neutralLine=new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),
+      new THREE.LineDashedMaterial({color:0xffb42b,dashSize:dash,gapSize:dash*.72,
+        depthTest:false,depthWrite:false,transparent:true}));
+    neutralLine.computeLineDistances();
+    neutralLine.renderOrder=9;
+    neutralLine.raycast=()=>{};
+    neutralLine.visible=false;
+    joint.parent.add(neutralLine);
+  }
   function setInspection(view){
     equipmentView = view;
+    if (neutralLine) neutralLine.visible=view===yawView;
     if (hovered && hovered!==selected) setEmissive(hovered,0x000000,0);
     hovered = null;
     canvas.classList.remove("hovering");
@@ -1202,7 +1249,7 @@ function init(DATA, MODEL){
       camera.position.copy(cabinEye);
     }
     if (inspectionLight){
-      inspectionLight.intensity = inside ? .29 : equipmentView && !takeoff ? MODEL.meta.freightChannel ? .47 : .87 : 0;
+      inspectionLight.intensity = inside ? .29 : equipmentView && !takeoff ? equipmentView.control ? .15 : MODEL.meta.freightChannel ? .47 : .87 : 0;
       inspectionLight.position.copy(camera.position);
     }
     camera.lookAt(viewCenter);
@@ -1884,6 +1931,7 @@ function init(DATA, MODEL){
     const p = new URLSearchParams();
     if (!GROUPED_CONTROLS) p.set("controls", "classic");
     p.set("model", MODEL_ID);
+    if (equipmentView?.control) p.set("inspect",equipmentView.control);
     if (selectedPartId) p.set("part", selectedPartId);
     if (cabin && equipmentView) {
       p.set("cabin",MODEL.meta.equipmentViews.indexOf(equipmentView)+1);
@@ -2267,6 +2315,7 @@ function init(DATA, MODEL){
       const button = document.createElement("button");
       button.type = "button";
       button.dataset.equipmentView = view.label.en;
+      if (view.control) button.dataset.inspectControl = view.control;
       button.addEventListener("click", () => {
         stopTakeoff();
         pauseViewForControls();
@@ -2274,6 +2323,14 @@ function init(DATA, MODEL){
         airplane.rotation.y = 0;
         if (view.panel || MODEL.meta?.freightChannel || cabin) closeViewPanels(button);
         if (cabin) setPan(false);
+        if (view.control) {
+          const range=channelInputs.get(view.control).slider;
+          const row=range.closest("label");
+          if (details.classList.contains("axis-compact") && !row.closest(".axis-slot")) {
+            row.previousElementSibling.click();
+          }
+          range.focus({preventScroll:true});
+        }
         setInspection(view);
         [theta, phi, radius] = view.camera;
         if (view.label.en === "Load panel") radius = Math.min(radius, .227);
@@ -2281,8 +2338,10 @@ function init(DATA, MODEL){
         applyCamera();
         updateURL();
       });
-      labels.push([button, {zh:"近看 · "+view.label.zh, en:"View · "+view.label.en, ja:"拡大 · "+view.label.ja}]);
-      (groups.get("hoist") || groups.get("load_panel") || groups.get(MODEL.meta?.freightChannel) || groups.get("tray") || details).append(button);
+      labels.push([button, view.control ? {zh:"近看 · "+view.label.zh+"（虛線為中立）", en:"View · "+view.label.en+" (dashes = neutral)", ja:"拡大 · "+view.label.ja+"（破線は中立）"} :
+        {zh:"近看 · "+view.label.zh, en:"View · "+view.label.en, ja:"拡大 · "+view.label.ja}]);
+      if (view.control) channelInputs.get(view.control).slider.closest("label").after(button);
+      else (groups.get("hoist") || groups.get("load_panel") || groups.get(MODEL.meta?.freightChannel) || groups.get("tray") || details).append(button);
     }
     const reset = document.createElement("button");
     reset.type = "button";
@@ -2768,6 +2827,14 @@ function init(DATA, MODEL){
   resize();
 
   applyDeploy();  // Some gear doors are open at the neutral (gear-down) pose.
+  if (yawView && params.get("inspect")==="yaw_trim" && !params.has("interior") && !params.has("cabin")){
+    const button=document.querySelector('[data-inspect-control="yaw_trim"]');
+    button.closest(".model-controls").open=true;
+    const group=button.closest(".model-controls-group");
+    if(group)group.open=true;
+    button.click();
+    if (!button.closest(".axis-rail")) button.scrollIntoView({block:"nearest"});
+  }
   let lastFrame = performance.now();
   function tick(now = performance.now()){
     requestAnimationFrame(tick);

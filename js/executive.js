@@ -25,7 +25,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     ["客艙","Cabin","客室"],["走道","Aisle","通路"],["摺桌","Club table","テーブル"],["後艙","Aft lounge","後部客室"]
   ];
   if(custom)labels.length=0;
-  const freight=id==='c909f';
+  const freight=['c909f','a320p2f','a321p2f','a332p2f','a333p2f','b738bcf','b763bcf','e190f'].includes(id);
   const urlKey=custom||airliner?"interior":"cabin";
   if(airliner){
     labels[6]=["向前看","Forward aisle","通路前方"];
@@ -525,7 +525,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       hint.textContent=lang("載入艙內模型…","Loading interior…","機内を読み込み中…");
       hint.hidden=false;
       try {
-        if(!request)request=readJson("models/interiors/"+id+".json?v=536")
+        if(!request)request=readJson("models/interiors/"+id+".json?v=539")
           .then(m=>{build(m);model=m;});
         await request;
       }catch(e){

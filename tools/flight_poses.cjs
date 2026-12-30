@@ -43,6 +43,10 @@ function poses(id){
    outer.push([q,rows]);
  }
  sample({});
+ if(ctrl.yaw_trim){
+   for(const pedal of [-1,-.5,0,.5,1])
+     for(let i=-10;i<=10;i++)sample({rudder:pedal,yaw_trim:i/10});
+ }
  if(extended){
    for(let i=0;i<=100;i++){
      const t=i/100;
@@ -140,13 +144,14 @@ function poses(id){
  }
  for(const u of [-1,1])for(const t of [-1,1])interior({ailerons:u,elevators:t});
  // Sample paired positive and negative commands for the portable clip.
- const hinges=m.surfaces.filter(s=>signed.has(s.channel)||(s.channel==="spoilers"&&
+ const hinges=m.surfaces.filter(s=>signed.has(s.channel)||(id==="cabrig2"&&s.channel==="yaw")||(s.channel==="spoilers"&&
    (ctrl.spoilers?.min<0 || m.meta.rollSpoilersAt || m.meta.rollSpoilerDeadband!=null)));
  for(const s of hinges){demo[s.id]=[];if(s.travel)moves[s.id]=[];}
  for(let frame=0;frame<=120;frame++){
    const phase=Math.floor(frame/30),x=Math.sin(2*Math.PI*(frame%30)/30)/Math.sin(8*Math.PI/15);
    const q={};
    for(const ch of signed)q[ch]=phase===(ch.includes("trim")?3:ch==="rudder"?2:ch==="ailerons"?1:0)?x:0;
+   if(id==="cabrig2")q.yaw=q.rudder;
    if(ctrl.spoilers?.min<0)q.spoilers=q.ailerons;
    if(phase===3)q.spoilers=Math.max(0,x);
    q.flaps=phase===1?(m.meta.rollSpoilersAt||0):0;

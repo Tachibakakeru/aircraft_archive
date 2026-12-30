@@ -11,7 +11,7 @@ let selected = [];      // 目前比較的機型 id 陣列
 const $ = id => document.getElementById(id);
 
 (async () => {
-  fleet = await (await fetch("data/fleet.json?v=533")).json();
+  fleet = await (await fetch("data/fleet.json?v=539")).json();
   fleet.aircraft.sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true, sensitivity: "base" }));
 
   const params=new URLSearchParams(location.search);
@@ -107,7 +107,7 @@ let diffOnly = false;
 
 async function loadData(id){
   if (dataCache[id]) return dataCache[id];
-  const d = await (await fetch(`data/${id}.json?v=533`)).json();
+  const d = await (await fetch(`data/${id}.json?v=539`)).json();
   dataCache[id] = d;
   return d;
 }
@@ -193,7 +193,7 @@ function silMeasure(file){
 async function renderTopCompare(){
   const host = $("cmp-top");
   if (!host) return;
-  if (!silData){ try { silData = await (await fetch("data/silhouettes.json?v=533")).json(); } catch { silData = {}; } }
+  if (!silData){ try { silData = await (await fetch("data/silhouettes.json?v=539")).json(); } catch { silData = {}; } }
   const COLORS = ["#3d95ff", "#ffb547", "#3fcf9a", "#a98bff"];
   const want = selected.slice();
   const items = (await Promise.all(want.map(async (id, i) => {

@@ -174,6 +174,19 @@ for (const {id} of fleet){
     for(let j=0;j<320;j++) manualFrame();
     assert(poses.every((p,j)=>p.quaternion.angleTo(before[j])<1e-4),id+" did not reclose");
     console.log(id,articulation.gear ? "main cargo cycle" : "fixed-gear cargo cycle");
+  } else if (model.meta.equipmentViews?.some(v=>v.control==="yaw_trim")){
+    const view=model.meta.equipmentViews.find(v=>v.control==="yaw_trim");
+    const pivot=pivotById[view.hinge];
+    assert(pivot && view.reference.length>=2 && articulation.yaw_trim,id+" trim inspection");
+    const point=new THREE.Vector3(...view.reference[view.reference.length>>1]).sub(pivot.userData.base);
+    const initial=point.z;
+    for(const target of [-1,-.5,0,.5,1,0]){
+      setChannel("yaw_trim",target);
+      for(let i=0;i<160;i++)manualFrame();
+      const dz=point.clone().applyQuaternion(pivot.quaternion).z-initial;
+      assert(Math.abs(articulation.yaw_trim.now-target)<.001,id+" trim slider");
+      assert(target ? dz*target*(model.meta.yawBias?1:-1)>0 : Math.abs(dz)<1e-5,id+" trim direction");
+    }
   } else if (!model.meta.cabinSection && model.meta.equipmentViews){
     if (model.meta.loadPanel){
       require('./check_load_panel.cjs')(THREE,model,pivotById,articulation,setChannel,manualFrame);
@@ -400,8 +413,8 @@ for (const {id} of fleet){
     if (model.meta.mainRpm) {
       const main=engineRotors.find(r=>r.id==="mainshaft"), tail=engineRotors.find(r=>r.id==="tailshaft");
       const md=id==="md500e" || id==="md530f";
-      const rpm={heli:296.4,md500e:492,md530f:477,r22:530,s92:258}[id] ?? 408;
-      const ratio=id==="heli" ? 1435.7/296.4 : id==="s92" ? 5.1 : md ? -2933/492 : id==="r22" ? 47/11*1.5 : 57/11*31/27;
+      const rpm={heli:296.4,md500e:492,md530f:477,r22:530,cabrig2:530,s92:258}[id] ?? 408;
+      const ratio=id==="cabrig2"?47/11*25/11:id==="heli" ? 1435.7/296.4 : id==="s92" ? 5.1 : md ? -2933/492 : id==="r22" ? 47/11*1.5 : 57/11*31/27;
       assert(Math.abs(main.rate*30/Math.PI-rpm)<.001,id);
       assert(Math.abs(tail.rate/main.rate-ratio)<.00001,id);
       if (id==="r22" || id==="r44" || id==="r44cadet") {

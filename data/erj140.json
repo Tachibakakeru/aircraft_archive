@@ -1,0 +1,291 @@
+{
+  "interior": "airliner",
+  "title": "Embraer ERJ 140LR",
+  "sub": {
+    "zh": "點選機體部位查看解說",
+    "en": "Select a part to explore",
+    "ja": "部位を選んで解説を表示"
+  },
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ],
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "en": "Overall profile",
+      "summary": {
+        "zh": "44 座中間型保留 145 的基本翼展，縮短前後機身段。",
+        "en": "A 44-seat intermediate fuselage with the span of the standard 145.",
+        "ja": "標準145と同じ翼幅で前後の胴体を短縮した44席型。"
+      },
+      "fact": {
+        "zh": "依公開尺寸與照片建立的教學近似模型，內裝為選配示例，動程不作維修依據。",
+        "en": "Illustrative configuration based on published dimensions. The fittings and travel are approximate.",
+        "ja": "公開寸法に基づく解説模型です。内装と可動範囲は一例です。"
+      },
+      "specs": [
+        [
+          "全長",
+          "28.45 m"
+        ],
+        [
+          "翼展",
+          "20.04 m"
+        ],
+        [
+          "機高",
+          "6.76 m"
+        ]
+      ],
+      "images": [],
+      "bullets": []
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "儀表參考配置為 Primus 1000，可從駕駛席檢視操縱裝置。",
+        "en": "Inspect the controls from the pilot’s seat. Reference instrument fit: Primus 1000.",
+        "ja": "操縦席の計器構成は Primus 1000 を参考にした例です。"
+      },
+      "fact": {
+        "zh": "儀表與操縱連動為展示用，未模擬完整航電。",
+        "en": "Display responses illustrate control inputs only.",
+        "ja": "計器の連動は操作説明用です。"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "en": "Cockpit windows",
+      "summary": {
+        "zh": "從機鼻斜前方觀察前窗、側窗與窗柱的銜接，再切換到駕駛席比較視野。",
+        "en": "Compare the front panes and posts from the nose quarter and from the flight deck.",
+        "ja": "斜め前方と操縦席から前面窓と側窓の継ぎ目を比べられます。"
+      },
+      "fact": {
+        "zh": "44 座中間型保留 145 的基本翼展，縮短前後機身段。",
+        "en": "A 44-seat intermediate fuselage with the span of the standard 145.",
+        "ja": "標準145と同じ翼幅で前後の胴体を短縮した44席型。"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎",
+        "en": "Engines",
+        "ja": "エンジン"
+      },
+      "en": "Engines",
+      "summary": {
+        "zh": "2 具 AE 3007A1/3。",
+        "en": "2 × AE 3007A1/3.",
+        "ja": "AE 3007A1/3 を 2 基搭載。"
+      },
+      "fact": {
+        "zh": "反推套筒 · 風扇整流罩",
+        "en": "Thrust reverser sleeves · Fan cowl doors",
+        "ja": "逆推力装置スリーブ · ファンカウル"
+      },
+      "specs": [
+        [
+          "型號",
+          "AE 3007A1/3"
+        ],
+        [
+          "數量",
+          "2"
+        ]
+      ],
+      "images": [],
+      "bullets": []
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "機身長度參考值 28.45 m，展示座數 44。",
+        "en": "Length reference 28.45 m. Example seating: 44.",
+        "ja": "長さの参考値 28.45 m、座席例は 44 席です。"
+      },
+      "fact": {
+        "zh": "後貨艙門 · 客艙與勤務門",
+        "en": "Aft cargo door · Passenger and service doors",
+        "ja": "後方貨物扉 · 客室・サービス扉"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "翼展 20.04 m。可分別觀察主翼後緣的增升與滾轉操縱面。",
+        "en": "Span 20.04 m. Compare the high-lift and roll surfaces along the trailing edge.",
+        "ja": "翼幅 20.04 m。後縁の高揚力装置と補助翼を比較できます。"
+      },
+      "fact": {
+        "zh": "後緣襟翼 · 擾流板 · 副翼",
+        "en": "Trailing-edge flaps · Spoilers · Ailerons",
+        "ja": "後縁フラップ · スポイラー · エルロン"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "留意翼尖的平面輪廓、上翹角與航行燈位置。",
+        "en": "Inspect the planform and tip profile from above.",
+        "ja": "上から翼端の輪郭を確認します。"
+      },
+      "fact": {
+        "zh": "44 座中間型保留 145 的基本翼展，縮短前後機身段。",
+        "en": "A 44-seat intermediate fuselage with the span of the standard 145.",
+        "ja": "標準145と同じ翼幅で前後の胴体を短縮した44席型。"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "Vertical stabilizer",
+      "summary": {
+        "zh": "全高 6.76 m。從後方檢視方向控制裝置。",
+        "en": "Height 6.76 m. Inspect yaw control from aft.",
+        "ja": "全高 6.76 m。後方からヨー制御を確認します。"
+      },
+      "fact": {
+        "zh": "方向舵配平用舵面中立位置的改變來示範。腳蹬在中立時最清楚，滿舵時仍受原行程限制。虛線標出零配平位置，角度為示意。",
+        "en": "Trim shifts the rudder neutral in this demonstration. Centre the pedals to see it. Full pedal travel stays limited. Dashes mark zero trim.",
+        "ja": "トリムによる方向舵の中立位置の変化を示します。ペダル中立で確認でき、最大舵角は変わりません。破線はトリムゼロの位置です。"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "Horizontal stabilizer",
+      "summary": {
+        "zh": "由側面觀察水平尾翼相對於主翼與垂尾的位置。",
+        "en": "View the tailplane height relative to the wing from the side.",
+        "ja": "側面から水平尾翼の取り付け位置を確認します。"
+      },
+      "fact": {
+        "zh": "升降舵 · 水平安定面配平",
+        "en": "Elevators · Horizontal stabilizer trim",
+        "ja": "エレベーター · 水平安定板トリム"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "從機腹觀察輪架、支柱和艙門的收放順序。",
+        "en": "Watch the gear and door sequence from below.",
+        "ja": "機体の下から脚と扉の動作順を観察します。"
+      },
+      "fact": {
+        "zh": "起落架與輪艙門 · 機輪旋轉 · 前輪轉向",
+        "en": "Landing gear and doors · Wheel rotation · Nosewheel steering",
+        "ja": "降着装置と扉 · 車輪回転 · 前輪操向"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    }
+  },
+  "sources": [
+    "https://www.embraer.com/erjs/erj140/en/",
+    "https://thepointsguy.com/news/american-retires-embraer-140/"
+  ],
+  "specifications": {
+    "機組員與載客": [
+      [
+        "座位示例",
+        "44"
+      ]
+    ],
+    "尺寸": [
+      [
+        "全長",
+        "28.45 m"
+      ],
+      [
+        "翼展",
+        "20.04 m"
+      ],
+      [
+        "機高",
+        "6.76 m"
+      ]
+    ],
+    "發動機": [
+      [
+        "型號",
+        "AE 3007A1/3"
+      ],
+      [
+        "數量",
+        "2"
+      ]
+    ]
+  }
+}

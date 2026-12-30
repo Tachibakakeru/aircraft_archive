@@ -15,12 +15,18 @@ ROOT = Path(__file__).resolve().parents[1]
 PAGE = ROOT / "variants.html"
 SECTIONS = {
     "transport": [
+        ("Britten-Norman · Islander", "bn2"),
+        ("Air Tractor · Firefighter", "at802f"),
+        ("Saab · Regional", "sf34 sb20"),
+        ("Fokker", "f50 f70 f100"),
+        ("Embraer · ERJ", "erj135 erj140 erj145"),
         ("Aérospatiale / BAC", "concorde"),
-        ("De Havilland Canada · Twin Otter", "dhc6-400"),
-        ("Aircraft Industries · L 410", "l410ng"),
+        ("De Havilland Canada · Twin Otter", "dhc6300g dhc6-400"),
+        ("Aircraft Industries · L 410", "l410uvp l410ng"),
         ("Cessna · Caravan / SkyCourier", "c208 c208b c408"),
     ],
     "business": [
+        ("Piaggio · Avanti", "p180"),
         ("Airbus Corporate Jets", "acj220"),
         ("Gulfstream", "g400 g500 g600 g700 g800"),
         ("Bombardier · Challenger", "cl3500 cl650"),
@@ -44,6 +50,7 @@ SECTIONS = {
         ("Tecnam", "pmentor p2010 p2006t p2012 p2012stol"),
     ],
     "rotor": [
+        ("Hélicoptères Guimbal", "cabrig2"),
         ("Airbus Helicopters", "h125 h130 h135 h140 h145 h160 h175 h215 h225"),
         ("Bell / Subaru Bell", "bell505 bell407 bell429 bell412 bell525"),
         ("Leonardo", "aw09 aw109 aw119 heli aw169 aw189"),

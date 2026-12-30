@@ -16,14 +16,17 @@ from export_blender_glb import export
 import pitch_trim
 
 model_id = sys.argv[sys.argv.index("--")+1] if "--" in sys.argv else "an225"
-model_length = 22.67 if model_id.startswith("atr42") else {"an225":84, "a359":66.8, "atr72":27.166, "atr72f":27.166, "atr42":22.67}[model_id]
+civil = globals().get('civil_length')
+model_length = civil or (22.67 if model_id.startswith("atr42") else {"an225":84, "a359":66.8, "atr72":27.166, "atr72f":27.166, "atr42":22.67}[model_id])
 model = json.loads((ROOT/f"models/{model_id}.json").read_text(encoding="utf8"))
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 scene.unit_settings.system = "METRIC"
 scene.frame_end = 181
 scene.render.fps = 30
-if model["texture"].startswith("data:"):
+if not model.get('texture'):
+    image=None
+elif model["texture"].startswith("data:"):
     with tempfile.TemporaryDirectory() as temp:
         path = Path(temp)/"Airframe livery.jpg"
         path.write_bytes(b64decode(model["texture"].split(",",1)[1]))
@@ -85,6 +88,11 @@ if model_id.startswith("atr"):
 
 
 def amount(channel, frame):
+    if civil:
+        if channel in ('engine_access','fan_cowl','crew_door','cargo_aft','service_door','main_cargo','fire_gate'):
+            return max(0,min(1,(frame-135)/18,(181-frame)/18))
+        if channel in ('cabin_doors','cargo_fwd','lower_hold'):
+            return max(0,min(1,(frame-92)/16,(134-frame)/16))
     # Sweep through both signs so each roll spoiler appears in the portable clip.
     if model_id.startswith("atr") and channel=="ailerons":
         return math.sin(math.tau*(frame-1)/80) if frame<=81 else 0
@@ -108,8 +116,9 @@ def mesh(entry, pid, hinge=None, spec=None):
     indices = unpack(entry,"i","H" if entry["iw"]==2 else "I")
     geom = bpy.data.meshes.new(name)
     geom.from_pydata(verts,[],[indices[i:i+3] for i in range(0,len(indices),3)])
+    if civil: geom.validate(clean_customdata=False)
     geom.update()
-    if model_id=="an225" and name.startswith(("Mriya ","Cowl frame ","Powerplant ","Bypass cascade ","Strut ","Hold ")):
+    if civil or model_id=="an225" and name.startswith(("Mriya ","Cowl frame ","Powerplant ","Bypass cascade ","Strut ","Hold ")):
         # Smooth the circumferential facets of small rods, but preserve
         # corners, flanges and end caps. Avoid duplicating each triangle's
         # vertices for flat normals in the portable GLB.
@@ -120,7 +129,7 @@ def mesh(entry, pid, hinge=None, spec=None):
         layer = geom.uv_layers.new()
         layer.data.foreach_set("uv",[value for loop in geom.loops for value in
                                    (uv[2*loop.vertex_index]/65535,1-uv[2*loop.vertex_index+1]/65535)])
-    obj = bpy.data.objects.new(name,geom)
+    obj = bpy.data.objects.new(('Panel ' if civil else '')+name,geom)
     scene.collection.objects.link(obj)
     obj["partId"] = pid
     geom.materials.append(material(entry))
@@ -161,8 +170,12 @@ for s in model["surfaces"]:
             pivot.keyframe_insert(data_path="scale",frame=frame)
         value = pitch_trim.mix(s,amount(s["channel"],frame),pitch_trim.demo((frame-1)/180))
         angle = s["angle"]*travel(s,value)
+        if civil and s["id"] in civil_poses["demo"]:
+            angle=civil_poses["demo"][s["id"]][min(frame-1,120)]
         if "travel" in s:
             pivot.location=base_position+metres(s["travel"])*travel(s,value)
+            if civil and s["id"] in civil_poses["moves"]:
+                pivot.location=base_position+metres(civil_poses["moves"][s["id"]][min(frame-1,120)])
             pivot.keyframe_insert(data_path="location",frame=frame)
         if s.get("rpm"):
             if 1 < frame <= 81 and not (s.get("brakeChannel") and amount(s["brakeChannel"],frame)):

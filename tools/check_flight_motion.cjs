@@ -159,6 +159,17 @@ function audit(id){
       // a full revolution. Some wheels make nine turns per gesture.
       set({[ch]:ch==="wheels" ? .003 : t});
       checkAxis(ch,t);
+      if(ch==="yaw_trim" && model.meta.yawBias){
+        const rudder=byChannel.rudder.find(primary);
+        verify(rudder,"trim neutral",tail(rudder).z*t>0);
+        for(const pedal of [-1,1]){
+          set({rudder:pedal});
+          const stop=rudder.n.quaternion.clone();
+          set({rudder:pedal,yaw_trim:t});
+          verify(rudder,"trim respects stops",rudder.n.quaternion.equals(stop));
+        }
+        set({[ch]:t});
+      }
       if(ch==="gear")for(const j of wheels){
         // Arcus has fixed nose and tail wheels. Ventus 3 and AS 33 Me
         // retain their fixed tailwheels while the main gear retracts.
@@ -226,6 +237,7 @@ function audit(id){
     assert(Number.isFinite(j.s.rpm)&&j.n.userData.axis.lengthSq()>.99,id+" rotor");
   }
   for(const ch in channels)assert(byChannel[ch] ||
+    (ch==="yaw_trim" && model.meta.yawBias && byChannel.rudder) ||
     (ch==="trim" && byChannel.elevators.some(j=>j.s.pitchBias)) ||
     (ch==="propbrake" && joints.some(j=>j.s.brakeChannel===ch)),id+" unconnected "+ch);
   return {id,channels:Object.keys(channels).length,joints:joints.length,

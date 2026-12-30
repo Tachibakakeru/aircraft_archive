@@ -1,0 +1,554 @@
+[
+  {
+    "id": "bn2",
+    "base": "p2012",
+    "maker": "Britten-Norman",
+    "type": "BN-2B Islander",
+    "icao": "BN2P",
+    "L": 10.86,
+    "S": 14.94,
+    "H": 4.18,
+    "seats": "9",
+    "engine": "Lycoming O-540",
+    "N": 2,
+    "B": 2,
+    "color": "134370",
+    "summary": {
+      "zh": "矩形高翼與固定式雙輪主起落架，乘客由側門分區登機。",
+      "en": "Constant-chord high wing, fixed twin-wheel mains and separate side entrances.",
+      "ja": "矩形の高翼と固定式の複輪主脚を持ち、側扉から各区画に乗り込む。"
+    },
+    "sources": [
+      "https://britten-norman.com/britten-norman-products/islander/",
+      "https://avia-dejavu.net/photo%20D-ILFH.htm"
+    ]
+  },
+  {
+    "id": "l410uvp",
+    "base": "l410ng",
+    "maker": "Aircraft Industries",
+    "type": "L 410 UVP-E20",
+    "icao": "L410",
+    "L": 14.424,
+    "S": 19.98,
+    "H": 5.829,
+    "seats": "19",
+    "engine": "GE H80-200",
+    "N": 2,
+    "B": 5,
+    "color": "2681af",
+    "summary": {
+      "zh": "短鼻 E20，行李空間及機頭輪廓和 NG 不同。",
+      "en": "The short E20 nose and baggage space distinguish it from the NG.",
+      "ja": "NGと異なる短い機首と手荷物スペースに注目。"
+    },
+    "sources": [
+      "https://www.let.cz/en/l410uvp",
+      "https://commons.wikimedia.org/wiki/File%3ALet_L-410_UVP-E20_%27ZS-ZAD%27_%2815419443923%29.jpg"
+    ]
+  },
+  {
+    "id": "dhc6300g",
+    "base": "dhc6-400",
+    "maker": "De Havilland Canada",
+    "type": "DHC-6 Twin Otter Classic 300-G",
+    "icao": "DHC6",
+    "L": 15.77,
+    "S": 19.81,
+    "H": 5.94,
+    "seats": "19",
+    "engine": "PT6A-27",
+    "N": 2,
+    "B": 3,
+    "color": "bd2730",
+    "summary": {
+      "zh": "陸基版採固定輪架、翼撐與 Garmin G1000 NXi，保留三葉可逆槳。",
+      "en": "The wheeled model combines struts, fixed gear, three-blade reversible props and G1000 NXi.",
+      "ja": "陸上型は支柱付き高翼、固定脚、三枚の可逆ピッチプロペラとG1000 NXiを備える。"
+    },
+    "sources": [
+      "https://dehavilland.com/wp-content/uploads/2025/03/DHC_Twin_Otter_300-G_WHEELS_Spec_Sheet_v1_DIGITAL.pdf#page=2",
+      "https://www.asdnews.com/news/aerospace/2026/06/24/de-havilland-canada-delivers-twin-otter-classic-300g-aircraft-zimex-aviation"
+    ]
+  },
+  {
+    "id": "p180",
+    "base": "citationxls",
+    "maker": "Piaggio Aerospace",
+    "type": "P.180 Avanti EVO",
+    "icao": "P180",
+    "L": 14.41,
+    "S": 14.35,
+    "H": 3.98,
+    "seats": "7",
+    "engine": "PT6A-66B",
+    "N": 2,
+    "B": 5,
+    "color": "96342d",
+    "summary": {
+      "zh": "前翼、主翼與高置水平尾翼形成三組升力面，兩具推進式螺旋槳在翼後。",
+      "en": "A forward wing, main wing and high tailplane accompany two aft-facing propellers.",
+      "ja": "前翼、主翼、高い水平尾翼の三揚力面と後ろ向きの推進式プロペラが特徴。"
+    },
+    "sources": [
+      "https://www.piaggioaerospace.it/yep-content/media/PiaggioAerospace_AvantiEVO.pdf#page=2",
+      "https://www.flyfinland.fi/view/28689"
+    ]
+  },
+  {
+    "id": "ascend",
+    "base": "citationxls",
+    "maker": "Cessna",
+    "type": "Citation Ascend",
+    "icao": "C56X",
+    "L": 16.05,
+    "S": 16.97,
+    "H": 5.26,
+    "seats": "9",
+    "engine": "PW545D",
+    "N": 2,
+    "B": 0,
+    "color": "314767",
+    "summary": {
+      "zh": "平地板與大舷窗是辨識新座艙的重點，飛行員使用 G5000。",
+      "en": "Look for the flat cabin floor, larger windows and Garmin G5000 flight deck.",
+      "ja": "客室のフラットフロアと大型窓、G5000搭載の操縦室に注目。"
+    },
+    "sources": [
+      "https://cessna.txtav.com/en/citation/ascend",
+      "https://www.airdatanews.com/net-jets-takes-delivery-of-first-three-cessna-citation-ascend/"
+    ]
+  },
+  {
+    "id": "cabrig2",
+    "base": "r22",
+    "maker": "Hélicoptères Guimbal",
+    "type": "Cabri G2",
+    "icao": "G2CA",
+    "L": 6.31,
+    "S": 7.2,
+    "H": 2.5,
+    "seats": "2",
+    "engine": "Lycoming O-360-J2A",
+    "N": 1,
+    "B": 3,
+    "color": "d03c26",
+    "summary": {
+      "zh": "雙座並排，三葉主旋翼配七葉涵道尾旋翼。全長欄為機身長，翼展欄為旋翼直徑。",
+      "en": "Two seats side by side, three main blades and a seven-blade ducted tail rotor. Length excludes rotor sweep.",
+      "ja": "並列二座、三枚の主ローターと七枚のダクテッドテールローター。全長は機体長。"
+    },
+    "sources": [
+      "https://www.guimbal.com/downloads/brochure-2017.pdf#page=10",
+      "https://onespotter.com/aircraft/fid/1015746/G-CRSS"
+    ]
+  },
+  {
+    "id": "at802f",
+    "base": "c208b",
+    "maker": "Air Tractor",
+    "type": "AT-802F",
+    "icao": "AT8T",
+    "L": 10.88,
+    "S": 18.04,
+    "H": 3.35,
+    "seats": "1",
+    "engine": "PT6A-67AG",
+    "N": 1,
+    "B": 5,
+    "color": "c12623",
+    "summary": {
+      "zh": "本型採陸基尾輪式配置，駕駛艙前方為滅火劑槽，機腹裝有投放門。",
+      "en": "Land-based taildragger with the hopper ahead of the pilot and fire gates below.",
+      "ja": "尾輪式の陸上型。操縦室前方に薬剤槽、腹部に投下扉を備える。"
+    },
+    "sources": [
+      "https://airtractor.com/wp-content/uploads/2022/09/Air-Tractor_802F-Brochure_2022.pdf#page=4",
+      "https://avia-dejavu.net/photo.CC-DER.htm"
+    ]
+  },
+  {
+    "id": "cbj909",
+    "base": "c909",
+    "maker": "COMAC",
+    "type": "CBJ909",
+    "icao": "AR21",
+    "L": 33.46,
+    "S": 27.29,
+    "H": 8.44,
+    "seats": "12–29",
+    "engine": "CF34-10A",
+    "N": 2,
+    "B": 0,
+    "color": "132f52",
+    "summary": {
+      "zh": "C909 公務衍生型，客艙按會議、會客和休息分區，實際配置依客戶而異。",
+      "en": "A C909 business derivative with customer-specific meeting, seating and rest zones.",
+      "ja": "C909のビジネス型。会議、応接、休息の各区画は顧客ごとに異なる。"
+    },
+    "sources": [
+      "https://m.comac.cc/cp/c909/202607/06/t20260706_7405684.html",
+      "https://www.recordchina.co.jp/b980681-s6-c20-d0189.html"
+    ]
+  },
+  {
+    "id": "erj135",
+    "base": "crj200",
+    "maker": "Embraer",
+    "type": "ERJ 135LR",
+    "icao": "E135",
+    "L": 26.33,
+    "S": 20.04,
+    "H": 6.76,
+    "seats": "37",
+    "engine": "AE 3007A3",
+    "N": 2,
+    "B": 0,
+    "color": "226693",
+    "summary": {
+      "zh": "家族最短的 37 座型，尾置雙發，客艙採單側單座的 1+2 配置。",
+      "en": "The shortest member has 37 seats, rear engines and a one-plus-two cabin.",
+      "ja": "最短の37席型。後部双発で、客室は1席と2席の配置。"
+    },
+    "sources": [
+      "https://www.embraer.com/erjs/erj135/en/",
+      "https://www.jetphotos.com/photo/8741410"
+    ]
+  },
+  {
+    "id": "erj140",
+    "base": "crj200",
+    "maker": "Embraer",
+    "type": "ERJ 140LR",
+    "icao": "E140",
+    "L": 28.45,
+    "S": 20.04,
+    "H": 6.76,
+    "seats": "44",
+    "engine": "AE 3007A1/3",
+    "N": 2,
+    "B": 0,
+    "color": "b3342a",
+    "summary": {
+      "zh": "44 座中間型保留 145 的基本翼展，縮短前後機身段。",
+      "en": "A 44-seat intermediate fuselage with the span of the standard 145.",
+      "ja": "標準145と同じ翼幅で前後の胴体を短縮した44席型。"
+    },
+    "sources": [
+      "https://www.embraer.com/erjs/erj140/en/",
+      "https://thepointsguy.com/news/american-retires-embraer-140/"
+    ]
+  },
+  {
+    "id": "erj145",
+    "base": "crj200",
+    "maker": "Embraer",
+    "type": "ERJ 145LR",
+    "icao": "E145",
+    "L": 29.87,
+    "S": 20.04,
+    "H": 6.76,
+    "seats": "50",
+    "engine": "AE 3007A1",
+    "N": 2,
+    "B": 0,
+    "color": "164778",
+    "summary": {
+      "zh": "50 座長機身，這裡展示無大型翼尖小翼的 LR 構型。",
+      "en": "Long 50-seat fuselage in LR configuration without the XR winglets.",
+      "ja": "長胴50席型。XRの大型ウイングレットを持たないLR仕様。"
+    },
+    "sources": [
+      "https://www.embraer.com/media/2q1d040a/erj-emb-145_apm_140.pdf#page=18",
+      "https://aeroxplorer.com/viewphoto.php?id=48382"
+    ]
+  },
+  {
+    "id": "sf34",
+    "base": "dh8a",
+    "maker": "Saab",
+    "type": "340B",
+    "icao": "SF34",
+    "L": 19.73,
+    "S": 21.44,
+    "H": 6.97,
+    "seats": "34",
+    "engine": "GE CT7-9B",
+    "N": 2,
+    "B": 4,
+    "color": "b65324",
+    "summary": {
+      "zh": "低翼與四葉槳，主輪收進發動機短艙。客艙採 1+2 配置。",
+      "en": "Low wing, four blades per engine, nacelle-mounted main gear and three-abreast cabin.",
+      "ja": "低翼と四枚プロペラ、ナセル格納式主脚と横三列の客室。"
+    },
+    "sources": [
+      "https://www.saab.com/products/saab-340",
+      "https://www.jetphotos.com/photo/7300750"
+    ]
+  },
+  {
+    "id": "sb20",
+    "base": "dh8c",
+    "maker": "Saab",
+    "type": "2000",
+    "icao": "SB20",
+    "L": 27.28,
+    "S": 24.76,
+    "H": 7.73,
+    "seats": "50",
+    "engine": "AE 2100A",
+    "N": 2,
+    "B": 6,
+    "color": "195c92",
+    "summary": {
+      "zh": "較長的機身搭配六葉槳與低翼，客艙仍為 1+2。",
+      "en": "Stretched fuselage, six-blade propellers and a low wing with three-abreast seating.",
+      "ja": "長い胴体に六枚プロペラと低翼を組み合わせ、客室は横三列。"
+    },
+    "sources": [
+      "https://www.saab.com/products/saab2000",
+      "https://aeroxplorer.com/viewphoto.php?id=37854"
+    ]
+  },
+  {
+    "id": "f50",
+    "base": "dh8c",
+    "maker": "Fokker",
+    "type": "50",
+    "icao": "F50",
+    "L": 25.25,
+    "S": 29,
+    "H": 8.32,
+    "seats": "50",
+    "engine": "PW125B",
+    "N": 2,
+    "B": 6,
+    "color": "265a86",
+    "summary": {
+      "zh": "高翼渦槳機，六葉槳、細長輪艙及低置水平尾翼是辨識重點。",
+      "en": "High wing with six-blade propellers, long gear nacelles and a low tailplane.",
+      "ja": "高翼、六枚プロペラ、細長い脚格納部と低い水平尾翼が目印。"
+    },
+    "sources": [
+      "https://www.fokkerservices.com/media/3vcjom4m/fsg_fokker-50.pdf#page=5",
+      "https://www.planespotters.net/photo/1715368/d-afko-lufthansa-fokker-50-f27-mark-050"
+    ]
+  },
+  {
+    "id": "f70",
+    "base": "c909",
+    "maker": "Fokker",
+    "type": "70",
+    "icao": "F70",
+    "L": 30.91,
+    "S": 28.08,
+    "H": 8.51,
+    "seats": "80",
+    "engine": "Rolls-Royce Tay 620-15",
+    "N": 2,
+    "B": 0,
+    "color": "199ccc",
+    "summary": {
+      "zh": "與 100 同翼展，機身縮短約 4.62 公尺，機尾設有對開式減速板。",
+      "en": "The fuselage is about 4.62 m shorter than the 100. The tail cone carries split airbrakes.",
+      "ja": "100と同じ翼幅で胴体を約4.62 m短縮。尾端には左右に開くエアブレーキを装備。"
+    },
+    "sources": [
+      "https://www.fokkerservices.com/media/keebp4cf/easa-fokker-f28-type-certificate-data-sheet.pdf#page=25",
+      "https://picryl.com/media/ph-kzc-klm-cityhopper-fokker-f70-at-schiphol-ams-eham-the-netherlands-pic2-4ca82b"
+    ]
+  },
+  {
+    "id": "f100",
+    "base": "c909",
+    "maker": "Fokker",
+    "type": "100",
+    "icao": "F100",
+    "L": 35.53,
+    "S": 28.08,
+    "H": 8.51,
+    "seats": "100",
+    "engine": "Rolls-Royce Tay 650-15",
+    "N": 2,
+    "B": 0,
+    "color": "8c323c",
+    "summary": {
+      "zh": "後置 Tay 雙發和 T 尾之下是對開式尾錐減速板。客艙為 2+3。",
+      "en": "Twin aft Tay engines, T-tail, clamshell tail brakes and a five-abreast cabin.",
+      "ja": "後部のTay双発、T字尾翼、尾端のエアブレーキ、横五列の客室。"
+    },
+    "sources": [
+      "https://www.fokkerservices.com/media/keebp4cf/easa-fokker-f28-type-certificate-data-sheet.pdf#page=21",
+      "https://www.airhistory.net/photo/601984/EC-JRV"
+    ]
+  },
+  {
+    "id": "a320p2f",
+    "base": "a320",
+    "maker": "Airbus",
+    "type": "A320P2F",
+    "icao": "A320",
+    "L": 37.57,
+    "S": 35.8,
+    "H": 11.76,
+    "seats": "0",
+    "engine": "CFM56-5B",
+    "N": 2,
+    "B": 0,
+    "color": "2461ab",
+    "summary": {
+      "zh": "短機身改裝，主甲板可裝十個貨櫃及一個貨盤。",
+      "en": "Short conversion with ten container positions and one pallet position on the main deck.",
+      "ja": "短胴の改造貨物機で主甲板にコンテナ10個とパレット1枚を搭載。"
+    },
+    "sources": [
+      "https://www.elbeflugzeugwerke.com/fileadmin/user_upload/pdf/solutions/freighter-conversion/EFW-Broch-AirbusFreighterConvert-EN.pdf#page=5",
+      "https://aviationweek.com/air-transport/location/first-a320p2f-expected-enter-service-q2"
+    ]
+  },
+  {
+    "id": "a321p2f",
+    "base": "a321",
+    "maker": "Airbus",
+    "type": "A321P2F",
+    "icao": "A321",
+    "L": 44.51,
+    "S": 34.1,
+    "H": 11.76,
+    "seats": "0",
+    "engine": "V2500-A5",
+    "N": 2,
+    "B": 0,
+    "color": "d8a326",
+    "summary": {
+      "zh": "較長貨艙與封閉客門，主甲板最多十四個標準貨位。",
+      "en": "Extended hold with plugged passenger exits and up to fourteen main-deck positions.",
+      "ja": "閉鎖された客室扉と長い貨物室。主甲板は最大14ポジション。"
+    },
+    "sources": [
+      "https://www.elbeflugzeugwerke.com/fileadmin/user_upload/pdf/solutions/freighter-conversion/EFW-Broch-AirbusFreighterConvert-07-Screen-EN.pdf#page=3",
+      "https://www.aviationwire.jp/archives/287628"
+    ]
+  },
+  {
+    "id": "a332p2f",
+    "base": "a332",
+    "maker": "Airbus",
+    "type": "A330-200P2F",
+    "icao": "A332",
+    "L": 58.82,
+    "S": 60.3,
+    "H": 17.39,
+    "seats": "0",
+    "engine": "Trent 700",
+    "N": 2,
+    "B": 0,
+    "color": "1e876c",
+    "summary": {
+      "zh": "短身 A330 客改貨保留客機鼻輪區外型，勿與原生 A330-200F 混淆。",
+      "en": "Short A330 conversion retaining the passenger nose gear contour, unlike the factory freighter.",
+      "ja": "短胴A330の改造型。前脚周囲の形状は旅客型を引き継ぐ。"
+    },
+    "sources": [
+      "https://www.elbeflugzeugwerke.com/fileadmin/user_upload/pdf/solutions/freighter-conversion/EFW-Broch-AirbusFreighterConvert-EN.pdf#page=3",
+      "https://www.planespotters.net/photo/1435668/ez-f429-turkmenistan-airlines-airbus-a330-243-p2f"
+    ]
+  },
+  {
+    "id": "a333p2f",
+    "base": "a333",
+    "maker": "Airbus",
+    "type": "A330-300P2F",
+    "icao": "A333",
+    "L": 63.66,
+    "S": 60.3,
+    "H": 16.79,
+    "seats": "0",
+    "engine": "CF6-80E1",
+    "N": 2,
+    "B": 0,
+    "color": "235e43",
+    "summary": {
+      "zh": "長機身提供較長的主甲板，適合高體積貨物。",
+      "en": "The longer main deck favours high-volume shipments.",
+      "ja": "長い主甲板を生かした容積重視の貨物輸送向け。"
+    },
+    "sources": [
+      "https://www.elbeflugzeugwerke.com/fileadmin/user_upload/pdf/solutions/freighter-conversion/EFW-Broch-AirbusFreighterConvert-EN.pdf#page=3",
+      "https://www.breitflyte.com/post/titan-aviation-leasing-acquires-two-airbus-a330-300p2f-freighters"
+    ]
+  },
+  {
+    "id": "b738bcf",
+    "base": "b738",
+    "maker": "Boeing",
+    "type": "737-800BCF",
+    "icao": "B738",
+    "L": 39.47,
+    "S": 35.79,
+    "H": 12.55,
+    "seats": "0",
+    "engine": "CFM56-7B",
+    "N": 2,
+    "B": 0,
+    "color": "145182",
+    "summary": {
+      "zh": "單走道 NG 改裝，前段大型貨門通向主貨艙，腹艙另裝散貨。",
+      "en": "Converted NG with a large forward main-deck door and separate lower bulk holds.",
+      "ja": "NG旅客機からの改造型。前方の大型貨物扉と床下のばら積み貨物室が特徴。"
+    },
+    "sources": [
+      "https://services.boeing.com/modifications/converted-freighters/737-800-converted-freighter",
+      "https://www.jetphotos.com/photo/10884297"
+    ]
+  },
+  {
+    "id": "b763bcf",
+    "base": "b763",
+    "maker": "Boeing",
+    "type": "767-300BCF",
+    "icao": "B763",
+    "L": 54.94,
+    "S": 47.57,
+    "H": 15.85,
+    "seats": "0",
+    "engine": "CF6-80C2",
+    "N": 2,
+    "B": 0,
+    "color": "4d486c",
+    "summary": {
+      "zh": "客機改裝，保留原機身門框痕跡，和新造的 767-300F 分列。",
+      "en": "Converted passenger airframe with door outlines distinct from the factory-built 767-300F.",
+      "ja": "元旅客機の扉跡を残す改造型。新造の767-300Fとは別に収録。"
+    },
+    "sources": [
+      "https://services.boeing.com/modifications/converted-freighters/767-300-converted-freighter",
+      "https://www.flugzeug-bild.de/bild/flughaefen~schweiz~zurich-zrh/173356/my-freighter-uk67009-boeing-b767-3q8erbcf-msn.html"
+    ]
+  },
+  {
+    "id": "e190f",
+    "base": "e190",
+    "maker": "Embraer",
+    "type": "E190F",
+    "icao": "E190",
+    "L": 36.24,
+    "S": 28.72,
+    "H": 10.57,
+    "seats": "0",
+    "engine": "CF34-10E",
+    "N": 2,
+    "B": 0,
+    "color": "16689a",
+    "summary": {
+      "zh": "E-Jet 客改貨，前段增設大型貨門，主甲板最多容納九個貨盤或貨櫃。",
+      "en": "Converted E-Jet with a forward freight door and up to nine main-deck pallets or containers.",
+      "ja": "E-Jetの改造貨物機。前方に大型貨物扉を設け、主甲板に最大9個のパレットまたはコンテナを搭載。"
+    },
+    "sources": [
+      "https://www.embraer.com/e-freighter/bridges/en/",
+      "https://www.airway.com.br/bridges-air-cargo-recebe-o-primeiro-cargueiro-embraer-e190f-do-mundo/"
+    ]
+  }
+]

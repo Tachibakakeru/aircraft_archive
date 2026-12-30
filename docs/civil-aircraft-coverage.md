@@ -1,10 +1,12 @@
 # 民用機收錄進度
 
-## 本機 v536
+> 2026-12-30 22:55 本機 v539 已補入三組共 23 型，圖鑑共 291 型，未推送。以下保留盤點當時基準，後續排程請先扣除[本批逐型清單](civil539.md)。
 
-本機共 268 型，含 266 型機體和兩個概念示意，均有 3D。已推送至 CJ1–CJ4（11f3134）共 265 型。本輪三型留在本機驗收。
+## 已推送 v537
 
-[機型家族頁](../variants.html) 分為 12 區，268 型各有一個模型連結。原先未連結的 46 個候選名稱已處理，現役原廠型錄另行比對。
+本機共 268 型，含 266 型機體和兩個概念示意，均有 3D。Citation X、X+、C909 客改貨及 40 型反推支座修正已隨 ff6b4c2 推送。
+
+[機型家族頁](../variants.html) 分為 12 區，268 型各有一個模型連結。原先未連結的 46 個候選名稱已處理，下一輪見[民用機型錄盤點與選批](civil-catalog-review.md)。
 
 | 批次 | 已加入 | 補充 |
 |---|---|---|
@@ -50,13 +52,8 @@
 
 其他可再核對的歷史衍生型（不計入上表）：[澳航 707-138／138B](https://707.adastron.com/qantas/138-length.htm)、晚期 -320B Advanced、另系列的 720／720B。-138 與 -138B 的短機身差異已標在相關機型介紹。[727-200C](https://www.aircraftrecognitionguide.com/boeing-727) 的個別機歷與原廠配置仍缺交叉佐證，不能由一張後期客改貨照片推定原始型號。
 
-## 再查原廠現役型錄
+## 2026-12-30 原廠型錄盤點
 
-初查以下來源。這些是線索，沒有加入圖鑑數字。仍需逐廠核對含通航、公務機、旋翼及其他製造商的現役產品。
+[民用機增補候選](civil-catalog-review.md) 含 106 個型號或方案，另外列歷史支援、選配、實機待核與非原廠線索。候選不計入圖鑑總數。首批建議、支線和客改貨三種排法供選擇。
 
-- [ATR 42-600](https://www.atr-aircraft.com/regional-mobility/regional-aircraft/atr-42-600/) 已於 v512 收錄。
-- [De Havilland Canada Twin Otter Classic 300-G](https://dehavilland.com/wp-content/uploads/2025/03/DHC_Twin_Otter_300-G_WHEELS_Spec_Sheet_v1_DIGITAL.pdf) 與現有 Series 400 分開核對。
-- [Airbus 客機](https://www.airbus.com/en/products-services/commercial-aircraft/passenger-aircraft) 的長程選配及 [Airbus 貨機](https://www.airbus.com/en/products-services/commercial-aircraft/freighter) 的 A320P2F、A321P2F、A330P2F。
-- [Boeing Converted Freighters](https://services.boeing.com/modifications/converted-freighters) 的 737-800BCF、767-300BCF，需和原生貨機區分。
-
-新型驗收須同時包括實機規格和照片、獨立外型與艙內差異、三語及來源、可動細節、起飛、站內 JSON、Blender、GLB、接觸紀錄、縮圖、剪影、家族及對比入口。已推送的 v532 與本機 v533–536 分開追蹤。
+新型驗收須同時包括實機規格和照片、獨立外型與艙內差異、三語及來源、可動細節、起飛、站內 JSON、Blender、GLB、接觸紀錄、縮圖、剪影、家族及對比入口。
