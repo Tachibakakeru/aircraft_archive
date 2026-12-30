@@ -31,7 +31,7 @@ const CockpitDrag = (() => {
         x=e.clientX;y=e.clientY;
       }
       last=e.timeStamp;
-      if(stroke?.action!=="steer"&&!stroke?.foot)return false;
+      if(!["steer","yaw_trim","yawtrim"].includes(stroke?.action)&&!stroke?.foot)return false;
       const units=e.deltaMode===1?32:e.deltaMode===2?100:1;
       const delta=clamp(e.deltaY*units,-100,100)*.001;
       step(delta*(Math.sign(stroke.y)||1),stroke.action);
@@ -41,6 +41,7 @@ const CockpitDrag = (() => {
   function axis(action,joint,point,camera,width,height,sign){
     // For an end-on plunger or a very short switch throw use a consistent
     // control convention instead of amplifying tiny perspective errors.
+    if(action==="yaw_trim"||action==="yawtrim")return [1,0];
     if(action==="reverse")return [0,1];
     if(action==="toga")return [0,-1];
     const down=["flaps","spoilers","blind","hoist","table","tray","vent","display"].includes(action);

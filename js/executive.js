@@ -1,6 +1,6 @@
 // Cutaway, in metres. Share the exterior flight controls but keep its
 // geometry out of the flight deck, so looking outside never crosses a shell.
-function createExecutive(id, title, renderer, flight, power, command, enter, leave, interiorType, readJson, rightSign=1, ground=null) {
+function createExecutive(id, title, renderer, flight, power, command, enter, leave, interiorType, readJson, rightSign=1, ground=null, trimKit=null, inspectTrim=null) {
   const airliner=interiorType==="airliner",rotor=interiorType==="rotor",archive=interiorType==="archive";
   const ga=interiorType==="ga"||archive;
   const custom=rotor||ga;
@@ -8,6 +8,8 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
   const cyclic=rotor ? {ailerons:{now:0,target:0},elevators:{now:0,target:0}} : {};
   const delta=archive&&id==="concorde";
   const inputs=rotor ? {...flight,...cyclic} : delta ? {...flight,elevators:flight.elevons} : ga ? {...flight} : flight;
+  let rudderStation,trimIndex=-1;
+  const trimKey=trimKit?.key;
   let quadrant,thrustUI;
   function send(key,value){
     if(quadrant&&["power","reverse","toga"].includes(key)){
@@ -121,6 +123,15 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     }
   }
   addSliders(channels);
+  const trimWords=["方向舵配平","Rudder trim","方向舵トリム"];
+  const trimBar=make(actions,"div","ex-taxi");
+  trimBar.hidden=true;
+  if(trimKey){
+    addSliders([[trimKey,trimWords]]);
+    trimBar.append(sliders[trimKey][0].parentNode);
+    button(trimBar,["回中","Neutral","中立"],()=>send(trimKey,0));
+    button(trimBar,["尾翼","Tail","尾翼"],()=>{close();inspectTrim();});
+  }
   if(custom)button(lever,["桿與腳蹬置中",ga?"Centre controls & pedals":"Centre cyclic & pedals","桿・ペダル中立"],()=>{
     for(const key of ["ailerons","elevators",rotor?"yaw":"rudder","steer"])if(key!=="steer"||inputs.steer)send(key,0);
   });
@@ -187,6 +198,11 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     if(thrustUI&&!thrustUI.rail.hidden&&showIntro&&!tip.hidden){
       tip.textContent=lang("上推加速，按鍵可點按或拖曳","Push forward for power · tap or drag a switch","前へ動かして加速・ボタンはタップまたはドラッグ")
         +(model.thrust.reverse!=="none"?lang("，向下拉動反推桿"," · pull down for reverse","・下に引いて逆推力"):"");
+    }
+    if(index===trimIndex){
+      caption.textContent=lang("左右拖曳配平 · 行程示意","Drag L/R · Illustrative travel","左右にドラッグ・動作例");
+      tip.hidden=true;
+      return;
     }
     if(!taxi.hidden){
       if(pedalViews.has(index)){
@@ -495,6 +511,13 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       draw.plane.userData.action="screen";
       draw.plane.userData.nr=rotor&&showsRotorSpeed(panel.kind);
     }
+    if(trimKey){
+      rudderStation=makeRudderStation(trimKit,root,pool);
+      trimIndex=m.views.length;
+      labels[trimIndex]=trimWords;
+      tabs[trimIndex]=button(nav,trimWords,()=>open(trimIndex));
+      m.views.push(rudderStation.view);
+    }
     executiveApron(scene,rotor);
   }
   function orient(){
@@ -509,6 +532,11 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     light.position.set(view.eye[0],view.eye[1]+.12,view.eye[2]-.07);
     eye.position.copy(camera.position);
     eye.intensity=pedalViews.has(index) ? .78 : .25;
+  }
+  async function openTrim(){
+    if(!trimKey)return;
+    if(!model){await open(0);if(!active)return;}
+    if(model)await open(trimIndex);
   }
   async function open(i){
     if(!Number.isInteger(i)||i<0||(model&&i>=labels.length))return;
@@ -564,9 +592,12 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     if(freight)doors.get("main_cargo").hidden=index<5||index===10||index>=11;
     fold.hidden=freight ? true : model.trayView!=null ? index!==model.trayView : custom||index!==7;
     for(const motion of Object.values(cabinParts))motion.button.hidden=index!==motion.view;
+    trimBar.hidden=index!==trimIndex;
+    if(index===trimIndex)lever.hidden=true;
     updateLabels();lights();orient();
     const url=new URL(location.href);
     if(airliner||custom)url.searchParams.delete("cabin");
+    url.searchParams.delete("trimdeck");
     url.searchParams.set(urlKey,index+1);
     history.replaceState(null,"",url);
   }
@@ -615,7 +646,9 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
         if(initial!==null&&initial===system)toggleSystem();
       }};
     }
-    return CockpitDrag.start(hit,camera,r.width,r.height,getStroke);
+    const stroke=CockpitDrag.start(hit,camera,r.width,r.height,getStroke);
+    if(trimKey&&stroke?.action===trimKey)stroke.side=rudderStation.side(hit.point);
+    return stroke;
   }
   function getStroke(key){
     if(quadrant&&key==="power")return [quadrant.status().lever,0,1];
@@ -723,11 +756,18 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
   surface.onpointerup=surface.onpointercancel=surface.onlostpointercapture=e=>{
     if(!fingers.delete(e.pointerId))return;
     const action=drag.stroke?.action;
+    const side=drag.stroke?.side;
     const tap=e.type==="pointerup"&&!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<=4;
     drag=fingers.size ? {...fingers.values().next().value,yaw,pitch,moved:true} : null;
     describe(null);
     if(!tap||!model||!action)return;
     if(action==="rudder"&&pedalViews.has(index)){send("rudder",0);return;}
+    if(action===trimKey){
+      // Tap on the appropriate side of a spring-return switch for fine steps.
+      if(side&&["selector","switch"].includes(trimKit.style))
+        send(trimKey,limit(inputs[trimKey].target+.01*side,-1,1));
+      return;
+    }
     if(action==="steer")send("steer",0);
     if(action==="table"||action==="vent")toggleTable();
     if(cabinParts[action])togglePart(cabinParts[action]);
@@ -764,6 +804,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
   },{passive:false});
   function draw(dt){
     if(!active||!model)return false;
+    if(rudderStation)rudderStation.update(inputs[trimKey].now,dt,drag?.stroke?.action===trimKey);
     const view=model.views[index];
     const aspect=innerWidth/innerHeight;
     camera.rotation.set(pitch,yaw,0,"YXZ");
@@ -836,7 +877,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     renderer.render(scene,camera);
     return true;
   }
-  return {open,draw,stepThrust:dt=>quadrant?.tick(dt),syncThrust:()=>quadrant?.sync(),get active(){return active;}};
+  return {open,openTrim,draw,stepThrust:dt=>quadrant?.tick(dt),syncThrust:()=>quadrant?.sync(),get active(){return active;}};
 }
 
 

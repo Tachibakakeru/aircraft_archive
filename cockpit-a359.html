@@ -52,6 +52,7 @@
     <button class="ed-entry" id="overhead" aria-pressed="false">頂板</button>
     <button class="ed-entry" id="lateral" aria-pressed="false">機長側台</button>
     <button class="ed-entry" id="right-side" aria-pressed="false">副駕駛側台</button>
+    <a href="viewer.html?model=a359&amp;trimdeck=1" id="yaw-station">方向舵配平</a>
     <a href="models/glb/a359-cockpit.glb?v=9" download>GLB ↓</a>
     <span id="deck-status" role="status"></span>
   </footer>
@@ -64,7 +65,7 @@
   </details>
 </main>
 <script src="js/thrust.js?v=498"></script>
-<script src="js/cockpit-drag.js?v=508"></script>
+<script src="js/cockpit-drag.js?v=542"></script>
 <script src="js/a359-instruments.js?v=498"></script>
 <script>
   const deck = document.getElementById("deck");
@@ -72,6 +73,7 @@
   const labels = {
     exterior: phrase("← A350-900 機型頁","← A350-900 exterior","← A350-900 機体"),
     "deck-title": phrase("A350-900 駕駛艙","A350-900 flight deck","A350-900 コックピット"),
+    "yaw-station": phrase("方向舵配平","Rudder trim","方向舵トリム"),
     observer: phrase("全座艙","Overview","全体"),
     captain: phrase("機長座位","Captain’s seat","機長席"),
     runway: phrase("前方跑道","Runway ahead","前方滑走路"),
@@ -375,6 +377,7 @@
       const combined=current["captain-"+axis]+current["officer-"+axis];
       pose.set(channel,Math.max(-1,Math.min(1,combined/100)));
     }
+    document.getElementById("yaw-station").hash=pose.toString();
     document.getElementById("exterior").hash=pose.toString();
     instruments?.update(current);
   }

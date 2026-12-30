@@ -26,7 +26,7 @@
 .ex-room.view-selecting :is(.ex-actions,.ex-tip) {visibility:hidden}
 .ex-room .ex-actions {bottom:calc(max(6px,env(safe-area-inset-bottom)) + var(--strip-h,52px) + 6px)}
 .ex-taxi {display:flex; align-items:center; justify-content:center; width:min(460px,100%); gap:6px}
-.ex-taxi label {display:grid; grid-template-columns:1fr auto; align-items:center; flex:1; padding:5px 10px 0; gap:0 8px}
+.ex-taxi label {min-width:0;display:grid; grid-template-columns:1fr auto; align-items:center; flex:1; padding:5px 10px 0; gap:0 8px}
 .ex-taxi input {grid-row:2;grid-column:1/-1; width:100%; margin:0; height:44px; accent-color:#8dcfff; touch-action:none}
 .ex-taxi output {color:#a2fbe3; font:12px var(--mono)}
 .ex-taxi button {background:#84ceff22; min-height:44px}
@@ -66,8 +66,8 @@
   .axis-compact .axis-rail label,.axis-compact .axis-rail input {margin:0}
   .axis-compact .axis-rail input {height:44px; touch-action:none}
   .axis-compact .axis-slot {min-width:0}
-  .axis-compact .axis-rail [data-inspect-control] {grid-column:1/-1; color:var(--amber)}
-  body.axis-adjusting .axis-rail [data-inspect-control] {visibility:hidden}
+  .axis-compact .axis-rail :is([data-inspect-control],[data-trim-station]) {grid-column:1/-1; color:var(--amber)}
+  body.axis-adjusting .axis-rail :is([data-inspect-control],[data-trim-station]) {visibility:hidden}
   .axis-compact .axis-slot .model-speed-field {font-size:12px}
   body:has(.axis-compact[open]) .v-header :is(.v-header-right,.brand > :not(h1,.back)) {visibility:hidden;pointer-events:none}
   body.axis-adjusting :is(.v-header,#hotspots,.ex-head,.ex-strip,.ex-tip,.viewer-dock,.axis-compact>summary) {visibility:hidden}

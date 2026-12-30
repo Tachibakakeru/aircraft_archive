@@ -89,6 +89,7 @@ function checkReverse(id,state,pivots,apply,rotors){
 const {coupledControl}=new Function(block('function coupledControl','function fail(')+'return {coupledControl}')();
 let fixed=0, trailCount=0;
 const expectations={b752:9.6,b741:45,b742:45,b743:45,b74s:45,b744:45,a342:14,a343:14,a345:14,a346:14,a380:11,b762:-17,b763:-17,b764:-17,b772:13,b773:13,b772er:13,b77l:13,b77w:13,b788:11,b789:11,b701:9,b701b:9,b702:9,b703:9,b707:9,b703c:9,b704:9,dc1010:6.4,dc1040:6.4,dc10:6.4,md11:6.4,a332:14,a333:14,b753:9.6,beluga:10,b748:45,b779:13,b77f:13,b78x:11,b763f:-17,a338:14,a339:14,a359:-9,a35k:4,concorde:-8,dreamlifter:45};
+const kit=JSON.parse(fs.readFileSync("models/yaw-kit.json"));
 const fleet=JSON.parse(fs.readFileSync("data/fleet.json")).aircraft;
 const selected=new Set(process.argv.slice(3));
 for (const id of selected) assert(fleet.some(m=>m.id===id),"unknown type "+id);
@@ -102,6 +103,7 @@ for (const {id} of fleet){
     continue;
   }
   const model=JSON.parse(fs.readFileSync(path));
+  flight.installYaw(model,kit[id]);
   const {airplane,support,smooth,manualFrame,setEngineSpeed,setChannel,articulation,applyDeploy,pivotById,engineRotors,btnTakeoff,frame,stopTakeoff,animateRotor,towLine,duration,preflight}=build(THREE,flight,id,model,JSON.parse(fs.readFileSync("data/"+id+".json")).parts);
   if (model.meta.flightFlapLimit) {
     const max=model.meta.flapDegrees, limit=model.meta.flightFlapLimit;
@@ -125,7 +127,7 @@ for (const {id} of fleet){
   }
   if (model.meta.cabinSection){
     const config=model.meta.cabinSection;
-    const views=model.meta.equipmentViews.map(v=>v.label.en);
+    const views=model.meta.equipmentViews.filter(v=>!v.control).map(v=>v.label.en);
     const hatRack=["dc91","dc92","dc9","dc94","b701","b701b","b702","b703","b707","b703c","b704"].includes(id);
     assert.equal(views.includes("Hat rack"),hatRack,id);
     assert.equal(views.length,4+(config.bin||hatRack?1:0)+(config.upper?2:0),id);
@@ -174,20 +176,23 @@ for (const {id} of fleet){
     for(let j=0;j<320;j++) manualFrame();
     assert(poses.every((p,j)=>p.quaternion.angleTo(before[j])<1e-4),id+" did not reclose");
     console.log(id,articulation.gear ? "main cargo cycle" : "fixed-gear cargo cycle");
-  } else if (model.meta.equipmentViews?.some(v=>v.control==="yaw_trim")){
-    const view=model.meta.equipmentViews.find(v=>v.control==="yaw_trim");
+  }
+  if (kit[id]){
+    const trim=kit[id].key;
+    const view=model.meta.equipmentViews.find(v=>v.control===trim);
     const pivot=pivotById[view.hinge];
-    assert(pivot && view.reference.length>=2 && articulation.yaw_trim,id+" trim inspection");
+    assert(pivot && view.reference.length>=2 && articulation[trim],id+" trim inspection");
     const point=new THREE.Vector3(...view.reference[view.reference.length>>1]).sub(pivot.userData.base);
     const initial=point.z;
     for(const target of [-1,-.5,0,.5,1,0]){
-      setChannel("yaw_trim",target);
+      setChannel(trim,target);
       for(let i=0;i<160;i++)manualFrame();
       const dz=point.clone().applyQuaternion(pivot.quaternion).z-initial;
-      assert(Math.abs(articulation.yaw_trim.now-target)<.001,id+" trim slider");
+      assert(Math.abs(articulation[trim].now-target)<.001,id+" trim slider");
       assert(target ? dz*target*(model.meta.yawBias?1:-1)>0 : Math.abs(dz)<1e-5,id+" trim direction");
     }
-  } else if (!model.meta.cabinSection && model.meta.equipmentViews){
+  }
+  if (!convertible && !model.meta.freightChannel && !model.meta.cabinSection && model.meta.equipmentViews?.some(v=>!v.control)){
     if (model.meta.loadPanel){
       require('./check_load_panel.cjs')(THREE,model,pivotById,articulation,setChannel,manualFrame);
     }

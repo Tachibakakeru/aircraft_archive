@@ -24,6 +24,7 @@ const makeRig=Function("THREE","FlightControls","MODEL_ID","MODEL",[
   "return {articulation,pivotById,applyDeploy,airplane,ground};"
 ].join("\n"));
 const vector=a=>new THREE.Vector3(...a);
+const kit=load("models/yaw-kit.json");
 const keys=process.argv.length>3?process.argv.slice(3):load("data/fleet.json").aircraft.map(a=>a.id);
 function probe(s,node){
   // Extreme mesh vertices in the rest pose. The nose points down +X,
@@ -56,6 +57,7 @@ function probe(s,node){
 }
 function audit(id){
   const model=load("models/"+id+".json");
+  flight.installYaw(model,kit[id]);
   const {articulation:channels,pivotById:nodes,applyDeploy,airplane}=makeRig(THREE,flight,id,model);
   const joints=model.surfaces.map(s=>{
     const n=nodes[s.id];

@@ -256,6 +256,8 @@ const FlightControls=(()=>{
       if(slot.firstChild){
         choices[index].after(rows[index]);
         const inspect=rail.querySelector("[data-inspect-control]");
+        const deck=rail.querySelector("[data-trim-station]");
+        if(deck)rows[index].after(deck);
         if(inspect)rows[index].after(inspect);
       }
       rail.hidden=true;
@@ -268,7 +270,11 @@ const FlightControls=(()=>{
       picker.hidden=true;
       slot.append(rows[index]);
       const inspect=picker.querySelector('[data-inspect-control="'+rows[index].querySelector("input").dataset.control+'"]');
-      if(inspect)rail.append(inspect);
+      if(inspect){
+        const deck=picker.querySelector('[data-trim-station="'+inspect.dataset.inspectControl+'"]');
+        rail.append(inspect);
+        if(deck)rail.append(deck);
+      }
       rail.hidden=false;
     }
     function layout(){
@@ -317,7 +323,7 @@ const FlightControls=(()=>{
       toggle.setAttribute("aria-label",lang("切換視角","Select view","視点を選択")+" · "+toggle.textContent);
       for(const [j,tab] of tabs.entries()){
         if(j>=count){tab.hidden=true;continue;}
-        const equipment=/tiller|steering|thrust|quadrant|throttle|go.around|pedals?|stick|yoke|reverse|反推|推力|側桿|手輪|腳蹬|操縱桿|駕駛盤/i.test(labels[j].join(" "));
+        const equipment=/rudder trim|tiller|steering|thrust|quadrant|throttle|go.around|pedals?|stick|yoke|reverse|反推|推力|側桿|手輪|腳蹬|操縱桿|駕駛盤/i.test(labels[j].join(" "));
         const cockpit=j<5||/pilot|officer|cockpit|engineer|instrument|overhead panel|窗側設備|儀表|頂板|駕駛/.test(labels[j].join(" "));
         const group=groups[equipment?1:cockpit?0:2];
         if(tab.parentNode!==group.section)group.section.append(tab);
@@ -354,5 +360,31 @@ const FlightControls=(()=>{
     document.body.classList.add("axis-adjusting");
   },true);
   for(const name of ["pointerup","pointercancel","blur"])window.addEventListener(name,release);
-  return {parts,views,rightSign,surfaceSigns,cockpitAxes,rollTravel,taxiView,axleTravel,pedalSetup,pedalSides,linkedInput};
+  // The overlay leaves the source geometry and historical export files intact.
+  function installYaw(model,kit){
+    if(!kit||model.meta.rudderStation)return;
+    if(kit.replace){
+      const [parent,index,name]=kit.replace;
+      const r=model.surfaces.find(s=>s.id===parent);
+      if(r?.e[index]?.name!==name||model.surfaces.some(s=>s.id===kit.tab.id))
+        throw Error("Rudder blade no longer matches trim overlay");
+      r.e.splice(index,1,...kit.fixed);
+      model.surfaces.push(kit.tab);
+    }
+    const tab=kit.mode==="tab";
+    if(!tab)model.meta.yawBias=kit.mode==="spring" ? .22 : .30;
+    let control=model.controls.find(c=>c.id===kit.key);
+    if(!control){
+      const label=tab ? {zh:"方向舵配平片",en:"Rudder trim tab",ja:"方向舵トリムタブ"} :
+        {zh:"方向舵配平",en:"Rudder trim",ja:"方向舵トリム"};
+      control={id:kit.key,label,min:-1,max:1,step:.01};
+      model.controls.splice(model.controls.findIndex(c=>c.id==="rudder")+1,0,control);
+    }
+    const views=model.meta.equipmentViews??=[];
+    if(!views.some(v=>v.control===kit.key)){
+      views.push({...kit.view,control:kit.key,label:control.label});
+    }
+    model.meta.rudderStation=kit;
+  }
+  return {installYaw,parts,views,rightSign,surfaceSigns,cockpitAxes,rollTravel,taxiView,axleTravel,pedalSetup,pedalSides,linkedInput};
 })();

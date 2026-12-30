@@ -352,8 +352,12 @@ function loadData(){
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetchViewerJson(`models/${MODEL_ID}.json?v=541`).catch(() => null)
-]).then(([DATA, MODEL]) => init(DATA, MODEL || { parts: {}, anchors: {}, meta: {} }))
+  fetchViewerJson(`models/${MODEL_ID}.json?v=541`).catch(() => null),
+  fetchViewerJson("models/yaw-kit.json?v=542").then(rows=>rows[MODEL_ID]).catch(e=>console.warn("Trim kit unavailable",e))
+]).then(([DATA, MODEL, kit]) => {
+  if(MODEL) FlightControls.installYaw(MODEL,kit);
+  init(DATA, MODEL || { parts: {}, anchors: {}, meta: {} });
+})
   .catch(error => {
     console.error("Viewer initialization failed",MODEL_ID,error);
     fail(I18N.t("viewer.loaderror").replace("{id}", MODEL_ID));
@@ -1081,7 +1085,7 @@ function init(DATA, MODEL){
     hemi.color.setHex(sp.hemi[0]); hemi.groundColor.setHex(sp.hemi[1]); hemi.intensity = sp.hemi[2];
     key.color.setHex(sp.key[0]); key.intensity = sp.key[1]; key.position.set(...sp.key[2]);
     rim.color.setHex(sp.rim[0]); rim.intensity = sp.rim[1];
-    if (cabin && equipmentView){
+    if (cabin && equipmentView && !equipmentView.control){
       hemi.color.setHex(0xf4f9ff);
       hemi.groundColor.setHex(0x536780);
       hemi.intensity=.68;
@@ -1153,7 +1157,7 @@ function init(DATA, MODEL){
   const inspectionLight = MODEL.meta?.equipmentViews ? new THREE.PointLight(0xfff5e6, 0, 2.1) : null;
   if (inspectionLight) scene.add(inspectionLight);
   // Reference follows the parent (including pedal input), never the tab itself.
-  const yawView = MODEL.meta?.equipmentViews?.find(v=>v.control==="yaw_trim" && v.reference);
+  const yawView = MODEL.meta?.equipmentViews?.find(v=>["yaw_trim","yawtrim"].includes(v.control) && v.reference);
   let neutralLine=null;
   if (yawView) {
     const joint=pivotById[yawView.hinge];
@@ -1175,10 +1179,10 @@ function init(DATA, MODEL){
     if (hovered && hovered!==selected) setEmissive(hovered,0x000000,0);
     hovered = null;
     canvas.classList.remove("hovering");
-    station?.show(view);
+    station?.show(view?.control ? null : view);
     if (cabin) {
-      for (const mesh of cabinMeshes) mesh.visible=!!view;
-      cabin.show(view);
+      for (const mesh of cabinMeshes) mesh.visible=!!view && !view.control;
+      cabin.show(view?.control ? null : view);
       applyScene();
     }
     document.body.classList.toggle("equipment-inspection", !!view);
@@ -1205,7 +1209,7 @@ function init(DATA, MODEL){
     phi = Math.max(0.25, Math.min(Math.PI - 0.35, phi));
     // A panned inspection can focus on a cockpit control or a small tab.
     // Keep the original orbit limit when centred on the whole aircraft.
-    const inside = cabin && equipmentView && !takeoff && !walk;
+    const inside = cabin && equipmentView && !equipmentView.control && !takeoff && !walk;
     const lens = inside ? equipmentView.camera[2] : 0;
     const minRadius = inside ? lens*.37 : equipmentView && !takeoff ? .142 : detailZoom && panOffset.lengthSq() > 0 ? .4 : RAD_MIN;
     radius = Math.max(minRadius, Math.min(inside ? lens*1.45 : radiusMax, radius));
@@ -1365,7 +1369,7 @@ function init(DATA, MODEL){
     return cabin.hit(raycaster);
   }
   function hoverCheck(e){
-    if (cabin && equipmentView){
+    if (cabin && equipmentView && !equipmentView.control){
       canvas.classList.toggle("hovering",!!cabinHit(e.clientX,e.clientY));
       return;
     }
@@ -1383,7 +1387,7 @@ function init(DATA, MODEL){
   }
 
   function pickAt(cx, cy){
-    if (cabin && equipmentView){
+    if (cabin && equipmentView && !equipmentView.control){
       cabinHit(cx,cy)?.();
       return;
     }
@@ -1870,10 +1874,10 @@ function init(DATA, MODEL){
     const tgt = e.target;
     if (tgt && tgt.closest && tgt.closest("input, textarea, select")) return;
     if (e.altKey || e.ctrlKey || e.metaKey) return;
-    if (cabin && equipmentView && ["ArrowLeft","ArrowRight","Escape","r","R"].includes(e.key)){
+    if (cabin && equipmentView && !equipmentView.control && ["ArrowLeft","ArrowRight","Escape","r","R"].includes(e.key)){
       e.preventDefault();
       if (e.key.startsWith("Arrow")){
-        const views=MODEL.meta.equipmentViews;
+        const views=MODEL.meta.equipmentViews.filter(v=>!v.control);
         const i=views.indexOf(equipmentView)+(e.key==="ArrowLeft" ? -1 : 1);
         document.querySelectorAll("[data-equipment-view]")[(i+views.length)%views.length].click();
       } else {
@@ -1931,9 +1935,9 @@ function init(DATA, MODEL){
     const p = new URLSearchParams();
     if (!GROUPED_CONTROLS) p.set("controls", "classic");
     p.set("model", MODEL_ID);
-    if (equipmentView?.control) p.set("inspect",equipmentView.control);
+    if (equipmentView?.control) p.set("inspect",equipmentView===yawView?"yaw_trim":equipmentView.control);
     if (selectedPartId) p.set("part", selectedPartId);
-    if (cabin && equipmentView) {
+    if (cabin && equipmentView && !equipmentView.control) {
       p.set("cabin",MODEL.meta.equipmentViews.indexOf(equipmentView)+1);
       history.replaceState(null, "", `?${p.toString()}`);
       return;
@@ -2321,7 +2325,7 @@ function init(DATA, MODEL){
         pauseViewForControls();
         deselect();
         airplane.rotation.y = 0;
-        if (view.panel || MODEL.meta?.freightChannel || cabin) closeViewPanels(button);
+        if (!view.control && (view.panel || MODEL.meta?.freightChannel || cabin)) closeViewPanels(button);
         if (cabin) setPan(false);
         if (view.control) {
           const range=channelInputs.get(view.control).slider;
@@ -2338,6 +2342,14 @@ function init(DATA, MODEL){
         applyCamera();
         updateURL();
       });
+      if(view===yawView && MODEL.meta.rudderStation){
+        const link=document.createElement("button");
+        link.type="button";
+        link.dataset.trimStation=view.control;
+        link.addEventListener("click",()=>executive?.openTrim());
+        labels.push([link,{zh:"駕駛艙 · 方向舵配平",en:"Flight deck · Rudder trim",ja:"操縦室 · 方向舵トリム"}]);
+        channelInputs.get(view.control).slider.closest("label").after(link);
+      }
       labels.push([button, view.control ? {zh:"近看 · "+view.label.zh+"（虛線為中立）", en:"View · "+view.label.en+" (dashes = neutral)", ja:"拡大 · "+view.label.ja+"（破線は中立）"} :
         {zh:"近看 · "+view.label.zh, en:"View · "+view.label.en, ja:"拡大 · "+view.label.ja}]);
       if (view.control) channelInputs.get(view.control).slider.closest("label").after(button);
@@ -2802,10 +2814,11 @@ function init(DATA, MODEL){
       pauseViewForControls();
       deselect();
       closeViewPanels(document.getElementById("executive-open"));
-    },updateURL, DATA.interior,fetchViewerJson,steeringSign,ground
+    },updateURL, DATA.interior,fetchViewerJson,steeringSign,ground,MODEL.meta.rudderStation,inspectTrim
   ) : null;
   const roomParam = ["airliner","rotor","ga","archive"].includes(DATA.interior) ? "interior" : "cabin";
-  if (executive && params.has(roomParam)) executive.open(Number(params.get(roomParam))-1);
+  if (executive && params.has("trimdeck") && yawView) executive.openTrim();
+  else if (executive && params.has(roomParam)) executive.open(Number(params.get(roomParam))-1);
   else if (cabin && params.has("cabin")) {
     const index = Number(params.get("cabin"))-1;
     document.querySelectorAll("[data-equipment-view]")[index]?.click();
@@ -2827,9 +2840,11 @@ function init(DATA, MODEL){
   resize();
 
   applyDeploy();  // Some gear doors are open at the neutral (gear-down) pose.
-  if (yawView && params.get("inspect")==="yaw_trim" && !params.has("interior") && !params.has("cabin")){
-    const button=document.querySelector('[data-inspect-control="yaw_trim"]');
-    button.closest(".model-controls").open=true;
+  if (yawView && !params.has("trimdeck") && params.get("inspect")==="yaw_trim" && !params.has("interior") && !params.has("cabin")) inspectTrim();
+  function inspectTrim(){
+    const button=document.querySelector(`[data-inspect-control="${yawView.control}"]`);
+    const details=document.querySelector(".model-controls");
+    details.open=true;
     const group=button.closest(".model-controls-group");
     if(group)group.open=true;
     button.click();

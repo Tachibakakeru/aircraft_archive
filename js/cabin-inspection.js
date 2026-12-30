@@ -3,7 +3,7 @@
 function createCabinInspection(model, body, articulation, setChannel, labels, translate, pivots, name) {
   const config = model.meta.cabinSection;
   const trayPivot = pivots.lift_tray;
-  const views = model.meta.equipmentViews;
+  const views = model.meta.equipmentViews.filter(v=>!v.control);
   const bar = document.createElement("div");
   bar.className = "cabin-inspection";
   bar.hidden = true;
