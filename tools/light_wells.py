@@ -126,6 +126,8 @@ def fairings(model,side,tag,x,r,track,z,wide,leg,wp,chord,M):
     def shoe(name,key,rect,gap=0,shift=0):
         pts=[(x+dx,side*(end+gap),floor-(end-y)+shift) for dx,y in rect]
         d.extrude(name+' '+tag,pts,(0,.009,0),'control','gear',key)
+    # 750: split the two leaves inboard of the inner tyre, for its full sweep.
+    if model in ('c750','c750p'):outer=min(outer,track/2-1.08*r)
     toe=outer+.008 if paired or telescopes else max(hub+.51*r,end-floor+.073)
     top=end-.005
     rect=[(-b,top),(b,top),(b,toe),(-b,toe)]

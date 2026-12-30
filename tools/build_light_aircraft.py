@@ -41,6 +41,7 @@ TURBOPROP = ID in ("m500","m700","tbm910","tbm960","pc12pro","denali")
 PILOT = ID == "pilot100i"
 BON = ID == "bonanza"
 XL = ID == "citationxls"
+XJET = ID in ("c750","c750p")
 LONG = ID == "citationlong"
 WIDE = JET and not (XL or SMALL)
 TWIN_MAIN = WIDE or ID == 'pc24'
@@ -211,6 +212,11 @@ def citation_pane(u,v,front):
 def panel(label, outline, side, part, j=None, mat="glass", off=0.019):
     # Round each corner on the parametric skin, then interpolate across the
     # panel so glazing does not sink below the curved cabin.
+    if XJET and part=='windshield':
+        # 750: low sill, swept windscreen post, small aft quarter light.
+        outline=([(1.638,1.544),(1.901,.764),(2.276,.328),(2.742,.681),(2.547,1.546)] if label.startswith("Windshield")
+            else [(2.314,.301),(2.786,.678),(3.143,.61),(3.156,.225)] if label.startswith("Cockpit")
+            else [(3.197,.221),(3.186,.603),(3.483,.559),(3.56,.215)])
     cj_pane=CJ and part=="windshield"
     if cj_pane:
         outline=[(0,0),(1,0),(1,1),(0,1)]
@@ -379,6 +385,8 @@ def citation_stair(s0,s1,key):
 def citation_lines(side, doors, stations):
     """Wrap the cheat lines around the actual oval, clipping at both door jambs."""
     style = {
+        "c750": ((-.326,.061,"blue"),(-.232,.012,"gold"),(-.40,.009,"trim")),
+        "c750p": ((-.335,.104,"blue"),(-.202,.029,"trim"),(-.481,.018,"gold")),
         "cj1": ((-.352,.026,"blue"),(-.299,.012,"gold")),
         "cj2": ((-.414,.046,"blue"),(-.338,.009,"gold"),(-.308,.009,"blue")),
         "cj3": ((-.342,.031,"blue"),(-.28,.011,"trim"),(-.239,.018,"gold")),
@@ -394,13 +402,14 @@ def citation_lines(side, doors, stations):
             rows=[]
             for s in span(l+inset,r-end,max(10,int((r-l)*20))):
                 u=(s-nose)/(finish-nose)
-                curve={"cj1":.48*u**5, "cj2":.61*u**4-.048*sin(pi*u),
+                curve={"c750":.535*u**4-.08*sin(2*pi*u),"c750p":.84*u**5-.132*sin(pi*u),"cj1":.48*u**5, "cj2":.61*u**4-.048*sin(pi*u),
                        "cj3":.43*u**3+.043*sin(2*pi*u),
                        "cj4":.68*u**4-.111*sin(1.25*pi*u)}[ID]
                 ang=mid+curve
                 rows.append([point(s,ang+f*width*min(1,.19+11*u),side,.014 if leaf else .006)
                              for f in (-1,-.5,0,.5,1)])
-            surface("Sweep paint "+col,rows,col,"fuselage",leaf)
+            anchored=XJET and leaf and not entry and ang-width<-.195
+            surface("Sweep paint "+col,rows,col,"fuselage",None if anchored else leaf)
     # Radome joint, static ports and flush baggage access on the nose.
     band("Radome seal",1.053,1.064,-.85,pi/2,side,"trim","fuselage",off=.004,n=2,m=50)
     band("Nose locker rim",1.306,1.904,-.14,.389,side,"trim","fuselage",off=.005)
@@ -411,7 +420,7 @@ def citation_lines(side, doors, stations):
         ell("Static port",point(s,-.201,side,.005),(.017,.007,.017),"trim","fuselage")
     if side<0:
         # Solid aft RH escape plug. The last light belongs to the cabin.
-        s=a.windows[-1][0]+dict(cj1=.537,cj2=.563,cj3=.572,cj4=.648)[ID]
+        s=a.windows[-1][0]+dict(c750=.726,c750p=.719,cj1=.537,cj2=.563,cj3=.572,cj4=.648)[ID]
         rim=[]
         for inset in (0,.016):
             line=[]
@@ -456,7 +465,7 @@ def hull():
             if role=='service_door' and ID=='da50':
                 lo,hi=-.37,.81
             if wide_hold:
-                lo, hi = (-0.423, 0.25) if LONG else (-0.57, 0.24)
+                lo, hi = (-.195,.482) if XJET else (-0.423, 0.25) if LONG else (-0.57, 0.24)
             if BON or PILOT:
                 lo=(-.135 if PILOT else -.208) if role=='cabin_doors' else -.271
                 if role=='cargo_aft':hi=.704
@@ -476,9 +485,9 @@ def hull():
                 # Latitude: the lower sill carries the fold-down step.
                 pivot = point(s0, lo, side, 0.025)
                 axis = point(s1, lo, side, 0.025) - pivot
-                joint(key, pivot, axis, rad(74 if FALCON else 126), role, "fuselage")
-                p = point(loc + 0.26, -0.16, side, -0.085)
-                q = point(s1 - 0.26, -0.16, side, -0.085)
+                joint(key, pivot, axis, rad(92 if XJET else 74 if FALCON else 126), role, "fuselage")
+                p = point(loc + 0.26, -.031 if XJET else -0.16, side, -0.085)
+                q = point(s1 - 0.26, -.031 if XJET else -0.16, side, -0.085)
                 inset = Vector((0, -0.095, 0.131))
                 extrude("Integral tread", [p, q, q + inset, p + inset],
                         (0, 0.014, 0.018), "rubber", "fuselage", key)
@@ -521,7 +530,7 @@ def hull():
                     12,
                     24,
                 )
-            level = (lo + hi) * 0.5 if PA else -0.32 if wide_hold else 0.01
+            level = (lo + hi) * 0.5 if PA else -.094 if XJET and wide_hold else -0.32 if wide_hold else 0.01
             rod(
                 "Handle",
                 point(loc + width * 0.7, level, side, 0.025),
@@ -629,13 +638,13 @@ def hull():
                             "gear",
                         )
             for low, high in ranges:
-                ts = span(low, high, max(8, round((high - low) * (32 if CJ else 17))))
+                ts = span(low, high, max(8, round((high - low) * (36 if CJ or XJET else 17))))
                 ss = span(l, r, max(6, int(145 * (r - l) / L)))
                 if l == start or r == finish:
                     ss = [lerp(l, r, arc(t)) for t in span(0, 1, 40)]
                 surface("Cabin loft", [[point(s, t, side) for t in ts] for s in ss], "white", part)
-        if CJ:citation_lines(side,doors,stations)
-        for mid, width, col in [] if CJ else [(-0.22, 0.082, "blue"), (-0.095, 0.019, "gold")]:
+        if CJ or XJET:citation_lines(side,doors,stations)
+        for mid, width, col in [] if CJ or XJET else [(-0.22, 0.082, "blue"), (-0.095, 0.019, "gold")]:
             for l, r in zip(stations, stations[1:]):
                 if r <= nose:
                     continue
@@ -686,6 +695,7 @@ def hull():
             side,
             "windshield", side_joint, off=.024 if side_joint else .019,
         )
+        if XJET:panel('Quarter light '+tag,[(0,0)],side,'windshield')
         panes=a.windows
         if side<0 and ID=="cj4":
             panes=[(panes[0][0]-.865,panes[0][1]),*panes]
@@ -788,7 +798,7 @@ def wp(y, f, side, face=0):
 
 def strip(label, left, right, lo, hi, side, part, mat, j=None, upper=1, lower=-1):
     rows = []
-    for y in span(left, right, 33 if CJ else 7):
+    for y in span(left, right, 33 if CJ or XJET else 7):
         row = []
         for face in [upper, lower]:
             for u in (
@@ -820,14 +830,27 @@ def wing(side, tag):
     first = W * (1.342 if TBM else 1.15)
     brake_start=max(first,track/2+(.543 if POCKET else .18)) if lines or POCKET else first
     def track_stations(n):
-        left=lerp(first,cut,n/a.flaps)+(.064 if LONG and n==0 else .014)
+        left=lerp(first,cut,n/a.flaps)+(.045 if XJET and not n else .064 if LONG and n==0 else .014)
         right=lerp(first,cut,(n+1)/a.flaps)-.014
         for frac in (.23,.8):
             pos=lerp(left,right,frac)
             yield max(pos,track/2+(.394 if WIDE else .253)) if n==0 and (lines or POCKET) else pos
-    strip("Leading edge", 0.022, end, 0.0, 0.432, side, "wing", "white")
+    if XJET:
+        start=first+.067
+        strip("Leading edge",.022,start-.006,0,.432,side,"wing","white")
+        strip("Leading edge closure",end-.086,end,0,.155,side,"wing","white")
+        strip("Centre box nose",start,end,.155,.432,side,"wing","white")
+        for i in range(3):
+            lo=lerp(start,end,i/3)+(.053 if i==0 else .006)
+            hi=lerp(start,end,(i+1)/3)-(.158 if i==2 else .011)
+            name=f"slat_{tag}_{i}"
+            joint(name,wp(lo,.14,side),wp(hi,.14,side)-wp(lo,.14,side),side*rad(17),"slats","wing")
+            d.RIG[name]["travel"]=(.151,side*.049,-.059)
+            strip("Slat",lo,hi,0,.15,side,"wing","steel",name)
+    else:
+        strip("Leading edge", 0.022, end, 0.0, 0.432, side, "wing", "white")
     strip("Rear spar", 0.022, end, 0.694, 0.717, side, "wing", "trim")
-    strip("Fillet", 0.022, first, 0.717, 1, side, "wing", "white")
+    strip("Fillet", 0.022, first-(.019 if XJET else 0), 0.717, 1, side, "wing", "white")
     if not count:
         strip("Wing box", 0.022, end, 0.432, 0.694, side, "wing", "white")
     else:
@@ -853,11 +876,11 @@ def wing(side, tag):
             for sign in [1, -1] if SPLIT and MODEL!='citation' and (count == 1 or n == count - 1) else [1]:
                 key = f"brake_{tag}_{n}_{sign}"
                 p = wp(l, 0.445, side, sign)
-                limit=(55 if n<3 else 40 if sign>0 else 35.4) if ID=="cj4" else 68 if CJ and sign<0 else 49
+                limit=(55 if n<3 else 40 if sign>0 else 35.4) if ID=="cj4" else 68 if CJ and sign<0 else 36 if XJET and not n else 49
                 joint(key, p, wp(r, 0.445, side, sign) - p, rad(limit) * side * sign,
                       "lift_dump" if ID=="cj4" and n<3 else "spoilers", "wing")
                 # Split speed brakes retain their full chord beside the tracks.
-                spans=[(l+(.096 if LONG else .033),r-.015)]
+                spans=[(l+(.096 if LONG else .079 if XJET else .033),r-(.036 if XJET else .015))]
                 if sign<0:
                     for row in range(a.flaps):
                         for pos in track_stations(row):
@@ -890,11 +913,12 @@ def wing(side, tag):
                     key,
                 )
     for n in range(a.flaps):
-        l = lerp(first, cut, n / a.flaps) + (.064 if LONG and n==0 else .014)
+        l = lerp(first, cut, n / a.flaps) + (.045 if XJET and not n else .064 if LONG and n==0 else .014)
         r = lerp(first, cut, (n + 1) / a.flaps) - 0.014
         k = f"flap_{tag}_{n}"
         p = wp(l, 0.744, side, -0.9)
         joint(k, p, wp(r, 0.744, side, -0.9) - p, -side * rad(a.angle), "flaps", "wing")
+        if XJET:d.RIG[k]["travel"]=(-.202,side*.122,-.026)
         strip("Flap panel", l, r, 0.734, 1, side, "wing", "control", k)
         if JET:
             for y in track_stations(n):
@@ -922,7 +946,7 @@ def wing(side, tag):
                 if POCKET:P.x+=(.068 if MODEL=="citation" else .047)*w
                 rod("Track pin", P, P + Vector((0, 0, 0.039 * w)), 0.009, "steel", "wing")
     k = "aileron_" + tag
-    l = cut + 0.025
+    l = cut + (.126 if XJET else 0.025)
     r = end - 0.026
     p = wp(l, 0.742, side)
     joint(k, p, wp(r, 0.742, side) - p, rad(19), "ailerons", "wing")
@@ -1002,12 +1026,12 @@ def empennage():
         ell(
             "Tailplane glove",
             (X(cap + 0.56 * ht), 0, z0),
-            (0.86 * ht, 0.139, (H - z0) * 0.97),
+            ((.604 if XJET else .86) * ht, 0.139, (H - z0) * (.657 if XJET else .97)),
             "control",
             "vstab",
         )
     panel("Fin", v, 0, 1, 0, 0.675, "vstab", "blue")
-    if CJ:
+    if CJ or XJET:
         for sign in (-1,1):
             for idx,(base,thick,mat) in enumerate([(.596,.037,"white"),(.552,.013,"gold")]):
                 rows=[]
@@ -1023,8 +1047,12 @@ def empennage():
     base_t=dict(cj1=.26,cj2=.27,cj3=.243,cj4=.234).get(ID,.204)
     panel("Fin root", v, 0, base_t-.011, 0.675, 1, "vstab", "blue")
     p = v(0.2, 0.69)
-    joint("rudder", p, v(0.944, 0.69) - p, rad(dict(cj1=30,cj2=35,cj3=27,cj4=32).get(ID,24)), "rudder", "vstab")
-    panel("Rudder", v, base_t,  .329 if XL else min(.956,(z0-bottom-.198)/(H-bottom)) if JET else .956, .706 if CJ else .726 if JET else 0.692, 1, "vstab", "control", "rudder")
+    joint("rudder", p, v(0.944, 0.69) - p, rad(dict(c750=30,c750p=30,cj1=30,cj2=35,cj3=27,cj4=32).get(ID,24)), "rudder", "vstab")
+    panel("Rudder", v, base_t,  .524 if XJET else .329 if XL else min(.956,(z0-bottom-.198)/(H-bottom)) if JET else .956, .706 if CJ else .726 if JET else 0.692, 1, "vstab", "control", "rudder")
+    if XJET:
+        q=v(.532,.69)
+        joint('rudder_upper',q,v(.944,.69)-q,rad(18),'rudder','vstab')
+        panel('Rudder upper',v,.534,(z0-bottom-.198)/(H-bottom),.726,1,'vstab','control','rudder_upper')
     if XL:
         panel('Tailplane pivot housing',v,.335,.488,.675,1,'vstab','white')
         panel('Upper rudder',v,.496,.947,.726,1,'vstab','control','rudder')
@@ -1035,7 +1063,7 @@ def empennage():
     for side, tag in SIDES:
 
         def h(t, f, g=0):
-            s = L - ht - hs * sweep + hs * sweep * t - (0 if JET else 0.218 * (1 - t))
+            s = L + (.03743 if XJET else 0) - ht - hs * sweep + hs * sweep * t - (0 if JET else 0.218 * (1 - t))
             w = ht + (1 - t) * min(ht * a.taper, hs * sweep - 0.015 if JET else hs * sweep + 0.218)
             cuff = (
                 max(0, 1 - t * 2.7) ** 2 * max(0, L - ht - hs * sweep - cap + 0.16)
@@ -1111,17 +1139,17 @@ def turbofan(side, tag):
 
     i = len(d.OBJECTS)
     jet.engine(side, installation=(p, a.engine, fan, length / 5.48, blades, None), target=not CJ,fixed_pipe=CJ)
-    if CJ or MODEL.startswith("citation"):
+    if CJ or XJET or MODEL.startswith("citation"):
         from airliner_detail import plumbing
         # The smaller PW545C nacelle leaves less room under the cowl.
         plumbing(p,length/5.48,(.942 if SMALL and MODEL!='citation' else .975)*fan/1.8542)
-    if CJ:
+    if CJ or XJET:
         # Inspections are through the outboard shell. Locate service components
         # in the annulus, behind its inner face, rather than just painting lines.
         scale=fan/1.8542
         def port(t,theta,radius):
             return p+Vector((-t*length/5.48,side*scale*radius*sin(theta),scale*radius*cos(theta)))
-        for n in range(3+int(ID[-1])):
+        for n in range((7 if ID=="c750p" else 6) if XJET else 3+int(ID[-1])):
             ang=1.32+.125*n
             path=[port(u,ang+.076*smooth((u-1.11)/.46),1.153) for u in span(1.11,1.79,10)]
             rail("Metering lines",path,.004,"gold" if n%3==0 else "steel","engine")
@@ -1163,7 +1191,7 @@ def turbofan(side, tag):
             del ob["joint"]
             ob.name = "Inner nacelle " + tag
     bpy.data.objects.remove(d.RIG.pop(inner)["object"], do_unlink=True)
-    d.RIG[f"cowl_{tag}_{side}"]["angle"] = side * rad(74 if CJ else 52)
+    d.RIG[f"cowl_{tag}_{side}"]["angle"] = side * rad(74 if CJ or XJET else 52)
     rows = []
     if ID=='hondajet':
         # The pylon grows out of the wing forward of the inboard spoiler.
@@ -1432,12 +1460,12 @@ def gear(side, tag):
     if front:
         rod("Wheel well clevis", p, p + Vector((0, 0, 0.137)), 0.065, "trim", "gear")
         rod("Trunnion", p - Vector((0, 0.15, 0)), p + Vector((0, 0.15, 0)), 0.046, "trim", "gear", k)
-        joint("steer", p, (0, 0, 1), rad(81 if MODEL=="citationlat" else 20 if CJ else 26), "steer", "gear", parent=k)
+        joint("steer", p, (0, 0, 1), rad(80 if XJET else 81 if MODEL=="citationlat" else 20 if CJ else 26), "steer", "gear", parent=k)
         k = "steer"
     leg = p.lerp(hub, .39 if POCKET and not front else .56)
     if CJ and not front:
         leg.x+=.148*r
-    link = hub + Vector((0.52 * r if not front else 0, 0, r * (1.186 if POCKET or PILOT else .89)))
+    link = hub + Vector((0.52 * r if not front else 0, 0, r * (1.045 if XJET and not front else 1.186 if POCKET or PILOT else .89)))
     if CJ and not front:
         # Link pivot is forward of axle. Keep the lower ram, capped pin and
         # torque links ahead of the rotating wheel envelope.
@@ -1459,7 +1487,9 @@ def gear(side, tag):
             # Follow the leg to the stationary brake fitting, outside the tyre sweep.
             off=Vector((-.184*r,0,0))
             rail('Brake hose',[p.lerp(leg,.32)+off,leg+off,q,link+off],.018*r,'rubber','gear',k)
-    for sign in [1, -1]:
+    if XJET:
+        rod("Fork trunnion",link,hub,.05*r,"steel","gear",k)
+    for sign in [] if XJET else [1, -1]:
         offset = Vector((0, sign * (half + (.026 if MODEL=='citation' else max(.018,.084*r))), 0))
         rail("Fork", [link, link + offset, hub + offset], r * 0.056, "steel", "gear", k)
     rod(
@@ -1495,9 +1525,10 @@ def gear(side, tag):
             )
         rows.append(rows[0])
         surface("Tyre " + tag, rows, "rubber", "gear", key, True)
-        for sign in [1, -1]:
+        for sign in ([int(delta>0)*2-1] if XJET else [1, -1]):
             q = centre + Vector((0, sign * wheelwidth * 0.48, 0))
             if MODEL!='citation':
+                if XJET:rod("Inside hub face",centre,centre-Vector((0,sign*wheelwidth*.406,0)),r*.482,"steel","gear",key)
                 rod('Hub ring',q,q+Vector((0,sign*.002,0)),r*.423,'steel','gear',key)
                 rod('Grease cap',q,q+Vector((0,sign*.007,0)),r*.202,'trim','gear',key)
             rod("Hub", centre, q, r * 0.487, "white", "gear", key)
@@ -1558,6 +1589,7 @@ labels = dict(
     gear=("起落架", "Landing gear", "降着装置"),
     wheels=("機輪旋轉", "Wheel rotation", "車輪回転"),
     steer=("前輪轉向", "Steering", "前輪操向"),
+    slats=("前緣縫翼","Leading edge slats","前縁スラット"),
     lift_dump=("地面擾流板","Ground spoilers","グラウンドスポイラー"),
     attenuator=("推力衰減板","Thrust attenuators","推力減衰板"),
     flaps=("襟翼（含地面位置）","Flaps incl. ground","フラップ（地上位置含む）") if CJ and ID!="cj4" else ("襟翼", "Flaps", "フラップ"),
@@ -1627,11 +1659,12 @@ opts = dict(
     wheelCycleTurns=5,
     fixedGear=FIXED,
     betaProp=TURBOPROP,
-    takeoffFlaps=15/a.angle if CJ else 0.36,
+    takeoffFlaps=15/a.angle if CJ or XJET else 0.36,
 )
-if CJ:
+if CJ or XJET:
     opts["flapDegrees"]=a.angle
     opts["flightFlapLimit"]=35
+if XJET:opts["noseSteering"]=dict(tiller=80,pedals=12,limit=92)
 if MODEL=="citationlat":
     # 680A Specification & Description (PDF p. 13). Nose wheel angles, in degrees.
     opts["noseSteering"] = dict(tiller=81, pedals=7, limit=85)

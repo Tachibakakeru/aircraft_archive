@@ -6073,6 +6073,72 @@
         "超級銀河式",
         "スーパーギャラクシー"
       ]
+    },
+    {
+      "id": "c750",
+      "name": "Cessna Citation X",
+      "manufacturer": "Cessna",
+      "category": {
+        "zh": "公務機",
+        "en": "Business aircraft",
+        "ja": "ビジネス機"
+      },
+      "firstFlight": "1993",
+      "span": "19.39 m",
+      "seats": "8",
+      "tagline": {
+        "zh": "低機翼大幅後掠，兩具大型渦扇高掛尾段。此處展示未改裝翼尖的早期 Model 750。",
+        "en": "A low, sharply swept wing and two large aft turbofans identify this early Model 750 with original tips.",
+        "ja": "大きな後退角を持つ低翼と後部の大型双発エンジンが特徴の初期型です。"
+      },
+      "thumb": "assets/thumb_c750.png",
+      "icao": "C750",
+      "iata": "",
+      "has3d": true
+    },
+    {
+      "id": "c750p",
+      "name": "Cessna Citation X+",
+      "manufacturer": "Cessna",
+      "category": {
+        "zh": "公務機",
+        "en": "Business aircraft",
+        "ja": "ビジネス機"
+      },
+      "firstFlight": "2012",
+      "span": "21.10 m",
+      "seats": "8",
+      "tagline": {
+        "zh": "機身加長約 38 公分，翼尖向上彎起。駕駛艙改用 Garmin G5000。",
+        "en": "A 15-inch stretch, curved winglets and a Garmin G5000 deck distinguish the X+.",
+        "ja": "胴体を約38 cm延長。曲面ウイングレットとG5000を装備します。"
+      },
+      "thumb": "assets/thumb_c750p.png",
+      "icao": "C750",
+      "iata": "",
+      "has3d": true
+    },
+    {
+      "id": "c909f",
+      "name": "COMAC C909 Freighter (ARJ21-700CCF)",
+      "manufacturer": "COMAC",
+      "category": {
+        "zh": "貨機",
+        "en": "Freighter",
+        "ja": "貨物機"
+      },
+      "firstFlight": "2022",
+      "span": "27.29 m",
+      "seats": "0",
+      "tagline": {
+        "zh": "左側大型電動貨艙門通往主甲板。2023 年首批交付，設計最大商載 10 公噸。",
+        "en": "A large powered left door opens onto the main deck. First delivered in 2023, the conversion carries up to ten tonnes.",
+        "ja": "左側の電動大型貨物扉から主甲板へ搬入。2023年に初納入された最大商載10トンの改造型です。"
+      },
+      "thumb": "assets/thumb_c909f.png",
+      "icao": "AR21",
+      "iata": "",
+      "has3d": true
     }
   ]
 }

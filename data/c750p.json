@@ -1,0 +1,571 @@
+{
+  "interior": "executive",
+  "title": "Cessna Citation X+",
+  "sub": {
+    "zh": "點選機體部位查看解說",
+    "en": "Select a part to explore",
+    "ja": "部位を選んで解説を表示"
+  },
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ],
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "en": "Overall profile",
+      "summary": {
+        "zh": "機身加長約 38 公分，翼尖向上彎起。駕駛艙改用 Garmin G5000。",
+        "en": "A 15-inch stretch, curved winglets and a Garmin G5000 deck distinguish the X+.",
+        "ja": "胴体を約38 cm延長。曲面ウイングレットとG5000を装備します。"
+      },
+      "fact": {
+        "zh": "兩代的 ICAO 代碼同為 C750。部分舊機也加裝小翼，辨識時還要核對機身與儀表。",
+        "en": "Both use C750. Some earlier aircraft gained winglets, so check the fuselage and panel too.",
+        "ja": "両型ともC750です。初期型にも後付けの小翼があり、胴体と計器も確認します。"
+      },
+      "specs": [
+        [
+          "全長",
+          "22.43 m"
+        ],
+        [
+          "翼展",
+          "21.10 m"
+        ],
+        [
+          "機高",
+          "5.85 m"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/c750/n520cx.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:N520CX_C750(Citation_X%2B)_Cessna_Aircraft_VKO_(32572318574)_(2).jpg",
+          "author": "Papas Dos from Moscow, Russia",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "caption": {
+            "zh": "Cessna Citation X+ · 整體外型 · Papas Dos from Moscow, Russia",
+            "en": "Cessna Citation X+ · Overall profile · Papas Dos from Moscow, Russia",
+            "ja": "Cessna Citation X+ · 全体外観 · Papas Dos from Moscow, Russia"
+          }
+        }
+      ]
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "三面大螢幕搭配四個觸控控制器，中央一對位在推力桿前方。",
+        "en": "Three large displays and four touch controllers, two ahead of the thrust levers.",
+        "ja": "大型画面3面とタッチコントローラー4台。中央2台は推力レバーの前です。"
+      },
+      "fact": {
+        "zh": "左座有轉向手輪。切換到中央台可觀察推力與反推操作。",
+        "en": "Find the steering handwheel at the left seat and the reverse levers on the pedestal.",
+        "ja": "左席の操向ハンドルと中央台の逆推力レバーを確認できます。"
+      },
+      "specs": [],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/c750/n520cx.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:N520CX_C750(Citation_X%2B)_Cessna_Aircraft_VKO_(32572318574)_(2).jpg",
+          "author": "Papas Dos from Moscow, Russia",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "caption": {
+            "zh": "Cessna Citation X+ · 座艙外觀 · Papas Dos from Moscow, Russia",
+            "en": "Cessna Citation X+ · Deck exterior · Papas Dos from Moscow, Russia",
+            "ja": "Cessna Citation X+ · 操縦室外観 · Papas Dos from Moscow, Russia"
+          },
+          "viewBox": [
+            912,
+            225,
+            688,
+            441,
+            1600,
+            900
+          ]
+        }
+      ]
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "en": "Cockpit windows",
+      "summary": {
+        "zh": "正面風擋沿機鼻斜面向後延伸，外側窗下緣比較平直。",
+        "en": "The forward windshields follow the slope of the nose. The side windows have flatter sills.",
+        "ja": "前面窓は機首の傾斜に沿い、側窓下端はより水平です。"
+      },
+      "fact": {
+        "zh": "正面看中央窗柱，再從斜側看後方小窗。",
+        "en": "Look head-on for the centre post and obliquely for the aft quarter light.",
+        "ja": "正面から中央支柱、斜めから後方の小窓を確認できます。"
+      },
+      "specs": [],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/c750/n520cx.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:N520CX_C750(Citation_X%2B)_Cessna_Aircraft_VKO_(32572318574)_(2).jpg",
+          "author": "Papas Dos from Moscow, Russia",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "caption": {
+            "zh": "Cessna Citation X+ · 駕駛艙外窗 · Papas Dos from Moscow, Russia",
+            "en": "Cessna Citation X+ · Cockpit windows · Papas Dos from Moscow, Russia",
+            "ja": "Cessna Citation X+ · コックピット窓 · Papas Dos from Moscow, Russia"
+          },
+          "viewBox": [
+            912,
+            225,
+            688,
+            441,
+            1600,
+            900
+          ]
+        }
+      ]
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "加長段增加客艙縱向空間。示例採兩組四座對坐與窗邊控制面板。",
+        "en": "The stretch gives more room along the cabin. Two clubs of four have window-side controls.",
+        "ja": "延長分で客室に余裕が生まれ、展示例は4席ずつの対面配置と窓際の操作盤です。"
+      },
+      "fact": {
+        "zh": "加壓行李艙有獨立外門。座椅和飾板依個別機主選配。",
+        "en": "A separate hatch serves the pressurized baggage bay. Furnishings vary by owner.",
+        "ja": "与圧荷物室に専用外扉があります。座席と内装は機体ごとに異なります。"
+      },
+      "specs": [
+        [
+          "翼面積",
+          "48.96 m²"
+        ],
+        [
+          "客艙寬度",
+          "1.68 m"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/c750/n520cx.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:N520CX_C750(Citation_X%2B)_Cessna_Aircraft_VKO_(32572318574)_(2).jpg",
+          "author": "Papas Dos from Moscow, Russia",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "caption": {
+            "zh": "Cessna Citation X+ · 機身 · Papas Dos from Moscow, Russia",
+            "en": "Cessna Citation X+ · Fuselage · Papas Dos from Moscow, Russia",
+            "ja": "Cessna Citation X+ · 胴体 · Papas Dos from Moscow, Russia"
+          },
+          "viewBox": [
+            336,
+            189,
+            1024,
+            486,
+            1600,
+            900
+          ]
+        }
+      ]
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎",
+        "en": "Engines",
+        "ja": "エンジン"
+      },
+      "en": "Engines",
+      "summary": {
+        "zh": "尾段兩側各裝一具 Rolls-Royce AE 3007C2，進氣口位於機翼後半部上方。",
+        "en": "Two Rolls-Royce AE 3007C2 engines sit above the aft portion of the wing.",
+        "ja": "後部胴体の左右にRolls-Royce AE 3007C2を装備し、吸気口は翼後半の上にあります。"
+      },
+      "fact": {
+        "zh": "打開外側風扇罩可查看管路，尾端反推板另有獨立動作。",
+        "en": "Open the fan cowl to inspect plumbing. The aft reverser doors move separately.",
+        "ja": "外側カウルを開くと配管が見え、後部の逆噴射板は別に動きます。"
+      },
+      "specs": [
+        [
+          "型號",
+          "Rolls-Royce AE 3007C2"
+        ],
+        [
+          "數量",
+          "2"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/c750/n520cx.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:N520CX_C750(Citation_X%2B)_Cessna_Aircraft_VKO_(32572318574)_(2).jpg",
+          "author": "Papas Dos from Moscow, Russia",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "caption": {
+            "zh": "Cessna Citation X+ · 引擎 · Papas Dos from Moscow, Russia",
+            "en": "Cessna Citation X+ · Engines · Papas Dos from Moscow, Russia",
+            "ja": "Cessna Citation X+ · エンジン · Papas Dos from Moscow, Russia"
+          },
+          "viewBox": [
+            336,
+            171,
+            672,
+            468,
+            1600,
+            900
+          ]
+        }
+      ]
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "彎曲翼尖從主翼向上過渡，加入小翼後總翼展為 21.10 公尺。",
+        "en": "The curved tips sweep upward, bringing span to 21.10 m.",
+        "ja": "滑らかに立ち上がる小翼を含む翼幅は21.10 mです。"
+      },
+      "fact": {
+        "zh": "從正面對照翼尖高度，比單看側影更容易分辨。",
+        "en": "A head-on view makes the change in tip height more apparent.",
+        "ja": "正面から見ると翼端の高さの違いがよく分かります。"
+      },
+      "specs": [],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/c750/n520cx.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:N520CX_C750(Citation_X%2B)_Cessna_Aircraft_VKO_(32572318574)_(2).jpg",
+          "author": "Papas Dos from Moscow, Russia",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "caption": {
+            "zh": "Cessna Citation X+ · 翼尖 · Papas Dos from Moscow, Russia",
+            "en": "Cessna Citation X+ · Wingtip · Papas Dos from Moscow, Russia",
+            "ja": "Cessna Citation X+ · 翼端 · Papas Dos from Moscow, Russia"
+          },
+          "viewBox": [
+            16,
+            207,
+            768,
+            477,
+            1600,
+            900
+          ]
+        }
+      ]
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "四分之一弦線後掠約 37°，前緣縫翼與後緣襟翼配合改善低速升力。",
+        "en": "The quarter chord sweeps about 37°. Slats and flaps add lift at low speed.",
+        "ja": "25%翼弦線の後退角は約37°。スラットとフラップが低速時の揚力を増やします。"
+      },
+      "fact": {
+        "zh": "從翼下觀察固定滑軌與襟翼後罩的相對運動。",
+        "en": "Watch the fairing tails move relative to the fixed tracks from underneath.",
+        "ja": "下面から固定レールと可動フェアリングの動きを確認できます。"
+      },
+      "specs": [
+        [
+          "翼展",
+          "21.10 m"
+        ]
+      ],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/c750/n520cx.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:N520CX_C750(Citation_X%2B)_Cessna_Aircraft_VKO_(32572318574)_(2).jpg",
+          "author": "Papas Dos from Moscow, Russia",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "caption": {
+            "zh": "Cessna Citation X+ · 主翼 · Papas Dos from Moscow, Russia",
+            "en": "Cessna Citation X+ · Wing · Papas Dos from Moscow, Russia",
+            "ja": "Cessna Citation X+ · 主翼 · Papas Dos from Moscow, Russia"
+          },
+          "viewBox": [
+            16,
+            234,
+            992,
+            495,
+            1600,
+            900
+          ]
+        }
+      ]
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "Vertical stabilizer",
+      "summary": {
+        "zh": "高聳的後掠垂尾支撐 T 形尾翼，方向舵分成上、下兩段。",
+        "en": "A swept fin supports the T-tail. The rudder is divided vertically.",
+        "ja": "後退した垂直尾翼が水平尾翼を支え、方向舵は上下に分割されています。"
+      },
+      "fact": {
+        "zh": "上下舵面偏轉幅度不同，從正後方看最清楚。",
+        "en": "View the different rudder travels from directly aft.",
+        "ja": "上下の舵角の違いは真後ろから確認できます。"
+      },
+      "specs": [],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/c750/n520cx.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:N520CX_C750(Citation_X%2B)_Cessna_Aircraft_VKO_(32572318574)_(2).jpg",
+          "author": "Papas Dos from Moscow, Russia",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "caption": {
+            "zh": "Cessna Citation X+ · 垂直尾翼 · Papas Dos from Moscow, Russia",
+            "en": "Cessna Citation X+ · Vertical stabilizer · Papas Dos from Moscow, Russia",
+            "ja": "Cessna Citation X+ · 垂直尾翼 · Papas Dos from Moscow, Russia"
+          },
+          "viewBox": [
+            0,
+            81,
+            752,
+            477,
+            1600,
+            900
+          ]
+        }
+      ]
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "Horizontal stabilizer",
+      "summary": {
+        "zh": "水平安定面高於引擎排氣軸線，升降舵沿其後緣排列。",
+        "en": "The stabilizer sits above the exhaust axes, with elevators on its trailing edge.",
+        "ja": "エンジンの排気軸より高い水平安定板の後縁に昇降舵があります。"
+      },
+      "fact": {
+        "zh": "分開操作俯仰與配平，可以看見轉軸位置不同。",
+        "en": "Pitch and trim use different pivots. Try them separately.",
+        "ja": "ピッチとトリムの回転軸を見比べてください。"
+      },
+      "specs": [],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/c750/n520cx.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:N520CX_C750(Citation_X%2B)_Cessna_Aircraft_VKO_(32572318574)_(2).jpg",
+          "author": "Papas Dos from Moscow, Russia",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "caption": {
+            "zh": "Cessna Citation X+ · 水平尾翼 · Papas Dos from Moscow, Russia",
+            "en": "Cessna Citation X+ · Horizontal stabilizer · Papas Dos from Moscow, Russia",
+            "ja": "Cessna Citation X+ · 水平尾翼 · Papas Dos from Moscow, Russia"
+          },
+          "viewBox": [
+            0,
+            81,
+            752,
+            477,
+            1600,
+            900
+          ]
+        }
+      ]
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "雙輪主架向內收，前輪有獨立轉向。",
+        "en": "Twin-wheel main legs fold inward. The nose wheels steer separately.",
+        "ja": "左右の主脚は内側へ格納し、前脚は独立して操向します。"
+      },
+      "fact": {
+        "zh": "收輪時先打開內門，讓輪胎通過，再關閉艙門。",
+        "en": "The inner doors open to clear the wheels, then close.",
+        "ja": "内扉はタイヤの通過前に開き、格納後に閉じます。"
+      },
+      "specs": [],
+      "bullets": [],
+      "images": [
+        {
+          "src": "assets/reference/c750/n520cx.jpg",
+          "source": "https://commons.wikimedia.org/wiki/File:N520CX_C750(Citation_X%2B)_Cessna_Aircraft_VKO_(32572318574)_(2).jpg",
+          "author": "Papas Dos from Moscow, Russia",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+          "caption": {
+            "zh": "Cessna Citation X+ · 起落架 · Papas Dos from Moscow, Russia",
+            "en": "Cessna Citation X+ · Landing gear · Papas Dos from Moscow, Russia",
+            "ja": "Cessna Citation X+ · 着陸装置 · Papas Dos from Moscow, Russia"
+          },
+          "viewBox": [
+            384,
+            378,
+            736,
+            441,
+            1600,
+            900
+          ]
+        }
+      ]
+    }
+  },
+  "specifications": {
+    "機組員與載客": [
+      [
+        "駕駛艙機組員",
+        "2"
+      ],
+      [
+        "典型載客量",
+        "8"
+      ],
+      [
+        "機型代號",
+        "750"
+      ],
+      [
+        "首飛年份",
+        "2012"
+      ]
+    ],
+    "尺寸": [
+      [
+        "全長",
+        "22.43 m"
+      ],
+      [
+        "翼展",
+        "21.10 m"
+      ],
+      [
+        "機高",
+        "5.85 m"
+      ],
+      [
+        "翼面積",
+        "48.96 m²"
+      ],
+      [
+        "客艙寬度",
+        "1.68 m"
+      ],
+      [
+        "客艙高度",
+        "1.73 m"
+      ],
+      [
+        "後掠角",
+        "37° (¼ chord)"
+      ],
+      [
+        "主輪距",
+        "3.23 m"
+      ],
+      [
+        "軸距",
+        "9.11 m"
+      ]
+    ],
+    "重量": [
+      [
+        "最大起飛重量（MTOW）",
+        "16,602 kg"
+      ],
+      [
+        "最大落地重量（MLW）",
+        "14,515 kg"
+      ]
+    ],
+    "性能": [
+      [
+        "最大操作速度（MMO）",
+        "Mach 0.935"
+      ],
+      [
+        "航程",
+        "6,408 km (3,460 nmi)"
+      ],
+      [
+        "飛行高度上限",
+        "15,545 m (51,000 ft)"
+      ]
+    ],
+    "發動機": [
+      [
+        "型號",
+        "Rolls-Royce AE 3007C2"
+      ],
+      [
+        "數量",
+        "2"
+      ]
+    ]
+  },
+  "sources": [
+    "https://winglet-technology.com/brochure/CitationXPlus_Specs_Description.pdf#page=6",
+    "https://www.scribd.com/document/488052750/Cessna-Citation-X-Flight-Controls-pdf",
+    "https://media.txtav.com/195009-cessna-citation-ten-prototype-makes-first-flight-today/",
+    "https://media.txtav.com/194713-cessna-citation-x-receives-faa-certification-celebrates-initial-deliveries/",
+    "https://findaircraft.com/featured/qspartners/15citxplus_0516_spec_v5.pdf#page=4",
+    "https://commons.wikimedia.org/wiki/File:N520CX_C750(Citation_X%2B)_Cessna_Aircraft_VKO_(32572318574)_(2).jpg"
+  ]
+}

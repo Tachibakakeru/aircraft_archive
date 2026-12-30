@@ -14,6 +14,8 @@ from build_c919_a35k_blender import d,c,jets,panels,rad,UP,DOWN,SIDES
 ID=sys.argv[-1] if __name__=='__main__' else 'c909'
 import airliner_detail as detail
 MODEL=ID
+CCF=MODEL=='c909f'
+if CCF:ID='c909'
 # ACAP 2.2 / CRJ APM 00-02. Type, envelope, wheelbase, engine inlet,
 # passenger cutouts and lower hold stations (metres from nose).
 RANGES={'b772er':'777-200ER','b77l':'777-200LR','b77w':'777-300ER'}
@@ -45,7 +47,7 @@ opening=detail.door if NEW else jets.opening_door
 DREAM=ID=='b78x'
 X9=ID=='b779'
 TWIN=ID in ('b779','b77f')
-FREIGHT=not NEW and ID in ('b77f','b763f')
+FREIGHT=CCF or not NEW and ID in ('b77f','b763f')
 REG=ID=='c909'
 SMALL=ID=='b763f'
 # Boeing ACAP 2.2, 7.2 and COMAC 02-02 / 07-02. Body length excludes
@@ -70,6 +72,7 @@ TIP=SPAN/2
 MID=NLG+BASE
 name={'b78x':'Boeing 787-10','b779':'Boeing 777-9','b77f':'Boeing 777F',
       'b763f':'Boeing 767-300F','c909':'COMAC C909'}[ID]
+if CCF:name='COMAC C909 ARJ21-700CCF'
 X=lambda station:L/2-station
 # Inlet station, lateral station, centre height, fan diameter, nacelle scale, blades.
 ENGINE={
@@ -228,7 +231,7 @@ def body():
     for ob in (hull,belly): panels.open_wheel_bay(ob,*MAIN,kit.roof_h)
     if REG:
         # Front bulkhead at the radome end of the NLG recess.
-        s=NOSE[0]-.026 if MODEL=='c909' else NOSE[0]+.005
+        s=NOSE[0]-.026 if REG and not NEW else NOSE[0]+.005
         verts=[(X(s),y,z) for y in (-.315,.315) for z in (1.904,2.515)]
         d.mesh('Wheel bay shoulder nose',verts,[(0,1,3,2)],'trim','gear')
     if TWIN:
@@ -248,7 +251,7 @@ def body():
         if TWIN:triple_seven_glass(side)
         else:air.windows(side,layout)
         for j,s in enumerate(DOORS):
-            if REG and j==1 and (NEW or side==1):continue
+            if REG and j==1 and (NEW or side==1 or CCF):continue
             opening(hull,f'door{j}_{tag}',s,(.91 if side==1 else .61) if (MODEL=='crj1000' or SHORT_CRJ) else width,1.64 if SHORT_CRJ else 2.018 if NEW and REG else 2.49 if REG else Z+.30 if NEW and TWIN and j==2 and MODEL in ('b773','b77w') else Z-.36,1.22 if (MODEL=='crj1000' or SHORT_CRJ) and side!=1 else 1.78 if NEW and REG else 1.76 if REG else 1.995,side,stairs=NEW and REG and not j and side==1)
         if FREIGHT:continue
         # Representative exit layouts. The 767-300 uses the optional
@@ -297,7 +300,10 @@ def body():
                     d.RIG[key]['angle']=rad(-64)
                     detail.set_pivot(key,(0,0,-.078))
         else:opening(hull,key,*values,-1,True)
-    if FREIGHT:
+    if CCF:
+        from ccf import freight_conversion
+        freight_conversion(hull,jets,c,d)
+    elif FREIGHT:
         opening(hull,'main_cargo',*((10.12,3.4,4.39,2.49) if SMALL else (40.68,3.72,5.09,3.05)),1,True)
     d.revolve('APU exhaust',(X(last),0,HULL[-1][2]),[(-.01,HULL[-1][1]),(.016,HULL[-1][1]*.82)],'dark','fuselage',caps=True)
 
@@ -474,19 +480,28 @@ def build():
         air.rolling_gear(tag,side,kit)
         air.bay(side,tag,kit)
     tail()
-    if NEW:
-        detail.hardware()
+    if NEW or CCF:
+        detail.hardware(steering_links=CCF)
         detail.label()
         if REG:
             for tag in ('L','R'):
-                if SHORT_CRJ:
+                if CCF:
+                    # The outer hinge must clear the return on the way in without
+                    # shifting the door skin away from the keel when stowed.
+                    detail.set_pivot('main_door_hinge_'+tag,(0,.258 if tag=='L' else -.258,-.042))
+                elif SHORT_CRJ:
                     detail.set_pivot('main_door_hinge_'+tag,(0,-.022 if tag=='L' else .022,-.022))
-                d.RIG['nose_door_fwd_'+tag]['travel']=(-.04,0,-.45)
-    if NEW:
+                d.RIG['nose_door_fwd_'+tag]['travel']=(.062 if CCF else -.04,0,-.45)
+    if NEW or CCF:
         for ob in d.OBJECTS:
+            if CCF and ob.name.startswith('Keel'):
+                for v in ob.data.vertices:v.co.y*=.77
+            if CCF and ob.name.startswith('Steering clevis'):
+                cy=sum(v.co.y for v in ob.data.vertices)/len(ob.data.vertices)
+                for v in ob.data.vertices:v.co.y=cy+.61*(v.co.y-cy)
             if REG and ob.name.startswith(('Moving flap track','Fixed flap track','Flap carriage')):
                 for v in ob.data.vertices:v.co.z-=.062
-            if SHORT_CRJ and ob.name.startswith('Wheel bay shoulder return'):
+            if (SHORT_CRJ or CCF) and ob.name.startswith('Wheel bay shoulder return'):
                 for v in ob.data.vertices:v.co.y*=1.013
             if REG and ob.name.startswith('main_door_inner'):
                 for v in ob.data.vertices:v.co.z-=.03

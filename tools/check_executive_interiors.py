@@ -115,7 +115,10 @@ def collision(k, steps):
     elif light or airliner:
         required={'display','light','ailerons','flaps','power'}
         if airliner:
-            required.update(('bin','blind','table'))
+            if m.get('freighter'):
+                required.add('main_cargo')
+                assert k=='c909f' and not m['ports'] and m['seats']==1
+            else:required.update(('bin','blind','table'))
             if 'spoilers' in channels:required.add('spoilers')
             needles={name for name,j in joints.items() if ' needle ' in name and j['channel']=='power'}
             assert len(needles)==(12 if k.startswith('dc10') else 0)

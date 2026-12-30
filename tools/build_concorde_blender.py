@@ -221,7 +221,14 @@ def encode(ob):
     lo=[min(v[k] for v in pos) for k in range(3)]
     step=[max(1e-9,(max(v[k] for v in pos)-lo[k])/65535) for k in range(3)]
     q=array('H',[max(0,min(65535,round((v[k]-lo[k])/step[k]))) for v in pos for k in range(3)])
-    idx=array('H',[i for t in ob.data.loop_triangles for i in t.vertices])
+    # Quantisation can collapse a thin cap on a curved export. Test the
+    # integer lattice exactly, leaving visible triangles and UV indices alone.
+    def triangle(t):
+        a,b,c=(i*3 for i in t.vertices)
+        x,y,z=(q[b+i]-q[a+i] for i in range(3))
+        u,v,w=(q[c+i]-q[a+i] for i in range(3))
+        return x*v!=u*y or y*w!=v*z or z*u!=w*x
+    idx=array('H',[i for t in ob.data.loop_triangles if triangle(t) for i in t.vertices])
     entry=dict(q=b64encode(q.tobytes()).decode(),qo=lo,qs=step,
                 i=b64encode(idx.tobytes()).decode(),iw=2,c=list(ob.data.materials[0].diffuse_color),t=0)
     if ob.get('modelLabel') or ob.name.startswith(('Spinner spiral ', 'Powerplant ')):

@@ -25,6 +25,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     ["客艙","Cabin","客室"],["走道","Aisle","通路"],["摺桌","Club table","テーブル"],["後艙","Aft lounge","後部客室"]
   ];
   if(custom)labels.length=0;
+  const freight=id==='c909f';
   const urlKey=custom||airliner?"interior":"cabin";
   if(airliner){
     labels[6]=["向前看","Forward aisle","通路前方"];
@@ -32,6 +33,9 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     labels[8]=["行李櫃","Overhead bin","荷物棚"];
     labels.push(["窗邊","Window","窓側"],["服務區","Galley","ギャレー"]);
   }
+  if(freight)labels.splice(5,6,
+    ["主貨艙","Main deck","主貨物室"],["隔離壁","Barrier","隔壁"],["主貨艙門","Main cargo door","主貨物扉"],
+    ["滾輪地板","Roller deck","ローラー床"],["貨櫃","Containers","コンテナ"],["押運員席","Courier seat","同乗者席"]);
   let model,root,eye,rig,panels,light,pool,request,active=false,index=0;
   let yaw=0,pitch=0,zoom=1,table=0,tableTarget=0,lightOn=false,system=false,lit=true;
   const deck=document.createElement("dialog");
@@ -79,7 +83,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
   access.id="executive-open";
   access.className="tool-btn";
   document.getElementById("deck-interior").after(access);
-  label(access,archive&&id==="c939"?["機內概念展廊","Concept gallery","構想展示"]:custom?["駕駛艙／機內","Cockpit / Interior","操縦席・機内"]:["駕駛艙／客艙","Deck / Cabin","操縦室・客室"]);
+  label(access,freight?["駕駛艙／貨艙","Deck / Hold","操縦室・貨物室"]:archive&&id==="c939"?["機內概念展廊","Concept gallery","構想展示"]:custom?["駕駛艙／機內","Cockpit / Interior","操縦席・機内"]:["駕駛艙／客艙","Deck / Cabin","操縦室・客室"]);
   access.onclick=()=>open(0);
   const tabs=labels.map((words,i)=>button(nav,words,()=>open(i)));
   const refreshViews=FlightControls.views(deck,nav,tabs,labels,open);
@@ -131,7 +135,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
   function toggleDoor(ch){
     send(ch,inputs[ch].target>.5?0:1);
   }
-  const cabinParts=airliner?{
+  const cabinParts=airliner&&!freight?{
     bin:{view:8,words:["開關行李櫃","Move bin","荷物棚の開閉"]},
     blind:{view:9,words:["升降遮光板","Move shade","日よけの開閉"]}
   }:{};
@@ -218,6 +222,10 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     }
     if(index>=11 && model.extraLabels){
       caption.textContent=lang(...labels[index])+lang(" · 獨立展示"," · Separate exhibit"," · 独立展示");
+      return;
+    }
+    if(freight&&index>=5){
+      caption.textContent=lang(...labels[index])+lang(" · 裝載示意"," · Loading example"," · 搭載例");
       return;
     }
     if(index>=5 && model.widebody){
@@ -334,6 +342,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
         key==="elevators"||key==="gear"||key==="mast"||linked.has(key)));
       if(!archive)lever.append(lever.querySelector("button"));
     }
+    if(freight)doors.set("main_cargo",button(group,["開關主貨艙門","Move cargo door","主貨物扉を開閉"],()=>toggleDoor("main_cargo")));
     if(custom){
       for(const [key,text] of [
         ["crew_door",["駕駛艙門","Crew doors","操縦席ドア"]],
@@ -516,7 +525,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       hint.textContent=lang("載入艙內模型…","Loading interior…","機内を読み込み中…");
       hint.hidden=false;
       try {
-        if(!request)request=readJson("models/interiors/"+id+".json?v=531")
+        if(!request)request=readJson("models/interiors/"+id+".json?v=536")
           .then(m=>{build(m);model=m;});
         await request;
       }catch(e){
@@ -552,7 +561,8 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     }
     mfd.hidden=(cabin&&!custom)||!model.displays.some(p=>ga?gaHasSystems(p.kind):rotor?!["dial","standby","mcp"].includes(p.kind):p.kind==="eng"||p.kind==="nav");
     if(atWheel||atPedals||pedestal||(!ga&&(cabin||index===4||index===0)))lever.hidden=true;
-    fold.hidden=model.trayView!=null ? index!==model.trayView : custom||index!==7;
+    if(freight)doors.get("main_cargo").hidden=index<5||index===10||index>=11;
+    fold.hidden=freight ? true : model.trayView!=null ? index!==model.trayView : custom||index!==7;
     for(const motion of Object.values(cabinParts))motion.button.hidden=index!==motion.view;
     updateLabels();lights();orient();
     const url=new URL(location.href);
@@ -768,7 +778,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     table+=(tableTarget-table)*(1-Math.exp(-7*dt));
     if(Math.abs(tableTarget-table)<.0005)table=tableTarget;
     const state={table,vent:table,flaps:0,spoilers:0,power:power(),display:lit?0:1,light:lightOn?1:0};
-    if(custom){
+    if(custom||freight){
       for(const axis of Object.values(cyclic)){
         axis.now+=(axis.target-axis.now)*(1-Math.exp(-9*dt));
         if(Math.abs(axis.target-axis.now)<.0005)axis.now=axis.target;

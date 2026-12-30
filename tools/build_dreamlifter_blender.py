@@ -536,6 +536,8 @@ CONTROLS = [
 def export_model(model_id, blend_name, source, control_specs, anchor_points, configure_demo=None, *, takeoff=None):
     from review_legacy453 import refine, sync_tracks
     refine(model_id)
+    from reverser_mounts import fit as fit_reversers
+    fit_reversers(model_id)
     bpy.context.view_layer.update()
     world = c.world
     parts = {p: [] for p in ('cockpit', 'windshield', 'fuselage', 'engine', 'wingtip', 'wing', 'vstab', 'hstab', 'gear')}

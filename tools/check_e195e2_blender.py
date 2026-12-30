@@ -15,6 +15,7 @@ twins=wide or comac
 from pathlib import Path
 fleet_id=Path(bpy.data.filepath).stem
 business=fleet_id in ("cl3500","global8000","g400","g800","g500","g600","g700","global5500","global6500","global7500","cl650")
+if fleet_id=='c909f':fleet_id='c909'
 new=fleet_id in ('b78x','b779','b77f','b763f','c909')
 if new:wide=fleet_id!='c909'
 meshes=[o for o in scene.objects if o.type=='MESH']

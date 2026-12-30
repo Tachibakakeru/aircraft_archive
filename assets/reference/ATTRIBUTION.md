@@ -1008,3 +1008,11 @@ Original files. Per-part framing is applied in the browser.
 - [cj3-side.jpg](https://commons.wikimedia.org/wiki/File:Cessna_525B_CitationJet_CJ3_(cn_161,_D-CJBH)_2019-06-03_Andre_Gerwing_Collection_ID_005771.jpg) · André Gerwing · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - [cj4.jpg](https://commons.wikimedia.org/wiki/File:D-CBTA_(26543937747).jpg) · Alec Wilson from Khon Kaen, Thailand · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
 - [cj4-side.jpg](https://commons.wikimedia.org/wiki/File:Cessna_525C_Citation_Jet_CJ4_(cn_93,_D-CBCT)_2024-10-09_Andre_Gerwing_Collection_ID_022224.jpg) · André Gerwing · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+## Model 750 (Citation X / X+)
+
+Original files with detail crops in the viewer.
+
+- [n520cx.jpg](https://commons.wikimedia.org/wiki/File:N520CX_C750(Citation_X%2B)_Cessna_Aircraft_VKO_(32572318574)_(2).jpg) · Papas Dos from Moscow, Russia · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+- [n975qs.jpg](https://commons.wikimedia.org/wiki/File:N975QS_2002_Cessna_750_C-N_750-0175_Citation_X_(7039507775).jpg) · Tomás Del Coro from Las Vegas, Nevada, USA · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+- [n904qs.jpg](https://commons.wikimedia.org/wiki/File:N904QS_2003_Cessna_750_Citation_X_C-N_750-0210_(6831519091).jpg) · Tomás Del Coro from Las Vegas, Nevada, USA · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)

@@ -45,6 +45,8 @@ _CONTROLS = {
     'citationcj4': ('button','none',_CIT,1),
     'citationxls': ('ga','lift',_CIT,None),
     'citationlat': ('button','latch',_FULL,1),
+    'c750': ('button','latch',_FULL,1),
+    'c750p': ('button','latch',_FULL,1),
     'citationlong': ('button','latch',_FULL,1),
 }
 

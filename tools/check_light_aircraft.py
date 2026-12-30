@@ -72,7 +72,7 @@ def group(*names):
     return [o for o in objs if o.name.startswith(names)]
 
 
-assert len(group("Tyre")) == (5 if id=='pc24' else 6 if id in ("citationlat","citationlong","praetor500e","praetor600e","f900lx","f8x","f10x","f2000lxs","f6x") else 3)
+assert len(group("Tyre")) == (5 if id=='pc24' else 6 if id in ("c750","c750p","citationlat","citationlong","praetor500e","praetor600e","f900lx","f8x","f10x","f2000lxs","f6x") else 3)
 for loc, width, orient, role in spec.doors:
     tag = 'L' if orient > 0 else 'R'
     expected = role + tag

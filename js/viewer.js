@@ -322,7 +322,7 @@ async function fetchViewerJson(url){
 function loadData(){
   // 編輯器的本機暫存優先（讓「預覽」即時反映編輯結果）
   const local = localStorage.getItem("hangar_edit_" + MODEL_ID);
-  const url=`data/${MODEL_ID}.json?v=531`;
+  const url=`data/${MODEL_ID}.json?v=534`;
   if (local){
     try {
       const draft=JSON.parse(local);
@@ -344,7 +344,7 @@ function loadData(){
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetchViewerJson(`models/${MODEL_ID}.json?v=531`).catch(() => null)
+  fetchViewerJson(`models/${MODEL_ID}.json?v=537`).catch(() => null)
 ]).then(([DATA, MODEL]) => init(DATA, MODEL || { parts: {}, anchors: {}, meta: {} }))
   .catch(error => {
     console.error("Viewer initialization failed",MODEL_ID,error);
@@ -1107,7 +1107,7 @@ function init(DATA, MODEL){
   // The neo family is normalized by length. The shorter A319neo has a wider sweep.
   // Match resize()'s portrait FOV, reserving a small margin during rotation.
   function initialRadius(){
-    const extent = MODEL.meta?.viewExtent || {cj1: 7.5, cj2: 7.3, cj3: 7.35, cj4: 7.28, b736: 7.42, b737: 7, e170: 6.46, atr42: 7.13, a319n: 7.15, a320n: 6.65, a321xlr: 6.4, e190e2: 6.7, atr72f: 7.2, b37m: 7.1, b38m: 6.8, b39m: 6.65}[MODEL_ID];
+    const extent = MODEL.meta?.viewExtent || {c750:7.26, c750p:7.38, c909f:7.05, cj1: 7.5, cj2: 7.3, cj3: 7.35, cj4: 7.28, b736: 7.42, b737: 7, e170: 6.46, atr42: 7.13, a319n: 7.15, a320n: 6.65, a321xlr: 6.4, e190e2: 6.7, atr72f: 7.2, b37m: 7.1, b38m: 6.8, b39m: 6.65}[MODEL_ID];
     const aspectRatio = innerWidth / Math.max(innerHeight, 1);
     if (gliderSpan) return Math.min(68, gliderSpan * Math.max(1.36, 1.53 / Math.max(.56, aspectRatio)));
     if (MODEL.meta?.rotorcraft) return Math.min(27, Math.max(17.4, 18 / Math.max(.62,aspectRatio)));

@@ -72,6 +72,8 @@ SPECS = {
     'citationcj4': Layout('G3000 PRIME', 'CJ4', False,2, 1.47,1.45, 4.15,6,(.274,.36),'pair','sand','walnut',.544,.32,.26),
     'citationxls': Layout('Pro Line 21', 'XLS', False,2, 1.68,1.73, 4.46,6,(.301,.394),'pair','bone','walnut',.56,.30,.265),
     'citationlat': Layout('G5000', 'LAT', False,2, 1.96,1.83, 5.19,7,(.34,.43),'club','sand','ebony',.635,.37,.24),
+    'c750': Layout('Primus 2000', 'CX', False,2, 1.68,1.73, 5.14,6,(.278,.379),'club','bone','espresso',.563,.341,.216),
+    'c750p': Layout('G5000', 'LON', False,2, 1.68,1.73, 5.53,6,(.278,.379),'club','sand','walnut',.563,.341,.216),
     'citationlong': Layout('G5000', 'LON', False,2, 1.96,1.83, 5.65,8,(.34,.43),'sofa','ash','walnut',.65,.386,.22)
 }
 
@@ -342,6 +344,13 @@ class Interior:
             panes=[(-1,'pfd'),(0,'nav')]
             if self.id=='cj4':panes=[(-1.5,'pfd'),(-.5,'eng'),(.5,'nav'),(1.5,'pfd')]
             elif self.id!='cj2':panes.append((1,'pfd'))
+        elif s.deck=='CX':
+            ww=.241
+            panes=[(-2,'pfd'),(-1,'nav'),(0,'eng'),(1,'nav'),(2,'pfd')]
+            for u in (-.327,-.245,-.163):
+                a.pin('alloy',u,row+.164,-.576,.038,.009)
+                a.pin('ink',u,row+.164,-.566,.033,.008)
+                a.line('ivory',.002,(u-.012,row+.175,-.557),(u,row+.164,-.557),(u+.015,row+.161,-.557))
         elif s.deck in ('GVII','GVIII'):
             ww=(2*W-.33)/4
             panes=[(-1.5,'pfd'),(-.5,'nav'),(.5,'eng'),(1.5,'pfd')]
@@ -372,8 +381,9 @@ class Interior:
             if s.deck=='XLS':
                 x={-1.5:-.464,-.5:-.166,.5:.253,1.5:.488}[ix]
                 width=.211 if ix>0 else .224
+            if s.deck=='CX':width=.201
             if s.deck=='CJ4':width=.35
-            height=min(.253,width*(1.13 if s.deck in ('XLS','CL') else .724))
+            height=min(.253,width*(1.13 if s.deck in ('XLS','CL','CX') else .724))
             if classic:
                 width,height=.195,.237
                 x=ix*.376
@@ -427,7 +437,7 @@ class Interior:
                     for x in [-.057,.057]:
                         a.pin('alloy',sign*.089+x,row-.297,-.51,.011,.018)
                     continue
-                self.display(a,'keys' if s.deck in ('XLS','CL') else 'touch',
+                self.display(a,'keys' if s.deck in ('XLS','CL','CX') else 'touch',
                              sign*.082,row-(.224 if top<1.05 else .268),-.522,
                              .124,.111 if top<1.05 else .139)
         # Recessed trim around the central avionics console.
@@ -711,6 +721,25 @@ class Interior:
                 a.pin('charcoal',sign*(w-.11),.707,z,.041,.002,1)
         windows=cabin_windows(self.id,s,-1)
         _exec_lounge(self,a,w,H,windows,mid,side,z1)
+        if self.id in ('c750','c750p'):
+            plus=self.id=='c750p'
+            for d in [-1,1]:
+                x=d*(w-.103)
+                a.box('lamp' if plus else 'alloy',(x,.698,mid),(.028,.012,s.length-.12))
+                for j,z in enumerate(windows):
+                    if plus and j in (1,4):
+                        a.pad('ebony',(x,.746,z),(.104,.098,.214),.018,0)
+                        a.pad('ink',(x-d*.054,.751,z),(.006,.077,.187),.015,0)
+                        for i in range(4):
+                            a.box('lamp',(x-d*.058,.743,z+i*.036-.054),(.004,.007,.024))
+                    else:
+                        a.pad('chrome',(x,.715,z-.123),(.062,.015,.111),.013,1)
+                        for n in (-1,1):
+                            a.pin('ink',x,.722,z-.123+n*.025,.016,.009,1)
+                for z in [z0+.321,z1-.29]:
+                    a.pad('ivory',(d*.383,H-.058,z),(.155,.048,.064),.013,1)
+                    a.box('red',(d*.383,H-.084,z),(.105,.008,.023))
+
         if self.id in CLASSIC_CJ:
             # Sill-mounted reading controls, valance, seat service rail and aft stowage.
             for d in (-1,1):
@@ -1408,7 +1437,7 @@ def _exec_console(o,a):
             latitude_tiller(o,a,x,y,-.178)
         if d<0 and k in ('g400','g500','g600','g700','g800','cl3500','cl650',
                          'global5500','global6500','global7500','global8000',
-                         'f2000lxs','f900lx','citationlong'):
+                         'f2000lxs','f900lx','citationlong','c750','c750p'):
             from steering import handwheel
             falcon=k.startswith('f')
             handwheel(o,a,x,y,-.186 if s.stick else -.224,
@@ -1550,6 +1579,20 @@ def _exec_backrest(o,a,x,H,back,p,d,mat):
                                         (.554,.367,.18,.097),(.589,.333,.139,.072))])
             a.rod('edge',(x+j*p*.308,H+.141,back-d*.121),
                   (x+j*p*.308,H+.542,back-d*.121),.0026,6)
+    if k in ('c750','c750p'):
+        # Backrest inserts, based on the selected 0119 and 0516 interiors.
+        face=back-d*.147
+        if k=='c750':
+            for j in (-1,1):
+                a.line('suede',.003,(x+j*.31*p,H+.558,face),(x+j*.169*p,H+.374,face),
+                       (x+j*.166*p,H+.122,face))
+            a.line('suede',.003,(x-.167*p,H+.374,face),(x+.167*p,H+.374,face))
+            a.pad(mat,(x,H+.249,face+d*.004),(.319*p,.23,.035),.021,2,.009)
+        else:
+            for j in (-1,1):
+                a.pad(mat,(x+j*p*.218,H+.326,face+d*.004),(.175*p,.405,.048),.032,2,.009)
+                a.line('camel',.003,(x+j*p*.125,H+.128,face),(x+j*p*.125,H+.519,face))
+            a.pad(mat,(x,H+.57,back-d*.104),(.55*p,.178,.157),.053,2,.026)
     if k in CLASSIC_CJ:
         # Separate leather inserts within the bolsters. The fabric finish
         # is illustrative. Do not resize another type's entire seat mesh.

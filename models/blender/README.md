@@ -1620,3 +1620,7 @@ node tools/check_takeoff.cjs ../models_src/qa309/node_modules/three/build/three.
 ## Cessna CitationJet · v530–532
 
 [CJ1、CJ2、CJ3、CJ4 的構型、資料來源、外部及內裝重建與驗收](citation-classics.md)
+
+## Citation X、X+ 與 C909 客改貨（本機 v533–536）
+
+本機圖鑑 268 型，含 266 型機體和兩個概念示意，均有 3D。Model 750 的早期無小翼版和加長版分列 c750、c750p。ARJ21-700 P2F 與 C909 客改貨共用 c909f 一個條目，獨立於客機。來源、構型差異、重建和驗收指令見 [三型製作紀錄](c750-c909f.md)。檢查最終量化網格的面積、全長、接地與動態干涉，保留既有型號的輸出精度。主貨艙入口用 `viewer.html?model=c909f&interior=8`，須核對門板、控制按鈕和機外狀態。

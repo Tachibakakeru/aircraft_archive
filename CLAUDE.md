@@ -751,3 +751,12 @@ A320neo 與 A321neo 共用建模程式。使用 Blender 依序執行 `tools/buil
 - CJ1、CJ2、CJ3、CJ4 依序使用 `cj1`、`cj2`、`cj3`、`cj4`。請保留 `citationcj3` 和 `citationcj4` 給 Gen3。相同 ICAO 代碼不能用來合併不同世代的網址。圖鑑目前收錄 265 型，其中 263 型機體、2 型概念示意。
 - 外部與雙艙的實機來源、重建流程和動作驗收見 [CitationJet](models/blender/citation-classics.md)。檢查舵面、拖臂銷和輪艙、右後出口、艙門窗和登機梯。CJ1／CJ2 的推力衰減板與 CJ4 的地面擾流板分別處理。保留 CJ2 右座圓錶、CJ4 非對稱客艙窗與左右各一具 FMS 鍵盤。
 - 新增型號時以 `tools/flight_poses.cjs` 匯出姿態，再執行 `tools/scan_flight_motion.py` 和 `tools/check_citation_classics.py`。靜止時已接觸的鉸接件也要逐對核對名稱，勿將所有初始接觸一律略過。
+
+## Citation X、X+ 與 C909 客改貨（本機 v533–536）
+
+本機圖鑑 268 型，含 266 型機體和兩個概念示意，均有 3D。Model 750 的早期無小翼版和加長版分列 c750、c750p。ARJ21-700 P2F 與 C909 客改貨共用 c909f 一個條目，獨立於客機。來源、構型差異、重建和驗收指令見 [三型製作紀錄](models/blender/c750-c909f.md)。檢查最終量化網格的面積、全長、接地與動態干涉，保留既有型號的輸出精度。主貨艙入口用 `viewer.html?model=c909f&interior=8`，須核對門板、控制按鈕和機外狀態。
+
+## v537 反推門支撐與驗收
+
+- 反推除了測穿模，還要檢查懸空。從短艙沿固定側梁、軸座、活動接耳追到門板，兩側皆需銜接。從正側與後斜視角看收妥、中段及全開。滑動套筒檢查導軌，螺旋槳反槳檢查槳轂，不能一律改為桶式門。
+- tools/reverser_mounts.py 在 export_model 完成各型短艙縮放後裝配。用 Blender 背景執行 tools/check_reverser_mounts.py，預設對 40 型的支撐及門板按 1% 抽樣，可在 -- 後指定機型。-- --screen 是全庫距離初篩，結果須依結構判讀。重建須同步 JSON、Blender 及含動畫 GLB。
