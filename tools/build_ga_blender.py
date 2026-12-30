@@ -1108,7 +1108,7 @@ r0=zf+(.296 if ID=="pmentor" else .128 if UTILITY else .156 if SLEEK or TECNAM e
 r1=zt-(.032 if VEL else .16 if DIA else 0)
 u0=v+(u-v)*(r0-zf)/(zt-zf)
 u1=v+(u-v)*(r1-zf)/(zt-zf)
-bind('rudder',P(u0,0,r0),P(u1,0,r1),26,'rudder','vstab')
+bind('rudder',P(u0,0,r0),P(u1,0,r1),23 if ID=='slingtsi' else 26,'rudder','vstab')
 if UTILITY:
     # The Kodiak trailing edge tapers aft from a substantially wider root.
     foil('Rudder',[(u0+(u1-u0)*t,0,r0+(r1-r0)*t,

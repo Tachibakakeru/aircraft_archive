@@ -109,6 +109,13 @@ function audit(id){
   const tail=(j,i=0)=>displacements(j)[i];
   const primary=j=>!/(?:servo|(?<!s)tab|balance|geared|^anti|spoiler|interceptor|fork|tiller|yaw_link)/i.test(j.s.id);
   const checkAxis=(ch,t)=>{
+    if (ch==="rudder" && model.meta?.rudderLinkage){
+      for(const j of byChannel.rudder.filter(j=>j.s.linkage)){
+        const {travel,springX,pv}=j.s;
+        const stroke=travel ? j.n.position.x-pv[0] : j.n.scale.x-1;
+        verify(j,"rudder linkage",Math.abs(stroke-t*(travel ? travel[0] : springX))<1e-6);
+      }
+    }
     for(const j of byChannel[ch]||[]){
       const {s,points}=j;
       if(!points.length)continue;

@@ -352,7 +352,7 @@ function loadData(){
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetchViewerJson(`models/${MODEL_ID}.json?v=544`).catch(() => null),
+  fetchViewerJson(`models/${MODEL_ID}.json?v=545`).catch(() => null),
   fetchViewerJson("models/yaw-kit.json?v=543").then(rows=>rows[MODEL_ID]).catch(e=>console.warn("Trim kit unavailable",e))
 ]).then(([DATA, MODEL, kit]) => {
   if(MODEL) FlightControls.installYaw(MODEL,kit);
@@ -670,6 +670,15 @@ function init(DATA, MODEL){
     g.userData.internal = PARTS[pid]?.internal === true;
     g.visible = !g.userData.internal;
     let exterior=entries;
+    // Separate the access cutaway from the skin, including in batched models.
+    if (pid==="fuselage" && MODEL.meta?.rudderLinkage){
+      for(const side of new Set(entries.map(e=>e.yawMount).filter(Boolean))){
+        const mount=makeMesh({batch:entries.filter(e=>e.yawMount===side),c:[1,1,1,1]});
+        mount.userData.linkage=side;
+        g.add(mount);
+      }
+      exterior=entries.filter(e=>!e.yawMount);
+    }
     if (pid==="fuselage" && MODEL.meta?.cabinSection){
       const inside=e=>e.interior || /^Lift[124] (cabin lining|overhead|economy) /.test(e.name);
       exterior=entries.filter(e=>!inside(e));
@@ -755,6 +764,8 @@ function init(DATA, MODEL){
       const host = s.parent && pivotById[s.parent];
       if (host) pivot.position.sub(host.userData.base);   // 母鉸鏈座標原點在它自己的樞紐
       if (s.payout) pivot.userData.payout = s.payout;
+      if (s.linkage) pivot.userData.linkage=s.linkage;
+      if (s.springX) pivot.userData.springX=s.springX;
       if (s.travel) pivot.userData.travel = {base: pivot.position.clone(), delta: new THREE.Vector3(...s.travel)};
       if (s.slide && host) {
         pivot.userData.slide = {delta: new THREE.Vector3(...s.slide), base: pivot.position.clone(),
@@ -966,6 +977,7 @@ function init(DATA, MODEL){
             turn *= 1 + (maxTravel-1)*articulation.flaps.now;
           }
           if (pv.userData.payout) pv.scale.y = 1 + turn * pv.userData.payout;
+          if (pv.userData.springX) pv.scale.x = 1 + turn * pv.userData.springX;
           const travel = pv.userData.travel;
           if (travel) pv.position.copy(travel.base).addScaledVector(travel.delta, turn);
           pv.quaternion.setFromAxisAngle(pv.userData.axis, pv.userData.angle * turn);
@@ -1173,7 +1185,20 @@ function init(DATA, MODEL){
     neutralLine.visible=false;
     joint.parent.add(neutralLine);
   }
+  const cutawayHidden = new Set();
   function setInspection(view){
+    for (const child of cutawayHidden) child.visible=true;
+    cutawayHidden.clear();
+    if (view?.linkage){
+      for (const group of Object.values(partGroups)){
+        for (const child of group.children){
+          if (child.visible && child.userData.linkage!==view.linkage){
+            cutawayHidden.add(child);
+            child.visible=false;
+          }
+        }
+      }
+    }
     equipmentView = view;
     if (neutralLine) neutralLine.visible=view===yawView;
     if (hovered && hovered!==selected) setEmissive(hovered,0x000000,0);
@@ -1333,6 +1358,7 @@ function init(DATA, MODEL){
   const ndc = new THREE.Vector2();
 
   function partAt(cx, cy){
+    if(equipmentView?.linkage)return null;
     ndc.set((cx / innerWidth) * 2 - 1, -(cy / innerHeight) * 2 + 1);
     raycaster.setFromCamera(ndc, camera);
     const hits = raycaster.intersectObjects(airplane.children, true);
@@ -2337,6 +2363,7 @@ function init(DATA, MODEL){
         }
         setInspection(view);
         [theta, phi, radius] = view.camera;
+        if (view.linkage) radius *= Math.max(1, .9/camera.aspect);
         if (view.label.en === "Load panel") radius = Math.min(radius, .227);
         camDirty = true;
         applyCamera();
@@ -2350,7 +2377,7 @@ function init(DATA, MODEL){
         labels.push([link,{zh:"駕駛艙 · 方向舵配平",en:"Flight deck · Rudder trim",ja:"操縦室 · 方向舵トリム"}]);
         channelInputs.get(view.control).slider.closest("label").after(link);
       }
-      labels.push([button, view.control && !view.fixedYaw ? {zh:"近看 · "+view.label.zh+"（虛線為中立）", en:"View · "+view.label.en+" (dashes = neutral)", ja:"拡大 · "+view.label.ja+"（破線は中立）"} :
+      labels.push([button, view.control && !view.fixedYaw && !view.linkage ? {zh:"近看 · "+view.label.zh+"（虛線為中立）", en:"View · "+view.label.en+" (dashes = neutral)", ja:"拡大 · "+view.label.ja+"（破線は中立）"} :
         {zh:"近看 · "+view.label.zh, en:"View · "+view.label.en, ja:"拡大 · "+view.label.ja}]);
       if (view.control) channelInputs.get(view.control).slider.closest("label").after(button);
       else (groups.get("hoist") || groups.get("load_panel") || groups.get(MODEL.meta?.freightChannel) || groups.get("tray") || details).append(button);
@@ -2841,7 +2868,7 @@ function init(DATA, MODEL){
 
   applyDeploy();  // Some gear doors are open at the neutral (gear-down) pose.
   if (yawView && !params.has("trimdeck") && params.get("inspect")==="yaw_trim" && !params.has("interior") && !params.has("cabin")) inspectTrim();
-  if (params.get("inspect")==="rudder" && MODEL.meta?.equipmentViews?.some(v=>v.fixedYaw) && !params.has("interior") && !params.has("cabin")) inspectTrim("rudder");
+  if (params.get("inspect")==="rudder" && MODEL.meta?.equipmentViews?.some(v=>v.fixedYaw || v.linkage) && !params.has("interior") && !params.has("cabin")) inspectTrim("rudder");
   function inspectTrim(control=yawView?.control){
     const button=document.querySelector(`[data-inspect-control="${control}"]`);
     if(!button)return;
