@@ -2,7 +2,7 @@
 import argparse,json,struct,os
 from pathlib import Path
 import numpy as np
-from ground_yaw import ROWS,PREFIX
+from ground_yaw import ROWS,PREFIX,PHOTO
 
 def load(p):return json.loads(p.read_bytes())
 def read(p):
@@ -41,7 +41,10 @@ def check(qa,stage,install):
         if key in ROWS:
             parent=next(n for n in ext if n.get('name')=='rudder')
             assert ('rudder','rotation') in tr
-            assert sum(ext[i]['name'].startswith(PREFIX) for i in parent['children'])==4
+            attached=[ext[i] for i in parent['children'] if ext[i]['name'].startswith(PREFIX)]
+            assert len(attached)==(1+PHOTO[key][3] if key in PHOTO else 4)
+            assert sum(o['name']==PREFIX+'fixed blade' for o in attached)==1
+            assert not any(name.startswith(PREFIX) for name,path in tr)
             continue
         d=kit[key]
         cab,tc,ck=pair(key+'_interior')

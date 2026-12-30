@@ -537,7 +537,8 @@ def tail():
                      (.012,-.028,.014),(.093,-.04,.017),(.247,-.004,.005)],.008)],'trim','vstab')
     for z in (1.362,1.604,1.845,2.039):
         rod('Post',P(6.552,0,z),P(6.72,0,z),.013,'steel','vstab')
-    joint('rudder',P(6.725,0,1.546),Z,rad(14),'rudder','vstab',motion=[(-1,-11/14),(0,0),(1,1)])
+    # ICA013115 B p.4-4: slight right spring bias. 1 degree is illustrative.
+    joint('rudder',P(6.725,0,1.546),Z,rad(14),'rudder','vstab',motion=[(-1,-11/14),(0,1/14),(1,1)])
     strip('Rudder',[[P(s+(e-s)*(.5-.5*cos(t)),r*sin(t)*(1+.53*cos(t)),z)
           for t in span(0,tau,36)[:-1]] for z,s,e,r in c.sampled([
           (1.192,6.952,6.965,.004),(1.242,6.834,6.979,.016),(1.323,6.71,6.987,.028),
@@ -623,7 +624,10 @@ def build():
               engines=1,propellerBlades=3,takeoffFlaps=0,viewExtent=round(6.1*B/L,3),
               fixedGear=False,tailwheel=False,concept=False,foldForStorage=True,
               movingAnchors=dict(wing='twist_L',wingtip='twist_L',gear='wheel_L',windshield='canopy'),
-              movingLights=['twist_L','twist_R'])
+              movingLights=['twist_L','twist_R'],
+              equipmentViews=[dict(control='rudder',fixedYaw=True,point=[-5.86,2.8,0],
+                  camera=[-1.56,.55,2.4],label=dict(zh='彈簧回中略偏右（示意）',
+                  en='Spring center · slight right bias (illustrative)',ja='ばね中立位置はやや右（模式）'))])
     anchors=dict(cockpit=P(1.79,.543,1.15),windshield=P(1.333,.276,1.331),
              fuselage=P(2.238,.938,.762),gear=P(M,.987,.18),engine=P(3.28,.284,1.783),
              wing=P(2.738,3.04,1.57),wingtip=P(2.744,5.21,1.681),

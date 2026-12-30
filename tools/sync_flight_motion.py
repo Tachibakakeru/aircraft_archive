@@ -210,7 +210,7 @@ def run(folder,keys):
         try:
             target=store/(k+'.json')
             info=read(folder/'poses'/(k+'.json'))
-            active=any(x==-1 for x in info['signs'].values()) or k in ['an72','an74','pc24','phenom300ev']
+            active=any(x==-1 for x in info['signs'].values()) or k in ['an72','an74','pc24','phenom300ev','icona5']
             checks=exterior(k,folder,info)if active else 0
             inside=info['axes'] or info['link']
             if inside:interior(M/'interiors'/(k+'.json'))
