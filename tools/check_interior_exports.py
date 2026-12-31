@@ -9,11 +9,33 @@ import bpy
 ROOT = Path(__file__).resolve().parents[1] / "models"
 
 
+def check_deck551(k, data, scene):
+    outside = json.loads((ROOT / (k + ".json")).read_bytes())
+    available = {c["id"] for c in outside["controls"]}
+    linked = {"gear", "rudder", "trim", "steer"}
+    if data.get("freighter"):
+        linked.add("main_cargo")
+    joints = data["rig"]
+    assert linked <= available & {j["channel"] for j in joints}, k
+    for side in (-1, 1):
+        feet = [j["foot"] for j in joints if j["channel"] == "rudder" and j["pv"][0]*side > 0]
+        assert sorted(feet) == [-1, 1], (k, side, feet)
+    trim = [j for j in joints if j["channel"] == "trim"]
+    assert len(trim) == (1 if k in ("a35k", "a380") else 4 if k == "b738bcf" else 2), k
+    if k.startswith(("b", "cs")):
+        grips = {j["id"] for j in joints if j["channel"] == "ailerons"}
+        assert len(grips) == 2 and {j["parent"] for j in trim if j.get("parent")} == grips, k
+    assert data["gearGroups551"] == (5 if k == "a380" else 4 if k.startswith("a34") else 3), k
+    assert scene["yaw_start"] == 1 + scene.render.fps * data["yawStart551"], k
+
+
 def verify(file):
     data = json.loads(file.read_bytes())
     name = file.stem + "_interior"
     bpy.ops.wm.open_mainfile(filepath=str(ROOT / "blender" / (name + ".blend")), use_scripts=False)
     scene = bpy.context.scene
+    if data.get("deck551"):
+        check_deck551(file.stem, data, scene)
     assert sum(o.type == "CAMERA" for o in scene.objects) == len(data["views"]), name
     for part in data["meshes"]:
         obj = bpy.data.objects[part["name"]]
@@ -45,8 +67,9 @@ def verify(file):
     animated = {doc["nodes"][c["target"]["node"]]["name"] for c in doc["animations"][0]["channels"]}
     missing = {o.name for o in joints} - animated
     assert not missing, (name, missing)
-    if data.get('deck549') or name=='h225_interior':
-        lamps={'Undercarriage down lamps green','Undercarriage transit lamps amber'}
+    if data.get('deck549') or data.get('deck551') or name=='h225_interior':
+        red=data.get('deck551') and file.stem.startswith(('a31','a32','a33','a34'))
+        lamps={'Undercarriage down lamps green','Undercarriage transit lamps '+('red' if red else 'amber')}
         assert lamps <= animated, (name,lamps-animated)
         for frame,down,transit in [(1,1,0),(17,0,1),(34,0,0),(75,0,1),(121,1,0)]:
             scene.frame_set(frame)

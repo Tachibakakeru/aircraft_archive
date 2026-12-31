@@ -22,10 +22,10 @@ GROUPS = (
     'an71 an72 an74', 'an28 an38', 'an12 an10', 'ask21 ask21b', 'p2012 p2012stol',
     'r44 r44cadet', 'md500e md530f',
     'crj100 crj200', 'erj135 erj140 erj145', 'f70 f100', 'c909 c909f',
-    'cs100 cs300', 'a318 a319 a320 a321 a319n a320n a321n a321xlr',
+    'cs100 cs300', 'a320p2f a321p2f a318 a319 a320 a321 a319n a320n a321n a321xlr',
     'b736 b737 b738 b739', 'b37m b38m b39m b3xm', 'b752 b753',
     'e170 e175 e190', 'e190e2 e195e2', 'crj700 crj900', 'atr42 atr72 atr422 atr423 atr424',
-    'a332 a333 a338 a339', 'a343 a346', 'a359 a35k', 'b788 b789 b78x',
+    'a332 a332p2f a333 a333p2f a338 a339', 'a342 a343 a345 a346', 'a359 a35k', 'b788 b789 b78x',
     'b744 b748', 'b772 b773', 'b762 b763 b764',
     'dhc6-400 dhc6300g', 'l410ng l410uvp', 'dh8a dh8b dh8c',
     'phenom100ex phenom300ev', 'praetor500e praetor600e',
@@ -102,6 +102,11 @@ def report(only=()):
                 else:
                     region = kind+(' cabin' if part=='Cabin' else ' cockpit')
                     regions[region][k].update(cells(mesh))
+            if data.get('deck551'):
+                if part.startswith(('Undercarriage ', 'Gear selector', 'Gear indicator')):
+                    part='Flight instruments'
+                if part in ('Starboard trim wheel','Port trim wheel'):
+                    part='Pedestal'
             if data.get('deck550'):
                 if part.startswith(('Cabin ', 'D lounge ')):part='Cabin'
                 if part.startswith(('AT802 instrument', 'Avionics ', 'Pedestal G2')):part='Avionics'
@@ -112,7 +117,7 @@ def report(only=()):
             )):
                 part = 'Cabin'
             if data.get('freighter') and mesh['name'].startswith((
-                'B763BCF ', 'CCF ', 'Main deck electric cargo door', 'Courier station ',
+                'Cabin contour ', 'B763BCF ', 'CCF ', 'Main deck electric cargo door', 'Courier station ',
                 'Transfer plates ', 'Contour unit ', 'Load restraint', 'Seat track', 'Auxiliary PDU'
             )):
                 part = 'Cabin'

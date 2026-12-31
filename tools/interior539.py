@@ -30,8 +30,12 @@ def replace(m,k,cargo):
     aft=m['views'][11+l:]
     tail=[(t,u) for t,u in zip(extra,m['views'][11:]) if any(x in t[1].lower() for x in ('thrust','quadrant','power lever','throttle'))]
     if cargo:
+        from freight551 import HOLDS, install
+        if k in HOLDS:
+            install(m,k,tail)
+            return
         c=read('c909f')
-        sz={'a320p2f':(2.15,22),'a321p2f':(2.15,26),'a332p2f':(2.56,33),'a333p2f':(2.56,37),'b738bcf':(2.18,23),'b763bcf':(2.67,32),'e190f':(1.89,20)}[k]
+        sz={'b763bcf':(2.67,32),'e190f':(1.89,20)}[k]
         v=[m['width']/3.14,sz[0]/2.0066,sz[1]/21.28]
         m.update(freighter=True,layout='1',seats=1,rows=1,ports=[],pitch=0,height=2.084*v[1])
         rig=scale(next(j for j in c['rig'] if j['channel']=='main_cargo'),v)
@@ -136,13 +140,14 @@ def create(d,index):
         builder.derivative=k
         m=builder.build()
         ga_fit(b,m)
-    elif k in ('cbj909','b763bcf'):
+    elif k in ('cbj909','b763bcf','a320p2f','a321p2f','a332p2f','a333p2f','b738bcf'):
         from widebody_interiors import Widebody
         from thrust_wide import fit as wide_fit
-        builder=Widebody(b) if k=='b763bcf' else Airliner(b)
+        wide=k in ('b763bcf','a332p2f','a333p2f')
+        builder=Widebody(b) if wide else Airliner(b)
         builder.derivative=k
         m=builder.build()
-        (wide_fit if k=='b763bcf' else fit)(b,m)
+        (wide_fit if wide else fit)(b,m)
     elif k in ('ascend','p180'):
         # Derive each cabin from the unmodified shell, never another fitted JSON.
         from executive_interiors import Interior
@@ -182,6 +187,8 @@ def create(d,index):
     finish(k,m)
     from deck550 import refit
     refit(k,m)
+    from deck551 import finish as update_controls
+    update_controls(k,m)
     ids={s['id'] for s in m['rig']}
     for e in m['meshes']:
         if e.get('joint') and e['joint'] not in ids:raise ValueError((e['name'],e['joint']))

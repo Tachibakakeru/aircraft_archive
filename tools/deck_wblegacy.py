@@ -197,13 +197,18 @@ def wheel(o,a,x,boeing,dc,cap):
             b.pin('alloy',u,y+v,z+.009,.015,.005)
         if getattr(o,'derivative','')=='b763bcf':continue
         u=x+s*.107
-        a.rod('alloy',(u,.013,-.706),(u,.19,-.594),.027)
+        fixed=a
+        if boeing:a=Parts()
+        a.rod('alloy',(u,.048 if boeing else .013,-.706),(u,.19,-.594),.027)
         a.pin('bezel',u-.068,.192,-.593,.021,.136,0)
         a.loft('rubber',[[(u+dx,h,d+dv) for dx,dv in arc(w,.038,.008)]
                          for h,d,w in ((.096,-.531,.102),(.193,-.574,.12),
                                        (.288,-.623,.121 if boeing else .143))])
         for j in range(7):
             a.box('alloy',(u,.123+.023*j,-.524-.011*j),(.104,.008,.012))
+        if boeing:
+            o.pedal(a,x,s,(u,.048,-.706),.189)
+            a=fixed
     o.joint(b,'Captain wheel' if x<0 else 'First officer wheel','ailerons',
             (x,y,z),(0,0,1),-1.15 if boeing else -1.24,(0,0,.047))
 
@@ -410,7 +415,7 @@ def classics(o,a,z):
             key(a,.128+i*.029,.898+j*.032,z,.026)
     gauge(a,.17,.821,z,.041,2.55)
     rotary(a,.166,.728,z,.014,'bone')
-    if getattr(o,'derivative','')!='b763bcf':gear(a,.273,.843,z)
+    # The 767 gear lever is fitted as an animated part.
     for j in range(9):
         a.box('alloy',(.338,.704+.032*j,z+.009),(.035,.014,.02))
 
@@ -441,7 +446,7 @@ def large_displays(o,a,z,boeing):
             a.pad('wbslate',(s*.474,.662,z+.007),(.737,.091,.022),.012)
             for j in range(3):
                 key(a,s*.89,.754+.067*j,z,.04)
-        gear(a,0,.85,z)
+        if o.id!='b764':gear(a,0,.85,z)
         for s in SIDES:
             key(a,.049*s,.9,z,.026)
 

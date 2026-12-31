@@ -751,7 +751,10 @@ class Widebody(Airliner):
         key=self.id
         name=next(n for n,group in DECKS.items() if key in group.split())
         head=import_module('deck_'+name).build(self,key)
-        assert len(self.views)==5 and sum(j["channel"]!="steer" for j in self.rig)==(19 if key.startswith("dc10") else 7)
+        from deck551 import CLASSIC, ELECTRIC
+        moving=key in CLASSIC|ELECTRIC or key.startswith('b76') and getattr(self,'derivative','')!='b763bcf'
+        expected=19 if key.startswith("dc10") else 13 if key in CLASSIC else 11 if moving else 7
+        assert len(self.views)==5 and sum(j["channel"]!="steer" for j in self.rig)==expected,(key,expected,len(self.rig))
         assert any(j["channel"]=="steer" for j in self.rig)
         self.cabin()
         if self.dimmable:
@@ -799,5 +802,7 @@ if __name__=='__main__':
         data=Widebody(k).build()
         from thrust_wide import fit as fit_thrust
         fit_thrust(k, data)
+        from deck551 import finish as update_controls
+        update_controls(k,data)
         (out/(k+'.json')).write_bytes(json.dumps(data,separators=(',',':')).encode())
         print(k,data['deck'],len(data['meshes']),len(data['rig']),data['seats'],flush=True)

@@ -89,7 +89,7 @@ def _shell(o, k):
     o.save(a,'Flight shell')
 
 
-def _seat(a, x, s, k):
+def _seat(o, a, x, s, k):
     # Rail carriage, head restraint, sprung backrest, lumbar roll and lap belt.
     cloth = 'suede' if k in EARLY else 'ash'
     for d in SIDES:
@@ -127,19 +127,26 @@ def _seat(a, x, s, k):
     for d in SIDES:
         u = x+d*.124
         a.pad('rubber',(u,.012,-.49),(.125,.023,.548),.019,1)
+        fixed,a=a,Parts()
         a.line('alloy',.022,(u,.537,-.741),(u,.292,-.659),(u,.181,-.565))
         a.loft('charcoal',[[(v,h,z) for h,z in
                 ((.092,-.571),(.292,-.638),(.303,-.59),(.103,-.524))]
                 for v in (u-.057,u+.057)])
         for j in range(8):
             a.box('grey',(u,.117+j*.024,-.526-j*.008),(.095,.009,.014))
+        a.pin('rubber',u-.059,.281,-.585,.013,.118,0)
+        if k in ('a333','a339'):
+            a.pin('alloy',u-.058,.299,-.611,.012,.116,0)
+            a.pin('charcoal',u,.298,-.599,.009,.012)
+        o.pedal(a,x,d,(u,.537,-.741),-.105)
+        a=fixed
     a.pin('bay',x+s*.221,.367,.204,.042,s*.045,0)
 
 
 def _stations(o, k):
     a = Parts()
     for s in SIDES:
-        _seat(a,.639*s,s,k)
+        _seat(o,a,.639*s,s,k)
         x,z = s*1.035,-.121
         a.pad('suede',(1.116*s,.318,.048),(.366,.63,1.068),.064,1)
         a.pad('alloy',(1.111*s,.624,.041),(.347,.058,1.033),.046,1)
@@ -209,7 +216,7 @@ def _equipment(o,k):
             a.pin('grey',c+sign*.295,.659+.031*sin(t),.559+.031*cos(t),.004,sign*.005,0)
         a.box('rubber',(c,.547,.296),(.051,.004,.026))
         a.box('alloy',(c,.551,.299),(.035,.005,.016))
-        if k in ('a338','a346') and (k=='a338' or sign>0):
+        if k=='a338' or (o.id=='a346' and sign>0):
             # Knuckle and clamping jaws of the window tablet cradle.
             a.pin('charcoal',1.166*sign,.981,-.178,.034,-sign*.04,0)
             a.pin('chrome',1.126*sign,.981,-.178,.015,-sign*.007,0)
@@ -222,9 +229,6 @@ def _equipment(o,k):
             a.pin('charcoal',c,.515,-.439,.014,.019)
             for i in range(8):
                 a.box('ivory',(c+.026,.366+i*.011,-.511),(.016,.003,.004))
-            for d in SIDES:
-                a.pin('alloy',c+.125*d-.068,.299,-.611,.012,.136,0)
-                a.pin('charcoal',c+.125*d,.298,-.599,.009,.012)
     if k=='a332':
         # EI-DAA, headsets hung from hooks above the side windows.
         for sign in SIDES:
@@ -356,7 +360,9 @@ def _instruments(o,k,engines):
         a.pad('charcoal',(x,.704,-.689),(.472,.077,.08),.013)
         a.pad('alloy',(x,.696,-.642),(.349,.046,.047),.009)
         a.pad('chrome',(x,.694,-.616),(.124,.022,.026),.008)
-        if (k=='a343' and s<0) or (k in ('a332','a338') and s>0):
+        # Different work-table and documentation fits on the sample ships.
+        # Keep the common four-engine controls regardless of table position.
+        if (o.id in ('a343','a345') and s<0) or (k in ('a332','a338') and s>0):
             a.pad('charcoal',(x,.702,-.476),(.397,.019,.362),.019,1)
             a.pad('alloy',(x,.719,-.48),(.308,.016,.319),.013,1)
             a.pad('chrome',(x,.73,-.603),(.119,.012,.029),.004,1)
@@ -387,14 +393,11 @@ def _instruments(o,k,engines):
         _digits(a,-.18,.621+.028*j,-.686,digits,.013)
     # Four-engine aircraft also have a centre main gear indication.
     a.pad('suede',(.201,.929,-.701),(.158,.144,.024),.012)
-    for j in range(engines//2+1):
-        _key(a,.201+(j-engines*.25)*.045,.934,-.689,.032,.026,'green')
-    _key(a,.201,.973,-.689,.032,.026,'green')
+    # Single nose, paired main and centre gear where installed.
+    for dx,yy in [(0,.973)]+[(i,.934) for i in ((-1,0,1) if engines==4 else (-.5,.5))]:
+        a.pad('ink',(.201+dx*.045,yy,-.689),(.036,.031,.008),.003)
     for j in range(3):
         _key(a,.155+.046*j,.888,-.689,.038,.024,'grey')
-    a.box('ink',(.149,.784,-.702),(.019,.121,.022))
-    a.rod('chrome',(.149,.76,-.698),(.149,.738,-.635),.008)
-    a.pin('rubber',.134,.738,-.635,.024,.03,0)
     _gauge(a,.251,.747,.041,'brake')
     _key(a,.251,.83,-.702,.045,.033)
     a.pad('charcoal',(.211,.633,-.697),(.164,.047,.029),.006)
@@ -459,6 +462,7 @@ def _quadrant(o,a,n):
     o.joint(g,'Throttle','power',(0,h,z),(1,0,0),-radians(55))
     for s in SIDES:
         x = s*(.126 if n==4 else .104)
+        fixed,a=a,Parts()
         a.pin('alloy',x-.013,.455,z,.117,.026,0)
         _ring(a,'bezel',(x,.455,z),.141,.111,.029,0)
         for j in range(8):
@@ -466,6 +470,8 @@ def _quadrant(o,a,n):
             a.loft('ivory',[[(x+d,.455+r*cos(b),z+r*sin(b)) for r,d in
                      ((.138,-.011),(.143,-.011),(.143,.011),(.138,.011))]
                      for b in np.linspace(t-.114,t+.114,7)])
+        o.joint(a,'Port trim wheel' if s<0 else 'Starboard trim wheel','trim',(x,.455,z),(1,0,0),-2.64)
+        a=fixed
         a.box('alloy',(s*.145,.508,.023),(.008,.056,.077))
         x = s*.164
         v = .142
@@ -489,8 +495,13 @@ def _quadrant(o,a,n):
 
 def _pedestal(o,k,n):
     a,p = Parts(),Parts()
-    a.pad('suede',(0,.237,-.015),(.614,.474,1.329),.051,1)
-    a.pad('bay',(0,.474,-.015),(.602,.012,1.307),.039,1)
+    # Keep two real 40 mm recesses clear down to the bottom of each disc.
+    a.pad('suede',(0,.146,-.015),(.614,.292,1.329),.051,1)
+    t=.126 if n==4 else .104
+    for x,w,v,h in [(0,.614,-.504,.35),(0,.614,.322,.655),
+                    (0,2*t-.04,-.167,.322)]+[(s*(.327+t)/2,.287-t,-.167,.322) for s in SIDES]:
+        a.pad('suede',(x,.383,v),(w,.182,h),.006,1)
+        a.pad('bay',(x,.474,v),(w-.002,.012,h-.001),.006,1)
     a.pad('alloy',(0,.49,.635),(.612,.04,.03),.011,0)
     # Raised front pair and central ECAM control panel.
     p.pad('bay',(0,0,-.034),(.6,.316,.07),.014)
@@ -546,6 +557,12 @@ def _pedestal(o,k,n):
                 _knob(p,x+.053*(j-1),-.409,.009,.014)
             p.pad('suede',(x,-.516,.01),(.158,.11,.009),.006)
     _place(a,p,.48,0,-pi/2)
+    if o.id=='a342':
+        # Stowed paper checklist in a vertical aft pocket.
+        a.pad('bay',(-.208,.365,.659),(.153,.15,.022),.007)
+        a.pad('ivory',(-.208,.436,.654),(.136,.134,.006),.003)
+        for j in range(5):
+            a.box('ink',(-.208,.49-j*.008,.658),(.108,.002,.002))
     if k=='a332':
         # Rolled chart stowed against the rear lip in the EI-DAA reference.
         _ring(a,'shell',(.198,.531,.579),.036,.013,.157,0)

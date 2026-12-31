@@ -98,7 +98,7 @@ def shell(o,d):
     o.save(a,'Flight deck shell')
 
 
-def chair(a,x,d):
+def chair(o,a,x,d):
     s=1 if x>0 else -1
     boeing=d is DREAM
     cloth='shell' if boeing else 'alloy' if d is SUPER else 'ash'
@@ -146,7 +146,9 @@ def chair(a,x,d):
         a.box('rubber',(u,.015,-.591),(.198,.031,.467))
         for side in SIDES:
             a.box('alloy',(u+side*.097,.034,-.591),(.009,.008,.464))
-        a.rod('alloy',(u,.029,-.741),(u,.214,-.649),.026)
+        fixed=a
+        if o.id in ('a380','a35k'):a=Parts()
+        a.rod('alloy',(u,.061 if a is not fixed else .029,-.741),(u,.214,-.649),.026)
         a.loft('alloy',[[(u+dx,b,z+v) for dx,v in arc(.157,.043,.013,3)]
                         for b,z in ((.09,-.562),(.191,-.618),(.326,-.683))])
         if boeing:
@@ -155,6 +157,15 @@ def chair(a,x,d):
                     a.pad('bezel',(u+i*.034,.16+.058*j,-.568-.029*j),(.053,.041,.018),.011)
         for i in range(4 if boeing else 10):
             a.box('grey',(u,.103+i*.018,-.542-i*.009),(.137,.007,.009))
+        if a is not fixed:
+            if d is XWB:
+                a.box('bezel',(u,.336,-.685),(.146,.041,.04))
+                for u0 in (-.042,0,.042):
+                    a.box('alloy',(u+u0,.335,-.662),(.008,.029,.007))
+                a.pin('alloy',u-.076,.091,-.538,.011,.152,0)
+                a.pin('rubber',u-.061,.091,-.538,.012,.122,0)
+            o.pedal(a,x,h,(u,.061,-.741),.143)
+            a=fixed
 
 
 def stick(o,a,s,d):
@@ -359,8 +370,7 @@ def instruments(o,d):
                     knob(a,-.24,.76+.07*j,z-.031)
             else:
                 dial(a,.225,.927,z-.031,.034)
-                for i in range(3):
-                    a.box('green',(.129+i*.021,.925,z-.024),(.014,.011,.013))
+                # Gear indication is driven by the slaved selector.
         else:
             screen(o,a,'pfd',s*.579,.842,z,.312,.229)
             screen(o,a,('nav','eng') if s<0 else ('touch','nav'),s*.231,.842,z,.312,.229)
@@ -381,6 +391,9 @@ def instruments(o,d):
         a.rod('alloy',(s*d.seat,.598,z+.031),(s*d.seat+.041,.572,z+.049),.009)
     if d is not DREAM:
         screen(o,a,'eng',0,.846,z,.186 if d is SUPER else .318,.25 if d is SUPER else .211)
+    if o.id in ('a35k','a380'):
+        o.save(a,'Flight instruments')
+        return
     x=0 if d is DREAM else .153 if d is SUPER else .214
     a.pad('ink',(x,.814,z-.026),(.028,.093,.011),.009)
     a.line('chrome',.008,(x,.852,z-.027),(x,.802,z+.02),(x,.79,z+.041))
@@ -652,12 +665,10 @@ def workstation(o,d,k):
                     t=.135+.038*i
                     a.box('charcoal',(s*(1.24+t*.094),.982+t*.057,t),(.029,.01,.014))
                 for j in (-1,1):
+                    if o.id=='a35k':continue
                     a.box('bezel',(x+j*.117,.347,-.685),(.146,.041,.04))
                     for u0 in (-.042,0,.042):
                         a.box('alloy',(x+j*.117+u0,.345,-.662),(.008,.029,.007))
-                    # Isolate the heel pad at the bottom of each pedal.
-                    a.pin('alloy',x+j*.118-.076,.091,-.538,.011,.152,0)
-                    a.pin('rubber',x+j*.118-.061,.091,-.538,.012,.122,0)
             else:
                 # A380: light-coloured drawer handles below the PFD and a
                 # hinged cover over the outboard control-bank opening.
@@ -683,7 +694,7 @@ def build(o,k):
     shell(o,d)
     a=Parts()
     for s in SIDES:
-        chair(a,s*d.seat,d)
+        chair(o,a,s*d.seat,d)
         if d is DREAM:
             wheel(o,a,s,d,k)
         else:

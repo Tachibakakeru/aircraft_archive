@@ -298,7 +298,7 @@ def instruments(o, big, modern, panel, cap):
                 key(a, -.195+.034*j, .788+.032*i, -.71, .028)
         rotary(a, .143, .932, -.709)
         dial(a, .134, .778, -.708, .034, 1.7)
-        gear(a, .233, .845, -.71)
+        # 757 control and lamps are jointed after the panel is built.
     elif modern:
         # Four large 15-inch displays. Central ISFD sits above the gear lever.
         # XA-MAG shows the engine page on the right. This is a crew display
@@ -453,9 +453,8 @@ def wheel(o, a, s, c, big, cap):
         a.pad('charcoal',(u,.011,-.459),(.15,.022,.343),.03,1)
         for j in range(8):
             a.box('alloy',(u,.023,-.359-.021*j),(.126,.006,.009))
-        a.pin('charcoal', u, -.003, -.638, .035, .072 if not big else .12, 1)
-        fixed=a
-        if not big:a=Parts()
+        a.pin('charcoal', u, -.003, -.638, .035, .072, 1)
+        fixed,a=a,Parts()
         a.rod('alloy', (u, .098, -.638), (u, .184, -.556), .023)
         a.pin('charcoal', u-.07, .184, -.556, .019, .14, 0)
         a.loft('rubber', [[(u+dx, h, d+v) for dx, v in arc(.118, .035, .009)]
@@ -465,9 +464,8 @@ def wheel(o, a, s, c, big, cap):
         a.pin('rubber',u-.064,.277,-.589,.016,.128,0)
         for d in SIDES:
             a.pin('alloy',u+.064*d,.277,-.589,.009,.005*d,0)
-        if not big:
-            o.pedal(a,x,hand,(u,.098,-.638),.214)
-            a=fixed
+        o.pedal(a,x,hand,(u,.098,-.638),.214)
+        a=fixed
 
 
 def cdu(o, a, s, x, panel, cap):

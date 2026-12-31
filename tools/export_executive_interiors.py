@@ -131,7 +131,7 @@ def interior(path, poses=None):
         coords = v[:, [0,2,1]] * [1,-1,1]
         # A glTF scale track switches the lamps without relying on Blender's
         # viewport-only hide flag. Scale about the lens, not the aircraft origin.
-        gear_lamp=(data.get('deck549') or path.stem=='h225') and e['name'].startswith(('Undercarriage down lamps ', 'Undercarriage transit lamps '))
+        gear_lamp=(data.get('deck549') or data.get('deck551') or path.stem=='h225') and e['name'].startswith(('Undercarriage down lamps ', 'Undercarriage transit lamps '))
         if gear_lamp:
             lamp_centre=coords.mean(axis=0)
             coords-=lamp_centre
@@ -264,7 +264,7 @@ def interior(path, poses=None):
         # viewer constructs this station at runtime, so it isn't in rig[].
         from sync_yaw import run_part
         start=5 if k in ('dh8a','dh8b','dh8c','dhc6-400','l410ng') else 6
-        run_part(k,kit,pose,ROOT/'models',True,yaw550.get(k,start))
+        run_part(k,kit,pose,ROOT/'models',True,data.get('yawStart551',yaw550.get(k,start)))
     print('OK',path.stem,flush=True)
 
 

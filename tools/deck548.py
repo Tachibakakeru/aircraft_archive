@@ -240,31 +240,34 @@ def pedals(m,k):
 
 
 
-def rocker(m,k):
+def rocker(m,k,side=-1):
     # A paired switch rather than a second, independent elevator lever.
     from airlift_equipment import unpack
     import numpy as np
-    parent=next(j for j in m['rig'] if j['channel']=='ailerons' and j['pv'][0]<0)
+    parent=next(j for j in m['rig'] if j['channel']=='ailerons' and j['pv'][0]*side>0)
     vertices=np.vstack([unpack(e)[0] for e in m['meshes'] if e.get('joint')==parent['id']])
-    outer=vertices[vertices[:,0]<parent['pv'][0]-.1]
+    outer=vertices[(vertices[:,0]-parent['pv'][0])*side>.1]
     cap=outer[outer[:,1]>outer[:,1].max()-.006]
     x,y,z=cap.mean(axis=0)
     y=outer[:,1].max()+.010
     pad=Parts()
     pad.pad('alloy',(x,y-.014,z),(.04,.009,.043),.006,1)
     start=len(m['meshes'])
-    add(m,pad,'Pitch trim switch base')
+    add(m,pad,'Pitch trim switch base' if side<0 else 'FO trim switch base')
     for e in m['meshes'][start:]:
         e['joint']=parent['id']
     buttons=Parts()
-    for side in SIDES:
-        u=x+side*.008
+    if m.get('deck551'):
+        buttons.pin('rubber',x-.015,y-.004,z,.0055,.03,0)
+    for contact in SIDES:
+        u=x+contact*.008
         buttons.pad('rubber',(u,y,z),(.014,.011,.031),.003,1)
         for d in SIDES:
             buttons.box('ivory',(u,y+.0058,z+.01*d),(.009,.0015,.002))
-    add(m,buttons,'Dual pitch trim','pitchtrim' if k.startswith('atr') else 'trim',
+    add(m,buttons,'Dual pitch trim' if side<0 else 'FO dual pitch trim','pitchtrim' if k.startswith('atr') else 'trim',
         (x,y,z),.17,parent=parent['id'])
-    view(m,'駕駛盤配平|Yoke trim|操縦輪トリム',(x+.052,y+.116,z+.114),(x,y-.017,z),48)
+    view(m,'駕駛盤配平|Yoke trim|操縦輪トリム' if side<0 else '副駕駛盤配平|F/O yoke trim|副操縦士トリム',
+         (x-side*.052,y+.116,z+.114),(x,y-.017,z),48)
 
 
 def conference(m):

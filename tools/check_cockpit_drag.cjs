@@ -385,7 +385,7 @@ for(const {id,hits:points} of records){
     // Aim at the outboard end of each real grip, not the hinge. Their
     // mirrored handles must move up on screen under opposite commands.
     for(const side of [-1,1]){
-      const view=m.views[side<0?18:19];
+      const view=m.views.at(side<0?-2:-1);
       cam.fov=view.fov;cam.updateProjectionMatrix();
       cam.position.fromArray(view.eye);cam.lookAt(...view.target);cam.updateMatrixWorld();
       const tip=new THREE.Vector3(.989*side,.766,-.344);
