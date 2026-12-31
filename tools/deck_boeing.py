@@ -318,7 +318,7 @@ def instruments(o, big, modern, panel, cap):
             for j in range(3):
                 key(a, s*(.206+.033*j), .993, -.708, .026)
         screen(o, a, 'standby', 0, .943, -.685, .064, .064)
-        gear(a, 0, .776, -.71, .77)
+        # MAX has a short two-position selector, fitted with its annunciator below.
         # The extra unit on the two airshow aircraft is test equipment.
         if o.id in ('b37m', 'b3xm'):
             a.pad('bezel', (0, 1.181, -.697), (.389, .082, .199), .008)
@@ -346,7 +346,7 @@ def instruments(o, big, modern, panel, cap):
         screen(o, a, 'eng', 0, .815, -.685, .198, .199)
         for i in range(3):
             dial(a, -.157, .959-.117*i, -.708, .048, 1.25+i, i == 0)
-        gear(a, .158, .834, -.71)
+        # NG selector and OFF marking are added as a separate assembly.
         for j in range(3):
             rotary(a, -.06+.06*j, .982, -.709, .011)
     for s in SIDES:
@@ -453,7 +453,9 @@ def wheel(o, a, s, c, big, cap):
         a.pad('charcoal',(u,.011,-.459),(.15,.022,.343),.03,1)
         for j in range(8):
             a.box('alloy',(u,.023,-.359-.021*j),(.126,.006,.009))
-        a.pin('charcoal', u, -.003, -.638, .035, .12, 1)
+        a.pin('charcoal', u, -.003, -.638, .035, .072 if not big else .12, 1)
+        fixed=a
+        if not big:a=Parts()
         a.rod('alloy', (u, .098, -.638), (u, .184, -.556), .023)
         a.pin('charcoal', u-.07, .184, -.556, .019, .14, 0)
         a.loft('rubber', [[(u+dx, h, d+v) for dx, v in arc(.118, .035, .009)]
@@ -463,6 +465,10 @@ def wheel(o, a, s, c, big, cap):
         a.pin('rubber',u-.064,.277,-.589,.016,.128,0)
         for d in SIDES:
             a.pin('alloy',u+.064*d,.277,-.589,.009,.005*d,0)
+        if not big:
+            o.pedal(a,x,hand,(u,.098,-.638),.214)
+            a=fixed
+
 
 def cdu(o, a, s, x, panel, cap):
     # Keep screen vertical for the runtime texture. Keyboard sweeps down
@@ -495,7 +501,7 @@ def levers(o, a, big, cap, modern):
     # Separate sector plates run on both sides of each machined slot.
     # The common fixed spindle passes through the bores in moving hubs.
     y, z = .448, -.145
-    a.pin('alloy', -.172, y, z, .007, .344, 0)
+    a.pin('alloy', -.159, y, z, .007, .318, 0)
     for lo, hi in ((-.158, -.128), (-.105, -.052), (-.027, .027),
                    (.052, .105), (.128, .158)):
         a.loft(cap, [[(x, .37, z-.222), (x, .37, z+.222)]+
@@ -517,6 +523,7 @@ def levers(o, a, big, cap, modern):
                 a.box('green', (s*.22, .477, -.084+.012*j), (.016, .002, .003))
         else:
             # NG and MAX manual trim wheels with paired witness segments.
+            fixed,a=a,Parts()
             x = s*.18
             a.rod('rubber', (s*.16, y, z), (s*.196, y, z), .141, 48)
             ring(a, 'bezel', s*.166, y, z, .154, .131, s*.032, 0)
@@ -524,6 +531,8 @@ def levers(o, a, big, cap, modern):
                 a.loft('ivory', [[(x+s*d, y+r*cos(t), z+r*sin(t))
                                   for d, r in ((-.015, .151), (.019, .151), (.019, .155), (-.015, .155))]
                                  for t in np.linspace(.72+shift, .99+shift, 7)])
+            o.joint(a,'Port trim wheel' if s<0 else 'Starboard trim wheel','trim',(x,y,z),(1,0,0),-2.85)
+            a=fixed
         # Lower face of the quadrant: fuel controls differ on MAX.
         x = s*.043
         a.pin('rubber', x, .449, .042, .018, .045)
@@ -566,7 +575,11 @@ def levers(o, a, big, cap, modern):
 
 def pedestal(o, big, modern, panel, cap, c):
     a = Parts()
-    a.pad(cap, (0, .19, .027), (.396 if not big else .548, .38, 1.515), .048, 1)
+    if big:
+        a.pad(cap, (0, .19, .027), (.548, .38, 1.515), .048, 1)
+    else:
+        a.pad(cap, (0,.14,.027),(.396,.28,1.515),.04,1)
+        a.pad(cap, (0,.329,.027),(.315,.102,1.513),.023,1)
     a.pad(panel, (0, .238, -.56), (.569, .476, .357), .037, 1)
     for s in SIDES:
         wheel(o, a, s, c, big, cap)

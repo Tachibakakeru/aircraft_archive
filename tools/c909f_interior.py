@@ -7,6 +7,7 @@ from thrust_narrow import fit
 
 def build():
     o=Airliner('c909')
+    o.derivative='c909f'
     head=deck_regional.build(o,'c909')
     # Front of the entry at SD160. Freight leaf from SD294 to SD427.
     start=2.52
@@ -122,6 +123,8 @@ def build():
            layout='1',rows=1,pitch=0,seats=1,ports=[],extraLabels=[],rig=o.rig,meshes=o.meshes,views=o.views,
            displays=o.displays,**head)
     fit('c909',m)
+    from deck549 import finish
+    finish('c909f',m)
     return m
 
 if __name__=='__main__':

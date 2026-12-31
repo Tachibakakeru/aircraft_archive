@@ -623,6 +623,9 @@ def build(d):
     if m['meta'].get('wheelRadius'):m['meta']['wheelRadius']*=v[1]
     m['controls']=[c for c in m['controls'] if any(s['channel']==c['id'] for s in m['surfaces']) or c['id'] in ('rpm','engine_speed')]
     yaw_equipment(m,k)
+    if k=='p180':
+        from avanti549 import install
+        install(m)
     path=M/(k+'.json');path.write_text(json.dumps(m,separators=(',',':')),encoding='utf8')
     prune_quantized_faces(path)
     print(k,len(m['surfaces']),np.round(v,3),flush=True)

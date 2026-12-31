@@ -127,6 +127,12 @@ def interior(path, poses=None):
             v = v - next(j['pv'] for j in data['rig'] if j['id']==joint)
         mesh = bpy.data.meshes.new(e['name'])
         coords = v[:, [0,2,1]] * [1,-1,1]
+        # A glTF scale track switches the lamps without relying on Blender's
+        # viewport-only hide flag. Scale about the lens, not the aircraft origin.
+        gear_lamp=data.get('deck549') and e['name'].startswith(('Undercarriage down lamps ', 'Undercarriage transit lamps '))
+        if gear_lamp:
+            lamp_centre=coords.mean(axis=0)
+            coords-=lamp_centre
         mesh.from_pydata(coords.tolist(), [], f.tolist())
         mesh.update()
         mesh.polygons.foreach_set('use_smooth', np.ones(len(f), dtype=bool))
@@ -134,6 +140,14 @@ def interior(path, poses=None):
         for i,station in enumerate(e.get('repeatZ',[0])):
             obj = link(e['name']+(f' #{i+1}' if i else ''), mesh)
             obj.location.y = -station
+            if gear_lamp:
+                obj.location=lamp_centre
+                # Follow the actual selector stops (down, transit, up, transit, down).
+                down=' down ' in e['name']
+                for frame in (1,2,33,34,60,61,89,90,121):
+                    lit=(frame==1 or frame>=90) if down else (1<frame<34 or 60<frame<90)
+                    obj.scale=(1.,)*3 if lit else (.0001,)*3
+                    obj.keyframe_insert('scale',frame=frame)
             if joint:
                 obj.parent = pivots[joint]
         mesh.materials.append(material(e['name'].split(' ')[-1], e['c']))

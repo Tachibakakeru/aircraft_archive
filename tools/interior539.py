@@ -34,9 +34,10 @@ def replace(m,k,cargo):
         sz={'a320p2f':(2.15,22),'a321p2f':(2.15,26),'a332p2f':(2.56,33),'a333p2f':(2.56,37),'b738bcf':(2.18,23),'b763bcf':(2.67,32),'e190f':(1.89,20)}[k]
         v=[m['width']/3.14,sz[0]/2.0066,sz[1]/21.28]
         m.update(freighter=True,layout='1',seats=1,rows=1,ports=[],pitch=0,height=2.084*v[1])
-        rig=scale(c['rig'][-2],v)
+        rig=scale(next(j for j in c['rig'] if j['channel']=='main_cargo'),v)
         m['rig'].append(rig)
-        for e in c['meshes'][85:120]:
+        for e in c['meshes']:
+            if not e['name'].startswith(('CCF ','Main deck electric cargo door ','Courier station ','Transfer plates ','Contour unit ')):continue
             e['name']=e['name'].replace('CCF',k.upper())
             m['meshes'].append(scale(e,v))
         m['views']=m['views'][:5]+[scale(x,v) for x in c['views'][5:11]]
@@ -102,29 +103,13 @@ def pilot_module(m,k):
         for e in meshes[start:]:e['joint']='Left hand'
         m['views'][0]=dict(eye=[-.392,1.085,.106],target=[-.195,.743,-.49],fov=78)
         m['views'][2]=dict(eye=[-.245,1.04,.072],target=[.336,.615,-.35],fov=60)
-    if k=='ascend':
-        m['displays']=[d for d in m['displays'] if d['kind'] not in ('pfd','eng','nav')]
-        box(meshes,'Integrated panel',[0,.77,-.557],[1.249,.295,.024],ink)
-        for x,kind in [(-.415,'pfd'),(0,'nav'),(.415,'pfd')]:screen(x,.77,-.535,.365,.221,kind)
-    if k.startswith('erj'):
-        m['displays']=[e for e in m['displays'] if e['kind'] not in ('eng','sys')]
-        box(meshes,'Central EICAS stack',[0,.777,-.629],[.526,.335,.039],ink)
-        screen(0,.787,-.601,.161,.176,'eng')
-        for h in [-1,1]:
-            for y in (.709,.834):
-                oval(meshes,'Backup gauge',[.168*h,y,-.596],[.052,.052,.022],alu,2)
-                oval(meshes,'Dial',[.168*h,y,-.58],[.046,.046,.01],ink,2)
-                box(meshes,'Needle',[.168*h+.012,y,-.568],[.036,.003,.002],white)
-    if k in ('f70','f100'):
-        for x in (-.244,.244):
-            for i in range(5):
-                box(meshes,'AFCAS mode key',[x+i*.026,.996,-.543],[.021,.018,.016],alu)
-        screen(.007,.667,-.524,.159,.065,'sys')
     if k=='bn2':
         for e in meshes:
             if 'Traveller' in e['name']:
                 e['name']=e['name'].replace('Traveller','Islander')
                 if 'repeatZ' in e:e['repeatZ']=e['repeatZ'][:4]
+    if k=='erj145':
+        m['views'][9]['eye'][1]+=.064
     if k=='p180':
         for x in (-.33,.33):
             for i in range(3):oval(meshes,'PT6 annun',[x+.018*i,.94,-.523],[.006,.006,.004],gold,2)
@@ -158,6 +143,14 @@ def create(d,index):
         builder.derivative=k
         m=builder.build()
         (wide_fit if k=='b763bcf' else fit)(b,m)
+    elif k in ('ascend','p180'):
+        # Derive each cabin from the unmodified shell, never another fitted JSON.
+        from executive_interiors import Interior
+        from thrust_executive import fit as executive_fit
+        builder=Interior(b)
+        builder.derivative=k
+        m=builder.build()
+        if k=='ascend':executive_fit(b,m)
     else:m=read(b)
     m['id']=k
     if index<16:m['suite']=suites[index]
@@ -172,13 +165,11 @@ def create(d,index):
         m['views']=m['views'][:5]+m['views'][9:]
     if k in ['bn2','dhc6300g','l410uvp']:
         m['seats']=int(d['seats'])
-    if k=='p180':
-        m['rig']=[r for r in m['rig'] if r['channel']!='reverse']
-        m['meshes']=[e for e in m['meshes'] if not e['name'].startswith('Reverse')]
-        m.pop('thrust',None)
     pilot_module(m,k)
     import deck548
     deck548.fit(k,m)
+    from deck549 import finish
+    finish(k,m)
     ids={s['id'] for s in m['rig']}
     for e in m['meshes']:
         if e.get('joint') and e['joint'] not in ids:raise ValueError((e['name'],e['joint']))

@@ -45,6 +45,14 @@ def verify(file):
     animated = {doc["nodes"][c["target"]["node"]]["name"] for c in doc["animations"][0]["channels"]}
     missing = {o.name for o in joints} - animated
     assert not missing, (name, missing)
+    if data.get('deck549'):
+        lamps={'Undercarriage down lamps green','Undercarriage transit lamps amber'}
+        assert lamps <= animated, (name,lamps-animated)
+        for frame,down,transit in [(1,1,0),(17,0,1),(34,0,0),(75,0,1),(121,1,0)]:
+            scene.frame_set(frame)
+            for title in lamps:
+                value=bpy.data.objects[title].scale.x
+                assert abs(value-(down if ' down ' in title else transit))<.001,(name,frame,title,value)
     if data.get('refit548'):
         assert {'RUD TRIM grip','RUD TRIM indicator'}<=animated and scene.get('yaw_sync'),name
         nodes={n['name']:n for n in doc['nodes']}

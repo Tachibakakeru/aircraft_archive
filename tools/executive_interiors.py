@@ -148,7 +148,16 @@ class Interior:
         self.save(kit,name,name)
 
     def build(self):
+        variant=getattr(self,'derivative',self.id)
+        if variant=='p180':
+            self.s=self.s._replace(post=.506,rake=.349,quarter=.226)
         self.flightdeck()
+        # Passenger cross sections are separate from the flight-deck shell.
+        if variant=='p180':
+            self.s=self.s._replace(width=1.85,height=1.75,length=4.55,windows=5,
+                                   pane=(.344,.373),leather='camel',veneer='honey')
+        elif variant=='ascend':
+            self.s=self.s._replace(height=1.52,pane=(.329,.421),leather='silk',veneer='espresso')
         self.saloon()
         self.pedal_views()
         return dict(format=2,id=self.id,units='m',suite=self.s.suite,deck=self.s.deck,
@@ -357,6 +366,9 @@ class Interior:
             for side in (-1,1):
                 self.display(a,'touch',side*(W-.073),row,-.576,.102,.177)
                 self.display(a,'standby',side*W*.385,top-.020,-.407,.081,.066)
+        elif getattr(self,'derivative','') in ('ascend','p180'):
+            ww=.42
+            panes=[(-1,'pfd'),(0,'nav'),(1,'pfd')]
         elif s.deck in ('CL','XLS'):
             ww=2*W*.212
             panes=[(-1.5,'pfd'),(-.5,'eng'),(.5,'nav'),(1.5,'pfd')]
@@ -378,12 +390,20 @@ class Interior:
             if s.deck=='CL':
                 x=np.sign(ix)*(.202 if abs(ix)<1 else .518)
                 width=.22 if self.id=='cl3500' else .256
-            if s.deck=='XLS':
+            variant=getattr(self,'derivative',self.id)
+            if variant=='p180':
+                x=ix*.421
+                width=.254
+            elif variant=='ascend':
+                x=ix*.436
+                width=.337
+            elif s.deck=='XLS':
                 x={-1.5:-.464,-.5:-.166,.5:.253,1.5:.488}[ix]
                 width=.211 if ix>0 else .224
             if s.deck=='CX':width=.201
             if s.deck=='CJ4':width=.35
             height=min(.253,width*(1.13 if s.deck in ('XLS','CL','CX') else .724))
+            if variant=='ascend':height=.203
             if classic:
                 width,height=.195,.237
                 x=ix*.376
@@ -436,6 +456,13 @@ class Interior:
                     self.display(a,'touch',sign*.089,row-.219,-.502,.128,.092)
                     for x in [-.057,.057]:
                         a.pin('alloy',sign*.089+x,row-.297,-.51,.011,.018)
+                    continue
+                if variant=='ascend':
+                    # Pair of touchscreen units on the stack and outboard remotes.
+                    self.display(a,'touch',sign*.086,.547,-.521,.133,.095)
+                    x=sign*.545
+                    a.pad('grey',(x,.54,-.579),(.164,.147,.066),.016)
+                    self.display(a,'touch',x,.54,-.542,.128,.089)
                     continue
                 self.display(a,'keys' if s.deck in ('XLS','CL','CX') else 'touch',
                              sign*.082,row-(.224 if top<1.05 else .268),-.522,
@@ -564,6 +591,9 @@ class Interior:
                 self.rig[-1]['slide'] = [0,0,.041]
         _exec_console(self,a)
         _exec_radio_bay(self,a)
+        if getattr(self,'derivative','') in ('ascend','p180'):
+            from deck549 import console
+            console(self.derivative,a)
         self.save(a,'Pedestal')
 
 
@@ -646,7 +676,7 @@ class Interior:
         self.table_z=z0+dict(cj1=1.292,cj2=1.219,cj3=1.375,cj4=1.619).get(self.id,1.242 if small else 1.409)
         ww,wh=s.pane
         y=H*.561+.065
-        oval=s.deck.startswith('GV')
+        oval=s.deck.startswith('GV') or getattr(self,'derivative','')=='p180'
         radius=wh*.5 if oval else min(wh,ww)*(.45 if s.deck in ('DAX','DA','LAT','LON') else .321)
         windows=cabin_windows(self.id,s,-1)
         def strip(ys,mat,span):
@@ -721,6 +751,9 @@ class Interior:
                 a.pin('charcoal',sign*(w-.11),.707,z,.041,.002,1)
         windows=cabin_windows(self.id,s,-1)
         _exec_lounge(self,a,w,H,windows,mid,side,z1)
+        if getattr(self,'derivative','') in ('ascend','p180'):
+            from deck549 import lounge
+            lounge(self.derivative,a,s,windows)
         if self.id in ('c750','c750p'):
             plus=self.id=='c750p'
             for d in [-1,1]:
@@ -1374,9 +1407,11 @@ def _exec_panel(o,a,W,row):
         elif deck=='XLS':
             knob(d*(W-.045),row-.048)
             knob(d*(W-.045),row+.061)
-            if d==1:
+            if getattr(o,'derivative','')=='ascend':
+                if d<0:o.display(a,'standby',-.219,row,-.565,.052,.061)
+            elif d==1:
                 for j in range(3):
-                    backup(.051,row+.084-.083*j,.028)
+                    backup(-.207 if getattr(o,'derivative','')=='p180' else -.315,row+.084-.083*j,.028)
         elif deck=='P':
             # Black centre post widens into the raised backup attitude unit.
             a.pad('charcoal',(0,o.cap+.036,-.556),(.129,.122,.164),.017)
@@ -2063,5 +2098,8 @@ if __name__=='__main__':
         data=Interior(key).build()
         from thrust_executive import fit as fit_thrust
         fit_thrust(key, data)
+        if key=='citationxls':
+            from deck549 import finish
+            finish(key,data)
         (out/(key+'.json')).write_bytes(json.dumps(data,ensure_ascii=False,separators=(',',':')).encode())
         print(key,len(data['meshes']),'meshes')

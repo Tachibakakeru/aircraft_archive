@@ -253,6 +253,10 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       caption.textContent=lang(...labels[index])+" · "+model.seats+lang(" 席含駕駛"," seats incl. crew"," 席（操縦席含む）");
       return;
     }
+    if(model.deck549&&index>=(airliner?11:9)){
+      caption.textContent=lang(...labels[index])+" · "+model.suite;
+      return;
+    }
     if(index>=11 && model.extraLabels){
       caption.textContent=lang(...labels[index])+lang(" · 獨立展示"," · Separate exhibit"," · 独立展示");
       return;
@@ -337,7 +341,13 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
         (s.phase==="TRANSIT"?"REV":s.phase)+" "+pc(s.travel):
         s.selected?s.annunciation:s.gate||"FWD "+pc(s.lever);
       put(status,mode);
-      put(telemetry,lang("轉速 ","RPM ","回転 ")+pc(s.rpm));
+      // Avanti EVO, EASA.A.059 §6.2.3. Read the ACTUAL two blade
+      // rotations at the 30-inch station, not the pilot's pending request.
+      const blade=id==="p180"&&flight.pitch&&flight.reverse
+        ?(14+73.6*flight.pitch.now-22*flight.reverse.now).toFixed(1):null;
+      const angle=blade===null?"":lang("槳角 ","Pitch ","ピッチ ")+blade+"° · ";
+      put(telemetry,angle+lang("轉速 ","RPM ","回転 ")+pc(s.rpm));
+      return blade;
 
     }
     return {rail,update};
@@ -585,7 +595,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       hint.textContent=lang("載入艙內模型…","Loading interior…","機内を読み込み中…");
       hint.hidden=false;
       try {
-        if(!request)request=readJson("models/interiors/"+id+".json?v=548.1")
+        if(!request)request=readJson("models/interiors/"+id+".json?v=549.1")
           .then(m=>{build(m);model=m;});
         await request;
       }catch(e){
@@ -868,7 +878,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       state.thrust=quadrant.status();
       state.toga=state.thrust.toga;
       state.reverse=state.thrust.reverse;
-      thrustUI.update(state.thrust);
+      state.bladeAngle=thrustUI.update(state.thrust);
     }
     for(const [ch,[bar,out]] of Object.entries(sliders)){
       const target=ch==="power"?(state.thrust?.lever??state.power):inputs[ch].target;
@@ -1132,7 +1142,7 @@ function executiveScreen(panel,model) {
     const pitch=Math.round(100*state.elevators);
     const collective=Math.round(100*(state.collective||0)),pedal=Math.round(100*(state.yaw||0));
     const thr=state.thrust;
-    const key=[thr?.annunciation,thr?.locked,thr?.travel>0,thr?.phase,showsPower?throttle:0,roll,pitch,flap,spoiler,collective,pedal,systems,on,Math.round(gear*100),gaDisplay?.key(state)].join(",");
+    const key=[combined?state.bladeAngle:null,thr?.annunciation,thr?.locked,thr?.travel>0,thr?.phase,showsPower?throttle:0,roll,pitch,flap,spoiler,collective,pedal,systems,on,Math.round(gear*100),gaDisplay?.key(state)].join(",");
     if(cache===key)return;
     cache=key;
     fill(on?black:"#06090d",0,0,W,H);
@@ -1244,6 +1254,10 @@ function executiveScreen(panel,model) {
             const y=114+i*57;
             text((i+1)+"  "+throttle+"%",60,y,green,19);
             fill("#37566a",11,y+10,96,5);fill(green,11,y+10,.96*throttle,5);
+          }
+          if(state.bladeAngle!=null){
+            text("BLADE",59,232,aqua,17);
+            text(state.bladeAngle+"°",59,260,thr.travel>0?"#ffbe4a":green,22);
           }
           text("FLP "+flap+"%",58,H-55,green,18);
         }

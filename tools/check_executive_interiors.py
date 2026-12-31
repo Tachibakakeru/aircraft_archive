@@ -114,6 +114,12 @@ def collision(k, steps):
         assert required <= used <= required | {'power'} | ({'crew_door','cabin_doors'} & channels), (k,used)
         assert len(joints)==len(m['rig'])
         assert all(j.get('pitch') or j.get('slide') for j in joints.values() if j['channel']=='ailerons')
+    elif m.get('deck549') and not airliner:
+        expected={'display','light','gear','rudder','ailerons','flaps','spoilers','power','trim','table'}
+        if k=='p180':expected.add('pitch')
+        assert expected=={j['channel'] for j in base.values()}
+        assert sum(j['channel']=='rudder' for j in base.values())==4
+        assert sum(e.get('joint')=='Club table' for e in m['meshes'])>=2
     elif refit and not airliner:
         assert k=='cbj909' and m['seats']==8
         assert {'display','light','gear','rudder','ailerons','flaps','spoilers','power','trim','table'}=={j['channel'] for j in base.values()}
@@ -131,7 +137,7 @@ def collision(k, steps):
                 required.update(('gear','rudder','pitchtrim' if k.startswith('atr') else 'trim'))
                 if 'pitch' in channels:required.add('pitch')
                 required.update(channels & {'rolltrim','propbrake'})
-                assert len(needles)==(0 if k in ('b763bcf','sb20') else 4 if k.startswith('atr') or k=='sf34' else 8)
+                assert len(needles)==(0 if m.get('deck549') or k in ('b763bcf','sb20') else 4 if k.startswith('atr') or k=='sf34' else 8)
                 assert sum(j['channel']=='rudder' for j in base.values())==4
                 assert sum(j['channel']=='pitch' for j in base.values())==(2 if 'pitch' in channels else 0)
             else:

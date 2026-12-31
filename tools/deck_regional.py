@@ -169,7 +169,7 @@ def _shell(o, d):
             # Plain spring clip on the document rack, not an installed EFB.
             a.box('alloy',(x-s*.038,.995,tray),(.023,.033,.147))
             a.pin('charcoal',x-s*.05,.997,tray-.052,.012,.104)
-        _seat(a,d,s,getattr(o,'derivative','')=='cbj909')
+        _seat(o,a,d,s,getattr(o,'derivative','')=='cbj909')
         if d in (E1,E2):
             p=(s*(d.post-.02),1.123,-.92)
             q=(s*(d.post-.092),1.437,-.69)
@@ -204,7 +204,7 @@ def _shell(o, d):
     o.save(a,'Flight shell')
 
 
-def _seat(a,d,s,mobile=False):
+def _seat(o,a,d,s,mobile=False):
     x = d.pilot*s
     for b in SIDES:
         u=x+b*.146
@@ -251,8 +251,11 @@ def _seat(a,d,s,mobile=False):
     a.box('alloy',(x,.006,-.556),(.345,.012,.537))
     if mobile:return
     for b in SIDES:
+        fixed=a
+        if o.id in ('c909','crj100','crj200'):a=Parts()
         u=x+b*.09
-        a.rod('alloy',(u,.585,-.826),(u,.121,-.623),.023)
+        top=(u,.463,-.751) if a is not fixed else (u,.585,-.826)
+        a.rod('alloy',top,(u,.121,-.623),.023)
         a.pad('alloy',(u,.183,-.612),(.123,.176,.035),.022)
         for j in range(5):
             a.box('rubber',(u,.13+.023*j,-.59),(.108,.012,.014))
@@ -266,6 +269,10 @@ def _seat(a,d,s,mobile=False):
                 a.pin('ash',u+.031*(j-1),.106,-.596,.008,.007)
         else:
             a.pad('rubber',(u,.105,-.583),(.118,.033,.025),.009)
+
+        if a is not fixed:
+            o.pedal(a,x,b,top,-.148)
+            a=fixed
 
 
 def _knob(a,x,y,z,r=.015,mat='alloy'):
@@ -301,6 +308,9 @@ def _panel(o,d):
         a.pad('bay',(s*(w-.079),.79,-.714),(.14,.304,.095),.031)
     # Two prows either side of a central instrument column on the E-Jets.
     # The CRJ centre pair is significantly higher than the pilot displays.
+    airframe=getattr(o,'derivative',o.id)
+    primus=airframe.startswith('erj')
+    fokker=airframe in ('f70','f100')
     def screen(kind,x,y,b,h):
         o.display(a,kind,x,y,-.671,b,h)
     for s in SIDES:
@@ -310,6 +320,19 @@ def _panel(o,d):
         elif d is E2:
             screen('pfd',s*.563,.837,.311,.246)
             screen('nav',s*.219,.837,.311,.246)
+        elif primus:
+            # Honeywell Primus 1000, paired pilot tubes and a single centre EICAS.
+            screen('pfd',s*.589,.812,.159,.183)
+            screen('nav',s*.387,.812,.159,.183)
+            for i in range(5):
+                _push(a,s*(.354+.043*i),.955,-.673,'grey',.031)
+            _dial(a,s*.737,.882,-.668,.036)
+        elif fokker:
+            screen('pfd',s*.615,.854,.177,.179)
+            screen('nav',s*.389,.854,.177,.179)
+            for x in (.353,.426,.583,.654):
+                _knob(a,s*x,.72,-.672,.014)
+            _dial(a,s*.79,.847,-.669,.048)
         elif d is CRJ:
             screen('pfd',s*.569,.793,.127,.178)
             screen('nav',s*.392,.793,.127,.178)
@@ -334,7 +357,23 @@ def _panel(o,d):
             a.pad('charcoal',(s*d.pilot,.614,-.682),(.253,.028,.061),.009)
             for j in range(5):
                 _push(a,s*(.286+.043*j),.635,-.694,'fog',.029)
-    if d in (E1,ARJ):
+    if primus:
+        screen('eng',0,.808,.157,.181)
+        for i in range(3):
+            _dial(a,-.194,.926-i*.089,-.668,.039)
+        a.pad('bezel',(.196,.887,-.676),(.126,.122,.022),.012)
+        for j in range(4):
+            for i in range(3):
+                _push(a,.158+i*.038,.851+.024*j,-.661,'amber' if j==3 else 'grey',.027)
+    elif fokker:
+        # Two vertically stacked multifunction units and adjacent standby dials.
+        screen('eng',0,.909,.174,.142)
+        screen('sys',0,.725,.174,.142)
+        for i in range(3):
+            _dial(a,-.187,.918-i*.093,-.671,.039)
+        for i in range(4):
+            _push(a,.141+.031*i,.939,-.665,'grey',.022)
+    elif d in (E1,ARJ):
         screen('eng',0,.842,.198,.25)
         p=.183 if d is E1 else .191
         screen('standby',-p,.931,.075,.077)
@@ -344,9 +383,9 @@ def _panel(o,d):
                 _push(a,s*p+j*.022,.738,-.693,'red' if s==j==1 else 'ivory',.031)
         if d is E1:
             _dial(a,p,.932,-.695,.046)
-        if getattr(o,'derivative','')!='cbj909':
+        if d is not ARJ:
             _gear(a,p,.824)
-        else:
+        elif getattr(o,'derivative','')=='cbj909':
             # Removable chart strips on the glareshield, as seen on B-3322.
             for sign in SIDES:
                 x=sign*.589
@@ -367,16 +406,18 @@ def _panel(o,d):
                 _dial(a,0,.972-.078*i,-.669,.035)
         else:
             screen('standby',0,.886,.075,.074)
-        _gear(a,0,.713)
+        if o.id not in ('crj100','crj200'):_gear(a,0,.713)
     # Flight guidance strip. The E-Jet mode selectors have no separate
     # large speed/altitude readouts. C919's digital windows sit above knobs.
     half = {E1:.387,E2:.387,CRJ:.293,ARJ:.416,C919:.445}[d]
     a.pad('bay',(0,1.069,-.551),(half*2,.102,.044),.014)
+    if fokker:
+        o.display(a,'mcp',0,1.1,-.524,.59,.024)
     if d is C919:
         o.display(a,'mcp',0,1.092,-.507,.648,.028)
     for j in range(-6,7):
         x = j*half/6.72
-        y = 1.042 if d is C919 else 1.067
+        y = 1.042 if d is C919 or fokker else 1.067
         if j in (-6,-4,-2,2,4,6) or j==0 and d is not CRJ:
             _knob(a,x,y,-.53,.013 if d is CRJ else .015,'charcoal')
         else:
@@ -414,7 +455,8 @@ def _column(o,a,d,s):
     emb = d in (E1,E2)
     y = .622 if emb else .691
     z = -.148
-    cbj = getattr(o,'derivative','')=='cbj909'
+    variant=getattr(o,'derivative',o.id)
+    cbj = variant=='cbj909'
     mat = 'fog' if emb or cbj else 'alloy' if d is CRJ else 'grey'
     a.pad('rubber',(x,.049,-.417),(.197,.098,.209),.044,1)
     a.loft(mat,[[(x+u,t,v+b) for u,v in arc(w,l,.024)]
@@ -465,9 +507,15 @@ def _column(o,a,d,s):
         b.pad('grey',(x,y+.017,z+.064),(.088,.011,.009),.004)
         for i in SIDES:
             b.pin('chrome',x+i*.032,y-.061,z+.055,.003,.002)
+    elif variant.startswith('erj'):
+        b.pad('charcoal',(x,y-.019,z+.02),(.112,.118,.045),.019)
+        b.pin('grey',x,y+.023,z+.044,.017,.007)
+        b.pad('alloy',(x,y+.021,z+.053),(.093,.011,.01),.004)
+        for n in SIDES:
+            b.pin('alloy',x+n*.043,y-.059,z+.043,.003,.004)
     elif d is CRJ:
         b.pad('bezel',(x,y,z+.022),(.108,.166,.048),.016)
-        if o.id=='crj700':
+        if variant in ('crj700','crj200') or (variant=='crj100' and s<0):
             b.box('ivory',(x,y+.003,z+.049),(.082,.107,.004))
             for n in range(8):
                 b.box('grey',(x-.004,y+.042-.011*n,z+.052),(.059,.002,.002))
@@ -476,6 +524,13 @@ def _column(o,a,d,s):
     else:
         b.pad('charcoal',(x,y+.009,z+.018),(.122,.115,.068),.043,2,.015)
         b.pad('alloy',(x,y+.008,z+.052),(.073,.026,.004),.008)
+    # Removable quick reference cards. Fit-out varies, not a type difference.
+    if s in {'erj135':(-1,), 'erj145':SIDES,'f100':SIDES,'c909f':(-1,)}.get(variant,()):
+        u=z+(.047 if variant.startswith('erj') else .057)
+        b.pad('ivory',(x,y-.019,u),(.083,.098,.005),.004)
+        for i in range(7):
+            b.box('grey',(x,y+.009-.011*i,u+.003),(.066,.002,.001))
+        b.pad('alloy',(x,y+.025,u+.005),(.062,.009,.007),.003)
     o.joint(b,'Captain' if s<0 else 'First officer','ailerons',(x,y,z),(0,0,1),-.68,[0,0,.041])
 
 
@@ -632,12 +687,20 @@ def _pedestal(o,d):
                 a.box('ivory',(.103,.526,.654),(.155,.004,.214))
                 for i in range(10):
                     a.box('ash',(.093,.529,.57+i*.017),(.11,.002,.003))
+        elif getattr(o,'derivative','').startswith('erj'):
+            for s in SIDES:
+                x=s*.102
+                _keypad(a,x,.117,5,3,.17,.079)
+                _radio(a,x,.225)
+                for j in range(3):
+                    a.pin('bezel',x+.045*(j-1),.492,.055,.012,.017,1)
+                    a.box('ivory',(x+.045*(j-1),.51,.05),(.003,.002,.007))
         elif d is CRJ:
             for s in SIDES:
                 _radio(a,s*.109,.128)
                 _keypad(a,s*.109,.239,6,2,.181,.078)
                 a.pin('red',s*.073,.485,.015,.014,.018,1)
-        elif getattr(o,'derivative','')=='cbj909':
+        elif d is ARJ and getattr(o,'derivative',o.id) in ('cbj909','c909','c909f'):
             # ARJ21 flight-deck reference B-3322 and B-605U. A centre T
             # handle sits between the two outboard pulls behind the gates.
             for n,x in enumerate((-.095,0,.095)):

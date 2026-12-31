@@ -127,7 +127,7 @@ def _shell(o, fusion):
     o.save(a,'Flight shell')
 
 
-def _seat(a, x, fusion, k):
+def _seat(o, a, x, fusion, k):
     trim = 'shell' if fusion else 'suede'
     cloth = 'bone' if fusion else 'sea' if k=='a320n' else 'fog'
     for d in (-1,1):
@@ -186,16 +186,22 @@ def _seat(a, x, fusion, k):
     for d in (-1,1):
         u=x+d*.122
         a.pad('rubber',(u,.013,-.498),(.121,.027,.576),.023,1)
-        a.rod('alloy',(u,.022,-.693),(u,.211,-.552),.022)
+        fixed=a
+        if not fusion and k!='a318':
+            a=Parts()
+        a.rod('alloy',(u,.055,-.693),(u,.211,-.552),.022)
         a.pad('charcoal',(u,.188,-.538),(.112,.189,.055),.024)
         for i in range(7):
             a.box('alloy',(u,.124+i*.021,-.509),(.094,.008,.011))
+        if a is not fixed:
+            o.pedal(a,x,d,(u,.055,-.693),.198)
+            a=fixed
 
 
 def _stations(o, fusion):
     a=Parts()
     for s in (-1,1):
-        _seat(a,s*(.545 if fusion else .571),fusion,o.id)
+        _seat(o,a,s*(.545 if fusion else .571),fusion,o.id)
         x=s*(.895 if fusion else .92)
         a.pad('shell' if fusion else 'suede',(x+s*.058,.306,.07),
               (.322,.613,.948),.064,1)
@@ -424,10 +430,11 @@ def _airbus_panel(o,a,k):
     a.pad('charcoal',(.17,.816,z-.01),(.098,.096,.024),.017)
     for j,t in enumerate(('0000','1249','0152')):
         _digits(a,.17,.788+j*.027,z+.003,t,.012)
-    a.pad('alloy',(.155,.671,z-.012),(.072,.145,.019),.008)
-    a.box('ink',(.144,.671,z),(.014,.119,.009))
-    a.rod('chrome',(.144,.652,z),(.144,.628,z+.054),.006)
-    a.pin('rubber',.134,.628,z+.054,.02,.02,0)
+    if k=='a318':
+        a.pad('alloy',(.155,.671,z-.012),(.072,.145,.019),.008)
+        a.box('ink',(.144,.671,z),(.014,.119,.009))
+        a.rod('chrome',(.144,.652,z),(.144,.628,z+.054),.006)
+        a.pin('rubber',.134,.628,z+.054,.02,.02,0)
     _dial(a,.245,.648,z-.017,.038)
     _key(a,.248,.827,z-.015,.036,.035,'grey')
 
@@ -495,7 +502,7 @@ def _fusion_console(a):
             (.536,.08,.053,.023,0,.017),(.542,.055,.035,.017,0,.016)])
 
 
-def _airbus_console(a):
+def _airbus_console(o,a):
     p=Parts()
     p.pad('bay',(0,0,-.018),(.564,.327,.039),.019)
     for s in (-1,1):
@@ -522,6 +529,8 @@ def _airbus_console(a):
     for s in (-1,1):
         # Black trim wheels with white sectors flank the lever tracks.
         x=s*.088
+        fixed=a
+        if o.id!='a318':a=Parts()
         a.pin('alloy',x-.014,.447,-.167,.11,.028,0)
         _ring(a,'charcoal',(x,.447,-.167),.135,.105,.031,0)
         for i in range(8):
@@ -529,10 +538,13 @@ def _airbus_console(a):
             a.loft('ivory',[[(x+d,.447+r*cos(b),-.167+r*sin(b))
                            for r,d in ((.133,-.011),(.136,-.011),(.136,.011),(.133,.011))]
                           for b in np.linspace(t-.106,t+.106,7)])
-        _ring(a,'green',(x-s*.016,.447,-.167),.117,.112,.002,0)
+        if a is not fixed:
+            o.joint(a, 'Port trim wheel' if s<0 else 'Starboard trim wheel','trim',(x,.447,-.167),(1,0,0),-2.6)
+            a=fixed
+        _ring(a,'green',(x-s*.018,.447,-.167),.117,.112,.002,0)
         for t in np.linspace(-.87,.87,17):
-            a.rod('ivory',(x+s*.016,.447+.113*cos(t),-.167+.113*sin(t)),
-                  (x+s*.016,.447+.123*cos(t),-.167+.123*sin(t)),.0014,5)
+            a.rod('ivory',(x+s*.018,.447+.113*cos(t),-.167+.113*sin(t)),
+                  (x+s*.018,.447+.123*cos(t),-.167+.123*sin(t)),.0014,5)
 
 
 def _power(o,a,fusion):
@@ -591,12 +603,20 @@ def _power(o,a,fusion):
 def _pedestal(o,k,fusion):
     a=Parts()
     width=.48 if fusion else .569
-    a.pad('edge' if fusion else 'suede',(0,.227,-.127),(width,.454,1.14),.062,1)
-    a.pad('bay',(0,.45,-.122),(width-.014,.016,1.114),.044,1)
+    if fusion or k=='a318':
+        a.pad('edge' if fusion else 'suede',(0,.227,-.127),(width,.454,1.14),.062,1)
+        a.pad('bay',(0,.45,-.122),(width-.014,.016,1.114),.044,1)
+    else:
+        # Full-depth wheel wells. Keep a solid base under both wheels.
+        a.pad('suede',(0,.147,-.127),(width,.294,1.14),.054,1)
+        for x,w,z,h in [(0,width,-.522,.35),(0,width,.217,.452),
+                        (0,.138,-.175,.344),(-.196,.177,-.175,.344),(.196,.177,-.175,.344)]:
+            a.pad('suede',(x,.372,z),(w,.157,h),.008,1)
+            a.pad('bay',(x,.454,z),(w-.002,.008,h-.001),.005,1)
     if fusion:
         _fusion_console(a)
     else:
-        _airbus_console(a)
+        _airbus_console(o,a)
     _power(o,a,fusion)
     p=Parts()
     for s in (-1,1):

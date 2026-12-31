@@ -21,6 +21,7 @@ GROUPS = (
     'an148 an158 an178', 'c5a c5b c5c c5m', 'an24 an26 an30 an32 an132',
     'an71 an72 an74', 'an28 an38', 'an12 an10', 'ask21 ask21b', 'p2012 p2012stol',
     'r44 r44cadet', 'md500e md530f',
+    'crj100 crj200', 'erj135 erj140 erj145', 'f70 f100', 'c909 c909f',
     'cs100 cs300', 'a318 a319 a320 a321 a319n a320n a321n a321xlr',
     'b736 b737 b738 b739', 'b37m b38m b39m b3xm', 'b752 b753',
     'e170 e175 e190', 'e190e2 e195e2', 'crj700 crj900', 'atr42 atr72 atr422 atr423 atr424',
