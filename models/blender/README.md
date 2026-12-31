@@ -1713,3 +1713,28 @@ node tools/check_takeoff.cjs $three $ids
 ```
 
 `reverseDetail: 557` 保留既有關節協定，`nacelleDetail: 558` 標記這三型的補件。固定支座與活動件應分屬不同父節點。An-178 固定件須跟隨機體裝卸姿態。彎折葉片與薄壁固定梁的端面使用剖面三角化，避免從凹多邊形首點扇形封面造成虛假相交。
+
+## v559
+
+[逐型資料和限制](../../docs/reverse559.md) · [全部機型](../../docs/reverse559.csv)
+
+重建須使用 `d78b0d63` 的原始三檔。使用乾淨的舊版工作樹並帶入本版 tools 和 docs，或在本版工作樹預先把原檔放到 `models_src/reverse559/original/`（只放檔名，不含子目錄）。第一次執行匯出會補存缺少的底檔。不要把已改的 v559 網格當成底檔。A321 的 Blender 和 GLB 使用 a321_gear，三架 neo 使用 a319neo、a320neo、a321neo。
+
+下例在專案根目錄執行。先存放在 `models_src/reverse559/`。加上 `--install` 才會用檢查通過的輸出替換來源仍一致的專案檔；已有額外修改時停止。每型測試及安裝獨立，前一型成功後不會因下一型失敗而回復。僅 `--quick` 時測 11 點，正式驗收必須以 101 點重跑。
+
+```powershell
+$ids = @("f70", "a320p2f", "b738")
+# 全批可改為以下清單
+# $ids = (Import-Csv docs/reverse559.csv | Where-Object { $_.'三格式核對網格' }).id
+$three = (Resolve-Path 'models_src/qa309/node_modules/three/build/three.js').Path
+$env:REVERSE559_POSES = "models_src/reverse559"
+& D:/blender.exe -b --factory-startup --python-exit-code 1 -P tools/reverse559.py -- --export --install $ids
+node tools/check_reverse559.cjs $three $ids
+& D:/blender.exe -b --factory-startup --python-exit-code 1 -P tools/reverse559.py -- --clearance $ids
+& D:/blender.exe -b --factory-startup --python-exit-code 1 -P tools/check_reverse559.py -- $ids
+node tools/check_thrust.cjs $ids
+node tools/check_flight_motion.cjs $three
+node tools/check_takeoff.cjs $three
+```
+
+三檔位於 `models/`、`models/blender/`、`models/glb/`。站內動作位置以 Three.js 測試產生。上列 Three.js 是本機相依套件的完整路徑，換環境時應指定可用的相容版本。保留既有非反推動畫，對 An-124／225 保留裝卸根節點、滑套與塗裝，另比對新增門片。教學示範保留原本的反推時間軸，未模擬各型液壓時序或 FADEC。

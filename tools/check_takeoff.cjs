@@ -41,7 +41,14 @@ const {reverseLimit,reverseSequence}=new Function(block("function reverseLimit",
   "return {reverseLimit,reverseSequence};")();
 function checkReverse(id,state,pivots,apply,rotors){
   const moved=Object.values(pivots).filter(p=>p.userData.channel==="reverse");
-  if (id==="a342" || id==="a343") assert.equal(moved.length,16,"four pivoting doors per CFM56-5C");
+  if (["a342","a343","a320p2f"].includes(id)) {
+    const n=id==="a320p2f"?8:16;
+    const reverseIds=Object.keys(pivots).filter(k=>pivots[k].userData.channel==="reverse");
+    const doors=reverseIds.filter(k=>/^(reverse|pivot)_/.test(k));
+    assert.equal(doors.length,n,id+" four pivoting doors per CFM56");
+    assert.equal(moved.length,2*n,id+" one actuator per door");
+    for(const door of doors)assert(reverseIds.includes("jack_"+door),id+" missing actuator "+door);
+  }
   if (["a380","f900lx","f8x"].includes(id)) {
     const fans=rotors.filter(r=>r.reversible).map(r=>r.id).sort();
     assert.deepEqual(fans,id==="a380" ? ["fan_L1","fan_R1"] : ["fan_C"],id+" equipped fans");

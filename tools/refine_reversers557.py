@@ -264,8 +264,13 @@ def clearance(k):
     poses=json.loads((W/(k+'-mat.json')).read_bytes())
     def mesh(name,v,f):
         return name,v.min(axis=0),v.max(axis=0),tree(v,f)
-    other=[mesh('wing',*geometry(m['parts']['wing']))]
+    wing=m['parts']['wing'] or next(s['e'] for s in m['surfaces'] if s['id']=='kneel-wing')
+    other=[mesh('wing',*geometry(wing))]
     rev=[]
+    if m['meta'].get('rev559'):
+        fixed=next(s['e'] for s in m['surfaces'] if s['id']=='kneel-engine') if k=='an225' else m['parts']['engine']
+        new=[item for item in fixed if item['name'].startswith('RV559 ')]
+        if new:rev.append(mesh('nacelle559',*geometry(new)))
     if m['meta'].get('nacelleDetail')==558:
         # Also check the new fixed fittings against the full cowl sweep.
         from nacelle558 import FIXED_PREFIXES

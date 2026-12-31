@@ -38,7 +38,7 @@ let pickerA = null, pickerB = null;
 
 async function loadData(id){
   if (dataCache[id]) return dataCache[id];
-  const d = await (await fetch(`data/${id}.json?v=558`)).json();
+  const d = await (await fetch(`data/${id}.json?v=559`)).json();
   dataCache[id] = d;
   return d;
 }
