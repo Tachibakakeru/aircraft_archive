@@ -108,9 +108,9 @@
         "ja": "CF6-80E1 を 2 基搭載。"
       },
       "fact": {
-        "zh": "翻門式反推 · 風扇整流罩",
-        "en": "Pivoting reverser doors · Fan cowls",
-        "ja": "反転ドア式逆噴射 · ファンカウル"
+        "zh": "這架客改貨模型選用 CF6-80E1。反推時，短艙左右兩半的套筒向後滑，露出導流格柵。每半邊各有六片阻流門，由連桿帶動轉入旁通道，讓風扇氣流改從格柵向前、向外排出。前段風扇整流罩另供維修時開啟。",
+        "en": "This conversion is shown with CF6-80E1 engines. On each engine, two translating cowls slide aft to expose the cascades. Drag links pivot six blocker doors per half into the bypass duct, redirecting fan air outwards and forwards through the vanes. The forward fan cowls open separately for maintenance.",
+        "ja": "この貨物改造機のモデルはCF6-80E1を装備。逆噴射時は左右のスリーブが後退してカスケードが露出し、リンクで片側6枚ずつのブロッカードアがバイパス流路に展開します。ファンの空気はカスケードを通って外側前方へ流れます。前部のファンカウルは整備用です。"
       },
       "specs": [
         [

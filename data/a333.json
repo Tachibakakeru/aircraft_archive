@@ -151,9 +151,9 @@
         ]
       ],
       "fact": {
-        "zh": "不能只靠引擎品牌辨識 A330，因為同一子型有三種選項；最穩定的家族線索是『無鋸齒短艙＋直立翼尖擋板』。",
-        "en": "Engine brand alone cannot identify an A330 because three options exist; the stable family combination is smooth nacelles plus upright tip fences.",
-        "ja": "同型に3種のエンジンがあるためブランドだけでは判別できず、滑らかなナセルと直立翼端フェンスの組合せが安定した手掛かりです。"
+        "zh": "不能只靠引擎品牌辨識 A330，因為同一子型有三種選項；最穩定的家族線索是『無鋸齒短艙＋直立翼尖擋板』。本模型採用 Trent 700，每具引擎有四扇獨立鉸接的反推門。",
+        "en": "Engine brand alone cannot identify an A330 because three options exist; the stable family combination is smooth nacelles plus upright tip fences. The model shows Trent 700 engines with four individually hinged reverser doors on each nacelle.",
+        "ja": "同型に3種のエンジンがあるためブランドだけでは判別できず、滑らかなナセルと直立翼端フェンスの組合せが安定した手掛かりです。このモデルはTrent 700搭載機で、各ナセルにそれぞれ独立したヒンジを持つ逆噴射ドアが4枚あります。"
       },
       "bullets": [
         {

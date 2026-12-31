@@ -203,9 +203,9 @@
         ]
       ],
       "fact": {
-        "zh": "PW6000 短艙外形與 CFM56-5B 不同，因此判斷 A318 時應先確認圓形進氣口，再用極短機身與高垂尾確認子型。",
-        "en": "PW6000 and CFM56-5B nacelles differ, so first identify the round inlet, then use the very short body and tall fin to confirm an A318.",
-        "ja": "PW6000とCFM56-5Bでナセル形状が異なるため、まず丸い吸気口を見て、極短胴と高い垂尾でA318を確認します。"
+        "zh": "PW6000 短艙外形與 CFM56-5B 不同，因此判斷 A318 時應先確認圓形進氣口，再用極短機身與高垂尾確認子型。本模型採用 CFM56-5B，每具引擎有四扇反推門。留意反推門打開時，作動筒如何跟著門片轉動。",
+        "en": "PW6000 and CFM56-5B nacelles differ, so first identify the round inlet, then use the very short body and tall fin to confirm an A318. The model shows the CFM56-5B installation with four reverser doors per engine. Watch the actuators pivot with the doors.",
+        "ja": "PW6000とCFM56-5Bでナセル形状が異なるため、まず丸い吸気口を見て、極短胴と高い垂尾でA318を確認します。このモデルはCFM56-5B搭載機です。各エンジンの逆噴射ドア4枚とともにアクチュエーターの向きも変わります。"
       },
       "bullets": [
         {
@@ -228,9 +228,9 @@
         {
           "src": "assets/reference/a318/engine.jpg",
           "caption": {
-            "zh": "實機引擎短艙外形",
-            "en": "Real engine-nacelle profile",
-            "ja": "実機エンジンナセル外形"
+            "zh": "A318-122 的 PW6000 短艙，供對照模型的 CFM56-5B",
+            "en": "A318-122 with PW6000 nacelles for comparison with the model’s CFM56-5B",
+            "ja": "A318-122のPW6000ナセル。模型のCFM56-5Bと比較できます。"
           },
           "source": "https://commons.wikimedia.org/wiki/File:Airbus_A318-122_(8360157259).jpg"
         }

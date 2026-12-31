@@ -351,7 +351,7 @@ async function fetchViewerJson(url){
 function loadData(){
   // 編輯器的本機暫存優先（讓「預覽」即時反映編輯結果）
   const local = localStorage.getItem("hangar_edit_" + MODEL_ID);
-  const url=`data/${MODEL_ID}.json?v=556`;
+  const url=`data/${MODEL_ID}.json?v=557`;
   if (local){
     try {
       const draft=JSON.parse(local);
@@ -373,7 +373,7 @@ function loadData(){
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetchViewerJson(`models/${MODEL_ID}.json?v=556`).catch(() => null),
+  fetchViewerJson(`models/${MODEL_ID}.json?v=557.1`).catch(() => null),
   fetchViewerJson("models/yaw-kit.json?v=543").then(rows=>rows[MODEL_ID]).catch(e=>console.warn("Trim kit unavailable",e))
 ]).then(([DATA, MODEL, kit]) => {
   if(MODEL) FlightControls.installYaw(MODEL,kit);
@@ -805,7 +805,8 @@ function init(DATA, MODEL){
         const [a,b,length]=s.tether, unit=new THREE.Vector3(1,0,0);
         const start=pivotById[a], end=pivotById[b], delta=new THREE.Vector3();
         const local=pivot.position.clone().sub(start.userData.base);
-        const tip=pivot.position.clone().addScaledVector(unit,length);
+        // A cascade drag link ends on the inner core, off the sleeve axis.
+        const tip=s.fixedEnd ? new THREE.Vector3(...s.fixedEnd) : pivot.position.clone().addScaledVector(unit,length);
         if(end) tip.sub(end.userData.base);
         pivot.userData.fitEnds=()=>{
           pivot.position.copy(local).applyQuaternion(start.quaternion).add(start.position);
@@ -817,7 +818,7 @@ function init(DATA, MODEL){
         };
       }
       if (s.springX) pivot.userData.springX=s.springX;
-      if (s.travel) pivot.userData.travel = {base: pivot.position.clone(), delta: new THREE.Vector3(...s.travel)};
+      if (s.travel) pivot.userData.travel = {base: pivot.position.clone(), delta: new THREE.Vector3(...s.travel), linear:s.linearTravel};
       if (s.slide && host) {
         pivot.userData.slide = {delta: new THREE.Vector3(...s.slide), base: pivot.position.clone(),
           start: s.slideStart || 0, end: s.slideEnd || 1};
@@ -1030,7 +1031,7 @@ function init(DATA, MODEL){
           if (pv.userData.payout) pv.scale.y = 1 + turn * pv.userData.payout;
           if (pv.userData.springX) pv.scale.x = 1 + turn * pv.userData.springX;
           const travel = pv.userData.travel;
-          if (travel) pv.position.copy(travel.base).addScaledVector(travel.delta, turn);
+          if (travel) pv.position.copy(travel.base).addScaledVector(travel.delta, travel.linear ? amount : turn);
           pv.quaternion.setFromAxisAngle(pv.userData.axis, pv.userData.angle * turn);
           if (pv.userData.fitEnds) pv.userData.fitEnds();
           for (const mesh of pv.children){

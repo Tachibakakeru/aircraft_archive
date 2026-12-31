@@ -776,3 +776,8 @@ A320neo 與 A321neo 共用建模程式。使用 Blender 依序執行 `tools/buil
 - 機外與內裝各有獨立的 JSON、Blender 與 GLB。先做系列建模，再做 `tools/detail556.py` 與三組接觸修正，重建步驟見 [Blender 說明](models/blender/README.md)。可用 `tools/build_silhouettes.py --only` 指定新機型，保留其他剪影。
 - 修改任一關節或幾何後，用當前檢視器的 `--transport-sweep` 重建姿態，先檢查機翼前緣與引擎罩的互鎖、襟翼對支架／整流罩、起落架對艙門、艙罩對門框、腳蹬對前座，再測駕駛艙的拖曳與機外連動。旋翼機另查週期變距，自轉旋翼機單獨查旋翼頭及推進槳。以 `tools/verify_civil556.py --report` 核對匯出、索引及最終掃描。
 - 反推斗須檢查固定支座至活動軸銷的連接、合攏接縫、左右安裝方向以及反推與襟翼的獨立中途位置。初代 737 用 `tools/check_jt8d_target.cjs` 和 `tools/check_jt8d_clearance.py` 複核。重建協和號與 Falcon 反推斗時須同步補回軸承，見 [反推支點重建](models/blender/README.md#後期-jt8d-與其他反推斗支點)。
+
+## v557 反推機構與可攜動畫
+
+- A318、A330（含兩款 P2F、兩款 neo）、BelugaXL 與 An-148／158／178 涵蓋 11 型。重建須以發動機選項區分反推方式。本站 A330-300P2F 採 CF6-80E1，A330-200P2F 採 Trent 700，勿互換短艙。見 [逐型依據](docs/reverse557.md) 及 [重建步驟](models/blender/README.md#v557-反推機構)。
+- 反推連桿的 `fixedEnd` 以站內座標表示固定端，`linearTravel` 讓滑套平移與阻流門角度分開。匯出時對齊 Blender 首格，保留原門軸的實際取樣角度。用 `tools/check_reversers557.cjs` 逐格比較 GLB 與網頁，再用 `tools/refine_reversers557.py --clearance` 檢查相鄰網格。閉合時要從斜後方看尾環接縫及固定樑外側。

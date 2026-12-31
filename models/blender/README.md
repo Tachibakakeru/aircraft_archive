@@ -1643,3 +1643,33 @@ node tools/check_takeoff.cjs ../models_src/qa309/node_modules/three/build/three.
 - 737-100、737-200 示範後期改裝的尾管反推斗。依 [FAA 的 737-275 說明與照片](https://www.faa.gov/lessons_learned/transport_airplane/accidents/C-FPWC)及 [737 Technical Guide](https://studylib.net/doc/27119724/the-boeing-737-technical-guide-) 設計，兩側支架承載前後連桿，斗面向後移動並轉向。上斗朝內、下斗朝外，兩側裝配角鏡像。早期出廠配置不同。連桿半徑、收合間隙、動作時間和翼下滑軌位置為展示用近似值。
 - 以 `civil556_boeing.py`、`detail556.py`、`contact556_boeing.py` 產生兩架後，按上節重算矩陣與三種輸出。執行 `node tools/check_jt8d_target.cjs <three.js>` 比較網頁與 GLB，並以 Blender 背景執行 `tools/check_jt8d_clearance.py -- models_src/civil556/poses`。每側將反推及內側襟翼各 101 個位置交叉比對，含活動後罩和滑軌。另以完整機體掃描檢查固定前罩、噴口和支架。
 - 協和號與 Falcon 2000LXS、900LX、6X、8X、10X 重建後可執行 `blender -b --factory-startup --python-exit-code 1 -P tools/fit_bucket_bearings.py -- --apply`。省略 `--apply` 只試算。協和號的上下斗共軸，Falcon 依各機原有軸銷和固定樑定位。參考 [Heritage Concorde](https://www.heritageconcorde.com/variable-exhaust-nozzles)、[Falcon 900 實機](https://commons.wikimedia.org/wiki/File:Falcon_900_thrust_reverser_system.jpg)及 [Safran 的 Falcon 短艙資料](https://www.safran-group.com/products-services/falcon-f7xf8x-nacelles-and-duct)。僅補可見支承結構，未重建完整作動筒或液壓系統。
+
+## v557 反推機構
+
+[11 型照片、原廠規格與示意範圍](../../docs/reverse557.md)。外部模型的增量建模使用 `tools/refine_reversers557.py` 與 `tools/cascade557.py`。基底為 8aa40039 的機外 JSON、Blender、GLB，各自以檔名存入 `models_src/reverse557/original/`（同一層，不含子目錄）。第一次在 v556 上執行會自動留底。已更新的 v557 模型不可再疊一次。若從新工作目錄重建，先從該提交另外取得這三種基底，勿覆蓋現有模型。在 v539 貨機等舊腳本重建後，須重新套用對應機構並核對資料頁的發動機欄位。
+
+在專案根目錄執行，可將 $ids 縮小到單一機型。Blender 須完整輸出每架的 READY，然後再複製模型與核對。以本機 Three.js r128 的實際路徑替代 $three。
+
+```powershell
+$ids = 'a318 a332 a333 a332p2f a333p2f belugaxl a338 a339 an148 an158 an178'.Split(' ')
+$work = 'models_src/reverse557'
+$three = (Resolve-Path 'models_src/qa309/node_modules/three/build/three.js').Path
+$bl = 'D:/blender.exe'
+& $bl -b -t 3 --factory-startup --python-exit-code 1 -P tools/refine_reversers557.py -- --export $ids
+if ($LASTEXITCODE) { throw 'Export failed' }
+foreach ($k in $ids) {
+    Copy-Item -LiteralPath "$work/$k.json" -Destination "models/$k.json"
+    Copy-Item -LiteralPath "$work/glb/$k.glb" -Destination "models/glb/$k.glb"
+    Copy-Item -LiteralPath "$work/blender/$k.blend" -Destination "models/blender/$k.blend"
+}
+$env:REVERSE557_POSES = $work
+node tools/check_reversers557.cjs $three $ids
+if ($LASTEXITCODE) { throw 'Animation mismatch' }
+& $bl -b -t 2 --factory-startup --python-exit-code 1 -P tools/refine_reversers557.py -- --clearance $ids
+node tools/check_flight_motion.cjs $three $ids
+node tools/check_takeoff.cjs $three $ids
+```
+
+- 先按每 1% 檢查反推活動網格彼此及固定短艙，排除作動筒與本身叉耳接合。另按每 5% 交叉檢查反推與固定翼、襟翼、縫翼、檢修罩。只有反推與鄰件的篩檢，不涵蓋所有部件任意組合。
+- 滑套式使用 `linearTravel` 分離平移和非線性轉角，`tether` 的 `fixedEnd` 追蹤內涵道固定點。翻門式在原 GLB 讀取首格時間並按鉸鏈設計角換算，避免從第 2 格才開始或把未到止點的取樣強制放大。
+- 外形有變的 a333p2f、a338、a339 用 `python tools/make_thumb.py models/<id>.json assets/thumb_<id>.png --depth --elevation=13` 及 `python tools/build_silhouettes.py --only a333p2f a338 a339` 重建縮圖和剪影。

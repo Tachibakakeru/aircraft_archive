@@ -149,6 +149,12 @@ function audit(id){
         // Evaluate the leaf, not the aircraft side. An inboard half can
         // swing toward the fuselage while both halves lift off the fan.
         verify(j,"cowl lift",displacements(j).reduce((sum,d)=>sum+d.y,0)>0);
+      }else if(ch==="reverse" && s.tether){
+        const [id,,len]=s.tether,n=j.n;
+        const start=vector(s.pv).sub(nodes[id].userData.base).applyMatrix4(nodes[id].matrixWorld);
+        const end=s.fixedEnd?vector(s.fixedEnd):vector(s.pv).add(vector([len,0,0]));
+        verify(j,"reverser linkage",n.position.distanceTo(start)<1e-6 &&
+          vector([len,0,0]).applyMatrix4(n.matrixWorld).distanceTo(end)<1e-6);
       }else if(ch==="reverse" && !s.angle && !s.parent){
         verify(j,"aft sleeve",displacements(j).some(d=>d.x<0));
       }else if(ch==="wheels"){
