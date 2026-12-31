@@ -477,10 +477,6 @@ class Light(Interior):
             for ix in range(s.engines):
                 a.pin('alloy',.084+.051*ix,c-.313,-.48,.018,.024)
                 a.box('bezel',(.084+.051*ix,c-.311,-.453),(.011,.027,.008))
-        if self.gear:
-            x=-.055 if self.id in ('da50','da62') else -W+.069
-            for dx,dy in [(0,.021),(-.013,0),(.013,0)]:
-                a.pin('green',x+dx,c-.315+dy,-.489,.006,.014)
         self.switchgear(a,W,c)
         detail.instrument_fit(self,a)
         self.save(a,'Avionics')
@@ -539,7 +535,6 @@ class Light(Interior):
                 b.pad('bezel',(x-side*.04,pv[1]+.13,-.21),(.063,.04,.068),.018)
                 b.pin('red',x-side*.035,pv[1]+.134,-.174,.009,.004)
                 b.pad('rubber',(x-side*.039,pv[1]+.128,-.221),(.044,.027,.069),.013)
-                b.pin('grey',x-side*.052,pv[1]+.148,-.212,.011,.009,1)
                 b.pad('bezel',(x-side*.024,pv[1]+.011,-.22),(.065,.043,.079),.016)
                 roll=-.428
             else:
@@ -560,15 +555,17 @@ class Light(Interior):
             if self.ctrl=='stick':self.rig[-1]['pitch']=pitch
         # Throttle travel: longitudinal verniers vs a lever arc on a quadrant.
         b=Parts()
+        prop=Parts()
         if self.push:
             y=c-.403
             for i,symbol in enumerate(s.power):
                 x=(i-(len(s.power)-1)/2)*.058
                 a.pin('bezel',x,y,-.489,.016,.005)
-                moving=b if symbol=='T' else a
+                moving=b if symbol=='T' else prop if symbol=='P' else a
                 moving.pin('zinc',x,y,-.437,.008,.093)
                 detail.vernier(moving,x,y,symbol)
             self.joint(b,'Throttle','power',(0,y,-.348),(1,0,0),0,[0,0,-.045])
+            if prop.groups:self.joint(prop,'Propeller control','pitch',(0,y,-.348),(1,0,0),0,[0,0,-.036])
         else:
             top=min(.417,c-.399)
             length=.71 if s.deck in ('tbm','king','pilatus','cirrus','malibu') else .425
@@ -578,14 +575,14 @@ class Light(Interior):
             base=-.217
             for i,symbol in enumerate(ch for ch in s.power for _ in range(s.engines)):
                 x=-.041 if s.deck=='pilatus' else (i-(count-1)*.5)*.024
-                if self.id=='bonanza':x=(i-1)*.047
+                if self.id=='bonanza':x=(-.047,.014,.059)[i]
                 if symbol!='T':
                     a.box('ink',(x,top+.012,base-.038),(.014,.004,.116))
                 elif s.deck=='king':
                     # Room between right AT disconnect and blue propeller levers.
                     x-=.008
                 if self.id in ('c208','c208b') and symbol=='P':continue
-                moving=b if symbol=='T' else a
+                moving=b if symbol=='T' else prop if symbol=='P' else a
                 ht=.103 if symbol=='T' else .077
                 z=base if symbol=='T' else base-.058
                 if self.id=='bonanza':
@@ -595,18 +592,13 @@ class Light(Interior):
                 moving.pin('alloy',x,top+.024,z,.0065,ht,1)
                 detail.grip(self,moving,x,top+ht+.018,z,symbol,count)
             self.joint(b,'Throttle','power',(0,top+.012,base),(1,0,0),-.61)
+            if prop.groups:self.joint(prop,'Propeller control','pitch',(0,top+.024,base-.058),(1,0,0),-.41)
             # Aft console packages: Pilatus cursor pad, DA trim wheel, utility
             # selector and twin propeller/mixture friction controls.
             if s.deck=='pilatus':
                 a.pad('bezel',(0,top+.012,-.058),(.132,.019,.146),.029,1)
                 a.pad('grey',(0,top+.023,-.079),(.082,.006,.072),.008,1)
                 a.pad('suede',(0,top+.032,-.022),(.106,.045,.049),.022,1)
-            if s.deck in ('pa28','pa44','beech') or self.id in ('da40','da42'):
-                x=.049 if s.deck!='beech' else -.049
-                a.pin('rubber',x,top-.01,-.094,.051,.026,0)
-                for i in range(10):
-                    a.rod('zinc',(x,top-.01+.051*sin(i*.31),-.094+.051*cos(i*.31)),
-                          (x+.026,top-.01+.051*sin(i*.31),-.094+.051*cos(i*.31)),.002)
             if s.deck in ('van','kodiak','kodiak9','king','malibu','tbm'):
                 n={'van':5,'kodiak':3,'kodiak9':3,'king':6,'malibu':4,'tbm':2}[s.deck]
                 for i in range(n):
@@ -791,5 +783,7 @@ if __name__=='__main__':
         fit_thrust(key, data)
         from deck550 import refit
         refit(key,data)
+        from deck554 import finish
+        finish(key,data)
         (ROOT/'models/interiors'/(key+'.json')).write_bytes(json.dumps(data,separators=(',',':')).encode())
         print(key,len(data['meshes']),flush=True)

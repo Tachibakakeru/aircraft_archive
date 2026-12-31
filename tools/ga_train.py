@@ -1181,7 +1181,7 @@ def pedestal(o,s):
     p=Parts()
     if family(s) is PIPER:
         # Manual flap lever, button, notched quadrant and trim wheel.
-        if s in CLASSICS:
+        if s in CLASSICS or o.id=='pa28':
             # Real recess, rather than burying the rotating rim in a solid box.
             p.pad(G,(.026,.071,-.008),(.068,.14,.581),.011,1)
             p.pad(G,(-.033,.028,-.008),(.050,.055,.581),.009,1)
@@ -1195,13 +1195,13 @@ def pedestal(o,s):
         q.rod(B,(.014,.198,-.118),(.014,.209,-.218),.018)
         q.rod(M,(.014,.209,-.218),(.014,.209,-.229),.01)
         o.joint(q,'Ratchet handle','flaps',(.006,.169,.128),X,.755)
-        wheel=Parts() if s in CLASSICS else p
+        wheel=Parts() if s in CLASSICS or o.id=='pa28' else p
         wheel.pin(B,-.048,.129,-.109,.067,.021,0)
         for a in steps(.41,2.73,12):
             wheel.pin(T,-.047,.129+.066*sin(a),-.109+.066*cos(a),.004,.019,0)
         p.pad(D,(0,.381,-.521),(.168,.128,.12),.041,0)
         p.pin(G,-.079,.4,-.463,.065,.158,0)
-        if s in CLASSICS:
+        if s in CLASSICS or o.id=='pa28':
             for u in steps(.41,2.73,12):
                 wheel.rod(T,(-.049,.129+.048*sin(u),-.109+.048*cos(u)),(-.049,.129+.062*sin(u),-.109+.062*cos(u)),.0018)
             wheel.pin(W,-.049,.184,-.109,.006,.023,0)
@@ -1279,16 +1279,20 @@ def pedestal(o,s):
                 p.box(W,(d*.038,h+.005,z+.099),(.043,.016,.008))
                 for j in range(3):
                     p.box(B,(d*.038-.012+j*.012,h+.005,z+.104),(.005,.008,.002))
-            x=-.086
-            p.pin(D,x,h,z,.108,.018,0)
-            for a in steps(-1.12,1.12,13):
-                p.pin(F,x,h+.107*cos(a),z+.107*sin(a),.006,.018,0)
             for d in SIDES:
                 p.pin(B,.033*d,.224,z+.138,.018,.038)
                 p.pad(D,(.033*d,.224,z+.181),(.043,.042,.022),.01)
         elif da:
             p.pad(B,(0,.197,-.017),(.087,.019,.081),.01,1)
-            p.box(T,(0,.209,-.017),(.037,.013,.048))
+            switch=Parts()
+            switch.pad(T,(0,.221,-.017),(.031,.015,.047),.005)
+            for d in SIDES:
+                switch.box(W,(0,.229,-.017+d*.014),(.022,.002,.004))
+                p.box(W,(.027*d,.207,-.017),(.004,.002,.045))
+            for d in SIDES:
+                p.pad(G,(d*.02,.213,-.017),(.005,.026,.02),.002)
+                p.pin(T,d*.019-.002,.221,-.017,.003,.004,0)
+            o.joint(switch,'Console trim rocker','trim',(0,.221,-.017),X,.268)
             p.pin(R,0,.321,s.face+.026,.015,.057)
         elif pm:
             p.pad(G,(0,h-.036,-.091),(.102,.031,.094),.017,1)

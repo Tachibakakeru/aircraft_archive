@@ -49,5 +49,7 @@ if __name__ == '__main__':
         fit_thrust(k, model)
         import deck548
         deck548.fit(k,model)
+        from deck554 import finish
+        finish(k,model)
         (out/(k+'.json')).write_bytes(json.dumps(model,separators=(',',':')).encode())
         print(k, model['deck'], len(model['views']), len(model['rig']), model['seats'], flush=True)

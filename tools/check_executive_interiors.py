@@ -12,6 +12,22 @@ sys.path.insert(0, str(ROOT/'tools'))
 from airlift_equipment import unpack
 
 
+def check_gear_frame(m):
+    """Keep the down-position handle above the touch strip at the default zoom."""
+    view = next(v for v,t in zip(m['views'][9:], m['extraLabels']) if t[1]=='Gear lever')
+    eye = np.array(view['eye'])
+    forward = np.array(view['target']) - eye
+    forward /= np.linalg.norm(forward)
+    right = np.cross(forward, [0,1,0])
+    up = np.cross(right/np.linalg.norm(right), forward)
+    points = np.vstack([unpack(e)[0] for e in m['meshes']
+                        if e.get('joint')=='Gear selector' or 'down lamps' in e['name']]) - eye
+    depth = points @ forward
+    assert depth.min() > 0, m['id']
+    y = .5 - .5*(points @ up)/(depth*math.tan(math.radians(view['fov']/2)))
+    assert y.min() > .12 and y.max() < .79, (m['id'], 'gear close-up', y.min(), y.max())
+
+
 def collision(k, steps):
     m = json.loads((ROOT/'models/interiors'/(k+'.json')).read_bytes())
     exterior = json.loads((ROOT/'models'/(k+'.json')).read_bytes())
@@ -91,6 +107,7 @@ def collision(k, steps):
         if 'flaps' in channels:required.add('flaps')
         if m['group']=='sail':required.add('spoilers')
         if refit:required.update(channels & {'roll_trim','pitch','trim','gear'})
+        if k=='p2010':required.discard('pitch')  # Single-lever TDI
         if m['engines']:required.add('power')
         if k in ('warrior2','dakota','arrow3'):
             required.update(('mixture','trim'))
@@ -116,6 +133,12 @@ def collision(k, steps):
         assert required <= used <= required | {'power'} | ({'crew_door','cabin_doors','gear','hoist','trim'} & channels), (k,used)
         assert len(joints)==len(m['rig'])
         assert all(j.get('pitch') or j.get('slide') for j in joints.values() if j['channel']=='ailerons')
+    elif light and m.get('deck554'):
+        if m.get('lamps554'):check_gear_frame(m)
+        expected={'display','light','power','ailerons','flaps','vent','rudder','trim'} | (channels & {'gear','roll_trim'})
+        if 'P' in m['engineType']:expected.add('pitch')
+        assert expected=={j['channel'] for j in base.values()}, (k,expected,{j['channel'] for j in base.values()})
+        assert sum(j['channel']=='rudder' for j in base.values())==4
     elif (m.get('deck549') or m.get('deck553')) and not airliner:
         expected={'display','light','gear','rudder','ailerons','flaps','spoilers','power','trim','table'}
         if k=='p180':expected.add('pitch')

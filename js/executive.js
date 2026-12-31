@@ -9,6 +9,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
   const delta=archive&&id==="concorde";
   const inputs=rotor ? {...flight,...cyclic} : delta ? {...flight,elevators:flight.elevons} : ga ? {...flight} : flight;
   let rudderStation,trimIndex=-1;
+  let travelAxis=null;
   const trimKey=trimKit?.key;
   let quadrant,thrustUI;
   function send(key,value){
@@ -262,7 +263,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       caption.textContent=lang(...labels[index])+" · "+model.seats+lang(" 席含駕駛"," seats incl. crew"," 席（操縦席含む）");
       return;
     }
-    if((model.deck549||model.deck551||model.deck552||model.deck553)&&index>=(airliner?11:9)){
+    if((model.deck549||model.deck551||model.deck552||model.deck553||model.deck554)&&index>=(airliner?11:9)){
       caption.textContent=lang(...labels[index])+" · "+model.suite;
       return;
     }
@@ -610,7 +611,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       hint.textContent=lang("載入艙內模型…","Loading interior…","機内を読み込み中…");
       hint.hidden=false;
       try {
-        if(!request)request=readJson("models/interiors/"+id+".json?v=553.4")
+        if(!request)request=readJson("models/interiors/"+id+".json?v=554.4")
           .then(m=>{build(m);model=m;});
         await request;
       }catch(e){
@@ -640,8 +641,17 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       else if(row.parentNode===taxi)lever.insertBefore(row,lever.querySelector("button"));
     }
     const pedestal=thrustUI&&/thrust|power|quadrant|pedestal|throttle|推力|動力|反推|go.around|復飛|重飛|TO.?GA|反槳/i.test(labels[index].join(" "));
-    const closeup=model.deck550&&model.light&&index>=5&&!model.cabinViews.includes(index)||model.refit548&&/腳蹬|儀表|配平|起落架|螺旋槳煞車|螺旋槳狀態桿/.test(labels[index][0]);
+    const closeup=model.deck550&&model.light&&index>=5&&!model.cabinViews.includes(index)||model.refit548&&/腳蹬|儀表|配平|起落架|螺旋槳煞車|螺旋槳狀態桿|螺旋槳變距/.test(labels[index][0]);
     const cabin=index>=5&&!pedestal&&!atWheel&&!closeup;
+    // The exterior channel supplies the actual position, including actuator delay.
+    // Keep it readable on phones with the slider tray closed.
+    travelAxis=null;
+    if(model.deck554 && index>=model.focus554 && index!==trimIndex){
+      const name=labels[index][0];
+      if(name.includes("配平"))travelAxis=name.includes("副翼")?"roll_trim":"trim";
+      else if(name.includes("起落架"))travelAxis="gear";
+      else if(name.includes("螺旋槳"))travelAxis="pitch";
+    }
     if(thrustUI)thrustUI.rail.hidden=cabin||atWheel||atPedals||closeup;
     // Some rotorcraft have extra overhead, pedal or cyclic stations after
     // the rear views. Keep the controls accessible from those stations too.
@@ -910,6 +920,14 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
         ch==="gear"&&desired===0?lang("起落架放下","Gear down","脚下げ"):desired+"%";
       if(bar.getAttribute("aria-valuetext")!==commanded)bar.setAttribute("aria-valuetext",commanded);
     }
+    if(travelAxis && Number.isFinite(state[travelAxis])){
+      const value=Math.round(state[travelAxis]*100);
+      const position=travelAxis==="gear" && value===0 ? lang("放下","Down","脚下げ") :
+        travelAxis==="gear" && value===100 ? lang("收起","Up","脚上げ") :
+        ((value>0 && inputs[travelAxis].min<0)?"+":"")+value+"%";
+      const message=lang(...labels[index])+" · "+position;
+      if(caption.textContent!==message)caption.textContent=message;
+    }
     // Sliders show pilot commands. Yokes and displays follow the resulting
     // control position, including the spring bias on the PC-12 PRO.
     if(id==="pc12pro")state.ailerons=FlightControls.rollTravel(id,inputs.ailerons.now,inputs.rudder.now);
@@ -1159,7 +1177,7 @@ function executiveScreen(panel,model) {
     const throttle=Math.round(100*state.power),roll=Math.round(100*state.ailerons);
     const flap=Math.round(100*state.flaps),spoiler=Math.round(100*state.spoilers);
     const pitch=Math.round(100*state.elevators);
-    const refitPanel=model.deck551||model.deck552||model.deck553;
+    const refitPanel=model.deck551||model.deck552||model.deck553||model.deck554;
     const collective=Math.round(100*(state.collective||0)),pedal=Math.round(100*((refitPanel?state.rudder:state.yaw)||0));
     const trimValue=refitPanel?Math.round(100*(state.pitchtrim??state.trim??0)):0;
     const thr=state.thrust;

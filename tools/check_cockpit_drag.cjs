@@ -231,7 +231,10 @@ for(const {id,hits:points} of records){
           assert(-side*u*pivot.angle*pivot.ax[1]>0,id+" wrong fork direction");
           assert.equal(link("steer",u)[1],side);
           assert.equal(link("steer",side*sign)[1],side);
-          for(const fin of exterior.surfaces.filter(s=>s.channel==="rudder")){
+          // Sling TSi cables and XCub pedal springs translate on this channel too.
+          const fins=exterior.surfaces.filter(s=>s.channel==="rudder"&&!s.id.startsWith("yaw_link_"));
+          assert(fins.length,id+" missing rudder surface");
+          for(const fin of fins){
             assert(fin.angle*fin.ax[1]>0,id+" fin sign");
           }
           const angle=({citationxls:20,praetor500e:62,praetor600e:62,tbm910:20,tbm960:20,kodiak100:17.5,citation:20,c182:11,c208:15,an14:10})[id];

@@ -52,6 +52,32 @@ def check_deck551(k, data, scene):
     assert scene["yaw_start"] == 1 + scene.render.fps * data["yawStart551"], k
 
 
+def check_deck554(k, data, scene):
+    """Read local joint transforms at both ends, including switches attached to moving grips."""
+    from mathutils import Quaternion
+    outside = json.loads((ROOT / (k + ".json")).read_bytes())
+    limits = {c["id"]: c["min"] for c in outside["controls"]}
+    linked = {"trim", "rudder", "flaps"} | (limits.keys() & {"gear", "roll_trim"})
+    channels = {j["channel"] for j in data["rig"]}
+    assert linked <= channels & limits.keys(), k
+    assert ("gear" in channels) == ("gear" in limits), k
+    if data["yawView554"]:
+        assert scene["yaw_start"] == 1 + scene.render.fps * data["yawStart551"], k
+    parents = {j["id"] for j in data["rig"] if j["channel"] == "ailerons"}
+    for frame, direction in [(34, 1), (90, -1), (121, 0)]:
+        scene.frame_set(frame)
+        for j in data["rig"]:
+            ch = j["channel"]
+            if ch not in ("trim", "roll_trim", "gear", "pitch"):
+                continue
+            if j.get("parent"):
+                assert j["parent"] in parents, (k, j["id"])
+            x, y, z = j["ax"]
+            expected = Quaternion((x, -z, y), j["angle"] * max(direction, limits[ch]))
+            actual = bpy.data.objects[j["id"]].matrix_local.to_quaternion()
+            assert abs(actual.dot(expected)) > .999999, (k, frame, j["id"])
+
+
 def verify(file):
     data = json.loads(file.read_bytes())
     name = file.stem + "_interior"
@@ -59,6 +85,8 @@ def verify(file):
     scene = bpy.context.scene
     if data.get("deck551") or data.get("deck552") or data.get("deck553"):
         check_deck551(file.stem, data, scene)
+    if data.get("deck554"):
+        check_deck554(file.stem, data, scene)
     assert sum(o.type == "CAMERA" for o in scene.objects) == len(data["views"]), name
     for part in data["meshes"]:
         obj = bpy.data.objects[part["name"]]
@@ -90,7 +118,7 @@ def verify(file):
     animated = {doc["nodes"][c["target"]["node"]]["name"] for c in doc["animations"][0]["channels"]}
     missing = {o.name for o in joints} - animated
     assert not missing, (name, missing)
-    if data.get('deck549') or data.get('deck551') or data.get('deck552') or data.get('deck553') or name=='h225_interior':
+    if data.get('deck549') or data.get('deck551') or data.get('deck552') or data.get('deck553') or data.get('lamps554') or name=='h225_interior':
         red=data.get('gearTransit')=='red' or data.get('deck551') and file.stem.startswith(('a31','a32','a33','a34'))
         lamps={'Undercarriage down lamps green','Undercarriage transit lamps '+('red' if red else 'amber')}
         assert lamps <= animated, (name,lamps-animated)
@@ -99,7 +127,7 @@ def verify(file):
             for title in lamps:
                 value=bpy.data.objects[title].scale.x
                 assert abs(value-(down if ' down ' in title else transit))<.001,(name,frame,title,value)
-    if data.get('refit548') or (data.get('deck550') and file.stem in ('an26','an32','an72','an74','an132','at802f','c208','c208b')):
+    if (data.get('refit548') and data.get('yawView554',True)) or (data.get('deck550') and file.stem in ('an26','an32','an72','an74','an132','at802f','c208','c208b')):
         assert {'RUD TRIM grip','RUD TRIM indicator'}<=animated and scene.get('yaw_sync'),name
         nodes={n['name']:n for n in doc['nodes']}
         for joint in joints:

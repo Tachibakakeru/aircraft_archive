@@ -26,7 +26,7 @@ def interior(path, poses=None):
     data = json.loads(path.read_bytes())
     k=path.stem
     yaw550={'an26':7,'an32':7,'an72':7,'an74':7,'an132':7,'at802f':6,'c208':10,'c208b':10}
-    yaw_station=data.get('refit548') or (data.get('deck550') and k in yaw550)
+    yaw_station=(data.get('refit548') and data.get('yawView554',True)) or (data.get('deck550') and k in yaw550)
     if yaw_station:
         if not poses:
             raise ValueError('Use --poses <yaw_poses.cjs output> to preserve the rudder trim station for '+k)
@@ -131,7 +131,7 @@ def interior(path, poses=None):
         coords = v[:, [0,2,1]] * [1,-1,1]
         # A glTF scale track switches the lamps without relying on Blender's
         # viewport-only hide flag. Scale about the lens, not the aircraft origin.
-        gear_lamp=(data.get('deck549') or data.get('deck551') or data.get('deck552') or data.get('deck553') or path.stem=='h225') and e['name'].startswith(('Undercarriage down lamps ', 'Undercarriage transit lamps '))
+        gear_lamp=(data.get('deck549') or data.get('deck551') or data.get('deck552') or data.get('deck553') or data.get('lamps554') or path.stem=='h225') and e['name'].startswith(('Undercarriage down lamps ', 'Undercarriage transit lamps '))
         if gear_lamp:
             lamp_centre=coords.mean(axis=0)
             coords-=lamp_centre

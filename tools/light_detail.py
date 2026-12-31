@@ -27,6 +27,7 @@ def taper(a,mat,x,y,z,w,h,wt,depth,corner=.012):
 
 
 PEDAL_DECKS={
+    'da40','c172',
     'c182','c182t','c206','c208','c208b','bonanza','baron',
     'kingair260','kingair360','kingair360er',
     'archerlx','archerdx','pilot100i','seminole','m350','m500','m700',
@@ -48,7 +49,7 @@ def footwell(o,a,side):
     for i in range(5):
         a.box('charcoal',(base,.009,-.301+i*.022),(.253,.004,.005))
     span=.079 if piper else .087 if diamond else .082
-    z=-.466 if diamond else -.449
+    z=-.438 if o.id=='da40' else -.466 if diamond else -.449
     if o.id in ('da50','da62'):
         # Move tread aft of the bulkhead at -.530 even at full deflection.
         z=-.431
@@ -589,7 +590,6 @@ def console(o,a):
         # Narrow vertical trim pedestal and a mechanical position index.
         top=c-.431
         a.pad('charcoal',(0,top*.5,-.441),(.163,top,.137),.019,2)
-        trim_wheel(a,-.064,top-.097,-.373,.073)
         for j in range(9):
             a.box('ivory',(-.027,top-.041-j*.017,-.371),(.011 if j%2 else .017,.003,.003))
         a.pin('bezel',.032,top-.127,-.373,.028,.023)
@@ -603,17 +603,15 @@ def console(o,a):
         # Separate keypad aft of the six power and propeller lanes.
         a.pad('bezel',(0,y+.024,.064),(.174,.048,.171),.019,1)
         keys(a,0,y+.051,.062,6,6,.024,False)
-        trim_wheel(a,-.119,y-.004,-.185,.081)
         for j in range(5):
             a.box('ivory',(-.082,y+.015,-.253-.017*j),(.008,.002,.005))
     elif d in ('kodiak','kodiak9','van'):
-        trim_wheel(a,-.088,y-.009,-.188,.064)
+        if d=='van':trim_wheel(a,-.088,y-.009,-.188,.064)
         if d=='van':trim_wheel(a,.067,y-.009,-.188,.064)
         a.pad('charcoal',(0,y*.5,-.012),(.179,y,.061),.022)
         a.pin('bezel',0,y-.104,.018,.039,.019)
         a.pin('red',0,y-.104,.036,.026,.019)
     elif d=='malibu':
-        trim_wheel(a,-.079,y-.012,-.178,.063)
         if k=='m350':
             a.pin('grey',.054,y+.016,-.191,.014,.025,1)
         if k=='m700':
@@ -622,7 +620,6 @@ def console(o,a):
     elif d=='diamond':
         a.pad('charcoal',(0,y*.49,.089),(.166,y*.98,.274),.021,1)
         if k in ('da50','da62'):
-            trim_wheel(a,-.013,y-.011,-.088,.058)
             a.pad('ink',(0,y+.014,-.364),(.14,.015,.086),.009,1)
             if k=='da62':
                 a.pin('alloy',0,y+.021,-.38,.022,.012,1)
@@ -1044,9 +1041,6 @@ def diamond_bus(o,a,W,c):
         x=-.205+i*.037
         a.pad('bezel',(x,y,-.467),(.032,.054,.012),.005)
         a.box('red' if i==1 else 'ivory',(x,y+.003,-.454),(.021,.038,.016))
-    # Small wheel-shaped gear selector under the centre stack.
-    a.pin('chrome',-.019,y,-.489,.007,.037)
-    a.pin('grey',-.027,y,-.448,.019,.016,0)
     a.pad('red',(-W+.117,c-.127,-.474),(.024,.044,.023),.004)
     a.pin('bezel',-W+.117,c-.124,-.459,.006,.004)
     for i in range(4):
