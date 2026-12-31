@@ -116,7 +116,7 @@ def collision(k, steps):
         assert required <= used <= required | {'power'} | ({'crew_door','cabin_doors','gear','hoist','trim'} & channels), (k,used)
         assert len(joints)==len(m['rig'])
         assert all(j.get('pitch') or j.get('slide') for j in joints.values() if j['channel']=='ailerons')
-    elif m.get('deck549') and not airliner:
+    elif (m.get('deck549') or m.get('deck553')) and not airliner:
         expected={'display','light','gear','rudder','ailerons','flaps','spoilers','power','trim','table'}
         if k=='p180':expected.add('pitch')
         assert expected=={j['channel'] for j in base.values()}

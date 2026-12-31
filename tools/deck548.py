@@ -246,10 +246,11 @@ def rocker(m,k,side=-1):
     import numpy as np
     parent=next(j for j in m['rig'] if j['channel']=='ailerons' and j['pv'][0]*side>0)
     vertices=np.vstack([unpack(e)[0] for e in m['meshes'] if e.get('joint')==parent['id']])
-    outer=vertices[(vertices[:,0]-parent['pv'][0])*side>.1]
+    lateral=(vertices[:,0]-parent['pv'][0])*side
+    outer=vertices[lateral>(lateral.max()*.76 if m.get('deck553') else .1)]
     cap=outer[outer[:,1]>outer[:,1].max()-.006]
     x,y,z=cap.mean(axis=0)
-    y=outer[:,1].max()+(.014 if k.startswith('e1') and m.get('deck552') else .010)
+    y=outer[:,1].max()+(.014 if m.get('deck553') or k.startswith('e1') and m.get('deck552') else .010)
     pad=Parts()
     pad.pad('alloy',(x,y-.014,z),(.04,.009,.043),.006,1)
     start=len(m['meshes'])
@@ -257,7 +258,7 @@ def rocker(m,k,side=-1):
     for e in m['meshes'][start:]:
         e['joint']=parent['id']
     buttons=Parts()
-    if m.get('deck551') or m.get('deck552'):
+    if m.get('deck551') or m.get('deck552') or m.get('deck553'):
         buttons.pin('rubber',x-.015,y-.004,z,.0055,.03,0)
     for contact in SIDES:
         u=x+contact*.008

@@ -103,10 +103,10 @@ def report(only=()):
                 else:
                     region = kind+(' cabin' if part=='Cabin' else ' cockpit')
                     regions[region][k].update(cells(mesh))
-            if data.get('deck551') or data.get('deck552'):
+            if data.get('deck551') or data.get('deck552') or data.get('deck553'):
                 if part.startswith(('Undercarriage ', 'Gear selector', 'Gear indicator')):
                     part='Flight instruments'
-                if part in ('Starboard trim wheel','Port trim wheel','Elevator trim drum','Elevator trim bracket','Alternate pitch trim','Alternate trim stops'):
+                if part in ('Secondary pitch gate','Secondary pitch trim','Manual pitch trim','Manual trim gate','Starboard trim wheel','Port trim wheel','Elevator trim drum','Elevator trim bracket','Alternate pitch trim','Alternate trim stops'):
                     part='Pedestal'
             if data.get('deck550'):
                 if part.startswith(('Cabin ', 'D lounge ')):part='Cabin'

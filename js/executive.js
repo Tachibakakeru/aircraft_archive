@@ -262,7 +262,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       caption.textContent=lang(...labels[index])+" · "+model.seats+lang(" 席含駕駛"," seats incl. crew"," 席（操縦席含む）");
       return;
     }
-    if((model.deck549||model.deck551||model.deck552)&&index>=(airliner?11:9)){
+    if((model.deck549||model.deck551||model.deck552||model.deck553)&&index>=(airliner?11:9)){
       caption.textContent=lang(...labels[index])+" · "+model.suite;
       return;
     }
@@ -610,7 +610,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       hint.textContent=lang("載入艙內模型…","Loading interior…","機内を読み込み中…");
       hint.hidden=false;
       try {
-        if(!request)request=readJson("models/interiors/"+id+".json?v=552.3")
+        if(!request)request=readJson("models/interiors/"+id+".json?v=553.4")
           .then(m=>{build(m);model=m;});
         await request;
       }catch(e){
@@ -1159,7 +1159,7 @@ function executiveScreen(panel,model) {
     const throttle=Math.round(100*state.power),roll=Math.round(100*state.ailerons);
     const flap=Math.round(100*state.flaps),spoiler=Math.round(100*state.spoilers);
     const pitch=Math.round(100*state.elevators);
-    const refitPanel=model.deck551||model.deck552;
+    const refitPanel=model.deck551||model.deck552||model.deck553;
     const collective=Math.round(100*(state.collective||0)),pedal=Math.round(100*((refitPanel?state.rudder:state.yaw)||0));
     const trimValue=refitPanel?Math.round(100*(state.pitchtrim??state.trim??0)):0;
     const thr=state.thrust;

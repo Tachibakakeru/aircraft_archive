@@ -14,6 +14,8 @@ def check_deck551(k, data, scene):
     available = {c["id"] for c in outside["controls"]}
     pitch = "pitchtrim" if k.startswith("atr") else "trim"
     linked = {"gear", "rudder", pitch, "steer"}
+    if data.get("deck553") and not any(j["channel"]=="steer" for j in data["rig"]):
+        linked.remove("steer")
     if data.get("deck552"):
         if k.startswith("atr"):
             linked.update({"propbrake", "pitch", "rolltrim"})
@@ -34,6 +36,14 @@ def check_deck551(k, data, scene):
     if drum or alternate:
         expected += 1
         assert any(j["id"] == ("Elevator trim drum" if drum else "Alternate pitch trim") for j in trim), k
+    if data.get("deck553"):
+        grips = {j["id"] for j in joints if j["channel"] == "ailerons"}
+        console = k in ("f6x","f8x","praetor500e","praetor600e")
+        expected = 1 if console else 2 + int(k in ("citationm2","cj1","cj2","cj3","citationcj3"))
+        if k in ("global7500","global8000","g500","g600","g700","g800","cj4","citationcj4","c750","c750p","phenom100ex","phenom300ev"):
+            expected+=1
+            assert any(j["id"]=="Secondary pitch trim" and not j.get("parent") for j in trim),k
+        assert len(grips)==2 and {j["parent"] for j in trim if j.get("parent")} == (set() if console else grips), k
     assert len(trim) == expected, k
     if k.startswith(("b", "cs")) or data.get("deck552") and not side_stick:
         grips = {j["id"] for j in joints if j["channel"] == "ailerons"}
@@ -47,7 +57,7 @@ def verify(file):
     name = file.stem + "_interior"
     bpy.ops.wm.open_mainfile(filepath=str(ROOT / "blender" / (name + ".blend")), use_scripts=False)
     scene = bpy.context.scene
-    if data.get("deck551") or data.get("deck552"):
+    if data.get("deck551") or data.get("deck552") or data.get("deck553"):
         check_deck551(file.stem, data, scene)
     assert sum(o.type == "CAMERA" for o in scene.objects) == len(data["views"]), name
     for part in data["meshes"]:
@@ -80,7 +90,7 @@ def verify(file):
     animated = {doc["nodes"][c["target"]["node"]]["name"] for c in doc["animations"][0]["channels"]}
     missing = {o.name for o in joints} - animated
     assert not missing, (name, missing)
-    if data.get('deck549') or data.get('deck551') or data.get('deck552') or name=='h225_interior':
+    if data.get('deck549') or data.get('deck551') or data.get('deck552') or data.get('deck553') or name=='h225_interior':
         red=data.get('gearTransit')=='red' or data.get('deck551') and file.stem.startswith(('a31','a32','a33','a34'))
         lamps={'Undercarriage down lamps green','Undercarriage transit lamps '+('red' if red else 'amber')}
         assert lamps <= animated, (name,lamps-animated)

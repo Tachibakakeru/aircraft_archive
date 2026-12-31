@@ -528,6 +528,9 @@ class Interior:
                         z=.282+i*.021
                         a.box('bezel',(xx,.478,z),(.12/cols,.011,.016))
                         a.box('ivory',(xx,.484,z),(.005,.002,.003))
+        elif self.id in ('cj1','cj2','cj3'):
+            from deck553 import classic_console
+            classic_console(self.id,a)
         elif s.deck not in ('GVII','GVIII'):
             rows,cols={'P':(5,6),'CJ4':(3,8),'LON':(5,10),'LAT':(5,10)}.get(s.deck,(4,9))
             for i in range(rows):
@@ -1080,7 +1083,8 @@ def _exec_feet(o,a,x):
     deck=o.s.deck
     large=deck in ('GVII','GVIII','CL','BD','BD7','DA','DAX')
     fixed=a
-    moving=o.id in {
+    from deck553 import TYPES
+    moving=o.id in TYPES or o.id in {
         'cj1','cj2','cj3','cj4','citationxls','citationm2','citationcj3','citationcj4',
         'phenom100ex','phenom300ev','praetor500e','praetor600e','f6x'
     }
@@ -2098,6 +2102,8 @@ if __name__=='__main__':
         data=Interior(key).build()
         from thrust_executive import fit as fit_thrust
         fit_thrust(key, data)
+        from deck553 import finish as finish553
+        finish553(key, data)
         if key=='citationxls':
             from deck549 import finish
             finish(key,data)
