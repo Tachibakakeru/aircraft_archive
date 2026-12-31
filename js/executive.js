@@ -96,6 +96,20 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
   const lever=make(actions,"div","ex-sliders");
   const group=make(actions,"div","ex-switches");
   const sliders = {};
+  const legLights=[];
+  // Some detailed exterior models also have a cutaway for these cabin fittings.
+  const cabinAxis={table:"tray",bin:"overhead_bin"};
+  function moveFitting(key,value){
+    if(key==="table"||key==="vent"){
+      tableTarget=value;
+      lights();
+    }else{
+      const part=cabinParts[key];
+      part.to=value;
+      part.button.setAttribute("aria-pressed",String(value>.5));
+    }
+    if(model?.refit548&&inputs[cabinAxis[key]])send(cabinAxis[key],value);
+  }
   const channels=ga ? [] : rotor ? [
       ["power",["旋翼轉速","Rotor RPM","ローター回転数"]],["collective",["總距","Collective","コレクティブ"]],
       ["yaw",["腳蹬","Pedals","ペダル"]],["ailerons",["桿左右","Cyclic L/R","桿 左右"]],
@@ -136,7 +150,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     for(const key of ["ailerons","elevators",rotor?"yaw":"rudder","steer"])if(key!=="steer"||inputs.steer)send(key,0);
   });
   function toggleLight(){lightOn=!lightOn;lights();}
-  function toggleTable(){tableTarget=tableTarget>.5?0:1;lights();}
+  function toggleTable(){moveFitting("table",tableTarget>.5?0:1);}
   function toggleSystem(){system=!system;lights();}
   function toggleAvionics(){lit=!lit;lights();}
   const avionics=button(group,["儀表","Displays","計器"],toggleAvionics);
@@ -157,8 +171,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
   }
   Object.values(cabinParts).forEach(wirePart);
   function togglePart(motion){
-    motion.to=motion.to>.5?0:1;
-    motion.button.setAttribute("aria-pressed",String(motion.to>.5));
+    moveFitting(Object.keys(cabinParts).find(key=>cabinParts[key]===motion),motion.to>.5?0:1);
   }
   const fold=button(group,["收放桌板","Fold table","テーブル開閉"],toggleTable);
   const controls=button(group,["操作桿","Controls","操作"],()=>{
@@ -224,6 +237,10 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       const foot=model.study ? lang(...model.study) : index<5 ? model.suite+" · "+lang("地面示意","Ground demo","地上デモ")
           : lang(...model.labels[index])+" · "+lang("機內配置示例","Sample layout","機内配置例");
       caption.textContent=foot;
+      return;
+    }
+    if(model.refit548&&ga&&index>=10){
+      caption.textContent=lang(...labels[index])+" · "+model.suite;
       return;
     }
     if(ga&&index>=5){
@@ -373,7 +390,20 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
         doors.set(key,button(group,label?.zh?[label.zh,label.en,label.ja]:text,()=>toggleDoor(key)));
       }
     }
-    if(!custom&&!m.airliner&&m.rig.some(j=>j.channel==="rudder")){
+    if(m.refit548){
+      const linked=new Set(m.rig.map(j=>j.channel));
+      addSliders([
+        ["rudder",["方向舵腳蹬","Rudder pedals","ラダーペダル"]],
+        ["gear",["收輪","Gear up","脚上げ"]],
+        ["pitch",["槳距示意","Prop pitch demo","プロペラピッチ例"]],
+        ["pitchtrim",["俯仰配平","Pitch trim","ピッチトリム"]],
+        ["trim",["俯仰配平","Pitch trim","ピッチトリム"]],
+        ["rolltrim",["副翼配平","Aileron trim","エルロントリム"]],
+        ["roll_trim",["副翼配平","Aileron trim","エルロントリム"]],
+        ["propbrake",["螺旋槳煞車","Propeller brake","プロペラブレーキ"]]
+      ].filter(([key])=>linked.has(key)&&!sliders[key]));
+      if(custom)lever.append(lever.querySelector("button"));
+    }else if(!custom&&!m.airliner&&m.rig.some(j=>j.channel==="rudder")){
       addSliders([["rudder",["方向舵腳蹬","Rudder pedals","ラダーペダル"]]]);
       // The eight-view decks have one unused tab. Reuse it before appending.
       const seats=[["左座腳蹬","Left seat pedals","左席ペダル"],["右座腳蹬","Right seat pedals","右席ペダル"]];
@@ -413,7 +443,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       const i=labels.push(words)-1;
       tabs.push(button(nav,words,()=>open(i)));
     }
-    if(custom&&ground&&sliders.rudder){
+    if((custom||m.refit548)&&ground&&sliders.rudder){
       labels.forEach(([zh],i)=>{if(zh.includes("腳蹬"))pedalViews.add(i);});
     }
     if(wheel&&inputs.steer){
@@ -485,6 +515,8 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
         mesh.frustumCulled=false;
       }
       mesh.name=part.name;
+      if(part.name.startsWith("Undercarriage ")&&part.name.includes(" lamps "))
+        legLights.push({mesh,down:part.name.includes(" down ")});
       if(part.name.startsWith("Tint glass "))mesh.userData.action="blind";
       if(part.joint){
         const {node,joint}=rig.get(part.joint);
@@ -553,7 +585,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       hint.textContent=lang("載入艙內模型…","Loading interior…","機内を読み込み中…");
       hint.hidden=false;
       try {
-        if(!request)request=readJson("models/interiors/"+id+".json?v=539")
+        if(!request)request=readJson("models/interiors/"+id+".json?v=548.1")
           .then(m=>{build(m);model=m;});
         await request;
       }catch(e){
@@ -563,6 +595,10 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       }
     }
     if(!active)return;
+    if(model.refit548){
+      if(inputs.tray)tableTarget=inputs.tray.target;
+      if(inputs.overhead_bin&&cabinParts.bin)cabinParts.bin.to=inputs.overhead_bin.target;
+    }
     index=Math.min(index,model.views.length-1);
     hint.hidden=true;nav.hidden=actions.hidden=reset.hidden=false;
     for(const [j,tab] of tabs.entries()){
@@ -579,8 +615,9 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       else if(row.parentNode===taxi)lever.insertBefore(row,lever.querySelector("button"));
     }
     const pedestal=thrustUI&&/thrust|power|quadrant|pedestal|throttle|推力|動力|反推|go.around|復飛|重飛|TO.?GA|反槳/i.test(labels[index].join(" "));
-    const cabin=index>=5&&!pedestal&&!atWheel;
-    if(thrustUI)thrustUI.rail.hidden=cabin||atWheel||atPedals;
+    const closeup=model.refit548&&/腳蹬|儀表|配平|起落架|螺旋槳煞車/.test(labels[index][0]);
+    const cabin=index>=5&&!pedestal&&!atWheel&&!closeup;
+    if(thrustUI)thrustUI.rail.hidden=cabin||atWheel||atPedals||closeup;
     // Some rotorcraft have extra overhead, pedal or cyclic stations after
     // the rear views. Keep the controls accessible from those stations too.
     avionics.hidden=controls.hidden=!!model.gallery||cabin&&!custom;
@@ -668,11 +705,8 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       if(key==="light")lightOn=value>=.5;
       else lit=value<.5;
       lights();
-    }else if(key==="table"||key==="vent"){
-      tableTarget=value;lights();
-    }else if(cabinParts[key]){
-      const m=cabinParts[key];
-      m.to=value;m.button.setAttribute("aria-pressed",String(value>.5));
+    }else if(key==="table"||key==="vent"||cabinParts[key]){
+      moveFitting(key,value);
     }else if(key==="toga"){
       if(value>=.5&&!drag.pressed){drag.pressed=true;send("toga",1);}
     }else send(key,quadrant&&key==="power"?ThrustQuadrant.snap(quadrant.config.gates,value):value);
@@ -784,8 +818,8 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     if(doors.has(action))toggleDoor(action);
     if(equipment.has(action))send(action,inputs[action].target>.5?0:1);
     if(action==="collective")send(action,inputs[action].target>.5?0:.78);
-    if(ga&&["gear","mast","pitch","mixture"].includes(action))send(action,inputs[action].target>.5?0:1);
-    if(action==="ailerons"||action==="yaw"||action==="rudder"||action==="trim"){
+    if((ga||model.refit548)&&["gear","mast","pitch","mixture","propbrake"].includes(action))send(action,inputs[action].target>.5?0:1);
+    if(["ailerons","yaw","rudder","trim","pitchtrim","rolltrim","roll_trim"].includes(action)){
       const value=inputs[action].target;
       send(action,value>.4?-.65:value<-.4?0:.65);
     }
@@ -846,7 +880,9 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       if(out.value!==reading)out.value=reading;
       const desired=Math.round(target*100*sign);
       if(bar.valueAsNumber!==desired)bar.value=desired;
-      const commanded=ch==="flaps"?flapText(target):desired+"%";
+      const commanded=ch==="flaps"?flapText(target):
+        ch==="gear"&&desired===100?lang("起落架收起","Gear up","脚上げ"):
+        ch==="gear"&&desired===0?lang("起落架放下","Gear down","脚下げ"):desired+"%";
       if(bar.getAttribute("aria-valuetext")!==commanded)bar.setAttribute("aria-valuetext",commanded);
     }
     // Sliders show pilot commands. Yokes and displays follow the resulting
@@ -873,7 +909,10 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       }
       if(joint.parent&&joint.slide)node.position.sub(rig.get(joint.parent).rest);
     }
-    if(index<5||model.light||custom||thrustUI&&!thrustUI.rail.hidden)for(const p of panels)p.update(state,system,lit,flight.gear?.now??0);
+    for(const {mesh,down} of legLights){
+      mesh.visible=lit&&(down?state.gear<.001:state.gear>=.001&&state.gear<.999);
+    }
+    if(index<5||model.light||custom||model.refit548||thrustUI&&!thrustUI.rail.hidden)for(const p of panels)p.update(state,system,lit,flight.gear?.now??0);
     renderer.render(scene,camera);
     return true;
   }

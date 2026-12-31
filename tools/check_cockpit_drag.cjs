@@ -107,7 +107,7 @@ let hits=0,pairs=0,rotations=0,nr=0,tillers=0;
 const run=Function("THREE","m","inputs","camera","pool","assert",src+"\n"+`
   const index=1,pedalViews=new Set([1]),tillerViews=new Set([1]),surface={style:{},addEventListener(k,fn){this[k]=fn},setPointerCapture(){},getBoundingClientRect:()=>({left:21,top:14,width:1120,height:700})};
  const rightSign=inputs.steer?.rightSign??1;
- const model=m,active=true,deck={},dismissIntro=()=>{},custom=false,mfd={hidden:false},ga=false,flight=inputs,make=()=>({setAttribute(){}}),ray=new THREE.Raycaster();
+ const trimKey=null,model=m,active=true,deck={},dismissIntro=()=>{},custom=false,mfd={hidden:false},ga=false,flight=inputs,make=()=>({setAttribute(){}}),ray=new THREE.Raycaster();
  let system=false,zoom=1,pitch=0,yaw=0,lit=true,lightOn=false,tableTarget=0,engine=0,taps=0;
  const doors=new Map(),equipment=new Set(),cabinParts={},sliders={},cyclic={},fold={},lamp={},avionics={};
  for(const k of ["table","blind","bin","station"])cabinParts[k]={to:0,button:{setAttribute(){}}};
@@ -120,6 +120,7 @@ const run=Function("THREE","m","inputs","camera","pool","assert",src+"\n"+`
    else write(k,k==="steer"?u*rightSign:u);
  };
  const command=(k,u)=>{taps++;send(k,u)};
+ ${from("  const cabinAxis=","  const channels=ga")}
  ${from("  let drag=null;","  function draw(dt)")}
  return {surface,getStroke,grab,setStroke,quadrant,held:()=>drag?.stroke,
          camera:()=>[yaw,pitch,zoom],taps:()=>taps,system:()=>system};
@@ -154,19 +155,29 @@ const run=Function("THREE","m","inputs","camera","pool","assert",src+"\n"+`
     getCameraOrbit:()=>({theta:0,phi:Math.PI/4,radius:3}),
     getCameraTarget:()=>({x:side*1.4+.07,y:.95,z:0}),
     setPointerCapture(){}};
+  values.set("yaw_trim",{slider:{valueAsNumber:0}});
   values.set("reverse",{slider:{valueAsNumber:0}});
   const handles=Function("deck","window","controls","moveAxis","refreshReadings","exteriorPose",
-    src+"\nlet demand=0;const push=moveAxis,liftCommand=v=>moveAxis('reverse',Math.max(0,Math.min(100,v)));\n"+body+"\nindexHandles();return handles;")(deck,sink,values,
+    src+"\nlet resetTimer;const setPose=()=>{};let demand=0;const push=moveAxis,liftCommand=v=>moveAxis('reverse',Math.max(0,Math.min(100,v)));\n"+body+"\nindexHandles();return handles;")(deck,sink,values,
     (id,v)=>{values.get(id).slider.valueAsNumber=Math.max(-100,Math.min(100,v))},()=>{},new Map());
   const e={pointerId:3,pointerType:"touch",button:0,clientX:180,clientY:220,stopImmediatePropagation(){}};
   const observed=new Set();
   for(const [index,ids] of handles){
     for(const name of ids){
       for(const c of values.values())c.slider.valueAsNumber=0;
+      if(name==="yaw-reset"){
+        mesh=index;
+        values.get("yaw_trim").slider.valueAsNumber=73;
+        listeners.pointerdown(e);
+        assert.equal(values.get("yaw_trim").slider.valueAsNumber,0);
+        observed.add(name);
+        listeners.pointercancel(e);
+        continue;
+      }
       mesh=index;side=name==="captain"||name==="thrust-left"?-1:1;
       listeners.pointerdown(e);
       listeners.pointermove({...e,clientX:285,clientY:name==="reverse"||name==="steer"?330:110});
-      const stick=name!=="steer"&&name!=="reverse"&&!name.startsWith("thrust");
+      const stick=name!=="yaw_trim"&&name!=="steer"&&name!=="reverse"&&!name.startsWith("thrust");
       for(const [id,v] of values){
         const expected=stick?(id===name+"-roll"?100:id===name+"-pitch"?-100:0):(id===name?100:0);
         assert.equal(v.slider.valueAsNumber,expected,"A359 "+mesh+" "+id);
@@ -186,7 +197,8 @@ const run=Function("THREE","m","inputs","camera","pool","assert",src+"\n"+`
     }
   }
   assert(observed.has("steer"));
-  assert.equal(observed.size,6);
+  assert(observed.has("yaw_trim")&&observed.has("yaw-reset"));
+  assert.equal(observed.size,8);
   console.log("A359 GLB",handles.size,"animated meshes, both sticks, forward levers and reverse grips OK");
 }
 for(const {id,hits:points} of records){

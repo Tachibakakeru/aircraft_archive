@@ -323,7 +323,8 @@ const FlightControls=(()=>{
       toggle.setAttribute("aria-label",lang("切換視角","Select view","視点を選択")+" · "+toggle.textContent);
       for(const [j,tab] of tabs.entries()){
         if(j>=count){tab.hidden=true;continue;}
-        const equipment=/rudder trim|tiller|steering|thrust|quadrant|throttle|go.around|pedals?|stick|yoke|reverse|反推|推力|側桿|手輪|腳蹬|操縱桿|駕駛盤/i.test(labels[j].join(" "));
+        tab.dataset.viewIndex=String(j);
+        const equipment=/rudder trim|tiller|steering|thrust|quadrant|throttle|go.around|pedals?|stick|yoke|reverse|反推|推力|側桿|手輪|腳蹬|操縱桿|駕駛盤|起落架手柄|螺旋槳煞車|副翼配平|副翼與俯仰配平|槳距與動力桿|慢車解鎖|地面範圍解鎖/i.test(labels[j].join(" "));
         const cockpit=j<5||/pilot|officer|cockpit|engineer|instrument|overhead panel|窗側設備|儀表|頂板|駕駛/.test(labels[j].join(" "));
         const group=groups[equipment?1:cockpit?0:2];
         if(tab.parentNode!==group.section)group.section.append(tab);

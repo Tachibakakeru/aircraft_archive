@@ -23,7 +23,8 @@ def collision(k, steps):
     ga=m.get('ga',False) or archive
     limits={c['id']:c['min'] for c in exterior['controls']}
     gallery=k=='c939' and m.get('gallery')
-    pedals={j['id'] for j in m['rig'] if j['channel']=='rudder' and not (ga or rotor or airliner)}
+    refit=m.get('refit548',False)
+    pedals={j['id'] for j in m['rig'] if j['channel']=='rudder' and not (ga or rotor or airliner or refit)}
     if gallery:
         assert archive and not m['displays'] and not m['engines'] and not m['seats']
         assert len(m['views'])==len(m['labels'])>=10 and len(m['study'])==3
@@ -38,7 +39,7 @@ def collision(k, steps):
         assert {'flaps', 'elevators', 'ailerons'} <= channels
         if not light and not airliner:
             assert {'spoilers','gear'} <= channels
-        assert len(m['views']) in ([11+len(m.get("extraLabels",[]))] if airliner else [10,11] if pedals else [8,9])
+        assert len(m['views']) in ([11+len(m.get("extraLabels",[]))] if airliner else [9+len(m["extraLabels"])] if refit else [10,11] if pedals else [8,9])
         assert sum(d['kind']=='pfd' for d in m['displays']) >= (1 if light or k=='cj2' else 2)
     joints = {r['id']: r for r in m['rig']}
     assert len(joints)==len(m['rig'])
@@ -87,6 +88,7 @@ def collision(k, steps):
         required={'display','light','ailerons','rudder'}
         if 'flaps' in channels:required.add('flaps')
         if m['group']=='sail':required.add('spoilers')
+        if refit:required.update(channels & {'roll_trim','pitch','trim','gear'})
         if m['engines']:required.add('power')
         if k in ('warrior2','dakota','arrow3'):
             required.update(('mixture','trim'))
@@ -112,17 +114,29 @@ def collision(k, steps):
         assert required <= used <= required | {'power'} | ({'crew_door','cabin_doors'} & channels), (k,used)
         assert len(joints)==len(m['rig'])
         assert all(j.get('pitch') or j.get('slide') for j in joints.values() if j['channel']=='ailerons')
+    elif refit and not airliner:
+        assert k=='cbj909' and m['seats']==8
+        assert {'display','light','gear','rudder','ailerons','flaps','spoilers','power','trim','table'}=={j['channel'] for j in base.values()}
+        assert sum(j['channel']=='table' for j in joints.values())==2
     elif light or airliner:
         required={'display','light','ailerons','flaps','power'}
         if airliner:
             if m.get('freighter'):
                 required.add('main_cargo')
-                assert k=='c909f' and not m['ports'] and m['seats']==1
+                assert k in ('c909f','b763bcf') and not m['ports'] and m['seats']==1
             else:required.update(('bin','blind','table'))
             if 'spoilers' in channels:required.add('spoilers')
-            needles={name for name,j in joints.items() if ' needle ' in name and j['channel']=='power'}
-            assert len(needles)==(12 if k.startswith('dc10') else 0)
-            assert len(base)==len(required)+1+len(needles)
+            needles={name for name,j in joints.items() if 'needle' in name.lower() and j['channel']=='power'}
+            if refit:
+                required.update(('gear','rudder','pitchtrim' if k.startswith('atr') else 'trim'))
+                if 'pitch' in channels:required.add('pitch')
+                required.update(channels & {'rolltrim','propbrake'})
+                assert len(needles)==(0 if k in ('b763bcf','sb20') else 4 if k.startswith('atr') or k=='sf34' else 8)
+                assert sum(j['channel']=='rudder' for j in base.values())==4
+                assert sum(j['channel']=='pitch' for j in base.values())==(2 if 'pitch' in channels else 0)
+            else:
+                assert len(needles)==(12 if k.startswith('dc10') else 0)
+                assert len(base)==len(required)+1+len(needles)
             assert m['seats']==m['rows']*sum(map(int,m['layout']))
         else:
             required.add('vent')
@@ -161,7 +175,7 @@ def collision(k, steps):
         for name, _, _, obj in static:
             if obj.ray_cast(origin, look, .145)[0] is not None:
                 errors.add(('camera '+str(i+1),name))
-    if m.get('widebody'):
+    if m.get('widebody') and not m.get('freighter'):
         assert len(m['layout'])==3 and len(m['aisles'])==2
         assert all(len(a)==3 for a in m['extraLabels'])
         assert m['views'][5]['eye'][0]<0<m['views'][6]['eye'][0]
@@ -174,6 +188,7 @@ def collision(k, steps):
     # All of the branches of a pedestal move in one physical frame. Include
     # the negative travel of a combined lever and the motion of its children.
     shaft = {n for n,j in joints.items() if j['channel']=='power' and 'needle' not in n.lower()}
+    extra |= {j['id'] for j in m['rig'] if j.get('parent') and j['channel'] in ('trim','pitchtrim')}
     carriers={joints[n]['parent'] for n in extra if joints[n].get('parent')}
     linked = shaft | extra | carriers
     def path(name):
@@ -202,10 +217,12 @@ def collision(k, steps):
         if 'ailerons' in channels:
             for t in seq:
                 for pitch in [-1,-.5,0,.5,1]:
-                    for pressed in [0,1]:
+                    for pressed in ([-1,0,1] if channels & {'trim','pitchtrim'} else [0,1]):
                         yield 2*t-1,pitch,pressed
             for t in seq:yield 0,0,t
             return
+        if channels & {'trim','pitchtrim'}:
+            for t in seq:yield 0,0,2*t-1
         if 'power' in channels:
             for t in seq:yield t,0,0
         if 'reverse' in channels or 'power' in channels and option.get('aft'):
@@ -276,7 +293,7 @@ def collision(k, steps):
             chain=path(name)
             poses=((stroke(j['channel'],*t),t) for t in samples(chain))
         else:
-            poses=((u,None) for u in np.linspace(-1 if both or j['channel'] in ('yaw','steer','rudder') or (ga and limits.get(j['channel'])==-1) else 0,1,101 if name in steering|pedals else steps))
+            poses=((u,None) for u in np.linspace(-1 if both or j['channel'] in ('yaw','steer','rudder') or ((ga or refit) and limits.get(j['channel'])==-1) else 0,1,101 if name in steering|pedals else steps))
         for u,pose in poses:
             rot = np.array(Matrix.Rotation(u*j['angle'],3,Vector(j['ax'])))
             for tilt in ([-1,-.5,0,.5,1] if both else [0,.25,.5,.75,1] if bridge else [0]):

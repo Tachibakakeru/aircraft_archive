@@ -367,7 +367,10 @@ def _panel(o, s):
     a.pad(s.fascia,(0,.747,-.764),(2*w,.458,.044),.055)
     a.pad('charcoal',(0,1.001,-1.019),(1.58*w,.123,.508),.061,1)
     _guidance(o,a,s)
-    if o.id.startswith('dh8') or (o.id.startswith('atr42') and o.id!='atr426'):
+    from deck548 import variant, PROPS, panel
+    if variant(o) in PROPS:
+        panel(o,a,variant(o))
+    elif o.id.startswith('dh8') or (o.id.startswith('atr42') and o.id!='atr426'):
         # 42 Classic / DHC-8 classic: paired pilot EFIS, round engine instruments.
         dash = o.id.startswith('dh8')
         a.pad('alloy' if dash else 'ash',(0,.747,-.742),(.424,.443,.027),.018)
@@ -531,6 +534,8 @@ def _bae(o, a):
 
 
 def _controls(o, s):
+    from deck548 import variant, PROPS
+    k=variant(o)
     a = Parts()
     for side in (-1,1):
         x = s.pilot*side
@@ -539,6 +544,8 @@ def _controls(o, s):
             a.pad('bezel',(u,.015,-.674),(.152,.029,.478),.016,1)
             for j in range(7):
                 a.box('alloy',(u,.03,-.519-.025*j),(.127,.006,.006))
+            if k in PROPS:
+                continue
             # Sloped rudder pedals carried on floor-mounted forks.
             for d in (-.04,.04):
                 a.rod('alloy',(u+d,.024,-.867),(u+d,.16,-.683),.014)
@@ -559,7 +566,7 @@ def _controls(o, s):
                     a.box('edge',(u,.042,-.838+j*.031),(.109,.006,.007))
         y = .69 if s.code == 'DHC8' else .668
         z = -.221
-        mat = 'charcoal' if s.code in ('B717','DHC8') else 'alloy'
+        mat = 'bone' if k=='sf34' else 'charcoal' if s.code in ('B717','DHC8') else 'alloy'
         a.pad('rubber',(x,.055,-.458),(.178,.104,.188),.043,1)
         a.loft(mat,[[(x+u,t,p+v) for u,v in arc(b,d,.022,4)]
                     for b,d,t,p in [(.145,.15,.067,-.458),(.126,.145,.196,-.457),
@@ -576,6 +583,14 @@ def _controls(o, s):
         if s.code=='DHC8':
             path=[(0,0),(.108,.002),(.148,.009),(.159,.028),(.155,.056),(.136,.131),(.133,.146)]
             radii=[.021,.017,.016,.015,.014,.015,.016]
+            if k=='sf34':
+                path=[(0,-.011),(.073,-.019),(.106,-.013),(.127,.006),(.142,.041),(.133,.104),(.125,.123)]
+            elif k=='sb20':
+                path=[(0,-.012),(.079,-.023),(.122,-.021),(.139,-.009),(.144,.027),(.144,.102),(.138,.133)]
+                g.pad('alloy',(x,y-.012,z+.035),(.085,.103,.016),.011)
+            elif k=='f50':
+                path=[(0,-.028),(.069,-.028),(.126,-.018),(.151,.005),(.166,.063),(.157,.125),(.146,.15)]
+                g.pad('ivory',(x,y-.022,z+.031),(.091,.119,.022),.022)
             g.pad('charcoal',pv,(.114,.059,.062),.024)
             g.pin('alloy',x,y,z+.025,.026,.01)
             g.pin('ink',x,y,z+.035,.021,.003)
@@ -608,7 +623,7 @@ def _controls(o, s):
                 g.pin('chrome',x+j*.043,y-.057,z+.047,.003,.003)
         for j in (-1,1):
             pts = [(x+j*u,y+v,z+.019*i/(len(path)-1)) for i,(u,v) in enumerate(path)]
-            _tube(g,'bezel',pts,radii)
+            _tube(g,'ivory' if k=='f50' else 'bezel',pts,radii)
             u,v,p = pts[-1]
             g.pad('charcoal',(u,v,p),(.044,.05,.056),.014)
             g.pin('red' if j==side else 'grey',u,v,p+.027,.008,.006)
@@ -689,10 +704,14 @@ def _pedestal(o, s):
     a.loft('bay',[[(x,.42,-.763),(x,.649,-.763),(x,.643,-.726),
                     (x,.449,-.327),(x,.42,-.327)] for x in (-w,w)])
     top = Parts()
+    from deck548 import variant, radio_stack
+    deck=variant(o)
     top.box(s.fascia,(0,-.003,0),(2*w-.007,.012,.449))
     for sign in (-1,1):
         x = sign*(w-.083)
-        if bae and not o.id.startswith('rj'):
+        if deck in ('sf34','f50','dh8a','dh8c') and (sign==1 or deck in ('sf34','dh8c')):
+            radio_stack(top,x,deck)
+        elif bae and not o.id.startswith('rj'):
             top.pad('bay',(x,.008,-.013),(.148,.015,.368),.009,1)
             for j in range(2):
                 top.pad('ink',(x,.017,-.158+.124*j),(.121,.01,.059),.005,1)
@@ -707,6 +726,22 @@ def _pedestal(o, s):
             top.box('red',((i-1)*.045,.038,-.132),(.017,.01,.026))
         top.pad('alloy',(0,.013,.03),(.127,.016,.187),.009,1)
         top.pin('bezel',0,.02,-.046,.024,.023,1)
+    elif deck in ('sf34','f50','sb20'):
+        top.pad('bezel',(0,.011,-.022),(.109,.024,.335),.009,1)
+        if deck=='sb20':
+            top.pad('ink',(0,.026,-.113),(.092,.014,.066),.007,1)
+            _keyboard(top,0,.026,.024,4,5,.023,.033)
+        elif deck=='sf34':
+            for d in (-1,1):
+                top.pad('ink',(0,.031,d*.097),(.077,.019,.062),.008,1)
+                for j in range(3):
+                    top.box('green',((j-1)*.019,.042,d*.097),(.012,.003,.022))
+            _keyboard(top,0,.025,.007,3,4,.024,.024)
+        else:
+            for d in (-1,1):
+                top.pin('alloy',d*.026,.024,-.103,.019,.022,1)
+                top.pin('bezel',d*.026,.046,-.103,.014,.007,1)
+            _keyboard(top,0,.025,.026,3,5,.029,.028)
     elif s.code == 'DHC8':
         top.pad('bay',(0,.016,-.077),(.105,.025,.151),.011,1)
         top.pin('ink',0,.028,-.077,.042,.013,1)
@@ -771,6 +806,21 @@ def _pedestal(o, s):
     if turbo:
         for x in (.038,.085):
             slot(x,4)
+            from deck548 import variant, PROPS
+            k=variant(o)
+            if k in PROPS:
+                handle=Parts()
+                _radial(handle,'alloy',x,.013,y,z,r+.006,.071,.251,.307,3)
+                u,v=y+(r+.077)*cos(.28),z+(r+.077)*sin(.28)
+                if k in ('f50','sf34'):
+                    handle.pin('bezel' if k=='sf34' else 'grey',x-.019,u,v,.022,.038,0)
+                    handle.pin('alloy',x-.014,u,v,.024,.002,0)
+                else:
+                    colour='red' if k.startswith('atr') else 'grey' if k=='sb20' else 'bezel'
+                    handle.pad(colour,(x,u,v),(.038,.039,.059),.011,0)
+                    handle.box('ivory',(x,u+.019,v),(.021,.002,.005))
+                o.joint(handle,'Condition '+('1' if x<.06 else '2'),'pitch',(x,y,z),(1,0,0),-.402)
+                continue
             # Fixed propeller condition levers with split gates.
             _radial(a,'alloy',x,.013,y,z,r,.074,.24,.318,3)
             a.pad('bezel',(x,y+(r+.074)*cos(.28),z+(r+.074)*sin(.28)),
@@ -799,6 +849,13 @@ def _pedestal(o, s):
     if s is ATR:
         for x in (-.093,.061):
             a.pin('charcoal',x,.436,.118,.02,.015,1)
+            if o.id in ('atr422','atr423','atr424') and x<0:
+                cap=Parts()
+                cap.pin('alloy',x,.454,.118,.009,.029,1)
+                cap.pad('bezel',(x,.484,.118),(.056,.019,.025),.008,1)
+                cap.box('ivory',(x,.494,.118),(.037,.002,.004))
+                o.joint(cap,'Aileron trim','rolltrim',(x,.454,.118),(0,1,0),.815)
+                continue
             a.pin('alloy',x,.45,.118,.009,.029,1)
             a.pad('red' if x>0 else 'bezel',(x,.482,.118),(.056,.016,.024),.006)
         for i in range(7):
@@ -878,7 +935,10 @@ def _overhead(o,s):
         'BAe146': ('ttrtt','pgbgp','ttptt','rgggr','pbbbp','ttbtt','bthtb'),
         'B717': ('trtrt','ttptt','rtbtr','ppbpp','tgggt','bbtbb'),
     }
-    banks = patterns[s.code]
+    from deck548 import variant
+    banks = {'sf34':('ggtt','tppp','rtgr','pggb','ttrt'),
+             'sb20':('bppt','ppgb','rppb','rbbt','gtrg'),
+             'f50':('tggt','pttr','rtgb','pgrt','bpbb')}.get(variant(o),patterns[s.code])
     cols = len(banks[0])
     pitch = .152 if s.code=='DHC8' else .172 if s is ATR else .151
     span = cols*pitch
@@ -904,7 +964,16 @@ def _overhead(o,s):
             for sign in (-1,1):
                 a.pin('bezel',x+sign*(pitch/2-.014),y-.018,z-.061,.003,-.002,1)
             a.box('ivory',(x,y-.019,z-.061),(.051,.002,.004))
-            if j==2 and i in (0,cols-1):
+            if o.id in ('atr422','atr423','atr424') and j==3 and i==2:
+                a.pad('charcoal',(x,y-.027,z),(.111,.017,.132),.013,1)
+                for d in (-1,1):
+                    a.box('amber',(x+.041*d,y-.042,z),(.007,.017,.098))
+                lever=Parts()
+                lever.rod('alloy',(x,y-.049,z),(x,y-.089,z-.021),.007)
+                lever.pin('bezel',x-.023,y-.093,z-.023,.012,.046,0)
+                lever.box('ivory',(x,y-.105,z-.023),(.026,.002,.004))
+                o.joint(lever,'Propeller brake','propbrake',(x,y-.049,z),(1,0,0),-.96)
+            elif j==2 and i in (0,cols-1):
                 # Leave clearance at the lips of each interactive rocker.
                 a.pad('charcoal',(x,y-.024,z),(.118,.018,.104),.014,1)
                 for side in (-1,1):

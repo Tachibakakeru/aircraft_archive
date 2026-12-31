@@ -18,7 +18,11 @@ for(const hz of [20,60,120,144]){
   }
 }
 let tests=0;
-for(const a of JSON.parse(read("data/fleet.json")).aircraft){
+const selected=new Set(process.argv.slice(2));
+const fleet=JSON.parse(read("data/fleet.json")).aircraft;
+for(const id of selected)assert(fleet.some(a=>a.id===id),"Unknown aircraft "+id);
+for(const a of fleet){
+  if(selected.size&&!selected.has(a.id))continue;
   const id=a.id,m=JSON.parse(read("models/interiors/"+id+".json"));
   const e=JSON.parse(read("models/"+id+".json"));
   init(id,e);

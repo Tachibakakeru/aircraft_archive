@@ -359,7 +359,7 @@ def fit(k,m):
     """Configure one aircraft. Pure gliders and the electric sailplane have no TOGA."""
     if k in ('ask21','ask21b','arcus','ventus3','as33me'):
         return
-    power=[j for j in m['rig'] if j['channel']=='power']
+    power=[j for j in m['rig'] if j['channel']=='power' and 'needle' not in j['id'].lower()]
     assert power and 'thrust' not in m,k
     mode,reverse='manual','none'
     stops=[(0,'IDLE'),(1,'FULL')]

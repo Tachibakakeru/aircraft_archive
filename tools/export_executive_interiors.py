@@ -22,8 +22,14 @@ def blender(vec):
     return Vector((x, -z, y))
 
 
-def interior(path):
+def interior(path, poses=None):
     data = json.loads(path.read_bytes())
+    k=path.stem
+    if data.get('refit548'):
+        if not poses:
+            raise ValueError('Use --poses <yaw_poses.cjs output> to preserve the rudder trim station for '+k)
+        pose=json.loads((poses/(k+'.json')).read_bytes())
+        kit=json.loads((ROOT/'models/yaw-kit.json').read_bytes())[k]
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.context.preferences.filepaths.save_version = 0
     scene = bpy.context.scene
@@ -61,7 +67,7 @@ def interior(path):
         return mats[name]
 
     signed = {'ailerons','yaw','steer','rudder'}
-    if data.get('ga') or data.get('archive'):
+    if data.get('ga') or data.get('archive') or data.get('refit548'):
         exterior = json.loads((ROOT/'models'/path.name).read_bytes())
         signed.update(c['id'] for c in exterior['controls'] if c['min'] < 0)
     rest = {j['id']:blender(j['pv']) for j in data['rig']}
@@ -85,7 +91,8 @@ def interior(path):
             u=.16 if j['channel']=='ailerons' else 1
             keys[-1:]=[(100,0,0),(106,u,0),(114,-u,0),(121,0,0)]
         aft=data.get('thrust',{}).get('aft',0)
-        if j['channel']=='power' and aft:
+        combined=j['channel']=='power' and aft and 'needle' not in j['id'].lower()
+        if combined:
             keys=[(1,0,0),(34,1,1),(60,1,0),(90,0,0),(94,0,0),(104,-aft,0),(109,-aft,0),(118,0,0),(121,0,0)]
         if j['channel']=='reverse':
             # Wait for the forward levers to reach idle before lifting the triggers.
@@ -98,7 +105,7 @@ def interior(path):
             keys[1:1]=[(17,.5,0)]
             keys[4:4]=[(75,.5,0)]
         for frame, u, pitch in keys:
-            if j['channel'] not in signed and not (j['channel']=='power' and aft):
+            if j['channel'] not in signed and not combined:
                 u = max(0, u)
             joint.location = origin + (pitch if j['channel']=='ailerons' else u)*blender(j['slide'] or [0,0,0])
             if 'bridgeZ' in j:
@@ -236,11 +243,22 @@ def interior(path):
     animated={payload['nodes'][c['target']['node']]['name'] for c in channels}
     assert not set(pivots)-animated, set(pivots)-animated
     assert len(payload['meshes'])>=len(data['meshes'])
-    print('OK',path.stem,len(channels),'channels',size,'bytes',flush=True)
+    if data.get('refit548'):
+        # Match the trim segment of the existing exterior clips. The web
+        # viewer constructs this station at runtime, so it isn't in rig[].
+        from sync_yaw import run_part
+        start=5 if k in ('dh8a','dh8b','dh8c','dhc6-400','l410ng') else 6
+        run_part(k,kit,pose,ROOT/'models',True,start)
+    print('OK',path.stem,flush=True)
 
 
 if __name__=='__main__':
     args=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
+    poses=None
+    if '--poses' in args:
+        i=args.index('--poses')
+        poses=Path(args[i+1])
+        del args[i:i+2]
     folder=ROOT/'models/interiors'
     for path in ([folder/(k+'.json') for k in args] or sorted(folder.glob('*.json'))):
-        interior(path)
+        interior(path,poses)

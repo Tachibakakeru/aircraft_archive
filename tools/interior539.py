@@ -22,7 +22,7 @@ def scale(item,v):
     return item
 def replace(m,k,cargo):
     ix=next(i for i,e in enumerate(m['meshes']) if e['name'].startswith('Crown'))
-    last=next(i for i,e in enumerate(m['meshes']) if i>ix and e['name'].startswith(('Reverse','Finger lift','TOGA','Power cross','Pedestal thrust')))
+    last=next(i for i,e in enumerate(m['meshes']) if i>ix and e['name'].startswith(('Thumb GA ','Reverse','Finger lift','TOGA','Power cross','Pedestal thrust')))
     m['meshes']=m['meshes'][:ix]+m['meshes'][last:]
     m['rig']=[s for s in m['rig'] if s['id'] not in ['Sun blind','Hand baggage','Tray table']]
     extra=m.get('extraLabels',[])
@@ -53,11 +53,9 @@ def replace(m,k,cargo):
                 for z in np.arange(5,sz[1]-.7,1.5):
                     box(m['meshes'],'Auxiliary PDU',[i*.85,.016,z],[.203,.038,.255],alu)
     else:
-        c=read('g700');v=[1.16,1.04,1.24]
-        m.update(airliner=False,layout='11',seats=8,rows=4,ports=[],width=2.888,height=2.0)
-        m['meshes']+=[scale(e,v) for e in c['meshes'] if e['name'].startswith('Club cabin')]
-        m['rig']+=[scale(e,v) for e in c['rig'] if e['id']=='Club table']
-        m['views']=m['views'][:5]+[scale(e,v) for e in c['views'][5:9]]
+        from deck548 import conference
+        conference(m)
+        m['views']=m['views'][:9]
         m['extraLabels']=[t for t,u in tail]
         m['views'].extend(u for t,u in tail)
 def pilot_module(m,k):
@@ -122,18 +120,6 @@ def pilot_module(m,k):
             for i in range(5):
                 box(meshes,'AFCAS mode key',[x+i*.026,.996,-.543],[.021,.018,.016],alu)
         screen(.007,.667,-.524,.159,.065,'sys')
-    if k in ('sb20','sf34','f50'):
-        count={'sb20':2,'sf34':1,'f50':0}[k]
-        if count==2:
-            for j in [-1,1]:screen(j*.093,.787,-.605,.152,.184,'eng' if j<0 else 'sys')
-        else:
-            for h in [-1,1]:
-                for i in range(4 if count else 5):
-                    y=.95-i*.075
-                    oval(meshes,'Engine bezel',[h*.068,y,-.62],[.036,.036,.016],alu,2)
-                    oval(meshes,'Engine dial',[h*.068,y,-.606],[.032,.032,.008],ink,2)
-                    box(meshes,'Reference needle',[h*.068+.01,y,-.596],[.023,.002,.002],white)
-            if count:screen(0,.641,-.585,.182,.069,'eng')
     if k=='bn2':
         for e in meshes:
             if 'Traveller' in e['name']:
@@ -147,8 +133,31 @@ def create(d,index):
     if k in sections:
         layout,w,h,rows,pitch,fabric,accent=sections[k]
         s=FIT[b]._replace(layout=layout,width=w,height=h,rows=rows,pitch=pitch,fabric=fabric,accent=accent)
-        m=Airliner(b,s).build()
+        # Passenger cross-sections and bins belong to this fuselage.
+        if k in ('sf34','sb20','f50'):
+            widths={'sf34':(.218,.276,.596),'sb20':(.236,.302,.623),'f50':(.261,.323,.631)}
+            s=s._replace(window=widths[k],seat={'sf34':'cloth','sb20':'leather','f50':'rib'}[k])
+        bays={'sf34':(.419,.201,.047,'warm',.914),
+              'sb20':(.445,.218,.056,'cream',1.08),'f50':(.493,.233,.049,'warm',1.095)}
+        builder=Airliner(b,s,bays.get(k))
+        builder.derivative=k
+        m=builder.build()
+        if k in ('sf34','sb20','f50'):fit(k,m)
         if b in ['crj200','c909']:fit(b,m)
+    elif k in ('dhc6300g','l410uvp'):
+        from ga_interiors import GA
+        from thrust_ga import fit as ga_fit
+        builder=GA(b)
+        builder.derivative=k
+        m=builder.build()
+        ga_fit(b,m)
+    elif k in ('cbj909','b763bcf'):
+        from widebody_interiors import Widebody
+        from thrust_wide import fit as wide_fit
+        builder=Widebody(b) if k=='b763bcf' else Airliner(b)
+        builder.derivative=k
+        m=builder.build()
+        (wide_fit if k=='b763bcf' else fit)(b,m)
     else:m=read(b)
     m['id']=k
     if index<16:m['suite']=suites[index]
@@ -168,6 +177,8 @@ def create(d,index):
         m['meshes']=[e for e in m['meshes'] if not e['name'].startswith('Reverse')]
         m.pop('thrust',None)
     pilot_module(m,k)
+    import deck548
+    deck548.fit(k,m)
     ids={s['id'] for s in m['rig']}
     for e in m['meshes']:
         if e.get('joint') and e['joint'] not in ids:raise ValueError((e['name'],e['joint']))

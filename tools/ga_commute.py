@@ -381,7 +381,10 @@ def face(o,k,s):
                      for x,y in profile])
     tube(a,'bezel',[(x,y,f+.069) for x,y in profile],.011)
     z=f+.038
-    if k==OT:
+    from deck548 import variant, avionics
+    if variant(o) in ('dhc6300g','l410uvp'):
+        avionics(o,a,variant(o),c,f,z)
+    elif k==OT:
         # Honeywell four-display T and the two independent radio strips.
         for side in SIDES:
             panel_screen(o,a,'pfd',side*c,cap-.193,z,.236,.171,True)
@@ -603,18 +606,36 @@ def wheel(o,k,s):
     travel={OT:.049,SK:.061,LT:.056,TR:.045,ST:.045,DE:.053}[k]
     span={OT:.139,SK:.153,LT:.148,TR:.133,ST:.133,DE:.144}[k]
     ivory=k in (LT,OT)
-    hub='cmCloud' if ivory else ('bezel' if k in TEC else 'alloy')
+    hub='walnut' if k==LT else 'cmCloud' if ivory else ('bezel' if k in TEC else 'alloy')
     # Two stem receivers on a common Y for the Viking. The NG has two
     # separate columns. Keep the moving handwheels on their own roll axes.
+    classic = getattr(o,'derivative','')=='dhc6300g'
     if k==OT:
         a.box('cmSlate',(0,.295,z-.111),(.11,.59,.09))
         block(a,'charcoal',(0,y-.128,z-.115),(.174,.194,.112),.026)
-        block(a,'cmSlate',(0,y-.111,z-.05),(.164,.174,.031))
-        array(a,0,y-.128,z-.034,8,6,.017,.016)
+        # Classic 300-G has the shallow key shelf, while the 400 carries
+        # the deeper Apex keypad on the face of the common column.
+        if classic:
+            block(a,'cmSlate',(0,y-.119,z-.052),(.168,.164,.027))
+            block(a,'bezel',(0,y-.074,z-.029),(.179,.066,.033),.008)
+            array(a,0,y-.074,z-.012,10,3,.0158,.017)
+            block(a,'grey',(0,y-.155,z-.037),(.105,.029,.009),.004)
+            block(a,'ink',(0,y-.157,z-.031),(.089,.014,.004),.003)
+        else:
+            block(a,'cmSlate',(0,y-.115,z-.05),(.164,.181,.031))
+            block(a,'ink',(0,y-.125,z-.031),(.151,.151,.009))
+            array(a,0,y-.142,z-.026,8,7,.017,.016)
+            for i in SIDES:
+                rotary(a,.049*i,y-.059,z-.026,.012)
         for i in SIDES:
-            rotary(a,.049*i,y-.059,z-.034,.012)
             a.line(hub,.049,(0,y-.126,z-.149),(i*c,y,z-.262))
-            a.line('amber',.011,(i*.121,y-.104,z-.138),(i*.237,y-.067,z-.167))
+        # The diagonal caution plate is on the captain side only.
+        u=(-.113,y-.111,z-.129)
+        v=(-.236,y-.072,z-.164)
+        a.rod('amber',u,v,.014,12)
+        for j in range(9):
+            px,py,pz=[start+(end-start)*(.065+j*.106) for start,end in zip(u,v)]
+            a.rod('ink',(px-.001,py+.003,pz+.014),(px+.002,py-.005,pz+.014),.0012,6)
     for side in SIDES:
         x=side*c
         if k==LT:
@@ -643,9 +664,12 @@ def wheel(o,k,s):
             b.box('chrome',(x,y-.016,z+.063),(.052,.007,.004))
         for d in SIDES:
             if k==OT:
-                path=[(0,-.015),(.051,-.049),(.126,-.072),(.143,-.06)]
+                path=([(0,-.008),(.031,-.021),(.122,-.071),(.138,-.062)] if classic else
+                      [(0,-.015),(.033,-.042),(.061,-.054),(.113,-.071),(.13,-.071),(.143,-.06)])
             elif k==LT:
-                path=[(0,0),(.02,-.069),(.115,-.069),(.143,-.053)]
+                path=([(0,-.006),(.041,-.046),(.105,-.057),(.131,-.054),(.146,-.039)]
+                      if getattr(o,'derivative','')=='l410uvp' else
+                      [(0,0),(.02,-.059),(.061,-.068),(.115,-.069),(.138,-.061),(.146,-.046)])
             elif k in TEC:
                 path=[(0,-.033),(.084,-.045),(.12,-.04),(.133,-.015)]
             else:
@@ -653,7 +677,12 @@ def wheel(o,k,s):
             tube(b,hub,[(x+d*u,y+v,z+.022) for u,v in path],.017,10)
             u=x+d*span
             grip='rubber' if k!=LT else hub
-            b.rod(grip,(u,y+path[-1][1]-.005,z+.022),(u-.013*d,y+.083,z+.049),.021,12)
+            if classic:
+                tube(b,grip,[(u,y-.065,z+.022),(u-.003*d,y-.032,z+.03),
+                             (u-.009*d,y+.061,z+.047),(u-.013*d,y+.083,z+.049)],.019,16)
+                b.pin('cmSlate',u-.015*d,y+.089,z+.079,.013,.003)
+            else:
+                b.rod(grip,(u,y+path[-1][1]-.005,z+.022),(u-.013*d,y+.083,z+.049),.021,16 if ivory else 12)
             block(b,hub,(u-.016*d,y+.082,z+.049),(.054,.045,.055),.018)
             b.pin('red' if d==side else 'bezel',u-.018*d,y+.088,z+.077,.008,.005)
             if k in (SK,DE):
@@ -663,6 +692,13 @@ def wheel(o,k,s):
                 b.pin('chrome',u-.018*d,y+.10,z+.054,.009,.014,1)
             if k in TEC:
                 b.line('cmCoal',.012,(u-.017*d,y+.085,z+.023),(u-.048*d,y+.086,z+.02))
+        if k==LT:
+            block(b,'cmSlate',(x,y-.018,z+.072),(.103,.152,.024),.015)
+            b.box('alloy',(x,y+.05,z+.085),(.086,.013,.009))
+            if side>0 and getattr(o,'derivative','')!='l410uvp':
+                b.box('ivory',(x,y-.017,z+.086),(.083,.118,.002))
+                for j in range(7):
+                    b.box('cmSlate',(x,y+.025-j*.014,z+.088),(.057,.002,.001))
         o.joint(b,'Yoke '+('L' if side<0 else 'R'),'ailerons',(x,y,z),Z,
                 -radians({OT:62,LT:67,SK:74,TR:65,ST:65,DE:71}[k]),(0,0,travel))
     o.save(a,'Pedestal '+s.deck+' control supports')
@@ -833,8 +869,13 @@ def console(o,k,s):
             a.box('cmCloud',(-.045,h-.105,.025+j*.021),(.108,.006,.004))
         block(a,'cmSlate',(0,.113,.132),(.149,.22,.286),.025,1)
         trim_wheel(o,-.091,.196,.155,.091)
-        for j in range(3):
+        for j in (0,2):
             a.pin('rubber',0,.222,.087+j*.047,.017,.02,1)
+        block(a,'cmSlate',(0,.226,.134),(.066,.011,.037),.005,1)
+        rocker=Parts()
+        block(rocker,'bezel',(0,.246,.134),(.052,.011,.031),.004,1)
+        rocker.box('ivory',(0,.252,.134),(.003,.002,.018))
+        o.joint(rocker,'Aileron trim rocker','roll_trim',(0,.245,.134),Z,-.25)
     else:
         cw,y,z,back={
             SK:(.33,.436,-.115,.33), LT:(.356,.482,-.121,.44),
@@ -846,7 +887,17 @@ def console(o,k,s):
                 for zz,width,yy in ((-.691,cw*.48,y+.23),(-.464,cw*.5,y+.21),
                                     (-.458,cw*.5,y),(.161,cw*.5,y),(back,cw*.39,y-.112))])
         block(a,'charcoal',(0,y+.11,-.445),(cw*.97,.213,.032),.018)
-        if k in (LT,DE):
+        if getattr(o,'derivative','')=='l410uvp':
+            for i in SIDES:
+                x=i*.081
+                for j in range(3):
+                    h=y+.045+j*.067
+                    block(a,'bezel',(x,h,-.407),(.15,.061,.034))
+                    block(a,'ink',(x,h+.008,-.386),(.075,.026,.009))
+                    for d in SIDES:
+                        rotary(a,x+.054*d,h-.006,-.389,.013)
+                    array(a,x,h-.018,-.389,5,1,.012,.009)
+        elif k in (LT,DE):
             x=.087 if k==LT else .051
             for sign in SIDES:
                 panel_screen(o,a,'touch',sign*x,y+.122,-.402,.093 if k==LT else .069,.132 if k==LT else .111)
@@ -967,7 +1018,9 @@ def crew(o,k,s):
     compact=k in TEC
     base=.348 if compact else .397
     w=.42 if compact else (.446 if k==OT else .456)
-    tone={OT:'cmPearl',LT:'cmFlax',SK:'cmTaupe',TR:'cmCoal',ST:'cmCoal',DE:'cmCream'}[k]
+    tone={OT:'cmSky',LT:'cmSky',SK:'cmTaupe',TR:'cmCoal',ST:'cmCoal',DE:'cmCream'}[k]
+    if getattr(o,'derivative','') in ('dhc6300g','l410uvp'):
+        tone='cmPearl'
     for d in SIDES:
         x=s.pilot*d
         for side in SIDES:
@@ -1110,6 +1163,8 @@ def airline(o,k,s):
     for n,x in enumerate(xs):
         a=Parts()
         commuter(a,k,s,x,first)
+        from deck548 import cabin_options
+        cabin_options(o,a,x,first)
         repeat(o,a,'seat bank '+str(n),stations[:5] if ot or n==0 else stations)
     lights(o,k,s,stations)
     return 21

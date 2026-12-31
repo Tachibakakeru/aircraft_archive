@@ -31,6 +31,10 @@ def _spec(k):
     if k.startswith('atr'):
         return dict(mode='ga', gates=[[0,'FI'],[.78,'TO'],[1,'MAX PWR']],
                     reverse='beta', aft=.47)
+    if k in ('sf34','sb20','f50'):
+        # Virtual stroke; stops do not encode an engine power schedule.
+        return dict(mode='ga', gates=[[0,'FLT IDLE'],[1,'MAX']], reverse='beta',
+                    aft={'sf34':.43,'sb20':.49,'f50':.46}[k])
     if k in ('dh8a','dh8b','dh8c','q400'):
         return dict(mode='ga', gates=[[0,'FLIGHT IDLE'],[.92,'RATING'],[1,'MAX']],
                     reverse='beta', aft=.47)
@@ -274,7 +278,7 @@ def _classic(k, q):
     y,z=q.origin[1:]
     bae=k in ('bae146','b461','b463','rj70','rj85','rj100')
     atr=k.startswith('atr')
-    turb=atr or k in ('dh8a','dh8b','dh8c','q400')
+    turb=atr or k in ('sf34','sb20','f50','dh8a','dh8b','dh8c','q400')
     r=.258 if atr else .276 if turb else .244
     h=r+(.091 if bae else .113)
     q.tilt=.231
@@ -292,6 +296,16 @@ def _classic(k, q):
             if atr:
                 b.pin('bezel',x-.024,h,0,.030,.048,0)
                 b.pin('charcoal',x-.024,h,0,.022,.004,0)
+            elif k=='sf34':
+                b.pin('bezel',x-.023,h,0,.029,.046,0)
+                b.pin('alloy',x+s*.017,h,0,.0295,.002,0)
+            elif k=='sb20':
+                b.pad('rubber',(x,h,0),(.046,.054,.073),.023,0)
+                b.pad('grey',(x,h+.022,0),(.039,.013,.038),.009,1)
+            elif k=='f50':
+                b.pad('bezel',(x,h,.003),(.046,.048,.065),.012,0)
+                for d in (-1,1):
+                    b.box('ivory',(x,h+.024,d*.012),(.037,.003,.004))
             else:
                 b.pad('bezel',(x,h,0),(.048,.053,.061),.014,0)
                 b.box('chrome',(x,h+.023,.016),(.041,.003,.004))
@@ -331,7 +345,7 @@ def _classic(k, q):
 class _Quadrant:
     def __init__(self, m, k):
         self.m=m
-        self.power=next(j for j in m['rig'] if j['channel']=='power')
+        self.power=next(j for j in m['rig'] if j['channel']=='power' and 'needle' not in j['id'].lower())
         self.origin=self.power['pv']
         self.tilt=0
         self.spec=m['thrust']=_spec(k)

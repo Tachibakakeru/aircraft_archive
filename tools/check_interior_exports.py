@@ -45,6 +45,13 @@ def verify(file):
     animated = {doc["nodes"][c["target"]["node"]]["name"] for c in doc["animations"][0]["channels"]}
     missing = {o.name for o in joints} - animated
     assert not missing, (name, missing)
+    if data.get('refit548'):
+        assert {'RUD TRIM grip','RUD TRIM indicator'}<=animated and scene.get('yaw_sync'),name
+        nodes={n['name']:n for n in doc['nodes']}
+        for joint in joints:
+            assert any(o.type=='MESH' for o in joint.children), (name, joint.name)
+            node=nodes[joint.name]
+            assert any('mesh' in doc['nodes'][i] for i in node.get('children',[])), (name,joint.name)
     print("Verified", file.stem, flush=True)
 
 

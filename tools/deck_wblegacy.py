@@ -195,6 +195,7 @@ def wheel(o,a,x,boeing,dc,cap):
                 key(b,u+n*.011,y+v,z+.011,.018,'grey')
         else:
             b.pin('alloy',u,y+v,z+.009,.015,.005)
+        if getattr(o,'derivative','')=='b763bcf':continue
         u=x+s*.107
         a.rod('alloy',(u,.013,-.706),(u,.19,-.594),.027)
         a.pin('bezel',u-.068,.192,-.593,.021,.136,0)
@@ -409,7 +410,7 @@ def classics(o,a,z):
             key(a,.128+i*.029,.898+j*.032,z,.026)
     gauge(a,.17,.821,z,.041,2.55)
     rotary(a,.166,.728,z,.014,'bone')
-    gear(a,.273,.843,z)
+    if getattr(o,'derivative','')!='b763bcf':gear(a,.273,.843,z)
     for j in range(9):
         a.box('alloy',(.338,.704+.032*j,z+.009),(.035,.014,.02))
 

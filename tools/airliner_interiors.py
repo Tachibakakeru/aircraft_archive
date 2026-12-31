@@ -61,10 +61,10 @@ FIT = {
     'crj700': C('22',2.55,1.89,6,31,(.194,.267,.508),'crj','rib','navyseat','ash'),
     'crj900': C('22',2.55,1.89,8,31,(.210,.287,.508),'atmos','quilt','atlantic','cherry'),
     'q400': C('22',2.51,1.95,7,30,(.248,.32,.508),'dash','cloth','navyseat','bone'),
-    'atr422': C('22',2.57,1.91,5,30,(.228,.302,.559),'atrClassic','cloth','navyseat','bone'),
+    'atr422': C('22',2.57,1.91,5,31,(.228,.302,.559),'atrClassic','rib','navyseat','bone'),
     'atr423': C('22',2.57,1.91,5,30,(.228,.302,.559),'atrClassic','cloth','navyseat','bone'),
     'atr4232': C('22',2.57,1.91,5,30,(.228,.302,.559),'atrClassic','rib','ash','cherry'),
-    'atr424': C('22',2.57,1.91,5,30,(.228,.302,.559),'atrClassic','cloth','slate','sea'),
+    'atr424': C('22',2.57,1.91,6,30,(.228,.302,.559),'atrClassic','slim','slate','sea'),
     'atr426': C('22',2.57,1.91,5,30,(.228,.302,.559),'arno','slim','atlantic','sea'),
     'crj100': C('22',2.53,1.85,5,31,(.194,.267,.508),'crj','cloth','navyseat','bone'),
     'crj200': C('22',2.53,1.85,5,31,(.194,.267,.508),'crj','rib','coal','ash'),
@@ -560,5 +560,7 @@ if __name__=='__main__':
         data=Airliner(k).build()
         from thrust_narrow import fit as fit_thrust
         fit_thrust(k, data)
+        import deck548
+        deck548.fit(k,data)
         (out/(k+'.json')).write_bytes(json.dumps(data,separators=(',',':')).encode())
         print(k,data['deck'],len(data['meshes']),len(data['rig']),data['seats'],flush=True)

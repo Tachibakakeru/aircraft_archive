@@ -2167,7 +2167,16 @@ function init(DATA, MODEL){
     if (control.readout) control.readout.textContent = display;
     control.slider.setAttribute("aria-valuetext", display);
   }
+  const groundEquipment = ["wing_fold","nose_hatch","main_cargo","cargo_main","tailprop","cargo","stairs","propbrake","cargo_fwd","cargo_mid","cargo_aft","cargo_bulk",
+                           "bulk_door","lower_hold","cabin_doors","crew_door","service_door","fan_cowl","engine_access","swingtail","attenuator","lift_dump"];
   function setGroundChannel(id, value, animate = false){
+    // A cockpit handle and its outside slider must reconcile the same ground equipment.
+    if (value && id==="gear"){
+      for(const key of groundEquipment)if(articulation[key]?.target)setChannel(key,0);
+      if(articulation.loading?.target)setChannel("loading",0);
+    }else if(value && groundEquipment.includes(id) && articulation.gear?.target){
+      setChannel("gear",0);
+    }
     setChannel(id, value, animate);
     // Follow only deliberate ground inputs. A stored airborne pose must not lower the gear.
     const link=FlightControls.linkedInput(ground?.ratio,steeringSign,id,value,articulation.gear,articulation.loading);
@@ -2301,15 +2310,8 @@ function init(DATA, MODEL){
           if (c.id==="reverse"){
             for (const id of ["gear","fan_cowl","engine_access"]) if (articulation[id]) setChannel(id,0);
           }
-          if (["gear","fan_cowl","engine_access"].includes(c.id) && articulation.reverse) setChannel("reverse",0);
-          const groundEquipment = ["wing_fold","nose_hatch","main_cargo","cargo_main","tailprop","cargo","stairs","propbrake","cargo_fwd","cargo_mid","cargo_aft","cargo_bulk",
-                                   "bulk_door","lower_hold","cabin_doors","crew_door","service_door","fan_cowl","engine_access","swingtail","attenuator","lift_dump"];
+          if (["gear","fan_cowl","engine_access","propbrake"].includes(c.id) && articulation.reverse) setChannel("reverse",0);
           if (["fan_cowl","engine_access","mast"].includes(c.id)) setEngineSpeed(0);
-          if (c.id === "gear"){
-            for (const id of groundEquipment) if (articulation[id]) setChannel(id, 0);
-          } else if (groundEquipment.includes(c.id) && articulation.gear){
-            setChannel("gear", 0);
-          }
         }
         if (articulation.loading && value !== 0){
           if (c.id === "loading"){

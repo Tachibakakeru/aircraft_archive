@@ -169,7 +169,7 @@ def _shell(o, d):
             # Plain spring clip on the document rack, not an installed EFB.
             a.box('alloy',(x-s*.038,.995,tray),(.023,.033,.147))
             a.pin('charcoal',x-s*.05,.997,tray-.052,.012,.104)
-        _seat(a,d,s)
+        _seat(a,d,s,getattr(o,'derivative','')=='cbj909')
         if d in (E1,E2):
             p=(s*(d.post-.02),1.123,-.92)
             q=(s*(d.post-.092),1.437,-.69)
@@ -204,7 +204,7 @@ def _shell(o, d):
     o.save(a,'Flight shell')
 
 
-def _seat(a,d,s):
+def _seat(a,d,s,mobile=False):
     x = d.pilot*s
     for b in SIDES:
         u=x+b*.146
@@ -249,6 +249,7 @@ def _seat(a,d,s):
             a.box('grey',(x+i*.018,.506,.295),(.002,.002,.377))
     # Heel plate, individual suspended pedal arms, toe bars and anti-slip ribs.
     a.box('alloy',(x,.006,-.556),(.345,.012,.537))
+    if mobile:return
     for b in SIDES:
         u=x+b*.09
         a.rod('alloy',(u,.585,-.826),(u,.121,-.623),.023)
@@ -343,7 +344,17 @@ def _panel(o,d):
                 _push(a,s*p+j*.022,.738,-.693,'red' if s==j==1 else 'ivory',.031)
         if d is E1:
             _dial(a,p,.932,-.695,.046)
-        _gear(a,p,.824)
+        if getattr(o,'derivative','')!='cbj909':
+            _gear(a,p,.824)
+        else:
+            # Removable chart strips on the glareshield, as seen on B-3322.
+            for sign in SIDES:
+                x=sign*.589
+                a.pad('bone',(x,1.066,-.542),(.102,.093,.003),.004)
+                for j in range(9):
+                    for col in SIDES:
+                        a.box('grey',(x+col*.022,1.101-.009*j,-.5399),(.036,.002,.001))
+                a.pad('alloy',(x,1.109,-.54),(.029,.009,.003),.003)
     elif d in (E2,C919):
         screen('standby',0,.935,.075,.075)
         _knob(a,-.026,.826,-.694,.011)
@@ -403,7 +414,8 @@ def _column(o,a,d,s):
     emb = d in (E1,E2)
     y = .622 if emb else .691
     z = -.148
-    mat = 'fog' if emb else 'alloy' if d is CRJ else 'grey'
+    cbj = getattr(o,'derivative','')=='cbj909'
+    mat = 'fog' if emb or cbj else 'alloy' if d is CRJ else 'grey'
     a.pad('rubber',(x,.049,-.417),(.197,.098,.209),.044,1)
     a.loft(mat,[[(x+u,t,v+b) for u,v in arc(w,l,.024)]
                 for t,b,w,l in [(.046,-.419,.135,.126),(.285,-.414,.104,.115),
@@ -436,17 +448,23 @@ def _column(o,a,d,s):
             # The CRJ has a flat U and checklist clip. ARJ21 curves around
             # a deeper rounded centre pad with the grip heads canted inboard.
             hub = at(.141,.106) if d is CRJ else at(.133,.119,.014)
-            b.line('rubber',.017,at(0,-.017),at(.107,-.029),at(.142,-.012),
+            b.line('grey' if cbj else 'rubber',.017,at(0,-.017),at(.107,-.029),at(.142,-.012),
                    at(.149,.03),hub)
-            b.rod('bezel',at(.148,.007),hub,.023,16)
+            b.rod('grey' if cbj else 'bezel',at(.148,.007),hub,.023,16)
             if d is ARJ:
-                b.rod('charcoal',at(.145,.059),hub,.027,16)
+                b.rod('alloy' if cbj else 'charcoal',at(.145,.059),hub,.027,16)
         b.pin(mat,*hub,.028,.025)
         b.pin('bezel',hub[0],hub[1],hub[2]+.024,.021,.006)
         b.pin('red' if t==s else 'alloy',hub[0],hub[1]-.006,hub[2]+.029,.008,.006)
         b.box('grey',(hub[0],hub[1]+.01,hub[2]+.033),(.021,.009,.009))
     if emb:
         b.pin('ivory',x,y,z+.029,.031,.005)
+    elif cbj:
+        b.pad('charcoal',(x,y-.025,z+.024),(.099,.121,.062),.016,2,.008)
+        b.pin('rubber',x,y+.018,z+.057,.014,.006)
+        b.pad('grey',(x,y+.017,z+.064),(.088,.011,.009),.004)
+        for i in SIDES:
+            b.pin('chrome',x+i*.032,y-.061,z+.055,.003,.002)
     elif d is CRJ:
         b.pad('bezel',(x,y,z+.022),(.108,.166,.048),.016)
         if o.id=='crj700':
@@ -521,7 +539,7 @@ def _quadrant(o,a,d):
             a.box('ivory',(x+s*.022,.506,u),(.015,.002,.004))
             a.box('rubber',(x-s*.018,.506,u),(.011,.002,.005))
         m = Parts()
-        colour = 'ivory' if s>0 or emb or d is CRJ else 'charcoal'
+        colour = 'ivory' if s>0 or emb or d is CRJ or getattr(o,'derivative','')=='cbj909' else 'charcoal'
         m.pad('ivory' if s<0 and emb else 'alloy',(x,.562,t),(.016,.091,.02),.004)
         m.pad(colour,(x,.613,t),(.051,.029,.042 if s>0 else .025),.009)
         if s>0:
@@ -619,6 +637,40 @@ def _pedestal(o,d):
                 _radio(a,s*.109,.128)
                 _keypad(a,s*.109,.239,6,2,.181,.078)
                 a.pin('red',s*.073,.485,.015,.014,.018,1)
+        elif getattr(o,'derivative','')=='cbj909':
+            # ARJ21 flight-deck reference B-3322 and B-605U. A centre T
+            # handle sits between the two outboard pulls behind the gates.
+            for n,x in enumerate((-.095,0,.095)):
+                a.pad('bezel',(x,.493,.101),(.08,.014,.096),.007,1)
+                a.box('ink',(x,.502,.101),(.029,.005,.082))
+                a.pin('chrome',x,.502,.108,.008,.023,1)
+                a.pad('red',(x,.536,.107),(.026,.024,.066),.005)
+                a.box('ivory',(x,.5485,.123),(.012,.002,.003))
+                if n==1:
+                    a.box('ivory',(x,.5485,.112),(.003,.002,.019))
+            for s in SIDES:
+                x=.104*s
+                a.pad('grey',(x,.493,.238),(.193,.016,.153),.009,1)
+                if s<0:
+                    a.pad('bezel',(x,.502,.235),(.116,.008,.119),.006,1)
+                else:
+                    # Keep a bare pad under the separately mounted RUD TRIM unit.
+                    a.box('grey',(.09,.50135,.226),(.134,.0007,.116))
+                for b in (SIDES if s<0 else (1,)):
+                    a.pin('bezel',x+b*.077,.502,.188,.013,.011,1)
+                    a.pin('grey',x+b*.077,.513,.188,.01,.009,1)
+                    for j in range(4):
+                        a.box('ink',(x+b*.077,.507,.225+j*.022),(.019,.011,.013))
+                        if s<0:
+                            a.box('green' if j==0 else 'fog',(x+b*.023,.507,.195+j*.024),(.035,.002,.004))
+                a.pad('grey',(x,.494,.364),(.194,.019,.091),.006,1)
+                for j in range(6):
+                    for r in (0,1):
+                        xx=x+(j-2.5)*.03
+                        zz=.342+.042*r
+                        a.pin('charcoal',xx,.504,zz,.011,.012,1)
+                        a.pin('alloy',xx,.516,zz,.009,.007,1)
+                        a.box('ivory',(xx,.524,zz-.005),(.002,.002,.006))
         else:
             for s in SIDES:
                 _radio(a,s*.109,.224)

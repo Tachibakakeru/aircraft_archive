@@ -8,6 +8,7 @@ import base64
 import hashlib
 import itertools
 import json
+import sys
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,9 +23,10 @@ GROUPS = (
     'r44 r44cadet', 'md500e md530f',
     'cs100 cs300', 'a318 a319 a320 a321 a319n a320n a321n a321xlr',
     'b736 b737 b738 b739', 'b37m b38m b39m b3xm', 'b752 b753',
-    'e170 e175 e190', 'e190e2 e195e2', 'crj700 crj900', 'atr42 atr72',
+    'e170 e175 e190', 'e190e2 e195e2', 'crj700 crj900', 'atr42 atr72 atr422 atr423 atr424',
     'a332 a333 a338 a339', 'a343 a346', 'a359 a35k', 'b788 b789 b78x',
     'b744 b748', 'b772 b773', 'b762 b763 b764',
+    'dhc6-400 dhc6300g', 'l410ng l410uvp', 'dh8a dh8b dh8c',
     'phenom100ex phenom300ev', 'praetor500e praetor600e',
 )
 family = {k: g for g in GROUPS for k in g.split()}
@@ -64,10 +66,12 @@ def similar(regions):
             print(f'  Review {region}: {a} / {b} {score:.1%}')
 
 
-def report():
+def report(only=()):
     counters = collections.defaultdict(lambda: collections.defaultdict(list))
     regions = collections.defaultdict(lambda: collections.defaultdict(set))
-    for path in sorted((ROOT/'models/interiors').glob('*.json')):
+    folder=ROOT/'models/interiors'
+    paths=[folder/(k+'.json') for k in sorted(set(only))] if only else sorted(folder.glob('*.json'))
+    for path in paths:
         data = json.loads(path.read_bytes())
         k = path.stem
         kind = 'archive' if data.get('archive') else 'ga' if data.get('ga') else 'rotor' if data.get('rotor') else 'airliner' if data.get('airliner') else 'light' if data.get('light') else 'executive'
@@ -102,6 +106,13 @@ def report():
                 'Carry on', 'Hand baggage', 'Right bins', 'Left bins', 'Seat row',
                 'Stowed trays', 'Aisle trays', 'Tray table', 'Tray mounts', 'Cabin light'
             )):
+                part = 'Cabin'
+            if data.get('freighter') and mesh['name'].startswith((
+                'B763BCF ', 'CCF ', 'Main deck electric cargo door', 'Courier station ',
+                'Transfer plates ', 'Contour unit ', 'Load restraint', 'Seat track', 'Auxiliary PDU'
+            )):
+                part = 'Cabin'
+            if k=='cbj909' and mesh['name'].startswith(('CBJ conference suite', 'Club table', 'Conference extension')):
                 part = 'Cabin'
             if part.startswith('Passenger row ') or part in ['Club cabin','Sidewall','Furnishing']:
                 part = 'Cabin'
@@ -141,4 +152,4 @@ def report():
 
 
 if __name__=='__main__':
-    report()
+    report(sys.argv[1:])
