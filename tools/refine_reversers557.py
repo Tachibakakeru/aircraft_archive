@@ -65,7 +65,13 @@ class Engine:
                 a,b=i*w+j,i*w+(j+1)%w
                 d,c=(i+1)%h*w+j,(i+1)%h*w+(j+1)%w
                 faces.extend(((a,b,c),(a,c,d)))
-        if caps:
+        if isinstance(caps, list):
+            # Non-convex section ends cannot use a triangle fan. Preserve
+            # the winding of the surface on both ends of the sweep.
+            z = (h-1)*w
+            for i,j,k in caps:
+                faces.extend(((i,k,j),(z+i,z+j,z+k)))
+        elif caps:
             z=(h-1)*w
             for j in range(1,w-1):
                 faces.extend(((0,j+1,j),(z,z+j,z+j+1)))
@@ -85,7 +91,17 @@ class Engine:
         normals=np.array([vec(t) for t in np.linspace(a,b,n+1)[:n+int(not full)]])
         rows=[o-x*X+r*normals for x,r in profile]
         if not full and closed:
-            return self.skin(target,name,np.array(rows).transpose(1,0,2)[:,::-1],col,True,False,True)
+            caps = True
+            if getattr(self,'profile_caps',False) and len(profile)>4:
+                from mathutils.geometry import tessellate_polygon
+                poly = [Vector((x,r,0)) for x,r in reversed(profile)]
+                direction = sum(a.cross(b).z for a,b in zip(poly,poly[1:]+poly[:1]))
+                caps = []
+                for i,j,k in tessellate_polygon([poly]):
+                    area = (poly[j]-poly[i]).cross(poly[k]-poly[i]).z
+                    caps.append((i,j,k) if area*direction>0 else (i,k,j))
+                assert len(caps)==len(poly)-2, name
+            return self.skin(target,name,np.array(rows).transpose(1,0,2)[:,::-1],col,True,False,caps)
         return self.skin(target,name,rows[::-1],col,full,closed)
 
     def joint(self, name, origin, axis, angle, **kwargs):
@@ -250,6 +266,13 @@ def clearance(k):
         return name,v.min(axis=0),v.max(axis=0),tree(v,f)
     other=[mesh('wing',*geometry(m['parts']['wing']))]
     rev=[]
+    if m['meta'].get('nacelleDetail')==558:
+        # Also check the new fixed fittings against the full cowl sweep.
+        from nacelle558 import FIXED_PREFIXES
+        new = [item for item in m['parts']['engine']
+               if item['name'].removeprefix(TAG).startswith(FIXED_PREFIXES)]
+        assert new
+        rev.append(mesh('nacelle558',*geometry(new)))
     for s in m['surfaces']:
         if s.get('channel') not in ('reverse','engine_access','slats','flaps','fan_cowl'):continue
         v,f=geometry(s['e'])
@@ -278,7 +301,18 @@ def clearance(k):
     print('ADJ',k,len(rev),len(other),'clear',flush=True)
 
 def main(args):
-    for k in [x for x in args if x in LENGTH] or LENGTH:
+    global W
+    detail = '--v558' in args
+    if detail:
+        from nacelle558 import refine, TARGETS
+        W = ROOT/'models_src/reverse558'
+    keys = [x for x in args if x in LENGTH] or (TARGETS if detail else LENGTH)
+    for k in keys:
+        if detail:
+            assert k in TARGETS, k
+            if '--clearance' not in args:
+                for ext in ('json','blend','glb'):
+                    assert (W/'original'/f'{k}.{ext}').is_file(), 'Stage v556 originals first (docs/reverse558.md)'
         if '--clearance' in args:
             clearance(k)
             continue
@@ -289,7 +323,10 @@ def main(args):
         m=json.loads(src.read_bytes())
         assert not m['meta'].get('reverseDetail')
         e=Engine(k,m)
+        e.profile_caps=detail
         e.build()
+        if detail:
+            refine(e)
         hits=scan(e,100 if '--quick' not in args else 10)
         if '--export' in args:
             assert not hits,k

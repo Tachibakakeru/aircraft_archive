@@ -781,3 +781,8 @@ A320neo 與 A321neo 共用建模程式。使用 Blender 依序執行 `tools/buil
 
 - A318、A330（含兩款 P2F、兩款 neo）、BelugaXL 與 An-148／158／178 涵蓋 11 型。重建須以發動機選項區分反推方式。本站 A330-300P2F 採 CF6-80E1，A330-200P2F 採 Trent 700，勿互換短艙。見 [逐型依據](docs/reverse557.md) 及 [重建步驟](models/blender/README.md#v557-反推機構)。
 - 反推連桿的 `fixedEnd` 以站內座標表示固定端，`linearTravel` 讓滑套平移與阻流門角度分開。匯出時對齊 Blender 首格，保留原門軸的實際取樣角度。用 `tools/check_reversers557.cjs` 逐格比較 GLB 與網頁，再用 `tools/refine_reversers557.py --clearance` 檢查相鄰網格。閉合時要從斜後方看尾環接縫及固定樑外側。
+
+## v558 反推內構
+
+- A330-800／900 的 Trent 7000 及 An-178 的 D-436-148FM 由 v556 原檔執行 `tools/refine_reversers557.py -- --v558 --export`，涵蓋 v557 機構與 v558 內構。請依 [重建步驟](models/blender/README.md#v558-反推內構) 同步三種格式。使用 `tools/check_nacelle558.py` 比對新增網格、父節點與作動筒行程，另做動畫與鄰件檢查。
+- 凹形剖面須沿輪廓三角化。固定筒和活塞桿分開，檢查全伸仍有咬合量。FM 展品兩側格柵有別，避免套回均勻整圈或以機身中線鏡射。公開資料未確認裝機細節與門片數，[逐機來源及示意範圍](docs/reverse558.md) 需一併維護。

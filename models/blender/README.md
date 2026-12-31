@@ -1673,3 +1673,43 @@ node tools/check_takeoff.cjs $three $ids
 - 先按每 1% 檢查反推活動網格彼此及固定短艙，排除作動筒與本身叉耳接合。另按每 5% 交叉檢查反推與固定翼、襟翼、縫翼、檢修罩。只有反推與鄰件的篩檢，不涵蓋所有部件任意組合。
 - 滑套式使用 `linearTravel` 分離平移和非線性轉角，`tether` 的 `fixedEnd` 追蹤內涵道固定點。翻門式在原 GLB 讀取首格時間並按鉸鏈設計角換算，避免從第 2 格才開始或把未到止點的取樣強制放大。
 - 外形有變的 a333p2f、a338、a339 用 `python tools/make_thumb.py models/<id>.json assets/thumb_<id>.png --depth --elevation=13` 及 `python tools/build_silhouettes.py --only a333p2f a338 a339` 重建縮圖和剪影。
+
+## v558 反推內構
+
+見 [A330neo 與 An-178 逐機來源與示意範圍](../../docs/reverse558.md)。以下三架以這套流程取代 v557 單獨輸出。重建仍取自 8aa40039。請使用專案根目錄與 Blender 5.2，將 $three 設成可用的 Three.js r128。若已備妥相同的原檔，跳過擷取階段。
+
+```powershell
+$work = 'models_src/reverse558'
+$ids = 'a338','a339','an178'
+$bl = 'D:/blender.exe'
+$three = (Resolve-Path 'models_src/qa309/node_modules/three/build/three.js').Path
+New-Item -ItemType Directory -Force "$work/original" | Out-Null
+foreach ($k in $ids) {
+    foreach ($src in "models/$k.json","models/blender/$k.blend","models/glb/$k.glb") {
+        $out = Join-Path "$work/original" (Split-Path $src -Leaf)
+        if (!(Test-Path -LiteralPath $out)) {
+            python -c "import pathlib,subprocess,sys; pathlib.Path(sys.argv[1]).write_bytes(subprocess.check_output(['git','cat-file','blob',sys.argv[2]]))" "$out" "8aa40039:$src"
+            if ($LASTEXITCODE) { throw "Missing v556 $src" }
+        }
+    }
+}
+& $bl -b -t 3 --factory-startup --python-exit-code 1 -P tools/refine_reversers557.py -- --v558 --export $ids
+if ($LASTEXITCODE) { throw 'Build failed' }
+# Confirm READY for each aircraft before replacing site assets.
+foreach ($k in $ids) {
+    foreach ($file in "$k.json","glb/$k.glb","blender/$k.blend") {
+        Copy-Item -LiteralPath "$work/$file" -Destination "models/$file"
+    }
+}
+& $bl -b -t 2 --factory-startup --python-exit-code 1 -P tools/check_nacelle558.py -- $ids
+if ($LASTEXITCODE) { throw 'Mesh or parent mismatch' }
+$env:REVERSE557_POSES = $work
+node tools/check_reversers557.cjs $three $ids
+if ($LASTEXITCODE) { throw 'Animation mismatch' }
+& $bl -b -t 2 --factory-startup --python-exit-code 1 -P tools/refine_reversers557.py -- --v558 --clearance $ids
+if ($LASTEXITCODE) { throw 'Contact with adjacent structure' }
+node tools/check_flight_motion.cjs $three $ids
+node tools/check_takeoff.cjs $three $ids
+```
+
+`reverseDetail: 557` 保留既有關節協定，`nacelleDetail: 558` 標記這三型的補件。固定支座與活動件應分屬不同父節點。An-178 固定件須跟隨機體裝卸姿態。彎折葉片與薄壁固定梁的端面使用剖面三角化，避免從凹多邊形首點扇形封面造成虛假相交。
