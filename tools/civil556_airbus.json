@@ -1,0 +1,158 @@
+[
+  {
+    "id": "a300b2",
+    "base": "a332",
+    "ibase": "dc10",
+    "maker": "Airbus",
+    "type": "A300B2",
+    "icao": "A30B",
+    "L": 53.62,
+    "S": 44.84,
+    "H": 16.53,
+    "seats": "345",
+    "engine": "General Electric CF6-50C",
+    "N": 2,
+    "B": 0,
+    "color": "255483",
+    "summary": {
+      "zh": "早期雙走道廣體客機，配三人制駕駛艙、雙縫襟翼與外側低速副翼。",
+      "en": "Early twin-aisle widebody with a three-person flight deck, double-slotted flaps and low-speed outboard ailerons.",
+      "ja": "初期の双通路広胴機。3名乗務の操縦室、二重隙間フラップと低速用外側補助翼を備える。"
+    },
+    "sources": [
+      "https://www.easa.europa.eu/sites/default/files/dfu/TCDS_EASA_A_172_AIRBUS_A300_A310_A300-600_Iss_08_20260201.pdf",
+      "https://porschecarshistory.com/wp-content/old/biblio3/104/Airbus%20A%20300.pdf#page=33",
+      "https://ntrs.nasa.gov/api/citations/19960052267/downloads/19960052267.pdf#page=77",
+      "https://commons.wikimedia.org/wiki/File:Airbus_A300B2-1C,_Air_France_AN0626433.jpg",
+      "https://commons.wikimedia.org/wiki/Category:Cockpits_of_Airbus_A300"
+    ],
+    "notes": "以法航早期 B2-1C 為外觀參照，三人制、翼根未裝後期克魯格襟翼。345 是家族出口構型認證上限，個別客艙依核准圖。建模尺寸據歷史專書，完工後另核對 Airbus 共用圖面。 模型另取站內 Beluga 翼與發動機、A330 雙走道客艙分段。未取得生產站位圖與完整維修手冊，窗距、曲面、機構行程及儀表配置為教學近似，客艙展示八排。 雙發推力座取自站內 b762，左右飛控及工程師台取自 dc10，沒有重現特定航司全部系統。 縫翼分件多於實機三段，風扇葉型及轉速、塗裝均屬示意。",
+    "suite": "ADI / HSI · Flight Engineer"
+  },
+  {
+    "id": "a300b4",
+    "base": "a332",
+    "ibase": "dc10",
+    "maker": "Airbus",
+    "type": "A300B4",
+    "icao": "A30B",
+    "L": 53.62,
+    "S": 44.84,
+    "H": 16.53,
+    "seats": "345",
+    "engine": "General Electric CF6-50C2",
+    "N": 2,
+    "B": 0,
+    "color": "A04227",
+    "summary": {
+      "zh": "中央翼油箱增加載油量，翼根設克魯格襟翼，保留飛航工程師台。",
+      "en": "A centre wing tank increases fuel capacity. This version pairs root Krueger flaps with a flight engineer station.",
+      "ja": "中央翼タンクで燃料容量を増やし、翼根にクルーガーフラップを装備。航空機関士席を残した仕様。"
+    },
+    "sources": [
+      "https://www.easa.europa.eu/sites/default/files/dfu/TCDS_EASA_A_172_AIRBUS_A300_A310_A300-600_Iss_08_20260201.pdf",
+      "https://porschecarshistory.com/wp-content/old/biblio3/104/Airbus%20A%20300.pdf#page=33",
+      "https://ntrs.nasa.gov/api/citations/19960052267/downloads/19960052267.pdf#page=77",
+      "https://commons.wikimedia.org/wiki/File:Laker_Airways_A300B4-203.jpg",
+      "https://www.aussieairliners.org/scrapbook/TN%20A300%20VH-TAA.pdf#page=32",
+      "https://commons.wikimedia.org/wiki/Category:Cockpits_of_Airbus_A300"
+    ],
+    "notes": "以 B4-203 三人制為例，中央翼油箱與翼根克魯格襟翼見 EASA；未採後期 FFCC 雙人改型。345 為出口配置上限。建模尺寸參照歷史專書及 VH-TAA 資料，另核對 Airbus 共用圖面。 模型另取站內 Beluga 翼與發動機、A330 雙走道客艙分段。未取得生產站位圖與完整維修手冊，窗距、曲面、機構行程及儀表配置為教學近似，客艙展示八排。 雙發推力座取自站內 b762，左右飛控及工程師台取自 dc10，沒有重現特定航司全部系統。 縫翼分件多於實機三段，風扇葉型及轉速、塗裝均屬示意。",
+    "suite": "ADI / HSI · Flight Engineer"
+  },
+  {
+    "id": "a306",
+    "base": "a332",
+    "ibase": "b762",
+    "maker": "Airbus",
+    "type": "A300-600",
+    "icao": "A306",
+    "L": 53.85,
+    "S": 44.85,
+    "H": 16.57,
+    "seats": "274",
+    "engine": "General Electric CF6-80C2A5",
+    "N": 2,
+    "B": 0,
+    "color": "246C77",
+    "summary": {
+      "zh": "雙人電子儀表駕駛艙、改型後機身與單縫襟翼，取消外側低速副翼。",
+      "en": "Two-pilot electronic flight deck, revised aft fuselage and single-slotted flaps. Outboard ailerons were deleted.",
+      "ja": "2名乗務の電子計器、改設計した後部胴体と単隙間フラップを採用し、外側補助翼を廃止。"
+    },
+    "sources": [
+      "https://www.easa.europa.eu/sites/default/files/dfu/TCDS_EASA_A_172_AIRBUS_A300_A310_A300-600_Iss_08_20260201.pdf",
+      "https://www.aircraft.airbus.com/sites/default/files/2023-02/Airbus-Commercial-Aircraft-AC-A300-600-Dec-2009.pdf",
+      "https://ntrs.nasa.gov/api/citations/19960052267/downloads/19960052267.pdf#page=77",
+      "https://commons.wikimedia.org/wiki/File:Airbus_A300B4-605R,_Monarch_Airlines_JP464605.jpg",
+      "https://www.aircraft-commerce.com/wp-content/uploads/aircraft-commerce-docs/Aircraft%20guides/A300-600%20A310/ISSUE%2053-A300-600%20A310%20SPECS.pdf",
+      "https://porschecarshistory.com/wp-content/old/biblio3/104/Airbus%20A%20300.pdf#page=45"
+    ],
+    "notes": "選 B4-605R 有翼尖端板構型。Airbus 2.2 俯視長 53.85 m，含端板展 44.85 m；高度取 2.3 表中最大停機坪重量、重心 15%。274 為手冊單艙示例。 模型另取站內 Beluga 翼與發動機、A330 雙走道客艙分段。未取得生產站位圖與完整維修手冊，窗距、曲面、機構行程及儀表配置為教學近似，客艙展示八排。 兩側各有上下排列的飛行、導航顯示器，中央為 ECAM 示意。 縫翼分件多於實機三段，風扇葉型及轉速、塗裝均屬示意。",
+    "suite": "EFIS / ECAM"
+  },
+  {
+    "id": "a312",
+    "base": "a332",
+    "ibase": "b762",
+    "maker": "Airbus",
+    "type": "A310-200",
+    "icao": "A310",
+    "L": 46.66,
+    "S": 43.9,
+    "H": 15.898,
+    "seats": "237",
+    "engine": "General Electric CF6-80A3",
+    "N": 2,
+    "B": 0,
+    "color": "34548B",
+    "summary": {
+      "zh": "較短的機身配重新設計的主翼，內翼為雙縫襟翼，外翼為單縫襟翼。",
+      "en": "The shorter fuselage is paired with a new wing using double-slotted inboard and single-slotted outboard flaps.",
+      "ja": "短い胴体と新設計の主翼を組み合わせ、内側に二重隙間、外側に単隙間のフラップを採用。"
+    },
+    "sources": [
+      "https://www.easa.europa.eu/sites/default/files/dfu/TCDS_EASA_A_172_AIRBUS_A300_A310_A300-600_Iss_08_20260201.pdf",
+      "https://www.aircraft.airbus.com/sites/default/files/2023-02/Airbus-Commercial-Aircraft-AC-A310-Dec-2009.pdf",
+      "https://ntrs.nasa.gov/api/citations/19960052267/downloads/19960052267.pdf#page=77",
+      "https://commons.wikimedia.org/wiki/File:Airbus_A310-203,_Lufthansa_AN0654120.jpg",
+      "https://commons.wikimedia.org/wiki/Category:Cockpits_of_Airbus_A310",
+      "https://www.aircraft-commerce.com/wp-content/uploads/aircraft-commerce-docs/Aircraft%20guides/A300-600%20A310/ISSUE%2053-A300-600%20A310%20SPECS.pdf",
+      "https://porschecarshistory.com/wp-content/old/biblio3/104/Airbus%20A%20300.pdf#page=45"
+    ],
+    "notes": "選早期 Lufthansa A310-203 無端板構型。Airbus 2.2、2.2.1 標出 15.22 m 軸距與 CF6-80A3；高度依 2.3 最大停機坪重量重心 18%，237 為單艙示例。 模型另取站內 Beluga 翼與發動機、A330 雙走道客艙分段。未取得生產站位圖與完整維修手冊，窗距、曲面、機構行程及儀表配置為教學近似，客艙展示八排。 兩側各有上下排列的飛行、導航顯示器，中央為 ECAM 示意。 縫翼分件多於實機三段，風扇葉型及轉速、塗裝均屬示意。",
+    "suite": "EFIS / ECAM"
+  },
+  {
+    "id": "a313",
+    "base": "a332",
+    "ibase": "b762",
+    "maker": "Airbus",
+    "type": "A310-300",
+    "icao": "A310",
+    "L": 46.66,
+    "S": 43.9,
+    "H": 15.796,
+    "seats": "243",
+    "engine": "General Electric CF6-80C2A2",
+    "N": 2,
+    "B": 0,
+    "color": "17657F",
+    "summary": {
+      "zh": "長程型保留短機身與雙人電子儀表，配翼尖端板及水平尾翼配平油箱。",
+      "en": "This long-range variant keeps the short fuselage and two-pilot EFIS cockpit and adds wingtip fences and a tail trim tank.",
+      "ja": "短胴と2名乗務の電子計器を受け継ぎ、翼端フェンスと水平尾翼のトリムタンクを備える長距離型。"
+    },
+    "sources": [
+      "https://www.easa.europa.eu/sites/default/files/dfu/TCDS_EASA_A_172_AIRBUS_A300_A310_A300-600_Iss_08_20260201.pdf",
+      "https://www.aircraft.airbus.com/sites/default/files/2023-02/Airbus-Commercial-Aircraft-AC-A310-Dec-2009.pdf",
+      "https://ntrs.nasa.gov/api/citations/19960052267/downloads/19960052267.pdf#page=77",
+      "https://commons.wikimedia.org/wiki/File:Airbus_A310-304,_Air_Transat_AN1160732.jpg",
+      "https://commons.wikimedia.org/wiki/Category:Cockpits_of_Airbus_A310",
+      "https://www.aircraft-commerce.com/wp-content/uploads/aircraft-commerce-docs/Aircraft%20guides/A300-600%20A310/ISSUE%2053-A300-600%20A310%20SPECS.pdf",
+      "https://porschecarshistory.com/wp-content/old/biblio3/104/Airbus%20A%20300.pdf#page=45"
+    ],
+    "notes": "以 Air Transat A310-304 為例，翼尖端板和 CF6-80C2；配平油箱僅作構型說明。高度依 Airbus 2.3 最大停機坪重量重心 18%，243 為單艙示例。 模型另取站內 Beluga 翼與發動機、A330 雙走道客艙分段。未取得生產站位圖與完整維修手冊，窗距、曲面、機構行程及儀表配置為教學近似，客艙展示八排。 兩側各有上下排列的飛行、導航顯示器，中央為 ECAM 示意。 縫翼分件多於實機三段，風扇葉型及轉速、塗裝均屬示意。",
+    "suite": "EFIS / ECAM"
+  }
+]

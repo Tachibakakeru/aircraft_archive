@@ -390,8 +390,12 @@ for (const {id} of fleet){
   assert(stages.has("complete") && airplane.position.y>7,id+" climb "+[...stages]+" "+airplane.position.y);
   if (model.meta.revision>=3 && model.meta.propellerBlades){
     trailCount++;
-    assert(engineRotors.length===model.meta.engines*(model.meta.rotorRows||1),id);
+    assert(engineRotors.length===model.meta.engines*(model.meta.rotorRows||1)+(model.meta.gyroplane?1:0),id);
     for (const rotor of engineRotors){
+      if(model.meta.gyroplane && rotor.id==="autorotor"){
+        assert(rotor.disc?.visible && Math.abs(rotor.disc.material.uniforms.blades.value)===2,id+" free rotor");
+        continue;
+      }
       if(articulation.mast){
         assert(!rotor.disc.visible && rotor.blades.every(b=>b.visible),id+" motor stowed");
         assert.equal(Math.abs(rotor.disc.material.uniforms.blades.value),model.meta.propellerBlades);
@@ -414,6 +418,7 @@ for (const {id} of fleet){
     const bladeCounts={r22:2,cabrig2:3,h225:5,bell412:4,r44:2,r44cadet:2,r66:2,
       bell407:4,bell429:4,bell505:2,bell525:5,h125:3,h130:3,h135:4,h140:5,h145:5,h160:5,
       h175:5,h215:4,heli:5,aw09:5,aw109:4,aw119:4,aw169:5,aw189:5,md500e:5,md530f:5,s92:4};
+    if(id==="md520n")bladeCounts[id]=5;
     if(id in bladeCounts){
       const shaft=engineRotors.find(r=>r.id==="mainshaft");
       const blades=shaft.pivot.children.filter(n=>n.userData.channel==="collective");
@@ -442,8 +447,12 @@ for (const {id} of fleet){
     helicopters++;
     assert(stages.has("hover") && stages.has("climb") && !stages.has("roll"),id);
     const fan=engineRotors.find(rotor=>rotor.id==="fan");
-    assert.equal(engineRotors.length,model.meta.blowerRatio ? 3 : 2,id);
-    if (model.meta.mainRpm) {
+    assert.equal(engineRotors.length,model.meta.blowerRatio && id!=="md520n" ? 3 : 2,id);
+    if(id==="md520n"){
+      const shaft=engineRotors.find(r=>r.id==="mainshaft");
+      assert(fan&&!fan.disc&&!engineRotors.some(r=>r.id==="tailshaft"));
+      assert(Math.abs(shaft.rate*30/Math.PI-477)<.001 && Math.abs(fan.rate/shaft.rate-model.meta.blowerRatio)<.00001);
+    }else if (model.meta.mainRpm) {
       const main=engineRotors.find(r=>r.id==="mainshaft"), tail=engineRotors.find(r=>r.id==="tailshaft");
       const md=id==="md500e" || id==="md530f";
       const rpm={heli:296.4,md500e:492,md530f:477,r22:530,cabrig2:530,s92:258}[id] ?? 408;
@@ -688,7 +697,7 @@ for (const {id} of fleet){
         groups.get(side).push(e);
       }
       return [...groups.values()];
-    }), ...model.surfaces.map(s=>s.e)];
+    }), ...model.surfaces.flatMap(s=>Array.from(new Set(s.e.map(e=>e.detailPart)),key=>s.e.filter(e=>e.detailPart===key)))];
     const count=groups.flat().reduce((n,e)=>n+Buffer.from(e.i,'base64').length/e.iw,0);
     assert.equal(indices,count,id+" missing triangles");
     // A fixed prop draws the opaque spinner and translucent blades separately.
@@ -851,10 +860,10 @@ for (const {id} of fleet){
       }
     }
   }
-  const main=vertical || glider ? axles : model.meta.fixedGear ? axles.filter(a=>a!==pivotById.wheel_N) : axles.filter(a=>a.userData.base.x<2);
+  const main=vertical || glider ? axles : id==="stemmes12" ? axles.filter(a=>a!==pivotById.wheel_tail) : model.meta.fixedGear ? axles.filter(a=>a!==pivotById.wheel_N) : axles.filter(a=>a.userData.base.x<2);
   if (model.meta.fixedGear && !vertical && !glider){
     fixed++;
-    assert(!articulation.gear && axles.length===3 && main.length===2 && engineRotors.length===(model.meta.engines || 1),id);
+    assert(!articulation.gear && axles.length===3 && main.length===2 && engineRotors.length===(model.meta.engines || 1)+(model.meta.gyroplane?1:0),id);
     if(id==="dhc6-400"){
       assert(model.meta.aftDoorOverlap);
       const rear=articulation.cargo_fwd, hold=articulation.cargo_aft;

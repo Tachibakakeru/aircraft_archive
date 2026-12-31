@@ -9,6 +9,7 @@
 （x 為機頭方向、z 為左右），以 4 倍超取樣填色後縮小，得到平滑邊緣。起落架不畫。
 重跑：python tools/build_silhouettes.py
 """
+import argparse
 import base64
 import json
 import re
@@ -100,10 +101,21 @@ def span_of(entry):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--only', nargs='+', help='Regenerate only these aircraft and preserve the rest of the index')
+    only = parser.parse_args().only
     fleet = json.loads((ROOT / "data/fleet.json").read_text(encoding="utf-8"))["aircraft"]
     models = sorted(p.stem for p in (ROOT / "models").glob("*.json"))
+    if only:
+        missing = set(only) - (set(models) & {a['id'] for a in fleet})
+        if missing:
+            parser.error('Unknown model or fleet ID: ' + ', '.join(sorted(missing)))
+        models = sorted(set(only))
+        fleet = [a for a in fleet if a['id'] in models]
     model_span = {m: silhouette(m) for m in models}
     out, via = {}, {"model": 0, "family": 0, "category": 0}
+    if only:
+        out = json.loads((ROOT / "data/silhouettes.json").read_text(encoding="utf-8"))
     for a in fleet:
         sid = a["id"] if a["id"] in model_span else None
         if sid:

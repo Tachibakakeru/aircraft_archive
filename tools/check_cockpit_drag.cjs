@@ -207,7 +207,7 @@ for(const {id,hits:points} of records){
   const ground=flight.pedalSetup(id,exterior);
   flight.cockpitAxes(m);
   flight.pedalSides(m);
-  for(const joint of m.rig.filter(j=>j.channel==="ailerons")){
+  for(const joint of m.rig.filter(j=>j.channel==="ailerons"&&!/needle|tape bugs/i.test(j.id))){
     assert(joint.angle*joint.ax[2]<0,id+" right roll "+joint.id);
     assert((joint.pitch||joint.slide?.[2])>0,id+" pull back "+joint.id);
   }

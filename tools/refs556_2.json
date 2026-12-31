@@ -1,0 +1,82 @@
+{
+  "slinghw": {
+    "manual": "https://slingaircraft.com/wp-content/uploads/wpfd/preview_files/Sling-4-HW-Pilot-Operating-Handbook-Rev-2.0%284fa87f4ab207dc8c3e6126a0b7734d3c%29.pdf",
+    "drawing": "https://slingaircraft.com/wp-content/uploads/wpfd/preview_files/Sling-4-HW-Pilot-Operating-Handbook-Rev-2.0%284fa87f4ab207dc8c3e6126a0b7734d3c%29.pdf#page=14",
+    "photo": "https://www.jetphotos.com/photo/11685663",
+    "year": "2020",
+    "notes": "原廠 Sling 4 HW 飛行手冊 Rev 2.0 涵蓋 915／916 iS，916 配 MT 槳，與本批四葉 DUC 選型不同，§1.3.1（PDF 第 14 頁）為前三點式三視圖。§1.4 列長 7.21 m、翼展 9.57 m，與 2026 型錄 7.193／9.54 m 有差異。搜尋索引可讀手冊，本次直連回應 403。照片為 N916HW。2020 年為高翼原型首飛，未確認 916 iS 四葉槳組合的單獨首飛日期。",
+    "yearSource": "https://slingaircraft.com/sling-high-wing-takes-off-planepilot/"
+  },
+  "vl3": {
+    "manual": "https://www.scribd.com/document/728739637/JMB-VL3-915-POH-1",
+    "drawing": "",
+    "photo": "https://www.jetphotos.com/photo/11028982",
+    "year": "",
+    "notes": "找到第三方收錄的 VL-3TE-915 飛行手冊（2020-10-20），§7.4、§7.7 可核對可收放前三點式起落架、腳蹬連動前輪與前翻艙罩。§1.4 只有二視圖，未找到完整三視圖或艙門時序圖。照片為 N915VL，標示 915iS Evolution。未查明 915 版首飛年，早期 Aveko VL-3 和渦輪版各自另計。",
+    "yearSource": ""
+  },
+  "husky": {
+    "manual": "https://aviataircraft.com/wp-content/uploads/2015/12/A-1C180IR.pdf",
+    "drawing": "https://aviationconsumer.com/wp-content/uploads/pdfs/AviatHuskyGuide.pdf#page=1",
+    "photo": "https://www.jetphotos.com/photo/12073263",
+    "year": "",
+    "notes": "Aviat 原廠零件圖冊明列 A-1C 180，實機為 N26HU。三視圖來自 Aviation Consumer 的 Husky 系列指南，未指明 A-1C-180，圖高 6 呎 7 吋與既有資料 7 呎 5 吋不同，只供系列輪廓參考。未確認 A-1C-180 首飛年份，1986 年屬初代 A-1。",
+    "yearSource": ""
+  },
+  "gb1": {
+    "manual": "https://www.thrustflight.com/wp-content/uploads/2026/04/gamebird-flight-manual.pdf",
+    "drawing": "https://www.thrustflight.com/wp-content/uploads/2026/04/gamebird-flight-manual.pdf#page=6",
+    "photo": "https://www.jetphotos.com/photo/10424253",
+    "year": "2015",
+    "notes": "Game Composites 飛行手冊由 Thrust Flight 收錄，§1.2（PDF 第 6 頁）含正、側、俯視圖與停機姿態，§1.4 列 MT 四葉槳。外形圖與 EASA A.610 的機長標值不同，未確認量測基準是否一致。照片為 N80GB。原廠沿革明列 2015 年 7 月原型首飛，與首架量產機分列。",
+    "yearSource": "https://game.aero/company/history/"
+  },
+  "calidus": {
+    "manual": "https://www.auto-gyro.com/wp-content/uploads/2023/downloads/POH/Calidus/POH%20Calidus%20912%20914%20Version%204.1%20english.pdf",
+    "drawing": "https://www.auto-gyro.com/wp-content/uploads/2023/downloads/POH/Calidus/POH%20Calidus%20912%20914%20Version%204.1%20english.pdf#page=16",
+    "photo": "https://www.jetphotos.com/photo/11320366",
+    "year": "",
+    "notes": "AutoGyro 原廠 Calidus 912／914 飛行手冊 4.1，§1.6（PDF 第 16 頁）列側、俯、正三視圖。照片為 G-CICM，未核實這架的引擎選配。原廠確認 2009 年推出及認證，未找到足以獨立確認首飛年份的紀錄。",
+    "yearSource": ""
+  },
+  "emb203": {
+    "manual": "https://www.embraer.com/media/0k1c45mc/cip_203-2016_rev_05.pdf",
+    "drawing": "",
+    "photo": "https://www.jetphotos.com/photo/11869490",
+    "year": "2015",
+    "notes": "Embraer 原廠 CIP 203/019 Rev 05 為 EMB-203 零件圖冊，有分件圖及局部視圖。未核到完整三視圖，巴西 CENIPA 研究中的三視圖為 EMB-202。照片為 PS-DJE。預量產 203 於 2015 年 4 月 16 日在 Botucatu 首飛，與初代 Ipanema 及後來的電動驗證機分開。",
+    "yearSource": "https://www.portaldoaviador.com/novo-ipanema-203-faz-primeiro-voo-experimental/"
+  },
+  "fdf2": {
+    "manual": "https://flightdesignusa.com/wp-content/uploads/2022/11/F2-MM-Rev-00.pdf",
+    "drawing": "https://flightdesignusa.com/wp-content/uploads/2022/11/F2-MM-Rev-00.pdf#page=42",
+    "photo": "https://www.jetphotos.com/photo/11927419",
+    "year": "",
+    "notes": "原廠 F2-LSA 維修手冊 AT 0480 0001 Rev 00，§06-00.3（PDF 第 42 頁）三視圖標有長 6860、翼展 9872、高 2680 mm，與既有 F2 CS23 型錄的主要尺寸相符。照片為 F2-LSA N39FD。未核實燃油版首飛年，2019 年 F2e 電動驗證機飛行及 F2 公開亮相均不採用。",
+    "yearSource": ""
+  },
+  "p2002": {
+    "manual": "https://tecnamair.com/wp-content/uploads/2020/05/SierraMkII-180423w_compressed.pdf",
+    "drawing": "https://tecnamair.com/wp-content/uploads/2020/05/SierraMkII-180423w_compressed.pdf#page=4",
+    "photo": "https://www.jetphotos.com/photo/12043552",
+    "year": "",
+    "notes": "Tecnam 的 Sierra MkII 技術型錄由 Tecnam Air 提供，第 4 頁為三視圖，標示機長 6.74 m、翼展 8.56 m，原廠機型頁列 6.63／8.6 m。照片為 EC-XRV。未取得可直接核閱的原廠完整飛行手冊或 MkII 首飛紀錄，未套用初代 Sierra、P2002 JF MkII 或發表年份。",
+    "yearSource": ""
+  },
+  "rv8": {
+    "manual": "https://www.vansaircraft.com/wp-content/uploads/2019/01/RV8wb.pdf",
+    "drawing": "https://www.vansaircraft.com/wp-content/uploads/2019/01/3_VIEW_ALL.zip",
+    "photo": "https://www.jetphotos.com/photo/10716664",
+    "year": "1995",
+    "notes": "Van’s 原廠 RV-8 重量平衡資料為範例，完整組裝手冊未取得。三視圖連結為原廠全系列 ZIP，已確認內含 3 VIEW ALL RV.dwg，未逐圖核閱 CAD，應選尾輪 RV-8，排除前三點式 RV-8A。照片為 N28VF。Team Raven 明載 RV-8 於 1995 年首飛。",
+    "yearSource": "https://www.teamravenairshows.com/aircraft"
+  },
+  "ymf5": {
+    "manual": "https://dreamwacos.com/wp-content/uploads/2024/07/YMF-WACO-Maintenence-Manual_RevH_Complete.pdf",
+    "drawing": "",
+    "photo": "https://www.jetphotos.com/photo/10332024",
+    "year": "1985",
+    "notes": "復產版原廠 YMF WACO F5 系列維修手冊 Rev H 由 DreamWacos 收錄。F5A／B 長 7.11 m，F5C 長 7.26 m，現有模型尺寸與照片 N575TL 對應 F5C。未核到復產陸上版完整三視圖。1985 年 11 月 20 日為現代復產系列首架 N1935B 首飛，並非 1930 年代原型或 F5C 改型的首飛年。",
+    "yearSource": "https://aeropedia.com.au/content/classic-waco-classic-ymf-super/"
+  }
+}

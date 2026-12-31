@@ -1,0 +1,303 @@
+{
+  "interior": "airliner",
+  "title": "Boeing 737-300",
+  "sub": {
+    "zh": "點選機體部位查看解說",
+    "en": "Select a part to explore",
+    "ja": "部位を選んで解説を表示"
+  },
+  "sources": [
+    "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf",
+    "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf#page=32",
+    "https://commons.wikimedia.org/wiki/File:Lufthansa_733_D-ABEC.JPG",
+    "https://www.faa.gov/sites/faa.gov/files/air_traffic/separation_standards/ase/2016_event/2.5_B737_Design_Differences.pdf#page=3",
+    "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf#page=44",
+    "https://www.boeing.com/content/dam/boeing/boeingdotcom/company/about_bca/startup/pdf/historical/737-classic-passenger.pdf#page=41",
+    "https://www.aircraftrecognitionguide.com/boeing-737",
+    "https://boredaviator.com/wp-content/uploads/2025/03/B737-300-FCOM-.pdf#page=1020",
+    "https://www.scribd.com/document/676880085/B737-3-27-B1"
+  ],
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ],
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "en": "Overall profile",
+      "summary": {
+        "zh": "經典系列首型將 CFM56 前移，進氣口下緣削平以保留離地間隙。",
+        "en": "The first Classic moved its CFM56s forward and flattened the lower inlet contour for ground clearance.",
+        "ja": "クラシック初号型。CFM56を前方に出し、吸気口の下を平らにして地上高を確保。"
+      },
+      "fact": {
+        "zh": "依公開資料製作，座艙配置及可動範圍為教學示意，非飛行或維修依據。",
+        "en": "Educational reconstruction. Equipment fit and motion ranges are illustrative only.",
+        "ja": "公開資料を基にした解説模型です。装備と可動範囲は一例です。"
+      },
+      "specs": [
+        [
+          "全長",
+          "33.4 m"
+        ],
+        [
+          "翼展",
+          "28.88 m"
+        ],
+        [
+          "機高",
+          "11.07 m"
+        ]
+      ],
+      "images": [],
+      "bullets": []
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "737 Classic · EFIS (EADI / EHSI)。可直接拖曳操縱件，再切換至機外查看動作。",
+        "en": "737 Classic · EFIS (EADI / EHSI). Drag a control and return to the exterior to inspect its effect.",
+        "ja": "737 Classic · EFIS (EADI / EHSI)。操縦装置をドラッグし、機外表示で動きを確認できます。"
+      },
+      "fact": {
+        "zh": "經典系列首型將 CFM56 前移，進氣口下緣削平以保留離地間隙。",
+        "en": "The first Classic moved its CFM56s forward and flattened the lower inlet contour for ground clearance.",
+        "ja": "クラシック初号型。CFM56を前方に出し、吸気口の下を平らにして地上高を確保。"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "en": "Cockpit windows",
+      "summary": {
+        "zh": "從 Boeing 737-300 的機鼻斜前方觀察風擋輪廓，再從座艙比較窗柱遮擋。",
+        "en": "Compare the glazing on the Boeing 737-300 from the nose quarter and pilot view.",
+        "ja": "Boeing 737-300 の前面窓と窓柱を機首斜め前と操縦席から比較します。"
+      },
+      "fact": {
+        "zh": "經典系列首型將 CFM56 前移，進氣口下緣削平以保留離地間隙。",
+        "en": "The first Classic moved its CFM56s forward and flattened the lower inlet contour for ground clearance.",
+        "ja": "クラシック初号型。CFM56を前方に出し、吸気口の下を平らにして地上高を確保。"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎",
+        "en": "Engines",
+        "ja": "エンジン"
+      },
+      "en": "Engines",
+      "summary": {
+        "zh": "2 具 CFM International CFM56-3。",
+        "en": "2 × CFM International CFM56-3.",
+        "ja": "CFM International CFM56-3 を 2 基搭載。"
+      },
+      "fact": {
+        "zh": "風扇整流罩 · 反推套筒",
+        "en": "Fan cowl doors · Thrust reverser sleeves",
+        "ja": "ファンカウル · 逆推力装置スリーブ"
+      },
+      "specs": [
+        [
+          "型號",
+          "CFM International CFM56-3"
+        ],
+        [
+          "數量",
+          "2"
+        ]
+      ],
+      "images": [],
+      "bullets": []
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "長度參考值 33.4 m，座位資料為 128–149。",
+        "en": "Reference length 33.4 m. Seating reference: 128–149.",
+        "ja": "長さの参考値は 33.4 m。座席例は 128–149。"
+      },
+      "fact": {
+        "zh": "客艙與勤務門 · 前貨艙門 · 後貨艙門",
+        "en": "Passenger and service doors · Forward cargo door · Aft cargo door",
+        "ja": "客室・サービス扉 · 前方貨物扉 · 後方貨物扉"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "經典系列首型將 CFM56 前移，進氣口下緣削平以保留離地間隙。",
+        "en": "The first Classic moved its CFM56s forward and flattened the lower inlet contour for ground clearance.",
+        "ja": "クラシック初号型。CFM56を前方に出し、吸気口の下を平らにして地上高を確保。"
+      },
+      "fact": {
+        "zh": "前緣縫翼與克魯格襟翼 · 後緣襟翼 · 副翼 · 擾流板",
+        "en": "Slats and Krueger flaps · Trailing-edge flaps · Ailerons · Spoilers",
+        "ja": "スラット・クルーガーフラップ · 後縁フラップ · エルロン · スポイラー"
+      },
+      "specs": [
+        [
+          "翼展",
+          "28.88 m"
+        ]
+      ],
+      "images": [],
+      "bullets": []
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "從翼尖往翼根看，對照外翼上反角、端部輪廓與航行燈。",
+        "en": "Sight along the outer wing to compare dihedral, tip and position light.",
+        "ja": "翼端から上反角と端部の形状を確認します。"
+      },
+      "fact": {
+        "zh": "經典系列首型將 CFM56 前移，進氣口下緣削平以保留離地間隙。",
+        "en": "The first Classic moved its CFM56s forward and flattened the lower inlet contour for ground clearance.",
+        "ja": "クラシック初号型。CFM56を前方に出し、吸気口の下を平らにして地上高を確保。"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "Vertical stabilizer",
+      "summary": {
+        "zh": "機高參考值 11.07 m。從後方觀察偏航控制。",
+        "en": "Height 11.07 m. Inspect yaw control from aft.",
+        "ja": "高さは 11.07 m。後方からヨー制御を確認します。"
+      },
+      "fact": {
+        "zh": "方向舵",
+        "en": "Rudder",
+        "ja": "ラダー"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "Horizontal stabilizer",
+      "summary": {
+        "zh": "從側面檢視尾翼相對機身的位置與安裝角。",
+        "en": "Inspect the tailplane height and incidence from the side.",
+        "ja": "横から尾翼の位置と取付角を確認します。"
+      },
+      "fact": {
+        "zh": "水平安定面配平 · 升降舵",
+        "en": "Horizontal stabilizer trim · Elevators",
+        "ja": "水平安定板トリム · エレベーター"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "觀察支柱、輪架與艙門的收放次序。",
+        "en": "Watch the strut, wheel and door sequence.",
+        "ja": "脚柱、車輪と扉の格納順を観察します。"
+      },
+      "fact": {
+        "zh": "起落架與輪艙門 · 前輪轉向 · 機輪旋轉",
+        "en": "Landing gear and doors · Nosewheel steering · Wheel rotation",
+        "ja": "降着装置と扉 · 前輪操向 · 車輪回転"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    }
+  },
+  "specifications": {
+    "機組員與載客": [
+      [
+        "座位示例",
+        "128–149"
+      ]
+    ],
+    "尺寸": [
+      [
+        "全長",
+        "33.4 m"
+      ],
+      [
+        "翼展",
+        "28.88 m"
+      ],
+      [
+        "機高",
+        "11.07 m"
+      ]
+    ],
+    "發動機": [
+      [
+        "型號",
+        "CFM International CFM56-3"
+      ],
+      [
+        "數量",
+        "2"
+      ]
+    ]
+  }
+}

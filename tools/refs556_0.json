@@ -1,0 +1,82 @@
+{
+  "a300b2": {
+    "manual": "https://www.aircraft.airbus.com/sites/default/files/2023-02/Airbus-Commercial-Aircraft-AC-A300-Dec-2009.pdf",
+    "drawing": "https://www.aircraft.airbus.com/sites/default/files/2023-02/Airbus-Commercial-Aircraft-AC-A300-Dec-2009.pdf#page=29",
+    "photo": "https://commons.wikimedia.org/wiki/File:Airbus_A300B2-1C,_Air_France_AN0626433.jpg",
+    "year": "1973",
+    "notes": "Airbus 原廠 A300 機場規劃手冊第 29 頁明列 B2／B4 共用三視圖，長 53.61 公尺、翼展 44.83 公尺，均比模型採用的歷史專書數值少 0.01 公尺。法航 F-BVGD 為 B2-1C 實機，未取得該機專屬站位圖。首架 B2 於 1973 年 6 月 28 日首飛，1972 年首飛的是 B1。",
+    "yearSource": "https://magazines.airyorkshire.org.uk/AY%20January%201979.pdf#page=9"
+  },
+  "a300b4": {
+    "manual": "https://www.aircraft.airbus.com/sites/default/files/2023-02/Airbus-Commercial-Aircraft-AC-A300-Dec-2009.pdf",
+    "drawing": "https://www.aircraft.airbus.com/sites/default/files/2023-02/Airbus-Commercial-Aircraft-AC-A300-Dec-2009.pdf#page=29",
+    "photo": "https://commons.wikimedia.org/wiki/File:Laker_Airways_A300B4-203.jpg",
+    "year": "1974",
+    "notes": "原廠 A300 手冊第 29 頁為 B2／B4 共用三視圖，長 53.61 公尺、翼展 44.83 公尺，均比模型採用的歷史專書數值少 0.01 公尺。照片為 Laker Airways 的 B4-203 G-BIMB，圖中未細分該子型。首架 B4 於 1974 年 12 月首飛，Air Yorkshire 與 Hermes 航空年表所載日期相差一天，年份一致。",
+    "yearSource": "https://magazines.airyorkshire.org.uk/AY%20January%201979.pdf#page=9"
+  },
+  "a306": {
+    "manual": "https://www.aircraft.airbus.com/sites/default/files/2023-02/Airbus-Commercial-Aircraft-AC-A300-600-Dec-2009.pdf",
+    "drawing": "https://www.aircraft.airbus.com/sites/default/files/2023-02/Airbus-Commercial-Aircraft-AC-A300-600-Dec-2009.pdf#page=21",
+    "photo": "https://commons.wikimedia.org/wiki/File:Airbus_A300B4-605R,_Monarch_Airlines_JP464605.jpg",
+    "year": "1983",
+    "notes": "Airbus A300-600 手冊第 21 頁為系列三視圖，第 22、23 頁補充側視、正視及俯視尺寸，含翼尖端板配置。照片為 Monarch 的 A300B4-605R G-MAJS。NTSB 報告記載 A300-600 系列於 1983 年 7 月首飛，未將此年份當作後期 -600R 的首飛年。",
+    "yearSource": "https://www.ntsb.gov/investigations/accidentreports/reports/aar0404.pdf#page=28"
+  },
+  "a312": {
+    "manual": "https://www.aircraft.airbus.com/sites/default/files/2023-02/Airbus-Commercial-Aircraft-AC-A310-Dec-2009.pdf",
+    "drawing": "https://www.aircraft.airbus.com/sites/default/files/2023-02/Airbus-Commercial-Aircraft-AC-A310-Dec-2009.pdf#page=23",
+    "photo": "https://commons.wikimedia.org/wiki/File:Airbus_A310-203,_Lufthansa_AN0654120.jpg",
+    "year": "1982",
+    "notes": "Airbus A310 手冊第 23 頁是系列共用三視圖，未標明特定 -200 子型。第 26 頁另有 CF6-80A3 短艙尺寸。照片為漢莎航空 A310-203 D-AICA。Hermes 航空年表明列 A310-200 於 1982 年 4 月 3 日首飛。",
+    "yearSource": "https://hermes.aero/wp-content/uploads/2020/07/HISTORY-OF-AT.pdf#page=74"
+  },
+  "a313": {
+    "manual": "https://www.aircraft.airbus.com/sites/default/files/2023-02/Airbus-Commercial-Aircraft-AC-A310-Dec-2009.pdf",
+    "drawing": "https://flightsafety.org/ap/ap_july04.pdf#page=2",
+    "photo": "https://commons.wikimedia.org/wiki/File:Airbus_A310-304,_Air_Transat_AN1160732.jpg",
+    "year": "1985",
+    "notes": "Airbus A310 手冊第 23 頁為共用三視圖，第 28 頁為 CF6-80C2 短艙圖。另選 Flight Safety Foundation 明標 A310-300 的三視圖，該圖未標尺寸，亦未細分 -304。照片為 Air Transat 的 A310-304 C-GTSD。三視圖下方文字確認 -300 於 1985 年首飛。",
+    "yearSource": "https://flightsafety.org/ap/ap_july04.pdf#page=2"
+  },
+  "b731": {
+    "manual": "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf",
+    "drawing": "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf#page=30",
+    "photo": "https://commons.wikimedia.org/wiki/File:Lufthansa_Boeing_737-100_in_Zurich_1981.jpg",
+    "year": "1967",
+    "notes": "波音 D6-58325-6 修訂版 E 涵蓋 737-100 至 -500，第 30 頁為 -100 專屬三視圖。照片為漢莎航空 737-100 在蘇黎世的實機，未核實該機反推改裝狀態。FAA 簡報分列初代兩型，-100 於 1967 年 4 月 9 日首飛。",
+    "yearSource": "https://www.faa.gov/sites/faa.gov/files/air_traffic/separation_standards/ase/2016_event/2.5_B737_Design_Differences.pdf#page=3"
+  },
+  "b732": {
+    "manual": "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf",
+    "drawing": "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf#page=31",
+    "photo": "https://commons.wikimedia.org/wiki/File:Ryanair.b737-200.ei-cnv.bristol.arp.jpg",
+    "year": "1967",
+    "notes": "波音 D6-58325-6 修訂版 E 第 31 頁為 737-200 三視圖，圖中另有 -200C 專用標記。照片為瑞安航空客機 EI-CNV，未取得該機維修圖。FAA 記錄 -200 於 1967 年 8 月 8 日首飛，與同年 4 月首飛的 -100 分列。",
+    "yearSource": "https://www.faa.gov/sites/faa.gov/files/air_traffic/separation_standards/ase/2016_event/2.5_B737_Design_Differences.pdf#page=3"
+  },
+  "b733": {
+    "manual": "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf",
+    "drawing": "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf#page=32",
+    "photo": "https://commons.wikimedia.org/wiki/File:Lufthansa_733_D-ABEC.JPG",
+    "year": "1984",
+    "notes": "波音 D6-58325-6 修訂版 E 第 32 頁為 737-300 三視圖。照片為漢莎航空 D-ABEC 於法蘭克福降落，未核實該機的儀表選配。FAA 簡報明列 -300 於 1984 年 2 月 24 日首飛。",
+    "yearSource": "https://www.faa.gov/sites/faa.gov/files/air_traffic/separation_standards/ase/2016_event/2.5_B737_Design_Differences.pdf#page=3"
+  },
+  "b734": {
+    "manual": "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf",
+    "drawing": "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf#page=34",
+    "photo": "https://commons.wikimedia.org/wiki/File:Britair.b737-400.g-docp.arp.jpg",
+    "year": "1988",
+    "notes": "波音 D6-58325-6 修訂版 E 第 34 頁為 737-400 專屬三視圖，可核對加長機身及翼上雙出口。照片為英航 G-DOCP，未取得尾橇作動詳圖。Aviation Week 記載首架 -400 於 1988 年 2 月 19 日首飛。",
+    "yearSource": "https://aviationweek.com/mro/boeing-737-400-first-flight-onthisday-1988"
+  },
+  "b735": {
+    "manual": "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf",
+    "drawing": "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf#page=35",
+    "photo": "https://commons.wikimedia.org/wiki/File:Pulkovo.b737-500.ei-cdh.arp.jpg",
+    "year": "1989",
+    "notes": "波音 D6-58325-6 修訂版 E 第 35 頁為 737-500 專屬三視圖。照片為 Pulkovo 的 EI-CDH，未核實該機全部改裝紀錄。Airways 記載 -500 於 1989 年 6 月 30 日首飛，與 1990 年交付分開計算。",
+    "yearSource": "https://www.airwaysmag.com/new-post/first-flight-boeing-737-500"
+  }
+}

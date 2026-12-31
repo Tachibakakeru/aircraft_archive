@@ -1,0 +1,82 @@
+{
+  "ssj100": {
+    "manual": "https://www.superjetinternational.com/wp-content/uploads/SSJ100_Datasheet.pdf",
+    "drawing": "https://www.superjetinternational.com/wp-content/uploads/SSJ100_SeatConfiguration.pdf#page=2",
+    "photo": "https://commons.wikimedia.org/wiki/File:Aeroflot,_RA-89098,_Sukhoi_Superjet_100-95B_(37008931593).jpg",
+    "year": "2008",
+    "notes": "SJI 的 SSJ100/95 技術規格表及座位配置文件第 2 頁列有三視圖，翼展 27.80 公尺，適用原始翼尖。照片為俄航 RA-89098（100-95B）。UAC 記載首架原型機於 2008 年 5 月 19 日首飛。未取得帶 Saberlet 的改型或 SJ-100 的圖面。",
+    "yearSource": "https://uacrussia.ru/en/aircraft/lineup/civil/superjet-100/"
+  },
+  "tu214": {
+    "manual": "https://uacrussia.ru/ru/aircraft/lineup/civil/tu-214/",
+    "drawing": "https://2.bp.blogspot.com/-axP83zw3E_8/UDi830N81gI/AAAAAAABa_4/zCHzK5HtW_Q/s1600/Tu214-3view.jpg",
+    "photo": "https://commons.wikimedia.org/wiki/File:Tupolev_Tu-214_(Transaero_Airlines)_(4069538104).jpg",
+    "year": "1996",
+    "notes": "採 UAC 客機版技術資料與全祿航空 RA-64518 實照。三視圖來自航空部落格轉載，未確認原廠圖號。UAC 與 Rostec 均記載 1996 年 3 月首飛，日別相差一天，時間軸只取年份。未沿用 Tu-204 首飛紀錄或特種任務型外形。",
+    "yearSource": "https://www.rostec.ru/media/news/samoletu-tu-214-slo-rossiya-prisvoeno-imya-andreya-tupoleva/"
+  },
+  "il963": {
+    "manual": "https://uacrussia.ru/en/aircraft/lineup/civil/il-96-300-i-il-96-400m/",
+    "drawing": "https://www.ecologie.gouv.fr/sites/default/files/documents/2_AEA_TrainingMan_Ed5.pdf#page=106",
+    "photo": "https://commons.wikimedia.org/wiki/File:Aeroflot_Ilyushin_Il-96-300_RA-96007_Mishin.jpg",
+    "year": "1988",
+    "notes": "UAC 合併列出兩型，取 Il-96-300 欄及 1988 年 9 月 28 日首飛紀錄。AEA 地面除冰訓練手冊第 106 頁明列 Il-96 (-300) 三視圖，照片為俄航 RA-96007。未取得原廠結構圖，未使用加長型 Il-96-400M 資料。",
+    "yearSource": "https://uacrussia.ru/ru/aircraft/lineup/civil/il-96-300-i-il-96-400m/"
+  },
+  "b77wsf": {
+    "manual": "https://www.iai.co.il/product/777-300ersf-the-big-twin/",
+    "drawing": "https://www.bigtwinfreighter.com/volume",
+    "photo": "https://www.flightglobal.com/aerospace/first-777-300er-converted-freighter-lifts-off-after-iai-modification/152616.article",
+    "year": "2023",
+    "notes": "IAI 改裝技術介紹與 Big Twin 專案頁的 Dimensions 圖可核對外形，另有主貨門、機身剖面及機組區示意。FlightGlobal 刊載 IAI 首飛照片。取序號 32789 改裝後於 2023 年 3 月 24 日的首飛，排除原客機、777F 與交付日期。未取得改裝工程圖。",
+    "yearSource": "https://cargofacts.com/allposts/freighter-aircraft/iai-completes-777-300ersf-first-flight/"
+  },
+  "e1000ax": {
+    "manual": "https://epicaircraft.com/wp-content/uploads/publications/E1000-AX-Airplane-Flight-Manual.pdf",
+    "drawing": "",
+    "photo": "https://www.jetphotos.com/photo/12250739",
+    "year": "",
+    "notes": "原廠 AX 飛行手冊 SK05003001 修訂 A 的 1.2 節目錄列出三視圖，但公開 PDF 由 1-2 跳至 1-11，缺圖所在的 1-6 頁。照片為 N435AX。原廠確認 2025 年發表與取證，未確認 AX 專屬首飛年。早期 E1000 的 2015 年首飛與 GX 圖面均不沿用。",
+    "yearSource": ""
+  },
+  "pac750": {
+    "manual": "https://www.aviation.govt.nz/assets/aircraft/type-certificates/A-14-Rev-19.pdf#page=9",
+    "drawing": "https://skydiverdriver.com/pdf/PAC-750-POH.pdf#page=18",
+    "photo": "https://750xl.com/zk-epo",
+    "year": "2018",
+    "notes": "紐西蘭民航局型別證明資料表 A-14 第 9 頁列出 750XL-II 的延長前起落架、新升降舵配平片、機翼及動力差異。該站可能要求瀏覽器驗證。只查到早期 750XL 的三視圖。首架 II 型原型機於 2018 年首飛，照片中的 ZK-EPO 是 2022 年 6 月首飛的第二架，2023 年才取證。",
+    "yearSource": "https://750xl.com/zk-epo"
+  },
+  "fireboss": {
+    "manual": "https://www.wipaire.com/wp-content/uploads/2016/10/1002545.pdf",
+    "drawing": "https://fieldair.com.au/wp-content/uploads/2019/07/Fire_Boss_Amphibious_Air_Tractor_Brochure.pdf#page=10",
+    "photo": "https://commons.wikimedia.org/wiki/File:Montenegrian_police_AT-802A_Fire_Boss.jpg",
+    "year": "2002",
+    "notes": "Wipaire 文件 1002545 適用單座 AT-802A Fire Boss。Field Air 型錄第 10 頁有 802F 雙浮筒版三視圖，照片為蒙特內哥羅單座機。Wipaire 記載 Fire Boss 原型機於 2002 年 2 月首飛，區別於陸上 AT-802 與 2003 年初次取證。未取得單一機號的裝配圖。",
+    "yearSource": "https://www.wipaire.com/wp-content/uploads/2017/05/Wipaire-Window-Fall-2014.pdf#page=6"
+  },
+  "md520n": {
+    "manual": "https://www.aviatorsdatabase.com/wp-content/uploads/2013/07/MD-520-Technical-Description.pdf",
+    "drawing": "https://aviadejavu.ru/Images6/AN/AN89-5/29-3.jpg",
+    "photo": "https://www.aeroboek.nl/520/LN-020.HTM",
+    "year": "1990",
+    "notes": "MDHI 技術說明書第 6 頁列外廓尺寸。另附 Air International 1989 年刊載的 MD 520N 早期三視圖，成機細節依 LN-020 的照片核對。未取得量產型完整零件圖。N520NT 於 1990 年 5 月 1 日首飛，1989 年的 N530NT 屬 MD 530N，1991 年為首架量產 520N。",
+    "yearSource": "https://www.aviastar.org/helicopters_eng/mcdonnel-600.php"
+  },
+  "seamax": {
+    "manual": "https://www.manualslib.com/manual/4600933/Seamax-M-22.html",
+    "drawing": "https://ansv.it/wp-content/uploads/2023/07/Final-Report-I-7608.pdf#page=23",
+    "photo": "https://www.ridgeaire.com/catalog/product/all/2014-seamax-m-22-n618ap/",
+    "year": "2000",
+    "notes": "M-22 SW／FW 共用飛行員手冊為第三方收錄。義大利 ANSV 報告第 23 頁圖 1 引用維修手冊三視圖，照片為 N618AP。報告第 5 頁記載 M-22 於 2000 年首飛，2001 年開始生產。未查到 SW 與 FW 各自的首飛年，採 M-22 機型紀錄。",
+    "yearSource": "https://ansv.it/wp-content/uploads/2023/07/Final-Report-I-7608.pdf#page=5"
+  },
+  "stemmes12": {
+    "manual": "https://www.creatrix-ideas.de/wp-content/uploads/L400_912810_00_I2_Aircraft-Flight-Manual-S12.pdf",
+    "drawing": "https://www.creatrix-ideas.de/wp-content/uploads/L400_912810_00_I2_Aircraft-Flight-Manual-S12.pdf#page=31",
+    "photo": "https://www.aerokurier.de/segelflug/doppelsitzer-pilot-report-stemme-s12-twin-voyager/",
+    "year": "2015",
+    "notes": "S12 飛行手冊第 1.8 節（PDF 第 31 頁）含三視圖及後視圖，實照來自 aerokurier 試飛報導。德文與英文百科均記載 S12 於 2015 年首飛，原廠沿革只確認同年公開亮相，未查到原廠首飛日。2016 年為歐洲取證年。未混用 S10、S12-G 或短翼版。",
+    "yearSource": "https://de.wikipedia.org/wiki/Stemme_S12"
+  }
+}

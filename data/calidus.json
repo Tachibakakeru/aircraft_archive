@@ -1,0 +1,277 @@
+{
+  "interior": "ga",
+  "title": "AutoGyro Calidus",
+  "sub": {
+    "zh": "點選機體部位查看解說",
+    "en": "Select a part to explore",
+    "ja": "部位を選んで解説を表示"
+  },
+  "sources": [
+    "https://www.auto-gyro.com/wp-content/uploads/2023/downloads/POH/Calidus/POH%20Calidus%20912%20914%20Version%204.1%20english.pdf",
+    "https://www.auto-gyro.com/wp-content/uploads/2023/downloads/POH/Calidus/POH%20Calidus%20912%20914%20Version%204.1%20english.pdf#page=16",
+    "https://www.jetphotos.com/photo/11320366",
+    "https://auto-gyro.com/wp-content/uploads/2023/07/Brochure-Calidus-2023.pdf",
+    "https://auto-gyro.com/wp-content/uploads/2023/03/POH_CD_3.1_EN.pdf#page=17"
+  ],
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ],
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "en": "Overall profile",
+      "summary": {
+        "zh": "串列雙座自轉旋翼機，三葉電動變距推進槳提供前進推力。二葉定距旋翼經預旋與滑跑後靠氣流自轉，無法原地垂直起飛。",
+        "en": "A tandem gyroplane with an electric variable-pitch three-blade pusher. The fixed-pitch two-blade rotor autorotates in flight. Takeoff requires a ground roll.",
+        "ja": "電動可変ピッチの3枚羽根推進式プロペラを備えるタンデム複座機。固定ピッチの2枚ローターは飛行中に自転する。離陸には地上滑走が必要。"
+      },
+      "fact": {
+        "zh": "依公開資料製作，座艙配置及可動範圍為教學示意，非飛行或維修依據。",
+        "en": "Educational reconstruction. Equipment fit and motion ranges are illustrative only.",
+        "ja": "公開資料を基にした解説模型です。装備と可動範囲は一例です。"
+      },
+      "specs": [
+        [
+          "全長",
+          "4.78 m"
+        ],
+        [
+          "主旋翼直徑",
+          "8.4 m"
+        ],
+        [
+          "機高",
+          "2.77 m"
+        ]
+      ],
+      "images": [],
+      "bullets": []
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "Calidus Moving Map Landscape · analogue。可直接拖曳操縱件，再切換至機外查看動作。",
+        "en": "Calidus Moving Map Landscape · analogue. Drag a control and return to the exterior to inspect its effect.",
+        "ja": "Calidus Moving Map Landscape · analogue。操縦装置をドラッグし、機外表示で動きを確認できます。"
+      },
+      "fact": {
+        "zh": "串列雙座自轉旋翼機，三葉電動變距推進槳提供前進推力。二葉定距旋翼經預旋與滑跑後靠氣流自轉，無法原地垂直起飛。",
+        "en": "A tandem gyroplane with an electric variable-pitch three-blade pusher. The fixed-pitch two-blade rotor autorotates in flight. Takeoff requires a ground roll.",
+        "ja": "電動可変ピッチの3枚羽根推進式プロペラを備えるタンデム複座機。固定ピッチの2枚ローターは飛行中に自転する。離陸には地上滑走が必要。"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "en": "Cockpit windows",
+      "summary": {
+        "zh": "從 AutoGyro Calidus 的機鼻斜前方觀察風擋輪廓，再從座艙比較窗柱遮擋。",
+        "en": "Compare the glazing on the AutoGyro Calidus from the nose quarter and pilot view.",
+        "ja": "AutoGyro Calidus の前面窓と窓柱を機首斜め前と操縦席から比較します。"
+      },
+      "fact": {
+        "zh": "左鉸單片座艙罩",
+        "en": "One-piece canopy · left hinges",
+        "ja": "左ヒンジ一体キャノピー"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎",
+        "en": "Engines",
+        "ja": "エンジン"
+      },
+      "en": "Engines",
+      "summary": {
+        "zh": "1 具 Rotax 914 UL。",
+        "en": "1 × Rotax 914 UL.",
+        "ja": "Rotax 914 UL を 1 基搭載。"
+      },
+      "fact": {
+        "zh": "後推槳電動變距",
+        "en": "Electric pusher pitch",
+        "ja": "推進プロペラ電動ピッチ"
+      },
+      "specs": [
+        [
+          "型號",
+          "Rotax 914 UL"
+        ],
+        [
+          "數量",
+          "1"
+        ]
+      ],
+      "images": [],
+      "bullets": []
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "長度參考值 4.78 m，座位資料為 2。",
+        "en": "Reference length 4.78 m. Seating reference: 2.",
+        "ja": "長さの参考値は 4.78 m。座席例は 2。"
+      },
+      "fact": {
+        "zh": "串列雙座自轉旋翼機，三葉電動變距推進槳提供前進推力。二葉定距旋翼經預旋與滑跑後靠氣流自轉，無法原地垂直起飛。",
+        "en": "A tandem gyroplane with an electric variable-pitch three-blade pusher. The fixed-pitch two-blade rotor autorotates in flight. Takeoff requires a ground roll.",
+        "ja": "電動可変ピッチの3枚羽根推進式プロペラを備えるタンデム複座機。固定ピッチの2枚ローターは飛行中に自転する。離陸には地上滑走が必要。"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    },
+    "wing": {
+      "name": {
+        "zh": "主旋翼",
+        "en": "Main rotor",
+        "ja": "主回転翼"
+      },
+      "en": "Main rotor",
+      "summary": {
+        "zh": "串列雙座自轉旋翼機，三葉電動變距推進槳提供前進推力。二葉定距旋翼經預旋與滑跑後靠氣流自轉，無法原地垂直起飛。",
+        "en": "A tandem gyroplane with an electric variable-pitch three-blade pusher. The fixed-pitch two-blade rotor autorotates in flight. Takeoff requires a ground roll.",
+        "ja": "電動可変ピッチの3枚羽根推進式プロペラを備えるタンデム複座機。固定ピッチの2枚ローターは飛行中に自転する。離陸には地上滑走が必要。"
+      },
+      "fact": {
+        "zh": "旋翼頭左右傾 · 旋翼頭前後傾 · 蹺蹺板鉸 · 示意",
+        "en": "Head roll · Head fore/aft · Teeter hinge · demo",
+        "ja": "ローターヘッド左右傾斜 · ローターヘッド前後傾斜 · シーソー軸・模式"
+      },
+      "specs": [
+        [
+          "主旋翼直徑",
+          "8.4 m"
+        ]
+      ],
+      "images": [],
+      "bullets": []
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "Vertical stabilizer",
+      "summary": {
+        "zh": "機高參考值 2.77 m。從後方觀察偏航控制。",
+        "en": "Height 2.77 m. Inspect yaw control from aft.",
+        "ja": "高さは 2.77 m。後方からヨー制御を確認します。"
+      },
+      "fact": {
+        "zh": "方向舵與前輪",
+        "en": "Rudder and nosewheel",
+        "ja": "方向舵と前輪"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "Horizontal stabilizer",
+      "summary": {
+        "zh": "從側面檢視尾翼相對機身的位置與安裝角。",
+        "en": "Inspect the tailplane height and incidence from the side.",
+        "ja": "横から尾翼の位置と取付角を確認します。"
+      },
+      "fact": {
+        "zh": "串列雙座自轉旋翼機，三葉電動變距推進槳提供前進推力。二葉定距旋翼經預旋與滑跑後靠氣流自轉，無法原地垂直起飛。",
+        "en": "A tandem gyroplane with an electric variable-pitch three-blade pusher. The fixed-pitch two-blade rotor autorotates in flight. Takeoff requires a ground roll.",
+        "ja": "電動可変ピッチの3枚羽根推進式プロペラを備えるタンデム複座機。固定ピッチの2枚ローターは飛行中に自転する。離陸には地上滑走が必要。"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "固定式支撐結構，離地後保持在原位。",
+        "en": "The fixed landing gear remains extended in flight.",
+        "ja": "離陸後も固定脚はそのままです。"
+      },
+      "fact": {
+        "zh": "機輪 · 方向舵與前輪",
+        "en": "Wheels · Rudder and nosewheel",
+        "ja": "車輪 · 方向舵と前輪"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    }
+  },
+  "specifications": {
+    "機組員與載客": [
+      [
+        "座位示例",
+        "2"
+      ]
+    ],
+    "尺寸": [
+      [
+        "全長",
+        "4.78 m"
+      ],
+      [
+        "主旋翼直徑",
+        "8.4 m"
+      ],
+      [
+        "機高",
+        "2.77 m"
+      ]
+    ],
+    "發動機": [
+      [
+        "型號",
+        "Rotax 914 UL"
+      ],
+      [
+        "數量",
+        "1"
+      ]
+    ]
+  }
+}

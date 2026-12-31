@@ -1,0 +1,201 @@
+[
+  {
+    "id": "slinghw",
+    "base": "p2010",
+    "ibase": "slingtsi",
+    "maker": "Sling Aircraft",
+    "type": "Sling High Wing",
+    "icao": "SLH4",
+    "L": 7.193,
+    "S": 9.54,
+    "H": 2.83,
+    "seats": "4",
+    "engine": "Rotax 916 iS",
+    "N": 1,
+    "B": 4,
+    "color": "1779a9",
+    "suite": "Garmin G3X Touch",
+    "summary": {
+      "zh": "四座懸臂高翼套件機，寬側門向前鉸接，採四葉恆速槳。",
+      "en": "A four-seat kitplane with a cantilever high wing, forward-hinged doors and a four-blade constant-speed propeller.",
+      "ja": "片持ち高翼の4座キット機。前ヒンジの大型ドアと4翅定速プロペラを備える。"
+    },
+    "notes": "2026 型錄列 7.193 m、916 iS、四葉 DUC，網站另列 7.4 m。取三輪式與雙側前鉸門。翼身接合、尾段截面及行李口位置按照片近似，未取得原廠結構站位。",
+    "sources": [
+      "https://slingaircraft.com/wp-content/uploads/2026/04/Sling-HW-Brochure-2026.pdf",
+      "https://slingaircraft.com/aircraft/sling-hw/",
+      "https://www.kitplanes.com/sling-high-wing/"
+    ]
+  },
+  {
+    "id": "vl3",
+    "base": "pmentor",
+    "ibase": "rv14",
+    "maker": "JMB Aircraft",
+    "type": "VL3 Evolution",
+    "icao": "VL3",
+    "L": 6.24,
+    "S": 8.44,
+    "H": 2.05,
+    "seats": "2",
+    "engine": "Rotax 915 iS",
+    "N": 1,
+    "B": 4,
+    "color": "ad2342",
+    "suite": "Garmin G3X Touch",
+    "summary": {
+      "zh": "雙座複材低翼機，採前翻艙罩與可收放前三點起落架。",
+      "en": "Two-seat composite low-wing aircraft with a forward-tilting canopy and retractable tricycle gear.",
+      "ja": "複合材製の低翼複座機。前開きキャノピーと引込式前輪式降着装置を備える。"
+    },
+    "notes": "尺寸採 JMB 915 型錄，四葉槳參照 KiwiFlyer 試飛機，前翻罩與右升降舵配平參照 VL-3E-1 手冊。輪艙、輪架與門序借用 Arrow III，未取得 915 原廠收輪運動圖；面板為選裝示意。",
+    "sources": [
+      "https://www.jmbaircraft.com/en/vl3",
+      "https://persianaviator.com/wp-content/uploads/2022/08/JMB_Brochures-Aircraft_2022_V8_final.pdf",
+      "https://laikair.be/wp-content/uploads/2021/03/POH_VL-3E-1.pdf",
+      "https://www.kiwiflyer.co.nz/KiwiFlyer-Issue-90-Complete.pdf#page=9"
+    ]
+  },
+  {
+    "id": "husky",
+    "base": "xcub",
+    "ibase": "xcub",
+    "maker": "Aviat",
+    "type": "Husky A-1C-180",
+    "icao": "HUSK",
+    "L": 6.883,
+    "S": 10.82,
+    "H": 2.261,
+    "seats": "2",
+    "engine": "Lycoming O-360-A1P",
+    "N": 1,
+    "B": 2,
+    "color": "ea9b15",
+    "suite": "Garmin G500 TXi / GTN 750",
+    "summary": {
+      "zh": "串列高翼尾輪機，180 匹馬力型配雙葉恆速槳及大展長襟翼。",
+      "en": "A tandem high-wing taildragger with a 180 hp engine, two-blade constant-speed propeller and long-span flaps.",
+      "ja": "180馬力の高翼タンデム機。尾輪式で、2翅定速プロペラと長いフラップを備える。"
+    },
+    "notes": "Aviat 列 35 呎 6 吋翼展、76 吋 Hartzell，英國代理列高 7 呎 5 吋及 60% 半富勒襟翼。取選配 TXi 與大輪，襟翼後移、輪架避震及布面肋條近似，未取得原廠鉸點。",
+    "sources": [
+      "https://aviataircraft.com/husky-180hp/",
+      "https://aviataircraft.co.uk/husky/",
+      "https://hartzellprop.com/products/top-prop/other/aviat-husky-1-thru-a-1c-180-and-a-1c-200/"
+    ]
+  },
+  {
+    "id": "gb1",
+    "base": "extrang",
+    "ibase": "extrang",
+    "maker": "Game Composites",
+    "type": "GB1 GameBird",
+    "icao": "GB1",
+    "L": 6.9,
+    "S": 7.7,
+    "H": 2.56,
+    "seats": "2",
+    "engine": "Lycoming AEIO-580-B1A",
+    "N": 1,
+    "B": 4,
+    "color": "c62834",
+    "suite": "Garmin G3X / G5",
+    "summary": {
+      "zh": "碳纖維串列特技機，後座主駕，配四葉 MT 恆速槳及長副翼。",
+      "en": "A carbon-fibre tandem aerobatic aircraft with a rear pilot station, four-blade MT propeller and long ailerons.",
+      "ja": "後席を主操縦席とする炭素繊維製タンデム曲技機。MT製4翅定速プロペラと長い補助翼を備える。"
+    },
+    "notes": "採 EASA A.610 的 6.90 × 7.70 × 2.56 m，AFM 三視另標 7.25 m，槳徑 1.9 m。選雙座罩，無襟翼。停機俯仰、進氣道與鉸鏈行程按照片近似，未取得模具截面。",
+    "sources": [
+      "https://game.aero/gb1-gamebird/",
+      "https://www.easa.europa.eu/en/downloads/22400/en",
+      "https://www.thrustflight.com/wp-content/uploads/2026/04/gamebird-flight-manual.pdf",
+      "https://aopa.org/go-fly/aircraft-and-ownership/aircraft-guide/aircraft/gb1-gamebird"
+    ]
+  },
+  {
+    "id": "fdf2",
+    "base": "p2010",
+    "ibase": "pmentor",
+    "maker": "Flight Design",
+    "type": "F2",
+    "icao": "FDF2",
+    "L": 6.86,
+    "S": 9.872,
+    "H": 2.68,
+    "seats": "2",
+    "engine": "Rotax 912 iS",
+    "N": 1,
+    "B": 3,
+    "color": "159caa",
+    "suite": "Garmin G3X Touch",
+    "summary": {
+      "zh": "並列雙座複材高翼機，採上掀側門、彎曲翼梢與獨立升降舵。",
+      "en": "A two-seat composite high-wing aircraft with gull-wing doors, sculpted winglets and a separate elevator.",
+      "ja": "上開きドア、曲線状のウイングレットと独立した昇降舵を備える並列複座の複合材高翼機。"
+    },
+    "notes": "尺寸依 F2 CS23 型錄三視圖，三葉槳依實機照片，固定平尾與獨立升降舵參照 F2-LSA 維修手冊。未取得翼梢專利曲面及門撐幾何，翼端、氣桿、座椅和中心操縱台近似。",
+    "sources": [
+      "https://flightdesign.com/flightdesignf2",
+      "https://www.flightdesign.fr/images/pdf/flight-design/F2_CS23_IFR_FR_2022.pdf",
+      "https://flightdesignusa.com/wp-content/uploads/2022/11/F2-MM-Rev-00.pdf",
+      "https://www.flyer.co.uk/wp-content/uploads/2022/03/April-2022-V2.pdf#page=28"
+    ]
+  },
+  {
+    "id": "p2002",
+    "base": "pmentor",
+    "ibase": "pmentor",
+    "maker": "Tecnam",
+    "type": "P2002 Sierra MkII",
+    "icao": "SIRA",
+    "L": 6.63,
+    "S": 8.6,
+    "H": 2.4,
+    "seats": "2",
+    "engine": "Rotax 912 ULS2",
+    "N": 1,
+    "B": 2,
+    "color": "2553a4",
+    "suite": "Garmin G3X Touch",
+    "summary": {
+      "zh": "並列雙座低翼機，後滑艙罩下配置雙螢幕，尾部使用全動平尾。",
+      "en": "A two-seat low-wing aircraft with twin displays under a sliding canopy and an all-moving stabilator.",
+      "ja": "並列複座の低翼機。後方にスライドするキャノピー、デュアルディスプレイと全遊動式水平尾翼を備える。"
+    },
+    "notes": "採原廠 MkII 尺寸與 912 ULS2、雙葉可變距槳、雙 G3X 組合。型錄確認滑罩、開縫襟翼與全動平尾。未取得 MkII 精確翼型、滑軌或整流罩剖面。",
+    "sources": [
+      "https://tecnam.com/aircraft/p2002-sierra-mkii/",
+      "https://tecnam.com/wp-content/uploads/2020/11/SierraMkII-EU-600kg-201111-W.pdf"
+    ]
+  },
+  {
+    "id": "rv8",
+    "base": "extrang",
+    "ibase": "extrang",
+    "maker": "Van’s Aircraft",
+    "type": "RV-8",
+    "icao": "RV8",
+    "L": 6.401,
+    "S": 7.01,
+    "H": 1.702,
+    "seats": "2",
+    "engine": "Lycoming IO-360",
+    "N": 1,
+    "B": 2,
+    "color": "b93224",
+    "suite": "Garmin G3X Touch",
+    "summary": {
+      "zh": "尾輪型串列套件機，前座主駕，固定風擋後方為滑動艙罩。",
+      "en": "A tandem tailwheel kitplane flown from the front seat, with a sliding canopy behind a fixed windscreen.",
+      "ja": "前席から操縦する尾輪式タンデムキット機。固定風防の後ろにスライド式キャノピーを備える。"
+    },
+    "notes": "採 Van’s 對照表 RV-8 尾輪型 21 × 23 呎、高 5 呎 7 吋。固定風擋、滑罩、前行李艙依 Kitplanes。選配雙葉槳與 G3X；自製機儀表各異，未取得原廠裝配圖，座艙框及行李艙蓋示意。",
+    "sources": [
+      "https://www.vansaircraft.com/rv-8/",
+      "https://www.vansaircraft.com/wp-content/uploads/2019/01/3-9FLY-2-19-screen.pdf",
+      "https://www.kitplanes.com/how-the-rv-8-came-to-be/",
+      "https://www.garmin.com/en-US/blog/aviation/eaa-airventure-oshkosh-2018-vans-rv-8/"
+    ]
+  }
+]

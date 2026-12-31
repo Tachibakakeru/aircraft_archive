@@ -50,8 +50,12 @@ def interior(path, poses=None):
         return obj
 
     def material(name, color):
-        if name not in mats:
-            m = mats[name] = bpy.data.materials.new(name)
+        # A trim plate and a display can share their name suffix while
+        # using different finishes. Retain both colours in portable files.
+        color = tuple(color) + ((1.0,) if len(color)==3 else ())
+        key = (name,color)
+        if key not in mats:
+            m = mats[key] = bpy.data.materials.new(name)
             m.diffuse_color = color
             m.use_nodes = True
             p = m.node_tree.nodes.get('Principled BSDF')
@@ -66,7 +70,7 @@ def interior(path, poses=None):
             if name.startswith('LCD') or name in ('cream', 'lamp', 'cyan', 'green', 'amber'):
                 p.inputs['Emission Color'].default_value = color
                 p.inputs['Emission Strength'].default_value = .75
-        return mats[name]
+        return mats[key]
 
     signed = {'ailerons','yaw','steer','rudder'}
     if data.get('ga') or data.get('archive') or data.get('refit548') or data.get('deck550'):

@@ -168,7 +168,9 @@ const FlightControls=(()=>{
           signs[key]=Math.sign(up);
           break;
         case "elevators":
-          if(parent?.channel!==key)signs[key]=Math.sign(up);
+          // A positive aft command tilts the rotor mast aft (-X). The disc
+          // does not act like the trailing edge of a horizontal stabilizer.
+          if(parent?.channel!==key)signs[key]=Math.sign(model.meta?.gyroplane ? -up : up);
           break;
         case "rudder":
           if(parent?.channel!==key && !/fork|tiller/i.test(s.id))signs[key]=Math.sign(right);
@@ -217,7 +219,7 @@ const FlightControls=(()=>{
     // forward for right rudder, regardless of overhead or floor pivots.
     // Pair tandem seats by depth first. Sorting only by width interleaves
     // the front and rear pedals in gliders and tandem trainers.
-    const pedals=cabin.rig.filter(j=>j.channel==="rudder"||j.channel==="yaw")
+    const pedals=cabin.rig.filter(j=>(j.channel==="rudder"||j.channel==="yaw")&&!/needle|tape bugs/i.test(j.id))
       .sort((a,b)=>a.pv[2]-b.pv[2] || a.pv[0]-b.pv[0]);
     if(pedals.length===2||pedals.length===4)
       pedals.forEach((joint,i)=>{joint.foot=i%2?1:-1;});

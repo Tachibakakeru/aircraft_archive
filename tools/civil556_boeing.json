@@ -1,0 +1,164 @@
+[
+  {
+    "id": "b731",
+    "base": "b736",
+    "ibase": "b736",
+    "maker": "Boeing",
+    "type": "737-100",
+    "icao": "B731",
+    "L": 28.65,
+    "S": 28.35,
+    "H": 11.23,
+    "seats": "103–118",
+    "engine": "Pratt & Whitney JT8D-7",
+    "N": 2,
+    "B": 0,
+    "color": "164475",
+    "summary": {
+      "zh": "初代短機身以六座一排配置客艙，兩具細長的 JT8D 緊貼翼下。",
+      "en": "The short original seats six abreast, with two slender JT8Ds tucked under the wings.",
+      "ja": "初代の短い胴体に横6席を配置し、細長いJT8Dを主翼直下に装備。"
+    },
+    "sources": [
+      "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf#page=30",
+      "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf#page=38",
+      "https://commons.wikimedia.org/wiki/File:Lufthansa_Boeing_737-100_in_Zurich_1981.jpg",
+      "https://www.faa.gov/lessons_learned/transport_airplane/accidents/C-FPWC",
+      "https://commons.wikimedia.org/wiki/File:Boeing_737-200_Cockpit_(6030766901).jpg",
+      "https://www.aircraftrecognitionguide.com/boeing-737",
+      "https://studylib.net/doc/27119724/the-boeing-737-technical-guide-",
+      "https://www.scribd.com/document/406350326/B737-200-L3-ATA-70-80-Power-Plant-JT8D-pdf"
+    ],
+    "suite": "737 Original · ADI / HSI",
+    "notes": "波音 D6-58325-6 Rev E §2.2–2.4，機高取空機離地表，座數取圖示配置。軸距 10.46 m、平尾展長 10.97 m。採代表性後期反推外形，未取得該架早期反推改裝紀錄。 座艙為指針儀表示意，3+3 客艙為展示區段。未取得原廠曲面、窗位站表、完整機構圖及特定機號內裝；窗列、鉸鏈、襟翼滑軌、輪艙和儀表讀值為近似。 初代飛控分組參照同系列機構，JT8D 採後期斗式反推，依 FAA 的 737-275 圖文重建後移與合攏，參考 737 技術資料採左右鏡像、相對垂直方向偏轉 35° 的安裝方式。尾管輪廓、四連桿尺寸、襟翼滑軌站位與動作時序為近似。風扇葉數、維修罩開角與座椅配色為展示設定。"
+  },
+  {
+    "id": "b732",
+    "base": "b736",
+    "ibase": "b737",
+    "maker": "Boeing",
+    "type": "737-200",
+    "icao": "B732",
+    "L": 30.53,
+    "S": 28.35,
+    "H": 11.23,
+    "seats": "115–130",
+    "engine": "Pratt & Whitney JT8D-9A",
+    "N": 2,
+    "B": 0,
+    "color": "973B24",
+    "summary": {
+      "zh": "機翼前後各加長一段，保留窄長短艙，尾管兩片反推斗可向後合攏。",
+      "en": "Plugs fore and aft of the wing extend the cabin. Twin buckets close behind each JT8D exhaust.",
+      "ja": "主翼の前後で胴体を延長。JT8Dの排気口後方で上下の逆推力扉が閉じる。"
+    },
+    "sources": [
+      "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf#page=31",
+      "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf#page=39",
+      "https://commons.wikimedia.org/wiki/File:Ryanair.b737-200.ei-cnv.bristol.arp.jpg",
+      "https://www.faa.gov/lessons_learned/transport_airplane/accidents/C-FPWC",
+      "https://commons.wikimedia.org/wiki/File:Boeing_737-200_Cockpit_(6030766901).jpg",
+      "https://www.aircraftrecognitionguide.com/boeing-737",
+      "https://studylib.net/doc/27119724/the-boeing-737-technical-guide-",
+      "https://www.scribd.com/document/406350326/B737-200-L3-ATA-70-80-Power-Plant-JT8D-pdf"
+    ],
+    "suite": "737 Original · ADI / HSI",
+    "notes": "波音 D6-58325-6 Rev E §2.2–2.4，機高取空機離地表，座數取圖示配置。客機軸距 11.38 m。FAA 的 737-275 案例記載 JT8D-9A 斗式反推；未含貨運改型、砂石跑道套件。 座艙為指針儀表示意，3+3 客艙為展示區段。未取得原廠曲面、窗位站表、完整機構圖及特定機號內裝；窗列、鉸鏈、襟翼滑軌、輪艙和儀表讀值為近似。 初代飛控分組參照同系列機構，JT8D 採後期斗式反推，依 FAA 的 737-275 圖文重建後移與合攏，參考 737 技術資料採左右鏡像、相對垂直方向偏轉 35° 的安裝方式。尾管輪廓、四連桿尺寸、襟翼滑軌站位與動作時序為近似。風扇葉數、維修罩開角與座椅配色為展示設定。"
+  },
+  {
+    "id": "b733",
+    "base": "b736",
+    "ibase": "b738",
+    "maker": "Boeing",
+    "type": "737-300",
+    "icao": "B733",
+    "L": 33.4,
+    "S": 28.88,
+    "H": 11.07,
+    "seats": "128–149",
+    "engine": "CFM International CFM56-3",
+    "N": 2,
+    "B": 0,
+    "color": "215D75",
+    "summary": {
+      "zh": "經典系列首型將 CFM56 前移，進氣口下緣削平以保留離地間隙。",
+      "en": "The first Classic moved its CFM56s forward and flattened the lower inlet contour for ground clearance.",
+      "ja": "クラシック初号型。CFM56を前方に出し、吸気口の下を平らにして地上高を確保。"
+    },
+    "sources": [
+      "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf#page=32",
+      "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf#page=44",
+      "https://commons.wikimedia.org/wiki/File:Lufthansa_733_D-ABEC.JPG",
+      "https://www.boeing.com/content/dam/boeing/boeingdotcom/company/about_bca/startup/pdf/historical/737-classic-passenger.pdf#page=41",
+      "https://www.aircraftrecognitionguide.com/boeing-737",
+      "https://boredaviator.com/wp-content/uploads/2025/03/B737-300-FCOM-.pdf#page=1020",
+      "https://www.scribd.com/document/676880085/B737-3-27-B1"
+    ],
+    "suite": "737 Classic · EFIS (EADI / EHSI)",
+    "notes": "波音 D6-58325-6 Rev E §2.2–2.4，機高取空機離地表，座數取圖示配置。軸距 12.45 m，進氣口距機鼻 11.00 m。採無翼梢小翼、選裝 EFIS 的配置。 座艙為上下雙 CRT 與輔助圓錶示意，3+3 客艙為展示區段。未取得原廠曲面、窗位站表、完整機構圖及特定機號內裝；窗列、鉸鏈、襟翼滑軌、輪艙和儀表讀值為近似。 依 737-300 飛行手冊的三段縫翼和三開縫襟翼配置，前、主、後段以簡化連桿表示；CRT 沿用網站通用顯示內容。風扇葉數、維修罩開角與座椅配色為展示設定。"
+  },
+  {
+    "id": "b734",
+    "base": "b736",
+    "ibase": "b739",
+    "maker": "Boeing",
+    "type": "737-400",
+    "icao": "B734",
+    "L": 36.4,
+    "S": 28.88,
+    "H": 11.07,
+    "seats": "146–168",
+    "engine": "CFM International CFM56-3",
+    "N": 2,
+    "B": 0,
+    "color": "354783",
+    "summary": {
+      "zh": "經典系列最長的機身在每側設兩道翼上出口，後機腹下方裝有防擦尾裝置。",
+      "en": "The longest Classic has two overwing exits per side and a tail skid beneath the aft fuselage.",
+      "ja": "クラシック最長の胴体に片側2か所の翼上非常口と後部胴体下面のテールスキッドを装備。"
+    },
+    "sources": [
+      "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf#page=34",
+      "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf#page=45",
+      "https://commons.wikimedia.org/wiki/File:Britair.b737-400.g-docp.arp.jpg",
+      "https://www.boeing.com/content/dam/boeing/boeingdotcom/company/about_bca/startup/pdf/historical/737-classic-passenger.pdf#page=41",
+      "https://www.aircraftrecognitionguide.com/boeing-737",
+      "https://boredaviator.com/wp-content/uploads/2025/03/B737-300-FCOM-.pdf#page=1020",
+      "https://www.scribd.com/document/676880085/B737-3-27-B1"
+    ],
+    "suite": "737 Classic · EFIS (EADI / EHSI)",
+    "notes": "波音 D6-58325-6 Rev E §2.2–2.4，機高取空機離地表，座數取圖示配置。軸距 14.27 m，進氣口距機鼻 12.55 m。翼上雙出口，尾橇以外形表現，未模擬吸能行程。 座艙為上下雙 CRT 與輔助圓錶示意，3+3 客艙為展示區段。未取得原廠曲面、窗位站表、完整機構圖及特定機號內裝；窗列、鉸鏈、襟翼滑軌、輪艙和儀表讀值為近似。 依 737-300 飛行手冊的三段縫翼和三開縫襟翼配置，前、主、後段以簡化連桿表示；CRT 沿用網站通用顯示內容。風扇葉數、維修罩開角與座椅配色為展示設定。"
+  },
+  {
+    "id": "b735",
+    "base": "b736",
+    "ibase": "b736",
+    "maker": "Boeing",
+    "type": "737-500",
+    "icao": "B735",
+    "L": 31.01,
+    "S": 28.88,
+    "H": 11.07,
+    "seats": "108–132",
+    "engine": "CFM International CFM56-3",
+    "N": 2,
+    "B": 0,
+    "color": "12675F",
+    "summary": {
+      "zh": "經典系列的短機身型配備 CFM56，平尾展長與較長的兩型相同。",
+      "en": "The short Classic pairs CFM56 engines with the same tailplane span as the two longer variants.",
+      "ja": "短胴のクラシック。CFM56を搭載し、水平尾翼の幅は長胴の2型と共通。"
+    },
+    "sources": [
+      "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf#page=35",
+      "https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737CL_REV_E.pdf#page=46",
+      "https://commons.wikimedia.org/wiki/File:Pulkovo.b737-500.ei-cdh.arp.jpg",
+      "https://www.boeing.com/content/dam/boeing/boeingdotcom/company/about_bca/startup/pdf/historical/737-classic-passenger.pdf#page=41",
+      "https://www.aircraftrecognitionguide.com/boeing-737",
+      "https://boredaviator.com/wp-content/uploads/2025/03/B737-300-FCOM-.pdf#page=1020",
+      "https://www.scribd.com/document/676880085/B737-3-27-B1"
+    ],
+    "suite": "737 Classic · EFIS (EADI / EHSI)",
+    "notes": "波音 D6-58325-6 Rev E §2.2–2.4，機高取空機離地表，座數取圖示配置。軸距 11.07 m，進氣口距機鼻 9.35 m。採無翼梢小翼的客機，未還原特定航空公司改裝。 座艙為上下雙 CRT 與輔助圓錶示意，3+3 客艙為展示區段。未取得原廠曲面、窗位站表、完整機構圖及特定機號內裝；窗列、鉸鏈、襟翼滑軌、輪艙和儀表讀值為近似。 依 737-300 飛行手冊的三段縫翼和三開縫襟翼配置，前、主、後段以簡化連桿表示；CRT 沿用網站通用顯示內容。風扇葉數、維修罩開角與座椅配色為展示設定。"
+  }
+]

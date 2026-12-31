@@ -1,0 +1,302 @@
+{
+  "interior": "ga",
+  "title": "Seamax M-22",
+  "sub": {
+    "zh": "點選機體部位查看解說",
+    "en": "Select a part to explore",
+    "ja": "部位を選んで解説を表示"
+  },
+  "sources": [
+    "https://www.manualslib.com/manual/4600933/Seamax-M-22.html",
+    "https://ansv.it/wp-content/uploads/2023/07/Final-Report-I-7608.pdf#page=23",
+    "https://www.ridgeaire.com/catalog/product/all/2014-seamax-m-22-n618ap/",
+    "https://ansv.it/wp-content/uploads/2023/07/Final-Report-I-7608.pdf#page=5",
+    "https://www.seamaxaircraft.com/specifications",
+    "https://www.ridgeaire.com/uploads/catalog/68d411269babd.pdf",
+    "https://manualzz.com/doc/html/40409881/airmax-m-22-seaplane-aircraft-maintenance-manual",
+    "https://www.aircraft.com/aircraft/190400545/2015-airmax-seamax-m22"
+  ],
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ],
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "en": "Overall profile",
+      "summary": {
+        "zh": "高翼下方的小浮筒維持水上橫向平衡，三葉推進槳位於並排座艙後方。",
+        "en": "Small floats beneath the high wing steady the hull on water. A three-blade pusher sits behind the two seats.",
+        "ja": "高翼下の補助フロートが水上で姿勢を保ち、並列複座の後方で3枚羽根の推進式プロペラが回る。"
+      },
+      "fact": {
+        "zh": "依公開資料製作，座艙配置及可動範圍為教學示意，非飛行或維修依據。",
+        "en": "Educational reconstruction. Equipment fit and motion ranges are illustrative only.",
+        "ja": "公開資料を基にした解説模型です。装備と可動範囲は一例です。"
+      },
+      "specs": [
+        [
+          "全長",
+          "6.045 m"
+        ],
+        [
+          "翼展",
+          "10.08 m"
+        ],
+        [
+          "機高",
+          "1.905 m"
+        ]
+      ],
+      "images": [],
+      "bullets": []
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "M-22 · EFIS / analog。可直接拖曳操縱件，再切換至機外查看動作。",
+        "en": "M-22 · EFIS / analog. Drag a control and return to the exterior to inspect its effect.",
+        "ja": "M-22 · EFIS / analog。操縦装置をドラッグし、機外表示で動きを確認できます。"
+      },
+      "fact": {
+        "zh": "高翼下方的小浮筒維持水上橫向平衡，三葉推進槳位於並排座艙後方。",
+        "en": "Small floats beneath the high wing steady the hull on water. A three-blade pusher sits behind the two seats.",
+        "ja": "高翼下の補助フロートが水上で姿勢を保ち、並列複座の後方で3枚羽根の推進式プロペラが回る。"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "en": "Cockpit windows",
+      "summary": {
+        "zh": "從 Seamax M-22 的機鼻斜前方觀察風擋輪廓，再從座艙比較窗柱遮擋。",
+        "en": "Compare the glazing on the Seamax M-22 from the nose quarter and pilot view.",
+        "ja": "Seamax M-22 の前面窓と窓柱を機首斜め前と操縦席から比較します。"
+      },
+      "fact": {
+        "zh": "座艙罩",
+        "en": "Canopy",
+        "ja": "キャノピー"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎",
+        "en": "Engines",
+        "ja": "エンジン"
+      },
+      "en": "Engines",
+      "summary": {
+        "zh": "1 具 Rotax 912 ULS。",
+        "en": "1 × Rotax 912 ULS.",
+        "ja": "Rotax 912 ULS を 1 基搭載。"
+      },
+      "fact": {
+        "zh": "高翼下方的小浮筒維持水上橫向平衡，三葉推進槳位於並排座艙後方。",
+        "en": "Small floats beneath the high wing steady the hull on water. A three-blade pusher sits behind the two seats.",
+        "ja": "高翼下の補助フロートが水上で姿勢を保ち、並列複座の後方で3枚羽根の推進式プロペラが回る。"
+      },
+      "specs": [
+        [
+          "型號",
+          "Rotax 912 ULS"
+        ],
+        [
+          "數量",
+          "1"
+        ]
+      ],
+      "images": [],
+      "bullets": []
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "長度參考值 6.045 m，座位資料為 2。",
+        "en": "Reference length 6.045 m. Seating reference: 2.",
+        "ja": "長さの参考値は 6.045 m。座席例は 2。"
+      },
+      "fact": {
+        "zh": "高翼下方的小浮筒維持水上橫向平衡，三葉推進槳位於並排座艙後方。",
+        "en": "Small floats beneath the high wing steady the hull on water. A three-blade pusher sits behind the two seats.",
+        "ja": "高翼下の補助フロートが水上で姿勢を保ち、並列複座の後方で3枚羽根の推進式プロペラが回る。"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "高翼下方的小浮筒維持水上橫向平衡，三葉推進槳位於並排座艙後方。",
+        "en": "Small floats beneath the high wing steady the hull on water. A three-blade pusher sits behind the two seats.",
+        "ja": "高翼下の補助フロートが水上で姿勢を保ち、並列複座の後方で3枚羽根の推進式プロペラが回る。"
+      },
+      "fact": {
+        "zh": "襟翼 · 副翼",
+        "en": "Flaps · Ailerons",
+        "ja": "フラップ · 補助翼"
+      },
+      "specs": [
+        [
+          "翼展",
+          "10.08 m"
+        ]
+      ],
+      "images": [],
+      "bullets": []
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "從翼尖往翼根看，對照外翼上反角、端部輪廓與航行燈。",
+        "en": "Sight along the outer wing to compare dihedral, tip and position light.",
+        "ja": "翼端から上反角と端部の形状を確認します。"
+      },
+      "fact": {
+        "zh": "高翼下方的小浮筒維持水上橫向平衡，三葉推進槳位於並排座艙後方。",
+        "en": "Small floats beneath the high wing steady the hull on water. A three-blade pusher sits behind the two seats.",
+        "ja": "高翼下の補助フロートが水上で姿勢を保ち、並列複座の後方で3枚羽根の推進式プロペラが回る。"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "Vertical stabilizer",
+      "summary": {
+        "zh": "機高參考值 1.905 m。從後方觀察偏航控制。",
+        "en": "Height 1.905 m. Inspect yaw control from aft.",
+        "ja": "高さは 1.905 m。後方からヨー制御を確認します。"
+      },
+      "fact": {
+        "zh": "方向舵",
+        "en": "Rudder",
+        "ja": "方向舵"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "Horizontal stabilizer",
+      "summary": {
+        "zh": "從側面檢視尾翼相對機身的位置與安裝角。",
+        "en": "Inspect the tailplane height and incidence from the side.",
+        "ja": "横から尾翼の位置と取付角を確認します。"
+      },
+      "fact": {
+        "zh": "全動平尾 · 配平",
+        "en": "Stabilator · Trim",
+        "ja": "全遊動式水平尾翼 · トリム"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "觀察支柱、輪架與艙門的收放次序。",
+        "en": "Watch the strut, wheel and door sequence.",
+        "ja": "脚柱、車輪と扉の格納順を観察します。"
+      },
+      "fact": {
+        "zh": "收起起落架 · 機輪轉動 · 方向舵 · 放下水舵",
+        "en": "Retract gear · Wheel rotation · Rudder · Lower water rudders",
+        "ja": "脚の収納 · 車輪回転 · 方向舵 · 水中舵を下げる"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    }
+  },
+  "specifications": {
+    "機組員與載客": [
+      [
+        "座位示例",
+        "2"
+      ]
+    ],
+    "尺寸": [
+      [
+        "全長",
+        "6.045 m"
+      ],
+      [
+        "翼展",
+        "10.08 m"
+      ],
+      [
+        "機高",
+        "1.905 m"
+      ]
+    ],
+    "發動機": [
+      [
+        "型號",
+        "Rotax 912 ULS"
+      ],
+      [
+        "數量",
+        "1"
+      ]
+    ]
+  }
+}

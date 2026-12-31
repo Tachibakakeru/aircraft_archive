@@ -6645,6 +6645,666 @@
       "icao": "E190",
       "iata": "",
       "has3d": true
+    },
+    {
+      "id": "ssj100",
+      "name": "Sukhoi Superjet 100 (RRJ-95B)",
+      "manufacturer": "Sukhoi",
+      "category": {
+        "zh": "支線客機",
+        "en": "Regional jet",
+        "ja": "リージョナルジェット"
+      },
+      "firstFlight": "2008",
+      "span": "27.8 m",
+      "seats": "98",
+      "tagline": {
+        "zh": "初代 Superjet 配備兩具 SaM146、雙側桿與五面液晶顯示器，客艙採左二右三配置。",
+        "en": "The original Superjet pairs two SaM146 engines with a five-screen sidestick flight deck and two-plus-three seating.",
+        "ja": "初代スーパージェットはSaM146を2基搭載。左右のサイドスティックと5面の液晶表示器を備え、客席は左2席、右3席。"
+      },
+      "thumb": "assets/thumb_ssj100.png",
+      "icao": "SU95",
+      "iata": "",
+      "has3d": true
+    },
+    {
+      "id": "tu214",
+      "name": "Tupolev Tu-214",
+      "manufacturer": "Tupolev",
+      "category": {
+        "zh": "窄體客機",
+        "en": "Narrow-body",
+        "ja": "ナローボディ"
+      },
+      "firstFlight": "1996",
+      "span": "42 m",
+      "seats": "210",
+      "tagline": {
+        "zh": "三人駕艙保留飛航工程師席。兩具 PS-90A 採混合排氣，左右主起落架各有四輪。",
+        "en": "A flight engineer joins the pilots on the three-crew deck. The two PS-90As use mixed exhausts, and each main bogie carries four wheels.",
+        "ja": "操縦士2名に航空機関士が加わる3人乗務型。PS-90Aは混合排気式で、左右の主脚は各4輪。"
+      },
+      "thumb": "assets/thumb_tu214.png",
+      "icao": "T204",
+      "iata": "",
+      "has3d": true
+    },
+    {
+      "id": "il963",
+      "name": "Ilyushin Il-96-300",
+      "manufacturer": "Ilyushin",
+      "category": {
+        "zh": "廣體客機",
+        "en": "Wide-body",
+        "ja": "ワイドボディ"
+      },
+      "firstFlight": "1988",
+      "span": "60.105 m",
+      "seats": "300",
+      "tagline": {
+        "zh": "四具 PS-90A 與三組四輪主起落架分擔寬體機的載重。三人駕艙設有六具多功能顯示器。",
+        "en": "Four PS-90As power this widebody. Three four-wheel main bogies support it, and six multifunction displays serve the three-person crew.",
+        "ja": "PS-90Aを4基備え、4輪式の主脚3組で機体を支える。3人乗務の操縦室には6面の多機能表示器を装備。"
+      },
+      "thumb": "assets/thumb_il963.png",
+      "icao": "IL96",
+      "iata": "",
+      "has3d": true
+    },
+    {
+      "id": "b77wsf",
+      "name": "Boeing 777-300ERSF Big Twin (IAI)",
+      "manufacturer": "Boeing",
+      "category": {
+        "zh": "貨機",
+        "en": "Freighter",
+        "ja": "貨物機"
+      },
+      "firstFlight": "2023",
+      "span": "64.8 m",
+      "seats": "0",
+      "tagline": {
+        "zh": "IAI 將 777-300ER 客機改為貨機。主甲板大門可供裝入高貨盤，33 個主艙貨位下方另有兩個貨艙。",
+        "en": "IAI converted the 777-300ER with a large door for tall pallets. The 33-position main deck sits above two lower holds.",
+        "ja": "IAIが777-300ERを貨物機に改修。大型扉を通して背の高い貨物を搬入でき、主甲板の33ポジションの下に前後の貨物室がある。"
+      },
+      "thumb": "assets/thumb_b77wsf.png",
+      "icao": "B77W",
+      "iata": "",
+      "has3d": true
+    },
+    {
+      "id": "e1000ax",
+      "name": "Epic Aircraft E1000 AX",
+      "manufacturer": "Epic Aircraft",
+      "category": {
+        "zh": "渦輪螺旋槳",
+        "en": "Turboprop",
+        "ja": "ターボプロップ"
+      },
+      "firstFlight": "",
+      "span": "13.11 m",
+      "seats": "6",
+      "tagline": {
+        "zh": "單具渦槳發動機帶動五葉複材槳。六座增壓客艙後方設有登機梯，右側另有緊急出口。",
+        "en": "The five-blade turboprop carries six in a pressurised cabin. Compare the aft entry steps with the emergency exit on the right.",
+        "ja": "複合材の5枚プロペラと与圧客室を持つ6人乗り機。後部の乗降ステップと右側の非常口を見比べられます。"
+      },
+      "thumb": "assets/thumb_e1000ax.png",
+      "icao": "EPIC",
+      "iata": "",
+      "has3d": true
+    },
+    {
+      "id": "pac750",
+      "name": "NZAero SuperPac 750XL-II",
+      "manufacturer": "NZAero",
+      "category": {
+        "zh": "通用運輸機",
+        "en": "Utility transport",
+        "ja": "汎用輸送機"
+      },
+      "firstFlight": "2018",
+      "span": "12.8 m",
+      "seats": "10",
+      "tagline": {
+        "zh": "中央翼段平直，外翼明顯上反。固定前三點式起落架與低翼機身適合短場作業。II 代的機鼻採四葉槳。",
+        "en": "The flat centre section meets upswept outer wings. This low-wing utility type has fixed tricycle gear and a four-blade propeller on the XL-II.",
+        "ja": "水平な中央翼と上反角のある外翼を組み合わせた低翼の短距離離着陸機。固定脚とII型の4枚プロペラが特徴です。"
+      },
+      "thumb": "assets/thumb_pac750.png",
+      "icao": "PACX",
+      "iata": "",
+      "has3d": true
+    },
+    {
+      "id": "fireboss",
+      "name": "Air Tractor AT-802F Fire Boss",
+      "manufacturer": "Air Tractor",
+      "category": {
+        "zh": "通用運輸機",
+        "en": "Utility transport",
+        "ja": "汎用輸送機"
+      },
+      "firstFlight": "2002",
+      "span": "18.05 m",
+      "seats": "1",
+      "tagline": {
+        "zh": "兩具 Wipline 浮筒各藏一支汲水管，陸地起降則使用六個機輪。",
+        "en": "Each Wipline float houses a scoop. Six wheels support the aircraft on land.",
+        "ja": "左右のフロートに取水管を1本ずつ備え、陸上では6輪で機体を支える。"
+      },
+      "thumb": "assets/thumb_fireboss.png",
+      "icao": "AT8T",
+      "iata": "",
+      "has3d": true
+    },
+    {
+      "id": "md520n",
+      "name": "MD Helicopters MD 520N",
+      "manufacturer": "MD Helicopters",
+      "category": {
+        "zh": "直升機",
+        "en": "Helicopter",
+        "ja": "ヘリコプター"
+      },
+      "firstFlight": "1990",
+      "span": "8.34 m",
+      "seats": "5",
+      "tagline": {
+        "zh": "五葉主旋翼搭配 NOTAR 系統。內藏變距風扇供氣，尾樑雙縫和尾端噴口共同抵銷反扭矩。",
+        "en": "Five main blades and a NOTAR system. A variable-pitch fan feeds twin boom slots and a tail thruster for anti-torque.",
+        "ja": "5枚の主ローターとNOTARを装備。可変ピッチファンがテールブームの2本のスリットと尾端の噴口に送風し、反トルクを打ち消す。"
+      },
+      "thumb": "assets/thumb_md520n.png",
+      "icao": "MD52",
+      "iata": "",
+      "has3d": true
+    },
+    {
+      "id": "seamax",
+      "name": "Seamax M-22",
+      "manufacturer": "Seamax",
+      "category": {
+        "zh": "水陸兩用機",
+        "en": "Amphibious aircraft",
+        "ja": "水陸両用機"
+      },
+      "firstFlight": "2000",
+      "span": "10.08 m",
+      "seats": "2",
+      "tagline": {
+        "zh": "高翼下方的小浮筒維持水上橫向平衡，三葉推進槳位於並排座艙後方。",
+        "en": "Small floats beneath the high wing steady the hull on water. A three-blade pusher sits behind the two seats.",
+        "ja": "高翼下の補助フロートが水上で姿勢を保ち、並列複座の後方で3枚羽根の推進式プロペラが回る。"
+      },
+      "thumb": "assets/thumb_seamax.png",
+      "icao": "SMAX",
+      "iata": "",
+      "has3d": true
+    },
+    {
+      "id": "stemmes12",
+      "name": "Stemme S12 Twin Voyager",
+      "manufacturer": "Stemme",
+      "category": {
+        "zh": "滑翔機",
+        "en": "Glider",
+        "ja": "グライダー"
+      },
+      "firstFlight": "2015",
+      "span": "25.07 m",
+      "seats": "2",
+      "tagline": {
+        "zh": "引擎藏在並排座艙後方，經傳動軸帶動機鼻兩葉槳。滑翔時槳葉摺入鼻罩。",
+        "en": "An engine behind the side-by-side seats drives the nose propeller through a shaft. Both blades fold inside the dome for gliding.",
+        "ja": "並列複座の後方にあるエンジンが伝動軸で機首のプロペラを駆動する。滑空時は2枚の羽根を機首に収納する。"
+      },
+      "thumb": "assets/thumb_stemmes12.png",
+      "icao": "S12S",
+      "iata": "",
+      "has3d": true
+    },
+    {
+      "id": "a300b2",
+      "name": "Airbus A300B2",
+      "manufacturer": "Airbus",
+      "category": {
+        "zh": "廣體客機",
+        "en": "Wide-body",
+        "ja": "ワイドボディ"
+      },
+      "firstFlight": "1973",
+      "span": "44.84 m",
+      "seats": "345",
+      "tagline": {
+        "zh": "早期雙走道廣體客機，配三人制駕駛艙、雙縫襟翼與外側低速副翼。",
+        "en": "Early twin-aisle widebody with a three-person flight deck, double-slotted flaps and low-speed outboard ailerons.",
+        "ja": "初期の双通路広胴機。3名乗務の操縦室、二重隙間フラップと低速用外側補助翼を備える。"
+      },
+      "thumb": "assets/thumb_a300b2.png",
+      "icao": "A30B",
+      "iata": "",
+      "has3d": true
+    },
+    {
+      "id": "a300b4",
+      "name": "Airbus A300B4",
+      "manufacturer": "Airbus",
+      "category": {
+        "zh": "廣體客機",
+        "en": "Wide-body",
+        "ja": "ワイドボディ"
+      },
+      "firstFlight": "1974",
+      "span": "44.84 m",
+      "seats": "345",
+      "tagline": {
+        "zh": "中央翼油箱增加載油量，翼根設克魯格襟翼，保留飛航工程師台。",
+        "en": "A centre wing tank increases fuel capacity. This version pairs root Krueger flaps with a flight engineer station.",
+        "ja": "中央翼タンクで燃料容量を増やし、翼根にクルーガーフラップを装備。航空機関士席を残した仕様。"
+      },
+      "thumb": "assets/thumb_a300b4.png",
+      "icao": "A30B",
+      "iata": "",
+      "has3d": true
+    },
+    {
+      "id": "a306",
+      "name": "Airbus A300-600",
+      "manufacturer": "Airbus",
+      "category": {
+        "zh": "廣體客機",
+        "en": "Wide-body",
+        "ja": "ワイドボディ"
+      },
+      "firstFlight": "1983",
+      "span": "44.85 m",
+      "seats": "274",
+      "tagline": {
+        "zh": "雙人電子儀表駕駛艙、改型後機身與單縫襟翼，取消外側低速副翼。",
+        "en": "Two-pilot electronic flight deck, revised aft fuselage and single-slotted flaps. Outboard ailerons were deleted.",
+        "ja": "2名乗務の電子計器、改設計した後部胴体と単隙間フラップを採用し、外側補助翼を廃止。"
+      },
+      "thumb": "assets/thumb_a306.png",
+      "icao": "A306",
+      "iata": "",
+      "has3d": true
+    },
+    {
+      "id": "a312",
+      "name": "Airbus A310-200",
+      "manufacturer": "Airbus",
+      "category": {
+        "zh": "廣體客機",
+        "en": "Wide-body",
+        "ja": "ワイドボディ"
+      },
+      "firstFlight": "1982",
+      "span": "43.9 m",
+      "seats": "237",
+      "tagline": {
+        "zh": "較短的機身配重新設計的主翼，內翼為雙縫襟翼，外翼為單縫襟翼。",
+        "en": "The shorter fuselage is paired with a new wing using double-slotted inboard and single-slotted outboard flaps.",
+        "ja": "短い胴体と新設計の主翼を組み合わせ、内側に二重隙間、外側に単隙間のフラップを採用。"
+      },
+      "thumb": "assets/thumb_a312.png",
+      "icao": "A310",
+      "iata": "",
+      "has3d": true
+    },
+    {
+      "id": "a313",
+      "name": "Airbus A310-300",
+      "manufacturer": "Airbus",
+      "category": {
+        "zh": "廣體客機",
+        "en": "Wide-body",
+        "ja": "ワイドボディ"
+      },
+      "firstFlight": "1985",
+      "span": "43.9 m",
+      "seats": "243",
+      "tagline": {
+        "zh": "長程型保留短機身與雙人電子儀表，配翼尖端板及水平尾翼配平油箱。",
+        "en": "This long-range variant keeps the short fuselage and two-pilot EFIS cockpit and adds wingtip fences and a tail trim tank.",
+        "ja": "短胴と2名乗務の電子計器を受け継ぎ、翼端フェンスと水平尾翼のトリムタンクを備える長距離型。"
+      },
+      "thumb": "assets/thumb_a313.png",
+      "icao": "A310",
+      "iata": "",
+      "has3d": true
+    },
+    {
+      "id": "b731",
+      "name": "Boeing 737-100",
+      "manufacturer": "Boeing",
+      "category": {
+        "zh": "窄體客機",
+        "en": "Narrow-body",
+        "ja": "ナローボディ"
+      },
+      "firstFlight": "1967",
+      "span": "28.35 m",
+      "seats": "103–118",
+      "tagline": {
+        "zh": "初代短機身以六座一排配置客艙，兩具細長的 JT8D 緊貼翼下。",
+        "en": "The short original seats six abreast, with two slender JT8Ds tucked under the wings.",
+        "ja": "初代の短い胴体に横6席を配置し、細長いJT8Dを主翼直下に装備。"
+      },
+      "thumb": "assets/thumb_b731.png",
+      "icao": "B731",
+      "iata": "",
+      "has3d": true
+    },
+    {
+      "id": "b732",
+      "name": "Boeing 737-200",
+      "manufacturer": "Boeing",
+      "category": {
+        "zh": "窄體客機",
+        "en": "Narrow-body",
+        "ja": "ナローボディ"
+      },
+      "firstFlight": "1967",
+      "span": "28.35 m",
+      "seats": "115–130",
+      "tagline": {
+        "zh": "機翼前後各加長一段，保留窄長短艙，尾管兩片反推斗可向後合攏。",
+        "en": "Plugs fore and aft of the wing extend the cabin. Twin buckets close behind each JT8D exhaust.",
+        "ja": "主翼の前後で胴体を延長。JT8Dの排気口後方で上下の逆推力扉が閉じる。"
+      },
+      "thumb": "assets/thumb_b732.png",
+      "icao": "B732",
+      "iata": "",
+      "has3d": true
+    },
+    {
+      "id": "b733",
+      "name": "Boeing 737-300",
+      "manufacturer": "Boeing",
+      "category": {
+        "zh": "窄體客機",
+        "en": "Narrow-body",
+        "ja": "ナローボディ"
+      },
+      "firstFlight": "1984",
+      "span": "28.88 m",
+      "seats": "128–149",
+      "tagline": {
+        "zh": "經典系列首型將 CFM56 前移，進氣口下緣削平以保留離地間隙。",
+        "en": "The first Classic moved its CFM56s forward and flattened the lower inlet contour for ground clearance.",
+        "ja": "クラシック初号型。CFM56を前方に出し、吸気口の下を平らにして地上高を確保。"
+      },
+      "thumb": "assets/thumb_b733.png",
+      "icao": "B733",
+      "iata": "",
+      "has3d": true
+    },
+    {
+      "id": "b734",
+      "name": "Boeing 737-400",
+      "manufacturer": "Boeing",
+      "category": {
+        "zh": "窄體客機",
+        "en": "Narrow-body",
+        "ja": "ナローボディ"
+      },
+      "firstFlight": "1988",
+      "span": "28.88 m",
+      "seats": "146–168",
+      "tagline": {
+        "zh": "經典系列最長的機身在每側設兩道翼上出口，後機腹下方裝有防擦尾裝置。",
+        "en": "The longest Classic has two overwing exits per side and a tail skid beneath the aft fuselage.",
+        "ja": "クラシック最長の胴体に片側2か所の翼上非常口と後部胴体下面のテールスキッドを装備。"
+      },
+      "thumb": "assets/thumb_b734.png",
+      "icao": "B734",
+      "iata": "",
+      "has3d": true
+    },
+    {
+      "id": "b735",
+      "name": "Boeing 737-500",
+      "manufacturer": "Boeing",
+      "category": {
+        "zh": "窄體客機",
+        "en": "Narrow-body",
+        "ja": "ナローボディ"
+      },
+      "firstFlight": "1989",
+      "span": "28.88 m",
+      "seats": "108–132",
+      "tagline": {
+        "zh": "經典系列的短機身型配備 CFM56，平尾展長與較長的兩型相同。",
+        "en": "The short Classic pairs CFM56 engines with the same tailplane span as the two longer variants.",
+        "ja": "短胴のクラシック。CFM56を搭載し、水平尾翼の幅は長胴の2型と共通。"
+      },
+      "thumb": "assets/thumb_b735.png",
+      "icao": "B735",
+      "iata": "",
+      "has3d": true
+    },
+    {
+      "id": "slinghw",
+      "name": "Sling Aircraft Sling High Wing",
+      "manufacturer": "Sling Aircraft",
+      "category": {
+        "zh": "活塞通用航空",
+        "en": "Piston general aviation",
+        "ja": "ピストン一般航空"
+      },
+      "firstFlight": "2020",
+      "span": "9.54 m",
+      "seats": "4",
+      "tagline": {
+        "zh": "四座懸臂高翼套件機，寬側門向前鉸接，採四葉恆速槳。",
+        "en": "A four-seat kitplane with a cantilever high wing, forward-hinged doors and a four-blade constant-speed propeller.",
+        "ja": "片持ち高翼の4座キット機。前ヒンジの大型ドアと4翅定速プロペラを備える。"
+      },
+      "thumb": "assets/thumb_slinghw.png",
+      "icao": "SLH4",
+      "iata": "",
+      "has3d": true
+    },
+    {
+      "id": "vl3",
+      "name": "JMB Aircraft VL3 Evolution",
+      "manufacturer": "JMB Aircraft",
+      "category": {
+        "zh": "飛行訓練機",
+        "en": "Flight trainer",
+        "ja": "飛行訓練機"
+      },
+      "firstFlight": "",
+      "span": "8.44 m",
+      "seats": "2",
+      "tagline": {
+        "zh": "雙座複材低翼機，採前翻艙罩與可收放前三點起落架。",
+        "en": "Two-seat composite low-wing aircraft with a forward-tilting canopy and retractable tricycle gear.",
+        "ja": "複合材製の低翼複座機。前開きキャノピーと引込式前輪式降着装置を備える。"
+      },
+      "thumb": "assets/thumb_vl3.png",
+      "icao": "VL3",
+      "iata": "",
+      "has3d": true
+    },
+    {
+      "id": "husky",
+      "name": "Aviat Husky A-1C-180",
+      "manufacturer": "Aviat",
+      "category": {
+        "zh": "飛行訓練機",
+        "en": "Flight trainer",
+        "ja": "飛行訓練機"
+      },
+      "firstFlight": "",
+      "span": "10.82 m",
+      "seats": "2",
+      "tagline": {
+        "zh": "串列高翼尾輪機，180 匹馬力型配雙葉恆速槳及大展長襟翼。",
+        "en": "A tandem high-wing taildragger with a 180 hp engine, two-blade constant-speed propeller and long-span flaps.",
+        "ja": "180馬力の高翼タンデム機。尾輪式で、2翅定速プロペラと長いフラップを備える。"
+      },
+      "thumb": "assets/thumb_husky.png",
+      "icao": "HUSK",
+      "iata": "",
+      "has3d": true
+    },
+    {
+      "id": "gb1",
+      "name": "Game Composites GB1 GameBird",
+      "manufacturer": "Game Composites",
+      "category": {
+        "zh": "特技機",
+        "en": "Aerobatic aircraft",
+        "ja": "曲技飛行機"
+      },
+      "firstFlight": "2015",
+      "span": "7.7 m",
+      "seats": "2",
+      "tagline": {
+        "zh": "碳纖維串列特技機，後座主駕，配四葉 MT 恆速槳及長副翼。",
+        "en": "A carbon-fibre tandem aerobatic aircraft with a rear pilot station, four-blade MT propeller and long ailerons.",
+        "ja": "後席を主操縦席とする炭素繊維製タンデム曲技機。MT製4翅定速プロペラと長い補助翼を備える。"
+      },
+      "thumb": "assets/thumb_gb1.png",
+      "icao": "GB1",
+      "iata": "",
+      "has3d": true
+    },
+    {
+      "id": "calidus",
+      "name": "AutoGyro Calidus",
+      "manufacturer": "AutoGyro",
+      "category": {
+        "zh": "自轉旋翼機",
+        "en": "Gyroplane",
+        "ja": "ジャイロプレーン"
+      },
+      "firstFlight": "",
+      "span": "8.4 m",
+      "seats": "2",
+      "tagline": {
+        "zh": "串列雙座自轉旋翼機，三葉電動變距推進槳提供前進推力。二葉定距旋翼經預旋與滑跑後靠氣流自轉，無法原地垂直起飛。",
+        "en": "A tandem gyroplane with an electric variable-pitch three-blade pusher. The fixed-pitch two-blade rotor autorotates in flight. Takeoff requires a ground roll.",
+        "ja": "電動可変ピッチの3枚羽根推進式プロペラを備えるタンデム複座機。固定ピッチの2枚ローターは飛行中に自転する。離陸には地上滑走が必要。"
+      },
+      "thumb": "assets/thumb_calidus.png",
+      "icao": "CDUS",
+      "iata": "",
+      "has3d": true
+    },
+    {
+      "id": "emb203",
+      "name": "Embraer EMB-203 Ipanema",
+      "manufacturer": "Embraer",
+      "category": {
+        "zh": "農用機",
+        "en": "Agricultural",
+        "ja": "農業機"
+      },
+      "firstFlight": "2015",
+      "span": "13.3 m",
+      "seats": "1",
+      "tagline": {
+        "zh": "乙醇活塞發動機搭配三葉槳。單座駕駛艙前有藥箱，翼下的噴桿沿翼展分配藥液，留意噴嘴和管路。",
+        "en": "An ethanol piston engine drives three blades. The hopper ahead of the pilot feeds spray booms with individual nozzles below the wing.",
+        "ja": "エタノール燃料のピストン機。3枚プロペラ、操縦席前方の薬剤タンク、主翼下の配管と散布ノズルが目印です。"
+      },
+      "thumb": "assets/thumb_emb203.png",
+      "icao": "IPAN",
+      "iata": "",
+      "has3d": true
+    },
+    {
+      "id": "fdf2",
+      "name": "Flight Design F2",
+      "manufacturer": "Flight Design",
+      "category": {
+        "zh": "飛行訓練機",
+        "en": "Flight trainer",
+        "ja": "飛行訓練機"
+      },
+      "firstFlight": "",
+      "span": "9.872 m",
+      "seats": "2",
+      "tagline": {
+        "zh": "並列雙座複材高翼機，採上掀側門、彎曲翼梢與獨立升降舵。",
+        "en": "A two-seat composite high-wing aircraft with gull-wing doors, sculpted winglets and a separate elevator.",
+        "ja": "上開きドア、曲線状のウイングレットと独立した昇降舵を備える並列複座の複合材高翼機。"
+      },
+      "thumb": "assets/thumb_fdf2.png",
+      "icao": "FDF2",
+      "iata": "",
+      "has3d": true
+    },
+    {
+      "id": "p2002",
+      "name": "Tecnam P2002 Sierra MkII",
+      "manufacturer": "Tecnam",
+      "category": {
+        "zh": "飛行訓練機",
+        "en": "Flight trainer",
+        "ja": "飛行訓練機"
+      },
+      "firstFlight": "",
+      "span": "8.6 m",
+      "seats": "2",
+      "tagline": {
+        "zh": "並列雙座低翼機，後滑艙罩下配置雙螢幕，尾部使用全動平尾。",
+        "en": "A two-seat low-wing aircraft with twin displays under a sliding canopy and an all-moving stabilator.",
+        "ja": "並列複座の低翼機。後方にスライドするキャノピー、デュアルディスプレイと全遊動式水平尾翼を備える。"
+      },
+      "thumb": "assets/thumb_p2002.png",
+      "icao": "SIRA",
+      "iata": "",
+      "has3d": true
+    },
+    {
+      "id": "rv8",
+      "name": "Van’s Aircraft RV-8",
+      "manufacturer": "Van’s Aircraft",
+      "category": {
+        "zh": "特技機",
+        "en": "Aerobatic aircraft",
+        "ja": "曲技飛行機"
+      },
+      "firstFlight": "1995",
+      "span": "7.01 m",
+      "seats": "2",
+      "tagline": {
+        "zh": "尾輪型串列套件機，前座主駕，固定風擋後方為滑動艙罩。",
+        "en": "A tandem tailwheel kitplane flown from the front seat, with a sliding canopy behind a fixed windscreen.",
+        "ja": "前席から操縦する尾輪式タンデムキット機。固定風防の後ろにスライド式キャノピーを備える。"
+      },
+      "thumb": "assets/thumb_rv8.png",
+      "icao": "RV8",
+      "iata": "",
+      "has3d": true
+    },
+    {
+      "id": "ymf5",
+      "name": "WACO YMF-5",
+      "manufacturer": "WACO",
+      "category": {
+        "zh": "特技機",
+        "en": "Aerobatic aircraft",
+        "ja": "曲技飛行機"
+      },
+      "firstFlight": "1985",
+      "span": "9.14 m",
+      "seats": "3",
+      "tagline": {
+        "zh": "上翼比下翼更寬且向前錯開。兩位乘客並坐前艙，飛行員從後艙操縱。",
+        "en": "The upper wing sits ahead of the shorter lower wing. Two passengers share the front cockpit and the pilot flies from the rear.",
+        "ja": "上翼は下翼より長く前に張り出す。前席に乗客2人が並び、パイロットは後席で操縦する。"
+      },
+      "thumb": "assets/thumb_ymf5.png",
+      "icao": "WACF",
+      "iata": "",
+      "has3d": true
     }
   ]
 }

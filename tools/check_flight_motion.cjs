@@ -136,6 +136,9 @@ function audit(id){
       if(ch==="ailerons" && /spoiler|interceptor/i.test(s.id)){
         const y=tail(j).y;
         verify(j,"roll assist",t*side>0?y>0:Math.abs(y)<1e-6);
+      }else if(model.meta.gyroplane && (s.id==="head_roll"||s.id==="head_tilt")){
+        const mast=new THREE.Vector3(0,1,0).applyQuaternion(j.n.quaternion);
+        verify(j,"disc tilt",(ch==="ailerons"?mast.z:-mast.x)*t>0);
       }else if(ch==="ailerons" && primary(j)){
         verify(j,"roll",tail(j).y*t*side>0);
       }else if((ch==="elevators"||ch==="elevons") && primary(j)){
@@ -195,7 +198,8 @@ function audit(id){
       if(ch==="gear")for(const j of wheels){
         // Arcus has fixed nose and tail wheels. Ventus 3 and AS 33 Me
         // retain their fixed tailwheels while the main gear retracts.
-        if(model.meta.sailplane && (!j.s.parent || j.s.parent==="yaw_link_fork") && /^(nose|tail)wheel$/.test(j.s.id)){
+        if((model.meta.sailplane && (!j.s.parent || j.s.parent==="yaw_link_fork") && /^(nose|tail)wheel$/.test(j.s.id)) ||
+           (id==="stemmes12" && j.s.id==="wheel_tail" && !j.s.parent)){
           verify(j,"fixed wheel",tail(j,2).length()<1e-6);
           continue;
         }

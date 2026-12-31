@@ -89,6 +89,9 @@ if model_id.startswith("atr"):
 
 def amount(channel, frame):
     if civil:
+        if channel=="reverse" and model["meta"].get("jt8dTarget"):
+            # Leave enough baked frames for the non-linear four-bar linkage.
+            return max(0,min(1,(frame-81)/18,(133-frame)/18))
         if channel in ('engine_access','fan_cowl','crew_door','cargo_aft','service_door','main_cargo','fire_gate'):
             return max(0,min(1,(frame-135)/18,(181-frame)/18))
         if channel in ('cabin_doors','cargo_fwd','lower_hold'):

@@ -1,0 +1,305 @@
+{
+  "interior": "airliner",
+  "title": "Ilyushin Il-96-300",
+  "sub": {
+    "zh": "點選機體部位查看解說",
+    "en": "Select a part to explore",
+    "ja": "部位を選んで解説を表示"
+  },
+  "sources": [
+    "https://uacrussia.ru/en/aircraft/lineup/civil/il-96-300-i-il-96-400m/",
+    "https://www.ecologie.gouv.fr/sites/default/files/documents/2_AEA_TrainingMan_Ed5.pdf#page=106",
+    "https://commons.wikimedia.org/wiki/File:Aeroflot_Ilyushin_Il-96-300_RA-96007_Mishin.jpg",
+    "https://uacrussia.ru/ru/aircraft/lineup/civil/il-96-300-i-il-96-400m/",
+    "https://ru.djvu.online/file/nepViOeqxLDV5",
+    "https://commons.wikimedia.org/wiki/File:Aeroflot_Il-96-300_cockpit_Petrov.jpg",
+    "https://commons.wikimedia.org/wiki/Category:Cabin_of_Ilyushin_Il-96",
+    "https://perm-motors.ru/production/ps-90a/",
+    "https://lektsia.com/9x4d0a.html",
+    "https://russianplanes.net/id132240",
+    "https://commons.wikimedia.org/wiki/File:Aeroflot_Ilyushin_Il-96-300_cockpit_Petrov.jpg"
+  ],
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ],
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "en": "Overall profile",
+      "summary": {
+        "zh": "四具 PS-90A 與三組四輪主起落架分擔寬體機的載重。三人駕艙設有六具多功能顯示器。",
+        "en": "Four PS-90As power this widebody. Three four-wheel main bogies support it, and six multifunction displays serve the three-person crew.",
+        "ja": "PS-90Aを4基備え、4輪式の主脚3組で機体を支える。3人乗務の操縦室には6面の多機能表示器を装備。"
+      },
+      "fact": {
+        "zh": "依公開資料製作，座艙配置及可動範圍為教學示意，非飛行或維修依據。",
+        "en": "Educational reconstruction. Equipment fit and motion ranges are illustrative only.",
+        "ja": "公開資料を基にした解説模型です。装備と可動範囲は一例です。"
+      },
+      "specs": [
+        [
+          "全長",
+          "55.345 m"
+        ],
+        [
+          "翼展",
+          "60.105 m"
+        ],
+        [
+          "機高",
+          "17.55 m"
+        ]
+      ],
+      "images": [],
+      "bullets": []
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "Il-96-300 · EFIS。可直接拖曳操縱件，再切換至機外查看動作。",
+        "en": "Il-96-300 · EFIS. Drag a control and return to the exterior to inspect its effect.",
+        "ja": "Il-96-300 · EFIS。操縦装置をドラッグし、機外表示で動きを確認できます。"
+      },
+      "fact": {
+        "zh": "四具 PS-90A 與三組四輪主起落架分擔寬體機的載重。三人駕艙設有六具多功能顯示器。",
+        "en": "Four PS-90As power this widebody. Three four-wheel main bogies support it, and six multifunction displays serve the three-person crew.",
+        "ja": "PS-90Aを4基備え、4輪式の主脚3組で機体を支える。3人乗務の操縦室には6面の多機能表示器を装備。"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "en": "Cockpit windows",
+      "summary": {
+        "zh": "從 Ilyushin Il-96-300 的機鼻斜前方觀察風擋輪廓，再從座艙比較窗柱遮擋。",
+        "en": "Compare the glazing on the Ilyushin Il-96-300 from the nose quarter and pilot view.",
+        "ja": "Ilyushin Il-96-300 の前面窓と窓柱を機首斜め前と操縦席から比較します。"
+      },
+      "fact": {
+        "zh": "四具 PS-90A 與三組四輪主起落架分擔寬體機的載重。三人駕艙設有六具多功能顯示器。",
+        "en": "Four PS-90As power this widebody. Three four-wheel main bogies support it, and six multifunction displays serve the three-person crew.",
+        "ja": "PS-90Aを4基備え、4輪式の主脚3組で機体を支える。3人乗務の操縦室には6面の多機能表示器を装備。"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎",
+        "en": "Engines",
+        "ja": "エンジン"
+      },
+      "en": "Engines",
+      "summary": {
+        "zh": "4 具 Aviadvigatel PS-90A。",
+        "en": "4 × Aviadvigatel PS-90A.",
+        "ja": "Aviadvigatel PS-90A を 4 基搭載。"
+      },
+      "fact": {
+        "zh": "風扇整流罩 · 反推套筒",
+        "en": "Fan cowls · Reverse sleeves",
+        "ja": "ファンカウル · 逆噴射スリーブ"
+      },
+      "specs": [
+        [
+          "型號",
+          "Aviadvigatel PS-90A"
+        ],
+        [
+          "數量",
+          "4"
+        ]
+      ],
+      "images": [],
+      "bullets": []
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "長度參考值 55.345 m，座位資料為 300。",
+        "en": "Reference length 55.345 m. Seating reference: 300.",
+        "ja": "長さの参考値は 55.345 m。座席例は 300。"
+      },
+      "fact": {
+        "zh": "客艙與勤務門 · 前貨艙門 · 後貨艙門 · 散裝貨艙門",
+        "en": "Entry and service doors · Forward cargo door · Aft cargo door · Bulk cargo door",
+        "ja": "客室・サービスドア · 前部貨物扉 · 後部貨物扉 · バルク貨物扉"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "四具 PS-90A 與三組四輪主起落架分擔寬體機的載重。三人駕艙設有六具多功能顯示器。",
+        "en": "Four PS-90As power this widebody. Three four-wheel main bogies support it, and six multifunction displays serve the three-person crew.",
+        "ja": "PS-90Aを4基備え、4輪式の主脚3組で機体を支える。3人乗務の操縦室には6面の多機能表示器を装備。"
+      },
+      "fact": {
+        "zh": "擾流板 · 前緣縫翼 · 襟翼 · 副翼",
+        "en": "Spoilers · Slats · Flaps · Ailerons",
+        "ja": "スポイラー · 前縁スラット · フラップ · 補助翼"
+      },
+      "specs": [
+        [
+          "翼展",
+          "60.105 m"
+        ]
+      ],
+      "images": [],
+      "bullets": []
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "從翼尖往翼根看，對照外翼上反角、端部輪廓與航行燈。",
+        "en": "Sight along the outer wing to compare dihedral, tip and position light.",
+        "ja": "翼端から上反角と端部の形状を確認します。"
+      },
+      "fact": {
+        "zh": "四具 PS-90A 與三組四輪主起落架分擔寬體機的載重。三人駕艙設有六具多功能顯示器。",
+        "en": "Four PS-90As power this widebody. Three four-wheel main bogies support it, and six multifunction displays serve the three-person crew.",
+        "ja": "PS-90Aを4基備え、4輪式の主脚3組で機体を支える。3人乗務の操縦室には6面の多機能表示器を装備。"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "Vertical stabilizer",
+      "summary": {
+        "zh": "機高參考值 17.55 m。從後方觀察偏航控制。",
+        "en": "Height 17.55 m. Inspect yaw control from aft.",
+        "ja": "高さは 17.55 m。後方からヨー制御を確認します。"
+      },
+      "fact": {
+        "zh": "方向舵",
+        "en": "Rudder",
+        "ja": "方向舵"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "Horizontal stabilizer",
+      "summary": {
+        "zh": "從側面檢視尾翼相對機身的位置與安裝角。",
+        "en": "Inspect the tailplane height and incidence from the side.",
+        "ja": "横から尾翼の位置と取付角を確認します。"
+      },
+      "fact": {
+        "zh": "水平安定面配平 · 升降舵",
+        "en": "Stabilizer trim · Elevators",
+        "ja": "水平安定板トリム · 昇降舵"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "觀察支柱、輪架與艙門的收放次序。",
+        "en": "Watch the strut, wheel and door sequence.",
+        "ja": "脚柱、車輪と扉の格納順を観察します。"
+      },
+      "fact": {
+        "zh": "起落架 · 前輪轉向 · 機輪",
+        "en": "Landing gear · Nose steering · Wheels",
+        "ja": "降着装置 · 前輪操舵 · 車輪"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    }
+  },
+  "specifications": {
+    "機組員與載客": [
+      [
+        "座位示例",
+        "300"
+      ]
+    ],
+    "尺寸": [
+      [
+        "全長",
+        "55.345 m"
+      ],
+      [
+        "翼展",
+        "60.105 m"
+      ],
+      [
+        "機高",
+        "17.55 m"
+      ]
+    ],
+    "發動機": [
+      [
+        "型號",
+        "Aviadvigatel PS-90A"
+      ],
+      [
+        "數量",
+        "4"
+      ]
+    ]
+  }
+}

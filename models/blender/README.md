@@ -1624,3 +1624,22 @@ node tools/check_takeoff.cjs ../models_src/qa309/node_modules/three/build/three.
 ## Citation X、X+ 與 C909 客改貨（本機 v533–536）
 
 本機圖鑑 268 型，含 266 型機體和兩個概念示意，均有 3D。Model 750 的早期無小翼版和加長版分列 c750、c750p。ARJ21-700 P2F 與 C909 客改貨共用 c909f 一個條目，獨立於客機。來源、構型差異、重建和驗收指令見 [三型製作紀錄](c750-c909f.md)。檢查最終量化網格的面積、全長、接地與動態干涉，保留既有型號的輸出精度。主貨艙入口用 `viewer.html?model=c909f&interior=8`，須核對門板、控制按鈕和機外狀態。
+
+## v556 民用機型 A、B、C 三組
+
+[逐型來源、選型與已知限制](../../docs/civil556.md)涵蓋 30 架。站內每架各有一份外觀及內裝，在 Blender 與 GLB 各自匯出 `<id>` 與 `<id>_interior`。視角、即時指示、拖曳與狀態傳遞由網頁負責，移植 GLB 時需自行綁定互動。保留各原始基底與自製幾何的來源及授權，實機照片只作觀察。
+
+### 重建與核對順序
+
+1. 從 `tools/catalog556.py` 的 IDS 取本批清單。依來源使用 `tools/civil556_{airbus,boeing,rotor,special,sport,uac,utility}.py` 的相應產生器。每組規格在同名 JSON。基底取站內現有模型，需保留其版本。執行 `python tools/detail556.py` 整理配平、操縱件間隙、輪胎、支架與儀表材質。
+2. 另執行 `python tools/contact556_boeing.py --apply` 校正 737 及 Airbus 的整流罩與互鎖，`python tools/contact556_rotor.py` 校正 Superjet、Tu-214、Il-96 和 Big Twin。以 Blender 背景模式執行 `tools/contact556_sport.py -- --apply` 校正輕型機。先保留原始姿態以供接觸對照，修正後重新採樣。
+3. 設定工作區為 `models_src/civil556`，準備對應站內版本的 Three.js。更新 `python tools/catalog556.py --fleet`。用 `node tools/flight_poses.cjs <three.js> <工作區>/poses <id> --transport-sweep` 產生矩陣。以下 Blender 腳本皆用 `blender -b --factory-startup --python-exit-code 1 -P tools/<腳本> -- <參數>`。
+4. `scan_flight_motion.py` 接受工作區與機型 ID，`check_interior_sightlines.py` 接受機型 ID。要以實際變換量檢驗，包括維修開罩互鎖及螺旋槳收折。將視線檢查日誌交給 `check_cockpit_drag.cjs`，另跑 `check_flight_motion.cjs` 與 `check_takeoff.cjs`。抽樣只檢查可達的示範姿態。
+5. `export_civil556.py` 接受工作區的 poses 目錄與機型 ID，`export_executive_interiors.py` 接受機型 ID。MD 520N 另在最後以 `sync_cyclic550.py -- md520n` 同步五片主旋翼的變距動畫。
+6. 以 `make_thumb.py models/<id>.json assets/thumb_<id>.png --depth --elevation=13`、`build_silhouettes.py --only <ids>`、`check_model_inventory.py` 更新圖資及盤點，執行 `sync_variants.py --check`、`verify_civil556.py --report`。每次改動幾何或樞紐後，重算相關姿態與匯出。預覽機庫及中間報表保留在本機工作區。
+
+### 後期 JT8D 與其他反推斗支點
+
+- 737-100、737-200 示範後期改裝的尾管反推斗。依 [FAA 的 737-275 說明與照片](https://www.faa.gov/lessons_learned/transport_airplane/accidents/C-FPWC)及 [737 Technical Guide](https://studylib.net/doc/27119724/the-boeing-737-technical-guide-) 設計，兩側支架承載前後連桿，斗面向後移動並轉向。上斗朝內、下斗朝外，兩側裝配角鏡像。早期出廠配置不同。連桿半徑、收合間隙、動作時間和翼下滑軌位置為展示用近似值。
+- 以 `civil556_boeing.py`、`detail556.py`、`contact556_boeing.py` 產生兩架後，按上節重算矩陣與三種輸出。執行 `node tools/check_jt8d_target.cjs <three.js>` 比較網頁與 GLB，並以 Blender 背景執行 `tools/check_jt8d_clearance.py -- models_src/civil556/poses`。每側將反推及內側襟翼各 101 個位置交叉比對，含活動後罩和滑軌。另以完整機體掃描檢查固定前罩、噴口和支架。
+- 協和號與 Falcon 2000LXS、900LX、6X、8X、10X 重建後可執行 `blender -b --factory-startup --python-exit-code 1 -P tools/fit_bucket_bearings.py -- --apply`。省略 `--apply` 只試算。協和號的上下斗共軸，Falcon 依各機原有軸銷和固定樑定位。參考 [Heritage Concorde](https://www.heritageconcorde.com/variable-exhaust-nozzles)、[Falcon 900 實機](https://commons.wikimedia.org/wiki/File:Falcon_900_thrust_reverser_system.jpg)及 [Safran 的 Falcon 短艙資料](https://www.safran-group.com/products-services/falcon-f7xf8x-nacelles-and-duct)。僅補可見支承結構，未重建完整作動筒或液壓系統。

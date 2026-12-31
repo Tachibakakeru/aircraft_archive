@@ -37,7 +37,7 @@ def read_command(j):
 
 
 def sync(k):
-    assert k in FLEET
+    assert k in FLEET or k=='md520n'
     path=ROOT/'blender'/f'{k}.blend'
     model=json.loads((ROOT/f'{k}.json').read_bytes())
     cabin=json.loads((ROOT/'interiors'/f'{k}.json').read_bytes())

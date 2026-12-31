@@ -40,6 +40,8 @@ function takeoffSupport(modelId, airplane, pivots, groups, smooth){
   }
   for (const side of ["L","R"]){
     switch (modelId){
+      case "a300b2": case "a300b4": case "a306": case "a312": case "a313":
+      case "b77wsf": case "il963": case "tu214":
       case "a342": case "a343": case "a345": case "a346": case "a380": case "b741": case "b742": case "b743": case "b74s": case "b744": case "b752": case "b762": case "b763":
       case "b764": case "b772": case "b773": case "b772er": case "b77l": case "b77w": case "b788": case "b789":
       case "a332": case "a333": case "beluga": case "b753": case "b748":
@@ -82,7 +84,7 @@ function takeoffSupport(modelId, airplane, pivots, groups, smooth){
     auxiliary.push({leg, y:leg.position.y, dx:wing.x-hub.x, dy:hub.y-wing.y});
     if (level) trucks.push({joint:level, pitch:0, native:true});
   }
-  if (["dc1040","dc10","md11","a342","a343","a345","a346"].includes(modelId))
+  if (["dc1040","dc10","md11","a342","a343","a345","a346","il963"].includes(modelId))
     secondary(pivots.gear_center, pivots.level_center || pivots.wheel_center, pivots.level_center);
   if (["a380","b741","b742","b743","b74s","b744","dreamlifter"].includes(modelId)) for (const side of ["L","R"]){
     const level = pivots["level_body_"+side] || pivots["body_level_"+side];
@@ -106,7 +108,7 @@ function takeoffSupport(modelId, airplane, pivots, groups, smooth){
     pose(angle, time, gear){
       // Semi-levered gear rotates about the aft axle before lift-off.
       // Blend to the free-hanging pitch, then hand back to the retraction cam.
-      const rearPivot = modelId==="b78x" || modelId==="b779" || modelId==="b77w";
+      const rearPivot = ["b78x","b779","b77w","b77wsf"].includes(modelId);
       const free = Math.max(rearPivot ? .55*smooth((time-4.7)/1.3) : 0, smooth((time-6)/.72));
       if (gear < .089) for (const {leg,y,dx,dy} of auxiliary)
         leg.position.y = y + (dx*Math.tan(angle) + dy*(1/Math.cos(angle)-1))*(1-free);
@@ -184,6 +186,7 @@ function prepareRotorTrails(rotors, meta){
   const rpm = meta.mainRpm ?? THREE.MathUtils.clamp(4000 / (meta.mainDiameter || 13.8), 240, 530);
   for (const rotor of rotors){
     const {pivot, bladeCount} = rotor;
+    const freeDisc = meta.gyroplane && rotor.id==="autorotor";
     const tail = rotor.id === "tailshaft";
     if (!propeller) {
       const blower = rotor.id === "fan" && meta.blowerRatio;
@@ -193,6 +196,9 @@ function prepareRotorTrails(rotors, meta){
     }
     const channel = propeller ? "pitch" : tail ? "yaw" : "collective";
     let grips = pivot.children.filter(c => c.userData.channel === channel);
+    const folding = propeller && pivot.children.some(c=>c.userData.channel==="prop_fold");
+    if(folding) grips=pivot.children.flatMap(c=>c.children.filter(g=>g.userData.channel===channel));
+    if(freeDisc) grips=pivot.children.filter(c=>c.userData.channel==="teeter");
     // On reversible props, a concentric beta hinge may carry each pitch
     // bearing. Leave the bearing solid and fade only the blade meshes.
     if (propeller && meta.betaProp && !grips.length) {
@@ -202,11 +208,11 @@ function prepareRotorTrails(rotors, meta){
     }
     const fixed = propeller && !grips.length ? pivot.children.filter(x=>x.userData.fixedBlade) : [];
     // Never assume an offset gearbox shares its rotor's origin.
-    if (propeller && !fixed.length && (!grips.length ||
+    if (propeller && !fixed.length && !freeDisc && !folding && (!grips.length ||
         (meta.rotorRows !== 2 && grips.length !== meta.propellerBlades) ||
         grips.some(g => g.position.lengthSq()>1e-7 || Math.abs(g.userData.axis.dot(pivot.userData.axis))>.001))) continue;
     // Contra-rotating stages can have different counts (8+6 on the An-70).
-    const count = bladeCount || grips.length || (fixed.length ? meta.propellerBlades : 0);
+    const count = freeDisc ? 2 : bladeCount || grips.length || (fixed.length ? meta.propellerBlades : 0);
     if (!count) continue;
     const blades = fixed;
     if (grips.length){
@@ -232,7 +238,7 @@ function prepareRotorTrails(rotors, meta){
     if (!radius) continue;
     // One ring per shaft, attached in local space, so even a canted tail
     // fan follows the airframe. No full-screen blur or duplicated blades.
-    const x = grips[0]?.userData.axis.clone() || spoke.normalize();
+    const x = (freeDisc || folding) ? spoke.normalize() : grips[0]?.userData.axis.clone() || spoke.normalize();
     const y = new THREE.Vector3().crossVectors(axis,x).normalize();
     const redStripe = meta.model==="extrang" ||
       (tail && meta.model==="h130");
@@ -345,7 +351,7 @@ async function fetchViewerJson(url){
 function loadData(){
   // 編輯器的本機暫存優先（讓「預覽」即時反映編輯結果）
   const local = localStorage.getItem("hangar_edit_" + MODEL_ID);
-  const url=`data/${MODEL_ID}.json?v=547.1`;
+  const url=`data/${MODEL_ID}.json?v=556`;
   if (local){
     try {
       const draft=JSON.parse(local);
@@ -367,7 +373,7 @@ function loadData(){
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetchViewerJson(`models/${MODEL_ID}.json?v=550`).catch(() => null),
+  fetchViewerJson(`models/${MODEL_ID}.json?v=556`).catch(() => null),
   fetchViewerJson("models/yaw-kit.json?v=543").then(rows=>rows[MODEL_ID]).catch(e=>console.warn("Trim kit unavailable",e))
 ]).then(([DATA, MODEL, kit]) => {
   if(MODEL) FlightControls.installYaw(MODEL,kit);
@@ -565,6 +571,20 @@ function init(DATA, MODEL){
   // linear paint colours, winding and the original triangle pick surface.
   function drawEntries(entries){
     if ((!kneelPivot && !MODEL.meta?.rigidBatches) || entries.length < 2) return entries;
+    // Canopy fittings can point at a second description. Keep their hit
+    // region separate without giving every latch a separate draw call.
+    if (MODEL.meta?.rigidBatches && entries.some(e=>e.detailPart)){
+      const buckets=new Map();
+      for (const e of entries){
+        const key=e.detailPart;
+        if (!buckets.has(key)) buckets.set(key,[]);
+        if (key){
+          const {detailPart,...shape}=e;
+          buckets.get(key).push(shape);
+        } else buckets.get(key).push(e);
+      }
+      return Array.from(buckets,([detailPart,bucket])=>drawEntries(bucket).map(e=>({...e,detailPart}))).flat();
+    }
     if (MODEL.meta?.rigidBatches && entries.some(e => e.name?.startsWith("Spinner spiral "))){
       // Spinner paint has an independent glow and visibility at high RPM.
       const isPaint = e => e.name?.startsWith("Spinner spiral ");
@@ -1660,6 +1680,7 @@ function init(DATA, MODEL){
   function setEngineSpeed(value){
     splitThrust = null;
     if (articulation.mast?.target || articulation.mast?.now > .001) value = 0;
+    if (articulation.prop_fold?.target || articulation.prop_fold?.now > .001) value = 0;
     engineSpeed = engineRotors.length ? THREE.MathUtils.clamp(value, 0, 100) : 0;
     if (engineSpeed > 18 && articulation.attenuator?.target) setChannel("attenuator",0);
     if (engineSpeed > 0) {
@@ -2152,6 +2173,7 @@ function init(DATA, MODEL){
         if (other.target && locked.includes(other)) setChannel(name,0);
       }
     }
+    if (value && id==="prop_fold") setEngineSpeed(0);
     if (value && MODEL.meta?.foldForStorage){
       if (id === "wing_fold"){
         setEngineSpeed(0);
@@ -2605,7 +2627,7 @@ function init(DATA, MODEL){
         setChannel(id, value);
         articulation[id].now=s.positions[id];
       }
-      if (MODEL.meta?.parkPropsForEntry && (articulation.crew_door.now || articulation.service_door.now)){
+      if (MODEL.meta?.parkPropsForEntry && (articulation.crew_door?.now || articulation.service_door?.now)){
         for (const rotor of engineRotors){
           rotor.phase=0;
           rotor.pivot.quaternion.identity();
@@ -2939,9 +2961,9 @@ function init(DATA, MODEL){
     // Index the stopped two-blade props before opening either door.
     // On restart the eased door positions, not the slider targets, gate rotation.
     const parkForEntry = MODEL.meta?.parkPropsForEntry;
-    const entryOpen = parkForEntry && (articulation.crew_door.now || articulation.service_door.now);
+    const entryOpen = parkForEntry && (articulation.crew_door?.now || articulation.service_door?.now);
     let propsReady = true;
-    if ((!takeoff && articulation.mast?.target) || (parkForEntry && (articulation.crew_door.target || articulation.service_door.target))){
+    if ((!takeoff && (articulation.mast?.target || articulation.prop_fold?.target)) || (parkForEntry && (articulation.crew_door?.target || articulation.service_door?.target))){
       for (const rotor of engineRotors){
         const offset = Math.round(rotor.phase / Math.PI) * Math.PI - rotor.phase;
         const limit = elapsed * 5;
@@ -2960,7 +2982,11 @@ function init(DATA, MODEL){
         const demand = splitThrust ? splitThrust[rotor.pivot.userData.base.z < 0 ? 0 : 1] : engineSpeed;
         const speed = reverse?.now && !rotor.reversible ? Math.min(18,demand) : demand;
         const brake = articulation[rotor.brakeChannel]?.now ?? 0;
-        animateRotor(rotor, blocked || entryOpen ? 0 : speed/100 * (1-brake), seconds);
+        // Gyroplane: the engine drives the pusher. The upper rotor spins up
+        // during prerotation and autorotates with airflow in the takeoff roll.
+        const freeRotor = MODEL.meta?.gyroplane && rotor.id==="autorotor";
+        const fraction = freeRotor ? (takeoff ? Math.min(1,(takeoff.progress||0)/36) : 0) : speed/100;
+        animateRotor(rotor, blocked || entryOpen ? 0 : fraction * (1-brake), seconds);
       }
     }
     if (autoRotate && !dragging) airplane.rotation.y += 0.0022;

@@ -1,0 +1,302 @@
+{
+  "interior": "ga",
+  "title": "Air Tractor AT-802F Fire Boss",
+  "sub": {
+    "zh": "點選機體部位查看解說",
+    "en": "Select a part to explore",
+    "ja": "部位を選んで解説を表示"
+  },
+  "sources": [
+    "https://www.wipaire.com/wp-content/uploads/2016/10/1002545.pdf",
+    "https://fieldair.com.au/wp-content/uploads/2019/07/Fire_Boss_Amphibious_Air_Tractor_Brochure.pdf#page=10",
+    "https://commons.wikimedia.org/wiki/File:Montenegrian_police_AT-802A_Fire_Boss.jpg",
+    "https://www.wipaire.com/wp-content/uploads/2017/05/Wipaire-Window-Fall-2014.pdf#page=6",
+    "https://firebossllc.com/specifications-and-performance/",
+    "https://www.wipaire.com/wipline-floats/wipline-10000-floats/",
+    "https://vgls.sdp.sirsidynix.net.au/client/search/asset/1016505#page=37",
+    "https://tangosix.rs/2024/07/08/analiza-pomazemo-premijeru-milojku-spajicu-treba-li-crna-gora-da-kupi-makar-jedan-kanader-ima-li-alternative-i-kako-to-platiti/"
+  ],
+  "partOrder": [
+    "overview",
+    "cockpit",
+    "windshield",
+    "fuselage",
+    "engine",
+    "wingtip",
+    "wing",
+    "vstab",
+    "hstab",
+    "gear"
+  ],
+  "parts": {
+    "overview": {
+      "name": {
+        "zh": "整體外型",
+        "en": "Overall profile",
+        "ja": "全体外観"
+      },
+      "en": "Overall profile",
+      "summary": {
+        "zh": "兩具 Wipline 浮筒各藏一支汲水管，陸地起降則使用六個機輪。",
+        "en": "Each Wipline float houses a scoop. Six wheels support the aircraft on land.",
+        "ja": "左右のフロートに取水管を1本ずつ備え、陸上では6輪で機体を支える。"
+      },
+      "fact": {
+        "zh": "依公開資料製作，座艙配置及可動範圍為教學示意，非飛行或維修依據。",
+        "en": "Educational reconstruction. Equipment fit and motion ranges are illustrative only.",
+        "ja": "公開資料を基にした解説模型です。装備と可動範囲は一例です。"
+      },
+      "specs": [
+        [
+          "全長",
+          "10.88 m"
+        ],
+        [
+          "翼展",
+          "18.05 m"
+        ],
+        [
+          "機高",
+          "4.93 m"
+        ]
+      ],
+      "images": [],
+      "bullets": []
+    },
+    "cockpit": {
+      "name": {
+        "zh": "駕駛艙",
+        "en": "Cockpit",
+        "ja": "コックピット"
+      },
+      "en": "Cockpit",
+      "summary": {
+        "zh": "FRDS · Fire Boss / Wipline 10000。可直接拖曳操縱件，再切換至機外查看動作。",
+        "en": "FRDS · Fire Boss / Wipline 10000. Drag a control and return to the exterior to inspect its effect.",
+        "ja": "FRDS · Fire Boss / Wipline 10000。操縦装置をドラッグし、機外表示で動きを確認できます。"
+      },
+      "fact": {
+        "zh": "兩具 Wipline 浮筒各藏一支汲水管，陸地起降則使用六個機輪。",
+        "en": "Each Wipline float houses a scoop. Six wheels support the aircraft on land.",
+        "ja": "左右のフロートに取水管を1本ずつ備え、陸上では6輪で機体を支える。"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    },
+    "windshield": {
+      "name": {
+        "zh": "駕駛艙外窗",
+        "en": "Cockpit windows",
+        "ja": "コックピット窓"
+      },
+      "en": "Cockpit windows",
+      "summary": {
+        "zh": "從 Air Tractor AT-802F Fire Boss 的機鼻斜前方觀察風擋輪廓，再從座艙比較窗柱遮擋。",
+        "en": "Compare the glazing on the Air Tractor AT-802F Fire Boss from the nose quarter and pilot view.",
+        "ja": "Air Tractor AT-802F Fire Boss の前面窓と窓柱を機首斜め前と操縦席から比較します。"
+      },
+      "fact": {
+        "zh": "駕駛艙門",
+        "en": "Crew doors",
+        "ja": "操縦席ドア"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    },
+    "engine": {
+      "name": {
+        "zh": "引擎",
+        "en": "Engines",
+        "ja": "エンジン"
+      },
+      "en": "Engines",
+      "summary": {
+        "zh": "1 具 Pratt & Whitney Canada PT6A-67F。",
+        "en": "1 × Pratt & Whitney Canada PT6A-67F.",
+        "ja": "Pratt & Whitney Canada PT6A-67F を 1 基搭載。"
+      },
+      "fact": {
+        "zh": "引擎檢查蓋 · 螺旋槳反推 · 槳距",
+        "en": "Inspection hatch · Reverse pitch · Blade pitch",
+        "ja": "点検ハッチ · 逆ピッチ · プロペラピッチ"
+      },
+      "specs": [
+        [
+          "型號",
+          "Pratt & Whitney Canada PT6A-67F"
+        ],
+        [
+          "數量",
+          "1"
+        ]
+      ],
+      "images": [],
+      "bullets": []
+    },
+    "fuselage": {
+      "name": {
+        "zh": "機身",
+        "en": "Fuselage",
+        "ja": "胴体"
+      },
+      "en": "Fuselage",
+      "summary": {
+        "zh": "長度參考值 10.88 m，座位資料為 1。",
+        "en": "Reference length 10.88 m. Seating reference: 1.",
+        "ja": "長さの参考値は 10.88 m。座席例は 1。"
+      },
+      "fact": {
+        "zh": "投放艙門",
+        "en": "Fire gates",
+        "ja": "放水扉"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    },
+    "wing": {
+      "name": {
+        "zh": "主翼",
+        "en": "Wing",
+        "ja": "主翼"
+      },
+      "en": "Wing",
+      "summary": {
+        "zh": "兩具 Wipline 浮筒各藏一支汲水管，陸地起降則使用六個機輪。",
+        "en": "Each Wipline float houses a scoop. Six wheels support the aircraft on land.",
+        "ja": "左右のフロートに取水管を1本ずつ備え、陸上では6輪で機体を支える。"
+      },
+      "fact": {
+        "zh": "副翼與滾轉擾流板 · 襟翼",
+        "en": "Ailerons & roll spoilers · Flaps",
+        "ja": "補助翼・ロールスポイラー · フラップ"
+      },
+      "specs": [
+        [
+          "翼展",
+          "18.05 m"
+        ]
+      ],
+      "images": [],
+      "bullets": []
+    },
+    "wingtip": {
+      "name": {
+        "zh": "翼尖",
+        "en": "Wingtip",
+        "ja": "翼端"
+      },
+      "en": "Wingtip",
+      "summary": {
+        "zh": "從翼尖往翼根看，對照外翼上反角、端部輪廓與航行燈。",
+        "en": "Sight along the outer wing to compare dihedral, tip and position light.",
+        "ja": "翼端から上反角と端部の形状を確認します。"
+      },
+      "fact": {
+        "zh": "兩具 Wipline 浮筒各藏一支汲水管，陸地起降則使用六個機輪。",
+        "en": "Each Wipline float houses a scoop. Six wheels support the aircraft on land.",
+        "ja": "左右のフロートに取水管を1本ずつ備え、陸上では6輪で機体を支える。"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    },
+    "vstab": {
+      "name": {
+        "zh": "垂直尾翼",
+        "en": "Vertical stabilizer",
+        "ja": "垂直尾翼"
+      },
+      "en": "Vertical stabilizer",
+      "summary": {
+        "zh": "機高參考值 4.93 m。從後方觀察偏航控制。",
+        "en": "Height 4.93 m. Inspect yaw control from aft.",
+        "ja": "高さは 4.93 m。後方からヨー制御を確認します。"
+      },
+      "fact": {
+        "zh": "方向舵 · 方向舵配平片",
+        "en": "Rudder · Rudder trim tab",
+        "ja": "方向舵 · 方向舵トリムタブ"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    },
+    "hstab": {
+      "name": {
+        "zh": "水平尾翼",
+        "en": "Horizontal stabilizer",
+        "ja": "水平尾翼"
+      },
+      "en": "Horizontal stabilizer",
+      "summary": {
+        "zh": "從側面檢視尾翼相對機身的位置與安裝角。",
+        "en": "Inspect the tailplane height and incidence from the side.",
+        "ja": "横から尾翼の位置と取付角を確認します。"
+      },
+      "fact": {
+        "zh": "升降舵 · 雙側升降舵配平片",
+        "en": "Elevators · Elevator trim tabs",
+        "ja": "昇降舵 · 左右の昇降舵トリムタブ"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    },
+    "gear": {
+      "name": {
+        "zh": "起落架",
+        "en": "Landing gear",
+        "ja": "着陸装置"
+      },
+      "en": "Landing gear",
+      "summary": {
+        "zh": "觀察支柱、輪架與艙門的收放次序。",
+        "en": "Watch the strut, wheel and door sequence.",
+        "ja": "脚柱、車輪と扉の格納順を観察します。"
+      },
+      "fact": {
+        "zh": "收起起落架 · 機輪轉動 · 伸出汲水管 · 方向舵 · 放下水舵",
+        "en": "Retract gear · Wheel rotation · Extend scoops · Rudder · Lower water rudders",
+        "ja": "脚の収納 · 車輪回転 · 取水管を下げる · 方向舵 · 水中舵を下げる"
+      },
+      "specs": [],
+      "images": [],
+      "bullets": []
+    }
+  },
+  "specifications": {
+    "機組員與載客": [
+      [
+        "座位示例",
+        "1"
+      ]
+    ],
+    "尺寸": [
+      [
+        "全長",
+        "10.88 m"
+      ],
+      [
+        "翼展",
+        "18.05 m"
+      ],
+      [
+        "機高",
+        "4.93 m"
+      ]
+    ],
+    "發動機": [
+      [
+        "型號",
+        "Pratt & Whitney Canada PT6A-67F"
+      ],
+      [
+        "數量",
+        "1"
+      ]
+    ]
+  }
+}
