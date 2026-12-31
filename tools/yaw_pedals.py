@@ -1,10 +1,10 @@
-"""Reference configurations and assumptions in docs/yaw546.md. Rebuild after base rigs."""
+"""Reference configurations and assumptions in docs/yaw546.md and docs/yaw547.md. Rebuild after base rigs."""
 from yaw_linkage import M, tube, dark, silver, brass, steel, blue, red
 
 import json, math
 import numpy as np
 
-IDS=('extrang','xcub','arcus','as33me')
+IDS=('extrang','xcub','arcus','as33me','visionjet','ventus3')
 Z=[0,0,1]
 Y=[0,1,0]
 def rod(dst,name,p,q,r,col,n=16):
@@ -46,7 +46,77 @@ def rig(k,m):
         tube(coil,'Return coil',np.stack([p[0]+l*t/t[-1],p[1]+r*np.cos(t),p[2]+r*np.sin(t)],1),wire,steel,10)
         for x in (p[0],x2):
             rod(coil,'End turn',[x-.003,*p[1:]],[x+.003,*p[1:]],r+wire,brass)
-    if k=='extrang':
+    if k=='visionjet':
+        # SF50 PIM 2-6. Use the family pedal stroke as a reference, not a
+        # certified G3 limit. The brake faces stay neutral relative to the arm.
+        label=tr('雙座腳蹬與 V 尾偏航','Dual pedals and V-tail yaw','両席のペダルとV尾翼')
+        point=[3.53,1.415,0]
+        cam=[2.84,1.24,2.24]
+        ratio=12/9.36
+        h=.225
+        sweep=math.degrees(math.asin(.064*ratio/h))
+        for c,seat in ((-.44,'pilot'),(.44,'copilot')):
+            box(fixed,'Footwell liner',[3.476,1.252,c],[.258,.007,.487],dark)
+            for edge in (-1,1):
+                box(fixed,'Edge trim',[3.476,1.257,c+edge*.236],[.258,.005,.009],steel)
+            for d,side in ((-1,'L'),(1,'R')):
+                z=c+.118*d
+                x,y=3.518,1.287
+                arm=move(seat+'_'+side,[x,y,z],-d*sweep)
+                rod(fixed,'Pivot pin',[x,y,z-.081],[x,y,z+.081],.010,brass)
+                for j in (-1,1):
+                    box(fixed,'Floor lug',[x,1.272,z+j*.066],[.067,.047,.014],steel)
+                    rod(fixed,'Pin head',[x,y,z+j*.074],[x,y,z+j*.083],.015,silver,6)
+                rod(arm,'Pedal bearing',[x,y,z-.051],[x,y,z+.051],.019,steel)
+                rod(arm,'Torque arm',[x,y+.013,z],[x,y+h-.068,z],.014,silver)
+                rod(arm,'Toe hinge',[x,y+h-.068,z-.062],[x,y+h-.068,z+.062],.012,steel)
+                for j in (-1,1):
+                    box(arm,'Toe rail',[x,y+h,z+j*.056],[.014,.158,.012],silver)
+                # Recessed anti-slip inserts on a bright alloy brake face.
+                box(arm,'Brake face',[x,y+h,z],[.009,.15,.107],silver)
+                for row in range(5):
+                    for col in range(4):
+                        yy=y+h+(row-2)*.028
+                        zz=z+(col-1.5)*.025
+                        rod(arm,'Grip insert',[x-.006,yy,zz],[x-.004,yy,zz],.009,dark)
+                box(arm,'Foot rest',[x-.012,y+h-.074,z],[.032,.012,.122],dark)
+    elif k=='ventus3':
+        # Sport cockpit item 4. Reach lock is stationary during yaw.
+        from build_civil539 import oval
+        label=tr('方向舵腳蹬與距離調整拉鈕','Rudder pedals and reach release','ペダルと前後位置調整ノブ')
+        point=[4.78,1.165,0]
+        cam=[-2.19,1.09,1.43]
+        box(fixed,'Footwell liner',[4.796,1.044,0],[.715,.004,.409],dark)
+        box(fixed,'Console pedestal',[4.547,1.145,0],[.068,.2,.080],dark)
+        box(fixed,'Console base',[4.533,1.262,0],[.065,.062,.211],steel)
+        for dz in (-.088,.088):
+            rod(fixed,'Panel screw',[4.496,1.242,dz],[4.505,1.242,dz],.005,silver,8)
+        rod(fixed,'Lock bezel',[4.49,1.263,.07],[4.503,1.263,.07],.024,silver)
+        rod(fixed,'Lock stem',[4.45,1.263,.07],[4.496,1.263,.07],.009,steel)
+        oval(fixed,'Reach lock',[4.45,1.263,.07],[.025,.034,.034],dark)
+        for d,side in ((-1,'L'),(1,'R')):
+            z=.143*d
+            x,y=4.997,1.074
+            group=move('sport_'+side,[x,y,z],-d*19)
+            take(group,'Pedal' if d>0 else 'Pedal.001')
+            e=group[0]
+            if not e.get('sportPad'):
+                v=P(e)
+                v+=np.array([x,1.201,z])-(v.max(0)+v.min(0))/2
+                pack(e,v)
+                e['sportPad']=True
+            box(fixed,'Pedal rail',[x-.043,1.054,z],[.276,.016,.067],steel)
+            rod(fixed,'Pivot pin',[x,y,z-.044],[x,y,z+.044],.007,brass)
+            for j in (-1,1):
+                box(fixed,'Bearing lug',[x,y-.003,z+j*.029],[.047,.031,.009],silver)
+                rod(fixed,'End cap',[x,y,z+j*.034],[x,y,z+j*.042],.012,steel,6)
+            rod(group,'Pedal bearing',[x,y,z-.02],[x,y,z+.02],.011,steel)
+            rod(group,'Upright',[x,y+.009,z],[x,1.197,z],.01,silver)
+            rod(group,'Foot bar',[x,1.201,z-.074],[x,1.201,z+.074],.019,steel)
+            for j in range(-4,5):
+                zz=z+j*.012
+                rod(group,'Grip band',[x,1.201,zz-.002],[x,1.201,zz+.002],.035,dark,24)
+    elif k=='extrang':
         # EX-01703, figs 27-22 and 27-23. The forward cable changes
         # direction around the sheave. Swages travel on the straight legs.
         label=tr('前導輪與方向舵鋼索','Forward rudder pulleys','方向舵の前部滑車')
@@ -214,7 +284,9 @@ def rig(k,m):
         assert np.min(np.linalg.norm(np.cross(xyz[:,1]-xyz[:,0],xyz[:,2]-xyz[:,0]),axis=1))>1e-12,e['name']
 
 if __name__=='__main__':
-    for k in IDS:
+    import sys
+    for k in sys.argv[1:] or IDS:
+        assert k in IDS
         path=M/(k+'.json')
         m=json.loads(path.read_bytes())
         rig(k,m)

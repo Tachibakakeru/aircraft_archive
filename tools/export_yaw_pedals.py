@@ -1,4 +1,4 @@
-"""Blender background export, per-frame GLB and clearance checks. See docs/yaw546.md."""
+"""Blender background export, per-frame GLB and clearance checks. See docs/yaw546.md and docs/yaw547.md."""
 import json,sys
 from pathlib import Path
 import bpy
@@ -33,8 +33,9 @@ def expected(s,ss,u,ratio):
 def stage(k,m,folder):
     scene=open_scene(M/'blender'/(k+'.blend'))
     ss={s['id']:s for s in m['surfaces']}
-    r=bpy.data.objects['rudder']
-    ratio=r.location.x/ss['rudder']['pv'][0]
+    driver='yaw_L' if k=='visionjet' else 'rudder'
+    r=bpy.data.objects[driver]
+    ratio=r.location.x/ss[driver]['pv'][0]
     assert r.rotation_mode=='AXIS_ANGLE' and ratio>0
     def remove(o):
         if o:bpy.data.objects.remove(o,do_unlink=True)
@@ -56,7 +57,7 @@ def stage(k,m,folder):
     # XCub's left stop is 90% of the right stop; use full pedal travel
     # in both directions, regardless of unequal rudder limit angles.
     def input_at(f):
-        v=ctl.evaluate(f)/ss['rudder']['angle']
+        v=ctl.evaluate(f)/ss[driver]['angle']
         return v/.9 if k=='xcub' and v<0 else v
     def add(e,parent,base,part):
         if 'originalPart' in e:remove(bpy.data.objects.get(e['name']))
@@ -99,6 +100,11 @@ def contacts(k,rig,ids):
         rig.sample(dict(rudder=u,wheels=(u+1)/2),'rudder',u,ids)
     fit=set()
     for d in 'LR':
+        if k=='visionjet':
+            for station in ('pilot','copilot'):
+                fit.add(('yaw_link_'+station+'_'+d,'Pedal bearing','hull','Pivot pin'))
+        if k=='ventus3':
+            fit.add(('yaw_link_sport_'+d,'Pedal bearing','hull','Pivot pin'))
         if k=='extrang':
             for ring in ['Groove','Sheave rim']:
                 fit.add(('yaw_link_sheave_'+d,ring,'hull','Spindle'))
@@ -139,9 +145,11 @@ def verify(k,m,folder):
             assert np.max(abs(pts.mean(0)-target.mean(0)))<.0001,(o.name,pts.mean(0),target.mean(0))
             if e.get('recessed'):assert np.linalg.norm(by[o.name].get('translation',[0,0,0]))<.00001
     hz=scene.render.fps/scene.render.fps_base
-    r=bpy.data.objects['rudder']
-    ratio=r.location.x/rig.s['rudder']['pv'][0]
-    data={key:readtrack(*key) for key in tracks if key[0] in ids+['rudder','tailwheel']}
+    driver='yaw_L' if k=='visionjet' else 'rudder'
+    r=bpy.data.objects[driver]
+    ratio=r.location.x/rig.s[driver]['pv'][0]
+    drivers=['yaw_L','yaw_R'] if k=='visionjet' else ['rudder']
+    data={key:readtrack(*key) for key in tracks if key[0] in ids+drivers+['tailwheel']}
     def at(name,path,t):
         if (name,path) not in data:
             return np.array(by[name].get(path,dict(translation=[0]*3,rotation=[0,0,0,1],scale=[1]*3)[path]))
@@ -151,10 +159,10 @@ def verify(k,m,folder):
     for f in range(scene.frame_start,scene.frame_end+1):
         scene.frame_set(f)
         t=(f-scene.frame_start)/hz
-        u=r.rotation_axis_angle[0]/rig.s['rudder']['angle']
+        u=r.rotation_axis_angle[0]/rig.s[driver]['angle']
         if k=='xcub' and u<0:u/=.9
         inputs.append(u)
-        for name in ids+['rudder']+(['tailwheel'] if k=='as33me' else []):
+        for name in ids+drivers+(['tailwheel'] if k=='as33me' else []):
             o=bpy.data.objects[name]
             q=o.matrix_basis.to_quaternion()
             assert abs(at(name,'rotation',t)@[q.x,q.z,-q.y,q.w])>.99999,(name,f,'rotation')

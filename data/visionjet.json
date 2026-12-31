@@ -10,7 +10,9 @@
     "https://cirrusaircraft.com/aircraft/vision-jet/",
     "https://cirrusaircraft.com/wp-content/uploads/2014/11/VisionJet_G3_ProductBrochure_2026_LOWRES.pdf",
     "https://flightsimcoach.com/wp-content/uploads/2020/12/SF50-POH.pdf#page=20",
-    "https://www.scribd.com/document/924929203/SF50-Pilot-s-Information-Manual-Perspective-Touch-Revision-9"
+    "https://www.scribd.com/document/924929203/SF50-Pilot-s-Information-Manual-Perspective-Touch-Revision-9",
+    "https://cirrusaircraft.com/story/inside-the-g3-vision-jet-flight-deck/",
+    "https://www.aopa.org/news-and-media/all-news/2026/april/pilot/cirrus-sf50-vision-jet-g3"
   ],
   "specifications": {
     "機組員與載客": [
@@ -110,7 +112,11 @@
         "ja": "並列の前席には Cirrus Perspective Touch+ を装備。操縦士が操縦できなくなった場合は Safe Return が自動着陸を実行できます。"
       },
       "specs": [],
-      "fact": {},
+      "fact": {
+        "zh": "試著踩右腳蹬。兩個座位的右腳蹬會一起往前，混控機構讓左右 V 尾舵面差動。內側的兩片小配平片負責俯仰，腹鰭的小舵面用於偏航增穩。腳蹬行程參考 SF50 系列手冊，G3 的精確行程尚待確認。",
+        "en": "Press the right pedal. Both right pedals move forward together and the mixer deflects the two ruddervators differentially. The inboard tabs trim pitch. The ventral surfaces augment yaw stability. Pedal travel is based on the SF50 family manual and has not been verified for the G3.",
+        "ja": "右ペダルを踏むと両席の右ペダルが前に動き、ミキサーを介して左右のラダーベーターが差動します。内側のタブはピッチトリム用で、腹びれの舵面はヨーの安定を補います。ペダルの移動量はSF50の資料を参考にしたもので、G3の値は未確認です。"
+      },
       "bullets": [],
       "images": []
     },
