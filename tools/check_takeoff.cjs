@@ -650,7 +650,17 @@ for (const {id} of fleet){
       const colour=obj.geometry.getAttribute("color");
       if (colour) assert.equal(colour.count,obj.geometry.getAttribute("position").count,id);
     });
-    const groups=[...Object.values(model.parts), ...model.surfaces.map(s=>s.e)];
+    // Inspection mounts must be hidden separately from the fuselage skin.
+    const groups=[...Object.entries(model.parts).flatMap(([name,parts])=>{
+      if(name!=="fuselage" || !model.meta.rudderLinkage) return [parts];
+      const groups=new Map();
+      for(const e of parts){
+        const side=e.yawMount || false;
+        if(!groups.has(side)) groups.set(side,[]);
+        groups.get(side).push(e);
+      }
+      return [...groups.values()];
+    }), ...model.surfaces.map(s=>s.e)];
     const count=groups.flat().reduce((n,e)=>n+Buffer.from(e.i,'base64').length/e.iw,0);
     assert.equal(indices,count,id+" missing triangles");
     // A fixed prop draws the opaque spinner and translucent blades separately.

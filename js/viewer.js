@@ -352,7 +352,7 @@ function loadData(){
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetchViewerJson(`models/${MODEL_ID}.json?v=545`).catch(() => null),
+  fetchViewerJson(`models/${MODEL_ID}.json?v=546`).catch(() => null),
   fetchViewerJson("models/yaw-kit.json?v=543").then(rows=>rows[MODEL_ID]).catch(e=>console.warn("Trim kit unavailable",e))
 ]).then(([DATA, MODEL, kit]) => {
   if(MODEL) FlightControls.installYaw(MODEL,kit);
@@ -765,6 +765,22 @@ function init(DATA, MODEL){
       if (host) pivot.position.sub(host.userData.base);   // 母鉸鏈座標原點在它自己的樞紐
       if (s.payout) pivot.userData.payout = s.payout;
       if (s.linkage) pivot.userData.linkage=s.linkage;
+      if (s.tether){
+        // Both attachment pivots precede the spring and use body coordinates.
+        const [a,b,length]=s.tether, unit=new THREE.Vector3(1,0,0);
+        const start=pivotById[a], end=pivotById[b], delta=new THREE.Vector3();
+        const local=pivot.position.clone().sub(start.userData.base);
+        const tip=pivot.position.clone().addScaledVector(unit,length);
+        if(end) tip.sub(end.userData.base);
+        pivot.userData.fitEnds=()=>{
+          pivot.position.copy(local).applyQuaternion(start.quaternion).add(start.position);
+          delta.copy(tip);
+          if(end) delta.applyQuaternion(end.quaternion).add(end.position);
+          delta.sub(pivot.position);
+          pivot.scale.x=delta.length()/length;
+          pivot.quaternion.setFromUnitVectors(unit,delta.normalize());
+        };
+      }
       if (s.springX) pivot.userData.springX=s.springX;
       if (s.travel) pivot.userData.travel = {base: pivot.position.clone(), delta: new THREE.Vector3(...s.travel)};
       if (s.slide && host) {
@@ -981,6 +997,7 @@ function init(DATA, MODEL){
           const travel = pv.userData.travel;
           if (travel) pv.position.copy(travel.base).addScaledVector(travel.delta, turn);
           pv.quaternion.setFromAxisAngle(pv.userData.axis, pv.userData.angle * turn);
+          if (pv.userData.fitEnds) pv.userData.fitEnds();
           for (const mesh of pv.children){
             const slide = mesh.userData.slide;
             if (slide) mesh.position.copy(slide.base).addScaledVector(slide.delta,

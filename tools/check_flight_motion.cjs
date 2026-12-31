@@ -112,6 +112,19 @@ function audit(id){
     if (ch==="rudder" && model.meta?.rudderLinkage){
       for(const j of byChannel.rudder.filter(j=>j.s.linkage)){
         const {travel,springX,pv}=j.s;
+        if(j.s.tether){
+          const [a,b,len]=j.s.tether;
+          const tip=(id,x)=>id? x.sub(nodes[id].userData.base).applyMatrix4(nodes[id].matrixWorld):x;
+          const start=tip(a,vector(pv)),end=tip(b,vector(pv).add(vector([len,0,0])));
+          verify(j,"spring aligned",j.n.position.distanceTo(start)<1e-6 &&
+            vector([len,0,0]).applyMatrix4(j.n.matrixWorld).distanceTo(end)<1e-6);
+          continue;
+        }
+        if(j.s.angle){
+          const q=new THREE.Quaternion().setFromAxisAngle(vector(j.s.ax).normalize(),j.s.angle*t);
+          verify(j,"rudder hardware",q.angleTo(j.n.quaternion)<1e-5);
+          continue;
+        }
         const stroke=travel ? j.n.position.x-pv[0] : j.n.scale.x-1;
         verify(j,"rudder linkage",Math.abs(stroke-t*(travel ? travel[0] : springX))<1e-6);
       }
@@ -182,7 +195,7 @@ function audit(id){
       if(ch==="gear")for(const j of wheels){
         // Arcus has fixed nose and tail wheels. Ventus 3 and AS 33 Me
         // retain their fixed tailwheels while the main gear retracts.
-        if(model.meta.sailplane && !j.s.parent && /^(nose|tail)wheel$/.test(j.s.id)){
+        if(model.meta.sailplane && (!j.s.parent || j.s.parent==="yaw_link_fork") && /^(nose|tail)wheel$/.test(j.s.id)){
           verify(j,"fixed wheel",tail(j,2).length()<1e-6);
           continue;
         }

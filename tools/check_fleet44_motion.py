@@ -34,6 +34,16 @@ def pose(surfaces, key, values):
     if 'springX' in s:m[0,0]=1+s['springX']*t
     p=np.array(s['pv'])
     m[:3,3]=p-m[:3,:3]@p+t*np.array(s.get('travel',(0,0,0)))
+    if 'tether' in s:
+        a,b,length=s['tether']
+        source=pose(surfaces,a,values)
+        target=pose(surfaces,b,values) if b else np.eye(4)
+        begin=source[:3,:3]@p+source[:3,3]
+        end=target[:3,:3]@(p+[length,0,0])+target[:3,3]
+        direction=Vector(end-begin)
+        m[:3,:3]=Vector((1,0,0)).rotation_difference(direction).to_matrix()
+        m[:3,0]*=direction.length/length
+        m[:3,3]=begin-m[:3,:3]@p
     if s.get('slide') and 'parent' in s:
         parent=surfaces[s['parent']]
         start=s.get('slideStart',0)
