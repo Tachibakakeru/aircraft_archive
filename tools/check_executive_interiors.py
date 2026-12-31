@@ -131,7 +131,7 @@ def collision(k, steps):
         if airliner:
             if m.get('freighter'):
                 required.add('main_cargo')
-                assert k in ('c909f','b763bcf','a320p2f','a321p2f','a332p2f','a333p2f','b738bcf') and not m['ports'] and m['seats']==1
+                assert k in ('c909f','b763bcf','a320p2f','a321p2f','a332p2f','a333p2f','b738bcf','e190f') and not m['ports'] and m['seats']==1
             else:required.update(('bin','blind','table'))
             if 'spoilers' in channels:required.add('spoilers')
             needles={name for name,j in joints.items() if 'needle' in name.lower() and j['channel']=='power'}
@@ -139,7 +139,7 @@ def collision(k, steps):
                 required.update(('gear','rudder','pitchtrim' if k.startswith('atr') else 'trim'))
                 if 'pitch' in channels:required.add('pitch')
                 required.update(channels & {'rolltrim','propbrake'})
-                assert len(needles)==(0 if m.get('deck549') or m.get('deck551') or k in ('b763bcf','sb20') else 4 if k.startswith('atr') or k=='sf34' else 8)
+                assert len(needles)==(12 if k.startswith('dc10') else 0 if m.get('deck552') or m.get('deck549') or m.get('deck551') or k in ('b763bcf','sb20') else 4 if k.startswith('atr') or k=='sf34' else 8)
                 assert sum(j['channel']=='rudder' for j in base.values())==4
                 assert sum(j['channel']=='pitch' for j in base.values())==(2 if 'pitch' in channels else 0)
             else:

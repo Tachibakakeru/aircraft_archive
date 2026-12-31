@@ -754,6 +754,8 @@ class Widebody(Airliner):
         from deck551 import CLASSIC, ELECTRIC
         moving=key in CLASSIC|ELECTRIC or key.startswith('b76') and getattr(self,'derivative','')!='b763bcf'
         expected=19 if key.startswith("dc10") else 13 if key in CLASSIC else 11 if moving else 7
+        from deck552 import WIDE
+        if key in WIDE:expected+=4
         assert len(self.views)==5 and sum(j["channel"]!="steer" for j in self.rig)==expected,(key,expected,len(self.rig))
         assert any(j["channel"]=="steer" for j in self.rig)
         self.cabin()
@@ -804,5 +806,7 @@ if __name__=='__main__':
         fit_thrust(k, data)
         from deck551 import finish as update_controls
         update_controls(k,data)
+        from deck552 import finish as finish552
+        finish552(k,data)
         (out/(k+'.json')).write_bytes(json.dumps(data,separators=(',',':')).encode())
         print(k,data['deck'],len(data['meshes']),len(data['rig']),data['seats'],flush=True)

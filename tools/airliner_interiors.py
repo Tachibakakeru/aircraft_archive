@@ -566,5 +566,7 @@ if __name__=='__main__':
         finish(k,data)
         from deck551 import finish as update_controls
         update_controls(k,data)
+        from deck552 import finish as finish552
+        finish552(k,data)
         (out/(k+'.json')).write_bytes(json.dumps(data,separators=(',',':')).encode())
         print(k,data['deck'],len(data['meshes']),len(data['rig']),data['seats'],flush=True)

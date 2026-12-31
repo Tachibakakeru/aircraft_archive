@@ -35,7 +35,8 @@ def replace(m,k,cargo):
             install(m,k,tail)
             return
         c=read('c909f')
-        sz={'b763bcf':(2.67,32),'e190f':(1.89,20)}[k]
+        assert k=='b763bcf'
+        sz=2.67,32
         v=[m['width']/3.14,sz[0]/2.0066,sz[1]/21.28]
         m.update(freighter=True,layout='1',seats=1,rows=1,ports=[],pitch=0,height=2.084*v[1])
         rig=scale(next(j for j in c['rig'] if j['channel']=='main_cargo'),v)
@@ -140,7 +141,7 @@ def create(d,index):
         builder.derivative=k
         m=builder.build()
         ga_fit(b,m)
-    elif k in ('cbj909','b763bcf','a320p2f','a321p2f','a332p2f','a333p2f','b738bcf'):
+    elif k in ('cbj909','b763bcf','e190f','a320p2f','a321p2f','a332p2f','a333p2f','b738bcf'):
         from widebody_interiors import Widebody
         from thrust_wide import fit as wide_fit
         wide=k in ('b763bcf','a332p2f','a333p2f')
@@ -189,6 +190,8 @@ def create(d,index):
     refit(k,m)
     from deck551 import finish as update_controls
     update_controls(k,m)
+    from deck552 import finish as finish552
+    finish552(k,m)
     ids={s['id'] for s in m['rig']}
     for e in m['meshes']:
         if e.get('joint') and e['joint'] not in ids:raise ValueError((e['name'],e['joint']))

@@ -7,6 +7,7 @@ from airliner_interiors import Airliner, Parts
 # Aperture (m), front edge of door, aft limit of exhibit, number of roller
 # trails, lashing bars in the door leaf, loaded pallet stations per lane.
 HOLDS = {
+    'e190f': (3.10,1.89,4.91,22.7,5,8,5),
     'a320p2f': (3.58,2.15,5.21,22., 7,10,4),
     'a321p2f': (3.58,2.15,5.79,26., 7,10,6),
     'a332p2f': (3.58,2.56,6.16,33.,10,12,5),
@@ -20,10 +21,11 @@ def install(m,k,tail):
     stop=start+span
     wide=k.startswith('a33')
     bcf=k=='b738bcf'
+    ej=k=='e190f'
     half=m['width']/2
-    roof=h+(.155 if wide else .094)
+    roof=h+(.108 if ej else .155 if wide else .094)
     barrier=4.14 if wide else 3.84
-    o=Airliner({'a320p2f':'a320','a321p2f':'a321','b738bcf':'b738'}.get(k,'a320'))  # mesh writer only
+    o=Airliner({'e190f':'e190','a320p2f':'a320','a321p2f':'a321','b738bcf':'b738'}.get(k,'a320'))  # mesh writer only
     o.meshes,o.rig=m['meshes'],m['rig']
     o.views=m['views'][:5]
     m.update(freighter=True,layout='1',seats=1,rows=1,ports=[],pitch=0,height=roof,
@@ -82,15 +84,22 @@ def install(m,k,tail):
     for sign in (-1,1):
         x=sign*(1.42 if wide else .96)
         for j in range(4):
-            a.box('alloy',(x,.26+j*.496,barrier+.067),(.98,.061,.052))
+            a.box('alloy',(x*(.826 if ej else 1),.26+j*.496,barrier+.067),(.603 if ej else .98,.061,.052))
         a.box('grey',(sign*.489,.963,barrier+.092),(.061,1.902,.062))
     a.pad('grey',(0,.959,barrier+.062),(.845,1.874,.045),.051)
     a.pad('bay',(0,1.466,barrier+.088),(.391,.326,.017),.038)
     a.pin('alloy',.29,.96,barrier+.09,.046,.058)
     a.pad('chrome',(.226,.96,barrier+.157),(.176,.033,.031),.012)
-    a.pad('shell',(-1,.96,3.14),(.567,1.92,.884),.066,1)
+    if ej:
+        # Narrow E-Jet shoulder section, leave the aperture and access clear.
+        a.pad('shell',(-.781,.8,3.14),(.392,1.59,.828),.055,1)
+        for y in (.42,.89,1.36):
+            a.pad('grey',(-.579,y,3.14),(.02,.408,.743),.009,0)
+    else:
+        a.pad('shell',(-1,.96,3.14),(.567,1.92,.884),.066,1)
     for y in (.68,1.41):
-        a.line('chrome',.013,(-.71,y,2.92),(-.668,y,2.92),(-.668,y,3.32),(-.71,y,3.32))
+        x=-.57 if ej else -.71
+        a.line('chrome',.013,(x,y,2.92),(x+.042,y,2.92),(x+.042,y,3.32),(x,y,3.32))
     for x in ([.31,.93] if wide else [.38]):
         a.pad('navyseat',(x,.967,barrier-.07),(.452,.95,.101),.04)
         a.pad('slate',(x,.481,barrier-.29),(.473,.105,.462),.04,1)
@@ -133,9 +142,9 @@ def install(m,k,tail):
     o.save(a,'Transfer plates and longitudinal roller tracks')
     # Crosswise single aisle vs paired 88-inch pallets, aligned at the centre seam.
     unit=Parts()
-    depth=3.175 if wide else 2.235 if bcf else 2.438
-    width=2.235 if wide else 3.175
-    top=2.28 if wide else 1.98
+    depth=2.235 if ej else 3.175 if wide else 2.235 if bcf else 2.438
+    width=2.235 if wide or ej else 3.175
+    top=1.66 if ej else 2.28 if wide else 1.98
     for x in (-1.139,1.139) if wide else (0,):
         unit.box('zinc',(x,.092,0),(width,.046,depth))
         left,right=x-width/2+.042,x+width/2-.042

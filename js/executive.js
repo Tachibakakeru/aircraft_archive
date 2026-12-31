@@ -262,7 +262,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       caption.textContent=lang(...labels[index])+" · "+model.seats+lang(" 席含駕駛"," seats incl. crew"," 席（操縦席含む）");
       return;
     }
-    if((model.deck549||model.deck551)&&index>=(airliner?11:9)){
+    if((model.deck549||model.deck551||model.deck552)&&index>=(airliner?11:9)){
       caption.textContent=lang(...labels[index])+" · "+model.suite;
       return;
     }
@@ -610,7 +610,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       hint.textContent=lang("載入艙內模型…","Loading interior…","機内を読み込み中…");
       hint.hidden=false;
       try {
-        if(!request)request=readJson("models/interiors/"+id+".json?v=551.3")
+        if(!request)request=readJson("models/interiors/"+id+".json?v=552.3")
           .then(m=>{build(m);model=m;});
         await request;
       }catch(e){
@@ -640,7 +640,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       else if(row.parentNode===taxi)lever.insertBefore(row,lever.querySelector("button"));
     }
     const pedestal=thrustUI&&/thrust|power|quadrant|pedestal|throttle|推力|動力|反推|go.around|復飛|重飛|TO.?GA|反槳/i.test(labels[index].join(" "));
-    const closeup=model.deck550&&model.light&&index>=5&&!model.cabinViews.includes(index)||model.refit548&&/腳蹬|儀表|配平|起落架|螺旋槳煞車/.test(labels[index][0]);
+    const closeup=model.deck550&&model.light&&index>=5&&!model.cabinViews.includes(index)||model.refit548&&/腳蹬|儀表|配平|起落架|螺旋槳煞車|螺旋槳狀態桿/.test(labels[index][0]);
     const cabin=index>=5&&!pedestal&&!atWheel&&!closeup;
     if(thrustUI)thrustUI.rail.hidden=cabin||atWheel||atPedals||closeup;
     // Some rotorcraft have extra overhead, pedal or cyclic stations after
@@ -1159,8 +1159,9 @@ function executiveScreen(panel,model) {
     const throttle=Math.round(100*state.power),roll=Math.round(100*state.ailerons);
     const flap=Math.round(100*state.flaps),spoiler=Math.round(100*state.spoilers);
     const pitch=Math.round(100*state.elevators);
-    const collective=Math.round(100*(state.collective||0)),pedal=Math.round(100*((model.deck551?state.rudder:state.yaw)||0));
-    const trimValue=model.deck551?Math.round(100*(state.trim||0)):0;
+    const refitPanel=model.deck551||model.deck552;
+    const collective=Math.round(100*(state.collective||0)),pedal=Math.round(100*((refitPanel?state.rudder:state.yaw)||0));
+    const trimValue=refitPanel?Math.round(100*(state.pitchtrim??state.trim??0)):0;
     const thr=state.thrust;
     const key=[combined?state.bladeAngle:null,thr?.annunciation,thr?.locked,thr?.travel>0,thr?.phase,showsPower?throttle:0,roll,pitch,flap,spoiler,collective,pedal,trimValue,systems,on,Math.round(gear*100),gaDisplay?.key(state)].join(",");
     if(cache===key)return;
@@ -1237,9 +1238,9 @@ function executiveScreen(panel,model) {
           text(gear<.01?"DOWN":gear>.99?"UP":"TRANSIT",240,H*.87,green,24);
         }else{
           const bars=[["AIL L",-roll],["AIL R",roll],["ELEV",pitch],["FLAP",flap]];
-          if(model.deck551)bars.push(["RUD",pedal],["TRIM",trimValue]);
+          if(refitPanel)bars.push(["RUD",pedal],["TRIM",trimValue]);
           for(const [i,[tag,value]] of bars.entries()){
-            const y=H*(model.deck551?.20+i*.135:.25+i*.19);
+            const y=H*(refitPanel ? .20+i*.135 : .25+i*.19);
             text(tag,74,y+7,white,21);
             fill("#6599ad",140,y-1,202,3);
             fill(white,240,y-9,2,18);
@@ -1306,7 +1307,7 @@ function executiveScreen(panel,model) {
           }
         }else{
           text("AIL "+roll+"%    ELEV "+pitch+"%",240,H*.265);fill(white,98,H*.368,284,2);fill(green,235+roll*1.38,H*.335,10,H*.072);
-          if(model.deck551)text("RUD "+pedal+"%   TRIM "+trimValue+"%",240,H*.466,white,19);
+          if(refitPanel)text("RUD "+pedal+"%   TRIM "+trimValue+"%",240,H*.466,white,19);
           text(model.gear===false?"FIXED GEAR":gear<.01?"GEAR  "+"DN  ".repeat(model.gearGroups551||3).trim():gear>.99?"GEAR   UP":"GEAR   TRANSIT",240,H*.565,green,21);
         }
         text("FLAP   "+(state.flapReading??flap+"%"),130,H*.78,green,21);text(model.light||!showSpoilers?"PWR   "+throttle+"%":"SPLR   "+spoiler+"%",353,H*.78,green,21);

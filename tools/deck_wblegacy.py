@@ -4,7 +4,7 @@ Reference photos and modelling boundaries in models/blender/deck-wblegacy.md.
 from math import sin, cos, pi, tau
 import numpy as np
 from executive_interiors import Parts, PALETTE, arc
-from deck_boeing import tilt, ring, key, rotary, dial, screen, gear
+from deck_boeing import tilt, ring, key, rotary, dial, screen
 
 PALETTE.update(wbcoffee=(.148,.091,.061), wbclay=(.316,.209,.144),
                wbtrim=(.604,.522,.427), wbblue=(.125,.164,.219),
@@ -198,17 +198,16 @@ def wheel(o,a,x,boeing,dc,cap):
         if getattr(o,'derivative','')=='b763bcf':continue
         u=x+s*.107
         fixed=a
-        if boeing:a=Parts()
-        a.rod('alloy',(u,.048 if boeing else .013,-.706),(u,.19,-.594),.027)
+        a=Parts()
+        a.rod('alloy',(u,.048,-.706),(u,.19,-.594),.027)
         a.pin('bezel',u-.068,.192,-.593,.021,.136,0)
         a.loft('rubber',[[(u+dx,h,d+dv) for dx,dv in arc(w,.038,.008)]
                          for h,d,w in ((.096,-.531,.102),(.193,-.574,.12),
                                        (.288,-.623,.121 if boeing else .143))])
         for j in range(7):
             a.box('alloy',(u,.123+.023*j,-.524-.011*j),(.104,.008,.012))
-        if boeing:
-            o.pedal(a,x,s,(u,.048,-.706),.189)
-            a=fixed
+        o.pedal(a,x,s,(u,.048,-.706),.189 if boeing else .165)
+        a=fixed
     o.joint(b,'Captain wheel' if x<0 else 'First officer wheel','ailerons',
             (x,y,z),(0,0,1),-1.15 if boeing else -1.24,(0,0,.047))
 
@@ -433,7 +432,6 @@ def large_displays(o,a,z,boeing):
         screen(o,a,'eng',0,.857,z+.032,.205,.215)
         for j in range(3):
             dial(a,-.174,.961-j*.104,z,.047,.78+j,j==0)
-        gear(a,.173,.849,z)
         rotary(a,.173,.707,z,.012,'bone')
     else:
         # Six DUs across, engine and system pages separated by gear handle.
@@ -446,7 +444,7 @@ def large_displays(o,a,z,boeing):
             a.pad('wbslate',(s*.474,.662,z+.007),(.737,.091,.022),.012)
             for j in range(3):
                 key(a,s*.89,.754+.067*j,z,.04)
-        if o.id!='b764':gear(a,0,.85,z)
+        # The MD-11 selector occupies the centre strip between both system displays.
         for s in SIDES:
             key(a,.049*s,.9,z,.026)
 
@@ -510,18 +508,6 @@ def dc_panel(o,a,z):
     for j in range(5):
         key(a,-.154,.728+.053*j,z,.032)
         key(a,.16,.744+.048*j,z,.03)
-    if o.id=='dc1040':
-        # Knurled red handle and center-leg annunciator. Don't bury a second
-        # black roller inside the handle or run the spindle into a lamp.
-        a.pad('bezel',(.261,.83,z),(.039,.151,.012),.016)
-        a.rod('alloy',(.261,.802,z),(.261,.786,z+.058),.008)
-        a.pin('red',.231,.786,z+.059,.016,.06,0)
-        for dx in (-.02,0,.02):
-            a.pin('red',.258+dx,.786,z+.059,.018,.006,0)
-        for dx,dy in ((0,.973),(-.017,.947),(.017,.947),(0,.921)):
-            key(a,.261+dx,dy,z,.021,'rubber','green')
-    else:
-        gear(a,.261,.841,z)
     if o.id in ('dc1010','dc1040'):
         a.pad('bezel',(.261,.692,z+.006),(.114,.063,.014),.007)
         for j in range(2 if o.id=='dc1010' else 3):

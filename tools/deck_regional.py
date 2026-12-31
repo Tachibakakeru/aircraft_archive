@@ -252,9 +252,9 @@ def _seat(o,a,d,s,mobile=False):
     if mobile:return
     for b in SIDES:
         fixed=a
-        if o.id in ('c909','crj100','crj200'):a=Parts()
+        a=Parts()
         u=x+b*.09
-        top=(u,.463,-.751) if a is not fixed else (u,.585,-.826)
+        top=(u,.463,-.751)
         a.rod('alloy',top,(u,.121,-.623),.023)
         a.pad('alloy',(u,.183,-.612),(.123,.176,.035),.022)
         for j in range(5):
@@ -270,9 +270,8 @@ def _seat(o,a,d,s,mobile=False):
         else:
             a.pad('rubber',(u,.105,-.583),(.118,.033,.025),.009)
 
-        if a is not fixed:
-            o.pedal(a,x,b,top,-.148)
-            a=fixed
+        o.pedal(a,x,b,top,-.148)
+        a=fixed
 
 
 def _knob(a,x,y,z,r=.015,mat='alloy'):
@@ -383,9 +382,7 @@ def _panel(o,d):
                 _push(a,s*p+j*.022,.738,-.693,'red' if s==j==1 else 'ivory',.031)
         if d is E1:
             _dial(a,p,.932,-.695,.046)
-        if d is not ARJ:
-            _gear(a,p,.824)
-        elif getattr(o,'derivative','')=='cbj909':
+        if getattr(o,'derivative','')=='cbj909':
             # Removable chart strips on the glareshield, as seen on B-3322.
             for sign in SIDES:
                 x=sign*.589
@@ -397,7 +394,6 @@ def _panel(o,d):
     elif d in (E2,C919):
         screen('standby',0,.935,.075,.075)
         _knob(a,-.026,.826,-.694,.011)
-        _gear(a,.026,.802)
         for j in SIDES:
             _push(a,j*.023,.729,-.693)
     else:
@@ -406,7 +402,6 @@ def _panel(o,d):
                 _dial(a,0,.972-.078*i,-.669,.035)
         else:
             screen('standby',0,.886,.075,.074)
-        if o.id not in ('crj100','crj200'):_gear(a,0,.713)
     # Flight guidance strip. The E-Jet mode selectors have no separate
     # large speed/altitude readouts. C919's digital windows sit above knobs.
     half = {E1:.387,E2:.387,CRJ:.293,ARJ:.416,C919:.445}[d]
@@ -437,15 +432,6 @@ def _panel(o,d):
             for j in range(3):
                 _push(a,s*(w-.153+.039*j),1.054-.013*j,-.54+j*.013,'fog')
     o.save(a,'Flight instruments')
-
-
-def _gear(a,x,y):
-    a.pad('bay',(x,y,-.685),(.046,.092,.024),.007)
-    a.box('ink',(x,y,-.672),(.012,.064,.005))
-    a.rod('alloy',(x,y,-.673),(x,y-.021,-.628),.006)
-    a.pin('ivory',x-.013,y-.021,-.628,.014,.026,0)
-    for j in (-1,0,1):
-        a.box('green',(x+j*.013,y+.03,-.671),(.008,.006,.005))
 
 
 def _column(o,a,d,s):

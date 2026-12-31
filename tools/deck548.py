@@ -249,7 +249,7 @@ def rocker(m,k,side=-1):
     outer=vertices[(vertices[:,0]-parent['pv'][0])*side>.1]
     cap=outer[outer[:,1]>outer[:,1].max()-.006]
     x,y,z=cap.mean(axis=0)
-    y=outer[:,1].max()+.010
+    y=outer[:,1].max()+(.014 if k.startswith('e1') and m.get('deck552') else .010)
     pad=Parts()
     pad.pad('alloy',(x,y-.014,z),(.04,.009,.043),.006,1)
     start=len(m['meshes'])
@@ -257,7 +257,7 @@ def rocker(m,k,side=-1):
     for e in m['meshes'][start:]:
         e['joint']=parent['id']
     buttons=Parts()
-    if m.get('deck551'):
+    if m.get('deck551') or m.get('deck552'):
         buttons.pin('rubber',x-.015,y-.004,z,.0055,.03,0)
     for contact in SIDES:
         u=x+contact*.008

@@ -91,12 +91,13 @@ def electric(k,m):
         else:
             parent=None
             x,y,z=(-.06,.485,.064) if k=='a380' else (-.05,.498,.055)
+            if k=='c919':x,y,z=.0,.532,.091
             w=.054
         tag='LH' if side<0 else 'RH'
         a=Parts()
         if not parent:
             # Seat the surround on the actual pedestal height.
-            h=.439 if k=='a380' else .452
+            h=.439 if k=='a380' else .485 if k=='c919' else .452
             a.pad('bay',(x,(h+y-w*.68)/2,z),(w*1.22,y-w*.68-h+.002,w*1.49),.007,1)
         a.pad('alloy',(x,y-w*.51,z),(w*1.14,w*.4,w*1.43),w*.135,1)
         a.pad('ink',(x,y-w*.35,z),(w,w*.14,w*1.28),w*.1,1)

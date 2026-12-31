@@ -284,12 +284,7 @@ def instruments(o,d):
     else:
         x = 0
         screen(o,a,'standby',0,.951,-.688,.069,.071)
-    # Wheel-shaped gear handle and detented slot.
-    a.pad('bezel',(x,.822,-.713),(.034,.15,.017),.012)
-    a.rod('alloy',(x,.786,-.707),(x,.769,-.642),.009)
-    a.pin('rubber',x-.024,.769,-.642,.021,.048,0)
-    for h in SIDES:
-        a.pin('chrome',x+h*.023,.769,-.642,.009,h*.004,0)
+    # The centre gear unit is fitted after the thrust levers.
     a.pad(d.panel,(0,1.112,-.531),(.761,.121,.067),.009)
     screen(o,a,'mcp',-.04,1.14,-.473,.461,.026)
     for i in range(12):
@@ -348,14 +343,17 @@ def wheel(o,a,d,s):
             b.pin('alloy',u,y+.105,z+.014,.016,.005)
         # Suspended pedals, open-grid pads, top hinge and heel plate.
         v = x+h*.109
-        a.rod(d.trim,(v,.55,-.786),(v,.191,-.65),.022)
+        fixed,a=a,Parts()
+        a.rod(d.trim,(v,.49,-.749),(v,.191,-.65),.022)
         a.pin('alloy',v-.071,.19,-.645,.021,.142,0)
-        a.box('alloy',(v,.009,-.569),(.149,.017,.265))
+        fixed.box('alloy',(v,.009,-.569),(.149,.017,.265))
         for j in (-1,0,1):
             a.rod('charcoal',(v+j*.055,.083,-.583),(v+j*.055,.303,-.68),.009)
         for j in range(5):
             a.pin('rubber',v-.063,.084+.054*j,-.58-.024*j,.012,.126,0)
             a.box('alloy',(v,.084+.054*j,-.569-.024*j),(.106,.004,.005))
+        o.pedal(a,x,h,(v,.49,-.749),-.145)
+        a=fixed
     b.pad('suede',(x,y+.006,z+.051),(.097,.192,.016),.009)
     b.pad('chrome',(x,y+.097,z+.06),(.094,.023,.018),.006)
     if o.id == 'b744':
@@ -442,10 +440,7 @@ def thrust(o,a,d):
             # Twin trim handles just left of the speedbrake.
             u = s*.161
             a.pad(d.panel,(u,.487,-.161),(.047,.076,.386),.011,1)
-            if s<0:
-                for h in SIDES:
-                    a.pin('alloy',u+h*.011,.509,-.158,.006,.092,1)
-                    a.pad('bone',(u+h*.011,.608,-.16),(.02,.029,.079),.009,1)
+            # Moving ALTN pitch levers are fitted in deck552.
         a.box('ink',(s*(side+.02),.445,.081),(.036,.094,.018))
         for i in range(6):
             a.box('green',(s*(side+.02),.416+.011*i,.091),(.019,.003,.003))
@@ -505,10 +500,10 @@ def aft_console(a,d):
             a.pin('bone' if d.efb else 'charcoal',x,.506,-.274,.023,.02,1)
             if d.efb:
                 ring(a,'chrome',x,.52,-.274,.024,.016,.008,1)
-            else:
+            elif s>0:
                 a.pad('bezel',(x,.515,-.169),(.049,.044,.072),.013,1)
         else:
-            a.pad(d.panel,(x,.516,-.233),(w-.004,.09,.181),.039,1,.031)
+            a.pad(d.panel,(x+(.008*s if s<0 else 0),.516,-.233),(w-(.02 if s<0 else .004),.09,.181),.039,1,.031)
             a.box('ink',(x,.498,-.028),(.052,.007,.116))
             for i in range(7):
                 a.box('amber',(x,.503,-.068+.013*i),(.031,.002,.004))

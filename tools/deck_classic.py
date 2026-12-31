@@ -398,10 +398,6 @@ def _panel(o, s):
             if side<0:
                 _dial(a,-.144,.712,.035,-.731)
                 _rotary(a,-.144,.629,-.728)
-            else:
-                a.pad('charcoal',(.144,.668,-.723),(.05,.125,.021),.008)
-                a.rod('alloy',(.144,.712,-.716),(.144,.644,-.656),.008)
-                a.pin('bezel',.121,.644,-.656,.018,.046,0)
         if dash:
             _bank(a,0,.569,-.73,6,1)
     elif s is ATR or s.code == 'DHC8':
@@ -413,11 +409,6 @@ def _panel(o, s):
         o.display(a,'standby',-.149,.848,-.715,.068,.061)
         _rotary(a,-.149,.769,-.742,'ivory')
         _bank(a,-.149,.696,-.742,2,2,.032)
-        _bank(a,.15,.855,-.742,3,1,.026,True)
-        a.pad('charcoal',(.15,.782,-.74),(.057,.089,.02),.012)
-        a.rod('alloy',(.15,.817,-.73),(.15,.753,-.697),.009)
-        a.pin('bezel',.128,.753,-.697,.02,.044,0)
-        a.pin('red',.15,.753,-.679,.008,.005)
         _dial(a,.162,.671,.026)
         for side in (-1,1):
             for u,kind in [(.31 if atr else .296,'nav'),(s.pilot,'pfd')]:
@@ -460,7 +451,8 @@ def _panel(o, s):
     # Outboard panels and pedal rails tie the suspended instrument shelf
     # back to the nose bulkhead.
     for side in (-1,1):
-        a.pad('bay',(side*(w-.074),.279,-.872),(.143,.558,.181),.026)
+        edge=max(w-.074,s.pilot+.27) if variant(o) not in PROPS else w-.074
+        a.pad('bay',(side*edge,.279,-.872),(.143,.558,.181),.026)
         a.pad('ash',(side*(w-.075),.507,-.743),(.141,.145,.048),.011)
         _rotary(a,side*(w-.075),.51,-.719,'grey',.027)
     o.save(a, 'Flight instruments')
@@ -493,7 +485,6 @@ def _avro(o,a):
                 _dial(a,x,y,.027,z=-.722,t=.62-.13*j)
                 a.box('green',(x,y-.022,-.702),(.021,.004,.003))
     _bank(a,.146,.746,-.742,4,9,.026)
-    a.pad('red',(.249,.839,-.716),(.021,.059,.018),.007)
     for side in (-1,1):
         _dial(a,side*.34,.847,.047)
         _dial(a,side*.34,.714,.047,t=-.65)
@@ -529,8 +520,6 @@ def _bae(o, a):
                       (.0025,.003,.003))
     _bank(a,.167,.705,-.742,5,9,.028)
     _bank(a,.172,.881,-.742,4,2,.029)
-    a.pin('bezel',.274,.843,-.744,.022,.021)
-    a.pad('red',(.274,.821,-.716),(.022,.058,.021),.008)
 
 
 def _controls(o, s):
@@ -546,9 +535,10 @@ def _controls(o, s):
                 a.box('alloy',(u,.03,-.519-.025*j),(.127,.006,.006))
             if k in PROPS:
                 continue
+            fixed,a=a,Parts()
             # Sloped rudder pedals carried on floor-mounted forks.
             for d in (-.04,.04):
-                a.rod('alloy',(u+d,.024,-.867),(u+d,.16,-.683),.014)
+                a.rod('alloy',(u+d,.059,-.837),(u+d,.16,-.683),.014)
             a.pin('chrome',u-.064,.153,-.693,.019,.128,0)
             a.loft('rubber', [[(u+v,y,z+w) for v,w in arc(.122,.044,.011,3)]
                               for y,z in [(.069,-.652),(.217,-.731),(.245,-.731)]])
@@ -560,7 +550,9 @@ def _controls(o, s):
                 a.pin('bezel',u+d*.071,.241,-.729,.007,d*.004,0)
             if s is ATR:
                 a.box('grey',(u,.082,-.623),(.117,.018,.039))
-            elif s.code=='DHC8':
+            o.pedal(a,x,sign,(u,.059,-.837),.169)
+            a=fixed
+            if s.code=='DHC8':
                 a.box('bezel',(u,.027,-.785),(.134,.025,.134))
                 for j in range(4):
                     a.box('edge',(u,.042,-.838+j*.031),(.109,.006,.007))
@@ -808,7 +800,7 @@ def _pedestal(o, s):
             slot(x,4)
             from deck548 import variant, PROPS
             k=variant(o)
-            if k in PROPS:
+            if k in PROPS or k.startswith('atr') or k=='q400':
                 handle=Parts()
                 _radial(handle,'alloy',x,.013,y,z,r+.006,.071,.251,.307,3)
                 u,v=y+(r+.077)*cos(.28),z+(r+.077)*sin(.28)
@@ -849,7 +841,7 @@ def _pedestal(o, s):
     if s is ATR:
         for x in (-.093,.061):
             a.pin('charcoal',x,.436,.118,.02,.015,1)
-            if o.id in ('atr422','atr423','atr424') and x<0:
+            if x<0:
                 cap=Parts()
                 cap.pin('alloy',x,.454,.118,.009,.029,1)
                 cap.pad('bezel',(x,.484,.118),(.056,.019,.025),.008,1)
@@ -964,7 +956,7 @@ def _overhead(o,s):
             for sign in (-1,1):
                 a.pin('bezel',x+sign*(pitch/2-.014),y-.018,z-.061,.003,-.002,1)
             a.box('ivory',(x,y-.019,z-.061),(.051,.002,.004))
-            if o.id in ('atr422','atr423','atr424') and j==3 and i==2:
+            if o.id.startswith('atr') and j==3 and i==2:
                 a.pad('charcoal',(x,y-.027,z),(.111,.017,.132),.013,1)
                 for d in (-1,1):
                     a.box('amber',(x+.041*d,y-.042,z),(.007,.017,.098))

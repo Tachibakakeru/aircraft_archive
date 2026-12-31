@@ -147,8 +147,8 @@ def chair(o,a,x,d):
         for side in SIDES:
             a.box('alloy',(u+side*.097,.034,-.591),(.009,.008,.464))
         fixed=a
-        if o.id in ('a380','a35k'):a=Parts()
-        a.rod('alloy',(u,.061 if a is not fixed else .029,-.741),(u,.214,-.649),.026)
+        a=Parts()
+        a.rod('alloy',(u,.061,-.741),(u,.214,-.649),.026)
         a.loft('alloy',[[(u+dx,b,z+v) for dx,v in arc(.157,.043,.013,3)]
                         for b,z in ((.09,-.562),(.191,-.618),(.326,-.683))])
         if boeing:
@@ -391,13 +391,6 @@ def instruments(o,d):
         a.rod('alloy',(s*d.seat,.598,z+.031),(s*d.seat+.041,.572,z+.049),.009)
     if d is not DREAM:
         screen(o,a,'eng',0,.846,z,.186 if d is SUPER else .318,.25 if d is SUPER else .211)
-    if o.id in ('a35k','a380'):
-        o.save(a,'Flight instruments')
-        return
-    x=0 if d is DREAM else .153 if d is SUPER else .214
-    a.pad('ink',(x,.814,z-.026),(.028,.093,.011),.009)
-    a.line('chrome',.008,(x,.852,z-.027),(x,.802,z+.02),(x,.79,z+.041))
-    a.pin('bezel',x-.014,.79,z+.041,.023,.028,0)
     o.save(a,'Flight instruments')
 
 
@@ -664,11 +657,6 @@ def workstation(o,d,k):
                 for i in range(18):
                     t=.135+.038*i
                     a.box('charcoal',(s*(1.24+t*.094),.982+t*.057,t),(.029,.01,.014))
-                for j in (-1,1):
-                    if o.id=='a35k':continue
-                    a.box('bezel',(x+j*.117,.347,-.685),(.146,.041,.04))
-                    for u0 in (-.042,0,.042):
-                        a.box('alloy',(x+j*.117+u0,.345,-.662),(.008,.029,.007))
             else:
                 # A380: light-coloured drawer handles below the PFD and a
                 # hinged cover over the outboard control-bank opening.

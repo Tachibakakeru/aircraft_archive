@@ -131,7 +131,7 @@ def interior(path, poses=None):
         coords = v[:, [0,2,1]] * [1,-1,1]
         # A glTF scale track switches the lamps without relying on Blender's
         # viewport-only hide flag. Scale about the lens, not the aircraft origin.
-        gear_lamp=(data.get('deck549') or data.get('deck551') or path.stem=='h225') and e['name'].startswith(('Undercarriage down lamps ', 'Undercarriage transit lamps '))
+        gear_lamp=(data.get('deck549') or data.get('deck551') or data.get('deck552') or path.stem=='h225') and e['name'].startswith(('Undercarriage down lamps ', 'Undercarriage transit lamps '))
         if gear_lamp:
             lamp_centre=coords.mean(axis=0)
             coords-=lamp_centre
