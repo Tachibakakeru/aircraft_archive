@@ -283,6 +283,21 @@ function prepareRotorTrails(rotors, meta){
   }
 }
 
+// Project the cyclic onto each blade's current radial axis. Idealised quarter-turn
+// phase lead. Use signed rotor direction and retain the rig's hard travel stops.
+function cyclicFeather(rotor, collective, roll, aft){
+  const c=Math.cos(rotor.phase),s=Math.sin(rotor.phase);
+  const mast=rotor.pivot.userData.axis;
+  const gain=.22*Math.sign(rotor.rate)/Math.max(1,Math.hypot(roll,aft));
+  for(const blade of rotor.pivot.children){
+    const {axis,angle,channel}=blade.userData;
+    if(channel!=="collective")continue;
+    const f=axis.x*mast.y-axis.y*mast.x, r=axis.z;
+    const delta=gain*((f*c+r*s)*roll+(r*c-f*s)*aft);
+    blade.quaternion.setFromAxisAngle(axis,angle*Math.max(0,Math.min(1,collective+delta)));
+  }
+}
+
 function animateRotor(rotor, fraction, seconds){
   if (fraction>0){
     const dt = Math.min(rotor.disc ? .25 : .05,seconds);
@@ -352,7 +367,7 @@ function loadData(){
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetchViewerJson(`models/${MODEL_ID}.json?v=549.1`).catch(() => null),
+  fetchViewerJson(`models/${MODEL_ID}.json?v=550`).catch(() => null),
   fetchViewerJson("models/yaw-kit.json?v=543").then(rows=>rows[MODEL_ID]).catch(e=>console.warn("Trim kit unavailable",e))
 ]).then(([DATA, MODEL, kit]) => {
   if(MODEL) FlightControls.installYaw(MODEL,kit);
@@ -2407,6 +2422,7 @@ function init(DATA, MODEL){
       stopTakeoff();
       pauseViewForControls();
       station?.reset();
+      executive?.resetCyclic();
       cabin?.reset();
       setEngineSpeed(0);
       deployTarget = 0;
@@ -3012,6 +3028,13 @@ function init(DATA, MODEL){
     if (walk) stepWalk(now);
     if(takeoff) executive?.syncThrust();
     if (executive?.draw(seconds)) return;
+    const stick=executive?.mainStick;
+    if(stick){
+      const shaft=engineRotors.find(r=>r.id==="mainshaft");
+      const aft=stick.elevators.target+(MODEL_ID==="bell412" ? articulation.trim.now*Math.PI/(36*.116) : 0);
+      if(shaft)cyclicFeather(shaft,articulation.collective.now,
+        takeoff?0:stick.ailerons.target,takeoff?0:aft);
+    }
     station?.update(now,seconds);
     cabin?.update();
     applyCamera();

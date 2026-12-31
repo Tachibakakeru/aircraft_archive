@@ -72,7 +72,7 @@ def pilot_module(m,k):
         for x in [-.278,.278]:
             name='Cyclic '+('left' if x<0 else 'right')
             m['rig'].append(dict(id=name,channel='ailerons',pv=[x,.19,-.164],ax=[0,0,1],angle=-.147,slide=None,pitch=.155))
-            oval(meshes,'Gaiter',[x,.205,-.164],[.063,.063,.061],ink)
+            # Open bellows below each cyclic are fitted by deck550.
             start=len(meshes)
             oval(meshes,'Stick',[x,.393,-.164],[.014,.205,.014],alu,1)
             oval(meshes,'Grip',[x,.61,-.164],[.025,.076,.023],ink,1)
@@ -151,13 +151,23 @@ def create(d,index):
         builder.derivative=k
         m=builder.build()
         if k=='ascend':executive_fit(b,m)
+    elif k=='cabrig2':
+        from rotor_interiors import Rotor
+        builder=Rotor('r22')
+        builder.derivative=k
+        m=builder.build()
+    elif k=='at802f':
+        from light_interiors import Light
+        from thrust_light import fit as light_fit
+        m=Light('c208b').build()
+        light_fit('c208b',m)
     else:m=read(b)
     m['id']=k
     if index<16:m['suite']=suites[index]
     if index>=16 or k=='cbj909':replace(m,k,index>=16)
     if k=='at802f':
         m['meshes']=[e for e in m['meshes'] if not e['name'].startswith(('Passenger row','Right hand'))]
-        m['rig']=[s for s in m['rig'] if s['id']!='Right hand']
+        m['rig']=[s for s in m['rig'] if s['id']!='Right hand' and not s['id'].endswith(' pedal')]
         m.update(seats=1)
         for j in range(4):
             box(m['meshes'],'FRDS selector',[.286+.05*j,.64,-.386],[.042,.028,.042],gold if j==0 else ink)
@@ -170,6 +180,8 @@ def create(d,index):
     deck548.fit(k,m)
     from deck549 import finish
     finish(k,m)
+    from deck550 import refit
+    refit(k,m)
     ids={s['id'] for s in m['rig']}
     for e in m['meshes']:
         if e.get('joint') and e['joint'] not in ids:raise ValueError((e['name'],e['joint']))

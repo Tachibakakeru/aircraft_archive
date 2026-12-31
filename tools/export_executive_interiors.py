@@ -25,7 +25,9 @@ def blender(vec):
 def interior(path, poses=None):
     data = json.loads(path.read_bytes())
     k=path.stem
-    if data.get('refit548'):
+    yaw550={'an26':7,'an32':7,'an72':7,'an74':7,'an132':7,'at802f':6,'c208':10,'c208b':10}
+    yaw_station=data.get('refit548') or (data.get('deck550') and k in yaw550)
+    if yaw_station:
         if not poses:
             raise ValueError('Use --poses <yaw_poses.cjs output> to preserve the rudder trim station for '+k)
         pose=json.loads((poses/(k+'.json')).read_bytes())
@@ -67,7 +69,7 @@ def interior(path, poses=None):
         return mats[name]
 
     signed = {'ailerons','yaw','steer','rudder'}
-    if data.get('ga') or data.get('archive') or data.get('refit548'):
+    if data.get('ga') or data.get('archive') or data.get('refit548') or data.get('deck550'):
         exterior = json.loads((ROOT/'models'/path.name).read_bytes())
         signed.update(c['id'] for c in exterior['controls'] if c['min'] < 0)
     rest = {j['id']:blender(j['pv']) for j in data['rig']}
@@ -114,7 +116,7 @@ def interior(path, poses=None):
                     joint.scale.z=1+u*j['payout']
                     joint.keyframe_insert(data_path='scale', frame=frame)
             joint.rotation_mode = 'QUATERNION'
-            joint.rotation_quaternion = (Quaternion((1,0,0),j.get('pitch',0)*pitch)
+            joint.rotation_quaternion = (Quaternion((1,0,0),j.get('pitch',0)*pitch+j.get('trimBias',0)*u)
                                          @ Quaternion(axis, j['angle']*u))
             joint.keyframe_insert(data_path='rotation_quaternion', frame=frame)
             if j['slide'] or 'bridgeZ' in j:
@@ -129,7 +131,7 @@ def interior(path, poses=None):
         coords = v[:, [0,2,1]] * [1,-1,1]
         # A glTF scale track switches the lamps without relying on Blender's
         # viewport-only hide flag. Scale about the lens, not the aircraft origin.
-        gear_lamp=data.get('deck549') and e['name'].startswith(('Undercarriage down lamps ', 'Undercarriage transit lamps '))
+        gear_lamp=(data.get('deck549') or path.stem=='h225') and e['name'].startswith(('Undercarriage down lamps ', 'Undercarriage transit lamps '))
         if gear_lamp:
             lamp_centre=coords.mean(axis=0)
             coords-=lamp_centre
@@ -257,12 +259,12 @@ def interior(path, poses=None):
     animated={payload['nodes'][c['target']['node']]['name'] for c in channels}
     assert not set(pivots)-animated, set(pivots)-animated
     assert len(payload['meshes'])>=len(data['meshes'])
-    if data.get('refit548'):
+    if yaw_station:
         # Match the trim segment of the existing exterior clips. The web
         # viewer constructs this station at runtime, so it isn't in rig[].
         from sync_yaw import run_part
         start=5 if k in ('dh8a','dh8b','dh8c','dhc6-400','l410ng') else 6
-        run_part(k,kit,pose,ROOT/'models',True,start)
+        run_part(k,kit,pose,ROOT/'models',True,yaw550.get(k,start))
     print('OK',path.stem,flush=True)
 
 

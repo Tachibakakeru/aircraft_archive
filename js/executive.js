@@ -4,7 +4,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
   const airliner=interiorType==="airliner",rotor=interiorType==="rotor",archive=interiorType==="archive";
   const ga=interiorType==="ga"||archive;
   const custom=rotor||ga;
-  // Keep cyclic inputs local. An exterior elevator, if fitted, is a separate surface.
+  // Cyclic and the separate horizontal stabilizer must not share an axis.
   const cyclic=rotor ? {ailerons:{now:0,target:0},elevators:{now:0,target:0}} : {};
   const delta=archive&&id==="concorde";
   const inputs=rotor ? {...flight,...cyclic} : delta ? {...flight,elevators:flight.elevons} : ga ? {...flight} : flight;
@@ -119,7 +119,8 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       ["spoilers",["擾流板","Spoilers","スポイラー"]]];
   function addSliders(items){
     for (const [key,text] of items){
-      if(key!=="power"&&!inputs[key])continue;
+      // Multiple meshes or both pedals may share one command.
+      if(sliders[key]||(key!=="power"&&!inputs[key]))continue;
       const row=make(lever,"label","");
       const name=label(make(row,"span",""),text);
       const meter=make(row,"input","");
@@ -196,7 +197,10 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     const guidance=lang("拖曳操縱件調整，拖空白處環視，雙指縮放","Drag controls to adjust, empty space to look around. Pinch to zoom.","操作部品をドラッグ、空白部分で見回し、ピンチでズーム");
     surface.setAttribute("aria-label",guidance);
     controls.title=guidance;
-    if(!custom&&index===4){
+    if(model.deck550&&archive&&index===model.focus550){
+      tip.hidden=false;
+      tip.textContent=lang("紅色切換模式，黃色收放吊鉤，白色移動吊車","Red · mode   /   Yellow · hook   /   White · trolley","赤は切替、黄はフック、白は走行");
+    }else if(!custom&&index===4&&id!=="at802f"){
       dismissIntro();
       tip.hidden=false;
       tip.textContent=/^cj[1-4]$/.test(id)
@@ -231,6 +235,11 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
           caption.textContent=lang("方向舵腳蹬 · 前輪獨立示意","Pedals · separate nosewheel demo","ラダーペダル・前輪は単独表示");
       }else caption.textContent=lang("拖曳握把或在握把上滾動 · 點按回正","Drag or scroll on the grip · Tap to center","グリップをドラッグ・スクロール · タップで中立");
       tip.hidden=true;
+      return;
+    }
+    if(model.deck550&&index<model.labels.length){
+      caption.textContent=lang(...labels[index])+" · "+(rotor&&index===0?
+        lang("週期變距示意","Cyclic pitch demo","周期ピッチの例"):model.suite);
       return;
     }
     if(archive){
@@ -413,7 +422,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
         ["propbrake",["螺旋槳煞車","Propeller brake","プロペラブレーキ"]]
       ].filter(([key])=>linked.has(key)&&!sliders[key]));
       if(custom)lever.append(lever.querySelector("button"));
-    }else if(!custom&&!m.airliner&&m.rig.some(j=>j.channel==="rudder")){
+    }else if(!m.deck550&&!custom&&!m.airliner&&m.rig.some(j=>j.channel==="rudder")){
       addSliders([["rudder",["方向舵腳蹬","Rudder pedals","ラダーペダル"]]]);
       // The eight-view decks have one unused tab. Reuse it before appending.
       const seats=[["左座腳蹬","Left seat pedals","左席ペダル"],["右座腳蹬","Right seat pedals","右席ペダル"]];
@@ -433,7 +442,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       const {zh,en,ja}=inputs.steer.label;
       addSliders([["steer",wheel?tillerWords:[zh,en,ja]]]);
     }
-    if(archive){
+    if(archive||m.deck550){
       if(m.station){
         cabinParts.station={view:18,words:m.station};
         wirePart(cabinParts.station);
@@ -441,19 +450,19 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       const extra=[];
       for(const {channel:key} of m.rig){
         const input=inputs[key];
-        if(key==="reverse"||!input||sliders[key]||doors.has(key)||equipment.has(key))continue;
+        if(["reverse","toga"].includes(key)||!input||sliders[key]||doors.has(key)||equipment.has(key))continue;
         const {zh,en,ja}=input.label;
-        equipment.add(key);
+        if(!["rudder","trim","pitch","gear","roll_trim","ail_trim"].includes(key))equipment.add(key);
         extra.push([key,[zh,en,ja]]);
       }
       addSliders(extra);
-      if(!m.gallery)lever.append(lever.querySelector("button"));
+      if(!m.gallery&&custom)lever.append(lever.querySelector("button"));
     }
     for(const words of (custom?m.labels:m.extraLabels)||[]){
       const i=labels.push(words)-1;
       tabs.push(button(nav,words,()=>open(i)));
     }
-    if((custom||m.refit548)&&ground&&sliders.rudder){
+    if((custom||m.refit548||m.deck550)&&ground&&sliders.rudder){
       labels.forEach(([zh],i)=>{if(zh.includes("腳蹬"))pedalViews.add(i);});
     }
     if(wheel&&inputs.steer){
@@ -471,7 +480,13 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     if(m.dimmable)cabinParts.blind.words.splice(0,3,"電子調光窗","Window tint","電子調光窓");
     if(m.airliner)translations.find(([el])=>el===fold)[1]=["收放餐桌","Fold table","テーブル開閉"];
     if(m.light){
-      for(const [i,words] of [
+      if(m.deck550){
+        m.labels.forEach((words,i)=>{
+          if(i<labels.length)labels[i].splice(0,3,...words);
+          else {labels.push(words);tabs.push(button(nav,words,()=>open(i)));}
+          if(words[0].includes("腳蹬"))pedalViews.add(i);
+        });
+      }else for(const [i,words] of [
         [3,["動力控制","Power controls","出力操作"]],[4,["儀表板","Instruments","計器盤"]],
         [6,["向前看","Look forward","前方を見る"]],[7,["出風口","Air vents","吹出口"]],
         [8,["側窗","Window","窓側"]]
@@ -595,7 +610,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       hint.textContent=lang("載入艙內模型…","Loading interior…","機内を読み込み中…");
       hint.hidden=false;
       try {
-        if(!request)request=readJson("models/interiors/"+id+".json?v=549.1")
+        if(!request)request=readJson("models/interiors/"+id+".json?v=550.2")
           .then(m=>{build(m);model=m;});
         await request;
       }catch(e){
@@ -625,7 +640,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       else if(row.parentNode===taxi)lever.insertBefore(row,lever.querySelector("button"));
     }
     const pedestal=thrustUI&&/thrust|power|quadrant|pedestal|throttle|推力|動力|反推|go.around|復飛|重飛|TO.?GA|反槳/i.test(labels[index].join(" "));
-    const closeup=model.refit548&&/腳蹬|儀表|配平|起落架|螺旋槳煞車/.test(labels[index][0]);
+    const closeup=model.deck550&&model.light&&index>=5&&!model.cabinViews.includes(index)||model.refit548&&/腳蹬|儀表|配平|起落架|螺旋槳煞車/.test(labels[index][0]);
     const cabin=index>=5&&!pedestal&&!atWheel&&!closeup;
     if(thrustUI)thrustUI.rail.hidden=cabin||atWheel||atPedals||closeup;
     // Some rotorcraft have extra overhead, pedal or cyclic stations after
@@ -828,8 +843,8 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     if(doors.has(action))toggleDoor(action);
     if(equipment.has(action))send(action,inputs[action].target>.5?0:1);
     if(action==="collective")send(action,inputs[action].target>.5?0:.78);
-    if((ga||model.refit548)&&["gear","mast","pitch","mixture","propbrake"].includes(action))send(action,inputs[action].target>.5?0:1);
-    if(["ailerons","yaw","rudder","trim","pitchtrim","rolltrim","roll_trim"].includes(action)){
+    if((ga||model.refit548||model.deck550)&&["gear","mast","pitch","mixture","propbrake"].includes(action))send(action,inputs[action].target>.5?0:1);
+    if(["ailerons","yaw","rudder","trim","pitchtrim","rolltrim","roll_trim","ail_trim"].includes(action)){
       const value=inputs[action].target;
       send(action,value>.4?-.65:value<-.4?0:.65);
     }
@@ -926,7 +941,11 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     renderer.render(scene,camera);
     return true;
   }
-  return {open,openTrim,draw,stepThrust:dt=>quadrant?.tick(dt),syncThrust:()=>quadrant?.sync(),get active(){return active;}};
+  function resetCyclic(){
+    if(!rotor)return;
+    for(const axis of Object.values(cyclic))axis.target=axis.now=0;
+  }
+  return {open,openTrim,draw,resetCyclic,get mainStick(){return rotor&&model?.deck550?cyclic:null;},stepThrust:dt=>quadrant?.tick(dt),syncThrust:()=>quadrant?.sync(),get active(){return active;}};
 }
 
 
@@ -934,7 +953,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
 // The pitch axis stays in cockpit coordinates when the cyclic is rolled.
 function poseRotorJoint(node,joint,axis,state,pitchAxis,travel=state[joint.channel]){
   node.quaternion.setFromAxisAngle(axis,travel*joint.angle);
-  if(joint.pitch)node.rotateOnWorldAxis(pitchAxis,state.elevators*joint.pitch);
+  if(joint.pitch)node.rotateOnWorldAxis(pitchAxis,state.elevators*joint.pitch+(joint.trimBias||0)*(state.trim||0));
   // A travelling hoist carries the moving cable and the rigid hook block.
   if(joint.bridgeZ){
     node.position.z=joint.pv[2]+joint.bridgeZ*state.crane;

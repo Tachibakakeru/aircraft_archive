@@ -45,8 +45,10 @@ def portable(k,m,rig,moving):
         elif prop=='scale':
             assert np.allclose(path.max(axis=0),[1,1+s['payout'],1],atol=.001),(k,name)
         else:assert np.ptp(path,axis=0).max()>(.45 if 'zone' in s.get('panel',{}) else .6),(k,name)
+    first=next(key for key in moving if not rig.s[key].get('gauge') and rig.s[key]['channel'] in ('hoist','crane','load_panel'))
+    clip=int(bpy.data.objects[first].animation_data.action.frame_range[0])
     for f in (0,12,26,38,48,58,60,72,108,120):
-        scene.frame_set(scene.frame_end-120+f)
+        scene.frame_set(clip+f)
         t=min(f,120-f)
         q={'crane':np.clip((t-12)/26,0,1),'hoist':np.clip((t-38)/20,0,1),'load_panel':min(1,t/12)}
         for name in moving:

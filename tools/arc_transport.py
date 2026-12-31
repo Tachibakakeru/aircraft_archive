@@ -980,15 +980,15 @@ def entry_latch(o,k,s,a):
     o.joint(b,'Cabin entry handle','cabin_doors',p,X,radians(74))
 
 
-def cabin_shell(o,k,s):
+def cabin_shell(o,k,s,*,lounge=False):
     a=Parts()
     w=s.width*.5
     h=s.height
     last=s.end
-    cargo=k in ('an26','an32','an72','an132')
-    lining={'an71':'atMetal','an72':'atGrey','an74':'shell','an30':'atPale',
+    cargo=k in ('an26','an32','an72','an132','an74') and not lounge
+    lining={'an71':'atMetal','an72':'atGrey','an74':'shell' if lounge else 'atIce','an30':'atPale',
             'an32':'atCanvas','an132':'ivory','an26':'atPale'}[k]
-    floor='atSlate' if k not in ('an74','an32') else 'atCream' if k=='an74' else 'atKhaki'
+    floor='atSlate' if k not in ('an74','an32') else 'atCream' if lounge else 'atKhaki'
     mid=(FLOOR+last)/2
     if k!='an30':
         a.box(floor,(0,-.039,mid),(w*2,.078,last-FLOOR+.014))
@@ -1002,7 +1002,7 @@ def cabin_shell(o,k,s):
             windows=s.windows
             bounds=[FLOOR]+[(x+y)/2 for x,y in zip(windows,windows[1:])]+[last]
             for z,low,high in zip(windows,bounds,bounds[1:]):
-                tall=k=='an74'
+                tall=lounge
                 opening(a,i*w,h*.556,z,.334 if tall else .358,.427 if tall else .349,
                         (low,high),0,belt,lining,'atGrey' if cargo else 'ivory',.095 if tall else .17)
         a.box('atMetal',(i*(w-.061),.088,mid),(.127,.176,last-FLOOR))
@@ -1032,7 +1032,7 @@ def cabin_shell(o,k,s):
     a=Parts()
     if cargo:
         # Floor rails, yellow centre marks and paired recessed lashing points.
-        lanes={'an26':(.404,),'an32':(.382,.889),'an72':(.57,),
+        lanes={'an26':(.404,),'an32':(.382,.889),'an72':(.57,), 'an74':(.358,.816),
                'an132':(.302,.776)}[k]
         b=Parts()
         for lane in lanes:
@@ -1069,34 +1069,23 @@ def cabin_shell(o,k,s):
             b.pin('atBlack',i*.491,h-.151,0,.017,.004,1)
     repeat(o,b,'Cabin ceiling light pairs',np.arange(FLOOR+.557,last-.341,1.12).tolist())
     if cargo:
-        # Travelling trolley with fixed short reeving, clear of the loads.
+        # Overhead rail for travelling carriages and variable-length reeving.
         a.box('atMetal',(0,h-.033,mid),(.155,.063,last-FLOOR))
         for i in SIDES:
             a.box('atDark',(i*.062,h-.071,mid),(.042,.018,last-FLOOR))
-        b=Parts()
-        z=FLOOR+.876
-        block(b,'atPumpkin' if k=='an72' else 'atGold',(0,h-.126,z),(.24,.078,.344),.022,1)
-        for i in SIDES:
-            b.pin('atDark',-.126,h-.122,z+i*.087,.033,.252,0)
-            b.pin('chrome',i*.033,h-.278,z,.005,.118,1)
-            for side in SIDES:
-                b.pin('chrome',side*.126,h-.122,z+i*.087,.016,side*.006,0)
-            b.pin('atMetal',i*.044,h-.269,z,.028,i*.008,0)
-            b.pin('atDark',i*.051,h-.269,z,.011,i*.003,0)
-        b.pin('atGold',-.043,h-.269,z,.038,.086,0)
-        path(b,'atMetal',.012,[(0,h-.337+.043*cos(t),z+.04*sin(t))
-                              for t in np.linspace(0,1.66*pi,15)])
-        o.joint(b,'Cabin travelling hoist','crane',(0,h-.126,z),Z,0,(0,0,last-z-.539))
+        from deck550 import overhead
+        overhead(o,k,s)
     o.save(a,'Cabin cargo floor and rails')
 
 
 def benches(o,k,s):
     # Flight-ready side benches in the An-26, stowed seats on UR-EXK.
     a=Parts()
-    folded=k=='an132'
+    folded=k in ('an132','an74')
     w=s.width/2
     stations={
         'an26':[4.443+j*.557 for j in range(12)],
+        'an74':[4.665+j*.618 for j in range(12)],
         'an72':[4.563+j*.611 for j in range(13)],
         'an132':[4.492+j*.551 for j in range(13)],
         'an32':[4.493+j*.574 for j in range(5)]}[k]
@@ -1137,7 +1126,7 @@ def freight(o,k,s):
                 a.box('atGrey',(i*.734,1.128+n*.04,s.end-.168),(.182,.007,.009))
     elif k=='an32':
         # Asymmetric cargo training load: two skids, cases and webbing.
-        for x,z,w,d,h in ((.406,6.364,1.364,1.875,1.103),(-.357,9.494,1.487,1.893,.872)):
+        for x,z,w,d,h in ((.657,6.364,.881,1.875,1.103),(-.682,9.494,.957,1.893,.872)):
             block(a,'atMetal',(x,.087,z),(w+.126,.129,d+.127),.026,1)
             for i in SIDES:
                 for j in SIDES:
@@ -1481,14 +1470,20 @@ def build(o,k):
     power_stand(o,k,s)
     overhead(o,k,s)
     seats=crew(o,k,s)
+    if k=='an74':
+        s=s._replace(suite='D-36 / convertible cargo',windows=(4.45,6.30,8.15,10.0,11.85))
     cabin_shell(o,k,s)
     if k=='an30':
         seats+=survey(o,s)
     elif k=='an74':
-        seats+=executive(o,s)
+        seats+=freight(o,k,s)
     elif k=='an71':
         seats+=mission(o,s)
     else:
         seats+=freight(o,k,s)
+    words=cameras(o,k,s)
+    if k=='an74':
+        from deck550 import lounge_exhibit
+        lounge_exhibit(o,TYPES[k],words)
     return dict(suite=s.suite,deck=s.deck,engines=3 if k=='an71' else 2,
-                width=s.width,height=s.height,seats=seats,labels=cameras(o,k,s))
+                width=s.width,height=s.height,seats=seats,labels=words)

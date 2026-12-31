@@ -381,6 +381,29 @@ def collective(o,s,a,j):
         b.loft(mat,[[point(t,r*cos(q*tau/20),r*sin(q*tau/20)) for q in range(20)]
                     for t,r in profile])
 
+    if getattr(o,'derivative',None)=='cabrig2':
+        # G2 RFM 7. Two-part grip with friction on the shank. The twist
+        # sleeve and the moving index are built on this axis in deck550.
+        sleeve(METAL,(.032,.012),(.056,.012),(.067,.016),(.103,.016),(.118,.012),(.361,.012))
+        sleeve(BLACK,(.042,.016),(.046,.023),(.061,.023),(.064,.016))
+        for n in range(10):
+            u,v=cos(n*tau/10)*.023,sin(n*tau/10)*.023
+            b.rod(FACE,point(.046,u,v),point(.061,u,v),.0015)
+        sleeve(EDGE,(.126,.014),(.134,.023),(.143,.023),(.149,.019),
+               (.218,.019),(.229,.023),(.237,.023),(.24,.016))
+        for i in range(8):
+            t=.149+.009*i
+            sleeve(BLACK,(t,.019),(t+.002,.02),(t+.005,.019))
+        sleeve(WHITE,(.237,.018),(.241,.018))
+        sleeve(FACE,(.242,.018),(.248,.019),(.34,.019),(.346,.018))
+        sleeve(METAL,(.348,.017),(.354,.017))
+        sleeve(BLACK,(.355,.018),(.367,.018),(.372,.014))
+        if not outer:
+            b.rod(METAL,point(.37),point(.377),.008)
+            b.rod(METAL,point(.377),point(.39,0,.006),.003)
+            b.rod(RED,point(.388,0,.005),point(.394,0,.008),.004)
+        o.joint(b,'Instructor collective' if outer else 'Pilot collective','collective',(x,y,z),X,.29)
+        return
     # Torque tube and collar. Keep the boot over the instructor's locking
     # pins; the pilot's aft friction lever is separate from the throttle.
     sleeve(FACE,(.031,.013),(.044,.015),(.071,.015),(.076,.0135),(.376,.0135))
@@ -398,7 +421,7 @@ def collective(o,s,a,j):
         # rubber grip by an exposed neck. Short placard on the bare tube.
         sleeve(EDGE,(.15,.014),(.158,.018),(.211,.018),(.216,.016))
         sleeve(METAL,(.216,.014),(.223,.014))
-        sleeve(BLACK,(.223,.018),(.228,.021),(.346,.021),(.356,.019))
+        sleeve(BLACK,(.223,.018),(.228,.019),(.346,.019),(.356,.019))
         b.rod('robLemon',point(.106,0,.013),point(.146,0,.013),.002)
     elif s is NXG:
         # Riviera trim. Return the covering around the ends of the grip;
@@ -504,7 +527,7 @@ def controls(o,s):
     pedals(o,s,a)
     for j in SIDES:
         collective(o,s,a,j)
-    stick(o,s,a)
+    if getattr(o,'derivative',None)!='cabrig2':stick(o,s,a)
     o.save(a,'Cabin controls and footwells')
 
 

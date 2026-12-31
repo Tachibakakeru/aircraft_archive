@@ -39,7 +39,9 @@ def collision(k, steps):
         assert {'flaps', 'elevators', 'ailerons'} <= channels
         if not light and not airliner:
             assert {'spoilers','gear'} <= channels
-        assert len(m['views']) in ([11+len(m.get("extraLabels",[]))] if airliner else [9+len(m["extraLabels"])] if refit else [10,11] if pedals else [8,9])
+        if light and m.get('deck550'):
+            assert len(m['views'])==len(m['labels'])>=9
+        else:assert len(m['views']) in ([11+len(m.get("extraLabels",[]))] if airliner else [9+len(m["extraLabels"])] if refit else [10,11] if pedals else [8,9])
         assert sum(d['kind']=='pfd' for d in m['displays']) >= (1 if light or k=='cj2' else 2)
     joints = {r['id']: r for r in m['rig']}
     assert len(joints)==len(m['rig'])
@@ -56,9 +58,9 @@ def collision(k, steps):
     if steering:
         assert 'steer' in channels and all(0<abs(joints[n]['angle'])<math.pi for n in steering)
     if pedals:
-        assert len(pedals)==4 and limits['rudder']==-1
-        for side in (-1,1):
-            pair=sorted((joints[n] for n in pedals if joints[n]['pv'][0]*side>0),key=lambda j:j['pv'][0])
+        assert len(pedals)==(2 if k=='at802f' else 4) and limits['rudder']==-1
+        for side in ((-1,) if k=='at802f' else (-1,1)):
+            pair=sorted((joints[n] for n in pedals if k=='at802f' or joints[n]['pv'][0]*side>0),key=lambda j:j['pv'][0])
             assert len(pair)==2 and pair[0]['angle']==-pair[1]['angle']>0
     base={n:j for n,j in joints.items() if n not in extra|steering|pedals}
     static, parts = [], {}
@@ -111,7 +113,7 @@ def collision(k, steps):
     elif rotor:
         required={'display','light','ailerons','collective','yaw'}
         used={j['channel'] for j in m['rig']}
-        assert required <= used <= required | {'power'} | ({'crew_door','cabin_doors'} & channels), (k,used)
+        assert required <= used <= required | {'power'} | ({'crew_door','cabin_doors','gear','hoist','trim'} & channels), (k,used)
         assert len(joints)==len(m['rig'])
         assert all(j.get('pitch') or j.get('slide') for j in joints.values() if j['channel']=='ailerons')
     elif m.get('deck549') and not airliner:
@@ -146,7 +148,13 @@ def collision(k, steps):
             assert m['seats']==m['rows']*sum(map(int,m['layout']))
         else:
             required.add('vent')
-            assert len(base)==8 and len(m['views'])==9+2*bool(pedals) and m['gear']==('gear' in channels)
+            if m.get('deck550'):
+                required.update({'pitch','trim','crew_door'})
+                assert k in ('at802f','c208','c208b') and len(pedals)==(2 if k=='at802f' else 4)
+                if k=='at802f':required.add('fire_gate')
+                else:required.add('cabin_doors')
+            else:assert len(base)==8 and len(m['views'])==9+2*bool(pedals)
+            assert m['gear']==('gear' in channels)
         assert required == {j['channel'] for j in base.values()}
         assert all(0 < view['fov'] < 110 for view in m['views'])
         sidewalls=[obj for name,_,_,obj in static if name=='Sidewall liner']
@@ -194,7 +202,8 @@ def collision(k, steps):
     # All of the branches of a pedestal move in one physical frame. Include
     # the negative travel of a combined lever and the motion of its children.
     shaft = {n for n,j in joints.items() if j['channel']=='power' and 'needle' not in n.lower()}
-    extra |= {j['id'] for j in m['rig'] if j.get('parent') and j['channel'] in ('trim','pitchtrim')}
+    extra |= {j['id'] for j in m['rig'] if j.get('parent') and j['channel'] in ('trim','pitchtrim','fire_gate')}
+    extra |= {j['id'] for j in m['rig'] if j.get('parent') and j['channel']=='power'}
     carriers={joints[n]['parent'] for n in extra if joints[n].get('parent')}
     linked = shaft | extra | carriers
     def path(name):
@@ -205,6 +214,7 @@ def collision(k, steps):
             name=joints[name].get('parent')
         return chain
     def stroke(ch,forward,rev,button):
+        if ch=='collective':return button
         if ch=='ailerons':return forward
         if ch=='power':return forward-option.get('aft',0)*max(0,(rev-.18)/.82)
         return rev if ch=='reverse' else button
@@ -213,13 +223,19 @@ def collision(k, steps):
             j=joints[key]
             u=stroke(j['channel'],*pose)
             slide=pose[1] if j['channel']=='ailerons' else u
-            if not u and not slide:continue
+            pitch=j.get('pitch',0)*slide+j.get('trimBias',0)*pose[2]
+            if not u and not slide and not pitch:continue
             rot=np.array(Matrix.Rotation(u*j['angle'],3,Vector(j['ax'])))
+            if pitch:rot=np.array(Matrix.Rotation(pitch,3,'X'))@rot
             v=(v-j['pv'])@rot.T+j['pv']+slide*np.array(j.get('slide') or (0,0,0))
         return v
     def samples(chain):
         channels={joints[n]['channel'] for n in chain}
         seq=np.linspace(0,1,steps)
+        if 'collective' in channels:
+            for t in seq:
+                for lift in (0,.25,.5,.75,1):yield t,0,lift
+            return
         if 'ailerons' in channels:
             for t in seq:
                 for pitch in [-1,-.5,0,.5,1]:
@@ -227,6 +243,8 @@ def collision(k, steps):
                         yield 2*t-1,pitch,pressed
             for t in seq:yield 0,0,t
             return
+        if 'fire_gate' in channels:
+            for t in seq:yield 0,0,t
         if channels & {'trim','pitchtrim'}:
             for t in seq:yield 0,0,2*t-1
         if 'power' in channels:
@@ -299,11 +317,11 @@ def collision(k, steps):
             chain=path(name)
             poses=((stroke(j['channel'],*t),t) for t in samples(chain))
         else:
-            poses=((u,None) for u in np.linspace(-1 if both or j['channel'] in ('yaw','steer','rudder') or ((ga or refit) and limits.get(j['channel'])==-1) else 0,1,101 if name in steering|pedals else steps))
+            poses=((u,None) for u in np.linspace(-1 if both or j['channel'] in ('yaw','steer','rudder') or ((ga or refit or m.get('deck550')) and limits.get(j['channel'])==-1) else 0,1,101 if name in steering|pedals else steps))
         for u,pose in poses:
             rot = np.array(Matrix.Rotation(u*j['angle'],3,Vector(j['ax'])))
             for tilt in ([-1,-.5,0,.5,1] if both else [0,.25,.5,.75,1] if bridge else [0]):
-                aim=np.array(Matrix.Rotation(tilt*j.get('pitch',0),3,'X'))@rot
+                aim=np.array(Matrix.Rotation(tilt*(j.get('pitch',0)+abs(j.get('trimBias',0))),3,'X'))@rot
                 offset=(tilt if both else u)*np.array(j.get('slide') or (0,0,0))
                 if bridge:
                     offset += np.array([0.,-u*j.get('drop',0),tilt*bridge])
@@ -347,7 +365,9 @@ def collision(k, steps):
             # clearance at both extrema. Each bound is affine in line payout.
             if a<b and joints[a].get('bridgeZ') and joints[b].get('bridgeZ'):
                 ja,jb=joints[a],joints[b]
-                assert ja['bridgeZ']==jb['bridgeZ']
+                if ja['bridgeZ']!=jb['bridgeZ']:
+                    if possible(vol,other):errors.add((a+' opposing bridge',b))
+                    continue
                 def bounds_at(j,t):
                     xyz=np.concatenate([v for _,v,_ in parts[j['id']]]).copy()
                     xyz[:,1]+=(xyz[:,1]-j['pv'][1])*t*j.get('payout',0)-t*j.get('drop',0)

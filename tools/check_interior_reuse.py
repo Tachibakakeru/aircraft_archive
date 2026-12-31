@@ -102,6 +102,9 @@ def report(only=()):
                 else:
                     region = kind+(' cabin' if part=='Cabin' else ' cockpit')
                     regions[region][k].update(cells(mesh))
+            if data.get('deck550'):
+                if part.startswith(('Cabin ', 'D lounge ')):part='Cabin'
+                if part.startswith(('AT802 instrument', 'Avionics ', 'Pedestal G2')):part='Avionics'
             if kind == 'airliner' and part.startswith((
                 'Annex ', 'Centre ', 'Service ', 'Tint ', 'Crown', 'Sidewall', 'Sun blind', 'Galley', 'Overhead lining',
                 'Carry on', 'Hand baggage', 'Right bins', 'Left bins', 'Seat row',

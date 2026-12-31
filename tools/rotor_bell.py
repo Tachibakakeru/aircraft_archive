@@ -834,6 +834,7 @@ def controls(o,k,p):
         for n in range(2 if k=='bell505' else 4):
             u=x-.027+.034*(n%2)
             v=grip+.111+.029*(n//2)
+            if k=='bell412' and n==3:continue
             b.pin('bellInk',u,v,gz+.022,.013,.007)
             b.pin(('red','bellSlate','bellSteel','bellMaroon')[n],u,v,gz+.029,.009,.008)
         b.pin('bellApricot' if k=='bell505' else 'bellSteel',x-.047,grip+.134,gz-.009,.011,-.016,0)

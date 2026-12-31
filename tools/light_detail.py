@@ -27,7 +27,7 @@ def taper(a,mat,x,y,z,w,h,wt,depth,corner=.012):
 
 
 PEDAL_DECKS={
-    'c182','c182t','c206','c208','bonanza','baron',
+    'c182','c182t','c206','c208','c208b','bonanza','baron',
     'kingair260','kingair360','kingair360er',
     'archerlx','archerdx','pilot100i','seminole','m350','m500','m700',
     'sr20','sr22','sr22t','da42','da50','da62',

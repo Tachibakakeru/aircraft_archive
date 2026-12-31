@@ -34,7 +34,7 @@ const build = new Function("THREE","FlightControls","MODEL_ID","MODEL","PARTS",[
   "function manualFrame(){const seconds=1/60,elapsed=seconds;",
   block("const {reverse,gear} = articulation;", "if (walk) stepWalk(now);"),
   "}",
-  "return {airplane, ...probe, manualFrame, setEngineSpeed, setChannel, articulation, applyDeploy, pivotById,engineRotors,btnTakeoff,frame,stopTakeoff,animateRotor};"
+  "return {airplane, ...probe, manualFrame, setEngineSpeed, setChannel, articulation, applyDeploy, pivotById,engineRotors,btnTakeoff,frame,stopTakeoff,animateRotor,cyclicFeather};"
 ].join("\n"));
 let count=0, wheels=0, reversers=0, helicopters=0, towed=0, powered=0, noModel=0;
 const {reverseLimit,reverseSequence}=new Function(block("function reverseLimit","function fail(")+
@@ -104,7 +104,7 @@ for (const {id} of fleet){
   }
   const model=JSON.parse(fs.readFileSync(path));
   flight.installYaw(model,kit[id]);
-  const {airplane,support,smooth,manualFrame,setEngineSpeed,setChannel,articulation,applyDeploy,pivotById,engineRotors,btnTakeoff,frame,stopTakeoff,animateRotor,towLine,duration,preflight}=build(THREE,flight,id,model,JSON.parse(fs.readFileSync("data/"+id+".json")).parts);
+  const {airplane,support,smooth,manualFrame,setEngineSpeed,setChannel,articulation,applyDeploy,pivotById,engineRotors,btnTakeoff,frame,stopTakeoff,animateRotor,cyclicFeather,towLine,duration,preflight}=build(THREE,flight,id,model,JSON.parse(fs.readFileSync("data/"+id+".json")).parts);
   if (model.meta.flightFlapLimit) {
     const max=model.meta.flapDegrees, limit=model.meta.flightFlapLimit;
     setChannel("flaps",1);
@@ -411,6 +411,31 @@ for (const {id} of fleet){
     }
   }
   if (vertical){
+    if(["r22","cabrig2","h225","bell412"].includes(id)){
+      const shaft=engineRotors.find(r=>r.id==="mainshaft");
+      const blades=shaft.pivot.children.filter(n=>n.userData.channel==="collective");
+      const neutral=shaft.phase;
+      assert.equal(blades.length,{r22:2,cabrig2:3,h225:5,bell412:4}[id]);
+      for(let n=0;n<36;n++){
+        shaft.phase=n*Math.PI/18;
+        for(const [x,y] of [[0,0],[-1,1],[1,1],[0,-1],[1,0]]){
+          cyclicFeather(shaft,.5,x,y);
+          let sum=0;
+          for(const b of blades){
+            const {axis,angle}=b.userData;
+            const a=axis.clone().applyAxisAngle(shaft.pivot.userData.axis,shaft.phase);
+            const actual=2*Math.atan2(axis.dot(b.quaternion),b.quaternion.w)/angle;
+            const fore=a.x*shaft.pivot.userData.axis.y-a.y*shaft.pivot.userData.axis.x;
+            const expected=.5+.22*Math.sign(shaft.rate)*(fore*x+a.z*y)/Math.max(1,Math.hypot(x,y));
+            assert(Math.abs(actual-expected)<.00001,id+" azimuth pitch "+n);
+            sum+=actual;
+          }
+          assert(Math.abs(sum/blades.length-.5)<.0001,id+" collective mean");
+        }
+      }
+      shaft.phase=neutral;
+      cyclicFeather(shaft,articulation.collective.now,0,0);
+    }
     helicopters++;
     assert(stages.has("hover") && stages.has("climb") && !stages.has("roll"),id);
     const fan=engineRotors.find(rotor=>rotor.id==="fan");

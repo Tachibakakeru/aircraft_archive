@@ -584,6 +584,7 @@ class Light(Interior):
                 elif s.deck=='king':
                     # Room between right AT disconnect and blue propeller levers.
                     x-=.008
+                if self.id in ('c208','c208b') and symbol=='P':continue
                 moving=b if symbol=='T' else a
                 ht=.103 if symbol=='T' else .077
                 z=base if symbol=='T' else base-.058
@@ -788,5 +789,7 @@ if __name__=='__main__':
         data=Light(key).build()
         from thrust_light import fit as fit_thrust
         fit_thrust(key, data)
+        from deck550 import refit
+        refit(key,data)
         (ROOT/'models/interiors'/(key+'.json')).write_bytes(json.dumps(data,separators=(',',':')).encode())
         print(key,len(data['meshes']),flush=True)

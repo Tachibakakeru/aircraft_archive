@@ -23,7 +23,24 @@ def build(k):
     model=json.loads((base/f'{k}.json').read_bytes())
     stem=file_stem(k)
     builder=Cabin if k in LAYOUT else Freight if k in FREIGHT else Equipment
-    fit=builder(k,model).fit()
+    # Retrofit the two winches without rebuilding the deck, pitch/trim or panel
+    # of an already fitted An-32. The clean-base path uses the same INSTALL.
+    retrofit=k=='an32' and model['meta'].get('equipmentViews')
+    if retrofit:
+        from airlift_equipment import INSTALL
+        old=[s for s in model['surfaces'] if s['id'].startswith(('lift_0','lift_1'))]
+        assert len(old) in (4,8)
+        fit=Equipment(k,model)
+        model['surfaces']=[s for s in model['surfaces'] if s not in old]
+        fit.remove.extend(n for s in old for n in [s['id']]+[e['name'] for e in s['e']])
+        fit.piece=550
+        _,h,_,_,stations,drop,*_=INSTALL[k]
+        for i,(x,dx) in enumerate(stations):
+            bridge=fit.hinge(str(i)+'bridge','crane',(x,h,0),(dx,0,0))
+            fit.machine(str(i)+'_0',x,h-.028,0,.587,drop,bridge)
+        model['meta']['equipmentViews'][0]['follow']=fit.coord((stations[0][1],-drop*.61,0))
+    else:
+        fit=builder(k,model).fit()
     if k.startswith(('b70','b72','b741','b742','b743','b74s','dc1010','dc1040','dc9','md8','md90')) and model['meta'].get('batch')==429:
         from boeing_classic import clear_collapsed_triangles
         clear_collapsed_triangles(model)
@@ -37,8 +54,9 @@ def build(k):
     bpy.data.batch_remove(ids=[objects[n] for n in fit.remove])
     groups={}
     materials={}
-    start=scene.frame_end
-    if fit.nodes and k not in LAYOUT:scene.frame_end=start+120
+    # Later yaw/trim clips can follow the lift animation.
+    start=int(objects['lift_desk_4'].animation_data.action.frame_range[0]) if retrofit else scene.frame_end
+    if fit.nodes and k not in LAYOUT and not retrofit:scene.frame_end=start+120
 
     def create(name,data,parent):
         obj=objects.new(name,data)

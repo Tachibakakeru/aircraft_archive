@@ -1408,8 +1408,8 @@ def sar(o,s,view):
     pts=[(.596+.021*cos(t),1.352-t*.0058,z+.021*sin(t)) for t in np.linspace(0,20*pi,101)]
     a.line(BLACK,.005,(.578,1.429,z),*pts,(.589,.897,z))
     soft(a,GOLD,(.586,.816,z),(.092,.194,.063),.02)
-    for j in range(3):
-        a.pin(RED if not j else BLACK,.586,.871-.05*j,z-.024,.017,-.019)
+    a.pin(RED,.586,.871,z-.024,.017,-.019)
+    a.pin(BLACK,.586,.762,z-.024,.012,-.019)
     o.save(a,'Cabin triple litter and winch pendant')
     tail_hold(o,s,'h225')
     view([.049,1.178,B+1.897],[.048,.694,B+4.265],85,'搜救艙','SAR cabin','捜索救難室')
