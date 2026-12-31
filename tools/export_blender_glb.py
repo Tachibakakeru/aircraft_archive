@@ -4,7 +4,7 @@ from pathlib import Path
 import bpy
 
 
-def export():
+def export(*, cameras=False):
     source = Path(bpy.data.filepath)
     assert source.suffix == '.blend' and source.parent.name == 'blender', source
     destination = source.parent.parent / 'glb' / source.with_suffix('.glb').name
@@ -14,6 +14,7 @@ def export():
         filepath=str(destination),
         export_format='GLB',
         export_extras=True,
+        export_cameras=cameras,
         export_animation_mode='SCENE',
         export_anim_scene_split_object=False,
         export_frame_range=True,

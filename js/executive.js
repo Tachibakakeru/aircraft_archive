@@ -60,6 +60,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
   const nav=make(deck,"div","ex-strip");
   new ResizeObserver(()=>deck.style.setProperty("--strip-h",nav.offsetHeight+"px")).observe(nav);
   const actions=make(deck,"div","ex-actions");
+  const pitchMonitor=rotor ? bladeMonitor(make(deck,"canvas","ex-rotor")) : null;
   const hint=make(deck,"div","ex-message");
   hint.setAttribute("role","status");
   const tip=make(deck,"div","ex-tip");
@@ -259,6 +260,10 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       caption.textContent=lang(...labels[index])+" · "+seats;
       return;
     }
+    if(model.deck555&&index>=model.focus555){
+      caption.textContent=lang(...labels[index]);
+      return;
+    }
     if(rotor&&index>=5){
       caption.textContent=lang(...labels[index])+" · "+model.seats+lang(" 席含駕駛"," seats incl. crew"," 席（操縦席含む）");
       return;
@@ -443,7 +448,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       const {zh,en,ja}=inputs.steer.label;
       addSliders([["steer",wheel?tillerWords:[zh,en,ja]]]);
     }
-    if(archive||m.deck550){
+    if(archive||m.deck550||m.deck555){
       if(m.station){
         cabinParts.station={view:18,words:m.station};
         wirePart(cabinParts.station);
@@ -611,7 +616,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       hint.textContent=lang("載入艙內模型…","Loading interior…","機内を読み込み中…");
       hint.hidden=false;
       try {
-        if(!request)request=readJson("models/interiors/"+id+".json?v=554.4")
+        if(!request)request=readJson("models/interiors/"+id+".json?v=555.3")
           .then(m=>{build(m);model=m;});
         await request;
       }catch(e){
@@ -641,15 +646,16 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       else if(row.parentNode===taxi)lever.insertBefore(row,lever.querySelector("button"));
     }
     const pedestal=thrustUI&&/thrust|power|quadrant|pedestal|throttle|推力|動力|反推|go.around|復飛|重飛|TO.?GA|反槳/i.test(labels[index].join(" "));
-    const closeup=model.deck550&&model.light&&index>=5&&!model.cabinViews.includes(index)||model.refit548&&/腳蹬|儀表|配平|起落架|螺旋槳煞車|螺旋槳狀態桿|螺旋槳變距/.test(labels[index][0]);
+    const closeup=model.deck555&&index>=model.focus555||model.deck550&&model.light&&index>=5&&!model.cabinViews.includes(index)||model.refit548&&/腳蹬|儀表|配平|起落架|螺旋槳煞車|螺旋槳狀態桿|螺旋槳變距/.test(labels[index][0]);
     const cabin=index>=5&&!pedestal&&!atWheel&&!closeup;
     // The exterior channel supplies the actual position, including actuator delay.
     // Keep it readable on phones with the slider tray closed.
     travelAxis=null;
-    if(model.deck554 && index>=model.focus554 && index!==trimIndex){
+    if(model.deck554 && index>=model.focus554 && index!==trimIndex || model.deck555 && index>=model.focus555){
       const name=labels[index][0];
       if(name.includes("配平"))travelAxis=name.includes("副翼")?"roll_trim":"trim";
       else if(name.includes("起落架"))travelAxis="gear";
+      else if(model.deck555)travelAxis=name.includes("腳蹬")?"yaw":name.includes("油門")?"power":index===model.focus555?"ailerons":"collective";
       else if(name.includes("螺旋槳"))travelAxis="pitch";
     }
     if(thrustUI)thrustUI.rail.hidden=cabin||atWheel||atPedals||closeup;
@@ -853,7 +859,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     if(doors.has(action))toggleDoor(action);
     if(equipment.has(action))send(action,inputs[action].target>.5?0:1);
     if(action==="collective")send(action,inputs[action].target>.5?0:.78);
-    if((ga||model.refit548||model.deck550)&&["gear","mast","pitch","mixture","propbrake"].includes(action))send(action,inputs[action].target>.5?0:1);
+    if((ga||model.refit548||model.deck550||model.deck555)&&["gear","mast","pitch","mixture","propbrake"].includes(action))send(action,inputs[action].target>.5?0:1);
     if(["ailerons","yaw","rudder","trim","pitchtrim","rolltrim","roll_trim","ail_trim"].includes(action)){
       const value=inputs[action].target;
       send(action,value>.4?-.65:value<-.4?0:.65);
@@ -871,8 +877,9 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     }
     zoom=limit(zoom*Math.exp(-limit(e.deltaY,-100,100)*.0014),.65,2.45);
   },{passive:false});
-  function draw(dt){
+  function draw(dt,shaft){
     if(!active||!model)return false;
+    if(pitchMonitor)pitchMonitor(model.deck555 && (index===model.focus555 || index===model.focus555+1) ? shaft : null);
     if(rudderStation)rudderStation.update(inputs[trimKey].now,dt,drag?.stroke?.action===trimKey);
     const view=model.views[index];
     const aspect=innerWidth/innerHeight;
@@ -925,7 +932,8 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       const position=travelAxis==="gear" && value===0 ? lang("放下","Down","脚下げ") :
         travelAxis==="gear" && value===100 ? lang("收起","Up","脚上げ") :
         ((value>0 && inputs[travelAxis].min<0)?"+":"")+value+"%";
-      const message=lang(...labels[index])+" · "+position;
+      const message=lang(...labels[index])+" · "+(travelAxis==="ailerons" ?
+        "↔ "+position+"  ↕ "+Math.round(state.elevators*100)+"%" : position);
       if(caption.textContent!==message)caption.textContent=message;
     }
     // Sliders show pilot commands. Yokes and displays follow the resulting
@@ -959,11 +967,67 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     renderer.render(scene,camera);
     return true;
   }
+  // Plan view, nose up. Sample the actual exterior blade quaternions after
+  // saturation. Bars are percentages of each blade's modelled pitch travel.
+  function bladeMonitor(canvas){
+    canvas.hidden=true;
+    canvas.width=336;
+    canvas.height=180;
+    canvas.setAttribute("role","img");
+    const ctx=canvas.getContext("2d");
+    ctx.scale(2,2);
+    const p=new THREE.Vector3();
+    let last=0,blades;
+    return shaft=>{
+      if(!shaft){canvas.hidden=true;return;}
+      const t=performance.now();
+      if(!canvas.hidden && t-last<33)return;
+      last=t;
+      canvas.hidden=false;
+      blades??=shaft.pivot.children.filter(b=>b.userData.channel==="collective");
+      const title=lang("槳距行程","PITCH TRAVEL","ピッチ量");
+      if(canvas.getAttribute("aria-label")!==title)canvas.setAttribute("aria-label",title);
+      ctx.clearRect(0,0,168,90);
+      ctx.fillStyle="#cde9ff";
+      ctx.textAlign="left";
+      ctx.font="bold 10px system-ui";
+      ctx.fillText(title,82,15);
+      ctx.font="bold 10px monospace";
+      ctx.beginPath();
+      ctx.arc(40,46,30,0,Math.PI*2);
+      ctx.strokeStyle="#567694";
+      ctx.lineWidth=1;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(36,11);ctx.lineTo(40,5);ctx.lineTo(44,11);ctx.fill();
+      const spacing=64/blades.length;
+      for(let i=0;i<blades.length;i++){
+        const blade=blades[i],q=blade.quaternion,{axis,angle}=blade.userData;
+        const fraction=limit(2*Math.atan2(axis.dot(q),q.w)/angle,0,1);
+        p.copy(axis).applyQuaternion(shaft.pivot.quaternion);
+        const color=i?"#9ddaff":"#ffd079";
+        const x=40+24*p.z,y=46-24*p.x;
+        ctx.beginPath();
+        ctx.moveTo(40,46);ctx.lineTo(x,y);
+        ctx.lineWidth=2+fraction*4;
+        ctx.strokeStyle=color;
+        ctx.stroke();
+        ctx.fillStyle=color;
+        ctx.textAlign="center";
+        ctx.fillText(i+1,40+32*p.z,49-32*p.x);
+        const h=20+spacing*(i+.5);
+        ctx.fillText(i+1,86,h+3);
+        ctx.fillStyle="#39526b";ctx.fillRect(95,h-2,36,4);
+        ctx.fillStyle=color;ctx.fillRect(95,h-2,36*fraction,4);
+        ctx.textAlign="right";ctx.fillText(Math.round(fraction*100)+"%",161,h+3);
+      }
+    };
+  }
   function resetCyclic(){
     if(!rotor)return;
     for(const axis of Object.values(cyclic))axis.target=axis.now=0;
   }
-  return {open,openTrim,draw,resetCyclic,get mainStick(){return rotor&&model?.deck550?cyclic:null;},stepThrust:dt=>quadrant?.tick(dt),syncThrust:()=>quadrant?.sync(),get active(){return active;}};
+  return {open,openTrim,draw,resetCyclic,get mainStick(){return rotor&&model?cyclic:null;},stepThrust:dt=>quadrant?.tick(dt),syncThrust:()=>quadrant?.sync(),get active(){return active;}};
 }
 
 

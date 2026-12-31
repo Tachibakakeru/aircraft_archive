@@ -764,3 +764,7 @@ A320neo 與 A321neo 共用建模程式。使用 Blender 依序執行 `tools/buil
 ## 民用機三組共 23 型（2026-12-30 22:55，v539）
 
 圖鑑本機 291 型，289 型機體與 2 型概念示意，缺模 0。通勤、公務與特殊用途 8 型、經典支線 8 型、客改貨 7 型。規格、基底和來源見 `tools/civil539.json`。重建與驗收見 [逐型清單](docs/civil539.md)。修改後須同步外觀、內裝、Blender 與 GLB，另查 P.180 槳盤對襟翼、ERJ 輪艙門對輪胎及貨機主艙門內外連動。
+
+## 直升機座艙與機外連動（v555）
+
+28 型已具週期變距連動。v555 的 24 型另有槳距行程顯示，選配、資料與重建步驟見 [docs/deck555.md](docs/deck555.md)。改動旋翼控制時先檢查主軸轉向、各葉方位、總距端點限幅和腳蹬的平移或轉軸。只為可收放輪架加入收輪手柄。座艙 Blender 與 GLB 需一併匯出近景鏡頭。先重建座艙，再以 Blender 執行 `tools/sync_cyclic550.py -- <機型 ID>` 取得座艙姿態並更新機外 Blender、GLB，最後回讀鏡位及鉸鏈。旋翼專測可用 `node tools/check_rotor_interiors.cjs <Three.js 路徑> --rotor-only`。

@@ -427,13 +427,11 @@ def collective(o,s,a,j):
         # Riviera trim. Return the covering around the ends of the grip;
         # the turbine lever carries a momentary governor trim toggle.
         sleeve(EDGE,(.173,.0135),(.184,.017),(.207,.017))
-        sleeve('robUmber',(.207,.016),(.213,.021),(.222,.022),
-               (.34,.022),(.35,.021),(.355,.017))
-        b.rod('robHide',point(.219,-.015,.015),point(.344,-.015,.015),.0011)
+        # Moving grip and index are parented to this tube in deck555.
     else:
         # Raven II and Cadet share the R44 rubber grip and shoulder.
         sleeve(FACE,(.182,.014),(.191,.017),(.209,.017))
-        sleeve(BLACK,(.209,.018),(.214,.0215),(.344,.0215),(.354,.019))
+        # Separate rotating sleeve, as on the Riviera.
 
     if outer:
         start=.356 if s is BETA else .355 if s is NXG else .354

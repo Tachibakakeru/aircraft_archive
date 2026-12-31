@@ -3027,14 +3027,16 @@ function init(DATA, MODEL){
     if (takeoff) airplane.userData.seatOnRunway();
     if (walk) stepWalk(now);
     if(takeoff) executive?.syncThrust();
-    if (executive?.draw(seconds)) return;
+    // Keep the outer aircraft live while the flight deck owns the renderer.
     const stick=executive?.mainStick;
-    if(stick){
-      const shaft=engineRotors.find(r=>r.id==="mainshaft");
-      const aft=stick.elevators.target+(MODEL_ID==="bell412" ? articulation.trim.now*Math.PI/(36*.116) : 0);
-      if(shaft)cyclicFeather(shaft,articulation.collective.now,
-        takeoff?0:stick.ailerons.target,takeoff?0:aft);
+    const shaft=stick&&engineRotors.find(r=>r.id==="mainshaft");
+    if(shaft){
+      const field=executive.active?"now":"target";
+      const aft=stick.elevators[field]+(MODEL_ID==="bell412" ? articulation.trim.now*Math.PI/(36*.116) : 0);
+      cyclicFeather(shaft,articulation.collective.now,
+        takeoff?0:stick.ailerons[field],takeoff?0:aft);
     }
+    if (executive?.draw(seconds,shaft)) return;
     station?.update(now,seconds);
     cabin?.update();
     applyCamera();

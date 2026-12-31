@@ -411,11 +411,14 @@ for (const {id} of fleet){
     }
   }
   if (vertical){
-    if(["r22","cabrig2","h225","bell412"].includes(id)){
+    const bladeCounts={r22:2,cabrig2:3,h225:5,bell412:4,r44:2,r44cadet:2,r66:2,
+      bell407:4,bell429:4,bell505:2,bell525:5,h125:3,h130:3,h135:4,h140:5,h145:5,h160:5,
+      h175:5,h215:4,heli:5,aw09:5,aw109:4,aw119:4,aw169:5,aw189:5,md500e:5,md530f:5,s92:4};
+    if(id in bladeCounts){
       const shaft=engineRotors.find(r=>r.id==="mainshaft");
       const blades=shaft.pivot.children.filter(n=>n.userData.channel==="collective");
       const neutral=shaft.phase;
-      assert.equal(blades.length,{r22:2,cabrig2:3,h225:5,bell412:4}[id]);
+      assert.equal(blades.length,bladeCounts[id]);
       for(let n=0;n<36;n++){
         shaft.phase=n*Math.PI/18;
         for(const [x,y] of [[0,0],[-1,1],[1,1],[0,-1],[1,0]]){

@@ -121,7 +121,7 @@ const run=Function("THREE","m","inputs","camera","pool","assert",src+"\n"+`
  };
  const command=(k,u)=>{taps++;send(k,u)};
  ${from("  const cabinAxis=","  const channels=ga")}
- ${from("  let drag=null;","  function draw(dt)")}
+ ${from("  let drag=null;","  function draw(")}
  return {surface,getStroke,grab,setStroke,quadrant,held:()=>drag?.stroke,
          camera:()=>[yaw,pitch,zoom],taps:()=>taps,system:()=>system};
 `);

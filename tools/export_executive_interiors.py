@@ -250,7 +250,7 @@ def interior(path, poses=None):
     scene.frame_set(1)
     out=ROOT/'models/blender'/(path.stem+'_interior.blend')
     bpy.ops.wm.save_as_mainfile(filepath=str(out), compress=True)
-    export()
+    export(cameras=bool(data.get("deck555")))
     data_glb=(ROOT/'models/glb'/out.with_suffix('.glb').name).read_bytes()
     magic,version,size,length=struct.unpack('<4sIII',data_glb[:16])
     assert (magic,version,size)==(b'glTF',2,len(data_glb))

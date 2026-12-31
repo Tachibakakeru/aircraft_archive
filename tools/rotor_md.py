@@ -569,12 +569,10 @@ def controls(o,hot):
         b.rod('mdSteel',point(.031),point(.118),.018,14)
         b.rod('mdPanel',point(.108),point(.895),.015,12)
         for lo,hi,mat,r in ((.215,.257,'mdBlack',.020),(.487,.528,'mdSteel',.021),
-                            (.532,.565,'mdNickel',.020),(.565,.895,'mdSeal',.020),
+                            (.532,.565,'mdNickel',.020),
                             (.894,.92,'mdSteel',.019),(.92,.994,'mdBlack',.023)):
             b.rod(mat,point(lo),point(hi),r,16)
-        for t in np.arange(12)*tau/12:
-            off=np.array([.020*cos(t),.019*sin(t),.0067*sin(t)])
-            b.rod('mdCanvas',point(.571)+off,point(.88)+off,.0022,6)
+        # Knurled twist grip moves separately on this tube (deck555).
         b.rod('mdStop',point(.994),point(1.008),.009)
         o.joint(b,'Collective '+label,'collective',(x,.213,z),X,.364)
         # Anti-torque pedals have paired, opposing rotations.

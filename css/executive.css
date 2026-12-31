@@ -122,3 +122,14 @@ body.ex-active > :not(#scene,.ex-room,script) {visibility:hidden!important;point
   .ex-thrust{order:-1}
   .ex-room .ex-stops button,.ex-lift input{min-height:33px}
 }
+
+.ex-rotor{
+  position:absolute;top:max(12px,env(safe-area-inset-top));right:14px;
+  width:168px;height:auto;background:var(--ex-glass);border-radius:15px;
+  border:1px solid #bedcff34;box-shadow:0 6px 22px #05132124;pointer-events:none
+}
+@media(max-width:650px){
+  .ex-rotor{width:144px;top:calc(max(8px,env(safe-area-inset-top)) + 60px);right:9px}
+}
+@media(max-height:455px){.ex-rotor{top:4px;right:6px;width:134px}}
+@media(max-height:455px) and (max-width:540px){.ex-rotor{display:none}}

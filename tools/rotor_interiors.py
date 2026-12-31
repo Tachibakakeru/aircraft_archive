@@ -76,5 +76,7 @@ if __name__=='__main__':
         model=Rotor(k).build()
         from deck550 import refit
         refit(k,model)
+        from deck555 import finish
+        finish(k,model)
         (out/(k+'.json')).write_bytes(json.dumps(model,separators=(',',':')).encode())
         print(k,model['deck'],len(model['views']),len(model['rig']),model['seats'],flush=True)

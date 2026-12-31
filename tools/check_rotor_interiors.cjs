@@ -13,11 +13,17 @@ const X = new THREE.Vector3(1,0,0);
 let models=0,rotations=0,samples=0,doors=0;
 for(const file of fs.readdirSync("models/interiors").filter(f=>f.endsWith(".json"))){
   const model=read("models/interiors/"+file);
+  if(process.argv.includes("--rotor-only")&&!model.rotor)continue;
   const fixed=model.ga||model.archive;
   if(!model.rotor&&!fixed)continue;
   models++;
   const id=model.id,ext=read("models/"+file);
   const channels=new Set(model.rig.map(j=>j.channel));
+  if(model.deck555){
+    assert.equal(channels.has("gear"),ext.controls.some(c=>c.id==="gear"),id+" retractable gear");
+    assert(model.rig.some(j=>j.channel==="ailerons"&&j.pitch),id+" cyclic");
+    assert(model.labels[model.focus555][1].toLowerCase().includes("cyclic"),id+" stick view");
+  }
   const foreign=fixed?["power","display","light",...(model.trayView!=null?["table"]:[])]:["power","display","light","ailerons"];
   const gallery=id==="c939"&&model.gallery;
   if(model.thrust)foreign.push("toga","reverse");

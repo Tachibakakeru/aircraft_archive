@@ -116,6 +116,16 @@ def verify(file):
     assert (magic, version, size, tag) == (b"glTF", 2, len(glb), b"JSON"), name
     doc = json.loads(glb[20:20+length])
     animated = {doc["nodes"][c["target"]["node"]]["name"] for c in doc["animations"][0]["channels"]}
+    if data.get('deck555'):
+        import math
+        cameras=doc['cameras']
+        assert len(cameras)==len(data['views']), name
+        for node in doc['nodes']:
+            if 'camera' not in node:continue
+            view=data['views'][int(node['name'].removeprefix('View '))-1]
+            lens=cameras[node['camera']]['perspective']
+            assert abs(math.degrees(lens['yfov'])-view['fov'])<.01, (name,lens,view)
+            assert math.dist(node['translation'],view['eye'])<1e-5,name
     missing = {o.name for o in joints} - animated
     assert not missing, (name, missing)
     if data.get('deck549') or data.get('deck551') or data.get('deck552') or data.get('deck553') or data.get('lamps554') or name=='h225_interior':
