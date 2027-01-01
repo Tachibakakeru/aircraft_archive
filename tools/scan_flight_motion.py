@@ -9,7 +9,7 @@ from mathutils.bvhtree import BVHTree
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from check_engine_access import geometry,ROOT
 
-def scan(k,inside,poses):
+def scan(k,inside,poses,only_channels=None):
     m=json.loads((ROOT/('interiors'if inside else '')/(k+'.json')).read_bytes())
     groups={'*':[]}
     if inside:
@@ -69,6 +69,7 @@ def scan(k,inside,poses):
             if not bodies[a]:continue
             tree,lo,hi=bodies[a]
             for b,B in bodies.items():
+                if only_channels and channels.get(a) not in only_channels and channels.get(b) not in only_channels:continue
                 if not B or b==a or (b<a and b in moving):continue
                 if idx and b in moving and mat.get(a)==mat.get(b)and not(geom[a][2]or geom[b][2]):continue
                 other,l,h=B
