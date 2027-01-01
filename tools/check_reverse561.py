@@ -8,8 +8,8 @@ W=ROOT/'models_src/reverse561'
 IDS=[r[0] for r in csv.reader((ROOT/'docs/reverse559.csv').open(encoding='utf-8-sig')) if r[2]=='複查保留']
 
 
-def check(k,model):
-    poses=json.loads((W/(k+'-mat.json')).read_bytes())
+def check(k,model,stage=W):
+    poses=json.loads((stage/(k+'-mat.json')).read_bytes())
     contacts={}
     def make(items,label,matrices):
         v,f=geometry(items)
@@ -43,7 +43,7 @@ def check(k,model):
     byid={s['id']:s for s in model['surfaces']}
     fixed=next(make(model['parts']['engine'],'fixed',[np.eye(4)]))
     other=[]
-    for key in ('wing','tail','fuselage'):
+    for key in ('wing','tail','fuselage','vstab','hstab'):
         if model['parts'].get(key):other.extend(make(model['parts'][key],key,[np.eye(4)]))
     groups=[]
     for name,mat in poses.items():

@@ -215,7 +215,10 @@ def transform(s, amount, matrices):
         j,_,length=s['tether']
         start=matrices[j]@p
         delta=(Vector(s['fixedEnd']) if 'fixedEnd' in s else p+Vector(X)*length)-start
-        return Matrix.LocRotScale(start,Vector(X).rotation_difference(delta),(delta.length/length,1,1))@Matrix.Translation(-p)
+        if s.get('rigidAt')=='end':
+            start += delta.normalized()*(delta.length-length)
+        scale = 1 if s.get('rigidAt') else delta.length/length
+        return Matrix.LocRotScale(start,Vector(X).rotation_difference(delta),(scale,1,1))@Matrix.Translation(-p)
     return Matrix.Translation(p+Vector(s.get('travel',(0,0,0)))*(amount if s.get('linearTravel') else t))@Matrix.Rotation(s['angle']*t,4,Vector(s['ax']))@Matrix.Translation(-p)
 
 def scan(engine,steps):

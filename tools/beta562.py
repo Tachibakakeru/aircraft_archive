@@ -266,8 +266,8 @@ def portable(k,m):
                 bag=ad.action.layers[0].strips[0].channelbag(ad.action_slot)
                 for curve in list(bag.fcurves):
                     if curve.data_path.startswith('rotation_'):bag.fcurves.remove(curve)
-            frames=np.rint(t*(sc.render.fps/sc.render.fps_base))+sc.frame_start
-            assert frames[-1]<=sc.frame_end+1 and np.all(np.diff(frames)>0),(k,name,frames[-1])
+            frames=np.rint((t-t[0])*(sc.render.fps/sc.render.fps_base))+sc.frame_start
+            assert frames[-1]<=sc.frame_end and np.all(np.diff(frames)>0),(k,name,frames[-1])
             obj.rotation_mode='AXIS_ANGLE'
             vals=np.column_stack((turn,np.tile(axis[[0,2,1]]*[1,-1,1],(len(t),1))))
             keys(obj,frames,vals,'rotation_axis_angle')

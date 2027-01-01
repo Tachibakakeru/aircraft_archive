@@ -112,8 +112,10 @@ def output(e,W):
     anim=g['animations'][0]
     if e.extra:
         timing=acc(ts,'SCALAR',True)
-        frames=np.rint(ts*(sc.render.fps/sc.render.fps_base))+sc.frame_start
-        assert frames[-1]<=sc.frame_end+1 and np.all(np.diff(frames)>0),(key,frames[-1],sc.frame_end)
+        # Some source clips retain Blender's first frame time (1 / fps).
+        # Do not add frame 1 twice when driving their existing hinges.
+        frames=np.rint((ts-ts[0])*(sc.render.fps/sc.render.fps_base))+sc.frame_start
+        assert frames[-1]<=sc.frame_end and np.all(np.diff(frames)>0),(key,frames[-1],sc.frame_end)
     def attach(name,mesh=None,parent=None):
         ob=bpy.data.objects.new(name,mesh)
         sc.collection.objects.link(ob)
@@ -157,7 +159,7 @@ def output(e,W):
         attr=dict(POSITION=acc(v,'VEC3',True),NORMAL=acc(normals,'VEC3'))
         g['meshes'].append(dict(name=name,primitives=[dict(attributes=attr,material=idx,indices=acc(f.ravel(),'SCALAR'))]))
     for entry in e.fixed:
-        if entry['name'].startswith('RV559 '):emit(entry,mount,e.offset/e.scale)
+        if entry['name'].startswith(getattr(e,'fixed_prefix','RV559 ')):emit(entry,mount,e.offset/e.scale)
     # Finish intact door assemblies without replacing their animation,
     # parent hierarchy, event timing, or the manufacturer's mesh names.
     for parent,pivot,entries in getattr(e,'fittings',()):
@@ -166,6 +168,11 @@ def output(e,W):
     # All new joints are animated in aircraft space; no viewer-only driver.
     outputs={}
     poses=[{} for _ in ts]
+    # New connecting rods may follow a door with an existing animation.
+    # Sample that hinge without exporting a second copy of its node.
+    for s in getattr(e,'drivers',()):
+        for t,d in zip(values,poses):
+            d[s['id']]=transform(s,float(t),d)
     for s in e.extra:
         name=s['id']
         parent=ob,j=attach(name,None,mount)

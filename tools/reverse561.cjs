@@ -2,12 +2,12 @@
 // node tools/reverse561.cjs <path to Three r128> [ids...]
 const {load,makeRig,THREE,flight}=require("./check_flight_motion.cjs");
 const assert=require("node:assert/strict"),fs=require("node:fs");
-const run="models_src/reverse561";
+const run=process.env.SKY_REVERSE_STAGE || "models_src/reverse561";
 fs.mkdirSync(run,{recursive:true});
 const selected=process.argv.slice(3);
 const keys=selected.length?selected:fs.readFileSync("docs/reverse559.csv","utf8").split(/\r?\n/).filter(line=>line.includes(",複查保留,")).map(line=>line.split(",")[0]);
 for(const k of keys){
- const m=load("models/"+k+".json");
+ const m=load((process.env.SKY_REVERSE_STAGE || "models")+"/"+k+".json");
  const {pivotById:p,articulation:c,applyDeploy,airplane}=makeRig(THREE,flight,k,m);
  const channels=["reverse","engine_access","slats","flaps","fan_cowl","spoilers"];
  const surfaces=m.surfaces.filter(s=>channels.includes(s.channel)&&s.e.length);

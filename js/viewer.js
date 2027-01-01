@@ -351,7 +351,7 @@ async function fetchViewerJson(url){
 function loadData(){
   // 編輯器的本機暫存優先（讓「預覽」即時反映編輯結果）
   const local = localStorage.getItem("hangar_edit_" + MODEL_ID);
-  const url=`data/${MODEL_ID}.json?v=560`;
+  const url=`data/${MODEL_ID}.json?v=563`;
   if (local){
     try {
       const draft=JSON.parse(local);
@@ -373,7 +373,7 @@ function loadData(){
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetchViewerJson(`models/${MODEL_ID}.json?v=562`).catch(() => null),
+  fetchViewerJson(`models/${MODEL_ID}.json?v=565`).catch(() => null),
   fetchViewerJson("models/yaw-kit.json?v=543").then(rows=>rows[MODEL_ID]).catch(e=>console.warn("Trim kit unavailable",e))
 ]).then(([DATA, MODEL, kit]) => {
   if(MODEL) FlightControls.installYaw(MODEL,kit);
@@ -813,8 +813,14 @@ function init(DATA, MODEL){
           delta.copy(tip);
           if(end) delta.applyQuaternion(end.quaternion).add(end.position);
           delta.sub(pivot.position);
-          pivot.scale.x=delta.length()/length;
-          pivot.quaternion.setFromUnitVectors(unit,delta.normalize());
+          // A split ram has rigid halves. Align them from opposite ends,
+          // letting the piston slide inside the barrel without stretching.
+          const distance=delta.length();
+          if(distance<1e-9)return;
+          delta.multiplyScalar(1/distance);
+          if(s.rigidAt==="end")pivot.position.addScaledVector(delta,distance-length);
+          else if(!s.rigidAt)pivot.scale.x=distance/length;
+          pivot.quaternion.setFromUnitVectors(unit,delta);
         };
       }
       if (s.springX) pivot.userData.springX=s.springX;

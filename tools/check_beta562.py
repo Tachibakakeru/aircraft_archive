@@ -152,7 +152,7 @@ def verify(k,install):
             assert obj.rotation_mode=='AXIS_ANGLE'
             ad=obj.animation_data
             fcs=ad.action.layers[0].strips[0].channelbag(ad.action_slot).fcurves
-            frames=np.rint(ts*(sc.render.fps/sc.render.fps_base))+sc.frame_start
+            frames=np.rint((ts-ts[0])*(sc.render.fps/sc.render.fps_base))+sc.frame_start
             for index,target in enumerate([turn,axis[0],-axis[2],axis[1]]):
                 c=fcs.find('rotation_axis_angle',index=index)
                 assert np.allclose([c.evaluate(t)for t in frames],target,atol=.00006),(name,index)

@@ -82,7 +82,7 @@ def check(key):
         tracks.append((name,c['target']['path'],accessor(a['output'])))
     assert set(x[0]for x in tracks)==names
     for i in set([0,len(times)//4,len(times)//2,len(times)*3//4,len(times)-1]+[int(np.argmax(np.linalg.norm(a-a[0],axis=1))) for _,_,a in tracks]):
-        scene.frame_set(int(scene.frame_start+round(float(times[i])*scene.render.fps/scene.render.fps_base)))
+        scene.frame_set(int(scene.frame_start+round(float(times[i]-times[0])*scene.render.fps/scene.render.fps_base)))
         for name,path,values in tracks:
             ob=scene.objects[name]
             v=np.array(values[i])

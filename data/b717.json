@@ -249,6 +249,11 @@
       },
       "bullets": [
         {
+          "zh": "從短艙側面看，BR715 的上下兩扇反推門繞固定樞軸轉動，在噴口後方合攏。試著把反推拉到一半，觀察門片兩側的連桿如何轉向，以及活塞桿在套筒內的伸縮。",
+          "en": "Watch the BR715 from the side. The upper and lower reverser doors rotate about fixed pivots and meet behind the nozzle. Pause at half travel to see the links swing and the piston rods slide inside their cylinders.",
+          "ja": "BR715 を側面から見ると、上下の逆噴射ドアが固定軸を中心に回転し、ノズルの後方で合わさります。途中で止めて、リンクの動きとシリンダー内をスライドするピストンロッドを見比べてください。"
+        },
+        {
           "zh": "每側一具 BR715 緊貼後機身。",
           "en": "One BR715 hugs each side of the aft fuselage.",
           "ja": "後部胴体両側にBR715が1基ずつ密着します。"
@@ -737,5 +742,10 @@
         "約 4.6 : 1"
       ]
     ]
-  }
+  },
+  "sources": [
+    "https://www.govinfo.gov/content/pkg/FR-1999-05-19/html/99-12608.htm",
+    "https://data.ntsb.gov/carol-repgen/api/Aviation/ReportMain/GenerateNewestReport/52146/pdf",
+    "https://www.flickr.com/photos/wbaiv/51228455876"
+  ]
 }

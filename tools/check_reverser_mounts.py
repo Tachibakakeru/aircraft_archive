@@ -42,9 +42,24 @@ def trees(es):
     return tree(*geometry(es)),parts
 def check_supports(k):
     m=read(ROOT/(k+'.json'))
+    if m['meta'].get('rev563') and k.startswith('b72'):
+        from check_jet563 import deployed,transform
+        deployed(k,m,3.3825 if k.startswith('b721') else 3.89)
+        fixed=tree(*geometry(m['parts']['engine']))
+        doors=[(s,*geometry(s['e'])) for s in m['surfaces'] if s.get('channel')=='reverse']
+        assert len(doors)==6
+        for i in range(101):
+            active=[fixed]
+            for s,v,f in doors:
+                mat=np.asarray(transform(s,i/100,{}))
+                moving=tree(v@mat[:3,:3].T+mat[:3,3],f)
+                assert not any(prev.overlap(moving) for prev in active),(k,s['id'],i)
+                active.append(moving)
+        print('TEST',k,'six clamshells, bearings and ducts OK',flush=True)
+        return
     leaves=[s for s in m['surfaces'] if any(e['name'].startswith('TR ')for e in s['e'])]
     assert len(leaves)==sum(j.get('channel')=='reverse' and bool(j['e']) and
-                            not j['id'].startswith('sleeve_') for j in m['surfaces'])>0,k
+                            not j.get('tether') and not j['id'].startswith('sleeve_') for j in m['surfaces'])>0,k
     parts=sum(m['parts'].values(),[])
     frozen,names=trees(parts)
     beams=[e for e in parts if e['name'].startswith('TR carrier beam')]

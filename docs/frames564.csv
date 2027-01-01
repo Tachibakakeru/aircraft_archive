@@ -1,0 +1,322 @@
+﻿機型代碼,機型,Blender 檔,GLB 軌道,逐格時間已對齊,稀疏或非等長未搬動,反推修正軌道,反槳及螺距修正軌道,修正取樣數,修正軌道最大分量誤差
+cs100,Airbus A220-100,cs100.blend,207,102,105,102,0,30702,0.0
+cs300,Airbus A220-300,cs300.blend,207,102,105,102,0,30702,0.0
+a318,Airbus A318,a318.blend,133,0,133,0,0,0,0
+a319,Airbus A319,a319.blend,203,108,95,102,0,30702,0.0
+a320,Airbus A320,a320.blend,204,108,96,102,0,30702,0.0
+a321,Airbus A321,a321_gear.blend,227,108,119,102,0,30702,0.0
+a332,Airbus A330-200,a332.blend,204,0,204,0,0,0,0
+a333,Airbus A330-300,a333.blend,204,0,204,0,0,0,0
+a342,Airbus A340-200,a342.blend,235,74,161,66,0,19866,0.0
+a343,Airbus A340-300,a343.blend,233,72,161,64,0,19264,0.0
+a345,Airbus A340-500,a345.blend,414,252,162,244,0,73444,0.0
+a346,Airbus A340-600,a346.blend,418,252,166,244,0,73444,0.0
+a359,Airbus A350-900,a359.blend,276,130,146,122,0,22082,0.0
+a380,Airbus A380,a380.blend,352,132,220,122,0,36722,0.0
+beluga,Airbus Beluga,beluga.blend,234,128,106,122,0,36722,0.0
+b736,Boeing 737-600,b736.blend,227,108,119,102,0,18462,0.0
+b737,Boeing 737-700,b737.blend,227,108,119,102,0,18462,0.0
+b738,Boeing 737-800,b738.blend,227,108,119,102,0,18462,0.0
+b739,Boeing 737-900,b739.blend,227,108,119,102,0,18462,0.0
+b741,Boeing 747-100,b741.blend,410,254,156,244,0,73444,0.0
+b742,Boeing 747-200B,b742.blend,410,254,156,244,0,73444,0.0
+b743,Boeing 747-300,b743.blend,414,254,160,244,0,73444,0.0
+b74s,Boeing 747SP,b74s.blend,390,254,136,244,0,73444,0.0
+b744,Boeing 747-400,b744.blend,401,252,149,244,0,73444,0.0
+b748,Boeing 747-8,b748.blend,391,252,139,244,0,73444,0.0
+b752,Boeing 757-200,b752.blend,256,128,128,122,0,36722,0.0
+b753,Boeing 757-300,b753.blend,246,128,118,122,0,36722,0.0
+b762,Boeing 767-200,b762.blend,261,130,131,122,0,38186,0.0
+b763,Boeing 767-300,b763.blend,267,130,137,122,0,38186,0.0
+b764,Boeing 767-400,b764.blend,273,130,143,122,0,38186,0.0
+b772,Boeing 777-200,b772.blend,285,130,155,122,0,38186,0.0
+b772er,Boeing 777-200ER,b772er.blend,285,130,155,122,0,38186,0.0
+b77l,Boeing 777-200LR,b77l.blend,285,130,155,122,0,38186,0.0
+b773,Boeing 777-300,b773.blend,291,130,161,122,0,38186,0.0
+b77w,Boeing 777-300ER,b77w.blend,291,130,161,122,0,38186,0.0
+b788,Boeing 787-8,b788.blend,283,130,153,122,0,38186,0.0
+b789,Boeing 787-9,b789.blend,283,130,153,122,0,38186,0.0
+dreamlifter,Boeing 747-400 Dreamlifter,dreamlifter.blend,392,253,139,244,0,89548,0.0
+dc91,McDonnell Douglas DC-9-10,dc91.blend,64,6,58,0,0,0,0
+dc92,McDonnell Douglas DC-9-20,dc92.blend,104,6,98,0,0,0,0
+dc9,McDonnell Douglas DC-9-30,dc9.blend,104,6,98,0,0,0,0
+dc94,McDonnell Douglas DC-9-40,dc94.blend,104,6,98,0,0,0,0
+dc95,McDonnell Douglas DC-9-50,dc95.blend,105,6,99,0,0,0,0
+md81,McDonnell Douglas MD-81,md81.blend,108,6,102,0,0,0,0
+md80,McDonnell Douglas MD-82,md80.blend,108,6,102,0,0,0,0
+md83,McDonnell Douglas MD-83,md83.blend,108,6,102,0,0,0,0
+md87,McDonnell Douglas MD-87,md87.blend,106,6,100,0,0,0,0
+md88,McDonnell Douglas MD-88,md88.blend,108,6,102,0,0,0,0
+md90,McDonnell Douglas MD-90-30,md90.blend,226,128,98,122,0,36722,0.0
+dc1010,McDonnell Douglas DC-10-10,dc1010.blend,324,173,151,163,0,49063,0.0
+dc1040,McDonnell Douglas DC-10-40,dc1040.blend,330,173,157,163,0,49063,0.0
+dc10,McDonnell Douglas DC-10-30,dc10.blend,326,171,155,163,0,49063,0.0
+md11,McDonnell Douglas MD-11,md11.blend,326,171,155,163,0,49063,0.0
+crj100,Bombardier CRJ100,crj100.blend,166,108,58,102,0,31926,0.0
+crj200,Bombardier CRJ200,crj200.blend,166,108,58,102,0,31926,0.0
+crj700,Bombardier CRJ700,crj700.blend,215,108,107,102,0,31926,0.0
+crj900,Bombardier CRJ900,crj900.blend,215,108,107,102,0,31926,0.0
+crj1000,Bombardier CRJ1000,crj1000.blend,216,108,108,102,0,31926,0.0
+dh8a,De Havilland Canada Dash 8-100,dh8a.blend,87,24,63,0,18,5418,1.379061675965687e-07
+dh8b,De Havilland Canada Dash 8-200,dh8b.blend,87,24,63,0,18,5418,1.379061675965687e-07
+dh8c,De Havilland Canada Dash 8-300,dh8c.blend,87,24,63,0,18,5418,1.379061675965687e-07
+q400,Bombardier Dash 8 Q400,q400.blend,99,32,67,0,26,7826,1.379061675965687e-07
+e170,Embraer 170,e170.blend,213,108,105,102,0,18462,0.0
+e190,Embraer 190,e190.blend,213,108,105,102,0,18462,0.0
+e195,Embraer E195,e195.blend,213,108,105,102,0,18462,0.0
+atr422,ATR 42-200,atr422.blend,59,54,5,0,0,0,0
+atr423,ATR 42-300,atr423.blend,59,54,5,0,0,0,0
+atr4232,ATR 42-320,atr4232.blend,59,54,5,0,0,0,0
+atr424,ATR 42-400,atr424.blend,67,62,5,0,24,4344,3.2765415269864206e-08
+atr42,ATR 42-500,atr42.blend,67,62,5,0,24,4344,3.2765415269864206e-08
+atr426,ATR 42-600,atr426.blend,67,62,5,0,24,4344,3.2765415269864206e-08
+an225,Antonov An-225 Mriya,an225.blend,404,84,320,80,0,24080,0.0
+b461,BAe 146-100,b461.blend,76,6,70,0,0,0,0
+bae146,BAe 146-200,bae146.blend,76,6,70,0,0,0,0
+b463,BAe 146-300,b463.blend,76,6,70,0,0,0,0
+rj70,Avro RJ70,rj70.blend,76,6,70,0,0,0,0
+rj85,Avro RJ85,rj85.blend,76,6,70,0,0,0,0
+rj100,Avro RJ100,rj100.blend,76,6,70,0,0,0,0
+citation,Cessna Citation,citation.blend,37,0,37,0,0,0,0
+pa28,Piper PA-28,pa28.blend,17,6,11,0,0,0,0
+warrior2,Piper Warrior II,warrior2.blend,20,19,1,0,0,0,0
+dakota,Piper Dakota,dakota.blend,22,21,1,0,0,0,0
+arrow3,Piper Arrow III,arrow3.blend,27,26,1,0,0,0,0
+ask21,Schleicher ASK 21,ask21.blend,17,0,17,0,0,0,0
+heli,Leonardo AW139,heli.blend,26,0,26,0,0,0,0
+b701,Boeing 707-120,b701.blend,97,8,89,0,0,0,0
+b701b,Boeing 707-120B,b701b.blend,113,8,105,0,0,0,0
+b702,Boeing 707-220,b702.blend,97,8,89,0,0,0,0
+b703,Boeing 707-320,b703.blend,99,8,91,0,0,0,0
+b707,Boeing 707-320B,b707.blend,115,8,107,0,0,0,0
+b703c,Boeing 707-320C,b703c.blend,120,8,112,0,0,0,0
+b704,Boeing 707-420,b704.blend,99,8,91,0,0,0,0
+b717,Boeing 717,b717.blend,136,38,98,0,0,0,0
+b721,Boeing 727-100,b721.blend,127,14,113,0,0,0,0
+b721c,Boeing 727-100C,b721c.blend,128,14,114,0,0,0,0
+b721qc,Boeing 727-100QC,b721qc.blend,128,14,114,0,0,0,0
+b727,Boeing 727-200,b727.blend,131,14,117,0,0,0,0
+b722a,Boeing 727-200 Advanced,b722a.blend,131,14,117,0,0,0,0
+b722f,Boeing 727-200F Advanced,b722f.blend,126,14,112,0,0,0,0
+c909,COMAC C909 (ARJ21),c909.blend,219,108,111,102,0,31926,0.0
+c919,COMAC C919,c919.blend,222,108,114,102,0,18462,0.0
+c929,COMAC C929,c929.blend,160,9,151,0,0,0,0
+c939,COMAC C939,c939.blend,176,9,167,0,0,0,0
+a319n,Airbus A319neo,a319neo.blend,209,108,101,102,0,30702,0.0
+a320n,Airbus A320neo,a320neo.blend,210,108,102,102,0,30702,0.0
+a321n,Airbus A321neo,a321neo.blend,221,108,113,102,0,30702,0.0
+a321xlr,Airbus A321XLR,a321xlr.blend,218,108,110,102,0,30702,0.0
+a338,Airbus A330-800,a338.blend,257,0,257,0,0,0,0
+a339,Airbus A330-900,a339.blend,257,0,257,0,0,0,0
+a35k,Airbus A350-1000,a35k.blend,275,130,145,122,0,22082,0.0
+belugaxl,Airbus BelugaXL,belugaxl.blend,188,0,188,0,0,0,0
+b37m,Boeing 737 MAX 7,b37m.blend,227,108,119,102,0,18462,0.0
+b38m,Boeing 737 MAX 8,b38m.blend,227,108,119,102,0,18462,0.0
+b39m,Boeing 737 MAX 9,b39m.blend,227,108,119,102,0,18462,0.0
+b3xm,Boeing 737 MAX 10,b3xm.blend,229,108,121,102,0,18462,0.0
+b779,Boeing 777-9,b779.blend,287,130,157,122,0,38186,0.0
+b78x,Boeing 787-10,b78x.blend,283,130,153,122,0,38186,0.0
+b763f,Boeing 767-300F,b763f.blend,255,130,125,122,0,38186,0.0
+b77f,Boeing 777 Freighter,b77f.blend,267,130,137,122,0,38186,0.0
+e175,Embraer E175,e175.blend,213,108,105,102,0,18462,0.0
+e190e2,Embraer E190-E2,e190e2.blend,211,108,103,102,0,18462,0.0
+e195e2,Embraer E195-E2,e195e2.blend,195,108,87,102,0,18462,0.0
+atr72,ATR 72-600,atr72.blend,67,62,5,0,24,4344,3.5656772923164937e-08
+atr72f,ATR 72-600F,atr72f.blend,65,62,3,0,24,4344,3.5656772923164937e-08
+dhc6-400,De Havilland Canada DHC-6 Twin Otter Series 400,dhc6-400.blend,49,10,39,0,0,0,0
+c408,Cessna 408 SkyCourier,c408.blend,40,8,32,0,0,0,0
+l410ng,Aircraft Industries L 410 NG,l410ng.blend,62,20,42,0,20,8660,5.009221082374893e-08
+g400,Gulfstream G400,g400.blend,70,6,64,0,0,0,0
+g500,Gulfstream G500,g500.blend,70,6,64,0,0,0,0
+g600,Gulfstream G600,g600.blend,70,6,64,0,0,0,0
+g700,Gulfstream G700,g700.blend,70,6,64,0,0,0,0
+g800,Gulfstream G800,g800.blend,70,6,64,0,0,0,0
+cl3500,Bombardier Challenger 3500,cl3500.blend,70,6,64,0,0,0,0
+cl650,Bombardier Challenger 650,cl650.blend,166,108,58,102,0,31926,0.0
+global5500,Bombardier Global 5500,global5500.blend,114,6,108,0,0,0,0
+global6500,Bombardier Global 6500,global6500.blend,114,6,108,0,0,0,0
+global7500,Bombardier Global 7500,global7500.blend,106,8,98,0,0,0,0
+global8000,Bombardier Global 8000,global8000.blend,106,8,98,0,0,0,0
+f2000lxs,Dassault Falcon 2000LXS,f2000lxs.blend,112,0,112,0,0,0,0
+f900lx,Dassault Falcon 900LX,f900lx.blend,112,0,112,0,0,0,0
+f6x,Dassault Falcon 6X,f6x.blend,73,0,73,0,0,0,0
+f8x,Dassault Falcon 8X,f8x.blend,80,0,80,0,0,0,0
+f10x,Dassault Falcon 10X,f10x.blend,103,0,103,0,0,0,0
+phenom100ex,Embraer Phenom 100EX,phenom100ex.blend,42,8,34,0,0,0,0
+phenom300ev,Embraer Phenom 300EV,phenom300ev.blend,55,0,55,0,0,0,0
+praetor500e,Embraer Praetor 500E,praetor500e.blend,69,9,60,4,0,964,0.0
+praetor600e,Embraer Praetor 600E,praetor600e.blend,69,9,60,4,0,964,0.0
+citationm2,Cessna Citation M2 Gen3,citationm2.blend,33,0,33,0,0,0,0
+cj1,Cessna Citation CJ1,cj1.blend,37,0,37,0,0,0,0
+cj2,Cessna Citation CJ2,cj2.blend,37,0,37,0,0,0,0
+cj3,Cessna Citation CJ3,cj3.blend,35,0,35,0,0,0,0
+cj4,Cessna Citation CJ4,cj4.blend,41,0,41,0,0,0,0
+citationcj3,Cessna Citation CJ3 Gen3,citationcj3.blend,33,0,33,0,0,0,0
+citationcj4,Cessna Citation CJ4 Gen3,citationcj4.blend,39,0,39,0,0,0,0
+citationxls,Cessna Citation XLS Gen2,citationxls.blend,39,0,39,0,0,0,0
+citationlat,Cessna Citation Latitude,citationlat.blend,49,0,49,0,0,0,0
+citationlong,Cessna Citation Longitude,citationlong.blend,47,6,41,0,0,0,0
+hondajet,HondaJet Elite II,hondajet.blend,48,9,39,0,0,0,0
+visionjet,Cirrus Vision Jet G3,visionjet.blend,33,4,29,0,0,0,0
+pc24,Pilatus PC-24,pc24.blend,88,24,64,0,0,0,0
+acj220,Airbus ACJ TwoTwenty,acj220.blend,206,108,98,102,0,30702,0.0
+c172,Cessna 172 Skyhawk,c172.blend,17,0,17,0,0,0,0
+c182,Cessna 182 Skylane,c182.blend,20,0,20,0,0,0,0
+c182t,Cessna Turbo Skylane,c182t.blend,20,0,20,0,0,0,0
+c206,Cessna Turbo Stationair HD,c206.blend,20,0,20,0,0,0,0
+c208,Cessna Caravan,c208.blend,29,7,22,0,7,1687,1.7098599647269452e-07
+c208b,Cessna Grand Caravan EX,c208b.blend,33,9,24,0,9,2169,1.7098599647269452e-07
+bonanza,Beechcraft Bonanza G36,bonanza.blend,28,0,28,0,0,0,0
+baron,Beechcraft Baron G58,baron.blend,38,8,30,0,0,0,0
+kingair260,Beechcraft King Air 260,kingair260.blend,51,8,43,0,0,0,0
+kingair360,Beechcraft King Air 360,kingair360.blend,51,8,43,0,0,0,0
+kingair360er,Beechcraft King Air 360ER,kingair360er.blend,50,8,42,0,0,0,0
+denali,Beechcraft Denali,denali.blend,44,7,37,0,0,0,0
+m700,Piper M700 Fury,m700.blend,36,6,30,0,0,0,0
+m500,Piper M500,m500.blend,34,8,26,0,8,2928,3.854013796988909e-08
+m350,Piper M350,m350.blend,30,0,30,0,0,0,0
+archerlx,Piper Archer LX,archerlx.blend,17,6,11,0,0,0,0
+archerdx,Piper Archer DX,archerdx.blend,20,6,14,0,0,0,0
+pilot100i,Piper Pilot 100i,pilot100i.blend,17,6,11,0,0,0,0
+seminole,Piper Seminole,seminole.blend,36,10,26,0,0,0,0
+sr20,Cirrus SR20 G7+,sr20.blend,19,0,19,0,0,0,0
+sr22,Cirrus SR22 G7+,sr22.blend,20,0,20,0,0,0,0
+sr22t,Cirrus SR22T G7+,sr22t.blend,21,0,21,0,0,0,0
+da20,Diamond DA20 Series,da20.blend,14,0,14,0,0,0,0
+da40,Diamond DA40 Series,da40.blend,18,0,18,0,0,0,0
+da42,Diamond DA42-VI,da42.blend,37,7,30,0,0,0,0
+da50,Diamond DA50 RG,da50.blend,28,5,23,0,0,0,0
+da62,Diamond DA62,da62.blend,38,7,31,0,0,0,0
+tbm910,Daher TBM 910,tbm910.blend,48,9,39,0,0,0,0
+tbm960,Daher TBM 960,tbm960.blend,48,9,39,0,0,0,0
+kodiak100,Daher Kodiak 100 Series III,kodiak100.blend,31,15,16,0,9,2169,8.443216142905996e-08
+kodiak900,Daher Kodiak 900,kodiak900.blend,35,11,24,0,11,2651,1.7098599647269452e-07
+pc12pro,Pilatus PC-12 PRO,pc12pro.blend,41,8,33,0,0,0,0
+pmentor,Tecnam P-Mentor,pmentor.blend,18,0,18,0,0,0,0
+p2010,Tecnam P2010,p2010.blend,23,0,23,0,0,0,0
+p2006t,Tecnam P2006T NG,p2006t.blend,40,9,31,0,0,0,0
+p2012,Tecnam P2012 Traveller,p2012.blend,40,8,32,0,0,0,0
+p2012stol,Tecnam P2012 STOL,p2012stol.blend,38,8,30,0,0,0,0
+h125,Airbus H125,h125.blend,17,0,17,0,0,0,0
+h130,Airbus H130,h130.blend,26,0,26,0,0,0,0
+h135,Airbus H135,h135.blend,26,0,26,0,0,0,0
+h140,Airbus H140,h140.blend,27,0,27,0,0,0,0
+h145,Airbus H145,h145.blend,27,0,27,0,0,0,0
+h160,Airbus H160,h160.blend,33,0,33,0,0,0,0
+h175,Airbus H175,h175.blend,26,0,26,0,0,0,0
+h215,Airbus H215,h215.blend,27,0,27,0,0,0,0
+h225,Airbus H225,h225.blend,29,0,29,0,0,0,0
+bell505,Bell 505 Jet Ranger X,bell505.blend,12,0,12,0,0,0,0
+bell407,Bell 407GXi,bell407.blend,16,0,16,0,0,0,0
+bell429,Bell 429,bell429.blend,22,0,22,0,0,0,0
+bell412,Subaru Bell 412EPX,bell412.blend,25,0,25,0,0,0,0
+bell525,Bell 525 Relentless,bell525.blend,29,0,29,0,0,0,0
+aw109,Leonardo AW109 Trekker,aw109.blend,17,0,17,0,0,0,0
+aw119,Leonardo AW119Kx,aw119.blend,17,0,17,0,0,0,0
+aw169,Leonardo AW169,aw169.blend,25,0,25,0,0,0,0
+aw189,Leonardo AW189,aw189.blend,26,0,26,0,0,0,0
+aw09,Leonardo AW09,aw09.blend,29,0,29,0,0,0,0
+r22,Robinson R22 Beta II,r22.blend,10,0,10,0,0,0,0
+r44,Robinson R44 Raven II,r44.blend,14,0,14,0,0,0,0
+r44cadet,Robinson R44 Cadet,r44cadet.blend,14,0,14,0,0,0,0
+r66,Robinson R66 NxG,r66.blend,13,0,13,0,0,0,0
+md500e,MD Helicopters MD 500E,md500e.blend,15,0,15,0,0,0,0
+md530f,MD Helicopters MD 530F,md530f.blend,15,0,15,0,0,0,0
+s92,Sikorsky S-92A+,s92.blend,27,0,27,0,0,0,0
+concorde,Aérospatiale / BAC Concorde,concorde.blend,165,0,165,0,0,0,0
+icona5,ICON A5,icona5.blend,34,6,28,0,0,0,0
+xcub,CubCrafters XCub / NXCub,xcub.blend,31,10,21,0,0,0,0
+carboncub,CubCrafters Carbon Cub SS,carboncub.blend,19,0,19,0,0,0,0
+rv10,Van's Aircraft RV-10,rv10.blend,20,0,20,0,0,0,0
+rv14,Van's Aircraft RV-14 / 14A,rv14.blend,17,0,17,0,0,0,0
+sling2,Sling 2,sling2.blend,14,0,14,0,0,0,0
+slingtsi,Sling TSi,slingtsi.blend,25,0,25,0,0,0,0
+velise,Pipistrel Velis Electro,velise.blend,15,0,15,0,0,0,0
+explorer,Pipistrel Explorer,explorer.blend,29,0,29,0,0,0,0
+extrang,Extra NG,extrang.blend,22,6,16,0,0,0,0
+ventus3,Schempp-Hirth Ventus 3,ventus3.blend,44,2,42,0,0,0,0
+arcus,Schempp-Hirth Arcus,arcus.blend,47,4,43,0,0,0,0
+as33me,Alexander Schleicher AS 33 Me,as33me.blend,52,8,44,0,0,0,0
+ask21b,Alexander Schleicher ASK 21 B,ask21b.blend,17,0,17,0,0,0,0
+an2,Antonov An-2,an2.blend,46,8,38,0,0,0,0
+an8,Antonov An-8,an8.blend,66,9,57,0,0,0,0
+an10,Antonov An-10 Ukraina,an10.blend,72,15,57,0,0,0,0
+an12,Antonov An-12,an12.blend,76,15,61,0,0,0,0
+an14,Antonov An-14 Pchelka,an14.blend,53,0,53,0,0,0,0
+an22,Antonov An-22 Antei,an22.blend,141,14,127,0,0,0,0
+an24,Antonov An-24,an24.blend,62,10,52,0,0,0,0
+an26,Antonov An-26,an26.blend,72,10,62,0,0,0,0
+an28,Antonov An-28,an28.blend,69,9,60,0,0,0,0
+an30,Antonov An-30,an30.blend,65,10,55,0,0,0,0
+an32,Antonov An-32,an32.blend,84,0,84,0,0,0,0
+an38,Antonov An-38,an38.blend,78,9,69,0,0,0,0
+an70,Antonov An-70,an70.blend,256,122,134,0,112,47152,3.535723147596315e-08
+an71,Antonov An-71,an71.blend,156,15,141,0,0,0,0
+an72,Antonov An-72,an72.blend,186,16,170,0,0,0,0
+an74,Antonov An-74,an74.blend,186,16,170,0,0,0,0
+an124,Antonov An-124 Ruslan,an124.blend,381,75,306,67,0,44287,0.0
+an132,Antonov An-132D,an132.blend,100,36,64,0,26,10946,1.379061675965687e-07
+an140,Antonov An-140,an140.blend,98,20,78,0,0,0,0
+an148,Antonov An-148,an148.blend,139,0,139,0,0,0,0
+an158,Antonov An-158,an158.blend,137,0,137,0,0,0,0
+an178,Antonov An-178,an178.blend,158,0,158,0,0,0,0
+c5a,Lockheed C-5A Galaxy,c5a.blend,429,246,183,230,0,84410,0.0
+c5b,Lockheed C-5B Galaxy,c5b.blend,429,246,183,230,0,84410,0.0
+c5c,Lockheed C-5C Galaxy,c5c.blend,429,246,183,230,0,84410,0.0
+c5m,Lockheed C-5M Super Galaxy,c5m.blend,431,248,183,232,0,85144,0.0
+c750,Cessna Citation X,c750.blend,61,6,55,0,0,0,0
+c750p,Cessna Citation X+,c750p.blend,61,6,55,0,0,0,0
+c909f,COMAC C909 Freighter (ARJ21-700CCF),c909f.blend,205,108,97,102,0,31926,0.0
+bn2,Britten-Norman BN-2B Islander,bn2.blend,36,36,0,0,0,0,0
+l410uvp,Aircraft Industries L 410 UVP-E20,l410uvp.blend,62,62,0,0,20,3620,4.292177124831653e-08
+dhc6300g,De Havilland Canada DHC-6 Twin Otter Classic 300-G,dhc6300g.blend,49,49,0,0,0,0,0
+p180,Piaggio Aerospace P.180 Avanti EVO,p180.blend,59,23,36,0,0,0,0
+ascend,Cessna Citation Ascend,ascend.blend,39,39,0,0,0,0,0
+cabrig2,Hélicoptères Guimbal Cabri G2,cabrig2.blend,16,16,0,0,0,0,0
+at802f,Air Tractor AT-802F,at802f.blend,31,31,0,0,11,1991,1.4217116905967941e-07
+cbj909,COMAC CBJ909,cbj909.blend,217,217,0,102,0,18462,0.0
+erj135,Embraer ERJ 135LR,erj135.blend,66,66,0,4,0,724,0.0
+erj140,Embraer ERJ 140LR,erj140.blend,66,66,0,4,0,724,0.0
+erj145,Embraer ERJ 145LR,erj145.blend,66,66,0,4,0,724,0.0
+sf34,Saab 340B,sf34.blend,86,86,0,0,18,3258,1.3724863645592222e-07
+sb20,Saab 2000,sb20.blend,93,93,0,0,26,4706,1.3724863645592222e-07
+f50,Fokker 50,f50.blend,94,94,0,0,26,4706,1.3724863645592222e-07
+f70,Fokker 70,f70.blend,121,121,0,4,0,724,0.0
+f100,Fokker 100,f100.blend,121,121,0,4,0,724,0.0
+a320p2f,Airbus A320P2F,a320p2f.blend,134,134,0,32,0,5792,0.0
+a321p2f,Airbus A321P2F,a321p2f.blend,226,226,0,102,0,18462,0.0
+a332p2f,Airbus A330-200P2F,a332p2f.blend,204,1,203,0,0,0,0
+a333p2f,Airbus A330-300P2F,a333p2f.blend,270,1,269,0,0,0,0
+b738bcf,Boeing 737-800BCF,b738bcf.blend,227,227,0,102,0,18462,0.0
+b763bcf,Boeing 767-300BCF,b763bcf.blend,267,267,0,122,0,22082,0.0
+e190f,Embraer E190F,e190f.blend,213,213,0,102,0,18462,0.0
+ssj100,Sukhoi Superjet 100 (RRJ-95B),ssj100.blend,206,206,0,102,0,18462,0.0
+tu214,Tupolev Tu-214,tu214.blend,254,254,0,122,0,22082,0.0
+il963,Ilyushin Il-96-300,il963.blend,413,413,0,244,0,44164,0.0
+b77wsf,Boeing 777-300ERSF Big Twin (IAI),b77wsf.blend,267,267,0,122,0,22082,0.0
+e1000ax,Epic Aircraft E1000 AX,e1000ax.blend,44,44,0,0,0,0,0
+pac750,NZAero SuperPac 750XL-II,pac750.blend,31,31,0,0,9,1629,1.949055209449213e-07
+fireboss,Air Tractor AT-802F Fire Boss,fireboss.blend,43,43,0,0,11,1991,1.7098599647269452e-07
+md520n,MD Helicopters MD 520N,md520n.blend,30,30,0,0,0,0,0
+seamax,Seamax M-22,seamax.blend,21,21,0,0,0,0,0
+stemmes12,Stemme S12 Twin Voyager,stemmes12.blend,50,50,0,0,0,0,0
+a300b2,Airbus A300B2,a300b2.blend,258,258,0,122,0,22082,0.0
+a300b4,Airbus A300B4,a300b4.blend,260,260,0,122,0,22082,0.0
+a306,Airbus A300-600,a306.blend,252,252,0,122,0,22082,0.0
+a312,Airbus A310-200,a312.blend,246,246,0,120,0,21720,0.0
+a313,Airbus A310-300,a313.blend,246,246,0,120,0,21720,0.0
+b731,Boeing 737-100,b731.blend,136,136,0,0,0,0,0
+b732,Boeing 737-200,b732.blend,136,136,0,0,0,0,0
+b733,Boeing 737-300,b733.blend,226,226,0,102,0,18462,0.0
+b734,Boeing 737-400,b734.blend,222,222,0,98,0,17738,0.0
+b735,Boeing 737-500,b735.blend,224,224,0,100,0,18100,0.0
+slinghw,Sling Aircraft Sling High Wing,slinghw.blend,21,21,0,0,0,0,0
+vl3,JMB Aircraft VL3 Evolution,vl3.blend,25,25,0,0,0,0,0
+husky,Aviat Husky A-1C-180,husky.blend,29,29,0,0,0,0,0
+gb1,Game Composites GB1 GameBird,gb1.blend,23,23,0,0,0,0,0
+calidus,AutoGyro Calidus,calidus.blend,14,14,0,0,0,0,0
+emb203,Embraer EMB-203 Ipanema,emb203.blend,22,22,0,0,0,0,0
+fdf2,Flight Design F2,fdf2.blend,19,19,0,0,0,0,0
+p2002,Tecnam P2002 Sierra MkII,p2002.blend,18,18,0,0,0,0,0
+rv8,Van’s Aircraft RV-8,rv8.blend,23,23,0,0,0,0,0
+ymf5,WACO YMF-5,ymf5.blend,16,16,0,0,0,0,0

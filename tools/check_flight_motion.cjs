@@ -153,8 +153,12 @@ function audit(id){
         const [id,,len]=s.tether,n=j.n;
         const start=vector(s.pv).sub(nodes[id].userData.base).applyMatrix4(nodes[id].matrixWorld);
         const end=s.fixedEnd?vector(s.fixedEnd):vector(s.pv).add(vector([len,0,0]));
-        verify(j,"reverser linkage",n.position.distanceTo(start)<1e-6 &&
-          vector([len,0,0]).applyMatrix4(n.matrixWorld).distanceTo(end)<1e-6);
+        const axis=end.clone().sub(start).normalize();
+        const from=s.rigidAt==="end"?end.clone().addScaledVector(axis,-len):start;
+        const to=s.rigidAt==="start"?start.clone().addScaledVector(axis,len):end;
+        verify(j,"reverser linkage",n.position.distanceTo(from)<1e-6 &&
+          vector([len,0,0]).applyMatrix4(n.matrixWorld).distanceTo(to)<1e-6 &&
+          (!s.rigidAt || Math.abs(n.scale.x-1)<1e-7));
       }else if(ch==="reverse" && !s.angle && !s.parent){
         verify(j,"aft sleeve",displacements(j).some(d=>d.x<0));
       }else if(ch==="wheels"){
