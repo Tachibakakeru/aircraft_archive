@@ -12,7 +12,7 @@ python tools/model_archive.py restore
 python tools/model_archive.py check
 ```
 
-restore 僅補缺檔，check 檢查下載對照表與 main 的追蹤範圍。已存在的舊檔請先自行備份及比對版本，避免覆蓋工作中模型。舊工作區第一次拉取分流版本前應先備份尚未提交的建模變更。
+restore 僅補缺檔，check 檢查下載對照表與 main 的追蹤範圍。發布模型前執行 `python tools/model_archive.py audit`，會逐檔比對本機與標籤的內容，新增、修改或缺檔都會回報差異並以非零狀態結束。核對後建立新快照，再跑 check 與 audit，確認通過後才依序發布標籤和 main。已存在的舊檔請先自行備份及比對版本，避免覆蓋工作中模型。舊工作區第一次拉取分流版本前應先備份尚未提交的建模變更。
 
 更新離線模型後，確認全部檔案與匯出結果，選未使用的版本標籤執行 `python tools/model_archive.py snapshot model-assets-vNNN`。這會在獨立索引建立本機存檔並更新精確下載路徑，不會自動推送。先推送該標籤，再提交 `_redirects` 及網站變更。不可移動已發布標籤。達到 [Pages 靜態轉址上限](https://developers.cloudflare.com/pages/configuration/redirects/) 前須另行規劃下載路徑。
 

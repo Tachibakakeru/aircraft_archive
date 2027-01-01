@@ -311,7 +311,7 @@ def flaps(wing, tag, u0, u1):
     return main
 
 
-def build_sharklet(wing, tag):
+def sharklet_vertices(wing):
     root = 16.88
     chord = wing.te(root)-wing.le(root)
     # The nearly horizontal root blends into a curved, swept and tapered blade.
@@ -321,9 +321,11 @@ def build_sharklet(wing, tag):
     fractions = [(.5-.5*math.cos(math.pi*i/14)) for i in range(15)]
     verts = []
     for i, (span, rise, sweep, scale) in enumerate(sections):
-        if UPDATED:
-            # Sweep the upper part aft to the tip station on AC A320 fig. 2-2-0.
-            sweep += ((27.72 if XLR else 21.85 if A319 else 23.45)-wing.le(root)-1.16-.15*chord)*(rise/2.4)**1.45
+        # Airbus AC 2-2-0, Sheet 2. A321neo and XLR share the 44.51 m
+        # fuselage. Selecting the A320 station by XLR flag sweeps the
+        # standard A321neo tip 4.27 m too far forward.
+        station = 27.72 if not SHORT else 21.85 if A319 else 23.45
+        sweep += (station-wing.le(root)-1.16-.15*chord)*(rise/2.4)**1.45
         prev, nxt = sections[max(0,i-1)], sections[min(i+1,len(sections)-1)]
         tangent = Vector((0, wing.side*(nxt[0]-prev[0]), nxt[1]-prev[1])).normalized()
         normal = Vector((0, -wing.side*tangent.z, wing.side*tangent.y))
@@ -334,7 +336,12 @@ def build_sharklet(wing, tag):
                                  wing.side*(root+span), wing.height(root)+rise)) + normal*thick*sign
                 vertex.y = wing.side*min(HALF_SPAN, abs(vertex.y))
                 verts.append(vertex)
-    d.mesh('Blended Sharklet '+tag, verts, d.grid_faces(len(sections),30), 'white', 'wingtip')
+    return verts
+
+
+def build_sharklet(wing, tag):
+    verts = sharklet_vertices(wing)
+    d.mesh('Blended Sharklet '+tag, verts, d.grid_faces(len(verts)//30,30), 'white', 'wingtip')
 
 
 def flap_fairing(wing, y, flap, hinge=.69):

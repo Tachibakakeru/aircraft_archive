@@ -63,7 +63,7 @@ function renderPickers(){
 function craftHeadHtml(id){
   const m = craftMeta(id);
   return `<div class="vs-head">
-    <img class="vs-head-thumb" src="${m.thumb.split("?")[0]}?v=557" alt="${m.name}">
+    <img class="vs-head-thumb" src="${m.thumb.split("?")[0]}?v=${m.id==="a321n"?567:557}" alt="${m.name}">
     <h2>${m.name}</h2>
     <div class="vs-head-mfr">${m.manufacturer.toUpperCase()}</div>
     <a class="vs-head-link" href="viewer.html?model=${id}">3D ↗</a>

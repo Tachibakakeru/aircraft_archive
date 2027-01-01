@@ -2,6 +2,21 @@
 
 > 此檔由協作 task 持續更新。記錄實際變更、驗證結果與待處理事項；不記錄密碼、Token 或其他機密。
 
+## 2027-01-01 17:04｜v567 模型標籤已上傳，發布 A321neo 翼尖修正（臺北時間）
+
+- 已取得 PUSH 授權。僅 A321neo 兩個離線檔案更新，model-assets-v567 已推送並核對遠端 b38e456e。1,285 筆轉址與本機存檔內容逐一驗證相符。A359 駕駛艙 GLB 保留在 main。下一輪其餘機型檢查獨立留本機。
+
+## 2027-01-01 16:04｜v567 A321neo 翼尖與離線模型發布檢查（臺北時間）
+
+- A321neo 左右 Sharklet 原先沿用 A320 的 23.45 m 站位，依 [Airbus AC 2-2-0 第 2 張](https://www.aircraft.airbus.com/sites/g/files/jlcbta126/files/2025-07/AC_A321_20250715.pdf?pubDate=20260331#page=69) 與實機照片修為 27.72 m，修正共用生成器的機型判斷。用 tools/update_a321n_sharklets.py 更新機外 JSON、Blender、GLB，重製縮圖及剪影，僅更新涉及的圖檔和模型版本。保留其餘 7,898 個 GLB bufferView 及原動畫。[本機側視](http://localhost:8000/viewer.html?model=a321n&cam=1.57,1.55,19.0,0.00) 與俯視確認後掠。六型 A320 家族翼尖及檢視器合批驗證通過，A321neo 起飛、反推與收輪回歸通過。
+- 舊版動作檢查將套筒位移套用阻流門角度曲線並忽略連桿固定端，初測多報 60 組反推接觸。tools/check_fleet44_motion.py 對齊 linearTravel、fixedEnd、rigidAt，未放寬接觸清單。重跑 check_transport456 共 16,564 次取樣，60 組既有接點、0 組非預期接觸，6 胎收妥四向遮蔽。check_reverse559 確認 334 個網格、42 組反推機構與 301 格動畫。四支 JS 語法及差異格式檢查通過。
+- AGENTS.md、CLAUDE.md 同步加入模型發布清單，README.md 補上 tools/model_archive.py audit。check 通過 1,285 筆，audit 比對 model-assets-v565 只發現 a321neo.blend、a321neo.glb 兩筆預期差異。未建立新標籤、未提交或推送。待同意後先建 model-assets-v567 快照、重驗、推標籤並核對遠端 SHA，才發布含 _redirects 的 main 和驗收正式站。一般 push main 不會上傳忽略檔。保留兩份舊型錄未追蹤檔。
+
+## 2027-01-01 15:42｜v566 正式站驗收完成（臺北時間）
+
+- 69612f78 已推送 main，Cloudflare 成功部署 ba5299a5。正式網域 viewer 實測引用 v566，js/viewer.js、717、A350-1000、A321neo 座艙資料、獨立 A350-900 駕駛艙 GLB 均與提交內容相符。717 GLB、A321neo Blender 舊網址成功轉到 model-assets-v565 並回應 HTTP 200。
+- 發布後重跑全 321 型繪製回歸通過，逐架報表無差異。1,285 條下載對應通過檢查，本機缺檔 0。Codex 內建預覽以 390×844 打開正式站 A321neo，確認機體、熱點、可動部位選單及收合。待手機實機確認。驗收紀錄留本機，下次提交同步。
+
 ## 2027-01-01 15:38｜Cloudflare clone 失敗修復與 314 型優化發布準備（臺北時間）
 
 - 使用者提供 clone repo 紀錄，07:32:57 UTC 顯示 fatal: protocol error: bad pack header，發生於 Git 抓取，未進入 build。0a4c8315 重試失敗。查無子模組與 Git LFS。無法從錯誤行推斷上游哪一端終止傳輸。

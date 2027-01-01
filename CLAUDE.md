@@ -826,3 +826,10 @@ A320neo 與 A321neo 共用建模程式。使用 Blender 依序執行 `tools/buil
 - main 只追蹤網站執行用的模型 JSON、貼圖、說明與獨立駕駛艙 models/glb/a359-cockpit.glb。其餘 .blend、.glb 保留本機原路徑，以不可覆寫的 model-assets-v版本 標籤另行存檔。禁止將所有匯出檔重新強制加入 main。首次分流為 model-assets-v565，對應 0a4c8315。舊下載路徑由 _redirects 指向該版 GitHub 原始檔。
 - 新環境需編輯或檢查 Blender / GLB 時先依 _redirects 第一行取得標籤，git fetch origin tag <標籤> 後執行 python tools/model_archive.py restore（只補缺檔）和 check。已有舊檔時先確認版本，不可直接覆蓋使用者修改。
 - 完成每輪建模仍須同步產生並驗收三種格式。有離線檔更新時執行 python tools/model_archive.py snapshot model-assets-v新版本（產生本機標籤及 _redirects），取得推送授權後先推送對應的 refs/tags/model-assets-v新版本 並確認遠端 SHA，再將 _redirects 與網頁更新一同推送到 main。純前端變動不用重建標籤。詳見 README.md。
+
+### 3D 模型發布必做清單（v567，適用每次新增與修改）
+
+- 使用者批准 PUSH 時，負責發布的代理須主動同步本批 Blender、GLB 與網站模型，無須使用者另行提醒。Git 不會自動包含被忽略的二進位檔。未批准前保留本機與預覽，不自動對外發布。禁止只推 main 就宣稱模型已全部同步。
+- 建模前核對 _redirects 首行與本機標籤，檢查工作檔是否有前批未發布修改。逐型核對機外與內艙的實際檔名（例如 a321n 對應 a321neo.blend 和 a321neo.glb）。只改機外不用重寫未動的內艙。幾何或動作有變就同步實際 .blend、.glb、網站 JSON，另驗證尺寸、左右方向、可動件與動畫，外形有變再重製縮圖及剪影。A320 家族的 Sharklet 須由側視確認向機尾後掠，分別檢查各次型號的機鼻站位。
+- 每批發布前跑 python tools/model_archive.py check 和 python tools/model_archive.py audit。audit 逐檔比對 Git 物件內容，首輪提示差異時逐項覆核。缺檔、非本批變動或格式未配對先查明，不能讓 snapshot 一起帶走。純網頁修改且沒有模型差異時沿用原標籤。
+- 確認差異後用 snapshot 產生全新版本標籤，再跑 check、audit，兩者都須通過。先推該標籤，用 git ls-remote origin refs/tags/<標籤> 對照本機 SHA，再推包含 _redirects 的 main。檢查暫存清單不得混入離線二進位檔，唯一常駐例外是 models/glb/a359-cockpit.glb。不要強推、移動舊標籤或改寫歷史。驗證 Cloudflare 部署、正式站模型版本與對應檔案下載，將提交、標籤、測試結果分別寫入 Progress.md。
