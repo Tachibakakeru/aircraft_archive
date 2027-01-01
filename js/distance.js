@@ -266,7 +266,7 @@ async function updateMap(){
   routeMap.setRhumb($("dist-rhumb").checked);
   $("dist-rhumb-legend").hidden = !$("dist-rhumb").checked;
   const sv = aircraftId && sil[aircraftId];
-  routeMap.setPlane(sv ? `assets/silhouettes/${sv.s}.png?v=${sv.s==="a321n"?567:557}` : null, sv ? planeSize(sv.span) : 40);
+  routeMap.setPlane(sv ? `assets/silhouettes/${sv.s}.png?v=${window.aircraftAssetVersion(sv.s)}` : null, sv ? planeSize(sv.span) : 40);
   renderSpeedButtons();
   playMap();
 }

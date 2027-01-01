@@ -373,7 +373,7 @@ function loadData(){
 // 機身可看（PARTS/PART_ORDER 也一併 fallback 成空，見 init() 開頭）。
 Promise.all([
   loadData(),
-  fetchViewerJson(`models/${MODEL_ID}.json?v=${MODEL_ID==="a321n"?567:565}`).catch(() => null),
+  fetchViewerJson(`models/${MODEL_ID}.json?v=${window.aircraftAssetVersion(MODEL_ID,565)}`).catch(() => null),
   fetchViewerJson("models/yaw-kit.json?v=543").then(rows=>rows[MODEL_ID]).catch(e=>console.warn("Trim kit unavailable",e))
 ]).then(([DATA, MODEL, kit]) => {
   if(MODEL) FlightControls.installYaw(MODEL,kit);

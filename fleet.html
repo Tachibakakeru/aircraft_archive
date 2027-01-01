@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="css/sky.css?v=9">
 <link rel="stylesheet" href="css/transition.css?v=9">
 <link rel="stylesheet" href="css/motion.css?v=17">
-<script src="js/theme.js?v=137"></script>
+<script src="js/theme.js?v=138"></script>
 <script src="js/i18n.js?v=556"></script>
 <script src="js/skytime.js?v=6"></script>
 <script src="js/transition.js?v=6"></script>
@@ -107,7 +107,7 @@
     const cardHTML = a => `
       <a class="card-link" href="viewer.html?model=${enc(a.id)}">
         <div class="thumb">
-          <img src="${a.thumb.split("?")[0]}?v=${a.id==="a321n"?567:557}" alt="${a.name}" loading="lazy">
+          <img src="${a.thumb.split("?")[0]}?v=${window.aircraftAssetVersion(a.id)}" alt="${a.name}" loading="lazy">
           ${a.has3d === false ? `<span class="no3d-badge">${I18N.t("fleet.no3d")}</span>` : ""}
         </div>
         <div class="body">
@@ -144,7 +144,7 @@
           <div class="tl-line"><span class="tl-dot"></span></div>
           <div class="tl-cardwrap">
             <a class="tl-card" href="viewer.html?model=${enc(a.id)}">
-              <img src="${a.thumb.split("?")[0]}?v=${a.id==="a321n"?567:557}" alt="${a.name}" loading="lazy">
+              <img src="${a.thumb.split("?")[0]}?v=${window.aircraftAssetVersion(a.id)}" alt="${a.name}" loading="lazy">
               ${a.has3d === false ? `<span class="no3d-badge">${I18N.t("fleet.no3d")}</span>` : ""}
               <div class="tl-info">
                 <h3>${a.name}</h3>
@@ -169,7 +169,7 @@
       el.innerHTML = `<div class="fleet-recent-h">${I18N.t("fleet.recent")}</div>` +
         `<div class="fleet-recent-row">` + ids.map(id => {
           const a = byId(id);
-          return `<a class="recent-chip" href="viewer.html?model=${enc(id)}"><img src="${a.thumb.split("?")[0]}?v=${a.id==="a321n"?567:557}" alt="${a.name}"><span>${a.name}</span></a>`;
+          return `<a class="recent-chip" href="viewer.html?model=${enc(id)}"><img src="${a.thumb.split("?")[0]}?v=${window.aircraftAssetVersion(a.id)}" alt="${a.name}"><span>${a.name}</span></a>`;
         }).join("") + `</div>`;
     };
 

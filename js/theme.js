@@ -4,6 +4,11 @@
    在 <html> 上加 data-theme="light"，CSS 依此覆蓋變數
    ═══════════════════════════════════════════════ */
 (function(){
+  // Keep unchanged models in the PWA cache. A new outline also changes the card and silhouette.
+  const updatedTips = new Set("a342 a343 a345 a346 a380 il963 b764 f50 p180 ascend da40".split(" "));
+  window.aircraftAssetVersion = (id, fallback = 557) =>
+    updatedTips.has(id) ? 568 : id === "a321n" ? 567 : fallback;
+
   const KEY = "hangar_theme";
   const saved = localStorage.getItem(KEY);
   // 首次依系統偏好，之後尊重使用者選擇
