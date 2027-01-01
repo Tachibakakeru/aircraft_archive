@@ -147,12 +147,12 @@ def packed(e, rows):
     return v, f
 
 
-def update_gltf(g,buf,changes):
+def update_gltf(g,buf,changes,*,local_space=False):
     # Retain accessor, node, animation and material IDs. Repack aligned views.
     edits={}
     for name,(points,normals,faces) in changes.items():
         node,=[n for n in g['nodes'] if n.get('name')==name]
-        assert not any(i in node for i in ('matrix','translation','rotation','scale'))
+        assert local_space or not any(i in node for i in ('matrix','translation','rotation','scale'))
         prim,=g['meshes'][node['mesh']]['primitives']
         attrs=prim['attributes']
         assert set(attrs)=={'POSITION','NORMAL'}
