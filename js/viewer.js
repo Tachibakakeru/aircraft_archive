@@ -555,65 +555,57 @@ function init(DATA, MODEL){
   if (kneelPivot) airplane.add(body);
   const partGroups = {};
 
-  function unpackPositions(e){
-    const q = b64ToArray(e.q, Uint16Array), pos = new Float32Array(q.length);
-    const [ox, oy, oz] = e.qo, [sx, sy, sz] = e.qs;
-    for (let i = 0; i < q.length; i += 3){
-      pos[i] = q[i] * sx + ox;
-      pos[i+1] = q[i+1] * sy + oy;
-      pos[i+2] = q[i+2] * sz + oz;
+  function byteLength(str){
+    return Math.floor(str.length * .75) - (str.endsWith("==") ? 2 : str.endsWith("=") ? 1 : 0);
+  }
+  function writePositions(e,pos,start){
+    const q = b64ToArray(e.q,Uint16Array);
+    const [ox,oy,oz]=e.qo, [sx,sy,sz]=e.qs;
+    for (let i=0; i<q.length; i+=3){
+      pos[start+i]   = q[i]*sx+ox;
+      pos[start+i+1] = q[i+1]*sy+oy;
+      pos[start+i+2] = q[i+2]*sz+oz;
     }
-    return pos;
+    return q.length;
+  }
+  function writeUV(e,uv,start){
+    const q=b64ToArray(e.u,Uint16Array);
+    for (let i=0;i<q.length;i++) uv[start+i]=q[i]/65535;
   }
 
-  // Detailed transports have thousands of opaque pieces. Batch only rigid siblings
-  // within one selectable part or hinge. Preserve split vertices (normals),
-  // linear paint colours, winding and the original triangle pick surface.
+  // Batch v2 siblings only within one part or pivot. Never weld vertices.
+  // Separate texture layouts, picking targets, cutouts and sliding strokes.
+  const batchRigid = MODEL.meta?.rigidBatches ?? (MODEL.meta?.format === 2 || !!kneelPivot);
+  // Keep existing artist-authored batches. Newly batched aircraft share
+  // one paint per group instead of allocating another float3 per vertex.
+  const byPaint = !MODEL.meta?.rigidBatches && !kneelPivot;
   function drawEntries(entries){
-    if ((!kneelPivot && !MODEL.meta?.rigidBatches) || entries.length < 2) return entries;
-    // Canopy fittings can point at a second description. Keep their hit
-    // region separate without giving every latch a separate draw call.
-    if (MODEL.meta?.rigidBatches && entries.some(e=>e.detailPart)){
-      const buckets=new Map();
-      for (const e of entries){
-        const key=e.detailPart;
-        if (!buckets.has(key)) buckets.set(key,[]);
-        if (key){
-          const {detailPart,...shape}=e;
-          buckets.get(key).push(shape);
-        } else buckets.get(key).push(e);
+    if (!batchRigid || entries.length < 2) return entries;
+    const buckets = new Map(), result = [];
+    for (const e of entries){
+      // Glazing needs independent depth sorting. Spinner paint has its own glow.
+      if (!e.q || e.c[3] < 1 || e.name?.startsWith("Spinner spiral ")){
+        result.push(e);
+        continue;
       }
-      return Array.from(buckets,([detailPart,bucket])=>drawEntries(bucket).map(e=>({...e,detailPart}))).flat();
-    }
-    if (MODEL.meta?.rigidBatches && entries.some(e => e.name?.startsWith("Spinner spiral "))){
-      // Spinner paint has an independent glow and visibility at high RPM.
-      const isPaint = e => e.name?.startsWith("Spinner spiral ");
-      return [...drawEntries(entries.filter(e => !isPaint(e))), ...entries.filter(isPaint)];
-    }
-    if (MODEL.meta?.rigidBatches && entries.some(e => e.c[3] < 1)){
-      // Glazing needs independent depth sorting. Its frames can still batch.
-      const solid = entries.filter(e => !(e.c[3] < 1));
-      return [...drawEntries(solid), ...entries.filter(e => e.c[3] < 1)];
-    }
-    if (entries.some(e =>
-      !e.q || e.t || e.u || e.alphaTest || e.c[3] < 1 ||
-      e.detailPart || e.name?.startsWith("Spinner spiral "))) return entries;
-    // Slats, their guide rods and a flap's rear fairing can share a hinge
-    // but still have different strokes. Batch only identical local travel.
-    if (entries.some(e=>e.slide)){
-      if (!MODEL.meta?.rigidBatches) return entries;
-      const strokes = new Map();
-      for (const e of entries){
-        const key = e.slide ? JSON.stringify([e.slide,e.slideStart||0,e.slideEnd||1]) : "";
-        if (!strokes.has(key)) strokes.set(key,[]);
-        strokes.get(key).push(e);
+      const key = JSON.stringify([e.detailPart, !!e.t, !!e.u, e.alphaTest || 0,
+        e.slide, e.slideStart || 0, e.slideEnd ?? 1, byPaint ? e.c : null]);
+      let group = buckets.get(key);
+      const vertices=byteLength(e.q)/6;
+      if (!group || (byPaint && group.vertices+vertices>65535)){
+        group = {pieces:[],vertices:0};
+        buckets.set(key, group);
+        result.push(group.pieces);
       }
-      return Array.from(strokes.values(), batch=>{
-        const {slide,slideStart,slideEnd} = batch[0];
-        return batch.length===1 ? batch[0] : {batch,c:[1,1,1,1],slide,slideStart,slideEnd};
-      });
+      group.pieces.push(e);
+      group.vertices+=vertices;
     }
-    return [{batch:entries, c:[1,1,1,1]}];
+    return result.map(batch => {
+      if (!Array.isArray(batch)) return batch;
+      if (batch.length === 1) return batch[0];
+      const {detailPart, t, alphaTest, slide, slideStart, slideEnd} = batch[0];
+      return {batch, c:[1,1,1,1], detailPart, t, alphaTest, slide, slideStart, slideEnd};
+    });
   }
 
   // Blender splits sharp edges. In v2 each horizontal strip of the lining
@@ -625,7 +617,7 @@ function init(DATA, MODEL){
     const a = new THREE.Vector3(), b = new THREE.Vector3(), cross = new THREE.Vector3();
     let start = 0;
     for (const item of batch){
-      const end = start + item.index.length;
+      const end = start + byteLength(item.i)/item.iw;
       if (/^Lift\d+ cabin lining (ivory|liner)$/.test(item.name)){
         const shared = new Map(), normals = new Map();
         for (let j=start; j<end; j+=3){
@@ -648,35 +640,46 @@ function init(DATA, MODEL){
 
   function makeMesh(e){
     const geo = new THREE.BufferGeometry();
-    let pieces;
+    let paint=e.c;
+    // Pre-size buffers from the base64 length. Decode each piece directly
+    // into its final range so mobile browsers need no second whole mesh.
     if (e.batch){
-      pieces = e.batch.map(part => ({
-        name:part.name, pos:unpackPositions(part), colour:part.c,
-        index:b64ToArray(part.i, part.iw === 4 ? Uint32Array : Uint16Array)
-      }));
-      const size = pieces.reduce((n, part) => n + part.pos.length, 0);
-      const pos = new Float32Array(size), colour = new Float32Array(size);
+      const first = e.batch[0].c;
+      const uniform = e.batch.every(p => p.c[0]===first[0] && p.c[1]===first[1] && p.c[2]===first[2]);
+      const size = e.batch.reduce((n,p)=>n+byteLength(p.q)/2,0);
+      const pos = new Float32Array(size);
+      const colour = uniform ? null : new Float32Array(size);
+      const uv = e.batch[0].u ? new Float32Array(size/3*2) : null;
       const Index = size / 3 > 65535 ? Uint32Array : Uint16Array;
-      const indices = new Index(pieces.reduce((n, part) => n + part.index.length, 0));
-      let start = 0, offset = 0;
-      for (const part of pieces){
-        pos.set(part.pos, start);
-        for (const i of part.index) indices[offset++] = i + start / 3;
-        const [r,g,b] = part.colour;
-        for (let end = start + part.pos.length; start < end; start+=3){
-          colour[start] = r; colour[start+1] = g; colour[start+2] = b;
+      const indices = new Index(e.batch.reduce((n,p)=>n+byteLength(p.i)/p.iw,0));
+      let start=0, offset=0;
+      for (const part of e.batch){
+        const count = writePositions(part,pos,start);
+        const index = b64ToArray(part.i,part.iw===4 ? Uint32Array : Uint16Array);
+        const base = start/3;
+        for (let i=0;i<index.length;i++) indices[offset++]=index[i]+base;
+        if (uv) writeUV(part,uv,base*2);
+        if (colour){
+          const [r,g,b]=part.c;
+          for (let i=start; i<start+count; i+=3){
+            colour[i]=r; colour[i+1]=g; colour[i+2]=b;
+          }
         }
+        start+=count;
       }
-      geo.setIndex(new THREE.BufferAttribute(indices, 1));
-      geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-      geo.setAttribute("color", new THREE.BufferAttribute(colour, 3));
+      geo.setIndex(new THREE.BufferAttribute(indices,1));
+      geo.setAttribute("position",new THREE.BufferAttribute(pos,3));
+      if (uv) geo.setAttribute("uv",new THREE.BufferAttribute(uv,2));
+      if (colour) geo.setAttribute("color",new THREE.BufferAttribute(colour,3));
+      else paint=first;
     } else if (e.q){
-      geo.setAttribute("position", new THREE.BufferAttribute(unpackPositions(e), 3));
-      if (e.u){   // UV 也是 uint16 量化（0..65535 → 0..1）
-        const qu = b64ToArray(e.u, Uint16Array);
-        const uv = new Float32Array(qu.length);
-        for (let i = 0; i < qu.length; i++) uv[i] = qu[i] / 65535;
-        geo.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+      const pos = new Float32Array(byteLength(e.q)/2);
+      writePositions(e,pos,0);
+      geo.setAttribute("position",new THREE.BufferAttribute(pos,3));
+      if (e.u){
+        const uv = new Float32Array(byteLength(e.u)/2);
+        writeUV(e,uv,0);
+        geo.setAttribute("uv",new THREE.BufferAttribute(uv,2));
       }
     } else {   // v1 舊格式（float32 位置）
       geo.setAttribute("position", new THREE.BufferAttribute(b64ToArray(e.p, Float32Array), 3));
@@ -684,10 +687,10 @@ function init(DATA, MODEL){
     }
     if (!e.batch) geo.setIndex(new THREE.BufferAttribute(b64ToArray(e.i, e.iw === 4 ? Uint32Array : Uint16Array), 1));
     geo.computeVertexNormals();
-    if (e.cabin) smoothCabinWalls(geo,pieces);
+    if (e.cabin) smoothCabinWalls(geo,e.batch);
     const alpha = e.c[3] !== undefined ? e.c[3] : 1;
     const m = new THREE.MeshStandardMaterial({
-      vertexColors: !!e.batch, color: new THREE.Color(e.c[0], e.c[1], e.c[2]),
+      vertexColors: !!geo.attributes.color, color: new THREE.Color(paint[0], paint[1], paint[2]),
       map: (e.t && liveryTex) ? liveryTex : null,
       metalness: 0.15, roughness: 0.55, side: THREE.DoubleSide,
       alphaTest: e.alphaTest || 0, transparent: alpha < 1, opacity: alpha, depthWrite: alpha >= 1
@@ -772,7 +775,10 @@ function init(DATA, MODEL){
       // A bogie and a sliding piston share the leg stroke, but only the
       // bogie tilts on liftoff. Keep them in separate rigid batches.
       const truck = s.e.filter(e=>e.truckHardware);
-      const batches = truck.length
+      // takeoffSupport.beam still reparents A35K mesh slots 6–9 at liftoff.
+      // Keep the source children on these two legs until the rig tags its axles.
+      const legacyBeam = MODEL_ID==="a35k" && /^gear_[LR]$/.test(s.id) && !truck.length;
+      const batches = legacyBeam ? s.e : truck.length
         ? [...drawEntries(s.e.filter(e=>!e.truckHardware)), ...drawEntries(truck)] : fixed.length
         ? [...drawEntries(s.e.filter(e=>!fixedBlade(e))), ...drawEntries(fixed)] : drawEntries(s.e);
       for (const e of batches){

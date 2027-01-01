@@ -4,13 +4,15 @@ const fs = require("node:fs");
 const assert = require("node:assert/strict");
 const THREE = require(process.argv[2] || 'three');
 const source = fs.readFileSync("js/viewer.js","utf8");
-function block(from,to){
+function section(source,from,to){
   const a=source.indexOf(from), b=source.indexOf(to,a);
   assert(a>=0 && b>a, from);
   return source.slice(a,b);
 }
 const {flight}=require("./check_flight_motion.cjs");
-const build = new Function("THREE","FlightControls","MODEL_ID","MODEL","PARTS",[
+function viewerBuilder(text){
+const block = section.bind(null,text);
+return new Function("THREE","FlightControls","MODEL_ID","MODEL","PARTS",[
   block("function takeoffSupport","function fail("),
   block("function b64ToArray","let liveryTex"),
   "const scene=new THREE.Scene(),liveryTex=null; let takeoff=null;",
@@ -36,6 +38,11 @@ const build = new Function("THREE","FlightControls","MODEL_ID","MODEL","PARTS",[
   "}",
   "return {airplane, ...probe, manualFrame, setEngineSpeed, setChannel, articulation, applyDeploy, pivotById,engineRotors,btnTakeoff,frame,stopTakeoff,animateRotor,cyclicFeather};"
 ].join("\n"));
+}
+module.exports={viewerBuilder};
+if(require.main!==module)return;
+const block=section.bind(null,source);
+const build=viewerBuilder(source);
 let count=0, wheels=0, reversers=0, helicopters=0, towed=0, powered=0, noModel=0;
 const {reverseLimit,reverseSequence}=new Function(block("function reverseLimit","function fail(")+
   "return {reverseLimit,reverseSequence};")();

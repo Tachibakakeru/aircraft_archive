@@ -814,3 +814,15 @@ A320neo 與 A321neo 共用建模程式。使用 Blender 依序執行 `tools/buil
 
 - 727 六款採用 JT8D 固定格柵與內部雙擋流門，中央裝置安裝方向與左右相差 90°。717 BR715 保留上下樞軸門，作動筒用 tether 和 rigidAt 由兩端分別固定，活塞與套筒不伸縮變形。修改時保持網站、Blender、GLB 端點與時間一致，另測噴口開閉。
 - Blender 烘焙動畫時先扣掉 GLB 此段的首個時間，再加場景起始格，避免重複計入第 1 格。禁止直接平移全部關鍵格。使用 tools/align_frames564.py 的 --confirm 重掃外部模型，普通稀疏與非等長軌道保留。七型反推驗證、校時重建、參考來源及限制見 [docs/jet563.md](docs/jet563.md)。
+
+### v566 全機隊繪製與回歸驗收
+
+- 站內 v2 預設在同一可選部位與鉸鏈內按塗色、貼圖、UV、透明裁切與滑移行程合併不透明分件。玻璃與引擎螺旋須保留獨立排序及顯示。已設定 rigidBatches 的混色批次保留逐頂點顏色，單色免配置額外色彩緩衝。需要逐件辨識時可明確設為 false。A350-1000 的兩支主輪架仍依靠原分件順序，改成明確 truckHardware 標記前不得合併。
+- 執行 `node tools/check_viewer_batches.cjs <Three.js r128 路徑>` 比對 b4085cb0 與工作區檢視器，使用相同的當前模型。確認各機型沒有增加網格與幾何緩衝位元組，逐件核對三角面、法線、UV、色彩、選取部位、可見性與多姿態矩陣。另跑 check_takeoff、check_flight_motion 與 check_thrust，避免漏掉起飛才會重掛的輪組。
+- `python tools/bench_viewer.py a321n an225 --baseline b4085cb0 --runs 1` 產生只供本機使用的桌機、手機、平板視窗對照。可另以 a35k b743 搭配 `--channel gear` 驗收。比較相同視角的繪製呼叫與幀間隔。合併後視錐裁切以整組為單位，局部畫面提交的三角面可略增，須另以全模型檢查確認細節一致。視窗模擬不可當成手機真機 FPS。
+
+### Cloudflare Pages 與模型存檔（v566）
+
+- main 只追蹤網站執行用的模型 JSON、貼圖、說明與獨立駕駛艙 models/glb/a359-cockpit.glb。其餘 .blend、.glb 保留本機原路徑，以不可覆寫的 model-assets-v版本 標籤另行存檔。禁止將所有匯出檔重新強制加入 main。首次分流為 model-assets-v565，對應 0a4c8315。舊下載路徑由 _redirects 指向該版 GitHub 原始檔。
+- 新環境需編輯或檢查 Blender / GLB 時先依 _redirects 第一行取得標籤，git fetch origin tag <標籤> 後執行 python tools/model_archive.py restore（只補缺檔）和 check。已有舊檔時先確認版本，不可直接覆蓋使用者修改。
+- 完成每輪建模仍須同步產生並驗收三種格式。有離線檔更新時執行 python tools/model_archive.py snapshot model-assets-v新版本（產生本機標籤及 _redirects），取得推送授權後先推送對應的 refs/tags/model-assets-v新版本 並確認遠端 SHA，再將 _redirects 與網頁更新一同推送到 main。純前端變動不用重建標籤。詳見 README.md。

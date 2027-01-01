@@ -12,3 +12,8 @@ json token/
 # 外部 skill 複本（MIT，未附授權聲明）；用 skills-lock.json + `npx skills experimental_install` 還原
 .claude/skills/
 .agents/skills/
+
+# Offline exports are archived by tools/model_archive.py, not served in a Pages checkout.
+/models/blender/*.blend
+/models/glb/*.glb
+!/models/glb/a359-cockpit.glb

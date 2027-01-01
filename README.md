@@ -1,5 +1,21 @@
 # 天空檔案 SKY ARCHIVE
 
+## 模型原始檔與網站部署
+
+網站使用 321 型的 JSON，獨立 A350 駕駛艙另讀取 `models/glb/a359-cockpit.glb`。從 v566 起，其他 Blender 和 GLB 檔案在本機仍沿用原路徑，分開保存在 [模型標籤](https://github.com/Tachibakakeru/aircraft_archive/tags)。首次分流使用 [model-assets-v565](https://github.com/Tachibakakeru/aircraft_archive/tree/model-assets-v565/models)，目前版本見 `_redirects` 首行。若只需要網站，可使用 `git clone --depth 1 --single-branch`。歷史版本未改寫，完整 clone 仍會下載歷史大檔。
+
+需要建模時，先取得對應標籤。以下以首次分流為例，後續請換成當前標籤。
+
+```sh
+git fetch origin tag model-assets-v565
+python tools/model_archive.py restore
+python tools/model_archive.py check
+```
+
+restore 僅補缺檔，check 檢查下載對照表與 main 的追蹤範圍。已存在的舊檔請先自行備份及比對版本，避免覆蓋工作中模型。舊工作區第一次拉取分流版本前應先備份尚未提交的建模變更。
+
+更新離線模型後，確認全部檔案與匯出結果，選未使用的版本標籤執行 `python tools/model_archive.py snapshot model-assets-vNNN`。這會在獨立索引建立本機存檔並更新精確下載路徑，不會自動推送。先推送該標籤，再提交 `_redirects` 及網站變更。不可移動已發布標籤。達到 [Pages 靜態轉址上限](https://developers.cloudflare.com/pages/configuration/redirects/) 前須另行規劃下載路徑。
+
 互動式航空資料庫（Cloudflare Pages 靜態網站＋PWA，正式站
 [aircraft-archive.pages.dev](https://aircraft-archive.pages.dev)，`main` 推送後自動部署）。
 

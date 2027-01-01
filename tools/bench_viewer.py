@@ -75,7 +75,7 @@ tr:nth-child(even){color:#81d6ff}p{line-height:1.6;color:#bfdaef}
 <script>
 const cases=[], header=document.querySelector('#state'), main=document.querySelector('main');
 for(let i=0;i<__RUNS__;i++)
- for(const id of __PLAN__)for(const [w,h] of [[1280,720],[390,844]])
+ for(const id of __PLAN__)for(const [w,h] of [[1280,720],[390,844],[820,1180]])
   for(const mode of (i%2===0?['before','after']:['after','before']))cases.push({id,w,h,mode});
 let pos=0, timer, frame;
 function next(){
@@ -126,8 +126,9 @@ def create(args):
                 raw=source(path)
                 if args.compare_batches and mode=='before' and folder=='models':
                     model=json.loads(raw)
-                    if not model['meta'].pop('rigidBatches',False):
+                    if not model['meta'].get('rigidBatches',model['meta'].get('format')==2):
                         raise ValueError('Model already unbatched: '+k)
+                    model['meta']['rigidBatches']=False
                     raw=json.dumps(model,ensure_ascii=False,separators=(',',':')).encode()
                 dest.write_bytes(raw)
         script=source('js/viewer.js').decode('utf-8')
