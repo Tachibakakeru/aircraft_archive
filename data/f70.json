@@ -159,9 +159,9 @@
         "ja": "翼幅 28.08 m。後縁の高揚力装置と補助翼を比較できます。"
       },
       "fact": {
-        "zh": "後緣襟翼 · 前緣縫翼 · 擾流板 · 副翼",
-        "en": "Trailing-edge flaps · Leading-edge slats · Spoilers · Ailerons",
-        "ja": "後縁フラップ · 前縁スラット · スポイラー · エルロン"
+        "zh": "後緣襟翼 · 固定式前緣 · 擾流板 · 副翼",
+        "en": "Trailing-edge flaps · Fixed leading edge · Spoilers · Ailerons",
+        "ja": "後縁フラップ · 固定前縁 · スポイラー · エルロン"
       },
       "specs": [],
       "images": [],

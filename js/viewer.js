@@ -351,7 +351,7 @@ async function fetchViewerJson(url){
 function loadData(){
   // 編輯器的本機暫存優先（讓「預覽」即時反映編輯結果）
   const local = localStorage.getItem("hangar_edit_" + MODEL_ID);
-  const url=`data/${MODEL_ID}.json?v=563`;
+  const url=`data/${MODEL_ID}.json?v=${["f70","f100"].includes(MODEL_ID) ? 572 : 563}`;
   if (local){
     try {
       const draft=JSON.parse(local);
