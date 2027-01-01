@@ -914,3 +914,13 @@ A320neo 與 A321neo 共用建模程式。使用 Blender 依序執行 `tools/buil
 
 - 以 [逐型查核表](docs/reverse559.csv) 及 [查核說明](docs/reverse559.md) 對應 321 型。本批 100 型以 d78b0d63 為基底，用 `tools/reverse559.py` 產生站內模型、Blender 和 GLB。先檢查機型指定的裝機發動機再選反推型式。Fokker 70／100 與 ERJ 135／140／145 使用上下門，A320P2F 使用 CFM56-5B 四扇樞軸門。近似尺寸與重建步驟見 `models/blender/README.md`。
 - 反推複查須包含滑套、內部阻流門、連桿、固定件與相鄰襟縫翼、引擎維修罩。保留非反推部件和貼圖。剖視鏡頭應選中實際反推引擎，尤其 A380 只有兩具內側發動機。
+
+## v560 EMB-203 左側引擎控制台
+
+- `tools/ipanema560.py` 也由民用工作機產生器呼叫。黑色球頭的手動油門使用 `power`，黃色螺旋槳控制桿使用 `pitch` 示範槳距，紅桿為座艙內的 `mixture` 後拉量。刪除母型的反槳及 TO/GA 時要明確保留手動油門設定。
+- [本機近觀](http://localhost:8000/viewer.html?model=emb203&interior=4) 可拖三桿。機外與機內的匯出都要讀同一份 `flight_poses.cjs` 輸出。重建、查證與限制見 `models/blender/README.md`。
+
+### 反推與反槳複查 v561–562
+
+- [逐型紀錄和重建順序](docs/reverse561.md)與 [106 型清單](docs/reverse561.csv)。噴射反推先以 `tools/reverse561.cjs` 讀網站的實際動作矩陣，再驗證銷軸孔、連桿、受氣面與相鄰活動件。改曲面後要複查全開和中間位置。
+- 反槳和順槳用 `tools/beta562.py` 與 `tools/check_beta562.py` 比對葉片弦線、旋向、槳根、相鄰葉片和三格式軌道。已寫入模型的反槳樞軸不可再由前端重複建立。ATR 72 的窗帶重建在 `tools/atr_skin562.py`。示意角度不得視為實機操作或維修設定。

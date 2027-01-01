@@ -239,6 +239,11 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       tip.hidden=true;
       return;
     }
+    if(id==="emb203"&&index===3){
+      if(!tip.hidden)tip.textContent=lang("拖動黑色球頭調整油門，往前推加速","Drag the black ball forward for more power","黒いノブを前に動かすと出力が上がります");
+      caption.textContent=lang("黑色油門 · 黃色螺旋槳 · 紅色混合比","Black throttle · Yellow prop · Red mixture","黒はスロットル・黄はプロペラ・赤は混合比");
+      return;
+    }
     if(model.deck550&&index<model.labels.length){
       caption.textContent=lang(...labels[index])+" · "+(rotor&&index===0?
         lang("週期變距示意","Cyclic pitch demo","周期ピッチの例"):model.suite);
@@ -355,13 +360,13 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
         s.phase?s.phase==="IDLE"?lang("降至慢車","TO IDLE","アイドルへ"):
         (s.phase==="TRANSIT"?"REV":s.phase)+" "+pc(s.travel):
         s.selected?s.annunciation:s.gate||"FWD "+pc(s.lever);
-      put(status,mode);
+      put(status,id==="emb203"?lang("油門 ","Throttle ","スロットル ")+pc(s.lever):mode);
       // Avanti EVO, EASA.A.059 §6.2.3. Read the ACTUAL two blade
       // rotations at the 30-inch station, not the pilot's pending request.
       const blade=id==="p180"&&flight.pitch&&flight.reverse
         ?(14+73.6*flight.pitch.now-22*flight.reverse.now).toFixed(1):null;
       const angle=blade===null?"":lang("槳角 ","Pitch ","ピッチ ")+blade+"° · ";
-      put(telemetry,angle+lang("轉速 ","RPM ","回転 ")+pc(s.rpm));
+      put(telemetry,angle+(id==="emb203"?lang("示意轉速 ","Demo RPM ","回転例 "):lang("轉速 ","RPM ","回転 "))+pc(s.rpm));
       return blade;
 
     }
@@ -384,7 +389,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       // position into propeller RPM or the exterior takeoff demonstrator.
       if(linked.has("mixture"))inputs.mixture=cyclic.mixture={min:0,max:1,target:0,now:0};
       const items=[
-        ["power",["動力","Power","出力"]],
+        ["power",id==="emb203"?["油門","Throttle","スロットル"]:["動力","Power","出力"]],
         ["ailerons",["滾轉","Roll","ロール"]],
         ["elevators",["俯仰","Pitch","ピッチ"]],
         ["rudder",["腳蹬","Pedals","ペダル"]],
@@ -393,7 +398,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
         ["gear",["收輪","Gear up","脚上げ"]],
         ["trim",["配平","Trim","トリム"]],
         ["pitch",["槳距","Prop pitch","ピッチ角"]],
-        ["mixture",["混合比桿","Mixture lever","ミクスチャー"]],
+        ["mixture",id==="emb203"?["混合比後拉","Mixture pull","ミクスチャー引き量"]:["混合比桿","Mixture lever","ミクスチャー"]],
         ["mast",["收回電動馬達","Stow motor","モーター収納"]]
       ];
       addSliders(items.filter(([key])=>key==="power"?m.engines>0:
@@ -616,7 +621,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
       hint.textContent=lang("載入艙內模型…","Loading interior…","機内を読み込み中…");
       hint.hidden=false;
       try {
-        if(!request)request=readJson("models/interiors/"+id+".json?v=556")
+        if(!request)request=readJson("models/interiors/"+id+".json?v=560.3")
           .then(m=>{build(m);model=m;});
         await request;
       }catch(e){
@@ -1024,7 +1029,7 @@ function createExecutive(id, title, renderer, flight, power, command, enter, lea
     };
   }
   function resetCyclic(){
-    if(!rotor)return;
+    // Includes independent cockpit-only mixture controls on piston aircraft.
     for(const axis of Object.values(cyclic))axis.target=axis.now=0;
   }
   return {open,openTrim,draw,resetCyclic,get mainStick(){return rotor&&model?cyclic:null;},stepThrust:dt=>quadrant?.tick(dt),syncThrust:()=>quadrant?.sync(),get active(){return active;}};

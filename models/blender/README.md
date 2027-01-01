@@ -1738,3 +1738,26 @@ node tools/check_takeoff.cjs $three
 ```
 
 三檔位於 `models/`、`models/blender/`、`models/glb/`。站內動作位置以 Three.js 測試產生。上列 Three.js 是本機相依套件的完整路徑，換環境時應指定可用的相容版本。保留既有非反推動畫，對 An-124／225 保留裝卸根節點、滑套與塗裝，另比對新增門片。教學示範保留原本的反推時間軸，未模擬各型液壓時序或 FADEC。
+
+## v560 EMB-203 手動油門與可攜動畫
+
+[Embraer CIP 203/019 Rev.05 圖 9-1 及零件表](https://www.embraer.com/media/0k1c45mc/cip_203-2016_rev_05.pdf#page=229) 的控制箱、三支桿與拉索，以及第 13 章銘牌（PDF 308、311 頁）。[2018 年實機照片](https://aviationstore101.com.br/aeronave/aviao-agricola-embraer-ipanema-emb-203-ano-2018-3-100-h-t/) 的[左側控制台近照](https://aviationstore101.com.br/wp-content/uploads/2024/09/Embraer-Ipanema-EMB-203-2018-21.jpg)用於辨識顏色、順序及輪廓，照片未散布。實機黃桿設定螺旋槳轉速，網站沿用槳距示意。紅桿為後拉行程，未實作熄火／混合比計算。手柄尺寸、弧度、臂長、拉索與軸孔為近似值。百分比及響應速度為展示參數。
+
+```powershell
+$three=(Resolve-Path 'models_src/qa309/node_modules/three/build/three.js').Path
+$poses='models_src/emb560/poses'
+python tools/ipanema560.py
+node tools/flight_poses.cjs $three $poses emb203 --transport-sweep
+& D:/blender.exe -b --factory-startup --python-exit-code 1 -P tools/export_civil556.py -- $poses emb203
+& D:/blender.exe -b --factory-startup --python-exit-code 1 -P tools/export_executive_interiors.py -- emb203 --poses $poses
+& D:/blender.exe -b --factory-startup --python-exit-code 1 -P tools/check_ipanema560.py -- $poses
+node tools/check_thrust.cjs
+node tools/check_flight_motion.cjs $three emb203
+node tools/check_takeoff.cjs $three emb203
+```
+
+機外和內裝分檔。匯出共用 181 格、每秒 30 格，採用網站手動動力控制器建立示範曲線。第 109 格螺旋槳停轉，第 136 格開始開蓋。每個桿 101 點，與其餘兩桿交叉測試，並對照 21 個升降舵配平輪位置和固定件。此檢查不涵蓋所有連續姿態。
+
+## v561–562 反推門與反槳行程
+
+完整命令及限制見 [重建與驗收](../../docs/reverse561.md)，機型清單見 [逐型表](../../docs/reverse561.csv)。以 `59c57136` 的原始三格式及目前工具重建。噴射反推用 `reverse561.py`、`verify_reverse561.py`，螺旋槳用 `beta562.py`、`check_beta562.py`。前者按既有門片座標繫結補件並保留既有動畫，後者需連同新增反槳父軸一併保留。兩組先輸出至 `models_src/reverse561`，通過檢查才由 `--install` 寫回三種資產。若只要瀏覽已安裝的機體，直接啟動網站即可。

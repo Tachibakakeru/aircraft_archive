@@ -36,7 +36,12 @@ def interior(path, poses=None):
     bpy.context.preferences.filepaths.save_version = 0
     scene = bpy.context.scene
     scene.unit_settings.system = 'METRIC'
-    scene.frame_start, scene.frame_end = 1, 121
+    drive={}
+    if k=='emb203':
+        if not poses:
+            raise ValueError("EMB-203 needs --poses <flight_poses.cjs output> for linked propeller animation")
+        drive=json.loads((poses/(k+'.json')).read_bytes())['drive']
+    scene.frame_start, scene.frame_end = 1, len(drive['power']) if drive else 121
     scene.render.fps = 30
     scene.world = bpy.data.worlds.new('Daylight')
     scene.world.color = (.56, .64, .76)
@@ -110,6 +115,8 @@ def interior(path, poses=None):
             # across zero for the DC-10 engine needles.
             keys[1:1]=[(17,.5,0)]
             keys[4:4]=[(75,.5,0)]
+        if j['channel'] in drive:
+            keys=[(f,u,0) for f,u in enumerate(drive[j['channel']],1)]
         for frame, u, pitch in keys:
             if j['channel'] not in signed and not combined:
                 u = max(0, u)
@@ -254,7 +261,7 @@ def interior(path, poses=None):
     scene.frame_set(1)
     out=ROOT/'models/blender'/(path.stem+'_interior.blend')
     bpy.ops.wm.save_as_mainfile(filepath=str(out), compress=True)
-    export(cameras=bool(data.get("deck555")))
+    export(cameras=bool(drive or data.get("deck555")))
     data_glb=(ROOT/'models/glb'/out.with_suffix('.glb').name).read_bytes()
     magic,version,size,length=struct.unpack('<4sIII',data_glb[:16])
     assert (magic,version,size)==(b'glTF',2,len(data_glb))

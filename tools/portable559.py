@@ -80,7 +80,7 @@ def keys(ob,frames,data,path):
 
 def output(e,W):
     key=e.key
-    ts,values=recipe(e)
+    ts,values=recipe(e) if e.extra else ([],[])
     g=e.doc
     src=W/'original'/f'{key}.blend'
     bpy.ops.wm.open_mainfile(filepath=str(src),load_ui=False,use_scripts=False)
@@ -110,9 +110,10 @@ def output(e,W):
         g['accessors'].append(entry)
         return len(g['accessors'])-1
     anim=g['animations'][0]
-    timing=acc(ts,'SCALAR',True)
-    frames=np.rint(ts*(sc.render.fps/sc.render.fps_base))+sc.frame_start
-    assert frames[-1]<=sc.frame_end+1 and np.all(np.diff(frames)>0),(key,frames[-1],sc.frame_end)
+    if e.extra:
+        timing=acc(ts,'SCALAR',True)
+        frames=np.rint(ts*(sc.render.fps/sc.render.fps_base))+sc.frame_start
+        assert frames[-1]<=sc.frame_end+1 and np.all(np.diff(frames)>0),(key,frames[-1],sc.frame_end)
     def attach(name,mesh=None,parent=None):
         ob=bpy.data.objects.new(name,mesh)
         sc.collection.objects.link(ob)
@@ -138,7 +139,7 @@ def output(e,W):
         ob['partId']='engine'
         color=tuple(ent['c'])
         if color not in material:
-            title='Reverser 559 '+str(len(material))
+            title=getattr(e,'finish','Reverser 559')+' '+str(len(material))
             mat=bpy.data.materials.new(title)
             mat.diffuse_color=color
             mat.metallic=.14 if color[0]>.72 else .43
@@ -157,6 +158,11 @@ def output(e,W):
         g['meshes'].append(dict(name=name,primitives=[dict(attributes=attr,material=idx,indices=acc(f.ravel(),'SCALAR'))]))
     for entry in e.fixed:
         if entry['name'].startswith('RV559 '):emit(entry,mount,e.offset/e.scale)
+    # Finish intact door assemblies without replacing their animation,
+    # parent hierarchy, event timing, or the manufacturer's mesh names.
+    for parent,pivot,entries in getattr(e,'fittings',()):
+        link=(sc.objects[parent],next(i for i,n in enumerate(nodes) if n['name']==parent))
+        for entry in entries:emit(entry,link,np.array(pivot))
     # All new joints are animated in aircraft space; no viewer-only driver.
     outputs={}
     poses=[{} for _ in ts]

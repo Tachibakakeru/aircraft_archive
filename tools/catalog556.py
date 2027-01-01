@@ -48,6 +48,7 @@ def generate(d,model,room):
     section('cockpit',tr(f'{suite}。可直接拖曳操縱件，再切換至機外查看動作。',f'{suite}. Drag a control and return to the exterior to inspect its effect.',f'{suite}。操縦装置をドラッグし、機外表示で動きを確認できます。'))
     section('windshield',tr(f'從 {title} 的機鼻斜前方觀察風擋輪廓，再從座艙比較窗柱遮擋。',f'Compare the glazing on the {title} from the nose quarter and pilot view.',f'{title} の前面窓と窓柱を機首斜め前と操縦席から比較します。'))
     section('engine',tr(f"{d['N']} 具 {engine}。",f"{d['N']} × {engine}.",f"{engine} を {d['N']} 基搭載。"),power)
+    if 'engineFact' in d:parts['engine']['fact']=d['engineFact']
     if model['meta'].get('jt8dTarget'):
         parts['engine']['fact']=tr(
             '此處示範後期 JT8D 斗式反推。收起時兩片斗構成噴口外罩，展開時由兩側連桿帶動，向後移動並轉向合攏，使排氣轉向前方。左右引擎的安裝角互為鏡像。早期出廠構型不同，模型連桿尺寸與行程為近似值。',

@@ -17,7 +17,7 @@ for(const hz of [20,60,120,144]){
     grip=next;
   }
 }
-let tests=0;
+let tests=0,forwardOnly=0;
 const selected=new Set(process.argv.slice(2));
 const fleet=JSON.parse(read("data/fleet.json")).aircraft;
 for(const id of selected)assert(fleet.some(a=>a.id===id),"Unknown aircraft "+id);
@@ -93,7 +93,25 @@ for(const a of fleet){
       assert.equal(q.status().toga,0);
       assert(Math.abs(speed-(mode==="ga"?.32:cfg.rated??.94))<.00001,id+" automatic or guidance");
     }
-    if(!rev){assert(!q.command("reverse",1));continue;}
+    if(!rev){
+      assert(!q.command("reverse",1));
+      // Verify continuous manual input, readback and reset even on aircraft
+      // without a reverse actuator. A stale demand must not restart the prop.
+      for(const u of [.64,.17,0]){
+        assert(q.command("power",u),id);
+        assert.equal(q.status().lever,u,id+" input");
+        advance(2);
+        assert(Math.abs(speed-u)<1e-5,id+" forward speed");
+      }
+      speed=.43;q.sync();advance(.5);
+      assert.equal(q.status().lever,.43,id+" exterior readback");
+      q.command("power",1);advance(.2);
+      assert(speed>.43&&speed<1,id+" ramp");
+      speed=0;q.sync();advance(.5);
+      assert.equal(speed,0,id+" reset");
+      forwardOnly++;
+      continue;
+    }
     for(const lock of ["gear","engine_access","fan_cowl","loading","wing_fold","propbrake"]){
       flight[lock]={target:1,now:0};
       assert(!q.command("reverse",1),id+" "+lock);
@@ -140,4 +158,4 @@ for(const a of fleet){
     tests++;
   }
 }
-console.log({modes,systems,counts,tests});
+console.log({modes,systems,counts,tests,forwardOnly});

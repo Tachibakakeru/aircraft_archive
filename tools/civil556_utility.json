@@ -81,8 +81,15 @@
       "https://www.embraer.com/agriculture/ipanema203/pt/",
       "https://www.embraer.com/media/0k1c45mc/cip_203-2016_rev_05.pdf#page=6",
       "https://www.jetphotos.com/photo/11869490",
-      "https://sistemas.anac.gov.br/certificacao/Produtos/ProdutoDetail.asp?ProdCodi=0004541"
+      "https://sistemas.anac.gov.br/certificacao/Produtos/ProdutoDetail.asp?ProdCodi=0004541",
+      "https://www.embraer.com/media/0k1c45mc/cip_203-2016_rev_05.pdf#page=230",
+      "https://aviationstore101.com.br/aeronave/aviao-agricola-embraer-ipanema-emb-203-ano-2018-3-100-h-t/"
     ],
-    "notes": "採 Embraer EMB-203 規格和零件圖，不套用早期 Ipanema 的 11.07 m 翼展。藥箱排放與噴管示意，不提供實際作業程序。"
+    "notes": "採 Embraer EMB-203 規格和零件圖，不套用早期 Ipanema 的 11.07 m 翼展。藥箱排放與噴管示意，不提供實際作業程序。",
+    "engineFact": {
+      "zh": "駕駛座左側由靠窗往內依序是黑色油門、黃色螺旋槳控制桿和紅色混合比桿。前推黑球增加動力，黃桿設定螺旋槳轉速，紅桿控制油氣混合比。模型用螺旋槳轉速呈現油門變化，用槳葉角度示意黃桿的作用。百分比為展示值，紅桿只在座艙內作動。",
+      "en": "From the left window inwards are the black throttle, yellow propeller control and red mixture lever. Push the black ball forward for more power. The yellow lever selects propeller RPM and the red lever adjusts mixture. The model illustrates power with propeller speed and the yellow lever with blade pitch. Percentages are illustrative. Mixture movement is confined to the cockpit.",
+      "ja": "左窓側から黒いスロットル、黄色のプロペラレバー、赤いミクスチャーレバーが並びます。黒を前に押すと出力が増し、黄でプロペラ回転数、赤で混合比を調整します。模型では出力を回転速度、黄の操作をブレード角で表現します。数値は表示例で、赤は操縦室内だけで動きます。"
+    }
   }
 ]

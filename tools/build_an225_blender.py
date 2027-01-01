@@ -89,6 +89,8 @@ if model_id.startswith("atr"):
 
 def amount(channel, frame):
     if civil:
+        if model_id=='emb203' and channel=='pitch':
+            return civil_poses['drive']['pitch'][frame-1]
         if channel=="reverse" and model["meta"].get("jt8dTarget"):
             # Leave enough baked frames for the non-linear four-bar linkage.
             return max(0,min(1,(frame-81)/18,(133-frame)/18))
@@ -181,7 +183,9 @@ for s in model["surfaces"]:
                 pivot.location=base_position+metres(civil_poses["moves"][s["id"]][min(frame-1,120)])
             pivot.keyframe_insert(data_path="location",frame=frame)
         if s.get("rpm"):
-            if 1 < frame <= 81 and not (s.get("brakeChannel") and amount(s["brakeChannel"],frame)):
+            if civil and model_id=='emb203':
+                phase += math.tau*s["rpm"]/60/scene.render.fps*civil_poses["drive"]["rpm"][frame-1]
+            elif 1 < frame <= 81 and not (s.get("brakeChannel") and amount(s["brakeChannel"],frame)):
                 phase += math.tau*s["rpm"]/60/scene.render.fps
             angle = phase
         pivot.rotation_axis_angle = (angle,*axis)

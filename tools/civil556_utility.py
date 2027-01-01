@@ -145,7 +145,6 @@ def room(d):
     if k=='emb203':
         a['deck']='Ipanema'
         a['engineType']='piston'
-        a.pop('thrust',None)
         gone={r['id'] for r in a['rig'] if r['channel'] in ('reverse','toga')}
         a['rig'][:]=[r for r in a['rig'] if r['id'] not in gone]
         g[:]=[e for e in g if e.get('joint') not in gone]
@@ -164,6 +163,8 @@ def room(d):
             oval(g,'Dial face',[x,.564,-.478],[.025,.025,.005],ink,2)
             strut(g,'Needle',[x,.564,-.472],[x+.008,.579,-.472],.0014,white)
         box(g,'Eyebrow',[0,.864,-.516],[.451,.018,.119],ink)
+        from ipanema560 import fit
+        fit(a)
     else:
         ax=k=='e1000ax';a['deck']='AX' if ax else '750XL-II'
         if ax:

@@ -9,6 +9,25 @@ const extended=process.argv.includes("--transport-sweep");
 const cjSweep=process.argv.includes("--cj-sweep");
 const ids=process.argv.slice(4).filter(id=>!["--piper-sweep","--cj-sweep","--transport-sweep"].includes(id));
 const signed=new Set(["ailerons","elevators","elevons","rudder","trim","pitchtrim","yawtrim","yaw_trim","rolltrim","roll_trim","ail_trim"]);
+// Same power demand and spool response in the two EMB-203 animation clips.
+// The pitch lever represents blade pitch, not a simulated CSU.
+function ipanemaDrive(cab){
+ const drive=Function(fs.readFileSync("js/thrust.js","utf8")+";return ThrustQuadrant")();
+ let rpm=0;
+ const q=drive.create(cab.thrust,{},()=>rpm,(channel,v)=>{rpm=v;});
+ const tracks={power:[],rpm:[],pitch:[],mixture:[],crew_door:[]};
+ for(let f=1;f<=181;f++){
+   const sweep=(a,b,c,d)=>Math.max(0,Math.min(1,(f-a)/(b-a),(d-f)/(d-c)));
+   q.command("power",sweep(6,42,72,100));
+   q.tick(1/30);
+   tracks.power.push(q.status().lever);
+   tracks.rpm.push(rpm);
+   tracks.pitch.push(sweep(36,54,62,84));
+   tracks.mixture.push(sweep(115,128,137,159));
+   tracks.crew_door.push(sweep(135,153,163,181));
+ }
+ return tracks;
+}
 function poses(id){
  const m=load("models/"+id+".json"),cab=load("models/interiors/"+id+".json");
  const {airplane,articulation:ctrl,pivotById:piv,applyDeploy}=makeRig(THREE,flight,id,m);
@@ -164,7 +183,7 @@ function poses(id){
    }
  }
  const dest=path.join(folder,id+".json");
- fs.writeFileSync(dest+".writing",JSON.stringify({outer,inner,signs,demo,moves,axes:JSON.stringify(cab.rig)!==unchanged,link:id==="pc12pro"}));
+ fs.writeFileSync(dest+".writing",JSON.stringify({outer,inner,signs,demo,moves,drive:id==='emb203'?ipanemaDrive(cab):undefined,axes:JSON.stringify(cab.rig)!==unchanged,link:id==="pc12pro"}));
  fs.renameSync(dest+".writing",dest);
 }
 for(const id of ids.length?ids:load("data/fleet.json").aircraft.map(a=>a.id))poses(id);
