@@ -5,10 +5,11 @@
    ═══════════════════════════════════════════════ */
 (function(){
   // Keep unchanged models in the PWA cache. A new outline also changes the card and silhouette.
+  const updatedFins = new Set("citation citationm2 citationcj3 citationcj4 citationxls citationlat citationlong c750 c750p ascend p180 calidus b721 b721c b721qc b727 b722a b722f atr72 atr72f vl3 da40".split(" "));
   const updatedWings = new Set("bn2 slinghw vl3 fdf2 an28 an38 b772 b772er b77l atr422 atr423 atr4232 atr424 atr42 atr426 atr72 atr72f".split(" "));
   const updatedTips = new Set("a342 a343 a345 a346 a380 il963 b764 f50 p180 ascend da40".split(" "));
   window.aircraftAssetVersion = (id, fallback = 557) =>
-    updatedWings.has(id) ? 569 : updatedTips.has(id) ? 568 : id === "a321n" ? 567 : fallback;
+    updatedFins.has(id) ? 570 : updatedWings.has(id) ? 569 : updatedTips.has(id) ? 568 : id === "a321n" ? 567 : fallback;
 
   const KEY = "hangar_theme";
   const saved = localStorage.getItem(KEY);

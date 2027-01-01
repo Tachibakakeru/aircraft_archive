@@ -62,6 +62,9 @@ def add_tab(kit,defs):
             else:
                 item=obj('SKY '+e['name'],g,pivot)
                 g.materials.append(material('SKY '+e['name'],e['c']))
+            # Vertices are already in aircraft space. An inherited inverse
+            # from the source rig would subtract the hinge a second time.
+            item.matrix_parent_inverse=Matrix.Identity(4)
             item.location=-scale*vec(defs[pivot.name]['pv'])
             item['partId']='vstab'
 

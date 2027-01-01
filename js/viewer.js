@@ -374,7 +374,7 @@ function loadData(){
 Promise.all([
   loadData(),
   fetchViewerJson(`models/${MODEL_ID}.json?v=${window.aircraftAssetVersion(MODEL_ID,565)}`).catch(() => null),
-  fetchViewerJson("models/yaw-kit.json?v=543").then(rows=>rows[MODEL_ID]).catch(e=>console.warn("Trim kit unavailable",e))
+  fetchViewerJson("models/yaw-kit.json?v=570").then(rows=>rows[MODEL_ID]).catch(e=>console.warn("Trim kit unavailable",e))
 ]).then(([DATA, MODEL, kit]) => {
   if(MODEL) FlightControls.installYaw(MODEL,kit);
   init(DATA, MODEL || { parts: {}, anchors: {}, meta: {} });
