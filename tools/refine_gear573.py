@@ -275,12 +275,12 @@ def hinges(m,g,scale):
         for child in parent.children:
             child.matrix_parent_inverse.translation-=d
 
-def sync(k):
+def sync(k, *, W=W, shape=shape, version=573):
     dest=W/k
     dest.mkdir(exist_ok=True,parents=True)
     original=W/'old' if '--from-backup' in sys.argv else M
     m=load(original/(k+'.json'))
-    assert not m['meta'].get('gear573')
+    assert not m['meta'].get('gear'+str(version))
     blend=k+'.blend';file=k+'.glb'
     g,buf=glb((original if original!=M else M/'glb')/file)
     nodes={n['name']:n for n in g['nodes'] if 'name'in n}
@@ -298,7 +298,7 @@ def sync(k):
 
     entries,added,rebuilt=shape(k,m,scale)
 
-    if k in ('m350','m500'):buf=swivel(scene,g,buf)
+    if version==573 and k in ('m350','m500'):buf=swivel(scene,g,buf)
     changes={};parents={}
     for name,v,f,color,s in added:
         if s and s['id'] not in parents:
@@ -309,14 +309,15 @@ def sync(k):
         mesh.update()
         for face in mesh.polygons:face.use_smooth=True
         ob=bpy.data.objects.new(name,mesh)
-        ob['partId']='gear'
+        part=next((part for part,es in m['parts'].items() if any(e['name']==name for e in es)), 'gear')
+        ob['partId']=part
         scene.collection.objects.link(ob)
         mat=bpy.data.materials.new(name)
         mat.diffuse_color=color
         mesh.materials.append(mat)
         add_node(g,name)
         g['materials'][-1]['pbrMetallicRoughness']['baseColorFactor']=color
-        g['nodes'][-1]['extras']={'partId':'gear'}
+        g['nodes'][-1]['extras']={'partId':part}
         if s:
             ix,p=parents[s['id']]
             ob.parent=p;ob.location=-p.location
