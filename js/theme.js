@@ -15,6 +15,7 @@
   const updatedTips = new Set("a342 a343 a345 a346 a380 il963 b764 f50 p180 ascend da40".split(" "));
   const updatedFans = new Set("a332 a332p2f a333 a338 a339 a345 a346 a359 a35k a380 b752 b753 belugaxl c750 c750p erj135 erj140 erj145".split(" "));
   window.aircraftAssetVersion = (id, fallback = 557) =>
+    id === "phenom100ex" ? 579 :
     updatedFans.has(id) ? 578 :
     (id === "denali" || id === "h160") ? 576 : updatedSideGear.has(id) ? 575 : updatedWheelBays.has(id) ? 574 : updatedGear.has(id) ? 573 : updatedHighlift.has(id) ? 572 : updatedControls.has(id) ? 571 : updatedFins.has(id) ? 570 : updatedWings.has(id) ? 569 : updatedTips.has(id) ? 568 : id === "a321n" ? 567 : fallback;
 
