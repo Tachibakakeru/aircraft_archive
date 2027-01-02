@@ -2196,6 +2196,10 @@ function init(DATA, MODEL){
   const channelInputs = new Map();
   function setChannel(id, value, animateDeploy = false){
     const state = articulation[id];
+    if (value && (id==="fan_cowl" || id==="engine_access")){
+      setEngineSpeed(0);
+      if (articulation.reverse?.target) setChannel("reverse",0);
+    }
     // Early CJs have a separate ground range. Apply the same limits to
     // the cockpit, the exterior sliders and the takeoff demonstration.
     if (value && MODEL.meta?.flightFlapLimit) {
@@ -2221,9 +2225,8 @@ function init(DATA, MODEL){
       } else if (["flaps","ailerons","gear"].includes(id) && articulation.wing_fold.target){
         setChannel("wing_fold",0);
       }
-      if (id === "engine_access") setEngineSpeed(0);
     }
-    if (value && MODEL.meta?.baggageSliderLock && (id==="cargo_aft" || id==="engine_access")) setEngineSpeed(0);
+    if (value && MODEL.meta?.baggageSliderLock && id==="cargo_aft") setEngineSpeed(0);
     if (value && MODEL.meta?.parkPropsForEntry && (id==="crew_door" || id==="service_door")) setEngineSpeed(0);
     const other = value && coupledControl(MODEL?.meta,id);
     if (other && articulation[other]?.target) setChannel(other,0,true);
@@ -2387,8 +2390,8 @@ function init(DATA, MODEL){
           if (c.id==="reverse"){
             for (const id of ["gear","fan_cowl","engine_access"]) if (articulation[id]) setChannel(id,0);
           }
-          if (["gear","fan_cowl","engine_access","propbrake"].includes(c.id) && articulation.reverse) setChannel("reverse",0);
-          if (["fan_cowl","engine_access","mast"].includes(c.id)) setEngineSpeed(0);
+          if (["gear","propbrake"].includes(c.id) && articulation.reverse) setChannel("reverse",0);
+          if (c.id==="mast") setEngineSpeed(0);
         }
         if (articulation.loading && value !== 0){
           if (c.id === "loading"){
@@ -3014,8 +3017,10 @@ function init(DATA, MODEL){
     const folding = MODEL.meta?.foldForStorage && articulation.wing_fold;
     // H125 has a baggage door in the path of the sliding door. Keep the
     // rotor at rest until the actual covers are back in place.
-    const blocked = (folding && (folding.now || articulation.engine_access.now)) ||
-      (MODEL.meta?.baggageSliderLock && (articulation.cargo_aft?.now || articulation.engine_access?.now));
+    // A restart immediately resets slider targets. Wait for the actual
+    // covers to seat before driving any shaft, including the prop trail.
+    const blocked = articulation.fan_cowl?.now || articulation.engine_access?.now ||
+      folding?.now || (MODEL.meta?.baggageSliderLock && articulation.cargo_aft?.now);
     if (!document.hidden && (engineSpeed > 0 || MODEL.meta?.rotorcraft || propellerTrails)){
       for (const rotor of engineRotors){
         const demand = splitThrust ? splitThrust[rotor.pivot.userData.base.z < 0 ? 0 : 1] : engineSpeed;

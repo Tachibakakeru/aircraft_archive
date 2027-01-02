@@ -13,7 +13,9 @@
   const updatedFins = new Set("citation citationm2 citationcj3 citationcj4 citationxls citationlat citationlong c750 c750p ascend p180 calidus b721 b721c b721qc b727 b722a b722f atr72 atr72f vl3 da40".split(" "));
   const updatedWings = new Set("bn2 slinghw vl3 fdf2 an28 an38 b772 b772er b77l atr422 atr423 atr4232 atr424 atr42 atr426 atr72 atr72f".split(" "));
   const updatedTips = new Set("a342 a343 a345 a346 a380 il963 b764 f50 p180 ascend da40".split(" "));
+  const updatedFans = new Set("a332 a332p2f a333 a338 a339 a345 a346 a359 a35k a380 b752 b753 belugaxl c750 c750p erj135 erj140 erj145".split(" "));
   window.aircraftAssetVersion = (id, fallback = 557) =>
+    updatedFans.has(id) ? 578 :
     (id === "denali" || id === "h160") ? 576 : updatedSideGear.has(id) ? 575 : updatedWheelBays.has(id) ? 574 : updatedGear.has(id) ? 573 : updatedHighlift.has(id) ? 572 : updatedControls.has(id) ? 571 : updatedFins.has(id) ? 570 : updatedWings.has(id) ? 569 : updatedTips.has(id) ? 568 : id === "a321n" ? 567 : fallback;
 
   const KEY = "hangar_theme";
