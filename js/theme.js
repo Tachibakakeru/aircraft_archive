@@ -14,7 +14,7 @@
   const updatedWings = new Set("bn2 slinghw vl3 fdf2 an28 an38 b772 b772er b77l atr422 atr423 atr4232 atr424 atr42 atr426 atr72 atr72f".split(" "));
   const updatedTips = new Set("a342 a343 a345 a346 a380 il963 b764 f50 p180 ascend da40".split(" "));
   window.aircraftAssetVersion = (id, fallback = 557) =>
-    updatedSideGear.has(id) ? 575 : updatedWheelBays.has(id) ? 574 : updatedGear.has(id) ? 573 : updatedHighlift.has(id) ? 572 : updatedControls.has(id) ? 571 : updatedFins.has(id) ? 570 : updatedWings.has(id) ? 569 : updatedTips.has(id) ? 568 : id === "a321n" ? 567 : fallback;
+    (id === "denali" || id === "h160") ? 576 : updatedSideGear.has(id) ? 575 : updatedWheelBays.has(id) ? 574 : updatedGear.has(id) ? 573 : updatedHighlift.has(id) ? 572 : updatedControls.has(id) ? 571 : updatedFins.has(id) ? 570 : updatedWings.has(id) ? 569 : updatedTips.has(id) ? 568 : id === "a321n" ? 567 : fallback;
 
   const KEY = "hangar_theme";
   const saved = localStorage.getItem(KEY);
