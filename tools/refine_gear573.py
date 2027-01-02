@@ -275,7 +275,7 @@ def hinges(m,g,scale):
         for child in parent.children:
             child.matrix_parent_inverse.translation-=d
 
-def sync(k, *, W=W, shape=shape, version=573):
+def sync(k, *, W=W, shape=shape, version=573, retarget=None):
     dest=W/k
     dest.mkdir(exist_ok=True,parents=True)
     original=W/'old' if '--from-backup' in sys.argv else M
@@ -298,6 +298,7 @@ def sync(k, *, W=W, shape=shape, version=573):
 
     entries,added,rebuilt=shape(k,m,scale)
 
+    if retarget:retarget(k,m,scene,g,buf,scale)
     if version==573 and k in ('m350','m500'):buf=swivel(scene,g,buf)
     changes={};parents={}
     for name,v,f,color,s in added:

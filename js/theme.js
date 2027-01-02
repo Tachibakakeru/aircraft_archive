@@ -5,6 +5,7 @@
    ═══════════════════════════════════════════════ */
 (function(){
   // Keep unchanged models in the PWA cache. A new outline also changes the card and silhouette.
+  const updatedSideGear = new Set(["h175", "seamax"]);
   const updatedWheelBays = new Set("m350 m500 citation citationm2 cj1 cj2 cj4 citationcj4 citationxls ascend arrow3 vl3".split(" "));
   const updatedGear = new Set("dh8a dh8b dh8c crj100 crj200 bonanza p180 erj135 erj140 erj145 sb20 sf34 stemmes12 f70 f100 ssj100 m350 m500".split(" "));
   const updatedHighlift = new Set("f70 f100 a380 b772 b772er b77l b773 b77w b77f b77wsf b779 b788 b789 b78x b731 b732 b733 b734 b735 an124 da50".split(" "));
@@ -13,7 +14,7 @@
   const updatedWings = new Set("bn2 slinghw vl3 fdf2 an28 an38 b772 b772er b77l atr422 atr423 atr4232 atr424 atr42 atr426 atr72 atr72f".split(" "));
   const updatedTips = new Set("a342 a343 a345 a346 a380 il963 b764 f50 p180 ascend da40".split(" "));
   window.aircraftAssetVersion = (id, fallback = 557) =>
-    updatedWheelBays.has(id) ? 574 : updatedGear.has(id) ? 573 : updatedHighlift.has(id) ? 572 : updatedControls.has(id) ? 571 : updatedFins.has(id) ? 570 : updatedWings.has(id) ? 569 : updatedTips.has(id) ? 568 : id === "a321n" ? 567 : fallback;
+    updatedSideGear.has(id) ? 575 : updatedWheelBays.has(id) ? 574 : updatedGear.has(id) ? 573 : updatedHighlift.has(id) ? 572 : updatedControls.has(id) ? 571 : updatedFins.has(id) ? 570 : updatedWings.has(id) ? 569 : updatedTips.has(id) ? 568 : id === "a321n" ? 567 : fallback;
 
   const KEY = "hangar_theme";
   const saved = localStorage.getItem(KEY);
