@@ -2,6 +2,16 @@
 
 > 此檔由協作 task 持續更新。記錄實際變更、驗證結果與待處理事項；不記錄密碼、Token 或其他機密。
 
+## 2027-01-02 19:27｜v580 採用 Falcon 8X 風扇候選版（臺北時間）
+
+- 依使用者核准將 3 軸改為正視逆時針，僅依模型葉片幾何，不代表 PW307D 實機旋向已有定論。JSON、Blender、GLB 使用已驗收的三份候選檔。model-assets-v580 僅更動 f8x 兩個離線檔案，check 與 audit 1285 件相符，標籤已推送並核對 2b9e8473。網站改用 theme 149，獨立指定 f8x 版本 580。
+
+## 2027-01-02 18:02｜v579 發布成功，Falcon 8X PW307D 另存本機比較試件（臺北時間）
+
+- main 6a281bfb98759348ccc69f39d939a5284c9dffca 與遠端一致。model-assets-v579 c6b42a86d53dd1f698291e51b4c8625e4ab5897f。Cloudflare Pages check-run 成功。正式 viewer 引用 theme 148，theme.js、Phenom 100EX 模型 v579 及兩種下載檔內容均與發布檔一致。
+- 查證見 docs/power580.md。30P3242 定檢章節、SIL、維修照片及 OO-VSF 啟動與原廠展示影片未能直接證實 PW307D 的實機旋向。現版模型 66 片共 594 截面前緣朝向與旋轉不符。另存正視逆時針試件至 models_src/power580/candidate/f8x/，三種格式一致，未覆蓋 models，未建立標籤、未提交或推送新工作。比對 1,119 點及四種轉速、罩蓋抽樣及反推測試通過。本機 http://localhost:8000/models_src/power580/index.html 已驗證暫停、調速、候選全機 10% 與返回。
+- Codex 內建瀏覽器對照 1280×720、390×844、844×390、820×1180，共八組，橫向另四組交錯複測。原版及候選均 178～180 FPS，幀時間 P95 6.6～7.1 ms、程式 P95 1.9～2.4 ms，無 ≥50 ms 長幀，繪製呼叫 120／122、三角面 223079／223863、幾何 120／122、貼圖 1 均與同尺寸基準相同。橫向首幀初次 387→576ms，複測 408→453、410→413ms。候選 JSON 增 3 bytes，GLB 增 4 bytes，Blender 增 1436 bytes。未測實機或獨立 PWA、GPU 位元組或端到端延遲。
+
 ## 2027-01-02 17:53｜v579 已核准，離線標籤已推送（臺北時間）
 
 - v578 對照僅差 Phenom 100EX 兩份離線模型。model-assets-v579 的 check、audit 1,285 件均相符，本機與遠端 SHA 為 c6b42a86d53dd1f698291e51b4c8625e4ab5897f。網站更新包含 _redirects，未加入離線二進位檔與無關的 civil-catalog-291 文件。
