@@ -14,7 +14,9 @@
   const updatedWings = new Set("bn2 slinghw vl3 fdf2 an28 an38 b772 b772er b77l atr422 atr423 atr4232 atr424 atr42 atr426 atr72 atr72f".split(" "));
   const updatedTips = new Set("a342 a343 a345 a346 a380 il963 b764 f50 p180 ascend da40".split(" "));
   const updatedFans = new Set("a332 a332p2f a333 a338 a339 a345 a346 a359 a35k a380 b752 b753 belugaxl c750 c750p erj135 erj140 erj145".split(" "));
+  const revisedEntries = new Set("citation citationxls citationlat citationlong denali p180 ascend".split(" "));
   window.aircraftAssetVersion = (id, fallback = 557) =>
+    revisedEntries.has(id) ? 581 :
     id === "f8x" ? 580 :
     id === "phenom100ex" ? 579 :
     updatedFans.has(id) ? 578 :

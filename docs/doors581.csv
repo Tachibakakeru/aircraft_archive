@@ -1,0 +1,322 @@
+id,channels,meshGroups,minY_length12,unchangedBounds,revised
+cs100,cabin_doors cargo_fwd cargo_aft,10,0.48895,0,0
+cs300,cabin_doors cargo_fwd cargo_aft,10,0.44231,0,0
+a318,cabin_doors cargo_fwd cargo_aft,10,0.69001,0,0
+a319,cabin_doors cargo_fwd cargo_aft,10,0.64128,0,0
+a320,cabin_doors cargo_fwd cargo_aft lower_hold,11,0.57761,0,0
+a321,cabin_doors cargo_fwd cargo_aft lower_hold,19,0.48755,0,0
+a332,cabin_doors cargo_fwd cargo_aft lower_hold,19,0.50471,0,0
+a333,cabin_doors cargo_fwd cargo_aft lower_hold,19,0.46612,0,0
+a342,cabin_doors cargo_fwd cargo_aft lower_hold,19,0.50574,0,0
+a343,cabin_doors cargo_fwd cargo_aft lower_hold,19,0.47178,0,0
+a345,cabin_doors cargo_fwd cargo_aft lower_hold,19,0.44246,0,0
+a346,cabin_doors cargo_fwd cargo_aft lower_hold,23,0.39877,0,0
+a359,cargo_fwd cargo_aft cabin_doors bulk_door,19,0.50991,0,0
+a380,cabin_doors cargo_fwd cargo_aft lower_hold,35,0.4675,0,0
+beluga,cargo_aft crew_door lower_hold nose_hatch,4,0.18491,0,0
+b736,cargo_fwd cargo_aft cabin_doors,10,0.62305,0,0
+b737,cargo_fwd cargo_aft cabin_doors,10,0.57877,0,0
+b738,cargo_fwd cargo_aft cabin_doors,10,0.49313,0,0
+b739,cargo_fwd cargo_aft cabin_doors,10,0.46222,0,0
+b741,cabin_doors cargo_fwd cargo_aft lower_hold,23,0.44709,0,0
+b742,cabin_doors cargo_fwd cargo_aft lower_hold,23,0.44709,0,0
+b743,cabin_doors cargo_fwd cargo_aft lower_hold,27,0.44695,0,0
+b74s,cabin_doors cargo_fwd cargo_aft lower_hold,19,0.53138,0,0
+b744,cabin_doors cargo_fwd cargo_aft lower_hold,27,0.44697,0,0
+b748,cabin_doors cargo_fwd cargo_aft lower_hold,27,0.41408,0,0
+b752,cabin_doors cargo_fwd cargo_aft,18,0.54803,0,0
+b753,cabin_doors cargo_fwd cargo_aft,18,0.47644,0,0
+b762,cargo_fwd cargo_aft cabin_doors,10,0.55452,0,0
+b763,cargo_fwd cargo_aft cabin_doors,14,0.48962,0,0
+b764,cargo_fwd cargo_aft cabin_doors,18,0.43832,0,0
+b772,cargo_fwd cargo_aft cabin_doors,18,0.56486,0,0
+b772er,cargo_fwd cargo_aft cabin_doors,18,0.56486,0,0
+b77l,cargo_fwd cargo_aft cabin_doors,18,0.56486,0,0
+b773,cargo_fwd cargo_aft cabin_doors,22,0.48739,0,0
+b77w,cargo_fwd cargo_aft cabin_doors,22,0.48739,0,0
+b788,cargo_fwd cargo_aft cabin_doors,18,0.58007,0,0
+b789,cargo_fwd cargo_aft cabin_doors,18,0.52382,0,0
+dreamlifter,swingtail crew_door cargo_fwd cargo_aft,8,0.35613,0,0
+dc91,cabin_doors cargo_fwd cargo_aft stairs,7,0.01994,0,0
+dc92,cabin_doors cargo_fwd cargo_aft stairs,7,0.01994,0,0
+dc9,cabin_doors cargo_fwd cargo_aft stairs,7,0.01745,0,0
+dc94,cabin_doors cargo_fwd cargo_aft stairs,7,0.01658,0,0
+dc95,cabin_doors cargo_fwd cargo_aft stairs,7,0.01558,0,0
+md81,cabin_doors cargo_fwd cargo_aft stairs cargo_mid,10,0.01446,0,0
+md80,cabin_doors cargo_fwd cargo_aft stairs cargo_mid,10,0.01446,0,0
+md83,cabin_doors cargo_fwd cargo_aft stairs cargo_mid,10,0.01446,0,0
+md87,cabin_doors cargo_fwd cargo_aft stairs cargo_mid,8,0.01639,0,0
+md88,cabin_doors cargo_fwd cargo_aft stairs cargo_mid,10,0.01446,0,0
+md90,cabin_doors cargo_fwd cargo_aft stairs cargo_mid,10,0.01401,0,0
+dc1010,cabin_doors cargo_fwd cargo_aft cargo_bulk,19,0.47038,0,0
+dc1040,cabin_doors cargo_fwd cargo_aft cargo_bulk,19,0.47047,0,0
+dc10,cabin_doors cargo_fwd cargo_aft cargo_bulk,19,0.47208,0,0
+md11,cabin_doors cargo_fwd cargo_aft cargo_bulk,19,0.44981,0,0
+crj100,cargo_aft cabin_doors,4,0.2551,0,0
+crj200,cargo_aft cabin_doors,4,0.2551,0,0
+crj700,cargo_fwd cargo_aft cabin_doors,5,0.49996,0,0
+crj900,cargo_fwd cargo_aft cabin_doors,5,0.44809,0,0
+crj1000,cargo_fwd cargo_aft cabin_doors,6,0.4163,0,0
+dh8a,cabin_doors cargo_fwd cargo_aft,17,0.14581,0,0
+dh8b,cabin_doors cargo_fwd cargo_aft,17,0.14581,0,0
+dh8c,cabin_doors cargo_fwd cargo_aft,17,0.12652,0,0
+q400,cabin_doors cargo_fwd cargo_aft,21,0.09858,0,0
+e170,cargo_fwd cargo_aft cabin_doors,10,0.60094,0,0
+e190,cargo_fwd cargo_aft cabin_doors,10,0.49581,0,0
+e195,cargo_fwd cargo_aft cabin_doors,10,0.4649,0,0
+atr422,cargo stairs service_door,4,0.20075,0,0
+atr423,cargo stairs service_door,4,0.20075,0,0
+atr4232,cargo stairs service_door,4,0.20075,0,0
+atr424,cargo stairs service_door,4,0.20075,0,0
+atr42,cargo stairs service_door,4,0.20075,0,0
+atr426,cargo stairs service_door,4,0.20075,0,0
+an225,crew_door,2,0.47616,0,0
+b461,cabin_doors cargo_fwd cargo_aft,10,0.44078,0,0
+bae146,cabin_doors cargo_fwd cargo_aft,10,0.40434,0,0
+b463,cabin_doors cargo_fwd cargo_aft,10,0.37239,0,0
+rj70,cabin_doors cargo_fwd cargo_aft,10,0.44078,0,0
+rj85,cabin_doors cargo_fwd cargo_aft,10,0.40434,0,0
+rj100,cabin_doors cargo_fwd cargo_aft,10,0.37239,0,0
+citation,cabin_doors cargo_aft,2,0.00946,0,1
+pa28,cabin_doors cargo_aft,2,1.50745,0,0
+warrior2,cabin_doors cargo_aft,2,1.24265,0,0
+dakota,cabin_doors cargo_aft,2,1.26147,0,0
+arrow3,cabin_doors cargo_aft,2,1.32218,0,0
+ask21,canopy,2,0.73868,0,0
+heli,crew_door cabin_doors cargo_aft,7,0.66641,0,0
+b701,cabin_doors cargo_fwd cargo_aft lower_hold,14,0.4825,0,0
+b701b,cabin_doors cargo_fwd cargo_aft lower_hold,14,0.4825,0,0
+b702,cabin_doors cargo_fwd cargo_aft lower_hold,14,0.4825,0,0
+b703,cabin_doors cargo_fwd cargo_aft lower_hold,14,0.45776,0,0
+b707,cabin_doors cargo_fwd cargo_aft lower_hold,14,0.45776,0,0
+b703c,cabin_doors cargo_fwd cargo_aft lower_hold cargo_main,15,0.45776,0,0
+b704,cabin_doors cargo_fwd cargo_aft lower_hold,14,0.45776,0,0
+b717,cabin_doors cargo_fwd cargo_aft,6,0.37302,0,0
+b721,cabin_doors cargo_fwd cargo_aft stairs,7,0.01813,0,0
+b721c,cabin_doors cargo_fwd cargo_aft cargo_main stairs,8,0.01813,0,0
+b721qc,cabin_doors cargo_fwd cargo_aft cargo_main stairs,8,0.01813,0,0
+b727,cabin_doors cargo_fwd cargo_aft stairs,11,0.01576,0,0
+b722a,cabin_doors cargo_fwd cargo_aft stairs,11,0.01576,0,0
+b722f,cabin_doors cargo_fwd cargo_aft cargo_main stairs,8,0.01576,0,0
+c909,cargo_fwd cargo_aft cabin_doors,8,0.40419,0,0
+c919,cargo_fwd cargo_aft cabin_doors,10,0.54076,0,0
+c929,cargo_fwd cargo_aft cabin_doors,18,0.45398,0,0
+c939,cargo_fwd cargo_aft cabin_doors,22,0.44672,0,0
+a319n,cabin_doors cargo_fwd cargo_aft,10,0.64128,0,0
+a320n,cabin_doors cargo_fwd cargo_aft lower_hold,11,0.57761,0,0
+a321n,cabin_doors cargo_fwd cargo_aft lower_hold,15,0.48755,0,0
+a321xlr,cabin_doors cargo_fwd cargo_aft lower_hold,15,0.48755,0,0
+a338,cargo_fwd cargo_aft cabin_doors,18,0.49645,0,0
+a339,cargo_fwd cargo_aft cabin_doors,18,0.45879,0,0
+a35k,cargo_fwd cargo_aft cabin_doors,18,0.46154,0,0
+belugaxl,crew_door nose_hatch cargo_aft bulk_door,4,0.16887,0,0
+b37m,cargo_fwd cargo_aft cabin_doors,10,0.54736,0,0
+b38m,cargo_fwd cargo_aft cabin_doors,10,0.49313,0,0
+b39m,cargo_fwd cargo_aft cabin_doors,10,0.46222,0,0
+b3xm,cargo_fwd cargo_aft cabin_doors,10,0.44449,0,0
+b779,cargo_fwd cargo_aft cabin_doors,18,0.38461,0,0
+b78x,cargo_fwd cargo_aft cabin_doors,18,0.37873,0,0
+b763f,cargo_fwd cargo_aft cabin_doors main_cargo,7,0.46619,0,0
+b77f,cargo_fwd cargo_aft cabin_doors main_cargo,7,0.47531,0,0
+e175,cargo_fwd cargo_aft cabin_doors,10,0.56718,0,0
+e190e2,cargo_fwd cargo_aft cabin_doors,10,0.51583,0,0
+e195e2,cargo_fwd cargo_aft cabin_doors,10,0.45049,0,0
+atr72,cargo stairs service_door,4,0.21898,0,0
+atr72f,cargo stairs service_door,4,0.21898,0,0
+dhc6-400,cabin_doors cargo_aft lower_hold crew_door cargo_fwd service_door,9,0.14686,0,0
+c408,cargo_aft crew_door,3,0.74775,0,0
+l410ng,cabin_doors crew_door,3,0.37121,0,0
+g400,cargo_aft cabin_doors,2,0.17711,0,0
+g500,cargo_aft cabin_doors,2,0.16755,0,0
+g600,cargo_aft cabin_doors,2,0.15897,0,0
+g700,cargo_aft cabin_doors,2,0.14517,0,0
+g800,cargo_aft cabin_doors,2,0.15988,0,0
+cl3500,cargo_aft cabin_doors,2,0.18705,0,0
+cl650,cargo_aft cabin_doors,2,0.23951,0,0
+global5500,cargo_aft cabin_doors,2,0.18634,0,0
+global6500,cargo_aft cabin_doors,2,0.18142,0,0
+global7500,cargo_aft cabin_doors,2,0.16701,0,0
+global8000,cargo_aft cabin_doors,2,0.16701,0,0
+f2000lxs,cabin_doors cargo_aft service_door,6,0.08316,0,0
+f900lx,cabin_doors cargo_aft service_door,7,0.06935,0,0
+f6x,cabin_doors cargo_aft service_door,7,0.13097,0,0
+f8x,cabin_doors cargo_aft service_door,7,0.13423,0,0
+f10x,cabin_doors cargo_aft service_door,7,0.07598,0,0
+phenom100ex,cabin_doors cargo_aft service_door cargo_fwd,4,0.23302,0,0
+phenom300ev,cabin_doors cargo_aft service_door cargo_fwd,4,0.19373,0,0
+praetor500e,cabin_doors cargo_aft service_door,6,0.11513,0,0
+praetor600e,cabin_doors cargo_aft service_door,6,0.09895,0,0
+citationm2,cabin_doors cargo_aft,2,0.81136,0,0
+cj1,cabin_doors cargo_aft,4,0.25766,0,0
+cj2,cabin_doors cargo_aft,4,0.25413,0,0
+cj3,cabin_doors cargo_aft,4,0.2296,0,0
+cj4,cabin_doors cargo_aft,4,0.21825,0,0
+citationcj3,cabin_doors cargo_aft,2,0.70521,0,0
+citationcj4,cabin_doors cargo_aft,2,0.72039,0,0
+citationxls,cabin_doors cargo_aft,2,0.00946,0,1
+citationlat,cabin_doors cargo_aft,2,0.00967,0,1
+citationlong,cabin_doors cargo_aft,2,0.00902,0,1
+hondajet,cabin_doors cargo_aft service_door cargo_fwd,6,0.25554,0,0
+visionjet,cabin_doors cargo_aft,5,0.47791,0,0
+pc24,cabin_doors cargo_aft service_door,7,0.25325,0,0
+acj220,cabin_doors cargo_fwd cargo_aft,10,0.48895,0,0
+c172,cabin_doors cargo_aft,3,1.27101,0,0
+c182,cabin_doors cargo_aft,3,1.21765,0,0
+c182t,cabin_doors cargo_aft,3,1.21765,0,0
+c206,cabin_doors cargo_aft,3,1.20836,0,0
+c208,cabin_doors crew_door cargo_aft,6,1.12602,0,0
+c208b,cabin_doors crew_door cargo_fwd cargo_aft,8,0.68637,0,0
+bonanza,cabin_doors cargo_aft,2,1.57493,0,0
+baron,cabin_doors cargo_aft nose_hatch,4,1.42574,0,0
+kingair260,cabin_doors cargo_aft,3,0.32649,0,0
+kingair360,cabin_doors cargo_aft,3,0.30443,0,0
+kingair360er,cabin_doors main_cargo,2,0.37258,0,0
+denali,cabin_doors cargo_aft service_door,10,0.00924,0,1
+m700,cabin_doors service_door,5,0.47019,0,0
+m500,service_door cabin_doors,2,0.93774,0,0
+m350,service_door cabin_doors cargo_aft,3,0.93536,0,0
+archerlx,cabin_doors cargo_aft,2,1.49713,0,0
+archerdx,cabin_doors cargo_aft,2,1.49713,0,0
+pilot100i,cabin_doors,1,1.65338,0,0
+seminole,cabin_doors cargo_aft,2,1.16928,0,0
+sr20,cabin_doors cargo_aft,3,1.3011,0,0
+sr22,cabin_doors cargo_aft,3,1.28601,0,0
+sr22t,cabin_doors cargo_aft,3,1.28601,0,0
+da20,cabin_doors,1,2.17956,0,0
+da40,cabin_doors service_door,2,1.93102,0,0
+da42,canopy cabin_doors cargo_fwd nose_hatch,4,1.35367,0,0
+da50,cabin_doors service_door crew_door,4,1.83068,0,0
+da62,crew_door service_door cabin_doors cargo_fwd nose_hatch,5,1.46552,0,0
+tbm910,cabin_doors service_door crew_door cargo_fwd,10,0.85359,0,0
+tbm960,cabin_doors service_door crew_door cargo_fwd,10,0.85359,0,0
+kodiak100,cabin_doors cargo_aft,6,0.52131,0,0
+kodiak900,crew_door cargo_fwd cargo_aft,8,0.59628,0,0
+pc12pro,cabin_doors cargo_aft service_door,6,0.10994,0,0
+pmentor,cabin_doors,1,1.94902,0,0
+p2010,cabin_doors service_door cargo_aft,4,1.18117,0,0
+p2006t,crew_door service_door cabin_doors cargo_aft,4,0.87724,0,0
+p2012,cabin_doors cargo_aft cargo_fwd service_door crew_door,7,0.4502,0,0
+p2012stol,cabin_doors cargo_aft cargo_fwd service_door crew_door,7,0.4502,0,0
+h125,crew_door cabin_doors cargo_aft,8,0.53998,0,0
+h130,crew_door cabin_doors cargo_aft,9,0.59822,0,0
+h135,crew_door cabin_doors cargo_aft,8,0.98827,0,0
+h140,crew_door cabin_doors cargo_aft,8,0.76439,0,0
+h145,crew_door cabin_doors cargo_aft,8,0.68994,0,0
+h160,crew_door cabin_doors cargo_aft,8,0.52184,0,0
+h175,crew_door cabin_doors cargo_aft,8,0.58297,0,0
+h215,crew_door cabin_doors cargo_aft,8,0.66578,0,0
+h225,crew_door cabin_doors cargo_aft,8,0.63846,0,0
+bell505,crew_door cabin_doors cargo_aft,4,0.68348,0,0
+bell407,crew_door cabin_doors cargo_aft,6,0.73206,0,0
+bell429,crew_door cabin_doors cargo_aft,10,0.77984,0,0
+bell412,crew_door cabin_doors cargo_aft,11,0.04605,0,0
+bell525,crew_door cabin_doors cargo_aft,10,0.51941,0,0
+aw109,crew_door cabin_doors cargo_aft,7,0.80888,0,0
+aw119,crew_door cabin_doors cargo_aft,7,0.80636,0,0
+aw169,crew_door cabin_doors cargo_aft,7,0.76693,0,0
+aw189,crew_door cabin_doors cargo_aft,7,0.65563,0,0
+aw09,crew_door cabin_doors cargo_aft,8,0.23027,0,0
+r22,crew_door,2,0.8807,0,0
+r44,crew_door cabin_doors,4,0.66096,0,0
+r44cadet,crew_door cabin_doors,4,0.66096,0,0
+r66,crew_door cabin_doors cargo_aft,5,0.64498,0,0
+md500e,crew_door cabin_doors,4,1.32104,0,0
+md530f,crew_door cabin_doors,4,1.13108,0,0
+s92,crew_door cabin_doors cargo_aft,9,0.08518,0,0
+concorde,cabin_doors service_door cargo_aft lower_hold,14,0.72281,0,0
+icona5,canopy,1,1.46859,0,0
+xcub,cabin_doors cargo_aft service_door,4,0.81584,0,0
+carboncub,cabin_doors cargo_aft service_door,4,0.90388,0,0
+rv10,cabin_doors cargo_aft,3,1.37594,0,0
+rv14,cabin_doors,1,2.16607,0,0
+sling2,canopy,1,2.15038,0,0
+slingtsi,cabin_doors cargo_aft,3,1.36436,0,0
+velise,cabin_doors,2,1.50603,0,0
+explorer,cabin_doors cargo_aft,3,1.526,0,0
+extrang,cabin_doors,1,1.9288,0,0
+ventus3,canopy,1,1.33708,0,0
+arcus,canopy,1,1.27115,0,0
+as33me,canopy,1,1.27233,0,0
+ask21b,canopy,2,0.73868,0,0
+an2,cargo_aft,2,1.00448,0,0
+an8,cabin_doors cargo_aft,5,0.16885,0,0
+an10,cabin_doors cargo_aft cargo_fwd,8,0.84176,0,0
+an12,cabin_doors cargo_aft,5,0.84346,0,0
+an14,cargo_aft,2,0.54362,0,0
+an22,cabin_doors cargo_aft,12,9e-05,0,0
+an24,cabin_doors cargo_aft cargo_fwd,6,0.76192,0,0
+an26,cabin_doors cargo_aft,6,0.0001,0,0
+an28,cargo_aft,4,0.10748,0,0
+an30,cabin_doors service_door,4,0.7563,0,0
+an32,cabin_doors cargo_aft,6,0.0001,0,0
+an38,cabin_doors cargo_aft service_door,5,0.41391,0,0
+an70,cabin_doors cargo_aft,11,0.0003,0,0
+an71,cabin_doors,2,0.64749,0,0
+an72,cabin_doors cargo_aft,19,0.001,0,0
+an74,cabin_doors cargo_aft,19,0.001,0,0
+an124,cabin_doors cargo_aft,9,0.00069,0,0
+an132,cabin_doors cargo_aft crew_door,8,0.0001,0,0
+an140,cabin_doors cargo_fwd service_door lower_hold,19,7e-05,0,0
+an148,cabin_doors cargo_aft crew_door service_door cargo_fwd lower_hold,34,0.08824,0,0
+an158,cabin_doors cargo_aft crew_door service_door cargo_fwd,32,0.08127,0,0
+an178,cabin_doors,14,0.07452,0,0
+c5a,crew_door,1,0.35347,0,0
+c5b,crew_door,1,0.35347,0,0
+c5c,crew_door,1,0.35347,0,0
+c5m,crew_door,1,0.35347,0,0
+c750,cabin_doors cargo_aft,2,0.0026,0,0
+c750p,cabin_doors cargo_aft,2,0.00256,0,0
+c909f,cargo_fwd cargo_aft cabin_doors main_cargo,7,0.40419,0,0
+bn2,cabin_doors cargo_aft cargo_fwd service_door crew_door,7,0.4502,0,0
+l410uvp,cabin_doors crew_door,3,0.38316,0,0
+dhc6300g,cabin_doors cargo_aft lower_hold crew_door cargo_fwd service_door,9,0.14686,0,0
+p180,cabin_doors cargo_aft,3,0.08695,0,1
+ascend,cabin_doors cargo_aft,2,0.00946,0,1
+cabrig2,crew_door,2,1.08502,0,0
+at802f,crew_door,1,1.77719,0,0
+cbj909,cargo_fwd cargo_aft cabin_doors,8,0.40419,0,0
+erj135,cargo_aft cabin_doors,4,0.26097,0,0
+erj140,cargo_aft cabin_doors,4,0.24413,0,0
+erj145,cargo_aft cabin_doors,4,0.23316,0,0
+sf34,cabin_doors cargo_fwd cargo_aft,17,0.14989,0,0
+sb20,cabin_doors cargo_fwd cargo_aft,17,0.12291,0,0
+f50,cabin_doors cargo_fwd cargo_aft,17,0.12924,0,0
+f70,cargo_fwd cargo_aft cabin_doors,8,0.40338,0,0
+f100,cargo_fwd cargo_aft cabin_doors,8,0.3759,0,0
+a320p2f,cabin_doors cargo_fwd cargo_aft lower_hold main_cargo,12,0.57761,0,0
+a321p2f,cabin_doors cargo_fwd cargo_aft lower_hold main_cargo,20,0.48755,0,0
+a332p2f,cabin_doors cargo_fwd cargo_aft lower_hold main_cargo,20,0.50471,0,0
+a333p2f,cabin_doors cargo_fwd cargo_aft lower_hold main_cargo,20,0.46478,0,0
+b738bcf,cargo_fwd cargo_aft cabin_doors main_cargo,11,0.49313,0,0
+b763bcf,cargo_fwd cargo_aft cabin_doors main_cargo,15,0.48962,0,0
+e190f,cargo_fwd cargo_aft cabin_doors main_cargo,11,0.49581,0,0
+ssj100,cabin_doors cargo_fwd cargo_aft,10,0.46524,0,0
+tu214,cabin_doors cargo_fwd cargo_aft,18,0.56965,0,0
+il963,cabin_doors cargo_fwd cargo_aft lower_hold,19,0.49938,0,0
+b77wsf,cargo_fwd cargo_aft cabin_doors main_cargo,7,0.48739,0,0
+e1000ax,cabin_doors service_door,6,0.82697,0,0
+pac750,cabin_doors cargo_aft,6,0.51981,0,0
+fireboss,crew_door,1,2.84424,0,0
+md520n,crew_door cabin_doors,4,1.26577,0,0
+seamax,canopy,1,1.36453,0,0
+stemmes12,canopy,1,1.21862,0,0
+a300b2,cabin_doors cargo_fwd cargo_aft lower_hold,19,0.52176,0,0
+a300b4,cabin_doors cargo_fwd cargo_aft lower_hold,19,0.52176,0,0
+a306,cabin_doors cargo_fwd cargo_aft lower_hold,19,0.51953,0,0
+a312,cabin_doors cargo_fwd cargo_aft lower_hold,15,0.59958,0,0
+a313,cabin_doors cargo_fwd cargo_aft lower_hold,15,0.59958,0,0
+b731,cargo_fwd cargo_aft cabin_doors,10,0.59555,0,0
+b732,cargo_fwd cargo_aft cabin_doors,10,0.55888,0,0
+b733,cargo_fwd cargo_aft cabin_doors,10,0.56115,0,0
+b734,cargo_fwd cargo_aft cabin_doors,10,0.5149,0,0
+b735,cargo_fwd cargo_aft cabin_doors,10,0.6044,0,0
+slinghw,cabin_doors cargo_aft,3,1.18107,0,0
+vl3,cabin_doors,1,1.94828,0,0
+husky,cabin_doors cargo_aft service_door,4,0.79871,0,0
+gb1,cabin_doors,1,2.2248,0,0
+calidus,canopy,1,1.80418,0,0
+emb203,crew_door,1,1.75304,0,0
+fdf2,cabin_doors,2,1.18333,0,0
+p2002,cabin_doors,1,1.94902,0,0
+rv8,cabin_doors,1,1.89629,0,0
+ymf5,,0,,0,0
