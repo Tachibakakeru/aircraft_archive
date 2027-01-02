@@ -2,6 +2,16 @@
 
 > 此檔由協作 task 持續更新。記錄實際變更、驗證結果與待處理事項；不記錄密碼、Token 或其他機密。
 
+## 2027-01-02 16:07｜v576 上線核對與 v577 全圖鑑滑跑輪軸、轉向和接地複查（僅本機）（臺北時間）
+
+- v576 已推送至 main 9feab789，獨立模型標籤 model-assets-v576（0a5ea712）。Cloudflare Pages 成功，正式站 Denali、H160 的網站 JSON、Blender、GLB 共六份逐位元組比對相符。
+- 接續輪艙及輪距複查，這批範圍是起飛示範。原本有 13 型 737 與 E190-E2、E195-E2 未提供整機半徑，45 組輪軸滑跑時不動。其餘部分前後輪共用轉速。基準 321 型有 261 型在至少一個抽樣點偏離按軸高推算的理想角度（含上述 15 型與細小的半徑近似差，不代表 261 件結構錯誤）。
+- viewer.js 依模型靜態接地軸高和跑道位移逐軸計算轉角，於收輪及姿態更新後寫入，不重算整架機構。ASK 21、ASK 21 B 和 Arcus 離地輔助輪不驅動，直升機保留垂直離地。離地後維持原先在第 6 秒停止滾動的示意，未模擬胎壓、卸載慣性及煞車。沿用 Three.js 既有包圍球排除高於目前最低點的零件，未產生包圍球時逐點檢查。viewer.html 引用 v577。沒有改模型幾何、手動鉸鏈或獨立模型動畫，不重匯 Blender／GLB。
+- 參考 [Boeing 737 MAX 機場規劃](https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737MAX_RevK.pdf#page=178)、[Embraer E2 APM](https://www.embraer.com/media/vmsjxvk5/e-jets-e2_apm_e-jetse2.pdf#page=139)、[Airbus A321 AC](https://www.airbus.com/sites/g/files/jlcbta136/files/2021-11/Airbus-Commercial-Aircraft-AC-A321.pdf#page=89) 前主輪配置及 [OpenStax 無滑移關係](https://openstax.org/books/university-physics-volume-1/pages/11-key-equations)。使用各自模型的接地半徑，沒有將單一廠型的輪胎規格套至全庫。
+- tools/check_runway_roll.cjs 使用實際檢視器與 Three r128，321 型含 301 型 1,177 組輪軸、279 型 319 組轉向樞軸。檢查四段滑跑轉角、左右轉向、輪組逐點接地、收輪及停止還原。check_flight_motion.cjs 共 15,352 項檢查，check_takeoff.cjs 321 型、248 型收放、208 型反推通過。
+- 初測直向有幀率差異，交換順序複測後優化接地檢查，再跑全庫。加速與逐頂點檢查 CSV 一致。Node 合成姿態更新及接地計算中位數（微秒，舊／新）737-800 88.59／88.82、E195-E2 93.12／79.41、A321neo 381.22／104.90、An-225 1175.71／591.75。數據只代表測試迴圈。
+- Codex 內建預覽 737-800、E195-E2、A321neo，1280×720、390×844、844×390、820×1180 最終 24 組。首幀平均 529→526 ms，各組平均 FPS 168.67→165.25，P95 平均 7.66→8.13 ms，新版 5,946 幀及舊版 6,074 幀都沒有 ≥50 ms 長幀。直向 P95 8.07→8.00，橫向 8.20→9.53 ms 有浮動，繪製數、面數、WebGL 幾何及貼圖數配對相同，JS 增加 852 bytes。無實機／獨立 PWA／GPU 記憶體位元組數據。已透過 737-800 介面實測進入滑跑與停止。保留 http://localhost:8000/models_src/gear577/index.html ，新修改未提交、未推送。
+
 ## 2027-01-02 15:52｜v576 Denali／H160 起落架核准發布（臺北時間）
 
 - check 與 audit 核對 1,285 件，更新 Denali、H160 各兩份模型。已先推送 model-assets-v576，遠端與本機 SHA 0a5ea712 相同。main 僅包含本輪核准內容，下一批檢查另留本機。

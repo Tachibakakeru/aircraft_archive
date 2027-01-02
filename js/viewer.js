@@ -60,10 +60,24 @@ function takeoffSupport(modelId, airplane, pivots, groups, smooth){
   }
   // Cache tyre vertices, or the lower hull of fixed and gearless models. Only
   // the small set of moving wheels needs full matrix projection during the roll.
-  const tyres = [], hull = new Map();
+  const tyres = [], rollers = [], hull = new Map();
   for (const leg of Object.values(pivots)){
     if (leg.userData.channel !== "wheels") continue;
-    leg.traverse(c => { if (c.isMesh) tyres.push(c); });
+    // Bind coordinates are in aircraft space with the runway at y=0.
+    // Axle height gives the rolling radius even on rigs without wheelRadius.
+    // Keep raised glider outriggers in the clearance check, but don't spin them.
+    let grounded = false;
+    leg.traverse(c => {
+      if (!c.isMesh) return;
+      tyres.push(c);
+      if (grounded) return;
+      const xyz=c.geometry.attributes.position.array;
+      for (let i=1;i<xyz.length;i+=3){
+        if (xyz[i]<.005){ grounded=true; break; }
+      }
+    });
+    const {axis,base} = leg.userData;
+    if (grounded && base.y>0) rollers.push({leg,axis,rate:-Math.sign(axis.z)/base.y});
   }
   if (!tyres.length){
     for (const group of Object.values(groups)) group.traverse(c => {
@@ -98,13 +112,26 @@ function takeoffSupport(modelId, airplane, pivots, groups, smooth){
       mesh.updateWorldMatrix(true,false);
       const e=mesh.matrixWorld.elements, p=mesh.geometry.attributes.position.array;
       const dy=e[13]-airplane.position.y;
+      // Reuse Three's culling sphere to skip hubs and hardware above the
+      // current contact. Test the full mesh if no bounds have been built yet.
+      const sphere=mesh.geometry.boundingSphere;
+      if (sphere){
+        const {x,y,z}=sphere.center;
+        const gap=e[1]*x+e[5]*y+e[9]*z+dy-low;
+        if (gap>0 && gap*gap>sphere.radius**2*(e[1]**2+e[5]**2+e[9]**2)) continue;
+      }
       for (let i=0;i<p.length;i+=3){
-        low=Math.min(low,e[1]*p[i]+e[5]*p[i+1]+e[9]*p[i+2]+dy);
+        const y=e[1]*p[i]+e[5]*p[i+1]+e[9]*p[i+2]+dy;
+        if (y<low) low=y;
       }
     }
     return Number.isFinite(low) ? -.039-low : 0;
   }
   return {
+    roll(distance){
+      // Absolute travel keeps each axle in phase across missed frames.
+      for (const {leg,axis,rate} of rollers) leg.quaternion.setFromAxisAngle(axis,distance*rate);
+    },
     pose(angle, time, gear){
       // Semi-levered gear rotates about the aft axle before lift-off.
       // Blend to the free-hanging pitch, then hand back to the retraction cam.
@@ -2545,8 +2572,6 @@ function init(DATA, MODEL){
     const vertical = MODEL.meta?.rotorcraft === true;
     const selfLaunch = !!(gliderSpan && articulation.mast && engineRotors.length);
     const aerotow = !!gliderSpan && !selfLaunch;
-    const wheelRadius = MODEL.meta.wheelRadius || (gliderSpan && pivotById.wheel?.userData.base.y);
-    const wheelTurns = MODEL.meta.wheelCycleTurns || (gliderSpan && pivotById.wheel?.userData.angle/(2*Math.PI)) || 1;
     if (vertical || selfLaunch || MODEL_ID === "velise"){
       const speedLabel = document.getElementById("takeoff-engine-label");
       speedLabel.dataset.i18n = vertical ? "viewer.takeoff.rotor" : "viewer.takeoff.motor";
@@ -2694,7 +2719,10 @@ function init(DATA, MODEL){
       syncTakeoffText();
     }
     // Keep flying forward through tow release or motor stowage.
-    const gliderTravel = time => time<6 ? .7*time*time : 25.2+8.4*(time-6);
+    const runwayTravel = time => gliderSpan
+      ? (time<6 ? .7*time*time : 25.2+8.4*(time-6))
+      : 68*smooth(time/11);
+    const liftoffDistance = runwayTravel(6);
     function updateTakeoff(now){
       if (!takeoff) return;
       const t=Math.min(duration,(now-takeoff.started)/1000);
@@ -2724,8 +2752,9 @@ function init(DATA, MODEL){
       }
       const rotate=smooth((flightT-4.5)/2.3);
       const climb=vertical ? .24*smooth((t-3.5)/2.4)+.76*smooth((t-6.8)/5) : smooth((flightT-6)/5.5);
-      const x=vertical ? -21+44*smooth((t-6)/6)
-        : -26+(gliderSpan ? gliderTravel(flightT) : 68*smooth(flightT/11));
+      const travel=vertical ? 0 : runwayTravel(flightT);
+      takeoff.rollDistance=Math.min(travel,liftoffDistance);
+      const x=vertical ? -21+44*smooth((t-6)/6) : -26+travel;
       const angle=vertical ? -.076*smooth((t-6)/2)*(1-smooth((t-10)/2))
         : MODEL.meta?.tailwheel ? -(MODEL.meta.tailRise ?? .074)*smooth((flightT-1.9)/2.35)+(MODEL.meta.tailRotation ?? .148)*smooth((flightT-5.1)/2.6)
         : gliderSpan ? .05*rotate+.05*smooth((flightT-6)/2)-.12*smooth((flightT-9.8)/2) : .15*rotate;
@@ -2781,15 +2810,6 @@ function init(DATA, MODEL){
         const gear=link ? unload*rotate+(1-unload)*retract : retract;
         setChannel("gear", gear);
       }
-      // Use runway displacement and tyre radius for wheel rotation during the ground roll.
-      if (!vertical && articulation.wheels && wheelRadius){
-        const groundTime = Math.min(flightT,6);
-        const travel = gliderSpan ? gliderTravel(groundTime) : 68*smooth(groundTime/11);
-        const phase = (travel/(2*Math.PI*wheelRadius*wheelTurns))%1;
-        setChannel("wheels",phase);
-        articulation.wheels.now = phase;
-        applyDeploy();
-      }
       const stage=takeoffStage(t);
       if (stage!==takeoff.stage){ takeoff.stage=stage; syncTakeoffText(); }
       const progress=Math.round(t/duration*100);
@@ -2807,6 +2827,10 @@ function init(DATA, MODEL){
     airplane.userData.seatOnRunway=()=>{
       const {flightT,climb,wingFocus}=takeoff;
       const angle=airplane.rotation.z;
+      // Apply after the flight controls so gear animation cannot reset the axles.
+      if (!vertical && articulation.wheels){
+        support.roll(takeoff.rollDistance);
+      }
       support.pose(angle,flightT,articulation.gear?.now || 0);
       // Through nose-up and suspension release, even the lowest moving
       // tyre must clear the runway. Freeze the baseline before retraction.
