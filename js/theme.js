@@ -15,7 +15,9 @@
   const updatedTips = new Set("a342 a343 a345 a346 a380 il963 b764 f50 p180 ascend da40".split(" "));
   const updatedFans = new Set("a332 a332p2f a333 a338 a339 a345 a346 a359 a35k a380 b752 b753 belugaxl c750 c750p erj135 erj140 erj145".split(" "));
   const revisedEntries = new Set("citation citationxls citationlat citationlong denali p180 ascend".split(" "));
+  const revised582 = new Set("b762 b763 b764 b763f b763bcf b772 b773 b788 b789 crj700 crj900 c909 b779 b78x cbj909 f70 f100".split(" "));
   window.aircraftAssetVersion = (id, fallback = 557) =>
+    revised582.has(id) ? 582 :
     revisedEntries.has(id) ? 581 :
     id === "f8x" ? 580 :
     id === "phenom100ex" ? 579 :
